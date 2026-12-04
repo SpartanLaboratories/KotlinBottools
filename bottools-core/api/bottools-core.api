@@ -1,0 +1,6 @@
+public abstract interface annotation class com/spartanlabs/bottools/annotation/ExperimentalBotToolsApi : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class com/spartanlabs/bottools/annotation/SupportedExtension : java/lang/annotation/Annotation {
+}
+
