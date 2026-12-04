@@ -40,6 +40,8 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 - `.gitignore` ignores the bot's local files and runtime folders (`key.txt`, `BotData.xml`, `WebParseKeys.xml`,
   `guildData/`, `services/`, `res/`, `logs/`) at the repository root only, so source packages of the same name stay
   tracked, and adds patterns for credential files, databases, logs and binaries.
+- Comments, docstrings and message text of the secret-scan files corrected; `__pycache__/` ignored. No scan behaviour
+  changed.
 
 ### Removed
 

@@ -18,12 +18,15 @@ the entry exempts that match and nothing else:
   before-quotes   a word and a colon before the opening quote ........... reported   (the text's start anchor)
   other-rule      the document at its path, plus another rule's finding .. reported, as that rule
 
-Every line this script prints is a fixture name, a mode, an exit status, rule ids with counts, or a fixed marker. The
-credentials and words the fixtures hold are generated at run time and never printed. The fixtures, reports and logs stay
-in the work directory.
+Every line this script prints is a fixture name, a mode, an exit status, rule ids with counts, or a fixed marker. A
+CONTROLS FAILED line carries either one of the fixed reasons or the class name of the exception that stopped the run
+(FileExistsError, FileNotFoundError, CalledProcessError), never its message. The credentials and words the fixtures
+hold are generated at run time and never printed. The fixtures, reports and logs stay in the work directory.
 
 usage: python3 -I allowlist_controls.py --gitleaks BINARY --work NEW-DIRECTORY
                                         [--repo DIRECTORY] [--config FILE] [--wrapper FILE]
+--repo, --config and --wrapper default to paths relative to the working directory, so run it from the repository root.
+It needs git, and Python 3.11 or newer, which the scan wrapper needs.
 Exit status: 0 every control as expected; 2 a control not as expected, or a fixture that could not be built.
 """
 import argparse
@@ -89,6 +92,8 @@ def fixtures(doc):
 
 
 def git(args, root, env):
+    # core.autocrlf=false: git commits the fixture's bytes as written, whatever the machine's setting, so the git
+    # and dir scans read the same text.
     subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "commit.gpgsign=false", "-C", root] + args,
                    check=True, capture_output=True, env=env)
 
@@ -107,6 +112,8 @@ def build(work, name, path, content, env):
 
 def scan(a, root, mode, tag):
     """Run the wrapper from the fixture's root; return its exit status and its rule lines, sorted."""
+    # From the root with --repo ".": the entry's path is relative to the repository root, and a dir scan reports
+    # paths relative to the root only when it is given "." from there; an absolute path would not match the entry.
     cmd = [sys.executable, "-I", a.wrapper, "scan", "--gitleaks", a.gitleaks, "--mode", mode, "--repo", ".",
            "--config", a.config, "--refs", "all",
            "--report", os.path.join(a.work, tag + ".json"), "--log", os.path.join(a.work, tag + ".log")]
@@ -118,7 +125,9 @@ def scan(a, root, mode, tag):
 def run(a):
     env = dict(os.environ, GIT_AUTHOR_NAME="controls", GIT_AUTHOR_EMAIL="controls@example.invalid",
                GIT_COMMITTER_NAME="controls", GIT_COMMITTER_EMAIL="controls@example.invalid")
-    shown = subprocess.run(["git", "-C", a.repo, "show", "HEAD:" + DOCUMENT], capture_output=True)
+    # The checks of the document and of the binary run before the work directory is created, so a failed check
+    # leaves no directory behind.
+    shown =subprocess.run(["git", "-C", a.repo, "show", "HEAD:" + DOCUMENT], capture_output=True)
     if shown.returncode != 0:
         raise Failed("the document is not in the repository")
     planned = fixtures(shown.stdout)
@@ -152,6 +161,7 @@ def main():
     p.add_argument("--config", default=".gitleaks.toml", help="the configuration under test")
     p.add_argument("--wrapper", default=".github/scripts/secret_scan.py", help="the scan wrapper")
     a = p.parse_args()
+    # Absolute now, while they still resolve against the working directory: each scan runs from a fixture's root.
     a.work, a.repo, a.config, a.wrapper = (os.path.abspath(x) for x in (a.work, a.repo, a.config, a.wrapper))
     try:
         return run(a)
