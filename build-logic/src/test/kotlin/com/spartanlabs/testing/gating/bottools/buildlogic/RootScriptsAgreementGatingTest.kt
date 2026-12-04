@@ -1,0 +1,141 @@
+package com.spartanlabs.testing.gating.bottools.buildlogic
+
+import BotToolsBuild
+import com.spartanlabs.testing.support.bottools.buildlogic.BuildLogicSource
+import com.spartanlabs.testing.support.bottools.buildlogic.ModuleSource
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
+import java.nio.file.Files
+import java.nio.file.Path
+
+/**
+ * Gating tests - the repository's scripts that must agree with each other and with build-logic do: the
+ * plugin versions the root settings request equal build-logic's marker dependencies, so the four lines that
+ * name the Kotlin version agree; the modules the settings include, the root aggregates and the folders hold
+ * are `BotToolsBuild.FEATURE_MODULES` and the umbrella; every module applies the published-library plugin;
+ * the version catalog holds the planned library versions; the experimental marker the build names exists;
+ * and the detekt configuration switches the swallowed-cancellation rule on.
+ *
+ * It reads the files themselves, with comments taken out, and starts no build.
+ */
+class RootScriptsAgreementGatingTest {
+
+    private val rootDir: Path = Path.of(checkNotNull(System.getProperty(ModuleSource.ROOT_PROPERTY)) { "${ModuleSource.ROOT_PROPERTY} is not set" })
+    private val buildLogicDir: Path =
+        Path.of(checkNotNull(System.getProperty(BuildLogicSource.SOURCE_PROPERTY)) { "${BuildLogicSource.SOURCE_PROPERTY} is not set" })
+
+    private val settings: String = uncommented(ModuleSource.rootFile("settings.gradle.kts").getOrThrow())
+    private val rootScript: String = uncommented(ModuleSource.rootFile("build.gradle.kts").getOrThrow())
+    private val buildLogicScript: String = uncommented(Files.readString(buildLogicDir.resolve("build.gradle.kts")))
+
+    private val modules: List<String> = BotToolsBuild.FEATURE_MODULES + BotToolsBuild.UMBRELLA
+
+    // The version the root settings request for the plugin id.
+    private fun rootVersion(id: String): String? =
+        Regex("""(?m)^\s*id\("${Regex.escape(id)}"\) version "([^"]+)"""").find(settings)?.groupValues?.get(1)
+
+    // The version of the plugin's marker dependency in build-logic's build script.
+    private fun markerVersion(id: String): String? =
+        Regex("""(?m)^\s*implementation\("${Regex.escape(id)}:${Regex.escape(id)}\.gradle\.plugin:([^"]+)"\)""")
+            .find(buildLogicScript)?.groupValues?.get(1)
+
+    @Test
+    fun `the root's plugin versions equal build-logic's markers`() {
+        listOf(KOTLIN_JVM, SERIALIZATION, DOKKA).forEach { id ->
+            val root = assertNotNull(rootVersion(id), "the root settings request no version of $id")
+            assertEquals(markerVersion(id), root, "the root and build-logic name different versions of $id")
+        }
+    }
+
+    @Test
+    fun `the Kotlin and serialization plugins are one version`() {
+        assertEquals(rootVersion(KOTLIN_JVM), rootVersion(SERIALIZATION))
+        assertEquals(markerVersion(KOTLIN_JVM), markerVersion(SERIALIZATION))
+    }
+
+    @Test
+    fun `the settings include the feature modules and the umbrella`() {
+        val included = Regex("""(?m)(?:^|;)\s*include\(([^)]*)\)""").findAll(settings)
+            .flatMap { statement -> Regex("""":?([\w-]+)"""").findAll(statement.groupValues[1]).map { it.groupValues[1] } }
+            .toList()
+
+        assertEquals(modules, included)
+        assertFalse("projectDir" in settings, "the settings move a project away from its folder")
+    }
+
+    @Test
+    fun `the root aggregates the feature modules`() {
+        val literal = assertNotNull(Regex("""(?m)^val featureModules = listOf\(([^)]*)\)""").find(rootScript), "no featureModules list")
+        val listed = Regex(""""([\w-]+)"""").findAll(literal.groupValues[1]).map { it.groupValues[1] }.toList()
+
+        assertEquals(BotToolsBuild.FEATURE_MODULES, listed)
+        assertTrue(
+            Regex("""featureModules\.forEach\s*\{\s*dokka\(project\(":\${'$'}it"\)\)\s*\}""").containsMatchIn(rootScript),
+            "the root does not aggregate featureModules with dokka(project(...))",
+        )
+    }
+
+    @Test
+    fun `each module's folder exists under its artifact id and its build file applies the published-library plugin`() {
+        modules.forEach { module ->
+            val buildFile = rootDir.resolve("$module/build.gradle.kts")
+            assertTrue(Files.isRegularFile(buildFile), "no $module/build.gradle.kts")
+            assertTrue(
+                Regex("""(?m)^\s*(?:plugins\s*\{\s*)?id\("bottools\.published-library"\)""")
+                    .containsMatchIn(uncommented(Files.readString(buildFile))),
+                "$module does not apply bottools.published-library",
+            )
+        }
+    }
+
+    @Test
+    fun `the version catalog holds the planned library versions`() {
+        val catalog = ModuleSource.rootFile("gradle/libs.versions.toml").getOrThrow()
+        val versions = catalog.substringAfter("[versions]").substringBefore("[").lines()
+            .mapNotNull { Regex("""^\s*([\w-]+)\s*=\s*"([^"]+)"""").find(it) }
+            .associate { it.groupValues[1] to it.groupValues[2] }
+
+        assertEquals(PLANNED_VERSIONS, versions)
+    }
+
+    @Test
+    fun `the experimental marker the build names exists in the core module and declares its package`() {
+        val packageName = BotToolsBuild.EXPERIMENTAL_MARKER.substringBeforeLast('.')
+        val simpleName = BotToolsBuild.EXPERIMENTAL_MARKER.substringAfterLast('.')
+        val source = rootDir.resolve("bottools-core/src/main/kotlin/${packageName.replace('.', '/')}/$simpleName.kt")
+
+        assertTrue(Files.isRegularFile(source), "no $source")
+        assertTrue(Regex("""(?m)^package ${Regex.escape(packageName)}$""").containsMatchIn(Files.readString(source).replace("\r", "")))
+    }
+
+    @Test
+    fun `the detekt configuration switches the swallowed-cancellation rule on`() {
+        val config = ModuleSource.rootFile("config/detekt/detekt.yml").getOrThrow().replace("\r", "")
+
+        assertTrue(
+            Regex("""(?m)^coroutines:\n\s+SuspendFunSwallowedCancellation:\n\s+active: true$""").containsMatchIn(config),
+            config,
+        )
+    }
+
+    private companion object {
+        const val KOTLIN_JVM: String = "org.jetbrains.kotlin.jvm"
+        const val SERIALIZATION: String = "org.jetbrains.kotlin.plugin.serialization"
+        const val DOKKA: String = "org.jetbrains.dokka"
+
+        // The library versions of the design, written out.
+        val PLANNED_VERSIONS: Map<String, String> = mapOf(
+            "jda" to "6.7.0",
+            "jda-ktx" to "0.15.0",
+            "kotlinx-coroutines" to "1.11.0",
+            "kotlinx-serialization" to "1.13.0",
+        )
+
+        // The text with every line comment taken out, so that a version or a name in a comment cannot satisfy a check.
+        fun uncommented(text: String): String =
+            Regex("""(?m)^((?:[^"/\r\n]|"(?:[^"\\\r\n]|\\.)*"|/(?!/))*+)//.*$""").replace(text) { it.groupValues[1] }
+    }
+}

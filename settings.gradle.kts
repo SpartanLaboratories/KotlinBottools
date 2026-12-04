@@ -16,5 +16,5 @@ plugins {
 rootProject.name = "KotlinBottools"
 
 include(
-    ":bottools-core", ":bottools-data-sqlite", ":bottools-http", ":bottools-stats", ":bottools-plugins",
+    ":bottools-core", ":bottools-data-sqlite", ":bottools-http", ":bottools-stats", ":bottools-plugins", ":bottools",
 )

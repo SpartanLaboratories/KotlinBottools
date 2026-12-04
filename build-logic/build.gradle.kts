@@ -72,17 +72,20 @@ fun Test.configureNestedBuilds() {
     timeout.set(Duration.ofMinutes(30))
 }
 
-// The gating tests compare the root scripts, the modules' build files, the version catalog and the
-// workflows with this build's own scripts, so the files they read are inputs of the tasks that run
-// them. A directory is declared as a fileTree (inputs.dir fails the task when the directory is
-// missing).
+// The gating tests compare the root scripts, the modules' build files, the version catalog, the
+// detekt configuration, the stability markers and the workflows with this build's own scripts and
+// convention plugins, so the files they read are inputs of the tasks that run them. A directory is
+// declared as a fileTree (inputs.dir fails the task when the directory is missing).
 fun Test.readsRootScripts() {
     systemProperty("bottools.buildlogic.dir", buildLogicDir)
     systemProperty("bottools.root.dir", repositoryRootDir)
     inputs.files(
         "settings.gradle.kts", "build.gradle.kts",
+        fileTree("src/main/kotlin") { include("*.gradle.kts") },
         "../settings.gradle.kts", "../build.gradle.kts", "../gradle/libs.versions.toml",
+        "../config/detekt/detekt.yml",
         fileTree("..") { include("bottools*/build.gradle.kts") },
+        fileTree("../bottools-core/src/main/kotlin/com/spartanlabs/bottools/annotation"),
         fileTree("../.github/workflows") { include("*.yml") },
     ).withPropertyName("rootScripts").withPathSensitivity(PathSensitivity.RELATIVE)
 }
