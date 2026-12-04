@@ -24,7 +24,8 @@ version = BotToolsBuild.VERSION
 //region publication
 mavenPublishing {
     publishToMavenCentral()
-    // Signing is skipped for a -SNAPSHOT version; releases are signed.
+    // With a signing key configured, every publication is signed, a -SNAPSHOT one included; with none, a -SNAPSHOT
+    // publication is unsigned.
     signAllPublications()
     coordinates(BotToolsBuild.GROUP, project.name, BotToolsBuild.VERSION)
     // The javadoc jar is the output of the Dokka task that also builds the project site's API reference.
