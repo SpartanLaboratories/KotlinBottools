@@ -1,0 +1,262 @@
+package com.spartanlabs.testing.integration.bottools.buildlogic
+
+import com.spartanlabs.testing.support.bottools.buildlogic.NestedBuild
+import com.spartanlabs.testing.support.bottools.buildlogic.ProjectWorkspace
+import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import org.gradle.testkit.runner.BuildResult
+import org.gradle.testkit.runner.TaskOutcome
+import org.junit.jupiter.api.AfterAll
+import org.junit.jupiter.api.BeforeAll
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.TestInstance
+
+/**
+ * Integration tests - TestKit checks that detekt's `SuspendFunSwallowedCancellation` rule, which
+ * `config/detekt/detekt.yml` switches on, runs in `check` through `bottools.kotlin-library`. The rule
+ * needs type resolution, which only the per-compilation tasks (`detektMain`, `detektTest`) have, so:
+ * - a `runCatching` around a suspend call fails `check` at `detektMain`, naming the rule, while the plain
+ *   `detekt` task, which has no classpath, passes on the same project;
+ * - a `runCatching` around a suspend function declared in another module of the build fails `check` at
+ *   that module's `detektMain`, so the analysis reads the other module's classes;
+ * - the rule's own compliant shape, which catches `CancellationException` first and rethrows it, passes
+ *   `check`;
+ * - the configuration file is required: without it detekt fails, naming the missing file;
+ * - with a configuration file that switches the rule off, `check` passes without the finding, so the
+ *   file's override is what switches the rule on.
+ *
+ * Every fixture compiles at the plugin's language version, 2.5, and uses no language feature that
+ * exists only from Kotlin 2.5. Every fixture project turns detekt's debug output on, and no detekt
+ * output holds the line detekt prints when its analysis met compiler errors, which would mean it could
+ * not read the standard library or a module's classes.
+ *
+ * Each project runs `apiDump` in a build of its own before `check`: `check` also runs `apiCheck`, which
+ * fails while a module has no dump, and Gradle stops at the first failing task. Every build runs with
+ * [NestedBuild.run], so that each test fails on its own assertion.
+ */
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+class DetektSuspendFunSwallowedCancellationIntegrationTest {
+
+    private val workspaces = mutableListOf<ProjectWorkspace>()
+
+    private lateinit var seededDump: BuildResult
+    private lateinit var seededCheck: BuildResult
+    private lateinit var seededPlainDetekt: BuildResult
+    private lateinit var crossModuleDump: BuildResult
+    private lateinit var crossModuleCheck: BuildResult
+    private lateinit var compliantDump: BuildResult
+    private lateinit var compliantCheck: BuildResult
+    private lateinit var noConfigCheck: BuildResult
+    private lateinit var ruleOffCheck: BuildResult
+
+    private fun workspace(label: String, sample: SampleProject): ProjectWorkspace =
+        ProjectWorkspace.create(label).getOrThrow().also { workspaces += it }.also { it.write(sample).getOrThrow() }
+
+    private fun SampleProject.appendedTo(relativePath: String, text: String): SampleProject =
+        withFile(relativePath, files.getValue(relativePath) + text)
+
+    @BeforeAll
+    fun runBuilds() {
+        val library = SampleProject.kotlinLibrary("sample").appendedTo("build.gradle.kts", COROUTINES_AND_DEBUG)
+        val seeded = library.withFile(FIXTURE_PATH, SEEDED_FIXTURE)
+
+        NestedBuild(workspace("dts", seeded)).also { build ->
+            seededDump = build.run("apiDump")
+            // Before check, which runs the plain task too and would leave it up to date.
+            seededPlainDetekt = build.run("detekt")
+            seededCheck = build.run("check")
+        }
+
+        val crossModule = SampleProject.kotlinLibraryModules("sample", "a", "b")
+            .appendedTo("a/build.gradle.kts", COROUTINES_AND_DEBUG)
+            .appendedTo("b/build.gradle.kts", DEPENDS_ON_A_AND_DEBUG)
+            .withFile("a/$REMOTE_PATH", REMOTE_FUNCTION)
+            .withFile("b/$CROSS_MODULE_FIXTURE_PATH", CROSS_MODULE_FIXTURE)
+        NestedBuild(workspace("dtx", crossModule)).also { build ->
+            crossModuleDump = build.run("apiDump")
+            crossModuleCheck = build.run("check")
+        }
+
+        NestedBuild(workspace("dtc", library.withFile(FIXTURE_PATH, COMPLIANT_FIXTURE))).also { build ->
+            compliantDump = build.run("apiDump")
+            compliantCheck = build.run("check")
+        }
+
+        NestedBuild(workspace("dtn", seeded.withoutFile(CONFIG_PATH))).also { build ->
+            build.run("apiDump")
+            noConfigCheck = build.run("check")
+        }
+
+        NestedBuild(workspace("dto", seeded.withFile(CONFIG_PATH, RULE_OFF_CONFIG))).also { build ->
+            build.run("apiDump")
+            ruleOffCheck = build.run("check")
+        }
+    }
+
+    @AfterAll
+    fun closeWorkspaces() {
+        workspaces.forEach { it.close() }
+    }
+
+    // A finding of the rule in a file: one output line naming both.
+    private fun BuildResult.reportsRuleIn(fileName: String): Boolean =
+        output.lineSequence().any { RULE in it && fileName in it }
+
+    @Test
+    fun `every fixture compiles`() {
+        assertEquals(TaskOutcome.SUCCESS, seededDump.task(":compileKotlin")?.outcome, seededDump.output)
+        assertEquals(TaskOutcome.SUCCESS, crossModuleDump.task(":a:compileKotlin")?.outcome, crossModuleDump.output)
+        assertEquals(TaskOutcome.SUCCESS, crossModuleDump.task(":b:compileKotlin")?.outcome, crossModuleDump.output)
+        assertEquals(TaskOutcome.SUCCESS, compliantDump.task(":compileKotlin")?.outcome, compliantDump.output)
+    }
+
+    @Test
+    fun `runCatching around a suspend call fails check at detektMain, naming the rule`() {
+        assertEquals(TaskOutcome.FAILED, seededCheck.task(":detektMain")?.outcome, seededCheck.output)
+        assertTrue(seededCheck.reportsRuleIn(FIXTURE_FILE), seededCheck.output)
+    }
+
+    @Test
+    fun `the plain detekt task, which resolves no types, passes on the same project`() {
+        assertEquals(TaskOutcome.SUCCESS, seededPlainDetekt.task(":detekt")?.outcome, seededPlainDetekt.output)
+        assertFalse(seededPlainDetekt.reportsRuleIn(FIXTURE_FILE), seededPlainDetekt.output)
+    }
+
+    @Test
+    fun `runCatching around a suspend function of another module fails check at that module's detektMain`() {
+        assertEquals(TaskOutcome.FAILED, crossModuleCheck.task(":b:detektMain")?.outcome, crossModuleCheck.output)
+        assertTrue(crossModuleCheck.reportsRuleIn(CROSS_MODULE_FIXTURE_FILE), crossModuleCheck.output)
+    }
+
+    @Test
+    fun `the rule's compliant shape passes check`() {
+        assertEquals(TaskOutcome.SUCCESS, compliantCheck.task(":check")?.outcome, compliantCheck.output)
+        assertEquals(TaskOutcome.SUCCESS, compliantCheck.task(":detektMain")?.outcome, compliantCheck.output)
+        assertFalse(compliantCheck.reportsRuleIn(FIXTURE_FILE), compliantCheck.output)
+    }
+
+    @Test
+    fun `without the configuration file detekt fails, naming the missing file`() {
+        assertEquals(TaskOutcome.FAILED, noConfigCheck.task(":detektMain")?.outcome, noConfigCheck.output)
+        assertTrue(
+            noConfigCheck.output.lineSequence().any { "detekt.yml" in it && MISSING_CONFIG_MESSAGE in it },
+            noConfigCheck.output,
+        )
+        assertFalse(noConfigCheck.reportsRuleIn(FIXTURE_FILE), noConfigCheck.output)
+    }
+
+    @Test
+    fun `with the rule switched off in the configuration file, check passes without the finding`() {
+        assertEquals(TaskOutcome.SUCCESS, ruleOffCheck.task(":check")?.outcome, ruleOffCheck.output)
+        assertEquals(TaskOutcome.SUCCESS, ruleOffCheck.task(":detektMain")?.outcome, ruleOffCheck.output)
+        assertFalse(ruleOffCheck.reportsRuleIn(FIXTURE_FILE), ruleOffCheck.output)
+    }
+
+    @Test
+    fun `no detekt analysis meets compiler errors`() {
+        listOf(seededCheck, seededPlainDetekt, crossModuleCheck, compliantCheck, ruleOffCheck).forEach { result ->
+            assertFalse(COMPILER_ERRORS_LINE in result.output, result.output)
+        }
+    }
+
+    private companion object {
+        const val RULE: String = "SuspendFunSwallowedCancellation"
+
+        // The line detekt prints when its analysis met compiler errors; the count before it varies.
+        const val COMPILER_ERRORS_LINE: String = "compiler errors found during analysis"
+
+        // detekt's message when the path the plugin passes to --config does not exist.
+        const val MISSING_CONFIG_MESSAGE: String = "passed to --config does not exist"
+
+        const val CONFIG_PATH: String = "config/detekt/detekt.yml"
+
+        // The repository's configuration with its one override turned back to detekt's default.
+        //language=yaml
+        val RULE_OFF_CONFIG: String = """
+            coroutines:
+              SuspendFunSwallowedCancellation:
+                active: false
+            """.trimIndent() + "\n"
+
+        const val FIXTURE_FILE: String = "Pause.kt"
+        const val FIXTURE_PATH: String = "src/main/kotlin/sample/$FIXTURE_FILE"
+        const val REMOTE_PATH: String = "src/main/kotlin/sample/a/Remote.kt"
+        const val CROSS_MODULE_FIXTURE_FILE: String = "FetchOrFailure.kt"
+        const val CROSS_MODULE_FIXTURE_PATH: String = "src/main/kotlin/sample/b/$CROSS_MODULE_FIXTURE_FILE"
+
+        // The fixtures' one library, at the plan's version, and detekt's debug output.
+        //language=kotlin
+        val COROUTINES_AND_DEBUG: String = "\n" + """
+            dependencies {
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
+            }
+
+            detekt {
+                debug = true
+            }
+            """.trimIndent() + "\n"
+
+        //language=kotlin
+        val DEPENDS_ON_A_AND_DEBUG: String = "\n" + """
+            dependencies {
+                implementation(project(":a"))
+            }
+
+            detekt {
+                debug = true
+            }
+            """.trimIndent() + "\n"
+
+        //language=kotlin
+        val SEEDED_FIXTURE: String = """
+            package sample
+
+            import kotlinx.coroutines.delay
+
+            internal suspend fun pause(): Result<Unit> = runCatching { delay(1) }
+            """.trimIndent() + "\n"
+
+        // The rule's own compliant shape: CancellationException caught first and rethrown at once.
+        //language=kotlin
+        val COMPLIANT_FIXTURE: String = """
+            package sample
+
+            import kotlinx.coroutines.delay
+            import kotlin.coroutines.cancellation.CancellationException
+
+            internal suspend fun pause(): Result<Unit> =
+                try {
+                    delay(1)
+                    Result.success(Unit)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: IllegalStateException) {
+                    Result.failure(e)
+                }
+            """.trimIndent() + "\n"
+
+        //language=kotlin
+        val REMOTE_FUNCTION: String = """
+            package sample.a
+
+            import kotlinx.coroutines.delay
+
+            /** Waits for the remote side and returns its answer. */
+            public suspend fun fetch(): Int {
+                delay(1)
+                return 1
+            }
+            """.trimIndent() + "\n"
+
+        //language=kotlin
+        val CROSS_MODULE_FIXTURE: String = """
+            package sample.b
+
+            import sample.a.fetch
+
+            internal suspend fun fetchOrFailure(): Result<Int> = runCatching { fetch() }
+            """.trimIndent() + "\n"
+    }
+}

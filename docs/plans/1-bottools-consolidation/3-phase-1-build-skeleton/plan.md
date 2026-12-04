@@ -9,18 +9,25 @@
     standard"* (its documents: [`29-dokka-and-project-site/plan.md`](29-dokka-and-project-site/plan.md));
   - [#33](https://github.com/SpartanLaboratories/KotlinBottools/issues/33), *"Library ships a logging backend: logback-classic is
     an implementation dependency"* (its documents: [`33-logging-backend/plan.md`](33-logging-backend/plan.md)).
+  The landing also closes [#57](https://github.com/SpartanLaboratories/KotlinBottools/issues/57), *"Set a Java floor apart from the toolchain"*, which the plan's
+  [Java floor](#the-toolchain-and-java-floor) meets.
 - **Architecture:** [`../architecture.md`](../architecture.md), unit `build-skeleton` (§14, unit 1), with §1.1, §1.4, §3, §4, §5,
   §6, §9, §10.6, §10.7, §12, §15 and §16. Roadmap: [`../roadmap.md`](../roadmap.md), "Phase 1 — Build skeleton".
-- **Branch:** `feat/issue-3-build-skeleton`, cut from `main` before this plan was written. This document is committed in the
-  same commit as the first stage it describes (S1), so `git log --follow` binds the two.
-- **What this plans:** the six-artifact Gradle build in place of the single-module 7.x build, the `build-logic` convention
-  plugins and their checks, the gates (explicit API, Dokka, the ABI check, detekt, the Java floor, the logging-backend check,
-  the release-metadata check), the three workflows, the project site, the repository files, the move of the 7.x sources to an
-  unbuilt `legacy/` folder, and the repository settings that follow the landing.
+- **Branch:** `feat/issue-3-build-skeleton`, cut from `main`. This document is committed in the same commit as S3, the first
+  stage whose work is not yet committed, so `git log --follow` binds the two (stages S1 and S2 are built and committed; see
+  [Version control](#version-control)).
+- **What this plans:** the six-artifact Gradle build in place of the single-module 7.x build, on Kotlin 2.5 at language and API
+  version 2.5, the `build-logic` convention plugins and their checks, the gates (explicit API, Dokka, the ABI check, detekt, the
+  Java floor, the logging-backend check, the release-metadata check), the three workflows, the project site, the repository files,
+  the move of the 7.x sources to an unbuilt `legacy/` folder, and the repository settings that follow the landing.
 - **Status:** planning only.
 - **Version:** `1.0.0-SNAPSHOT`. Nothing is released and nothing is published.
-- **Research:** [`research/README.md`](research/README.md) and the five findings files beside it. Each fact below that rests on
-  the outside world cites its finding.
+- **Research:** [`research/README.md`](research/README.md) and the eight findings files beside it: the five on
+  [detekt](research/detekt-on-the-toolchain.md), [the documentation, ABI and publishing gates](research/documentation-abi-and-publishing-gates.md),
+  [the umbrella's strict pins](research/umbrella-strict-pins.md), [the logging-backend check](research/logging-backend-check.md) and
+  [the workflows and settings](research/github-workflows-and-settings.md), and the three on Kotlin 2.5:
+  [the toolchain](research/kotlin-2-5-toolchain.md), [the consumers](research/kotlin-2-5-consumers.md) and
+  [the library set](research/kotlin-2-5-library-set.md). Each fact below that rests on the outside world cites its finding.
 
 ---
 
@@ -32,12 +39,15 @@
    JVM only, not multiplatform.
 2. **`build-logic`**, an included build, with the convention plugins `bottools.kotlin-library` and `bottools.published-library`.
    The second sets `group` and `version`, so Gradle's composite substitution matches `group:name`.
-3. **Toolchain.** A JDK 21 toolchain, the Kotlin Gradle plugin 2.2.21, Gradle 9.7.1, the foojay resolver 1.0.0. A **Java floor of
-   21**, set apart from the toolchain: one constant sets the Kotlin `jvmTarget` and `-Xjdk-release`, the floor is published as the
+3. **Toolchain.** A JDK 21 toolchain; **Kotlin 2.5**: the Kotlin Gradle plugin and the serialization compiler plugin at `2.5.0-RC`,
+   moving to `2.5.0` when it is released and in any case before the first release, with the language version and the API version
+   both set to 2.5 explicitly in `bottools.kotlin-library`; Gradle 9.7.1; the foojay resolver 1.0.0. A **Java floor of 21**, set
+   apart from the toolchain: one constant sets the Kotlin `jvmTarget` and `-Xjdk-release`, the floor is published as the
    `org.gradle.jvm.version` attribute of the variants, and a `verifyJavaFloor` task guards it in `check`.
-4. **Gates.** Every module compiles with `explicitApi()`. Dokka 2 in V2 mode with `reportUndocumented` and `failOnWarning` on every
-   Dokka configuration (root and modules) and one aggregated publication at the root. The binary-compatibility validator in
-   `check`, with `com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi` in `nonPublicMarkers`. detekt with
+4. **Gates.** Every module compiles with `explicitApi()`. Dokka 2.3.0 in V2 mode with `reportUndocumented` and `failOnWarning` on
+   every Dokka configuration (root and modules), every Dokka source set at language and API version "2.5", and one aggregated
+   publication at the root. The binary-compatibility validator in `check`, with
+   `com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi` in `nonPublicMarkers`. detekt with
    `SuspendFunSwallowedCancellation` on. `./gradlew build` passes on CI from a clean clone and covers compiling with
    `explicitApi()`, Dokka with no undocumented public declaration, the ABI check, detekt and the test tasks.
 5. **Test sets.** One task per test set over the packages `com.spartanlabs.testing.<set>.bottools.*`: `gatingTest`,
@@ -47,13 +57,14 @@
    `@ExperimentalBotToolsApi` (`@RequiresOptIn(level = ERROR)`, binary retention).
 7. **The umbrella** with its jar guards, its `strictly` pins on the five modules in its published Gradle Module Metadata, and
    `verifyReleasableMetadata` asserting them before any publish.
-8. **The walking skeleton's compile-level checks**, committed and run on every build: jda-ktx 0.14.2 against JDA 6.7.0,
-   kotlinx-serialization-json 1.9.0 with the compiler plugin at the Kotlin version, the validator on Gradle 9.7.1, and a publish to
-   Maven Local. A module with no public API yet gets no placeholder declaration: `bottools-core` holds the two markers, and the
-   other four feature modules and the umbrella hold no main source.
-9. **Workflows.** `ci.yml` (shares no name with the secret-scan workflow), `pages.yml` (the organisation's Dokka and project-site
-   standard) and `release.yml` (verify only; `contents: read`; a pushed version tag in either form, the lettered bug-fix forms
-   included; creates nothing).
+8. **The walking skeleton's compile-level checks**, committed and run on every build: jda-ktx 0.15.0 against JDA 6.7.0,
+   kotlinx-serialization-json 1.13.0 with the compiler plugin at the Kotlin version, the validator on Gradle 9.7.1 and a publish to
+   Maven Local; and, run once in S8, a consumer compile on Kotlin 2.4 against what was published. A module with no public API yet
+   gets no placeholder declaration: `bottools-core` holds the two markers, and the other four feature modules and the umbrella hold no
+   main source.
+9. **Workflows.** `ci.yml` (shares no name with the secret-scan workflow), `pages.yml` (named `GitHub Pages`; the organisation's
+   Dokka and project-site standard) and `release.yml` (verify only; `contents: read`; a pushed version tag in either form, the
+   lettered bug-fix forms included; creates nothing).
 10. **Repository files.** `CONTRIBUTING.md`, `CHANGELOG.md` (extended under `## [Unreleased]`, its header gaining the versioning
     statement), `LICENSE` (Apache-2.0, "Copyright 2026 Spartan Laboratories"), and a README stub in place of the 7.x description.
 11. **The project site.** A hand-written `website/` landing page; the Spartan Laboratories logo in `docs/brand/` and the Dokka
@@ -76,21 +87,26 @@
     `/` on the root-only names is deliberate; the loose "counts by rule id only" wording in `CHANGELOG.md` and the workflow's
     header; a `__pycache__/` pattern in `.gitignore`. None changes what a scan does. The hygiene procedure's checks run again for a
     change to those files.
-16. **Issue text.** After the landing, the plan-folder line of #3's body (`1-<slug>`) reads `3-phase-1-build-skeleton`.
+16. **Issue text.** After the landing, the plan-folder line of #3's body (`1-<slug>`) reads `3-phase-1-build-skeleton`, and its three
+    list lines that name the Kotlin Gradle plugin, jda-ktx and kotlinx-serialization carry the versions of this plan; the line
+    of #1's body that names the Kotlin version carries Kotlin 2.5 at language and API version 2.5 ([P4 and P5](#the-repository-settings)).
 17. **Nothing is released.** The landing moves no further version and publishes nothing. Changelog entries go under
-    `## [Unreleased]`.
+    `## [Unreleased]`. Nothing in the build stops a release cut while the Kotlin pin is the release candidate: moving the pin to
+    `2.5.0` before the first release is a step of `CONTRIBUTING.md`'s publishing section, checked by hand.
+18. **What a consumer needs.** The README stub states it: Kotlin **2.4.0 or newer** to compile, and `kotlin-stdlib` 2.5 at compile
+    and run time (2.5.0-RC while the build is on the release candidate, 2.5.0 after the move). S8's consumer-side build compiles
+    against the artifacts published to a scratch Maven Local with the Kotlin JVM plugin 2.4.21, which proves the floor.
 
 ---
 
 ## Current state
 
-**Baseline.** `feat/issue-3-build-skeleton` descends from `main` at the merge of PR #53 and holds only the unit's research
-documents and boards under `docs/plans/`. The Phase 0 history rewrite has landed: the repository is public, `main` has the
-secret-scan workflow, and no ruleset, branch protection or GitHub Pages site exists
+**Baseline.** `feat/issue-3-build-skeleton` descends from `main` at the merge of PR #53. The Phase 0 history rewrite has landed: the
+repository is public, `main` has the secret-scan workflow, and no ruleset, branch protection or GitHub Pages site exists
 ([hygiene consequences §6](../2-phase-0-history-rewrite/24-repository-hygiene/consequences.md#6-follow-ups),
 [publication consequences §6](../2-phase-0-history-rewrite/25-kotlinbottools-publish/consequences.md#6-follow-ups)).
 
-**What the change replaces and moves** (surveyed in the working tree):
+**What the change replaces and moves** (surveyed at that baseline; the table is the state before S1):
 
 | Path | Today | What happens |
 |---|---|---|
@@ -104,22 +120,45 @@ secret-scan workflow, and no ruleset, branch protection or GitHub Pages site exi
 | `.gitignore`, the three CI files | the Phase 0 versions | comment-only edits and one added pattern ([the CI files' follow-ups](#the-ci-files-follow-ups)) |
 | `.gitleaks.toml` | Phase 0's | **unchanged**: its path rules are anchored at the root (`^(logs\|services)/`) or match file names that `legacy/` does not hold (`key.txt`, `BotData.xml`, `guildData/*.xml`, `WebParseKeys.xml`, `keys.txt`, `key.pem`), so the 46 moved files hit none of them |
 
-Neither `LICENSE`, `CONTRIBUTING.md`, `build-logic/`, `.github/workflows/ci.yml`, `pages.yml`, `release.yml`, `website/`,
-`docs/brand/` nor `docs/dokka/` exists. The organisation's `.gitignore` entries that matter here are already present (`.gradle/`,
-`.kotlin/`, `build/`, the wrapper jar exception); none ignores a path this plan adds (`build-logic/`, `api/*.api`,
-`config/detekt/detekt.yml`, `docs/brand/*.png`, `legacy/`, `website/`).
+Neither `LICENSE`, `CONTRIBUTING.md`, `.github/workflows/ci.yml`, `pages.yml`, `release.yml`, `website/`, `docs/brand/` nor
+`docs/dokka/` exists at the baseline, and `build-logic/` holds only what [the work already built](#what-is-built) lists. The
+organisation's `.gitignore` entries that matter here are already present (`.gradle/`, `.kotlin/`, `build/`, the wrapper jar
+exception); none ignores a path this plan adds (`build-logic/`, `api/*.api`, `config/detekt/detekt.yml`, `docs/brand/*.png`,
+`legacy/`, `website/`).
 
-**Verified outside-world facts the plan rests on** (all re-opened at their sources on 2026-11-18; see
+<a id="what-is-built"></a>
+**What is built** (read in the working tree and the branch's history):
+
+- **S1, the Gradle wrapper**, is built and committed: the wrapper is Gradle 9.7.1.
+- **S2, the `legacy/` folder**, is built and committed: the 46 tracked files of `src/` stand under `legacy/src/` as pure renames.
+- **S3, `build-logic` foundation.** The step `build-files` is written: `build-logic/settings.gradle.kts` and
+  `build-logic/build.gradle.kts`. The build file carries the plugin markers (Kotlin and the serialization compiler plugin at
+  `2.2.21`, Dokka at `2.2.0`, which [the move to Kotlin 2.5](#the-move-to-kotlin-25-and-the-work-already-built) changes), the
+  `testImplementation(kotlin("test-junit5"))` line, and the two recorded deviations of
+  [`final-implementation.md`](final-implementation.md) as the design: `readsRootScripts()` declares `build-logic`'s own two scripts
+  besides the five root inputs, and the step `constants` writes `BotToolsBuild.kt` without the three `registerVerify…` functions,
+  each added with its task in the step that writes the task (`floor`, `logging`, `metadata`). The step `constants` is in progress:
+  its two test files are written (`BotToolsBuildDeterministicTest.kt`, `BotToolsBuildComponentTest.kt`) and `BotToolsBuild.kt`
+  stands in the working tree without those three functions; the step ends when its check passes. No other `build-logic` file
+  exists.
+
+No other file of the build is written. The rewrites of the parent documents ([S14](#s14--the-parent-documents)) stand in the
+working tree beside this plan.
+
+**Verified outside-world facts the plan rests on** (the findings on Kotlin 2.5, detekt, the gates, the umbrella and logging were
+re-opened at their sources on 2026-11-23, those on the workflows and settings on 2026-11-18; see
 [the verification results](research/README.md#verification-results)):
 
 | Fact | Source |
 |---|---|
-| `SuspendFunSwallowedCancellation` needs type resolution; the plugin joins only the classpath-less `detekt` task to `check`; detekt 1.23.8 reads Kotlin metadata only up to 2.1.0, so `kotlin.runCatching` of Kotlin 2.2 is unresolvable; `dev.detekt` 2.0.0-alpha.6 is the newest 2.x, runs on JDK 17+, accepts language versions 2.0 to 2.5 and is run on Kotlin 2.2.21 by public builds | [detekt findings F1–F7](research/detekt-on-the-toolchain.md#3-findings) |
-| The umbrella's strict pin is an `api` dependency constraint by coordinates beside `api(project(...))`; Gradle publishes it in `dependencyConstraints[]` of `apiElements` and `runtimeElements` with `strictly`, the edge in `dependencies[]` stays `requires`; a composite substitutes it; the POM shows no `strictly` | [umbrella findings F1–F7](research/umbrella-strict-pins.md#3-findings) |
-| Kotlin Gradle plugin 2.2.21 is the newest 2.2.x; Dokka 2.3.0 has an open regression (issue 4620) under `failOnWarning`, so Dokka 2.2.0; vanniktech 0.37.0; validator 0.18.2; Dokka's V2 mode, the root needing the Kotlin plugin with `apply false`, the zero-byte dump, Gradle 9's failure of `test` on test sources with no discovered test | [gates findings F1–F7](research/documentation-abi-and-publishing-gates.md#3-findings) |
+| The Kotlin Gradle plugin 2.5.0-RC enforces only a minimum Gradle, 8.14, and checks no maximum; its tests run Gradle 8.14.5 to 9.8.1 with 9.7.0 named, and on Gradle 9.6 and newer it loads its `gradle96` variant; no Gradle release embeds Kotlin 2.5 (9.8 embeds 2.4.10, 9.9 embeds 2.4.21); `-Xjdk-release` is present and not deprecated; language and API version 2.5 are the release candidate's default; the plugin markers and compiler artifacts resolve from Maven Central and the Gradle Plugin Portal; Kotlin 2.5.0 is planned for December 2026 on an approximate schedule | [toolchain findings F1–F8](research/kotlin-2-5-toolchain.md#3-findings) |
+| A class compiled at language version 2.5 carries Kotlin metadata 2.5.0 and a compiler reads metadata up to its own minor version plus one, so Kotlin 2.4 reads it and Kotlin 2.3 does not; at `v2.5.0-RC` the compiler is not a pre-release (`IS_PRE_RELEASE = false`) and language version 2.5 is stable; each published module asks for `kotlin-stdlib` at the plugin's version, and API version 2.5 needs it at run time; context parameters are stable from Kotlin 2.4.0 except context arguments and callable references | [consumer findings F1–F9](research/kotlin-2-5-consumers.md#3-findings) |
+| `SuspendFunSwallowedCancellation` needs type resolution; the plugin joins only the classpath-less `detekt` task to `check`; detekt 1.23.8 reads Kotlin metadata only up to 2.1.0; `dev.detekt` 2.0.0-alpha.6 is the newest release, embeds Kotlin 2.4.10, which accepts language version 2.5 as experimental and reads metadata up to 2.5.0, and runs on JDK 17+; a public Kotlin 2.5.0-RC build running its type-resolving task passes while printing "There were 9 compiler errors found during analysis"; a language feature that exists only from Kotlin 2.5 is unknown to its compiler; its move to Kotlin 2.5.0 is open ([#9786](https://github.com/detekt/detekt/issues/9786), draft [#9888](https://github.com/detekt/detekt/pull/9888)) | [detekt findings F1–F17](research/detekt-on-the-toolchain.md#3-findings) |
+| The umbrella's strict pin is an `api` dependency constraint by coordinates beside `api(project(...))`; Gradle publishes it in `dependencyConstraints[]` of `apiElements` and `runtimeElements` with `strictly`, the edge in `dependencies[]` stays `requires`; a composite substitutes it; the POM shows no `strictly`; every published module carries a plain `requires 2.5.0-RC` edge to `kotlin-stdlib` while the plugin is the release candidate, and Gradle's ordering cannot tell `2.5.0-RC` from a lettered `1.0.0a` | [umbrella findings F1–F7, F10–F13](research/umbrella-strict-pins.md#3-findings) |
+| Dokka analyses with the compiler it embeds and ignores the project's language version: 2.2.0 embeds 2.3.20-dev-7064, falls back to language 2.3 and reads metadata only up to 2.4.0, so the 2.5.0-RC standard library is unreadable to it; 2.3.0 embeds 2.5.0-dev-3229; Dokka 2.3.0 has regression 4620 under `failOnWarning`, fixed on Dokka's `master` by pull request 4628 (merged 2026-11-20) and in no release; vanniktech 0.37.0 (its test matrix runs the 2.5.0-RC plugin); the validator 0.18.2 resolves `kotlin-metadata-jvm` at the project's Kotlin plugin version and reads leniently, and the plugin's own ABI validation is still experimental at 2.5.0-RC; Dokka's V2 mode, the root needing the Kotlin plugin with `apply false`, the zero-byte dump, Gradle 9's failure of `test` on test sources with no discovered test | [gates findings F1–F11](research/documentation-abi-and-publishing-gates.md#3-findings) |
 | A check run is named by its job; a skipped workflow leaves its required checks pending; a run started on demand never satisfies one; the bodies of the ruleset, the merge settings and the GitHub Pages site; the six action commits; `upload-pages-artifact` drops dot files; the lettered tag globs | [GitHub findings F1–F15](research/github-workflows-and-settings.md#3-findings) |
-| kotlin-logging-jvm 8.0.7 depends on `kotlin-stdlib` 2.1.21 only and brings no slf4j-api; the slf4j provider and binding files separate a backend from an API or a bridge; `log4j-core`, `logback-core`, `reload4j` and `tinylog-impl` need a coordinate list | [logging findings F1–F6](research/logging-backend-check.md#3-findings) |
-| JDA 6.7.0 pairs with jda-ktx 0.14.2 (metadata 2.3.0, readable by a 2.2.x compiler; coroutines 1.10.2); kotlinx-serialization-json 1.9.0 is built for Kotlin 2.2 | [earlier findings](../research/jda-and-coroutine-bridge.md), [HTTP stack findings](../research/http-client-stack.md) |
+| kotlin-logging-jvm 8.0.7 depends on `kotlin-stdlib` 2.1.21 only (a lower bound) and brings no slf4j-api; its class files are Java 8 with Kotlin metadata 2.0.0, which the Kotlin 2.5 compiler reads; the slf4j provider and binding files separate a backend from an API or a bridge; `log4j-core`, `logback-core`, `reload4j` and `tinylog-impl` need a coordinate list | [logging findings F1–F6](research/logging-backend-check.md#3-findings) |
+| JDA 6.7.0 is still JDA's newest release; jda-ktx 0.15.0, its only release after 0.14.2, is built against JDA 6.5.0 (a plain requirement, which resolves to 6.7.0), needs kotlinx-coroutines 1.11.0 and `kotlin-stdlib` 2.4.0, and holds `RestAction.await()`, `JDABuilder.injectKTX()` and `CoroutineEventManager`; kotlinx-coroutines 1.11.0 (built on Kotlin 2.2.20) is its newest stable release, and WebTools' 1.10.2 is a plain requirement that resolves to it; kotlinx-serialization-json 1.13.0 (built on Kotlin 2.4.10) is its newest release, and 1.12.0 is skipped as its own notes advise; all are JVM 1.8 class files, and the highest `kotlin-stdlib` any asks for is 2.4.10 | [library-set findings F1–F8](research/kotlin-2-5-library-set.md#3-findings) |
 | vanniktech skips signing for a `-SNAPSHOT` version | [earlier findings](../research/unreleased-build-consumption.md) |
 
 **The worked examples.** WebTools at commit `d68ec81e82828911f373bc4940da34580786aaee`
@@ -145,8 +184,15 @@ and never clones them. Where this plan says "adapted from", it means: take the f
 
 | Assumption | If false |
 |---|---|
-| Every dependency of `bottools-core` on its runtime classpath (JDA 6.7.0 and its transitives, jda-ktx 0.14.2, coroutines 1.10.2, kotlin-stdlib up to 2.3.10 through jda-ktx) has class files of Java 21 or lower, so `verifyJavaFloor` passes. Only JDA's and jda-ktx's published metadata were read, not their class files | the floor check names the jar; the floor stays 21 and the dependency pairing is revisited in this unit (a different jda-ktx pairing, or an in-house bridge as the architecture's first assumption provides) |
-| Dokka 2.2.0, the validator 0.18.2, vanniktech 0.37.0 and detekt 2.0.0-alpha.6 run on Gradle 9.7.1 with the configuration cache on, as the reproduction builds showed; vanniktech names no Gradle above 9.6.0 and Dokka states no maximum | the plugin that reports the problem is fixed in `build-logic` (a different patch release, a workaround the plugin documents); the cache stays on and is not switched off to hide it |
+| Every dependency of `bottools-core` on its runtime classpath (JDA 6.7.0 and its transitives, jda-ktx 0.15.0, kotlinx-coroutines 1.11.0, `kotlin-stdlib` 2.5.0-RC) has class files of Java 21 or lower, so `verifyJavaFloor` passes. The JVM 1.8 target of jda-ktx, kotlinx-coroutines and kotlinx-serialization is read from their published metadata and build files, not from their class files; coroutines and serialization publish no `org.gradle.jvm.version`, so `verifyJavaFloor` reads their class files | the floor check names the jar; the floor stays 21 and the dependency pairing is revisited in this unit (a different jda-ktx pairing, or an in-house bridge as the architecture's first assumption provides) |
+| The Kotlin Gradle plugin 2.5.0-RC, Dokka 2.3.0, the validator 0.18.2, vanniktech 0.37.0 and detekt 2.0.0-alpha.6 run on Gradle 9.7.1 with the configuration cache on. The plugin's tests name Gradle 9.7.0, not 9.7.1, and the reproduction builds ran on the 2.2.x plugin; vanniktech names no Gradle above 9.6.0 and Dokka states no maximum. No build of this exact set has run | the plugin that reports the problem is fixed in `build-logic` (a workaround the plugin documents); the cache stays on and is not switched off to hide it; the wrapper moves only if the Kotlin plugin's documented range excludes 9.7.1 |
+| `kotlin-dsl` with the 2.5.0-RC plugin on `build-logic`'s `implementation` classpath prints no "Unsupported Kotlin plugin version" warning and compiles (inferred from Gradle's check, which compares the Kotlin plugin Gradle itself applies; untested) | the warning is informational and is recorded in S8; a compile failure would mean a class of the plugin carries metadata above 2.5.0, and the first compile of the convention plugins in S4 shows it |
+| The root's `plugins { id("org.jetbrains.kotlin.jvm") apply false }` request shares one Kotlin plugin with the subprojects, so Kotlin 2.5's "Kotlin plugin loaded in multiple projects" error does not fire (untested) | the clean-clone build of S8 shows the error; the layout is fixed; `kotlin.pluginLoadedInMultipleProjects.ignore=true` in `gradle.properties` is a fallback only |
+| Dokka 2.3.0, embedding compiler 2.5.0-dev-3229, reads the `kotlin-stdlib` 2.5.0-RC classes and source at language version 2.5 under `failOnWarning` and reports no warning the Kotlin version causes (unobserved; no public build combines them) | the first Dokka run of S4's TestKit tests or S8 fails naming the warning; it is fixed in `bottools.published-library` by the documented suppression of that one warning, never by switching `failOnWarning` off, and the run records it |
+| The binary-compatibility validator 0.18.2 reads classes whose Kotlin metadata is 2.5.0 (its source resolves `kotlin-metadata-jvm` at the project's Kotlin plugin version and reads leniently; no public build on 2.5.0-RC runs it) | `apiCheck` fails in S4's `ApiValidationIntegrationTest` or in S6; the fallback is the plugin's own ABI validation, `kotlin { abiValidation() }` under `@OptIn(ExperimentalAbiValidation::class)`, with the same `api/<module>.api` location, which replaces the validator in `bottools.kotlin-library` |
+| The `kotlin-stdlib` 2.5.0-RC classes carry no pre-release flag (read from the compiler's source; the jar was not opened), and Kotlin 2.4 reads them | the consumer compile on Kotlin 2.4.21 in S8 fails with the pre-release error; the consumer statement then names the lowest Kotlin that compiles, and the README, the CHANGELOG and the parent documents follow |
+| The Kotlin 2.4.0 floor holds as the compiler's rule says (a compiler reads metadata up to its own minor plus one; Kotlin calls reading one ahead preferred, not guaranteed); the consumer compile on 2.4.21 proves it for the newest release of that line, which reads metadata exactly as 2.4.0 does | the consumer compile fails with the incompatible-metadata error; the stated floor rises to the lowest Kotlin that compiles |
+| The serialization compiler plugin at 2.5.0-RC pairs with the kotlinx-serialization-json 1.13.0 runtime (the usual pairing, not one documented as supported), and jda-ktx 0.15.0, built against JDA 6.5.0, links against JDA 6.7.0 (JDA's diff between the two removes no public source file) | the two linkage tests fail in S6; the pairing is revisited in this unit (the options the findings give), or the bridge is replaced by the in-house one the architecture provides |
 | Dokka's aggregate lays modules out as `build/dokka/html/<module>/index.html` | `verifyDocsAggregate` and the umbrella's javadoc guard read the tree Dokka really writes; the implementer reads it in S8 and changes the one path function in `build-logic` (the guard has one place for it) |
 | The type `BotToolsBuild` of the included `build-logic` is visible to a module build script that applies one of its plugins (WebTools' `webtools-http/build.gradle.kts` reads `WebToolsBuild.JAVA_FLOOR` the same way) | the umbrella's module list moves into a `bottools.umbrella` convention plugin of `build-logic`; no module's published shape changes |
 | `./gradlew -p build-logic <task>` runs the included build's own test tasks with the root wrapper | the job runs `./gradlew :build-logic:<task>` as MyGameTools' CI does; the check names and the ruleset do not change |
@@ -178,6 +224,12 @@ Also not here:
 - The full README rewrite (at `1.0.0`), the deletion of `legacy/` (Phase 17, #16), MagicBot's repository (MagicBot#2).
 - A baseline file for detekt, a Dependabot configuration, `sha_pinning_required` on the repository, and a required review count.
 - Any change to `.gitleaks.toml`, the scan wrapper's behaviour, the allowlist table or the controls' fixtures.
+- A guard against a release cut while the Kotlin pin is the release candidate: `verifyReleasableMetadata` refuses `-SNAPSHOT` only
+  and classifies no pre-release token. The pin's move to `2.5.0` is a hand check in `CONTRIBUTING.md`.
+- A rule, check or test that bars a language feature that exists only from Kotlin 2.5 in library code, and any experimental
+  compiler flag. The TestKit fixtures that prove detekt use no such feature; they bar nothing.
+- MagicBot's own build on Kotlin 2.4.0 or newer (MagicBot's work), and the move of the Dokka and detekt pins to the releases that
+  fix the limits named in [Sequencing and follow-ups](#sequencing-and-follow-ups).
 
 ---
 
@@ -206,8 +258,8 @@ website/  docs/brand/  docs/dokka/styles/   the site and its theme
 
 | Plugin | Applies | Sets |
 |---|---|---|
-| `bottools.kotlin-library` | Kotlin JVM, `java-library`, the validator, `dev.detekt` | toolchain, Java floor flags, `explicitApi()`, the validator's `nonPublicMarkers`, detekt and its wiring into `check`, JUnit 5 and logback test dependencies, the seven test-set tasks |
-| `bottools.published-library` | `bottools.kotlin-library`, Dokka, vanniktech | `group` and `version`, Maven Central publishing (signed releases), POM, the Dokka theme and gates, the javadoc and sources jars, and `verifyJavaFloor`, `verifyNoLoggingBackend`, `verifyReleasableMetadata` |
+| `bottools.kotlin-library` | Kotlin JVM, `java-library`, the validator, `dev.detekt` | toolchain, language and API version 2.5, Java floor flags, `explicitApi()`, the validator's `nonPublicMarkers`, detekt and its wiring into `check`, JUnit 5 and logback test dependencies, the seven test-set tasks |
+| `bottools.published-library` | `bottools.kotlin-library`, Dokka, vanniktech | `group` and `version`, Maven Central publishing (signed releases), POM, the Dokka theme and gates (every Dokka source set at language and API version "2.5"), the javadoc and sources jars, and `verifyJavaFloor`, `verifyNoLoggingBackend`, `verifyReleasableMetadata` |
 
 Every feature module's build file applies `bottools.published-library` and adds its dependencies, its POM name and description,
 and nothing else. The umbrella applies it too.
@@ -229,12 +281,31 @@ No module sets a version. `CONTRIBUTING.md` says so.
 
 **Version homes.** Kotlin, the serialization compiler plugin and Dokka are each stated twice: as marker dependencies in
 `build-logic/build.gradle.kts` and in the root `settings.gradle.kts` `pluginManagement.plugins`. A gating test asserts the pairs
-agree, so the root and the convention plugins load one plugin version.
+agree, so the root and the convention plugins load one plugin version, and that the Kotlin and serialization versions equal each
+other. The Kotlin version is therefore named in four lines: the `org.jetbrains.kotlin.jvm` and
+`org.jetbrains.kotlin.plugin.serialization` markers of `build-logic/build.gradle.kts`, and the two `id(...) version` lines of the root
+`pluginManagement`. `BotToolsBuild` names no Kotlin version. The move from `2.5.0-RC` to `2.5.0` changes those four strings and
+nothing else.
 
-**Dependency versions.** `gradle/libs.versions.toml` holds `jda` 6.7.0, `jda-ktx` 0.14.2, `kotlinx-coroutines` 1.10.2 and
-`kotlinx-serialization` 1.9.0 as library aliases for module scripts. Versions the convention plugins use (logback 1.6.7, the
-`junit-bom` 5.11.4) are constants in `BotToolsBuild`, because a precompiled script plugin of an included build cannot read the root
-catalog. Every third-party pin is a plain `require`; nothing the library does not control is `strictly`.
+**Dependency versions.** `gradle/libs.versions.toml` holds `jda` 6.7.0, `jda-ktx` 0.15.0, `kotlinx-coroutines` 1.11.0 and
+`kotlinx-serialization` 1.13.0 as library aliases for module scripts (`kotlinx-coroutines-test`, declared by the first test that needs
+it, takes the coroutines version). Versions the convention plugins use (logback 1.6.7, the `junit-bom` 5.11.4) are constants in
+`BotToolsBuild`, because a precompiled script plugin of an included build cannot read the root catalog. Every third-party pin is a
+plain `require`; nothing the library does not control is `strictly`. The set resolves as the findings give it: jda-ktx's plain
+JDA 6.5.0 requirement resolves to 6.7.0; its coroutines 1.11.0 requirement is the one in the catalog, and WebTools' plain 1.10.2
+(a later unit) resolves to 1.11.0; the highest `kotlin-stdlib` any of the four asks for is 2.4.10, below the plugin's 2.5.0-RC,
+which resolution takes ([library-set findings F3, F7](research/kotlin-2-5-library-set.md#3-findings)).
+
+**`build-logic` under `kotlin-dsl`.** Gradle 9.7.1 compiles `build-logic`'s precompiled script plugins with the Kotlin it embeds,
+2.4.0, at language and API version 2.2, and that compiler reads metadata up to 2.5.0. The 2.5.0-RC plugin sits on `build-logic`'s
+`implementation` classpath; Gradle's "Unsupported Kotlin plugin version" warning compares the Kotlin plugin Gradle itself applies
+with the version it embeds, so it is not expected here, and the first run records whether it appears
+([toolchain findings F3](research/kotlin-2-5-toolchain.md#3-findings)). `build-logic`'s own tests use `kotlin.test`'s assertions
+running on JUnit 5: its build file declares `testImplementation(kotlin("test-junit5"))` beside the JUnit BOM and
+`junit-jupiter`. The `kotlin.test` version follows the Kotlin plugin that `kotlin-dsl` applies to the build, so on Gradle 9.7.1 it
+resolves to `kotlin-test-junit5` 2.4.0 with `kotlin-test` 2.4.0, while JUnit stays 5.11.4 under the BOM. Assertions are
+`kotlin.test`'s (`assertEquals`, `assertTrue`, `assertFalse`, `assertSame`, `assertFailsWith<T>`); `@Test` stays
+`org.junit.jupiter.api.Test`; every `build-logic` test is written the same way.
 
 **Failure design (the build's own code).** Pure scans return `Result<…>` for expected failures: an unreadable or malformed input
 file, or a jar that cannot be opened. A scan that finds the build in violation returns a success carrying violations, not a
@@ -252,30 +323,86 @@ Library modules log nothing in this unit.
 
 - `bottools.kotlin-library` sets `kotlin { jvmToolchain(21) }` (`BotToolsBuild.JDK_TOOLCHAIN`). `settings.gradle.kts` applies
   `org.gradle.toolchains.foojay-resolver-convention` 1.0.0, which Gradle 9 needs.
+- **Kotlin 2.5.** The Kotlin Gradle plugin and the serialization compiler plugin are `2.5.0-RC` and move to `2.5.0` when it is
+  released and in any case before the first release (planned for December 2026 on Kotlin's approximate schedule). The Gradle
+  wrapper stays 9.7.1: the plugin enforces a minimum of 8.14, checks no maximum and tests 8.14.5 to 9.8.1 with 9.7.0 named, and no
+  Gradle release embeds Kotlin 2.5, so a newer wrapper would neither close the gap between Gradle's Kotlin and the build's nor add a
+  capability ([toolchain findings F1, F2](research/kotlin-2-5-toolchain.md#3-findings)). `bottools.kotlin-library` sets
+  `compilerOptions { languageVersion.set(KotlinVersion.KOTLIN_2_5); apiVersion.set(KotlinVersion.KOTLIN_2_5) }`
+  (`org.jetbrains.kotlin.gradle.dsl.KotlinVersion`). 2.5 is the release candidate's default; setting it keeps the build at 2.5 when a
+  later compiler changes its default. Where the version is named, and what the move to 2.5.0 changes, is in
+  [Version homes](#the-multi-module-build-and-convention-plugins): four strings.
 - **One constant, `BotToolsBuild.JAVA_FLOOR = 21`,** sets the Kotlin `jvmTarget`, `-Xjdk-release=21` (it fails unless `jvmTarget`
   is the same, because the Kotlin plugin always passes `-jvm-target`) and the Java `sourceCompatibility`/`targetCompatibility`,
   which write `org.gradle.jvm.version` on the `apiElements` and `runtimeElements` variants. Both constants are 21 and are separate
-  on purpose: the floor can stay at 21 when the toolchain moves up. `-Xjdk-release` is an experimental flag, so `verifyJavaFloor`
-  is the backstop.
+  on purpose: the floor can stay at 21 when the toolchain moves up. `-Xjdk-release` is an experimental flag, still accepted and not
+  deprecated in 2.5.0-RC (the plugin has no typed property in its place, so it stays a free compiler argument), so `verifyJavaFloor`
+  is the backstop. `JvmTarget.fromTarget("21")`, `explicitApi()` and the `compilerOptions` DSL are unchanged by 2.5.
+- **Three changes of Kotlin 2.5 reach the build; none blocks it** ([toolchain findings F6](research/kotlin-2-5-toolchain.md#3-findings)):
+  - the unused return value checker is on by default at language version 2.5, in its checking mode: it prints warnings, and the build
+    does not turn warnings into errors, so nothing fails;
+  - a Kotlin plugin loaded by more than one class loader in one build is an error, where it was a warning. The root's
+    `plugins { … apply false }` request shares one plugin with the subprojects; the clean-clone build of S8 and the convention
+    plugins' TestKit builds prove that layout, and `kotlin.pluginLoadedInMultipleProjects.ignore=true` is a fallback only;
+  - the compiler's JDK 17 minimum is an error; the JDK 21 toolchain and a JDK 21 daemon meet it.
+- **What a consumer needs.** A consumer compiles with **Kotlin 2.4.0 or newer** and gets **`kotlin-stdlib` 2.5** at compile and run
+  time ([consumer findings F1 to F7](research/kotlin-2-5-consumers.md#3-findings)):
+  - a class compiled at language version 2.5 carries Kotlin metadata 2.5.0, and a compiler reads metadata up to its own minor
+    version plus one, so Kotlin 2.4 reads it and Kotlin 2.3 and older fail with "compiled with an incompatible version of Kotlin".
+    Kotlin's guidance for libraries is "any compiler version from the previous language version onwards"; Kotlin calls the
+    one-ahead reading preferred, not guaranteed;
+  - each published module asks for `kotlin-stdlib` at the plugin's version, 2.5.0-RC while the pin is the release candidate and 2.5.0 after the move, and Gradle puts the
+    highest requested version on a consumer's compile and runtime classpaths; API version 2.5 needs a standard library of at least
+    2.5 at run time, so a consumer on Kotlin 2.4 has its standard library raised to 2.5;
+  - nothing is marked pre-release: at `v2.5.0-RC` the compiler is not a pre-release (`IS_PRE_RELEASE = false`) and language version
+    2.5 is stable, so Kotlin 2.4 and 2.5.0 load the classes. Kotlin promises no compatibility between a pre-release build and the
+    release, so what the release candidate built is rebuilt on 2.5.0, never reused. The build enables no experimental language
+    feature that would set the pre-release flag;
+  - a composite build reads the same classes as a published artifact, so the same floor and standard library apply;
+  - MagicBot must build on Kotlin 2.4.0 or newer (MagicBot's own work).
+
+  S8's consumer-side build proves the floor with the Kotlin JVM plugin **2.4.21**, the newest of the 2.4 line, which reads metadata
+  exactly as 2.4.0 does. The README stub states the floor.
+- **Language features and public signatures.** Library code may use language features that exist only from Kotlin 2.5 (name-based
+  destructuring, `(val x, val y)`, is one); no rule, check or test bars them. The parent design's rule against context parameters
+  stays for public signatures: context arguments and callable references to such functions are still experimental in 2.5.0-RC, and
+  adding one to a published function later changes its signature; internal code may use their stable form.
 - **`verifyJavaFloor`** (adapted from WebTools'): fails when a class of the module's jar, or of any jar on its runtime classpath,
   has a class-file major above 65 (`META-INF/versions/` ignored), or a library variant of the module's metadata declares an
   `org.gradle.jvm.version` other than 21. Two differences from WebTools': a module whose `src/main/kotlin` holds no file has
   zero classes legitimately, so the "no class to verify" failure applies only when the module's `src/main/kotlin` tree is non-empty
   (the tree is a task input, read at execution); "no library variant in the metadata" still fails everywhere.
-  It writes `build/reports/java-floor/verifyJavaFloor.txt` on success only.
+  It writes `build/reports/java-floor/verifyJavaFloor.txt` on success only. kotlinx-coroutines and kotlinx-serialization publish no
+  `org.gradle.jvm.version` (their class files are JVM 1.8, by their builds), so the class-file scan of the runtime classpath, not
+  the metadata, is what guards them.
 
 ### The documentation, ABI and static-analysis gates
 
 **Explicit API.** `kotlin { explicitApi() }` in `bottools.kotlin-library`: a public declaration without a visibility modifier or an
 explicit return type fails `compileKotlin`. Tests are not subject to it.
 
-**Dokka** (`bottools.published-library` for each module; the root for the aggregate):
+**Dokka** (`bottools.published-library` for each module; the root for the aggregate). The pin is **2.3.0**: Dokka analyses with the
+compiler it embeds and ignores the project's language version. 2.2.0 embeds 2.3.20-dev-7064, falls back to language 2.3 and reads
+metadata only up to 2.4.0, so the 2.5.0-RC standard library on its analysis classpath is unreadable to it; 2.3.0 embeds
+2.5.0-dev-3229, whose default language version is 2.5 and which reads metadata 2.5.0
+([gates findings F1, F2](research/documentation-abi-and-publishing-gates.md#3-findings)).
 - `org.jetbrains.dokka.experimental.gradle.pluginMode=V2Enabled` and `…pluginMode.noWarn=true` in `gradle.properties`.
 - Per module, in `dokka { }`: the theme (`customStyleSheets` = `docs/dokka/styles/dokka-styles.css`, `customAssets` =
   `docs/brand/spartan-laboratories-logo.png`, `footerMessage` = `&copy; 2026 Spartan Laboratories`, all resolved from
   `isolated.rootProject.projectDirectory`), `dokkaPublications.configureEach { failOnWarning.set(true) }`,
-  `dokkaSourceSets.configureEach { reportUndocumented.set(true); sourceLink { … } }` with `remoteUrl` pointing at
-  `https://github.com/SpartanLaboratories/KotlinBottools/blob/main/<module>/src/<set>/kotlin`.
+  `dokkaSourceSets.configureEach { languageVersion.set("2.5"); apiVersion.set("2.5"); reportUndocumented.set(true); sourceLink { … } }`
+  with `remoteUrl` pointing at `https://github.com/SpartanLaboratories/KotlinBottools/blob/main/<module>/src/<set>/kotlin`. Every
+  Dokka source set sets `languageVersion` and `apiVersion` to `"2.5"`, so a later Dokka that embeds a newer compiler still
+  analyses at the build's version.
+- **Regression 4620 (the shape a later unit avoids).** Dokka 2.3.0 has regression 4620 under `failOnWarning`: it fires on a
+  documented class in one module that inherits, from a class in another module, a private member whose type comes from that other
+  module's `implementation` dependency (for example a class-level kotlin-logging logger). It is fixed on Dokka's `master` (pull
+  request 4628, merged 2026-11-20) and in no release. Nothing in this unit can trigger it: only `bottools-core` has source, two
+  annotations. **Until the Dokka pin moves to the first release that carries pull request 4628, a later unit does not write that
+  shape:** no documented class inherits, from a class in another module, a private member whose type comes from that module's
+  `implementation` dependency, such as a class-level logger in a `bottools-core` class that another module's documented class
+  extends. A top-level `private val logger` is not that shape. `CONTRIBUTING.md` states the rule
+  ([gates findings F3](research/documentation-abi-and-publishing-gates.md#3-findings)).
 - `tasks.named("check") { dependsOn("dokkaGeneratePublicationHtml") }` in `bottools.published-library` and on the root, so an
   undocumented public declaration fails `./gradlew build` (Dokka registers no `check` dependency of its own).
 - **Root.** `base` (so `check` and `build` exist), `id("org.jetbrains.kotlin.jvm") apply false` (without it every module renders
@@ -298,8 +425,19 @@ Declarations marked `@ExperimentalBotToolsApi` leave the dump; the marker class 
 declaration added to a zero-byte module fails `apiCheck` until `apiDump` is run and its diff reviewed: that is the intended review
 point, and CONTRIBUTING says so.
 
+The validator resolves `kotlin-metadata-jvm` at the project's Kotlin plugin version and reads class files leniently, and
+`nonPublicMarkers` reads annotations from the class file, apart from Kotlin metadata; no public build on 2.5.0-RC runs it. It is
+proved by the build's own `apiCheck` on `bottools-core`'s markers, in S6, and by the TestKit `ApiValidationIntegrationTest` on
+generated modules. The fallback if `apiCheck` cannot read 2.5.0 metadata is the Kotlin Gradle plugin's own ABI validation,
+`kotlin { abiValidation() }` under `@OptIn(ExperimentalAbiValidation::class)`, with the same `api/<module>.api` location; it is
+still experimental at 2.5.0-RC, and its dump text differs slightly from the validator's
+([gates findings F9](research/documentation-abi-and-publishing-gates.md#3-findings)).
+
 **detekt** (research: [detekt findings](research/detekt-on-the-toolchain.md)). `dev.detekt` pinned at exactly `2.0.0-alpha.6` as a
-marker dependency of `build-logic` only, applied in `bottools.kotlin-library`:
+marker dependency of `build-logic` only, applied in `bottools.kotlin-library`. It embeds Kotlin 2.4.10, which accepts language
+version 2.5 as experimental and reads metadata up to 2.5.0, and the release candidate marks nothing it compiles as pre-release, so
+the rule resolves `kotlin-stdlib` 2.5.0-RC and the modules' own classes. The plugin copies the compile task's language and API
+version into each `detekt<Compilation>` task, so the language version is set once, in `bottools.kotlin-library`:
 - `detekt { buildUponDefaultConfig = true; config.setFrom(<root>/config/detekt/detekt.yml) }`, `parallel` left off, no baseline.
 - `config/detekt/detekt.yml` holds only `coroutines: SuspendFunSwallowedCancellation: active: true`. Without
   `buildUponDefaultConfig`, a config file would replace the defaults.
@@ -310,7 +448,24 @@ marker dependency of `build-logic` only, applied in `bottools.kotlin-library`:
 - A module with no main source finishes `detektMain` as `NO-SOURCE`.
 - The pin touches no published artifact (the plugin is a build-logic dependency and adds only resolvable, non-consumable
   configurations); a bump can break only `check`, and goes with the seeded-violation test passing. It is the only release whose
-  type-resolved analysis reads Kotlin 2.2 classes: 1.23.8 reads Kotlin metadata only up to 2.1.0 and would be blind to the rule here.
+  type-resolved analysis reads this build's classes: 1.23.8 reads Kotlin metadata only up to 2.1.0 and would be blind to the rule
+  here. `main-SNAPSHOT` is on Kotlin 2.4.10 as well, floats and needs a snapshot repository; the command-line tool duplicates wiring
+  the plugin already derives and the plain task cannot run the rule.
+- **Accepted consequence: language features that exist only from Kotlin 2.5.** Library code may use them. detekt's compiler is
+  Kotlin 2.4.10, one minor below the build's, so in a file that uses such a feature (name-based destructuring, `(val x, val y)`, is
+  one) its type-resolved analysis loses accuracy. What it looks like: the line "There were N compiler errors found during
+  analysis. This affects accuracy of reporting." in the detekt task's output, the rules running on with reduced accuracy in that
+  file, and **no build failure**. No rule, check or test bars such features, and no experimental compiler flag is enabled. The pin
+  moves to the first detekt release built on Kotlin 2.5.0
+  ([#9786](https://github.com/detekt/detekt/issues/9786), draft [#9888](https://github.com/detekt/detekt/pull/9888)); a lower
+  language version on the detekt tasks gains nothing, because detekt reads libraries at its own compiler's stable version
+  regardless and the 2.5 features would then be off in the sources too.
+- **The TestKit proof.** The convention plugin's tests compile their fixtures at language version 2.5 against `kotlin-stdlib`
+  2.5.0-RC, with no language feature that exists only from Kotlin 2.5 (they prove that detekt reads the standard library and the
+  modules' classes; they bar nothing in library code): a seeded `runCatching { delay(1) }` fails `check` while the plain `detekt`
+  task passes; a second fixture whose `runCatching` wraps a suspend function declared in another module of the generated build
+  fails `check` too; and, with `detekt { debug = true }` in the test project, the fixtures' detekt output holds no "compiler
+  errors found during analysis" line ([Test plan](#test-plan)).
 - The 2.x rule also flags a `catch` of `CancellationException` or a supertype around a suspend call unless the clause rethrows
   `CancellationException` first or starts with `ensureActive()`; the first internal `suspendCatching` (in #4) is written in that
   shape.
@@ -350,14 +505,15 @@ reach an included build's own tests: they run in their own CI job ([the workflow
 
 ### The walking skeleton's checks
 
-Every one is committed and runs on every build, with no placeholder declaration in any main source:
+The first four are committed and run on every build, the fifth runs once in S8, all with no placeholder declaration in any main source:
 
 | Check | Where | How it runs |
 |---|---|---|
-| jda-ktx 0.14.2 against JDA 6.7.0 (and coroutines 1.10.2) | `bottools-core`'s integration tests, `JdaKtxLinkageTest` | compiles references to `RestAction.await()` and `JDABuilder.injectKTX()` and loads jda-ktx's event manager against JDA's `IEventManager`; part of `test` |
-| kotlinx-serialization-json 1.9.0 with the compiler plugin at the Kotlin version | `bottools-stats`'s integration tests, `SerializationLinkageTest`; the module applies `org.jetbrains.kotlin.plugin.serialization` and declares `implementation(libs.kotlinx.serialization.json)` as the architecture's table gives stats | a `@Serializable` probe encodes and decodes |
-| The validator on Gradle 9.7.1 | `apiCheck` of all six modules, in `check`; the TestKit `ApiValidationIntegrationTest` | every build |
+| jda-ktx 0.15.0 against JDA 6.7.0 (and kotlinx-coroutines 1.11.0) | `bottools-core`'s integration tests, `JdaKtxLinkageTest` | compiles references to `RestAction.await()` and `JDABuilder.injectKTX()` and loads jda-ktx's event manager against JDA's `IEventManager`; part of `test`. jda-ktx 0.15.0 is built against JDA 6.5.0, so this is a proof of linkage, not of behaviour |
+| kotlinx-serialization-json 1.13.0 with the compiler plugin at the Kotlin version | `bottools-stats`'s integration tests, `SerializationLinkageTest`; the module applies `org.jetbrains.kotlin.plugin.serialization` and declares `implementation(libs.kotlinx.serialization.json)` as the architecture's table gives stats | a `@Serializable` probe encodes and decodes; the compiler plugin at 2.5.0-RC with the 1.13.0 runtime is the usual pairing, not one documented as supported, and the probe proves it |
+| The validator on Gradle 9.7.1 | `apiCheck` of all six modules, in `check`; the TestKit `ApiValidationIntegrationTest` | every build; the validator has no public run on 2.5.0-RC, so these are its proof there |
 | A publish to Maven Local | the `Build (gradlew build)` job runs `./gradlew publishToMavenLocal` after `build` and checks that six artifact folders hold their `.jar`, `-sources.jar`, `-javadoc.jar`, `.pom` and `.module`; the TestKit end-to-end test publishes a generated build the same way | every CI run |
+| A consumer compile on Kotlin 2.4 against what was published | S8's `consumer` step: a throwaway build with the Kotlin JVM plugin 2.4.21 against the scratch Maven Local | once per S8 run, not on every CI run; it proves the floor the README states and that the published `.module` files carry `kotlin-stdlib` `requires 2.5.0-RC` |
 
 `mavenLocal()` is never among this build's `repositories`; a published snapshot can never be mistaken for a project edge
 (umbrella findings, pitfall 1).
@@ -367,15 +523,21 @@ Every one is committed and runs on every build, with no placeholder declaration 
 - **`CONTRIBUTING.md`** (new): follows the organisation's guide and adds what is specific here: coding rules (test packages
   `com.spartanlabs.testing.<set>.bottools.*`, the marker `@ExperimentalBotToolsApi`), module layout (the six artifacts, directories
   equal ids, package roots, the build-logic plugins), commit scopes, build and test commands, the `legacy/` folder, publishing
-  (by hand from the merged default branch, Central, the release process pushes the tag and creates the GitHub release), and
-  **versioning in three sentences**: the repository follows the organisation's standard; the version lives in
-  `BotToolsBuild.VERSION` in `build-logic/src/main/kotlin/BotToolsBuild.kt` and the build sets it on every module; the six
-  artifacts share it. Nothing on lettered versions or `strictly`.
+  (by hand from the merged default branch, Central, the release process pushes the tag and creates the GitHub release), with
+  **one step before a release, checked by hand**: the Kotlin version in `build-logic/build.gradle.kts` and in the root
+  `settings.gradle.kts` is a released Kotlin, 2.5.0 or later, and the published module metadata's `kotlin-stdlib` requirement carries
+  no pre-release qualifier (`verifyReleasableMetadata` refuses `-SNAPSHOT` only, so the build does not stop a release on the release
+  candidate); and **versioning in three sentences**: the repository follows the organisation's standard; the version lives in
+  `BotToolsBuild.VERSION` in `build-logic/src/main/kotlin/BotToolsBuild.kt` and the build sets it on every module; the six artifacts share it. Nothing on lettered versions or `strictly`. It also states the Kotlin rules a later unit
+  follows: the Kotlin version is named in four lines, kept equal by `RootScriptsAgreementGatingTest`; library code may use language
+  features of Kotlin 2.5, and in a file that uses one detekt's line "There were N compiler errors found during analysis" is
+  expected; no context parameters in a public signature; and the regression 4620 shape to avoid until the Dokka pin moves.
 - **`CHANGELOG.md`**: header gains the versioning statement; `[Unreleased]` gains this change's entries; two wordings of the
   hygiene entry are corrected.
 - **`LICENSE`**: the Apache-2.0 text as MyGameTools has it ("Copyright 2026 Spartan Laboratories").
-- **`README.md`**: a stub that names the project and its pre-release state, the six artifacts, the build commands, the site, the
-  licence, and says what `legacy/` is and that it goes in Phase 17.
+- **`README.md`**: a stub that names the project and its pre-release state, the six artifacts, what a consumer needs (Kotlin 2.4.0
+  or newer to compile, `kotlin-stdlib` 2.5 at compile and run time), the build commands, the site, the licence, and says what
+  `legacy/` is and that it goes in Phase 17.
 
 Full text of each is in [File-by-file changes](#file-by-file-changes).
 
@@ -395,7 +557,7 @@ Full text of each is in [File-by-file changes](#file-by-file-changes).
 ### The workflows
 
 Four workflow files stand after this change: the existing `secret-scan.yml` and the three new ones. Names never collide: `CI`,
-`Pages`, `Release` against `Secret scan`; jobs `Build (gradlew build)`, `API docs (Dokka)`, `build-logic (TestKit)`, `Build site`,
+`GitHub Pages`, `Release` against `Secret scan`; jobs `Build (gradlew build)`, `API docs (Dokka)`, `build-logic (TestKit)`, `Build site`,
 `Deploy to GitHub Pages`, `Verify tagged build` against `Secret scan (gitleaks)`; the concurrency groups `ci-…`, `pages` against
 `secret-scan-…`.
 
@@ -458,6 +620,18 @@ creates the GitHub release.
   module asked for by a plain request fails resolution, naming the strict constraint; a lower request is no conflict; the
   consumer's own `strictly` or `force` overrides the pin. This is the organisation's rule for a lettered bug fix (`1.0.0a` sorts
   below `1.0.0`) and is carried by its guide, not repeated here.
+- **The standard-library edge.** Every published module, the umbrella included, carries a plain `requires` edge to `kotlin-stdlib`
+  at the Kotlin plugin's version (a `compile`-scope dependency in the POM): `2.5.0-RC` while the pin is the release candidate,
+  `2.5.0` after the move. The plugin's standard-library handling and its JVM target class are byte-identical at `v2.2.0` and
+  `v2.5.0-RC`, so nothing the check reads changes, and vanniktech 0.37.0 publishes a JVM module through Gradle's `java` component
+  alone ([umbrella findings F10 to F13](research/umbrella-strict-pins.md#3-findings)). `kotlin-stdlib` 2.5.0-RC is published with
+  `org.gradle.status: release`, and Gradle's ordering cannot tell `2.5.0-RC` from a lettered `1.0.0a`: each sorts below its plain
+  version. `verifyReleasableMetadata` therefore refuses `-SNAPSHOT` only and classifies no pre-release token, so a version that is
+  not a snapshot passes it with `kotlin-stdlib` 2.5.0-RC in its metadata, and **nothing in the build stops a release cut while the
+  pin is the release candidate. No guard is added.** The pin's move to `2.5.0` before the first release is a step of
+  `CONTRIBUTING.md`'s publishing section, checked by hand: the Kotlin version named in `build-logic/build.gradle.kts` and in the
+  root `settings.gradle.kts` is a released Kotlin, 2.5.0 or later, and the published module metadata's `kotlin-stdlib`
+  requirement carries no pre-release qualifier. What the release candidate built is rebuilt on 2.5.0, never reused.
 - **`verifyReleasableMetadata`** (registered in `bottools.published-library` for all six projects, with an empty edge map; the
   umbrella script fills it with the five pins). Inputs: `moduleMetadata` (`tasks.withType<GenerateModuleMetadata>()`, which carries
   the task dependency and the file), `publishedVersion`, `strictEdges` (`MapProperty<String,String>`, `group:module` → version),
@@ -498,7 +672,9 @@ creates the GitHub release.
 - **No logging API is declared in this unit.** The first module that logs (`core-foundation`, #4) declares
   `io.github.oshai:kotlin-logging-jvm:8.0.7` and `org.slf4j:slf4j-api:2.0.19`, both `implementation`, neither `strictly`
   ([logging findings](research/logging-backend-check.md#2-bottom-line): kotlin-logging does not bring slf4j-api, so each logging
-  module declares it itself; 2.0.19 is the version JDA 6.7.0 and logback 1.6.7 already ask for).
+  module declares it itself; 2.0.19 is the version JDA 6.7.0 and logback 1.6.7 already ask for). kotlin-logging 8.0.7's class files
+  are Java 8 with Kotlin metadata 2.0.0, which the Kotlin 2.5 compiler reads at language and API version 2.5 and Java 21 runs; its
+  `kotlin-stdlib` 2.1.21 is a lower bound, and resolution takes the module's own `kotlin-stdlib` at the Kotlin plugin's version.
 - **`verifyNoLoggingBackend`** (registered in `bottools.published-library`, in `check`, per published module). It reads the
   resolved runtime classpath only. Inputs: `files` (`@Classpath`, the artifact files of `runtimeClasspath.incoming.artifacts`),
   `coordinates` (`MapProperty<String,String>`: file name → `group:module:version`, from
@@ -589,7 +765,8 @@ Every write is a request the run sends; the implementer runs none of them. Read-
 | P1 | before the landing merges | `POST /repos/SpartanLaboratories/KotlinBottools/pages` with `build_type=workflow` (`gh api -X POST … -f build_type=workflow`) | `GET …/pages`: `build_type` is `workflow`, `html_url` is `https://spartanlaboratories.github.io/KotlinBottools/`; `GET …/environments/github-pages`: the environment exists or the 404 is recorded; if it exists with custom branch policies and none is `main`, a second request `POST …/environments/github-pages/deployment-branch-policies` with `{"name":"main","type":"branch"}`, then `GET …/deployment-branch-policies` lists `main` |
 | P2 | after the landing | `PATCH /repos/SpartanLaboratories/KotlinBottools` with `allow_squash_merge=false`, `allow_rebase_merge=false`, `allow_merge_commit=true` (`-F`, so the values are JSON booleans) | `GET …` `--jq '{allow_squash_merge,allow_rebase_merge,allow_merge_commit}'` is `false`, `false`, `true` |
 | P3 | after the landing, once the four checks have each succeeded on `main`'s head | `POST …/rulesets` with the body below | `GET …/rulesets/<id>` and `GET …/rules/branches/main` list the four rules as below |
-| P4 | after the landing | edit #3's body: replace the token `1-<slug>` with `3-phase-1-build-skeleton`, nothing else (`gh issue edit 3 --body-file`) | `gh issue view 3 --json body` holds `docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/` and no `1-<slug>` |
+| P4 | after the landing | an issue-body edit of #3 with four exact replacements, nothing else changed ([the procedure](#p4-and-p5-the-issue-body-edits)) | `gh api …/issues/3 --jq .body` holds each new string exactly once and none of the four old strings |
+| P5 | after the landing | an issue-body edit of #1 with one exact replacement, nothing else changed ([the procedure](#p4-and-p5-the-issue-body-edits)) | `gh api …/issues/1 --jq .body` holds the new string exactly once and not the old one |
 
 P3's body:
 
@@ -630,10 +807,99 @@ contexts, each with `integration_id` 15368, and `strict_required_status_checks_p
 list, so the read is made with the token that created the ruleset). Rulesets are available on public repositories of a free-plan
 organisation (the organisation's plan is `free`).
 
-Consequences the settings carry: with no bypass actor and `non_fast_forward` on, the default branch cannot be renamed or
+<a id="p4-and-p5-the-issue-body-edits"></a>
+**P4 and P5, the issue-body edits.** Both run after the landing, after P3, and each is an issue-body edit request the run sends (`gh issue edit <n> --body-file`); the
+implementer runs none. The replacements are exact strings, each of which must occur **exactly once** in the body before the edit and
+not at all after it; the leading spaces of the list lines are part of the strings (four spaces before the `-` in #3's three list
+lines).
+
+| Issue | Old string | New string |
+|---|---|---|
+| #3 (P4) | `1-<slug>` | `3-phase-1-build-skeleton` |
+| #3 (P4) | `    - KGP 2.2.x on the Gradle 9.7.1 wrapper;` | `    - Kotlin 2.5 at language and API version 2.5 (the Kotlin Gradle plugin 2.5.0-RC, then 2.5.0) on the Gradle 9.7.1 wrapper, for consumers on Kotlin 2.4.0 or newer;` |
+| #3 (P4) | `    - jda-ktx 0.14.2 against JDA 6.7.0;` | `    - jda-ktx 0.15.0 against JDA 6.7.0;` |
+| #3 (P4) | `    - kotlinx-serialization 1.9.0;` | `    - kotlinx-serialization 1.13.0;` |
+| #1 (P5) | `JDK 21 toolchain; Kotlin 2.2.x;` | `JDK 21 toolchain; Kotlin 2.5 at language and API version 2.5;` |
+
+Nothing else in either body is quoted or changed. Inputs and steps, for `n` = 3 and then 1, in Git Bash (`$SCRATCH` is an empty
+scratch folder outside the repository):
+
+```bash
+n=3     # then 1
+gh api repos/SpartanLaboratories/KotlinBottools/issues/$n --jq .body > "$SCRATCH/body-$n.md"     # the output ends with one added newline
+python -I - "$n" "$SCRATCH/body-$n.md" "$SCRATCH/body-$n.new.md" <<'PY'
+import sys
+n, src, dst = sys.argv[1], sys.argv[2], sys.argv[3]
+PAIRS = {
+    "3": [
+        ("1-<slug>", "3-phase-1-build-skeleton"),
+        ("    - KGP 2.2.x on the Gradle 9.7.1 wrapper;",
+         "    - Kotlin 2.5 at language and API version 2.5 (the Kotlin Gradle plugin 2.5.0-RC, then 2.5.0) on the Gradle 9.7.1 wrapper, for consumers on Kotlin 2.4.0 or newer;"),
+        ("    - jda-ktx 0.14.2 against JDA 6.7.0;", "    - jda-ktx 0.15.0 against JDA 6.7.0;"),
+        ("    - kotlinx-serialization 1.9.0;", "    - kotlinx-serialization 1.13.0;"),
+    ],
+    "1": [
+        ("JDK 21 toolchain; Kotlin 2.2.x;", "JDK 21 toolchain; Kotlin 2.5 at language and API version 2.5;"),
+    ],
+}
+text = open(src, encoding="utf-8", newline="").read()
+if text.endswith("\n"):
+    text = text[:-1]                    # strip the newline `gh api --jq` added
+for old, new in PAIRS[n]:
+    if text.count(old) != 1:
+        sys.exit(f"STOP: {old!r} occurs {text.count(old)} times in the body, expected exactly 1")
+    if new in text:
+        sys.exit(f"STOP: {new!r} is already in the body")
+    text = text.replace(old, new)
+open(dst, "w", encoding="utf-8", newline="").write(text)
+print(f"wrote {dst}: {len(PAIRS[n])} replacement(s)")
+PY
+```
+
+The script fails, writes nothing and the edit is not sent unless every old string occurs exactly once; the run sends the issue-body
+edit with `$SCRATCH/body-$n.new.md`. *Read-back:* `gh api repos/SpartanLaboratories/KotlinBottools/issues/$n --jq .body` into
+`$SCRATCH/readback-$n.md`, and a second `python -I` run over the same `PAIRS` checks it: each new string occurs exactly once and no
+old string occurs.
+
+**Consequences the settings carry:** with no bypass actor and `non_fast_forward` on, the default branch cannot be renamed or
 rewritten until the ruleset is edited; a job rename needs the ruleset edited first; `strict` costs a CI re-run after every other
 merge. The `github-pages` environment limits deployment to `main`, so a manual `pages.yml` run from another ref is refused at the
 deploy job.
+
+### The move to Kotlin 2.5 and the work already built
+
+Stages S1 and S2 are built and committed, the step `build-files` of S3 is written, and the step `constants` is in progress
+([what is built](#what-is-built)). The build is on Kotlin 2.5, so some of that work and some of the stages below change. This table
+says, for each stage, whether Kotlin 2.5 changes it and what the change is.
+
+| Stage | State | Changed by Kotlin 2.5? | What |
+|---|---|---|---|
+| S1 | built, committed | no | The wrapper is Gradle 9.7.1, inside the Kotlin Gradle plugin 2.5.0-RC's range (minimum 8.14, no maximum; tests 8.14.5 to 9.8.1, 9.7.0 named). Nothing is regenerated. |
+| S2 | built, committed | no | The move of `src/` to `legacy/src/` names no Kotlin version. |
+| S3 | `build-files` written; `constants` in progress; the rest to do | `build-files` changes; the other steps do not | `build-files`: the three plugin markers of `build-logic/build.gradle.kts` change (below). `constants`: `BotToolsBuild` names no Kotlin version, so the move leaves it as it is. `floor`, `logging`, `metadata`, `umbrella-jars`, `support`: unchanged by the move (the metadata scan refuses `-SNAPSHOT` only, as planned). |
+| S4 | to do | yes | `bottools.kotlin-library` sets language and API version 2.5 and imports `KotlinVersion`; `bottools.published-library` sets every Dokka source set to "2.5"; the generated TestKit projects run the Kotlin Gradle plugin 2.5.0-RC through the composite, so every TestKit build is a 2.5.0-RC build; the detekt tests grow (a second fixture in another module, the "compiler errors" assertion), and two checks read the compile task's and the Dokka source sets' versions. |
+| S5 | to do | commands unchanged | The first run downloads the Kotlin Gradle plugin 2.5.0-RC, its compiler and Dokka 2.3.0. |
+| S6 | to do | yes | Root `settings.gradle.kts` `pluginManagement`: `org.jetbrains.kotlin.jvm` and `org.jetbrains.kotlin.plugin.serialization` at `2.5.0-RC`, `org.jetbrains.dokka` at `2.3.0`. `gradle/libs.versions.toml`: `jda-ktx` 0.15.0, `kotlinx-coroutines` 1.11.0, `kotlinx-serialization` 1.13.0. The integration tests' expected versions (`JdaKtxLinkageTest`: coroutines 1.11.0; `SerializationLinkageTest`: 1.13.0) and the agreement test's expected versions (the catalog's four, the plugin pairs) follow. |
+| S7 | to do | no | The umbrella's pins and guards read no Kotlin version; its published metadata carries the `kotlin-stdlib` edge S8 reads. |
+| S8 | to do | yes | The consumer step: the Kotlin JVM plugin 2.4.21 against the scratch Maven Local, and the expectations below; the clean-clone run records the three behaviours the findings leave unobserved. |
+| S9 | to do | no | The site names no Kotlin version. |
+| S10 | to do | no (wording only) | The deployment workflow is named `GitHub Pages`, and the comments of the workflow listings write "GitHub Pages". |
+| S11 | to do | yes | README consumer statement; `CONTRIBUTING.md`'s hand check before a release and its Kotlin rules; the CHANGELOG's versions. |
+| S12 | to do | no | The secret-scan files' comments and the ignore list. |
+| S13 | to do | no | Its scans cover the added documents as they cover every changed file. |
+| S14 | to do | yes | The parent documents are rewritten for Kotlin 2.5 and their landed versions are kept beside them ([S14](#s14--the-parent-documents)). |
+| S15 | to do | no | The landing reads `main`'s runs, the `GitHub Pages` run by that name. |
+| S16 | to do | yes | P4 gains three replacements, and P5 edits #1's body ([the settings](#the-repository-settings)). |
+
+**The files already written, and exactly what changes in each.**
+
+| File | Change |
+|---|---|
+| `build-logic/build.gradle.kts` | Line 11: `org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.21` becomes `…:2.5.0-RC`. Line 12: `org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin:2.2.21` becomes `…:2.5.0-RC`. Line 13: `org.jetbrains.dokka:org.jetbrains.dokka.gradle.plugin:2.2.0` becomes `…:2.3.0`. Nothing else: the `testImplementation(kotlin("test-junit5"))` line and its comment (lines 25 to 27) are already in. |
+| `build-logic/settings.gradle.kts` | No change. |
+| `build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/buildlogic/BotToolsBuildDeterministicTest.kt`, `build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/BotToolsBuildComponentTest.kt` | No change from the move. They are the tests of the step `constants`, and [the Test plan](#test-plan) is written to match them. |
+| `build-logic/src/main/kotlin/BotToolsBuild.kt` | No change from the move (the constants name no Kotlin version). |
+| `final-implementation.md` | No change. |
 
 ### The stages
 
@@ -650,15 +916,15 @@ The build is staged so that each stage is self-contained, ends on a check with a
 | S5 | build-logic tests | `build-logic`'s own test tasks pass | check | fast: The gating, component and deterministic tests; nested: The integration, end-to-end and non-functional tests |
 | S6 | Modules and root build | Five feature modules, the root aggregate, the markers and the walking skeleton's checks exist | work | settings: Root settings; root: Root build script; catalog-and-properties: Version catalog and properties; detekt-config: The detekt override; theme-assets: Logo and Dokka stylesheet; core: The markers and the JDA check; stats: The serialization check; empty-modules: The three modules with no source; dumps: The committed ABI dumps |
 | S7 | The umbrella | `bottools` re-exports the five modules with strict pins, guarded jars and a committed dump | work | build-script: The umbrella build file; settings-include: The sixth include; dump: The zero-byte dump; agreement-test: The root-scripts agreement test |
-| S8 | The real build | The whole build passes from a clean clone and its gates fail where they should | check | clean-clone: `./gradlew build` from a clean clone; publish: Publish to a scratch Maven Local; consumer: Resolve and compile against the published artifacts; mutations: Break each gate once and restore; configuration-cache: Reuse the configuration cache |
+| S8 | The real build | The whole build passes from a clean clone and its gates fail where they should | check | clean-clone: `./gradlew build` from a clean clone; publish: Publish to a scratch Maven Local; consumer: Resolve and compile against the published artifacts on Kotlin 2.4; mutations: Break each gate once and restore; configuration-cache: Reuse the configuration cache |
 | S9 | The project site | `website/` holds the landing page and its assets | work | website: The site files; check: Check the files and the links |
 | S10 | The workflows | `ci.yml`, `pages.yml` and `release.yml` exist, pinned, with fixed required-job names | work | ci: `ci.yml`; pages: `pages.yml`; release: `release.yml`; agreement-test: The workflows agreement test; local-checks: Parse and read the three files |
 | S11 | The repository files | `LICENSE`, `CONTRIBUTING.md`, the README stub and the changelog entries are in place | work | license: `LICENSE`; contributing: `CONTRIBUTING.md`; readme: `README.md`; changelog: `CHANGELOG.md` |
 | S12 | The CI files' follow-ups | The comments, docstrings and message text of the secret-scan files and the ignore list are corrected | work | scan-script: `secret_scan.py`; controls-script: `allowlist_controls.py`; workflow: `secret-scan.yml`; gitignore: `.gitignore` |
 | S13 | The secret-scan re-runs | The scans, the canary, the controls, the mutations, the wrapper's failure paths and the workflow's blocks pass on the change set | check | env: The scratch environment; clone: A scratch clone of the change set; scans: History and tree scans; canary: The canary; controls: The allowlist controls; mutations: The ten mutated configurations; negatives: The wrapper's failure paths; workflow-run: The workflow's run blocks; log-filter: The log filter |
-| S14 | The parent documents | The parent documents carry their dated callouts and the folded-in issues' documents sit beside this plan | check | architecture-callouts: Read the callouts on the architecture; consequences-callout: Read the callout on the parent consequences; folded-in-links: Read the two folded-in issues' documents |
+| S14 | The parent documents | The parent documents carry the Kotlin 2.5 design and their dated callouts, their landed versions are kept beside them, and the folded-in issues' documents sit beside this plan | check | architecture: Read the architecture's rewritten passages and callouts; roadmap: Read the roadmap's rewritten lines; consequences-callout: Read the notes on the parent consequences; superseded-copies: Read the two superseded copies; folded-in-links: Read the two folded-in issues' documents |
 | S15 | The landing | The branch is pushed, the GitHub Pages source is set, the pull request passes its checks and is merged, and `main`'s runs pass | check | push: Commit the change set and sync the branch; pages-source: P1; pull-request: Open the pull request with its merge condition; ci-reads: Read the four checks; merge: Merge with a merge commit; main-reads: Read `main`'s runs and the site |
-| S16 | Settings after the landing | The merge settings, the ruleset and #3's plan-folder line are applied and read back | work | merge-settings: P2; ruleset: P3; issue-text: P4; read-backs: Read every setting back |
+| S16 | Settings after the landing | The merge settings, the ruleset and the issue-body lines of #3 and #1 are applied and read back | work | merge-settings: P2; ruleset: P3; issue-text: P4; parent-issue-text: P5; read-backs: Read every setting back |
 
 #### S1 — Gradle wrapper
 
@@ -709,11 +975,11 @@ compile or fail, write the class, watch it pass. All commands run the included b
 
 | Step | Files (all under `build-logic/`) | Check |
 |---|---|---|
-| `build-files` | `settings.gradle.kts`, `build.gradle.kts` | `./gradlew -p build-logic help` ends `BUILD SUCCESSFUL`; `./gradlew -p build-logic tasks --all \| grep -c -E '^(gating\|component\|integration\|deterministic\|e2e\|nonfunctional)Test '` is `6` |
-| `constants` | `src/main/kotlin/BotToolsBuild.kt` | `./gradlew -p build-logic componentTest deterministicTest --tests '*BotToolsBuild*'` ends `BUILD SUCCESSFUL`, with one test per behaviour named in the Test plan for those two classes |
-| `floor` | `JavaFloorScan.kt`, `VerifyJavaFloor.kt` | `./gradlew -p build-logic componentTest --tests '*JavaFloor*'` passes |
-| `logging` | `LoggingBackendScan.kt`, `VerifyNoLoggingBackend.kt` | `… --tests '*LoggingBackend*'` passes |
-| `metadata` | `ReleasableMetadataScan.kt`, `VerifyReleasableMetadata.kt` | `… --tests '*ReleasableMetadata*'` passes |
+| `build-files` | `settings.gradle.kts`, `build.gradle.kts` | `./gradlew -p build-logic help` ends `BUILD SUCCESSFUL`, with the plugin markers resolved at `2.5.0-RC` (Kotlin, serialization) and `2.3.0` (Dokka); `./gradlew -p build-logic tasks --all \| grep -c -E '^(gating\|component\|integration\|deterministic\|e2e\|nonfunctional)Test '` is `6` |
+| `constants` | `src/main/kotlin/BotToolsBuild.kt` (without the three `registerVerify…` functions) | `./gradlew -p build-logic componentTest deterministicTest --tests '*BotToolsBuild*'` ends `BUILD SUCCESSFUL`, with one test per behaviour named in the Test plan for those two classes (eight component tests, six deterministic tests) |
+| `floor` | `JavaFloorScan.kt`, `VerifyJavaFloor.kt`, and `BotToolsBuild.registerVerifyJavaFloor` with its component test | `./gradlew -p build-logic componentTest --tests '*JavaFloor*'` passes |
+| `logging` | `LoggingBackendScan.kt`, `VerifyNoLoggingBackend.kt`, and `BotToolsBuild.registerVerifyNoLoggingBackend` with its component test | `… --tests '*LoggingBackend*'` passes |
+| `metadata` | `ReleasableMetadataScan.kt`, `VerifyReleasableMetadata.kt`, and `BotToolsBuild.registerVerifyReleasableMetadata` with its component test | `… --tests '*ReleasableMetadata*'` passes |
 | `umbrella-jars` | `UmbrellaJarScan.kt`, `VerifyUmbrellaSourcesJar.kt`, `VerifyUmbrellaJavadocJar.kt` | `… --tests '*UmbrellaJar*'` passes |
 | `support` | `src/test/kotlin/com/spartanlabs/testing/support/bottools/buildlogic/*.kt` | compiles with the first TestKit test of S4 |
 
@@ -728,10 +994,24 @@ the plugin through a composite that includes the `build-logic` sources (`BuildLo
 the working tree.
 
 *Check:* the same commands as S5 over the classes written so far; the step ends when every class of the Test plan's integration, end-to-end and
-non-functional sections for the two plugins passes, in particular:
+non-functional sections for the two plugins passes. Every generated project applies the plugins through the composite, so it runs
+the Kotlin Gradle plugin 2.5.0-RC, Dokka 2.3.0 and detekt 2.0.0-alpha.6 on Gradle 9.7.1, and every fixture compiles at language
+version 2.5 against `kotlin-stdlib` 2.5.0-RC. In particular:
 - the **seeded-violation test**: a generated module whose main source holds `suspend fun f() = runCatching { delay(1) }` fails
   `./gradlew check` at `:detektMain` with `SuspendFunSwallowedCancellation` in the output, while `./gradlew detekt` on the same
   project passes;
+- the **cross-module fixture**: a generated two-module build whose second module holds a `runCatching` around a suspend function
+  declared in the first module also fails `./gradlew check` at the second module's `:detektMain`, naming the rule;
+- the **"compiler errors" assertion**: with `detekt { debug = true }` in the generated project, the detekt output of both fixtures
+  and of the compliant shape holds no "compiler errors found during analysis" line. The fixtures use no language feature that
+  exists only from Kotlin 2.5: they prove that detekt reads the standard library and the modules' classes, and bar nothing in
+  library code;
+- **the compile task runs at language and API version 2.5**: the test writes into the generated project's build script a task whose
+  action prints `languageVersion` and `apiVersion` of `compileKotlin`'s `compilerOptions` (`.get().version`), runs it with
+  `--no-configuration-cache` (the task reads the model at execution), and asserts both lines read `2.5`; the generated module's
+  own test asserts that a compiled class's `kotlin.Metadata` `metadataVersion` is `[2, 5, 0]`;
+- **the Dokka source sets carry "2.5"**: the same way, a printing task walks `dokka.dokkaSourceSets` and the test asserts that every
+  source set reports `languageVersion` and `apiVersion` as `2.5`;
 - a generated module with an undocumented public class fails `dokkaGeneratePublicationHtml` and `check`;
 - a generated module with a `public` declaration lacking a visibility modifier fails `compileKotlin` under explicit API mode.
 
@@ -741,7 +1021,7 @@ non-functional sections for the two plugins passes, in particular:
 ./gradlew -p build-logic test --stacktrace
 # gating + component + deterministic; BUILD SUCCESSFUL; no <failure> or <error> in build-logic/build/test-results
 ./gradlew -p build-logic integrationTest e2eTest nonfunctionalTest --stacktrace
-# nested Gradle builds; the first run downloads (network), under 30 minutes; BUILD SUCCESSFUL
+# nested Gradle builds; the first run downloads (network: the Kotlin Gradle plugin 2.5.0-RC, its compiler, Dokka 2.3.0), under 30 minutes; BUILD SUCCESSFUL
 grep -rl '<failure\|<error\|<skipped' build-logic/build/test-results | wc -l        # 0
 ```
 `test` fails on an empty run, as do the other five tasks (`isFailOnNoMatchingTests = true`), so a lost test class or a broken filter is
@@ -749,9 +1029,11 @@ a failure here.
 
 #### S6 — Modules and root build
 
-1. `settings`: root `settings.gradle.kts` (below), with the five feature modules included.
+1. `settings`: root `settings.gradle.kts` (below), with the five feature modules included and the plugin versions Kotlin
+   `2.5.0-RC` (Kotlin JVM and serialization) and Dokka `2.3.0`, equal to `build-logic`'s markers.
 2. `root`: root `build.gradle.kts`.
-3. `catalog-and-properties`: `gradle/libs.versions.toml`, `gradle.properties`.
+3. `catalog-and-properties`: `gradle/libs.versions.toml` (JDA 6.7.0, jda-ktx 0.15.0, kotlinx-coroutines 1.11.0,
+   kotlinx-serialization 1.13.0), `gradle.properties`.
 4. `detekt-config`: `config/detekt/detekt.yml`.
 5. `theme-assets`: `docs/brand/spartan-laboratories-logo.png` and `docs/dokka/styles/dokka-styles.css`, copied from WebTools at
    commit `d68ec81e82828911f373bc4940da34580786aaee`:
@@ -810,8 +1092,12 @@ wc -c bottools-data-sqlite/api/*.api bottools-http/api/*.api bottools-stats/api/
    `verifyReleasableMetadata`, `dokkaGeneratePublicationHtml`, `apiCheck`, `detektMain`, `detektTest`; the root holds
    `dokkaGeneratePublicationHtml` and `verifyDocsAggregate`; the four feature modules without main source (`bottools-data-sqlite`,
    `bottools-http`, `bottools-stats`, `bottools-plugins`) and the umbrella print `compileKotlin NO-SOURCE` and `detektMain NO-SOURCE`.
-   The files `*/build/reports/java-floor/verifyJavaFloor.txt` exist for all six modules. Steps 2 to 5 run in `$SCRATCH/clean` too;
-   the checkout itself is never mutated.
+   The files `*/build/reports/java-floor/verifyJavaFloor.txt` exist for all six modules. The first run also settles what the research
+   reads but does not observe, each recorded: the log holds no "Unsupported Kotlin plugin version" line from `build-logic`; no
+   "Kotlin plugin loaded in multiple projects" error (the root's `apply false` request and the subprojects share one plugin); the
+   `bottools-core` compile accepts `-Xjdk-release=21` with `jvmTarget` 21; Dokka reads `kotlin-stdlib` 2.5.0-RC under `failOnWarning`
+   with no warning; `apiCheck` reads the markers' class files. The Kotlin compile prints no unused-return-value warning (the
+   markers hold no call). Steps 2 to 5 run in `$SCRATCH/clean` too; the checkout itself is never mutated.
 2. `publish`: `./gradlew publishToMavenLocal -Dmaven.repo.local="$SCRATCH/m2" --console=plain`. Expected: `BUILD SUCCESSFUL`; for each
    project the order is `generateMetadataFileForMavenPublication`, `verifyReleasableMetadata`,
    `publishMavenPublicationToMavenLocal`; signing tasks are `SKIPPED`; `ls "$SCRATCH/m2/io/github/spartanlaboratories"` lists the six
@@ -819,14 +1105,22 @@ wc -c bottools-data-sqlite/api/*.api bottools-http/api/*.api bottools-stats/api/
    `grep -c '"strictly"' "$SCRATCH/m2/io/github/spartanlaboratories/bottools/1.0.0-SNAPSHOT/bottools-1.0.0-SNAPSHOT.module"` is `10`
    (five modules, two library variants); the same file's `"strictly": "1.0.0-SNAPSHOT"` appears only inside `dependencyConstraints`;
    `grep -c strictly …/bottools-1.0.0-SNAPSHOT.pom` is `0`.
-3. `consumer`: a throwaway build in `$SCRATCH/consumer` with `repositories { maven { url = uri("file:$SCRATCH/m2") }; mavenCentral() }`,
-   Kotlin JVM 2.2.21, `implementation("io.github.spartanlaboratories:bottools:1.0.0-SNAPSHOT")`, and one source file
-   `@SupportedExtension class Probe`. Expected: `./gradlew compileKotlin` succeeds;
+3. `consumer`: a throwaway build in `$SCRATCH/consumer` (run with the repository's wrapper, `"$KB/gradlew" -p "$SCRATCH/consumer"`) with
+   `repositories { maven { url = uri("file:$SCRATCH/m2") }; mavenCentral() }`, the **Kotlin JVM plugin 2.4.21** (the newest of the 2.4
+   line, which reads metadata exactly as 2.4.0 does, so this proves the consumer floor),
+   `implementation("io.github.spartanlaboratories:bottools:1.0.0-SNAPSHOT")`, and one source file `@SupportedExtension class Probe`.
+   Expected: `./gradlew compileKotlin` succeeds;
    `./gradlew dependencyInsight --dependency bottools-core --configuration compileClasspath` shows `1.0.0-SNAPSHOT` selected with a
-   `strictly 1.0.0-SNAPSHOT` constraint; JDA 6.7.0 and coroutines 1.10.2 are on the compile classpath and jda-ktx is not
-   (`dependencies --configuration compileClasspath | grep -c jda-ktx` is `0`). Adding `@ExperimentalBotToolsApi class Marked` and a
+   `strictly 1.0.0-SNAPSHOT` constraint; `./gradlew dependencyInsight --dependency kotlin-stdlib --configuration compileClasspath` and
+   the same on `runtimeClasspath` each select `kotlin-stdlib` **2.5.0-RC** (the modules' requirement outranks the 2.4.21 the consumer's
+   plugin adds); JDA 6.7.0 and kotlinx-coroutines 1.11.0 are on the compile classpath and jda-ktx is not
+   (`dependencies --configuration compileClasspath | grep -c jda-ktx` is `0`); each published `.module` file carries a `kotlin-stdlib`
+   `requires` of `2.5.0-RC` (`grep -A3 '"module": "kotlin-stdlib"' "$SCRATCH/m2/io/github/spartanlaboratories/<artifact>/1.0.0-SNAPSHOT/<artifact>-1.0.0-SNAPSHOT.module" | grep -c '"requires": "2.5.0-RC"'`
+   is at least `1` for each of the six artifacts). Adding `@ExperimentalBotToolsApi class Marked` and a
    call to it without `@OptIn` fails `compileKotlin` with a message that names the opt-in requirement; with
-   `@OptIn(ExperimentalBotToolsApi::class)` it compiles.
+   `@OptIn(ExperimentalBotToolsApi::class)` it compiles. A failure with "compiled with an incompatible version of Kotlin" or a
+   pre-release error on `kotlin-stdlib` classes is a finding about the stated floor, not a defect to hide: it goes to the run
+   ([Assumptions](#assumptions)).
 4. `mutations`: each of the following is made in the clean copy `$SCRATCH/clean`, never in the checkout, run once, expected to fail as
    stated, then undone there with `git checkout -- . && git clean -fdq` (a clean `git status --short` in the copy afterwards is part of the
    check):
@@ -892,6 +1186,10 @@ tail -n 16 LICENSE | grep -c 'Copyright 2026 Spartan Laboratories'     # 1
 head -n 1 LICENSE | grep -c 'Apache License'                           # 1 (the first non-blank line is the title)
 grep -c 'No license' README.md                                         # 0
 grep -n 'legacy/' README.md | head -n 3                                # the stub names the folder and Phase 17
+grep -c 'Kotlin 2.4.0 or newer' README.md                              # >= 1: the consumer statement
+grep -c 'kotlin-stdlib' README.md                                      # >= 1
+grep -c '2.5.0 or later' CONTRIBUTING.md                               # >= 1: the hand check before a release names the Kotlin pin
+grep -c 'Kotlin 2.4.0 or newer' CHANGELOG.md                           # >= 1
 grep -c 'counts by rule id only' CHANGELOG.md .github/workflows/secret-scan.yml   # 0 and 0 (after S12 for the workflow)
 ```
 
@@ -1022,9 +1320,30 @@ a comment and a pattern, checked in S12); the P and LR reads of that change's ow
 #### S14 — The parent documents
 
 The documents of this stage are written with this plan, not by the implementer, and stand in the working tree beside it; the stage reads
-them. Each callout is a dated note, and nothing else in its document changes.
+them. Besides the dated notes, the parent `architecture.md` and `roadmap.md` are rewritten for Kotlin 2.5, and the landed version of
+each is kept in `../superseded/`.
 
-**`architecture.md`**, three notes dated 2026-11-18:
+**`../architecture.md`**: its text is rewritten for Kotlin 2.5 in these places:
+- §1.1 (Platform): Kotlin 2.5 at language and API version 2.5, on the Kotlin Gradle plugin 2.5.0-RC until 2.5.0 is released and on
+  2.5.0 before the first release; consumers compile with Kotlin 2.4.0 or newer and take `kotlin-stdlib` 2.5;
+- §2.2: the jda-ktx and the KGP/Gradle facts rows;
+- §3: the jda-ktx, KGP-on-Gradle and WebTools assumptions;
+- §5.2: the diagram's jda-ktx;
+- §5.4: the jda-ktx, coroutines, WebTools, serialization, coroutines-test and Build rows, and the paragraph on excluded libraries;
+- §7.7: MagicBot builds on Kotlin 2.4.0 or newer;
+- §9: the context-parameters rule, restated: context arguments and callable references to such functions are still experimental, and
+  adding one to a published function later changes its signature (internal code may use their stable form);
+- §10.7: WebTools' metadata condition (metadata a Kotlin 2.5 compiler reads, 2.6.0 or older);
+- §13: the Exposed, WebTools-fallback and Ktor rows;
+- §14: unit 1 and the WebTools#55 row;
+- §15: the first two risks and the WebTools risk;
+- §16: the Kotlin gap is replaced by the Kotlin 2.5 tools gap;
+- two lines take the wording `main` already carries for the pre-rewrite repository ("under its legacy name"), and the hosting
+  service is named "GitHub Pages" throughout.
+
+The landed version is kept at `../superseded/architecture-2026-11-23.md` with a "Superseded by" note.
+
+Besides those, three notes dated 2026-11-18 stand in `../architecture.md`:
 - at the end of §1.1:
   - "Platform": a Java floor of 21, set apart from the toolchain;
   - "Conventions": logging through kotlin-logging under the organisation's logging policy;
@@ -1036,8 +1355,14 @@ them. Each callout is a dated note, and nothing else in its document changes.
   - "Logging events": through kotlin-logging, not slf4j's fluent API;
   - "Testing by level": seven tasks, `gatingTest` and `uatTest` beside the five it lists.
 
-**`../consequences.md` §1**, one note dated 2026-11-18: the old code leaves `main` in Phase 17, from the `legacy/` folder, not in the phase
-that replaces each part.
+**`../roadmap.md`**: Phase 1's toolchain line and the walking skeleton's versions (Kotlin 2.5 at language and API version 2.5, the Kotlin
+Gradle plugin 2.5.0-RC then 2.5.0, on the Gradle 9.7.1 wrapper, for consumers on Kotlin 2.4.0 or newer; jda-ktx 0.15.0 against
+JDA 6.7.0; kotlinx-serialization 1.13.0), and the WebTools metadata condition in two places (metadata a Kotlin 2.5 compiler reads,
+2.6.0 or older), are rewritten for Kotlin 2.5; the same pre-rewrite wording in two lines; "GitHub Pages" throughout. The landed version
+is kept at `../superseded/roadmap-2026-11-23.md`.
+
+**`../consequences.md`**: one note dated 2026-11-18 at §1: the old code leaves `main` in Phase 17, from the `legacy/` folder, not in the phase
+that replaces each part; the pre-rewrite wording in one line; "GitHub Pages" in one line.
 
 **This folder's `consequences.md` and the two folded-in issues' documents.** These are
 [`29-dokka-and-project-site/plan.md`](29-dokka-and-project-site/plan.md) and [`33-logging-backend/plan.md`](33-logging-backend/plan.md),
@@ -1050,10 +1375,14 @@ closes, marking it closed with a link to this change's documents. Nothing else i
 - the publication consequences §6 (the required status check);
 - the hygiene consequences §3 (the changelog's versioning statement).
 
-*Check* (a read):
-- `git diff -- docs/plans/1-bottools-consolidation/architecture.md` adds lines only, in three `> **Dated note, 2026-11-18` blocks, and removes
-  none;
-- `git diff -- docs/plans/1-bottools-consolidation/consequences.md` adds one such block and removes nothing.
+*Check* (a read; the parent documents are not edited by the stage):
+- `git diff -- docs/plans/1-bottools-consolidation/architecture.md`, `…/roadmap.md` and `…/consequences.md` each show only the changes listed
+  above: the dated notes (three in the architecture, one in the consequences), the Kotlin 2.5 rewrites in the sections and lines
+  named, the two pre-rewrite wordings in the architecture, two in the roadmap and one in the consequences, and the service named "GitHub Pages" throughout;
+- each superseded copy, `../superseded/architecture-2026-11-23.md` and `../superseded/roadmap-2026-11-23.md`, exists, starts with its
+  "Superseded by" note, and equals `main`'s version of the document apart from that note, its rewritten relative links and the
+  "GitHub Pages" wording: `diff <(git show main:docs/plans/1-bottools-consolidation/<name>.md) docs/plans/1-bottools-consolidation/superseded/<name>-2026-11-23.md`
+  shows only those hunks.
 
 #### S15 — The landing
 
@@ -1062,7 +1391,7 @@ Requests are sent by the run; the implementer reads. Order:
    without the boards' files), bring the branch up to date with `main`, and push it. No version moves: `BotToolsBuild.VERSION` already reads
    `1.0.0-SNAPSHOT`.
 2. `pages-source`: request P1; read-back as in [the repository settings](#the-repository-settings). It precedes the merge.
-3. `pull-request`: the landing request opens the pull request to `main`. The body ends with `Closes #3`, `Closes #29` and `Closes #33` on separate
+3. `pull-request`: the landing request opens the pull request to `main`. The body ends with `Closes #3`, `Closes #29`, `Closes #33` and `Closes #57` on separate
    lines and `Part of #1` (never a closing keyword for #1). The request carries the merge condition: it merges only after the four checks below have
    each completed with success on the pull request; a failure, a pending check or a missing run stops the landing with the pull request open. No
    ruleset enforces this yet, so the condition is the request's.
@@ -1074,7 +1403,7 @@ Requests are sent by the run; the implementer reads. Order:
 5. `merge`: the same request merges with a merge commit once its condition holds, and deletes the branch (merge commits are the only
    method the ruleset will allow; the repository setting still allows all three until P2).
 6. `main-reads`: on `main`'s head: `gh api repos/SpartanLaboratories/KotlinBottools/commits/<sha>/check-runs` lists `Secret scan (gitleaks)`,
-   `Build (gradlew build)`, `API docs (Dokka)`, `build-logic (TestKit)` each `success`, app id 15368; the `Pages` run is `success`. The site:
+   `Build (gradlew build)`, `API docs (Dokka)`, `build-logic (TestKit)` each `success`, app id 15368; the `GitHub Pages` run is `success`. The site:
    `curl -s -o /dev/null -w '%{http_code}' https://spartanlaboratories.github.io/KotlinBottools/` is `200`, and `…/api/` is `200`. The
    deployed artifact: `gh run download <pages run> -n github-pages -D "$SCRATCH/pages"`, then `tar -tf "$SCRATCH/pages/artifact.tar" |
    grep -cx './.nojekyll'` is `1` and `… | grep -c '^./api/index.html$'` is `1`. A failed run is a stop, with the branch merged: the fix lands by a
@@ -1082,7 +1411,8 @@ Requests are sent by the run; the implementer reads. Order:
 
 #### S16 — Settings after the landing
 
-P2, P3 and P4 in that order, each followed by its read-back ([the repository settings](#the-repository-settings)). Before P3: `main`'s head
+P2, P3, P4 and P5 in that order, each followed by its read-back ([the repository settings](#the-repository-settings); P4 and P5 are the
+issue-body edits, each sent as a request by the run with its `$SCRATCH/body-<n>.new.md`). Before P3: `main`'s head
 equals the sha S15 read, and the four check runs on it succeeded. After P3:
 ```bash
 gh api repos/SpartanLaboratories/KotlinBottools/rules/branches/main --jq '[.[].type]|sort|join(",")'
@@ -1091,7 +1421,8 @@ gh api repos/SpartanLaboratories/KotlinBottools/rules/branches/main --jq '.[]|se
 # true<TAB>API docs (Dokka)|Build (gradlew build)|Secret scan (gitleaks)|build-logic (TestKit)<TAB>15368
 gh api repos/SpartanLaboratories/KotlinBottools --jq '[.allow_squash_merge,.allow_rebase_merge,.allow_merge_commit]|@csv'     # false,false,true
 ```
-The issue-closing is done by the merged pull request's keywords; #1 stays open.
+After P4 and P5 the read-backs of [P4 and P5](#p4-and-p5-the-issue-body-edits) hold: each new string occurs exactly once in the body it
+was written to, and no old string does. The issue-closing is done by the merged pull request's keywords; #1 stays open.
 
 ---
 
@@ -1111,9 +1442,9 @@ pluginManagement {
     // Kotlin, the serialization compiler plugin and Dokka equal the marker dependencies in build-logic/build.gradle.kts;
     // RootScriptsAgreementGatingTest checks it, so the root and the convention plugins load one plugin version.
     plugins {
-        id("org.jetbrains.kotlin.jvm") version "2.2.21"
-        id("org.jetbrains.kotlin.plugin.serialization") version "2.2.21"
-        id("org.jetbrains.dokka") version "2.2.0"
+        id("org.jetbrains.kotlin.jvm") version "2.5.0-RC"
+        id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0-RC"
+        id("org.jetbrains.dokka") version "2.3.0"
     }
 }
 
@@ -1128,7 +1459,8 @@ include(
 )
 ```
 (S6 includes the first five; S7 adds `:bottools`.) The opening `pluginManagement {` line and its closing brace stay at column 0, because the
-gating test reads the block. The WebTools composite include is the next unit's.
+gating test reads the block. The two Kotlin lines are two of the four places the Kotlin version is named; the move to `2.5.0` changes
+them and `build-logic`'s two markers together. The WebTools composite include is the next unit's.
 
 **`build.gradle.kts`** — replaced (root has no source):
 ```kotlin
@@ -1198,9 +1530,9 @@ A configuration-cache problem is fixed in the plugin that reports it; the cache 
 ```toml
 [versions]
 jda = "6.7.0"
-jda-ktx = "0.14.2"
-kotlinx-coroutines = "1.10.2"
-kotlinx-serialization = "1.9.0"
+jda-ktx = "0.15.0"
+kotlinx-coroutines = "1.11.0"
+kotlinx-serialization = "1.13.0"
 
 [libraries]
 jda = { module = "net.dv8tion:JDA", version.ref = "jda" }
@@ -1224,26 +1556,36 @@ coroutines:
 **`settings.gradle.kts`** — adapted from WebTools': `dependencyResolutionManagement { repositories { mavenCentral(); gradlePluginPortal() } }` and
 `rootProject.name = "bottools-build-logic"`.
 
-**`build.gradle.kts`** — adapted from WebTools': `` `kotlin-dsl` ``; the marker dependencies
+**`build.gradle.kts`** — adapted from WebTools' (written; the listing is its shape once the three versions of
+[the move to Kotlin 2.5](#the-move-to-kotlin-25-and-the-work-already-built) are changed): `` `kotlin-dsl` ``; the marker dependencies
 
 ```kotlin
-implementation("org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.21")
-implementation("org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin:2.2.21")
-implementation("org.jetbrains.dokka:org.jetbrains.dokka.gradle.plugin:2.2.0")
+implementation("org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.5.0-RC")
+implementation("org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin:2.5.0-RC")
+implementation("org.jetbrains.dokka:org.jetbrains.dokka.gradle.plugin:2.3.0")
 implementation("com.vanniktech.maven.publish:com.vanniktech.maven.publish.gradle.plugin:0.37.0")
 implementation("org.jetbrains.kotlinx.binary-compatibility-validator:org.jetbrains.kotlinx.binary-compatibility-validator.gradle.plugin:0.18.2")
 implementation("dev.detekt:dev.detekt.gradle.plugin:2.0.0-alpha.6")   // exact: a pre-release; a bump goes with the seeded-violation test
 testImplementation(platform("org.junit:junit-bom:5.11.4")); testImplementation("org.junit.jupiter:junit-jupiter")
+// kotlin.test's assertions, running on JUnit 5. Its version follows the Kotlin plugin that
+// kotlin-dsl applies to this build, not the JUnit BOM.
+testImplementation(kotlin("test-junit5"))
 testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 ```
-and the test-task region with seven packages `com.spartanlabs.testing.<set>.bottools.buildlogic` (WebTools' `registerBuildLogicLevelTest`,
-renamed): `gatingTest`, `componentTest`, `integrationTest`, `deterministicTest`, `e2eTest`, `nonfunctionalTest`, each
+On Gradle 9.7.1 `kotlin("test-junit5")` resolves to `kotlin-test-junit5` 2.4.0 with `kotlin-test` 2.4.0; JUnit stays 5.11.4 under the BOM; the
+test tasks' options are untouched. The first two markers are the Kotlin version's home in this file (the other two homes are the root
+`settings.gradle.kts` lines above). The file also holds the test-task region with seven packages `com.spartanlabs.testing.<set>.bottools.buildlogic`
+(WebTools' `registerBuildLogicLevelTest`, renamed): `gatingTest`, `componentTest`, `integrationTest`, `deterministicTest`, `e2eTest`,
+`nonfunctionalTest`, each
 `isFailOnNoMatchingTests = true`, the nested-build ones (integration, e2e, nonfunctional) taking the single-permit `TestKitHomeLock`,
 the shared TestKit home under `build/testkit/home`, a 30-minute timeout and the system properties of WebTools' harness
 (`bottools.testkit.projects`, `bottools.testkit.home`, `bottools.buildlogic.dir`, `bottools.root.dir`); `test` selects gating, component
-and deterministic. There is no `uatTest` here: `build-logic` has no uat tests. `readsRootScripts()` declares as task inputs the root
-scripts the gating tests read: `../settings.gradle.kts`, `../build.gradle.kts`, `../bottools*/build.gradle.kts`, `../gradle/libs.versions.toml`,
-`../.github/workflows/*.yml`.
+and deterministic. There is no `uatTest` here: `build-logic` has no uat tests. `readsRootScripts()` (used by `gatingTest` and `test`) declares as task inputs the
+files the gating tests read: `build-logic`'s own `settings.gradle.kts` and `build.gradle.kts` (the agreement test compares the plugin
+versions of the root settings with this file's markers, and the plugins test reads the build's name from `settings.gradle.kts`),
+`../settings.gradle.kts`, `../build.gradle.kts`, `../bottools*/build.gradle.kts`, `../gradle/libs.versions.toml` and
+`../.github/workflows/*.yml`. A file a test reads is an input of the task that runs it, so an edit to either of `build-logic`'s
+scripts makes Gradle run the gating tests again on a machine that has already run them.
 
 **`src/main/kotlin/BotToolsBuild.kt`** — new. Public API of the build, KDoc on every member:
 
@@ -1275,11 +1617,14 @@ object BotToolsBuild {
 
     fun classFileMajor(javaRelease: Int): Int                                     // release + 44; throws IllegalArgumentException below 5
     fun registerTestSetTasks(project: Project, classesDirs: FileCollection, classpath: FileCollection): List<TaskProvider<Test>>
-    fun registerVerifyJavaFloor(project: Project, jars: FileCollection, runtimeClasspath: FileCollection, sources: FileCollection): TaskProvider<VerifyJavaFloor>
-    fun registerVerifyNoLoggingBackend(project: Project, runtimeClasspath: Configuration): TaskProvider<VerifyNoLoggingBackend>
-    fun registerVerifyReleasableMetadata(project: Project): TaskProvider<VerifyReleasableMetadata>
+    // The next three each return a task type of a later step, so each is added in the step that writes its task, with the component test of its wiring:
+    fun registerVerifyJavaFloor(project: Project, jars: FileCollection, runtimeClasspath: FileCollection, sources: FileCollection): TaskProvider<VerifyJavaFloor>   // step `floor`
+    fun registerVerifyNoLoggingBackend(project: Project, runtimeClasspath: Configuration): TaskProvider<VerifyNoLoggingBackend>                                  // step `logging`
+    fun registerVerifyReleasableMetadata(project: Project): TaskProvider<VerifyReleasableMetadata>                                                               // step `metadata`
 }
 ```
+The step `constants` writes `BotToolsBuild.kt` without those three functions (with `TestSet`, the constants, `FEATURE_MODULES`, `TEST_SETS`,
+`classFileMajor` and `registerTestSetTasks`), and `BotToolsBuild` names no Kotlin version.
 The test-set descriptions use the standard's names in full ("Local development gating / pre-commit validation tests", "Isolated component
 behaviour / business-logic tests", "Integration and external-interface tests", "Deterministic input-to-output tests", "End-to-end system
 integration tests", "Non-functional validation tests", "User-acceptance and exploratory evaluation (manual; mostly disabled)"). Each
@@ -1352,6 +1697,7 @@ inputs, so no configuration-cache entry goes stale.
 **`src/main/kotlin/bottools.kotlin-library.gradle.kts`** — new:
 ```kotlin
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
     id("org.jetbrains.kotlin.jvm")
@@ -1366,6 +1712,9 @@ kotlin {
     jvmToolchain(BotToolsBuild.JDK_TOOLCHAIN)
     explicitApi()
     compilerOptions {
+        // 2.5 is the 2.5 compiler's default too; stating it keeps the build at 2.5 when a later compiler changes its default.
+        languageVersion.set(KotlinVersion.KOTLIN_2_5)
+        apiVersion.set(KotlinVersion.KOTLIN_2_5)
         jvmTarget.set(JvmTarget.fromTarget(BotToolsBuild.JAVA_FLOOR.toString()))
         freeCompilerArgs.add("-Xjdk-release=${BotToolsBuild.JAVA_FLOOR}")
     }
@@ -1399,7 +1748,9 @@ dependencies {
 tasks.withType<Test>().configureEach { useJUnitPlatform() }
 BotToolsBuild.registerTestSetTasks(project, sourceSets["test"].output.classesDirs, sourceSets["test"].runtimeClasspath)
 ```
-No `parallel`, no baseline. A Gradle property, not a script edit, would be needed to change the detekt config path: it is fixed.
+No `parallel`, no baseline. A Gradle property, not a script edit, would be needed to change the detekt config path: it is fixed. The language
+and API version are set here once, and detekt's tasks inherit them. Failure behaviour: a compiler option the plugin does not know fails
+configuration or the compile; nothing here returns a `Result`.
 
 **`src/main/kotlin/bottools.published-library.gradle.kts`** — new:
 ```kotlin
@@ -1435,6 +1786,9 @@ dokka {
     }
     dokkaPublications.configureEach { failOnWarning.set(true) }
     dokkaSourceSets.configureEach {
+        // Dokka analyses with the compiler it embeds, whatever the project's language version; 2.5 keeps a later Dokka at the build's.
+        languageVersion.set("2.5")
+        apiVersion.set("2.5")
         reportUndocumented.set(true)
         sourceLink {
             localDirectory.set(file("src/$name/kotlin"))
@@ -1616,9 +1970,9 @@ on the runner needs no key: signing is skipped at a `-SNAPSHOT` version.
 
 **`.github/workflows/pages.yml`** — new:
 ```yaml
-name: Pages
+name: GitHub Pages
 
-# Publishes website/ with the aggregated Dokka reference at /api/. The repository's Pages source is GitHub Actions, set once before
+# Publishes website/ with the aggregated Dokka reference at /api/. The repository's GitHub Pages source is GitHub Actions, set once before
 # the first deployment:
 #   gh api -X POST repos/SpartanLaboratories/KotlinBottools/pages -f build_type=workflow
 on:
@@ -1631,7 +1985,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
-# The Gradle-running job holds no deploy token: the Pages scopes are on the deploy job only.
+# The Gradle-running job holds no deploy token: the GitHub Pages scopes are on the deploy job only.
 permissions:
   contents: read
 
@@ -1759,9 +2113,21 @@ brand assets come from.
   `./gradlew verifyReleasableMetadata`; `./gradlew publishToMavenLocal -Dmaven.repo.local=<folder>` (no signing key needed at a snapshot version);
   `./gradlew -p build-logic test integrationTest e2eTest nonfunctionalTest` (the included build's own tests, which `build` does not run). Requires a JDK 21 or newer
   to run Gradle; the toolchain and the Java floor are both 21. A note: the build-logic nested tests need the network on their first run.
+- *Kotlin:* the build is on Kotlin 2.5 at language and API version 2.5 (set in `bottools.kotlin-library`), with consumers on Kotlin 2.4.0 or newer. The Kotlin
+  version is named in four lines (`build-logic/build.gradle.kts`: the `org.jetbrains.kotlin.jvm` and `org.jetbrains.kotlin.plugin.serialization` markers; the
+  root `settings.gradle.kts`: the same two ids in `pluginManagement`), which `RootScriptsAgreementGatingTest` keeps equal. Library code may use language features
+  that exist only from Kotlin 2.5; in a file that uses one, detekt's output carries "There were N compiler errors found during analysis. This affects accuracy
+  of reporting." and its rules run with reduced accuracy there, with no build failure, until detekt moves to a release built on Kotlin 2.5.0. No Kotlin
+  context parameters in a public signature (context arguments and callable references to such functions are still experimental, and adding one to a published
+  function later changes its signature; internal code may use their stable form). Until the Dokka pin moves to the first release that carries pull request 4628, no
+  documented class inherits, from a class in another module, a private member whose type comes from that module's `implementation` dependency (a class-level
+  logger in a `bottools-core` class that another module's documented class extends, for one; a top-level `private val logger` is fine).
 - *Publishing:* by hand from the merged default branch with `./gradlew publishAndReleaseToMavenCentral`, with the Central credentials and a signing key as Gradle
   properties, never committed; the release process itself pushes the tag and creates the GitHub release; `release.yml` only verifies the tagged commit; the
-  first snapshot waits for the namespace's snapshots switch.
+  first snapshot waits for the namespace's snapshots switch. **Before a release, check by hand** that the Kotlin pin is a released Kotlin: the Kotlin version in
+  `build-logic/build.gradle.kts` and in the root `settings.gradle.kts` is 2.5.0 or later, and the published module metadata's `kotlin-stdlib` requirement carries no
+  pre-release qualifier (open a `.module` file under the Maven Local or staging output and read the `requires` of `kotlin-stdlib`). `verifyReleasableMetadata`
+  refuses `-SNAPSHOT` only, so nothing in the build stops a release cut on the release candidate; what the release candidate built is rebuilt on 2.5.0, never reused.
 - *Versioning (three sentences):* "BotTools follows the organization's [versioning standard](https://github.com/SpartanLaboratories/.github/blob/main/policy/version/README.md).
   The version lives in `BotToolsBuild.VERSION` in `build-logic/src/main/kotlin/BotToolsBuild.kt`; the build sets it on every module. The six artifacts
   (`bottools-core`, `bottools-data-sqlite`, `bottools-http`, `bottools-stats`, `bottools-plugins` and `bottools`) share it." Nothing more.
@@ -1789,6 +2155,15 @@ Six artifacts under `io.github.spartanlaboratories`, one version:
 This describes the planned shape; each module's code arrives phase by phase ([roadmap](docs/plans/1-bottools-consolidation/roadmap.md)). Today
 `bottools-core` holds the two stability markers, `@SupportedExtension` and `@ExperimentalBotToolsApi`.
 
+## What a consumer needs
+
+BotTools is compiled with Kotlin 2.5, at language and API version 2.5. A consumer compiles with **Kotlin 2.4.0 or newer** and gets
+`kotlin-stdlib` 2.5 at compile and run time: every module asks for it, and Gradle raises a consumer's standard library to it. The
+build is on the Kotlin 2.5 release candidate (`kotlin-stdlib` 2.5.0-RC) until Kotlin 2.5.0 is released, and moves to 2.5.0 before the
+first release. A compiler reads Kotlin metadata up to its own minor version plus one, so Kotlin 2.4 reads it, and Kotlin states that
+reading one version ahead is preferred, not guaranteed; Kotlin 2.3 and older stop with "compiled with an incompatible version of
+Kotlin".
+
 ## The old framework
 
 The 7.x framework this repository used to hold is in [`legacy/`](legacy/). It is not built, tested or documented, and it is deleted in
@@ -1796,7 +2171,7 @@ Phase 17 ([#16](https://github.com/SpartanLaboratories/KotlinBottools/issues/16)
 
 ## Build
 
-JDK 21 or newer runs Gradle; the toolchain and the Java floor are 21.
+JDK 21 or newer runs Gradle; the toolchain and the Java floor are 21; the Kotlin Gradle plugin is 2.5.0-RC.
 
     ./gradlew build
 
@@ -1824,9 +2199,10 @@ and never a path, a match or a secret." Under `## [Unreleased]`:
   umbrella) at `1.0.0-SNAPSHOT`, with the `build-logic` convention plugins `bottools.kotlin-library` and `bottools.published-library`; the stability markers
   `@SupportedExtension` and `@ExperimentalBotToolsApi`; a JDK 21 toolchain with a Java floor of 21 and `verifyJavaFloor`; explicit API mode, Dokka with
   `reportUndocumented` and `failOnWarning`, the binary-compatibility validator, and detekt with `SuspendFunSwallowedCancellation` on the type-resolving tasks;
-  the seven test-set tasks; `verifyNoLoggingBackend` and `verifyReleasableMetadata`, and the umbrella's strict pins on its five modules; the `CI`, `Pages` and
-  `Release` workflows; the project site; `CONTRIBUTING.md` and `LICENSE`; compile-level checks of JDA 6.7.0 with jda-ktx 0.14.2 and of kotlinx-serialization 1.9.0.
-- *Changed:* the build moves to Gradle 9.7.1 and Kotlin 2.2.21, with JDA 6.7.0, jda-ktx 0.14.2 and kotlinx-coroutines 1.10.2 pinned as one set; the README is a stub
+  the seven test-set tasks; `verifyNoLoggingBackend` and `verifyReleasableMetadata`, and the umbrella's strict pins on its five modules; the `CI`, `GitHub Pages` and
+  `Release` workflows; the project site; `CONTRIBUTING.md` and `LICENSE`; compile-level checks of JDA 6.7.0 with jda-ktx 0.15.0 and of kotlinx-serialization 1.13.0.
+- *Changed:* the build moves to Gradle 9.7.1 and Kotlin 2.5 (the Kotlin Gradle plugin 2.5.0-RC, at language and API version 2.5), with JDA 6.7.0, jda-ktx 0.15.0,
+  kotlinx-coroutines 1.11.0 and kotlinx-serialization 1.13.0 pinned as one set; consumers compile with Kotlin 2.4.0 or newer and take `kotlin-stdlib` 2.5; the README is a stub
   until `1.0.0`; the version line of the 7.x framework (`7.5-SNAPSHOT`) ends with no further release, and its sources move, unbuilt, to `legacy/` until Phase 17.
 - *Removed:* the 7.x build: its build files, its `application` entry point and its dependencies, the logging backend among them.
 
@@ -1844,16 +2220,18 @@ The standard is the organisation's four documentation levels (`policy/documentat
 
 | Level | What this change touches |
 |---|---|
-| 1, inline | **In-editor navigation:** `//region` groups in the convention plugins and in `BotToolsBuild`; imports grouped as the organisation's commenting rule sets out. **API contracts:** KDoc, with `@param`, `@return` and `@throws`, on every public declaration of `bottools-core` (the two markers) and on every public or `internal` top-level declaration of `build-logic` (`BotToolsBuild`, `TestSet`, the scans, the tasks); the Dokka gate fails on a missing one in the modules. **System integration:** the KDoc and comments of the build's boundaries: the published Gradle Module Metadata (what `verifyReleasableMetadata` reads, and that the POM carries no `strictly`), the Maven Local and Central publication, the workflows' trigger and permission contracts. **System topology:** the convention plugins' header comments (what each applies and sets, what a module adds) and the root script's comment on the Dokka plugin classloader. **Line comments:** the reason beside each non-obvious setting (`-Xjdk-release`, the by-name `detekt<Compilation>` dependency, the `strictly` constraint beside the project edge, the tag globs and their quotes, `include-hidden-files`). |
+| 1, inline | **In-editor navigation:** `//region` groups in the convention plugins and in `BotToolsBuild`; imports grouped as the organisation's commenting rule sets out. **API contracts:** KDoc, with `@param`, `@return` and `@throws`, on every public declaration of `bottools-core` (the two markers) and on every public or `internal` top-level declaration of `build-logic` (`BotToolsBuild`, `TestSet`, the scans, the tasks); the Dokka gate fails on a missing one in the modules. **System integration:** the KDoc and comments of the build's boundaries: the published Gradle Module Metadata (what `verifyReleasableMetadata` reads, and that the POM carries no `strictly`), the Maven Local and Central publication, the workflows' trigger and permission contracts. **System topology:** the convention plugins' header comments (what each applies and sets, what a module adds) and the root script's comment on the Dokka plugin classloader. **Line comments:** the reason beside each non-obvious setting (`-Xjdk-release`, the explicit language and API version, the Dokka source sets' "2.5", the by-name `detekt<Compilation>` dependency, the `strictly` constraint beside the project edge, the tag globs and their quotes, `include-hidden-files`); a line comment states a fact and never a decision or its history. |
 | 2, the API reference | Dokka generates it in this change for the first time: per module, aggregated at the root, shipped as each module's javadoc jar and served at `/api/` |
-| 3, hand-written documents | `README.md` (stub), `CONTRIBUTING.md`, `CHANGELOG.md`, `LICENSE`, the site's landing page, this plan, the unit's `consequences.md` and `final-implementation.md`, and the dated callouts below |
+| 3, hand-written documents | `README.md` (stub, with the consumer statement), `CONTRIBUTING.md` (the Kotlin rules and the hand check before a release), `CHANGELOG.md`, `LICENSE`, the site's landing page, this plan, the unit's `consequences.md` and `final-implementation.md`, the parent `architecture.md`, `roadmap.md` and `consequences.md`, and the dated callouts below |
 | 4, boards | the state boards under `docs/dashboards/` and the issue's work boards are regenerated by the run's document step, not edited by hand; the boards' uncommitted files in the working tree are not part of this change's commits |
 
-**README currency.** This change adds modules, a build, commands, workflows and a dependency set, so the same change replaces the
-README (S11). It is a stub; the full rewrite is `1.0.0`'s (Phase 17).
+**README currency.** This change adds modules, a build, commands, workflows, a dependency set and a consumer requirement (Kotlin 2.4.0 or
+newer, `kotlin-stdlib` 2.5), so the same change replaces the README (S11). It is a stub; the full rewrite is `1.0.0`'s (Phase 17).
 
 **Documents that move with the change:**
 
+- The parent architecture and roadmap are rewritten for Kotlin 2.5 (the places are listed in [S14](#s14--the-parent-documents)), written outside this
+  file, with the landed version of each kept under `../superseded/` and marked "Superseded by".
 - The dated callouts on the parent architecture (S14), written outside this file, one per place:
   - §1.1 "Platform": a Java floor of 21, set apart from the toolchain, guarded by `verifyJavaFloor`.
   - §1.1 "Conventions":
@@ -1866,8 +2244,11 @@ README (S11). It is a stub; the full rewrite is `1.0.0`'s (Phase 17).
     - "Logging events": logged through kotlin-logging's API, not slf4j's fluent API, with the same event names and rules;
     - "Testing by level": seven tasks, `gatingTest` … `uatTest`.
 
-  The Build row of §5.4 needs none: Kotlin Gradle plugin 2.2.21 is a 2.2.x, Dokka stays 2.2.0, and detekt carries no version there.
+  The Build row of §5.4 is rewritten with the rest of the Kotlin 2.5 text (Kotlin Gradle plugin 2.5.0-RC, Dokka 2.3.0), not by a callout.
 - The dated callout on the parent `consequences.md` §1: the old code leaves `main` in Phase 17, from `legacy/`.
+- This folder's `consequences.md` records, besides the blast radius: the Kotlin pin's move to 2.5.0 before the first release (checked by hand,
+  no guard), the rebuild of what the release candidate built, Dokka's move to the first release that carries pull request 4628, detekt's move to the
+  first release built on Kotlin 2.5.0, and MagicBot's build on Kotlin 2.4.0 or newer.
 - The dated notes that mark closed the Phase 0 follow-ups this change closes. They are written with the build's record, before the landing
   ([S14](#s14--the-parent-documents)).
 - This folder's `consequences.md`: the blast radius (the repository settings, the new required checks, `legacy/`, the new binary logo, MagicBot and
@@ -1883,7 +2264,9 @@ README (S11). It is a stub; the full rewrite is `1.0.0`'s (Phase 17).
 ## Test plan
 
 Sets and packages as in [the test sets](#the-test-sets-and-their-tasks). One test class per file, JUnit 5; component tests mock external calls (here: none
-exists, so no MockK). Production tests run in the module's `test`; `build-logic`'s tests run by `./gradlew -p build-logic …`, as S5 and the `build-logic
+exists, so no MockK). `build-logic`'s tests use `kotlin.test`'s assertions (`assertEquals`, `assertTrue`, `assertFalse`, `assertSame`, `assertFailsWith<T>`)
+running on JUnit 5, with `@Test` from `org.junit.jupiter.api` (a test that also needs Gradle's `Test` type imports JUnit's under an alias); every later
+`build-logic` test is written the same way. Production tests run in the module's `test`; `build-logic`'s tests run by `./gradlew -p build-logic …`, as S5 and the `build-logic
 (TestKit)` job do. `<bl>` below is `build-logic/src/test/kotlin/com/spartanlabs/testing`, and a test's package is its path.
 
 ### Production modules
@@ -1892,8 +2275,8 @@ exists, so no MockK). Production tests run in the module's `test`; `build-logic`
 |---|---|---|
 | component | `bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/SupportedExtensionTest.kt` | applies to a class, function, property, constructor and type alias (compiles and runs); carries `@MustBeDocumented` (the JVM `Documented` annotation is present); binary retention (the JVM `Retention` is `CLASS`, and a use is invisible at runtime); declares no members; its class file holds no `RequiresOptIn` constant (no opt-in gate); its JVM targets include `TYPE`, `METHOD` and `CONSTRUCTOR` |
 | component | `bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalBotToolsApiTest.kt` | the same facts, and: its class file's constant pool holds `kotlin/RequiresOptIn` and `ERROR` and not `WARNING` (the opt-in level is `ERROR`, which runtime reflection cannot show: the test reads the class bytes as text); its `java.name` equals `com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi`, the literal `BotToolsBuild.EXPERIMENTAL_MARKER` holds |
-| integration | `bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/JdaKtxLinkageTest.kt` | `RestAction<*>.await()` and `JDABuilder.injectKTX()` resolve and compile against JDA 6.7.0; jda-ktx's `CoroutineEventManager` loads and implements JDA's `IEventManager` at run time; `JDAInfo.VERSION` starts with `6.7.0`; kotlinx-coroutines 1.10.2 is the version on the test classpath (`kotlinx.coroutines.CoroutineScope` loads, and the jar's `Implementation-Version` or the resolved artifact name says 1.10.2) |
-| integration | `bottools-stats/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/SerializationLinkageTest.kt` | a private `@Serializable` probe (`id: Long`, `name: String`) encodes to exactly `{"id":7,"name":"probe"}` and decodes back equal, so kotlinx-serialization-json 1.9.0 and the compiler plugin at the Kotlin version work together |
+| integration | `bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/JdaKtxLinkageTest.kt` | `RestAction<*>.await()` and `JDABuilder.injectKTX()` resolve and compile against JDA 6.7.0; jda-ktx's `CoroutineEventManager` loads and implements JDA's `IEventManager` at run time; `JDAInfo.VERSION` starts with `6.7.0` (jda-ktx 0.15.0 asks for JDA 6.5.0 as a plain requirement, so this shows resolution raised it); kotlinx-coroutines 1.11.0 is the version on the test classpath (`kotlinx.coroutines.CoroutineScope` loads, and the jar's `Implementation-Version` or the resolved artifact name says 1.11.0) |
+| integration | `bottools-stats/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/SerializationLinkageTest.kt` | a private `@Serializable` probe (`id: Long`, `name: String`) encodes to exactly `{"id":7,"name":"probe"}` and decodes back equal, so kotlinx-serialization-json 1.13.0 and the compiler plugin at the Kotlin version (2.5.0-RC) work together |
 
 The linkage tests have no production counterpart, so their package is `…integration.bottools.linkage`. `bottools-data-sqlite`, `bottools-http`, `bottools-plugins` and
 the umbrella have no test source: Gradle 9 fails `test` for test sources with no discovered test.
@@ -1902,27 +2285,27 @@ the umbrella have no test source: Gradle 9 fails `test` for test sources with no
 
 | Set | Path (under `<bl>/<set>/bottools/buildlogic/`) | Behaviours |
 |---|---|---|
-| gating | `gating/…/RootScriptsAgreementGatingTest.kt` | the root settings' `pluginManagement.plugins` versions of Kotlin JVM, the serialization plugin and Dokka equal the marker dependencies in `build-logic/build.gradle.kts`; the settings' `include` list equals `BotToolsBuild.FEATURE_MODULES` plus `:bottools`; the root script's `dokka(project(...))` modules equal `FEATURE_MODULES` and its `featureModules` literal equals it; each module directory exists and equals its artifact id; every module build file applies `bottools.published-library`; the catalog's versions are the four of the design; `BotToolsBuild.EXPERIMENTAL_MARKER` names an existing file and package; `config/detekt/detekt.yml` activates the rule |
+| gating | `gating/…/RootScriptsAgreementGatingTest.kt` | the root settings' `pluginManagement.plugins` versions of Kotlin JVM, the serialization plugin and Dokka equal the marker dependencies in `build-logic/build.gradle.kts` (the four lines that name the Kotlin version agree), and the Kotlin and serialization versions equal each other; the settings' `include` list equals `BotToolsBuild.FEATURE_MODULES` plus `:bottools`; the root script's `dokka(project(...))` modules equal `FEATURE_MODULES` and its `featureModules` literal equals it; each module directory exists and equals its artifact id; every module build file applies `bottools.published-library`; the catalog's versions are the four of the design (JDA 6.7.0, jda-ktx 0.15.0, kotlinx-coroutines 1.11.0, kotlinx-serialization 1.13.0); `BotToolsBuild.EXPERIMENTAL_MARKER` names an existing file and package; `config/detekt/detekt.yml` activates the rule |
 | gating | `gating/…/BuildLogicPluginsGatingTest.kt` | both convention plugin ids exist as files; `bottools.published-library` applies `bottools.kotlin-library`; the build identity is `bottools-build-logic` |
-| gating | `gating/…/WorkflowsAgreementGatingTest.kt` | `ci.yml` holds the jobs named `Build (gradlew build)`, `API docs (Dokka)` and `build-logic (TestKit)`, and `secret-scan.yml` holds `Secret scan (gitleaks)`; no job name, workflow name or concurrency group is shared across the four files; `ci.yml` has no `paths:`, no job-level `if:`; every `uses:` is a 40-hex commit and the six commits of the plan's table are the only ones; `release.yml` holds no `write` permission, the four tag globs and no `branches:`; `pages.yml` grants `contents: read` at the workflow and `pages: write` and `id-token: write` only inside the deploy job, `cancel-in-progress: false`, `include-hidden-files: true` |
-| component | `component/…/BotToolsBuildComponentTest.kt` | `registerTestSetTasks` registers seven `Test` tasks named `gatingTest` … `uatTest`, group `verification`, on the JUnit Platform, each filtered by its package pattern with `isFailOnNoMatchingTests` false; a second registration throws `InvalidUserDataException`; `TestSet` rejects a blank id; the three `register…` helpers wire the inputs their tasks declare (metadata from every `GenerateModuleMetadata`, the runtime classpath, the sources) |
+| gating | `gating/…/WorkflowsAgreementGatingTest.kt` | `ci.yml` holds the jobs named `Build (gradlew build)`, `API docs (Dokka)` and `build-logic (TestKit)`, and `secret-scan.yml` holds `Secret scan (gitleaks)`; no job name, workflow name or concurrency group is shared across the four files, and `pages.yml`'s workflow name is `GitHub Pages`; `ci.yml` has no `paths:`, no job-level `if:`; every `uses:` is a 40-hex commit and the six commits of the plan's table are the only ones; `release.yml` holds no `write` permission, the four tag globs and no `branches:`; `pages.yml` grants `contents: read` at the workflow and `pages: write` and `id-token: write` only inside the deploy job, `cancel-in-progress: false`, `include-hidden-files: true` |
+| component | `component/…/BotToolsBuildComponentTest.kt` | eight tests, on a `ProjectBuilder` project with no plugin applied: `registerTestSetTasks` returns seven providers in test-set order, a duplicate check on the expected task-name list opens the test, and the project holds exactly those tasks (`gatingTest` … `uatTest`); each task is a plain `Test` in group `verification`; each runs on the JUnit Platform; each description is the test set's description with a full stop; each selects exactly its package pattern (`com.spartanlabs.testing.<id>.bottools.*`) and tolerates no matching tests (`isFailOnNoMatchingTests` false); each runs the classes directories and classpath it was given (`assertSame`); a second registration on the same project throws `InvalidUserDataException` naming `gatingTest`; `TestSet` rejects a blank id (empty and spaces) with `IllegalArgumentException`. The wiring of the three `registerVerify…` helpers is tested in the component test of each task, below |
 | component | `component/…/JavaFloorScanComponentTest.kt` | WebTools' behaviours: a class at the floor passes; above the floor fails naming the entry; `META-INF/versions/` ignored; a non-class `.class` fails; a variant at the floor passes, another version or none fails; documentation variants ignored; an unreadable file is a `Result` failure |
-| component | `component/…/VerifyJavaFloorComponentTest.kt` | passes on a clean module and writes its one-line report; fails and writes none on a violation; **zero classes pass when `sources` is empty and fail when it is not**; no library variant fails in both cases; a stale report is deleted by a failing run |
+| component | `component/…/VerifyJavaFloorComponentTest.kt` | passes on a clean module and writes its one-line report; fails and writes none on a violation; **zero classes pass when `sources` is empty and fail when it is not**; no library variant fails in both cases; a stale report is deleted by a failing run; `registerVerifyJavaFloor` wires the jars, the runtime classpath and the sources the task declares, and a second registration throws `InvalidUserDataException` (added in the step `floor`) |
 | component | `component/…/LoggingBackendScanComponentTest.kt` | over generated jars: a slf4j 2 provider file and a slf4j 1 `StaticLoggerBinder.class` are found, also under `META-INF/versions/<n>/` and in a directory; slf4j-api, a bridge, a `log4j-to-slf4j`-shaped jar (log4j's own provider file) and a kotlin-logging-shaped jar are clean; every barred module is found by coordinates and no non-barred one; the version part is ignored by `barredBy`; an unreadable jar is a `Result` failure |
-| component | `component/…/VerifyNoLoggingBackendComponentTest.kt` | an empty file collection passes and writes the report; a provider jar fails with the module, jar, coordinates, rule and the fix in the message; a barred coordinate with a clean jar fails; the report is written only on success |
-| component | `component/…/ReleasableMetadataScanComponentTest.kt` | over JSON fixtures: strict edges in both library variants pass; a plain `requires` fails naming the variant and edge; a missing edge fails; the pin in `dependencyConstraints[]` or `dependencies[]` both count; an edge present in only one variant passes when its `strictly` is right; a `-SNAPSHOT` requirement at a non-snapshot version fails in either array; the same at a snapshot version passes; the sources variant (category `documentation`, runtime usage) is ignored; `component.version` other than the published version fails; no library variant counts zero; a non-JSON file is a `Result` failure; `tagViolation` accepts `v1.0.0` and `1.0.0` for `1.0.0`, `1.0.0a` for `1.0.0a`, rejects `1.0.0` for `1.0.1`, and null passes |
-| component | `component/…/VerifyReleasableMetadataComponentTest.kt` | no metadata files fails ("nothing to check"); a clean file passes and writes the report; a violation fails and leaves no report; a release tag that disagrees fails; the edge map reaches the scan |
+| component | `component/…/VerifyNoLoggingBackendComponentTest.kt` | an empty file collection passes and writes the report; a provider jar fails with the module, jar, coordinates, rule and the fix in the message; a barred coordinate with a clean jar fails; the report is written only on success; `registerVerifyNoLoggingBackend` wires the runtime classpath's artifact files and their coordinates, and a second registration throws `InvalidUserDataException` (added in the step `logging`) |
+| component | `component/…/ReleasableMetadataScanComponentTest.kt` | over JSON fixtures: strict edges in both library variants pass; a plain `requires` fails naming the variant and edge; a missing edge fails; the pin in `dependencyConstraints[]` or `dependencies[]` both count; an edge present in only one variant passes when its `strictly` is right; a `-SNAPSHOT` requirement at a non-snapshot version fails in either array; the same at a snapshot version passes; the sources variant (category `documentation`, runtime usage) is ignored; `component.version` other than the published version fails; no library variant counts zero; a non-JSON file is a `Result` failure; `tagViolation` accepts `v1.0.0` and `1.0.0` for `1.0.0`, `1.0.0a` for `1.0.0a`, rejects `1.0.0` for `1.0.1`, and null passes; at a release version a `kotlin-stdlib` requirement of `2.5.0-RC` passes (the scan refuses `-SNAPSHOT` only and classifies no pre-release token) |
+| component | `component/…/VerifyReleasableMetadataComponentTest.kt` | no metadata files fails ("nothing to check"); a clean file passes and writes the report; a violation fails and leaves no report; a release tag that disagrees fails; the edge map reaches the scan; `registerVerifyReleasableMetadata` takes its metadata from every `GenerateModuleMetadata` task, its version from the project's, and its tag from the `bottools.releaseTag` property, and a second registration throws `InvalidUserDataException` (added in the step `metadata`) |
 | component | `component/…/UmbrellaJarScanComponentTest.kt` | sources: every module `.kt` present passes; a missing one fails naming it; an unowned `.kt` fails; no `.kt` anywhere fails ("nothing to fold"); a module with no source is neither required nor an excuse. javadoc: `<module>/index.html` plus a further page per module with source passes; a missing module fails; only the two chrome pages fails; a module with no source adds no requirement |
 | component | `component/…/VerifyUmbrellaJarsComponentTest.kt` | each task builds its module-to-sources map from `sourceFiles` and `rootDirectory`, calls the scan and unwraps it; an unreadable archive fails |
-| deterministic | `deterministic/…/BotToolsBuildDeterministicTest.kt` | `classFileMajor(21)` is 65 and `classFileMajor(8)` 52; the seven set ids, task names and package patterns in order; `FEATURE_MODULES` is the five directory names; `JAVA_FLOOR` and `JDK_TOOLCHAIN` are 21 and are separate constants |
-| integration | `integration/…/KotlinLibraryConventionIntegrationTest.kt` | in a generated module: main source without a visibility modifier fails `compileKotlin`; the compiled class has major 65; `check --dry-run` lists `:detektMain` and `:detektTest`; a module with no main source runs `compileKotlin` and `detektMain` as `NO-SOURCE`; JUnit 5 runs a test; logback is on the test runtime classpath and not on `runtimeClasspath` |
-| integration | `integration/…/DetektSuspendFunSwallowedCancellationIntegrationTest.kt` | the seeded `suspend fun f() = runCatching { delay(1) }` fails `check` at `:detektMain` naming the rule, while `detekt` (plain) passes; the same file with the rule's compliant shape passes `check`; with `config/detekt/detekt.yml` absent the rule does not run (the test states it, so the config's role is proved) |
-| integration | `integration/…/ApiValidationIntegrationTest.kt` | `apiCheck` fails before a dump exists ("Expected file with API declarations"); `apiDump` writes `api/<module>.api` (zero bytes for a module with no source); `apiCheck` then passes and `check` depends on it; a declaration marked `@ExperimentalBotToolsApi` leaves the dump while the marker class stays |
-| integration | `integration/…/DokkaConventionIntegrationTest.kt` | an undocumented public class fails `dokkaGeneratePublicationHtml` and `check`; a broken KDoc link fails it; a missing theme file fails it (`NoSuchFileException`); the module's javadoc jar holds the Dokka output |
+| deterministic | `deterministic/…/BotToolsBuildDeterministicTest.kt` | six tests: `classFileMajor(21)` is 65 and `classFileMajor(8)` 52; the seven set ids in order (`testSetIds`, with a duplicate check on the expected list that opens the test, so equality with it also rules out duplicates), their task names (the id followed by `Test`) and their package patterns (`com.spartanlabs.testing.<id>.bottools.*`) in order; `FEATURE_MODULES` is the five directory names; `JAVA_FLOOR` and `JDK_TOOLCHAIN` are 21 and are separate constants (each is a declared field of `BotToolsBuild`) |
+| integration | `integration/…/KotlinLibraryConventionIntegrationTest.kt` | in a generated module: main source without a visibility modifier fails `compileKotlin`; the compiled class has major 65; `check --dry-run` lists `:detektMain` and `:detektTest`; a module with no main source runs `compileKotlin` and `detektMain` as `NO-SOURCE`; JUnit 5 runs a test; logback is on the test runtime classpath and not on `runtimeClasspath`; **`compileKotlin` runs at language version 2.5 and API version 2.5** (a printing task in the generated script reads the compile task's `compilerOptions`, run with `--no-configuration-cache`), and a compiled class's `kotlin.Metadata` `metadataVersion` is `[2, 5, 0]` (the generated module's own test reads it); the generated build runs the Kotlin Gradle plugin 2.5.0-RC |
+| integration | `integration/…/DetektSuspendFunSwallowedCancellationIntegrationTest.kt` | every fixture compiles at language version 2.5 against `kotlin-stdlib` 2.5.0-RC and uses no language feature that exists only from Kotlin 2.5. The seeded `suspend fun f() = runCatching { delay(1) }` fails `check` at `:detektMain` naming the rule, while `detekt` (plain) passes; **a second fixture, whose `runCatching` wraps a suspend function declared in another module of the generated build, also fails `check` at that module's `:detektMain`**; the same file with the rule's compliant shape passes `check`; **with `detekt { debug = true }` in the test project, the fixtures' detekt output holds no "compiler errors found during analysis" line**; with `config/detekt/detekt.yml` absent the rule does not run (the test states it, so the config's role is proved) |
+| integration | `integration/…/ApiValidationIntegrationTest.kt` | `apiCheck` fails before a dump exists ("Expected file with API declarations"); `apiDump` writes `api/<module>.api` (zero bytes for a module with no source); `apiCheck` then passes and `check` depends on it; a declaration marked `@ExperimentalBotToolsApi` leaves the dump while the marker class stays; the classes read are compiled by the 2.5.0-RC compiler, so this is the validator's proof on that toolchain |
+| integration | `integration/…/DokkaConventionIntegrationTest.kt` | an undocumented public class fails `dokkaGeneratePublicationHtml` and `check`; a broken KDoc link fails it; a missing theme file fails it (`NoSuchFileException`); the module's javadoc jar holds the Dokka output; **every Dokka source set of a generated module carries `languageVersion` and `apiVersion` "2.5"** (a printing task in the generated script walks `dokka.dokkaSourceSets`, run with `--no-configuration-cache`); a documented module compiled against `kotlin-stdlib` 2.5.0-RC passes `dokkaGeneratePublicationHtml` under `failOnWarning` |
 | integration | `integration/…/TestSetSelectionIntegrationTest.kt` | each of the seven tasks runs exactly the tests of its package and no others; a set with no test passes; `test` runs every set |
 | integration | `integration/…/PublishedJvmVersionAttributeIntegrationTest.kt` | the published `module.json` declares `org.gradle.jvm.version` 21 on `apiElements` and `runtimeElements` |
 | integration | `integration/…/LoggingBackendCheckIntegrationTest.kt` | a module with logback as `implementation` fails `check` at `:verifyNoLoggingBackend`; with it as `testRuntimeOnly` passes; with slf4j-api and kotlin-logging alone passes; with no dependency at all passes |
-| integration | `integration/…/ReleasableMetadataIntegrationTest.kt` | in a generated umbrella-shaped build: the published `module.json` carries `strictly` in `dependencyConstraints[]` of both variants and a plain `requires` in `dependencies[]`; the POM shows no `strictly` and a `dependencyManagement` block; `verifyReleasableMetadata` passes; with the constraint declared as `require` it fails; at a release version with a `-SNAPSHOT` dependency it fails; `publishToMavenLocal` runs it first; `-Pbottools.releaseTag` mismatching the version fails |
+| integration | `integration/…/ReleasableMetadataIntegrationTest.kt` | in a generated umbrella-shaped build: the published `module.json` carries `strictly` in `dependencyConstraints[]` of both variants and a plain `requires` in `dependencies[]`; the POM shows no `strictly` and a `dependencyManagement` block; every published module's `module.json` carries a plain `requires` edge to `kotlin-stdlib` at the plugin's version (`2.5.0-RC`); `verifyReleasableMetadata` passes; with the constraint declared as `require` it fails; at a release version with a `-SNAPSHOT` dependency it fails; `publishToMavenLocal` runs it first; `-Pbottools.releaseTag` mismatching the version fails |
 | integration | `integration/…/UmbrellaJarsIntegrationTest.kt` | a generated umbrella with two modules holding source and one with none: both jar guards pass, and fail when a module's source file is removed from the sources jar |
 | e2e | `e2e/…/DokkaAggregationEndToEndTest.kt` | the real root script's Dokka block and `verifyDocsAggregate` (read from the repository root) in a generated build: the aggregate holds `<module>/index.html` for a module with source; with the Kotlin plugin missing from the root classpath the build still succeeds under `failOnWarning` and `verifyDocsAggregate` fails; with no module source it fails |
 | e2e | `e2e/…/IncludedBuildEndToEndTest.kt` | this `build-logic`'s sources included through `pluginManagement` in a generated build apply both plugins; a consumer build that includes the generated library build as a composite resolves `group:name` of the umbrella and every module to projects, ignoring a different requested version |
@@ -1938,7 +2321,10 @@ generated composite), `SampleProject` and `ModuleSource` (generated modules), `J
 **Not automated.** The hosted behaviour: whether GitHub parses the three workflow files, whether the four required checks satisfy the ruleset, the
 GitHub Pages deployment and the live site (read in S15 and S16, once, from the runs); that a direct push to `main` is refused after P3 (no push is attempted); the
 rendered look of the Dokka theme and of the landing page (a human reads `/api/` and the page once after the first deployment); the "Enable SNAPSHOTs" switch
-and any real publish; the validator's and detekt's behaviour on dependency bumps beyond the pinned versions.
+and any real publish; the validator's and detekt's behaviour on dependency bumps beyond the pinned versions; detekt's accuracy in a file that uses a language feature that exists only from
+Kotlin 2.5 (accepted, and barred by no test: the fixtures use none); the consumer floor on Kotlin 2.4.0 itself (S8's consumer step runs 2.4.21, the newest of that line, once, and no
+test runs on every build); the behaviour of artifacts built on the release candidate once 2.5.0 is released (they are rebuilt, never reused); the hand check before a release
+(a step of `CONTRIBUTING.md`, not a test).
 
 **The hygiene procedure's re-runs** are in S13; their expected results are stated there.
 
@@ -1949,10 +2335,39 @@ and any real publish; the validator's and detekt's behaviour on dependency bumps
 - **A pre-release detekt in `check`.** It adds nothing to a published artifact, so a bump can break only `check`; a bump goes with the seeded-violation test
   passing; known issues #9793, #9121 and #9297 do not apply to a clean CI run with `parallel` off and no ktlint wrapper. If a later alpha renames the rule or
   its config key, `DetektSuspendFunSwallowedCancellationIntegrationTest` is the test that goes red.
-- **Dokka 2.2.0, not 2.3.0.** 2.3.0 fails a documented subclass whose superclass holds private members typed from an `implementation` dependency (the logger
-  field of #4's classes will be that shape). Re-evaluate at the first Dokka release after 2.3.0, with the real modules and `failOnWarning` on.
-- **Untested pairings.** vanniktech 0.37.0 states Gradle 9.6.0 as its newest tested release and Dokka states no maximum; both ran clean on 9.7.1 in the
-  reproductions. A failure is fixed in the plugin that reports it.
+- **detekt's accepted accuracy loss.** detekt embeds Kotlin 2.4.10, one minor below the build's. In a file that uses a language feature that exists only
+  from Kotlin 2.5, its type-resolved analysis is less accurate: the line "There were N compiler errors found during analysis. This affects accuracy of
+  reporting." appears in the task's output, the rules run on with reduced accuracy in that file, and the build does not fail. A reviewer sees the line; no
+  rule, check or test bars the feature. If a file that uses such a feature also holds the `runCatching`-around-a-suspend-call shape the rule exists for, the
+  rule may miss it until the pin moves to a detekt release built on Kotlin 2.5.0.
+- **The Kotlin Gradle plugin 2.5.0-RC on Gradle 9.7.1.** The plugin's tests name Gradle 9.7.0, not the patch release 9.7.1, and no public build on 9.7.x
+  with a 2.5 pre-release plugin was found. The first run (S3's `build-files` check, S4, S8) settles it; a failure is fixed in the plugin that reports it, and the
+  wrapper moves only if the plugin's documented range excludes 9.7.1 (a newer Gradle embeds Kotlin 2.4.x as well and would not close the gap).
+- **`kotlin-dsl` with the release-candidate plugin on `build-logic`'s classpath.** No "Unsupported Kotlin plugin version" warning is expected (Gradle's check
+  compares the plugin Gradle itself applies); untested. A compile failure would mean a class of the plugin carries metadata above 2.5.0.
+- **The multiple-projects error.** Kotlin 2.5 makes a plugin loaded in more than one project's class loader an error. The root's `apply false` request is
+  meant to share one plugin with the subprojects; the clean-clone build and the TestKit builds prove it. `kotlin.pluginLoadedInMultipleProjects.ignore=true` is a
+  fallback only.
+- **Dokka 2.3.0 reading the 2.5.0-RC standard library under `failOnWarning`.** Dokka embeds compiler 2.5.0-dev-3229, a development build older than the
+  2.5.0-RC standard library; the metadata version is equal, but no public build combines the two, so it is unobserved. A warning is fixed in
+  `bottools.published-library` by a documented suppression of that warning, never by `failOnWarning` off.
+- **Regression 4620 in later units.** Dokka 2.3.0's regression fires on a documented class in one module that inherits, from a class in another module, a
+  private member typed from that module's `implementation` dependency (a class-level logger of #4's classes will be that shape if a documented subclass in
+  another module inherits it). It is fixed on Dokka's `master` and in no release. This unit cannot trigger it; every later unit avoids the shape
+  until the Dokka pin moves to the first release that carries pull request 4628 ([Design](#the-documentation-abi-and-static-analysis-gates)).
+- **The validator by source only.** No public build runs binary-compatibility-validator 0.18.2 on 2.5.0-RC. `apiCheck` on the markers and
+  `ApiValidationIntegrationTest` are its proof; the fallback is the plugin's own ABI validation, with the same dump location.
+- **The consumer floor is a best-effort reading.** A compiler reads metadata up to its own minor plus one; Kotlin calls that preferred, not guaranteed. S8's
+  consumer compile on 2.4.21 shows it for the newest 2.4 release. Consumers on Kotlin 2.3 and older fail with the incompatible-metadata error; a
+  consumer's standard library is raised to 2.5.
+- **No guard against a release on the release candidate.** `verifyReleasableMetadata` refuses `-SNAPSHOT` only, so every published module's metadata carries a plain
+  `requires 2.5.0-RC` edge to `kotlin-stdlib` and nothing in the build stops a release cut while the pin is the release candidate. The hand check in
+  `CONTRIBUTING.md` is the only control; what the release candidate built is rebuilt on 2.5.0, never reused.
+- **Untested pairings.** vanniktech 0.37.0 states Gradle 9.6.0 as its newest tested release (its test matrix runs the 2.5.0-RC plugin) and Dokka states no maximum;
+  both ran clean on 9.7.1 in the reproductions, on the 2.2.x plugin. A failure is fixed in the plugin that reports it.
+- **The set's pairings.** The serialization compiler plugin at 2.5.0-RC with the 1.13.0 runtime is the usual pairing, not one documented as supported; jda-ktx
+  0.15.0 is built against JDA 6.5.0 and proven by linkage, not by behaviour (notably JDA 6.7.0's snapshot channels in interaction events); WebTools'
+  coroutines 1.10.2 running on 1.11.0 is not link-checked (the next unit's concern).
 - **Required-check coupling and flakiness.** Four required checks, no bypass actor: a flaky job blocks every merge until re-run, and a renamed job needs the
   ruleset edited first. `build-logic (TestKit)` runs nested Gradle builds that download on a cold cache (about 83 seconds on one host for WebTools'; the job's
   timeout is 60 minutes). `strict` makes every other merge cost a CI re-run.
@@ -1966,10 +2381,12 @@ and any real publish; the validator's and detekt's behaviour on dependency bumps
   It is dead weight until Phase 17.
 - **Wrapper replacement.** The new `gradle-wrapper.jar` is validated on every CI run by `setup-gradle`'s default wrapper validation; a locally built jar that
   disagrees with the published checksums fails there.
-- **Local setups.** The build needs a JDK of 17 or newer to start Gradle; the JDK 21 toolchain is provisioned by foojay when absent. `gradlew` must keep its
+- **Local setups.** The build needs a JDK of 17 or newer to start Gradle (the Kotlin 2.5 compiler's JDK 17 minimum is an error; JDK 21 meets it); the JDK 21 toolchain is provisioned by foojay when absent. `gradlew` must keep its
   executable bit (`git update-index --chmod=+x`), and `.gitattributes` normalises line endings.
 - **Cross-repository impact.** MagicBot (#2) consumes this build by composite: module directories equal ids, the plugin sets `group` and `version`, and
-  its included `build-logic` sits beside MagicBot's own in one composite without a clash. WebTools (#9's work) is untouched here. `SpartanLaboratories/.github` is untouched; its issue #6 is expected to change
+  its included `build-logic` sits beside MagicBot's own in one composite without a clash. MagicBot builds on Kotlin 2.4.0 or newer (the consumer floor; a
+  composite reads the same classes as a published artifact) and takes `kotlin-stdlib` 2.5; that is MagicBot's own work, and the composite's Gradle must suit
+  the library's Kotlin Gradle plugin (2.5.0-RC enforces a minimum of Gradle 8.14). WebTools (#9's work) is untouched here. `SpartanLaboratories/.github` is untouched; its issue #6 is expected to change
   the Dokka standard in a direction this build already follows.
 - **Concurrency and performance.** No task shares mutable state; every task input is a task property, so the configuration cache holds. `./gradlew build`
   on CI is dominated by Dokka per module and by detekt's type resolution; neither is measured here.
@@ -1983,23 +2400,27 @@ and any real publish; the validator's and detekt's behaviour on dependency bumps
 
 - **Branch:** `feat/issue-3-build-skeleton` (exists, cut from `main`). The change is a feature: `feat` for what adds capability, `build`, `refactor`, `docs` and
   `chore` where they fit. Scopes are the ones `CONTRIBUTING.md` defines. Every commit message ends with the attribution lines the run's instructions give.
-- **Commit sequence**, each a coherent unit (the stage that produces it in parentheses). This plan document is committed in the first one:
-  1. `build(build): move the Gradle wrapper to 9.7.1` — S1, and `plan.md` (this document).
-  2. `refactor(legacy): move the 7.x sources under legacy/` — S2.
-  3. `feat(build): add build-logic with the convention plugins, the check tasks and their tests` — S3 and S4.
+- **Commit sequence**, each a coherent unit (the stage that produces it in parentheses). Commits 1 and 2 are made. This plan document is committed with the first
+  commit that is not yet made, the third, together with its committed version kept at `superseded/plan-2026-11-23.md`:
+  1. `build(build): move the Gradle wrapper to 9.7.1` — S1 (committed).
+  2. `refactor(legacy): move the 7.x sources under legacy/` — S2 (committed).
+  3. `feat(build): add build-logic with the convention plugins, the check tasks and their tests` — S3 and S4, with `plan.md` (this document) and
+     `superseded/plan-2026-11-23.md`.
   4. `feat(core): add the six-module build, the stability markers and the walking skeleton's checks` — S6 (settings, root, catalog, properties, detekt config, theme
      assets, the five modules, the markers, the linkage tests, the dumps).
   5. `feat(umbrella): add the bottools umbrella with its strict pins and jar guards` — S7.
   6. `feat(site): add the project site` — S9.
-  7. `feat(ci): add the CI, Pages and Release workflows` — S10.
+  7. `feat(ci): add the CI, GitHub Pages and Release workflows` — S10.
   8. `docs: add CONTRIBUTING, LICENSE, the README stub and the changelog entries` — S11.
   9. `docs(scan): correct the comments, docstrings and message text of the secret-scan files and ignore __pycache__` — S12.
-  10. `docs: add the dated callouts on the architecture and the parent consequences` — S14, with this folder's `consequences.md` and the folded-in issues' plans.
+  10. `docs: rewrite the parent documents for Kotlin 2.5 and add their dated callouts` — S14: the rewrites of `../architecture.md` and `../roadmap.md`, the dated
+     notes on the architecture and the parent consequences, their superseded copies (`../superseded/architecture-2026-11-23.md`,
+     `../superseded/roadmap-2026-11-23.md`), this folder's `consequences.md` and `final-implementation.md`, and the folded-in issues' plans.
 - **Kept out of every commit:** the boards' uncommitted files (`docs/plans/board.js`, `board.json`, `index.html`, the Phase 0 boards' `dashboard.html`, `plan.js`,
   `plan.json`, and this folder's `dashboard.html`, `plan.js`, `plan.json`) belong to the boards and are committed with them, separately; any pre-existing
   working-tree change not listed here is flagged, not carried. `docs/plans/.live/` and `graphify-out/` are ignored by the checkout already.
-- **Landing:** one pull request from the branch to `main`, merged with a merge commit; its body closes #3, #29 and #33 and never #1. The landing request
-  carries the merge condition of [S15](#s15--the-landing): the four checks succeed on the pull request before the merge. The first `Pages` run is the merge's
+- **Landing:** one pull request from the branch to `main`, merged with a merge commit; its body closes #3, #29, #33 and #57 and never #1. The landing request
+  carries the merge condition of [S15](#s15--the-landing): the four checks succeed on the pull request before the merge. The first `GitHub Pages` run is the merge's
   push to `main`, so P1 precedes it.
 - **The version.** This change sets `1.0.0-SNAPSHOT` in `BotToolsBuild.VERSION` (the 7.x build said `7.5-SNAPSHOT`); the landing moves no further version,
   and its requests say so. The changelog entries stay under `## [Unreleased]`.
@@ -2009,13 +2430,29 @@ and any real publish; the validator's and detekt's behaviour on dependency bumps
 
 ## Interfaces with sibling units
 
+**Every later unit takes from this unit:**
+- **Kotlin 2.5 at language and API version 2.5**, from `bottools.kotlin-library` (the Kotlin Gradle plugin 2.5.0-RC, then 2.5.0; the plugin and
+  the serialization compiler plugin move together), the JDK 21 toolchain and the Java floor of 21, on Gradle 9.7.1. Library code may use language features that
+  exist only from Kotlin 2.5. The unused return value checker prints warnings at language version 2.5 and the build turns no warning into an error.
+- **The library versions** in `gradle/libs.versions.toml`: JDA 6.7.0, jda-ktx 0.15.0, kotlinx-coroutines 1.11.0 (core and test), kotlinx-serialization 1.13.0.
+- **The consumer floor:** consumers compile with Kotlin 2.4.0 or newer and take `kotlin-stdlib` 2.5; no unit raises the floor without changing the README, the
+  CHANGELOG and the parent architecture.
+- **The context-parameters rule:** no Kotlin context parameters in a public signature (context arguments and callable references to such functions are still
+  experimental, and adding one to a published function later changes its signature); internal code may use their stable form.
+- **The Dokka 4620 shape to avoid, until the Dokka pin moves to the first release that carries pull request 4628:** no documented class inherits, from a class
+  in another module, a private member whose type comes from that module's `implementation` dependency, such as a class-level logger in a `bottools-core` class
+  that another module's documented class extends; a top-level `private val logger` is not that shape.
+- **detekt's accuracy on 2.5-only features:** in a file that uses a language feature that exists only from Kotlin 2.5, detekt's type-resolved analysis is less accurate
+  (the line "There were N compiler errors found during analysis" in its output, the rules running on, no build failure); nothing bars the feature.
+
 **`core-foundation` (#4) takes from this unit:**
-- `bottools-core` with JDA 6.7.0 (`api`), kotlinx-coroutines 1.10.2 (`api`) and jda-ktx 0.14.2 (`implementation`) declared, its package root
+- `bottools-core` with JDA 6.7.0 (`api`), kotlinx-coroutines 1.11.0 (`api`) and jda-ktx 0.15.0 (`implementation`) declared, its package root
   `com.spartanlabs.bottools.*`, and the two markers in `com.spartanlabs.bottools.annotation`.
 - The conventions every module gets from `bottools.published-library`: explicit API mode, KDoc enforced by Dokka (`reportUndocumented`, `failOnWarning`), the
   validator with `@ExperimentalBotToolsApi` in `nonPublicMarkers` (the first declaration added to a zero-byte dump fails `apiCheck` until `apiDump` is run
   and the diff reviewed), detekt with `SuspendFunSwallowedCancellation` on `detektMain` and `detektTest` (so `suspendCatching` is written to rethrow
-  `CancellationException` first or start with `ensureActive()`), the JDK 21 toolchain and the Java floor of 21.
+  `CancellationException` first or start with `ensureActive()`), the JDK 21 toolchain and the Java floor of 21. A class-level logger in a class that another
+  module's documented class inherits is the 4620 shape above: #4 writes its loggers as top-level `private val`s, or in classes no other module's documented class extends.
 - The seven test-set tasks and their packages `com.spartanlabs.testing.<set>.bottools.<production package>`, JUnit 5 and kotlin-test on the test classpath, and
   logback 1.6.7 as the tests' backend. MockK and `kotlinx-coroutines-test` are not declared: #4 adds each with the first test that needs it.
 - **How a logging module declares logging:** add `kotlin-logging = "8.0.7"` (`io.github.oshai:kotlin-logging-jvm`) and `slf4j-api = "2.0.19"`
@@ -2044,6 +2481,9 @@ and any real publish; the validator's and detekt's behaviour on dependency bumps
 - **The CI workflow it adds lanes to:** `ci.yml` with the three required jobs by fixed names; a new required lane needs the ruleset edited with it, and a lane that
   is not required needs no ruleset change. `ci.yml`'s conventions (pinned commits, `contents: read`, group `ci-${{ github.ref }}`) are the pattern.
 - The `build-logic` identity `bottools-build-logic` and the composite behaviour the end-to-end test proves (a composite includes the umbrella and substitutes every module).
+- **The set it aligns to:** kotlinx-coroutines 1.11.0 is the catalog's version, so WebTools' plain 1.10.2 requirement resolves to 1.11.0 and #9's constraints and
+  `verifyClasspathAlignment` expect that value; WebTools' release must carry Kotlin metadata a Kotlin 2.5 compiler reads (2.6.0 or older), a JVM target of 21 or lower
+  and no `-SNAPSHOT` in its POM.
 
 **MagicBot's skeleton (SpartanLaboratories/MagicBot#2) takes:**
 - Module directories equal artifact ids, and `bottools.published-library` sets `group` `io.github.spartanlaboratories` and `version` `1.0.0-SNAPSHOT`, so Gradle's composite
@@ -2051,6 +2491,8 @@ and any real publish; the validator's and detekt's behaviour on dependency bumps
 - An included build at `build-logic/` whose root project name is `bottools-build-logic`. Gradle identifies an included build by its path, so MagicBot's own
   `build-logic` needs no particular name to sit in the same composite. The root project name is `KotlinBottools`.
 - No WebTools include yet (that is #9): a composite beside the library builds without a WebTools checkout until then.
+- **The consumer floor:** MagicBot builds on Kotlin 2.4.0 or newer and takes `kotlin-stdlib` 2.5 (MagicBot's own work); the composite reads the same classes as a
+  published artifact.
 
 **`release-1.0.0-and-archive` (#16) takes:**
 - `release.yml`: verify only, on a pushed tag in either form (`vX.Y.Z`, `X.Y.Z`) and the lettered forms; it runs `build` and `verifyReleasableMetadata` with
@@ -2059,7 +2501,11 @@ and any real publish; the validator's and detekt's behaviour on dependency bumps
   non-snapshot version (a key and the Central credentials are the release process's).
 - **Where the version lives:** `BotToolsBuild.VERSION` in `build-logic/src/main/kotlin/BotToolsBuild.kt`; the release changes that line (the pins follow, as they read the
   project's own version) and moves `CHANGELOG.md`'s `[Unreleased]` entries under the new version heading.
-- **Deleting `legacy/`** (`git rm -r legacy`), removing the README's `legacy/` paragraph and writing the full README; nothing else in the build refers to `legacy/`.
+- **The Kotlin pin, by hand:** before a release, the Kotlin version named in `build-logic/build.gradle.kts` and the root `settings.gradle.kts` is a released Kotlin, 2.5.0 or
+  later, and the published module metadata's `kotlin-stdlib` requirement carries no pre-release qualifier (`CONTRIBUTING.md`'s publishing section). The build does not
+  check it. The release builds from a clean checkout on 2.5.0; nothing the release candidate built is reused.
+- **Deleting `legacy/`** (`git rm -r legacy`), removing the README's `legacy/` paragraph and writing the full README (with the consumer statement at its then-current
+  versions); nothing else in the build refers to `legacy/`.
 
 ---
 
@@ -2073,8 +2519,19 @@ touched.
 
 **Left for later:**
 - The first snapshot, after the namespace's "Enable SNAPSHOTs" switch (the maintainer's), by hand from a clean `main`.
-- Re-evaluating Dokka 2.3.0 (or its successor) against the real modules under `failOnWarning`; moving detekt to a stable 2.x, or dropping the pre-release pin, with
-  the seeded-violation test passing.
+- **The Kotlin pin moves to 2.5.0** when it is released (planned for December 2026 on an approximate schedule) and in any case before the first release: four version
+  strings (the two markers of `build-logic/build.gradle.kts` and the two `pluginManagement` lines of the root `settings.gradle.kts`, kept equal by
+  `RootScriptsAgreementGatingTest`), then the clean-clone build again, and a re-read of the plugin's documented Gradle range and of `IS_PRE_RELEASE` for 2.5.0. The
+  move is a hand check in `CONTRIBUTING.md`'s publishing section (before a release: the Kotlin version in both files is 2.5.0 or later, and the published module
+  metadata's `kotlin-stdlib` requirement carries no pre-release qualifier); no guard is added.
+- **Rebuild what the release candidate built** on 2.5.0: nothing built on the candidate is reused or published. The README's, the CHANGELOG's and the parent
+  documents' "2.5.0-RC" wording loses its "-RC" with the move.
+- **Dokka moves to the first release that carries pull request 4628** (the fix of regression 4620); until then a later unit avoids the shape the Design names. The
+  re-evaluation runs against the real modules with `failOnWarning` on.
+- **detekt moves to the first release built on Kotlin 2.5.0** ([#9786](https://github.com/detekt/detekt/issues/9786), draft
+  [#9888](https://github.com/detekt/detekt/pull/9888)), or a stable 2.x, with the seeded-violation test passing; until then its type-resolved analysis loses accuracy in a
+  file that uses a language feature that exists only from Kotlin 2.5.
+- **MagicBot builds on Kotlin 2.4.0 or newer** (MagicBot's own work).
 - The full README at `1.0.0`; deleting `legacy/` (Phase 17, #16).
 - Optional repository hardening this change leaves open: `sha_pinning_required`, a Dependabot configuration for the six action pins, a required review count.
 - A test of the ruleset's refusal of a direct push, if the maintainer wants one (it needs a push attempt, which no stage makes).
