@@ -90,8 +90,9 @@ val verifyJavaFloor = BotToolsBuild.registerVerifyJavaFloor(
     project,
     files(tasks.named<Jar>("jar").flatMap { it.archiveFile }),
     configurations.getByName("runtimeClasspath"),
-    // Read at execution, so a module's first source file changes the task's inputs.
-    fileTree("src/main/kotlin"),
+    // The module's Kotlin files, read at execution, so a module's first source file changes the task's inputs; any other
+    // file in the folder is no source.
+    fileTree("src/main/kotlin") { include("**/*.kt") },
 )
 val verifyNoLoggingBackend = BotToolsBuild.registerVerifyNoLoggingBackend(project, configurations.getByName("runtimeClasspath"))
 val verifyReleasableMetadata = BotToolsBuild.registerVerifyReleasableMetadata(project)
