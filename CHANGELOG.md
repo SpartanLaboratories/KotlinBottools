@@ -13,12 +13,17 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 - The six-artifact multi-module build (`bottools-core`, `bottools-data-sqlite`, `bottools-http`, `bottools-stats`,
   `bottools-plugins` and the `bottools` umbrella) at `1.0.0-SNAPSHOT`, with the `build-logic` convention plugins
   `bottools.kotlin-library` and `bottools.published-library`; the stability markers `@SupportedExtension` and
-  `@ExperimentalBotToolsApi`; a JDK 21 toolchain with a Java floor of 21 and `verifyJavaFloor`; explicit API mode, Dokka
-  with `reportUndocumented` and `failOnWarning`, the binary-compatibility validator, and detekt with
-  `SuspendFunSwallowedCancellation` on the type-resolving tasks; the seven test-set tasks; `verifyNoLoggingBackend` and
-  `verifyReleasableMetadata`, and the umbrella's strict pins on its five modules; the `CI`, `GitHub Pages` and `Release`
-  workflows; the project site; `CONTRIBUTING.md` and `LICENSE`; compile-level checks of JDA 6.7.0 with jda-ktx 0.15.0
-  and of kotlinx-serialization 1.13.0.
+  `@ExperimentalBotToolsApi`; a JDK 21 toolchain with a Java floor of 21 and `verifyJavaFloor`; explicit API mode,
+  Dokka with `reportUndocumented` and `failOnWarning`, the binary-compatibility validator, and detekt with
+  `SuspendFunSwallowedCancellation` on the type-resolving tasks; the seven test-set tasks; `verifyNoLoggingBackend`
+  and `verifyReleasableMetadata`, and the umbrella's strict pins on its five modules; the umbrella's sources and
+  javadoc jars, which fold in its modules' sources and API pages, each checked by its own task; every module's POM
+  with its name and description and the project's license, developer and SCM details; the aggregated API reference at
+  the root, checked by `verifyDocsAggregate`; the `CI` workflow, which also publishes every module to Maven Local and
+  checks the six artifacts, and the `GitHub Pages` and `Release` workflows; the project site, with checks of its
+  accessibility and its links; `CONTRIBUTING.md` and `LICENSE`; compile-level checks of JDA 6.7.0 with jda-ktx 0.15.0
+  and of kotlinx-serialization 1.13.0. The Java floor check and the umbrella's jar checks take only a module's Kotlin
+  files as source.
 - The `Secret scan` workflow (`.github/workflows/secret-scan.yml`). On every push and pull request to `main`, it scans
   the full history and the working tree with gitleaks 8.30.1, pinned and checked against its checksum, through the scan
   wrapper `.github/scripts/secret_scan.py`, after a canary has shown that the rules fire. Its log shows counts, rule

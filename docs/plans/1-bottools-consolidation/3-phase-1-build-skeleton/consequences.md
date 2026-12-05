@@ -15,13 +15,14 @@
   - the blast radius on GitHub, in this repository, on this machine and in the documents;
   - adoption;
   - the sibling units and the neighbouring issues;
-  - the known gaps;
+  - the known gaps, with the outcome of the plan's assumptions;
   - the follow-ups.
 
-  It is written with the plan and brought up to date with the build, with the outcome of the plan's assumptions, before the landing
-  that carries it.
+  It is written with the plan and brought up to date with the build, before the landing that carries it.
 - **Related:**
   - [`plan.md`](plan.md): the stages, the files and the checks;
+  - [`final-implementation.md`](final-implementation.md): the build as built, its acceptance, its measurements and its
+    deviations from the plan;
   - [`research/README.md`](research/README.md): the evidence;
   - the parent design, [`../architecture.md`](../architecture.md), unit `build-skeleton` (§14, unit 1), rewritten for Kotlin 2.5 and
     with its dated notes of 2026-11-18 on §1.1, §5.4 and §9; the roadmap, [`../roadmap.md`](../roadmap.md), rewritten for Kotlin 2.5;
@@ -41,8 +42,10 @@ None. Nothing is published to Maven Central or anywhere else, and no version is 
 - **What the artifacts ask of a consumer.** They are compiled at Kotlin language and API version 2.5, so a consumer compiles with
   Kotlin 2.4.0 or newer, and each module's Gradle Module Metadata and POM carry a plain requirement of `kotlin-stdlib` at the
   Kotlin plugin's version, `2.5.0-RC` while the pin is the release candidate, which puts the 2.5 standard library on the consumer's
-  compile and runtime classpaths ([plan, The toolchain and Java floor](plan.md#the-toolchain-and-java-floor)). What the release
-  candidate builds is rebuilt on 2.5.0 and never reused.
+  compile and runtime classpaths ([plan, The toolchain and Java floor](plan.md#the-toolchain-and-java-floor)). A consumer on
+  Kotlin 2.4.21 compiles against the published modules
+  ([as built, §3.3](final-implementation.md#33-the-real-build-s8)). What the release candidate builds is rebuilt on 2.5.0 and
+  never reused.
 - **No guard against a release on the release candidate.** `verifyReleasableMetadata` refuses `-SNAPSHOT` only, so a version that is
   not a snapshot passes it with `kotlin-stdlib` 2.5.0-RC in its metadata. The Kotlin pin moving to 2.5.0 before the first release is a
   step of `CONTRIBUTING.md`'s publishing section, checked by hand (§6).
@@ -62,12 +65,17 @@ from the build at `/api/`, deployed on each push to `main`.
   - `Release`, on a pushed version tag, verifying only.
 
   The repository is public, so its Actions runs cost nothing.
-- **Four required checks on `main`.** One ruleset requires `Secret scan (gitleaks)`, `Build (gradlew build)`, `API docs (Dokka)` and
+- **The settings the landing applies.** They are part of the landing, not follow-ups of the build
+  ([plan, The repository settings](plan.md#the-repository-settings)): the GitHub Pages source is set to GitHub Actions before
+  the merge (P1), because the merge's push to `main` is `pages.yml`'s first run; the merge settings, the ruleset and the two
+  issue texts follow the merge (P2 to P5), each read back ([plan, S15](plan.md#s15--the-landing) and
+  [S16](plan.md#s16--settings-after-the-landing)).
+- **Four required checks on `main`.** The ruleset requires `Secret scan (gitleaks)`, `Build (gradlew build)`, `API docs (Dokka)` and
   `build-logic (TestKit)`, each from GitHub Actions. It also requires:
   - a pull request, with the branch up to date with `main`;
   - no force-push and no deletion of `main`.
 
-  It has no bypass actor ([plan, The repository settings](plan.md#the-repository-settings)). From then on:
+  It has no bypass actor. From then on:
   - every change reaches `main` through a pull request whose four checks pass;
   - a direct push to `main` is refused;
   - renaming a required job needs the ruleset edited first;
@@ -81,6 +89,8 @@ from the build at `/api/`, deployed on each push to `main`.
     ([§2.6](../2-phase-0-history-rewrite/consequences.md#26-documents)) ask of each phase's landing, and its three lines on the Kotlin
     Gradle plugin, jda-ktx and kotlinx-serialization carry this change's versions; #1's body names Kotlin 2.5 at language and API
     version 2.5 ([plan, P4 and P5](plan.md#the-repository-settings)). Both edits follow the landing.
+  - [#60](https://github.com/SpartanLaboratories/KotlinBottools/issues/60) is filed for the planning documents that still name
+    commits from before the history rewrite (§6).
 
 ### 2.2 This repository
 
@@ -93,7 +103,8 @@ from the build at `/api/`, deployed on each push to `main`.
   tree in Phase 17 (§6).
   - **What still reads it.** Tools that index the whole repository, such as an IDE or the code graph, still see the folder.
   - **The secret scan.** It reads the moved files at their new paths. None of the scan's path rules matches a moved path, and the
-    re-runs prove it ([plan, S13](plan.md#s13--the-secret-scan-re-runs)).
+    re-runs prove it ([plan, S13](plan.md#s13--the-secret-scan-re-runs);
+    [as built, §3.4](final-implementation.md#34-the-secret-scan-files-s12-and-s13)).
 - **New files:**
   - `build-logic/` with its tests; `config/detekt/detekt.yml`; one `api/<module>.api` dump per module;
   - `website/`, `docs/brand/` and `docs/dokka/styles/`;
@@ -104,7 +115,7 @@ from the build at `/api/`, deployed on each push to `main`.
   organisation's branding standard asks for it.
 - **The secret-scan files.** Their comments, docstrings and message text change, and so does the ignore list's comment. One pattern,
   `__pycache__/`, is added. No scan behaves differently: the two scripts' syntax trees are unchanged once their docstrings and help text are
-  set aside, and the hygiene procedure's checks pass again ([plan, S12 and S13](plan.md#s12--the-ci-files-follow-ups)).
+  set aside, and the hygiene procedure's checks pass again ([as built, §3.4](final-implementation.md#34-the-secret-scan-files-s12-and-s13)).
 - **The gates every later change meets:**
   - explicit API mode;
   - Dokka with no undocumented public declaration;
@@ -125,8 +136,12 @@ from the build at `/api/`, deployed on each push to `main`.
 - **The first build downloads.** The Gradle 9.7.1 distribution, a JDK 21 toolchain if none is installed, and the build's plugins and
   libraries, the Kotlin Gradle plugin 2.5.0-RC with its compiler among them, go into the Gradle user home; the consumer check of S8
   adds the Kotlin Gradle plugin 2.4.21.
-- **The hygiene re-runs.** They read `gitleaks-8.30.1` and `p25/logshapes.py` from the data folder's tools copy,
-  `%USERPROFILE%\BotLegacyData\run\tools\`, and write only scratch folders outside the repository. Nothing in the data folder changes.
+- **The hygiene re-runs.** They read the gitleaks binary and the log filter from the data folder's tools copy
+  ([plan, S13](plan.md#s13--the-secret-scan-re-runs)) and write only scratch folders outside the repository. Nothing in the data
+  folder changes.
+- **A signing key on the machine** signs every publication of the build, a snapshot one included
+  ([as built, §4.18](final-implementation.md#418-a-snapshot-publication-is-signed-when-a-signing-key-is-configured)); a machine
+  with none publishes a snapshot unsigned.
 - **The code graph** is refreshed locally after the change. It writes only the git-ignored `graphify-out/`.
 
 ### 2.4 Documents and boards
@@ -144,9 +159,12 @@ from the build at `/api/`, deployed on each push to `main`.
   - §9: the logging events and the test tasks.
 - **The roadmap** is rewritten in Phase 1's toolchain and walking-skeleton lines and in WebTools' metadata condition, with its landed
   version kept at [`../superseded/roadmap-2026-11-23.md`](../superseded/roadmap-2026-11-23.md).
-- **The parent consequences** take one dated note of 2026-11-18, on §1: the old code leaves `main` in Phase 17.
-- **The Phase 0 units' documents** each take a dated note, written with the build's record, for each follow-up this change closes (§6).
-  These notes are the only edits those landed documents take.
+- **The architecture, the roadmap and their superseded copies** name no commit from before the history rewrite
+  ([as built, §4.23](final-implementation.md#423-the-parent-documents-and-their-superseded-copies-name-no-commit-from-before-the-history-rewrite)).
+- **The parent consequences** take one dated note of 2026-11-18, on §1: the old code leaves `main` in Phase 17; and, in §3.2, the
+  line that links this document's §4.
+- **The Phase 0 units' documents** each take a dated note of 2026-12-05 for each follow-up this change closes (§6). These notes are
+  the only edits those landed documents take.
 - **The boards** regenerated from these documents:
   - the issue board;
   - the tracking board of #1, on which unit 1 lands;
@@ -164,8 +182,8 @@ from the build at `/api/`, deployed on each push to `main`.
   - the library's included `build-logic` sits beside MagicBot's own without a clash;
   - the workflow patterns are the ones its CI can adopt: commit-pinned actions, required jobs with fixed names, and the GitHub Pages
     permissions on the deploy job only;
-  - MagicBot builds on Kotlin 2.4.0 or newer and takes `kotlin-stdlib` 2.5, through the composite as through a published artifact;
-    that is MagicBot's own work.
+  - MagicBot compiles with Kotlin 2.4.0 or newer, the library's consumer floor, and takes `kotlin-stdlib` 2.5, through the
+    composite as through a published artifact; that is MagicBot's own work, in its own repository.
 - **The organisation's other libraries.** Several of this build's patterns serve MyGameTools and WebTools as well:
   - typed check tasks over pure, `Result`-returning scans;
   - the logging-backend check;
@@ -181,7 +199,7 @@ from the build at `/api/`, deployed on each push to `main`.
 ## 4. Sibling units and neighbouring issues
 
 **What the later units take from this unit.** The contract is [plan, Interfaces with sibling units](plan.md#interfaces-with-sibling-units);
-this is its summary:
+this is its summary, with what the build adds to it:
 
 - **`core-foundation` (#4):**
   - `bottools-core` with JDA 6.7.0, kotlinx-coroutines 1.11.0 and jda-ktx 0.15.0, and the two stability markers;
@@ -201,6 +219,10 @@ this is its summary:
   - the `CI` workflow it adds lanes to. Each new required lane needs the ruleset edited;
   - kotlinx-coroutines 1.11.0 as the version WebTools' plain 1.10.2 requirement resolves to, and WebTools' release condition of Kotlin
     metadata a Kotlin 2.5 compiler reads.
+- **`stats-provider-framework` (#10):** `bottools-stats` with the serialization compiler plugin and kotlinx-serialization-json
+  1.13.0. detekt analyses without that compiler plugin, so a direct call to a member it generates, such as `serializer()`, is a
+  compiler error in detekt's output; `CONTRIBUTING.md`'s Kotlin rules give the type-driven calls to use instead (§5).
+  `bottools-stats` is the one module that applies the plugin today, so #10 is the first unit to meet it.
 - **MagicBot's skeleton (MagicBot#2):** the composite conditions above.
 - **`release-1.0.0-and-archive` (#16):**
   - the verify-only `release.yml`;
@@ -211,44 +233,57 @@ this is its summary:
 
 **Neighbouring issues:**
 
-- **#29, #33 and #57** are closed by this change.
+- **#29, #33 and #57** are closed by this change. #57 asks for a Java floor set apart from the toolchain; this change's floor of 21
+  is one.
 - **#1** stays open. Its tracking board shows unit 1 landed and `core-foundation` next.
 - **`SpartanLaboratories/.github#6`** stays open. The Dokka standard already asks for what it proposes, `failOnWarning` on every Dokka
   configuration, and this build sets it.
 - **MyGameTools#145** concerns that repository's release workflow. This repository's `release.yml` creates nothing.
 - **MagicBot#9**, MagicBot's own adoption of the Dokka and project site standard, is MagicBot's.
 - **#47** is untouched.
-- **#57** asks for a Java floor set apart from the toolchain; this change's floor of 21 is one, and the landing closes it.
-- **#58** asks for imports grouped as the organisation's commenting rule sets out, across the repository; this change's files are
-  grouped that way at the documentation review.
+- **#58** asks for imports grouped as the organisation's commenting rule sets out, across the repository. This change's own Kotlin
+  files group their imports that way; #58 covers the rest (§6).
+- **#60** is filed by this change for the planning documents that still name commits from before the history rewrite (§6).
 - **WebTools#55, across repositories.** The comment that records the library's conditions on WebTools' release
   ([#55 comment](https://github.com/SpartanLaboratories/WebTools/issues/55#issuecomment-6301722252)) asks for Kotlin metadata readable
   by a 2.2.x compiler. With the library on Kotlin 2.5 the condition is metadata a Kotlin 2.5 compiler reads (2.6.0 or older), which a
-  release meeting the recorded condition also meets. The comment's argument against Ktor, a runtime floor of kotlinx-coroutines 1.11.0
-  and `kotlin-stdlib` 2.3.21 above the library's own, no longer holds: the library is on both already. Telling WebTools is
-  communication across repositories, not work of this change (§6).
+  release meeting the recorded condition also meets, and the parent architecture and roadmap state it so. The comment's argument
+  against Ktor, a runtime floor of kotlinx-coroutines 1.11.0 and `kotlin-stdlib` 2.3.21 above the library's own, no longer holds: the
+  library is on both already (§6).
 
 ---
 
 ## 5. Known gaps
 
-What the build leaves open is recorded here once it is built, with the outcome of each of the plan's assumptions
-([plan, Assumptions](plan.md#assumptions)).
+**Read at the landing, not by the build.** The landing reads each of these and stops on a failure, so none is a follow-up of
+this change ([plan, S15](plan.md#s15--the-landing) and [S16](plan.md#s16--settings-after-the-landing)):
 
-**Known only from the hosted runs.** The landing reads each of these, and they stay open until it does:
-
-- whether GitHub parses the three new workflow files;
-- whether the four checks report under the names the ruleset requires;
+- whether GitHub parses the three new workflow files, and the hosted runs of the four checks on the pull request and on `main`;
+- whether the four checks report under the names the ruleset requires, before the ruleset is created;
 - the first GitHub Pages deployment and the live site;
 - whether the `github-pages` environment exists before the first deployment.
 
-**Known only once the build runs on Kotlin 2.5.0-RC.** The plan's assumptions on the release candidate stay open until the stages
-that prove them run ([plan, Assumptions](plan.md#assumptions)): the plugin on Gradle 9.7.1; `kotlin-dsl` with the release candidate on
-`build-logic`'s classpath; no "plugin loaded in multiple projects" error; Dokka 2.3.0 reading the 2.5.0-RC standard library under
-`failOnWarning`; the validator reading metadata 2.5.0; detekt resolving the standard library and the modules' classes; the consumer
-compile on Kotlin 2.4.21.
+**Outcome of the plan's assumptions** ([plan, Assumptions](plan.md#assumptions)). None failed in the build:
 
-**Accepted, and open until the pins move:**
+| Assumption | Outcome |
+|---|---|
+| Every dependency on `bottools-core`'s runtime classpath has class files of Java 21 or lower | Held: `verifyJavaFloor` passes in every module ([as built, §3.2](final-implementation.md#32-the-checks-of-the-modules)) |
+| The Kotlin Gradle plugin 2.5.0-RC, Dokka 2.3.0, the validator, vanniktech and detekt run on Gradle 9.7.1 with the configuration cache on | Held: the build passes and its second configuration-cache run reuses the entry with no problem ([as built, §3.3](final-implementation.md#33-the-real-build-s8)); `ConfigurationCacheReuseNonFunctionalTest` |
+| `kotlin-dsl` with the 2.5.0-RC plugin on `build-logic`'s classpath prints no "Unsupported Kotlin plugin version" warning | Held: no such line, and `build-logic` compiles |
+| The root's `apply false` request shares one Kotlin plugin with the subprojects | Held: no "Kotlin plugin loaded in multiple projects" error |
+| Dokka 2.3.0 reads `kotlin-stdlib` 2.5.0-RC under `failOnWarning` with no warning | Held: every Dokka publication finishes with no warning |
+| The validator 0.18.2 reads classes whose Kotlin metadata is 2.5.0 | Held: `apiCheck` reads the markers; `ApiValidationIntegrationTest`. The fallback, the plugin's own ABI validation, is not used |
+| The `kotlin-stdlib` 2.5.0-RC classes carry no pre-release flag, and Kotlin 2.4 reads them | Held: the consumer on Kotlin 2.4.21 compiles |
+| The Kotlin 2.4.0 floor holds as the compiler's rule says | Held for Kotlin 2.4.21, the newest of the 2.4 line; no build compiles against the library on 2.4.0 itself (below) |
+| The serialization compiler plugin at 2.5.0-RC pairs with the 1.13.0 runtime, and jda-ktx 0.15.0 links against JDA 6.7.0 | Held: the integration tests `SerializationLinkageTest` and `JdaKtxLinkageTest` pass |
+| Dokka's aggregate lays modules out as `build/dokka/html/<module>/index.html` | Held: `verifyDocsAggregate` and the umbrella's javadoc guard pass on the tree Dokka writes |
+| `BotToolsBuild` is visible to a module build script that applies one of the plugins | Held: the umbrella's script reads `BotToolsBuild.FEATURE_MODULES` and `GROUP` |
+| `./gradlew -p build-logic <task>` runs the included build's own test tasks with the root wrapper | Held: every `build-logic` test task runs that way, as the `build-logic (TestKit)` job does |
+| The `github-pages` environment is absent, unrestricted or extensible before the first deployment | The landing's: P1's read-back settles it before the merge |
+| The rulesets API takes the four check names, each satisfied by its job's run on a pull request's latest commit | The landing's: P3 follows the four checks' success on `main`'s head |
+| Nothing else writes to `main` between the merge and the ruleset | The landing's: S16 reads `main`'s head first and stops on a mismatch |
+
+**Accepted, and open until the pins move** (§6):
 
 - detekt's type-resolved analysis loses accuracy in a file that uses a language feature that exists only from Kotlin 2.5: the
   line "There were N compiler errors found during analysis. This affects accuracy of reporting." in its output, the rules running
@@ -256,18 +291,51 @@ compile on Kotlin 2.4.21.
 - Dokka 2.3.0 carries regression 4620, which later units avoid by the shape §4 names;
 - nothing in the build stops a release cut while the Kotlin pin is the release candidate (§1).
 
+**Accepted, as built:**
+
+- **detekt runs without the kotlinx-serialization compiler plugin.** A direct call to a member the plugin generates, such as
+  `serializer()`, is a compiler error in detekt's analysis, counted in the same line, and the rules analyse that file with
+  reduced accuracy. The cause is the compiler plugin, not the Kotlin version, so detekt's move to a release built on Kotlin
+  2.5.0 does not by itself end it. `CONTRIBUTING.md`'s Kotlin rules carry it: the type-driven `Json.encodeToString(value)` and
+  `Json.decodeFromString<T>(text)` are used instead
+  ([as built, §4.22](final-implementation.md#422-contributingmds-kotlin-rules-name-the-serialization-compiler-plugins-generated-members)).
+  `stats-provider-framework` (#10) is the first unit to meet it.
+- **The logging check keys the resolved artifacts by file name.** `verifyNoLoggingBackend` maps each artifact's file name to its
+  coordinates, so if two artifacts on one runtime classpath shared a file name from different groups, one would be checked
+  against the other's coordinates; the content scan still reads both files. No artifact name occurs under two groups among the
+  modules' dependencies today.
+- **The two project sites share one theme preference.** The site's script keeps WebTools' theme storage key, `webtools-theme`, and
+  both sites are served from the origin `spartanlaboratories.github.io`, so a theme chosen on one applies on the other.
+
 **Not exercised by any stage:**
 
 - the ruleset's refusal of a direct push to `main`;
 - `release.yml`, which runs at the first version tag;
-- the rendered look of the Dokka theme and of the landing page, which a person reads once after the first deployment.
+- the rendered look of the Dokka theme and of the landing page, which a person reads once after the first deployment;
+- the consumer floor on Kotlin 2.4.0 itself: the consumer build runs Kotlin 2.4.21, the newest of that line, once, and no test
+  runs on every build.
 
 ---
 
 ## 6. Follow-ups
 
-**Left by this change:**
+**Left by this change**, with the plan's follow-ups ([plan, Sequencing and follow-ups](plan.md#sequencing-and-follow-ups)), each
+still open:
 
+- **Before the first release:**
+  - **The Kotlin pin to 2.5.0.** When Kotlin 2.5.0 is released (planned for December 2026, on an approximate schedule), and in
+    any case before the first release: the four version strings, the clean-clone build again, and everything the release
+    candidate built rebuilt, with the "-RC" leaving the README's, the changelog's and the parent documents' wording. Before a
+    release it is checked by hand, as a step of `CONTRIBUTING.md`'s publishing section; the build has no guard for it.
+- **Until the pins move:**
+  - **Dokka to the first release that carries pull request 4628,** the fix of regression 4620, re-evaluated against the real
+    modules with `failOnWarning` on; until then later units avoid the shape §4 names.
+  - **detekt to the first release built on Kotlin 2.5.0** (detekt#9786, draft #9888), or a stable 2.x. Each bump goes with the
+    convention plugin's seeded-violation integration test passing. The move ends the reduced accuracy on Kotlin 2.5's language
+    features; by itself it does not end the serialization compiler plugin's case (§5).
+- **The first snapshot.** Once the maintainer turns on "Enable SNAPSHOTs" for the namespace
+  ([parent consequences §3.1](../consequences.md#31-for-the-maintainer), item 3), publish a `1.0.0-SNAPSHOT` by hand from a clean `main`.
+- **MagicBot on Kotlin 2.4.0 or newer,** the library's consumer floor: MagicBot's own work, in its own repository (§3).
 - **Deleting `legacy/` (Phase 17, #16).** Remove the folder, remove the README's paragraph on it, and write the full README for `1.0.0`.
 - **The five files with their own verdicts follow them when their phases arrive**
   ([architecture §10.6](../architecture.md#106-tests-resources-build-files-readme); [plan, The `legacy/` folder](plan.md#the-legacy-folder)):
@@ -275,34 +343,35 @@ compile on Kotlin 2.4.21.
   - `ReactionRoles.xml`: the reaction-roles plugin's stored defaults take over its role (Phase 8, #11);
   - `logback.xml`: the first module whose tests need a logback configuration adds one to its test resources, and MagicBot adds its own in
     Phase 13 (MagicBot#2).
-- **The first snapshot.** Once the maintainer turns on "Enable SNAPSHOTs" for the namespace
-  ([parent consequences §3.1](../consequences.md#31-for-the-maintainer), item 3), publish a `1.0.0-SNAPSHOT` by hand from a clean `main`.
-- **The Kotlin pin to 2.5.0.** When Kotlin 2.5.0 is released (planned for December 2026, on an approximate schedule), and in any case
-  before the first release: the four version strings ([plan, Sequencing and follow-ups](plan.md#sequencing-and-follow-ups)), the
-  clean-clone build again, and everything the release candidate built rebuilt. Before a release it is checked by hand, as a step of
-  `CONTRIBUTING.md`'s publishing section; the build has no guard for it.
-- **Dokka to the first release that carries pull request 4628,** the fix of regression 4620, re-evaluated against the real modules
-  with `failOnWarning` on; until then later units avoid the shape §4 names.
-- **detekt to the first release built on Kotlin 2.5.0** (detekt#9786, draft #9888), or a stable 2.x. Each bump goes with the convention
-  plugin's seeded-violation test passing.
-- **MagicBot on Kotlin 2.4.0 or newer,** MagicBot's own work (§3).
-- **WebTools#55's comment.** Its metadata condition and its Ktor argument are stated for a library on Kotlin 2.2 (§4); bringing the comment
-  in line is a message to WebTools, outside this change.
+- **MockK, `kotlinx-coroutines-test`, kotlin-logging and slf4j-api** are declared by #4, each with the first code that needs it;
+  **the WebTools composite and its checks** are #9's.
 - **The first release's tag (#16).** The roadmap names `v1.0.0`, while the release process tags a bare `X.Y.Z` in a repository with no
   tags. `release.yml` matches both forms; which one the first release takes is Phase 17's to settle.
+- **[#60](https://github.com/SpartanLaboratories/KotlinBottools/issues/60), filed.** Ten planning documents committed earlier,
+  the parent's research files and its superseded draft, still name commits by ids from before the history rewrite. This change
+  replaced such ids in the parent architecture, the roadmap and their superseded copies with the wording "a commit from before
+  the history rewrite"; #60 brings the rest to the same wording.
+- **[#58](https://github.com/SpartanLaboratories/KotlinBottools/issues/58):** the imports of the repository's other Kotlin files.
+- **WebTools#55's comment.** Its metadata condition, Kotlin metadata readable by 2.2.x, is stricter than the library now needs, and
+  its Ktor argument no longer holds (§4); the parent architecture and roadmap already state the condition the library needs.
+  Whether the comment is brought in line is WebTools' to decide, outside this repository.
 - **Optional hardening, not planned:**
   - the repository's setting that actions be pinned by commit;
   - automated updates of the action pins and Gradle dependencies;
-  - a required review count, once a second person works on the repository, as the organisation's pull-request rule has it.
+  - a required review count, once a second person works on the repository, as the organisation's pull-request rule has it;
+  - a test of the ruleset's refusal of a direct push, if the maintainer wants one: it needs a push attempt.
 
-**Closed by this change.** Each is marked closed in its own document by a dated note with a link here, written with the build's record:
+**Closed by this change.** Each is marked closed in its own document by a dated note of 2026-12-05 with a link here:
 
 - the comment, docstring and message-text follow-ups of the secret-scan files and the `__pycache__/` pattern
   ([hygiene consequences §6](../2-phase-0-history-rewrite/24-repository-hygiene/consequences.md#6-follow-ups),
   [residual-report consequences §6](../2-phase-0-history-rewrite/28-residual-report-and-cleanup/consequences.md#6-follow-ups));
 - the changelog's versioning statement, which the hygiene change left for this phase
   ([hygiene consequences §3](../2-phase-0-history-rewrite/24-repository-hygiene/consequences.md#3-adoption));
-- the required status check on `main`
-  ([publication consequences §6](../2-phase-0-history-rewrite/25-kotlinbottools-publish/consequences.md#6-follow-ups));
-- the old build's local Maven repository line, which the new build no longer has
-  ([hygiene plan, Sequencing and follow-ups](../2-phase-0-history-rewrite/24-repository-hygiene/plan.md#sequencing-and-follow-ups)).
+- the required status check on `main`, which the landing's settings set with the ruleset after the merge (§2.1)
+  ([publication consequences §6](../2-phase-0-history-rewrite/25-kotlinbottools-publish/consequences.md#6-follow-ups)).
+
+Also closed, with no note because no consequences document records it: the old build's dependency on a local Maven repository,
+which the hygiene plan left for this phase
+([hygiene plan, Sequencing and follow-ups](../2-phase-0-history-rewrite/24-repository-hygiene/plan.md#sequencing-and-follow-ups)).
+The new build resolves everything from Maven Central and the Gradle Plugin Portal (§2.2).

@@ -302,6 +302,9 @@ Each follow-up of the phase, as this unit confirms it ([plan, The follow-ups](pl
   `.github/scripts/allowlist_controls.py`, `.github/workflows/secret-scan.yml`), with the missing `__pycache__/` pattern in `.gitignore`
   ([the repository hygiene unit's consequences, §6](../24-repository-hygiene/consequences.md#6-follow-ups)). They waited while the
   workspace copy of the wrapper had to stay byte-identical. They are now unblocked, for a later change to those files.
+
+  > **Dated note, 2026-12-05.** Closed by Phase 1 (#3), whose change makes these corrections and adds the pattern, with no scan
+  > behaving differently ([its as-built record, §3.4](../../3-phase-1-build-skeleton/final-implementation.md#34-the-secret-scan-files-s12-and-s13)).
 - **The retired tools' own documentation follow-ups** recorded by the earlier units apply only to a later reuse of the tools copy, and
   are taken up by whoever reuses it. The same holds for the failed-read defects of this unit's four scripts (§5), should anyone
   reuse them.

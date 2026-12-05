@@ -174,6 +174,11 @@ repository hygiene unit (#24), the workflow on `main` with its controls step, it
   - Sixteen links sit in MagicBot #1 to #8 and one in WebTools #55, and those repositories were outside this unit's writes.
 - **The required status check.** Phase 1 (#3) makes `Secret scan (gitleaks)` a required check on `main`, together with its own
   workflow's checks.
+
+  > **Dated note, 2026-12-05.** Closed by Phase 1 (#3). Its settings after the merge create the ruleset on `main` that requires
+  > `Secret scan (gitleaks)` beside the CI workflow's `Build (gradlew build)`, `API docs (Dokka)` and `build-logic (TestKit)`,
+  > each from GitHub Actions ([its consequences, §2.1](../../3-phase-1-build-skeleton/consequences.md#21-github);
+  > [its plan, The repository settings](../../3-phase-1-build-skeleton/plan.md#the-repository-settings)).
 - **An alert from GitHub's scan,** if one appears, needs the owner's decision: rotate the secret, or dismiss the alert.
 - **The stand-in cases of the anonymous helpers** (`S1.selftests`) write and delete `old-ids.txt`, `current-ids.txt` and `.lim` in
   the live scratch folder, so they cannot run again once the probe sets exist. A unit that reuses `anon.sh` (#26, #27) runs those
