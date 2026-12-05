@@ -40,7 +40,9 @@ jobs:
         run: |
           set -euo pipefail
           base="$HOME/.m2/repository/io/github/spartanlaboratories"
-          ver="$(ls "$base/bottools")"                          # the version folder: the build's own version, not a copy of it here
+          # The version folder: the build's own version, not a copy of it here. Maven Local also keeps
+          # maven-metadata-local.xml beside it, so only directories are listed.
+          ver="$(find "$base/bottools" -mindepth 1 -maxdepth 1 -type d -printf '%f\n')"
           test "$(echo "$ver" | wc -l)" -eq 1
           for m in bottools bottools-core bottools-data-sqlite bottools-http bottools-stats bottools-plugins; do
             for suffix in .jar -sources.jar -javadoc.jar .pom .module; do
