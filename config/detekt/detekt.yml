@@ -1,0 +1,6 @@
+# Only the override lives here: buildUponDefaultConfig keeps the rest of detekt's default rule set.
+# SuspendFunSwallowedCancellation is inactive by default and needs type resolution, which only
+# detektMain and detektTest have; the convention plugin puts both on `check`.
+coroutines:
+  SuspendFunSwallowedCancellation:
+    active: true

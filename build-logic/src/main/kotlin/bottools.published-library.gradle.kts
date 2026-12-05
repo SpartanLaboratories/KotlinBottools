@@ -1,0 +1,107 @@
+//region 2. Intended Function
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.KotlinJvm
+import com.vanniktech.maven.publish.SourcesJar
+import org.gradle.api.publish.maven.tasks.AbstractPublishToMaven
+//endregion
+
+// The convention every published BotTools module applies on top of `bottools.kotlin-library`: the shared
+// group and version, the Maven Central publication with its sources jar and its Dokka javadoc jar, the
+// themed API reference, and the three checks of what is published, all joined to `check`. A module adds
+// only its own `mavenPublishing { pom { name; description } }`.
+// A release needs, never committed: the Central credentials mavenCentralUsername and
+// mavenCentralPassword, and a signing key - signingInMemoryKey with signingInMemoryKeyId and
+// signingInMemoryKeyPassword, or signing.keyId, signing.password and signing.secretKeyRingFile - as
+// Gradle properties.
+
+plugins {
+    id("bottools.kotlin-library")
+    id("org.jetbrains.dokka")
+    id("com.vanniktech.maven.publish")
+}
+
+group = BotToolsBuild.GROUP
+version = BotToolsBuild.VERSION
+
+//region publication
+mavenPublishing {
+    publishToMavenCentral()
+    // With a signing key configured, every publication is signed, a -SNAPSHOT one included; with none, a -SNAPSHOT
+    // publication is unsigned.
+    signAllPublications()
+    coordinates(BotToolsBuild.GROUP, project.name, BotToolsBuild.VERSION)
+    // The javadoc jar is the output of the Dokka task that also builds the project site's API reference.
+    configure(KotlinJvm(javadocJar = JavadocJar.Dokka(BotToolsBuild.DOKKA_PUBLICATION_TASK), sourcesJar = SourcesJar.Sources()))
+    // name and description are set per module.
+    pom {
+        inceptionYear.set("2026")
+        url.set("https://github.com/SpartanLaboratories/KotlinBottools")
+        licenses {
+            license {
+                name.set("The Apache License, Version 2.0")
+                url.set("http://www.apache.org/licenses/LICENSE-2.0.txt")
+                distribution.set("http://www.apache.org/licenses/LICENSE-2.0.txt")
+            }
+        }
+        developers {
+            developer {
+                id.set("SpaSinghOut")
+                name.set("Spartak Singh")
+                url.set("https://github.com/SpaSinghOut")
+            }
+        }
+        scm {
+            url.set("https://github.com/SpartanLaboratories/KotlinBottools/")
+            connection.set("scm:git:git://github.com/SpartanLaboratories/KotlinBottools.git")
+            developerConnection.set("scm:git:ssh://git@github.com/SpartanLaboratories/KotlinBottools.git")
+        }
+    }
+}
+//endregion
+
+//region API documentation
+// Each module renders its own pages with its own html plugin configuration, so the theme is applied
+// here. The paths resolve against the root project, where docs/ lives. A missing theme file fails the
+// Dokka task (NoSuchFileException). failOnWarning and reportUndocumented make a broken KDoc link and an
+// undocumented public declaration fail the Dokka tasks.
+dokka {
+    pluginsConfiguration.html {
+        val root = isolated.rootProject.projectDirectory
+        customStyleSheets.from(root.file("docs/dokka/styles/dokka-styles.css"))
+        customAssets.from(root.file("docs/brand/spartan-laboratories-logo.png"))
+        footerMessage.set("&copy; 2026 Spartan Laboratories")
+    }
+    dokkaPublications.configureEach { failOnWarning.set(true) }
+    dokkaSourceSets.configureEach {
+        // Dokka analyses with the compiler it embeds, whatever the project's language version; 2.5 keeps a later Dokka at the build's.
+        languageVersion.set("2.5")
+        apiVersion.set("2.5")
+        reportUndocumented.set(true)
+        // "View source" links: each source set's directory is src/<set>/kotlin, in this module's folder on GitHub.
+        sourceLink {
+            localDirectory.set(file("src/$name/kotlin"))
+            remoteUrl("https://github.com/SpartanLaboratories/KotlinBottools/blob/main/${project.name}/src/$name/kotlin")
+            remoteLineSuffix.set("#L")
+        }
+    }
+}
+//endregion
+
+//region checks of what is published
+val verifyJavaFloor = BotToolsBuild.registerVerifyJavaFloor(
+    project,
+    files(tasks.named<Jar>("jar").flatMap { it.archiveFile }),
+    configurations.getByName("runtimeClasspath"),
+    // The module's Kotlin files, read at execution, so a module's first source file changes the task's inputs; any other
+    // file in the folder is no source.
+    fileTree("src/main/kotlin") { include("**/*.kt") },
+)
+val verifyNoLoggingBackend = BotToolsBuild.registerVerifyNoLoggingBackend(project, configurations.getByName("runtimeClasspath"))
+val verifyReleasableMetadata = BotToolsBuild.registerVerifyReleasableMetadata(project)
+
+// No publication leaves the build, to any repository, before its metadata is verified.
+tasks.withType<AbstractPublishToMaven>().configureEach { dependsOn(verifyReleasableMetadata) }
+tasks.named("check") {
+    dependsOn(BotToolsBuild.DOKKA_PUBLICATION_TASK, verifyJavaFloor, verifyNoLoggingBackend, verifyReleasableMetadata)
+}
+//endregion

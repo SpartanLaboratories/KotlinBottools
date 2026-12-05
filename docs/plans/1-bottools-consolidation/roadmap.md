@@ -13,7 +13,7 @@
     - the version it targets.
   - **Where the rest lives.** `architecture.md` designs the systems. Each phase gets its own
     implementation plan, in its issue's folder, before it is built.
-- **Branch:** `docs/issue-1-bottools-consolidation`, off `main` @ `b2f2078`. Phase 0 rewrites
+- **Branch:** `docs/issue-1-bottools-consolidation`, off `main` at a commit from before the history rewrite. Phase 0 rewrites
   both, so from then on commits are found by subject.
   > **Dated note, 2026-11-07.** The planning documents land on `main` before Phase 0's
   > rewrite, through #2's own pull request. The rewrite then gives every commit a new id, replaces
@@ -332,7 +332,8 @@ graph TD
     - `build-logic` with `bottools.kotlin-library` and `bottools.published-library`, which sets
       `group` and `version`;
     - a JDK 21 toolchain;
-    - KGP 2.2.x on the Gradle 9.7.1 wrapper;
+    - Kotlin 2.5 at language and API version 2.5 (the Kotlin Gradle plugin 2.5.0-RC, then 2.5.0) on
+      the Gradle 9.7.1 wrapper, for consumers on Kotlin 2.4.0 or newer;
     - Dokka, the binary-compatibility validator and detekt;
     - one test task per level.
   - **Workflows:** `ci.yml`, `pages.yml` and `release.yml`.
@@ -349,8 +350,8 @@ graph TD
     - `verifyReleasableMetadata`, which asserts those pins.
   - **The stability markers.**
   - **The walking skeleton's compile-level checks:**
-    - jda-ktx 0.14.2 against JDA 6.7.0;
-    - kotlinx-serialization 1.9.0;
+    - jda-ktx 0.15.0 against JDA 6.7.0;
+    - kotlinx-serialization 1.13.0;
     - the validator on Gradle 9.7.1;
     - a publish to Maven Local.
 - **Depends on:** Phase 0, KotlinBottools' rewrite only.
@@ -610,7 +611,8 @@ The capabilities Dota 2 uses become Stable Core once MagicBot's Phase 14 has pro
      - tagged, with a changelog entry (WebTools#58);
      - meeting the three conditions recorded on #55:
        - a JVM target of 21 or lower (WebTools#47);
-       - Kotlin metadata readable by 2.2.x;
+       - Kotlin metadata a Kotlin 2.5 compiler reads, 2.6.0 or older (the comment on #55 asks for the
+         stricter 2.2.x);
        - no `-SNAPSHOT`.
 
      The release must then resolve from Maven Central, which takes 10 to 30 minutes after
@@ -626,7 +628,7 @@ The capabilities Dota 2 uses become Stable Core once MagicBot's Phase 14 has pro
   4. **Release documents:**
      - `CHANGELOG.md` gains its `[1.0.0]` section;
      - the README is rewritten for `1.0.0` (architecture §10.6);
-     - Dokka is on Pages.
+     - Dokka is on GitHub Pages.
   5. **`bottools` `1.0.0`** is published by hand and tagged `v1.0.0`.
   6. **MagicBot `1.0.0`** runs on the published coordinates. This happens in MagicBot's track
      (§5).
@@ -721,7 +723,7 @@ The capabilities Dota 2 uses become Stable Core once MagicBot's Phase 14 has pro
     - CI reads the library's `webtools.ref`;
     - CI checks KotlinBottools out with no credential;
     - the drift build;
-    - the Pages workflow for `docs/`;
+    - the GitHub Pages workflow for `docs/`;
     - `.gitleaks.toml` and secret scanning;
     - no registry credential.
   - **The application:**
@@ -779,7 +781,7 @@ The capabilities Dota 2 uses become Stable Core once MagicBot's Phase 14 has pro
 ### Phase 16 — MagicBot public-bot obligations
 
 - **Scope** (architecture §1.2, §7.7, §14 unit 16):
-  - the policy and terms pages, complete and served from Pages;
+  - the policy and terms pages, complete and served from GitHub Pages;
   - `privacy { }`, configured with both URLs, the GitHub issues link and the contact e-mail
     address;
   - `GuildCountWatch`, at 90 guilds by default;
@@ -835,7 +837,8 @@ MagicBot feature release.
   ([comment](https://github.com/SpartanLaboratories/WebTools/issues/55#issuecomment-6301722252)):
   - a Java target of 21 or lower, since every artifact published today is Java 23 bytecode
     ([WebTools#47](https://github.com/SpartanLaboratories/WebTools/issues/47));
-  - Kotlin metadata readable by 2.2.x;
+  - Kotlin metadata a Kotlin 2.5 compiler reads, 2.6.0 or older (the comment asks for the stricter
+    2.2.x);
   - no `-SNAPSHOT` dependencies.
 - **A tagged release with a changelog entry.** Phase 17's gate expects one.
   [WebTools#58](https://github.com/SpartanLaboratories/WebTools/issues/58) brings WebTools':

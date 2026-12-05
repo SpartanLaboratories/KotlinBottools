@@ -1,7 +1,8 @@
 {
   "slug": "kotlinbottools",
   "version": null,
-  "asIs": {"ref": "main", "sha": "2e9ce98", "date": "2026-11-20T02:42:22Z"},
-  "lastAmended": {"issue": 28, "title": "Phase 0 · 8 — Residual-exposure report and workspace cleanup", "sha": "57b4ffb"},
-  "written": {"sha": "57b4ffb"}
+  "asIs": {"ref": "feat/issue-3-build-skeleton", "sha": "68ee5a5", "date": "2026-12-05T14:35:34Z"},
+  "lastAmended": {"issue": 3, "title": "Phase 1 — Build skeleton: multi-module build, conventions, CI and repository scaffolding", "sha": "68ee5a5"},
+  "written": {"sha": "68ee5a5"},
+  "consumers": {"computed": {"sha": "68ee5a5", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-05T15:46:50Z", "scanned": {"read": 7, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []}
 }

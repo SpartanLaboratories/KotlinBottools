@@ -1,87 +1,63 @@
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+//endregion
+
+// The root project has no source. It builds the project-wide API reference, one Dokka aggregate over the
+// feature modules, and checks that the aggregate holds a page for every module that has source.
+
 plugins {
-    kotlin("jvm") version "2.1.10"
-    java
-    application
-    `java-library`
-    `maven-publish`
+    base
+    // Dokka and the two Kotlin Gradle plugins, Kotlin/JVM and the serialization compiler plugin, share one plugin classloader on
+    // the root classpath. Without the Kotlin plugin there, the aggregate renders every module empty and the build still passes;
+    // verifyDocsAggregate guards the page.
+    id("org.jetbrains.kotlin.jvm") apply false
+    id("org.jetbrains.kotlin.plugin.serialization") apply false
+    id("org.jetbrains.dokka")
 }
 
-//group = 'org.example'
-version = "7.5-SNAPSHOT"
+repositories { mavenCentral() }
 
-// build.gradle.kts
-sourceSets {
-    main {
-        java.srcDirs("src/main/kotlin") // Common folder for Java sources
-        kotlin.srcDirs("src/main/kotlin") // Common folder for Kotlin sources
-    }
-    test {
-        java.srcDirs("src/test/kotlin") // Common folder for Java test sources
-        kotlin.srcDirs("src/test/kotlin") // Common folder for Kotlin test sources
-    }
-}
+// The root applies no convention plugin, so it cannot read BotToolsBuild.FEATURE_MODULES; the list is written out here and a
+// gating test keeps it equal to that constant.
+val featureModules = listOf("bottools-core", "bottools-data-sqlite", "bottools-http", "bottools-stats", "bottools-plugins")
+dependencies { featureModules.forEach { dokka(project(":$it")) } }
 
-repositories {
-    mavenCentral()
-    maven("%PROJECTS%")
-    maven { url = uri("https://oss.sonatype.org/content/repositories/snapshots/") }
-    jcenter()
-}
-
-dependencies {
-    api("net.dv8tion:JDA:5.6.1")
-    //implementation ("com.tfowl.ktor:ktor-jsoup:2.0.0")
-    testImplementation ("org.jetbrains.kotlin:kotlin-test")
-
-    api("com.spartanlabs:GeneralTools:1.2.0c")
-
-    // This dependency is exported to consumers, that is to say found on their compile classpath.
-    api("org.apache.commons:commons-math3:3.6.1")
-
-    // This dependency is used internally, and not exposed to consumers on their own compile classpath.
-    implementation("com.google.guava:guava:31.1-jre")
-
-    //implementation(fileTree( "libs", include: ["*.jar"])
-
-    //implementation 'com.github.sapher:youtubedl-java:1.1'
-
-
-    // https://mvnrepository.com/artifact/org.json/json
-    implementation("org.json:json:20220924")
-
-    // https://mvnrepository.com/artifact/com.mashape.unirest/unirest-java
-    implementation("com.mashape.unirest:unirest-java:1.4.9")
-
-    implementation("com.rometools:rome:1.18.0")
-    implementation("org.slf4j:slf4j-api:2.0.13") // Or the latest stable version
-    implementation("ch.qos.logback:logback-classic:1.5.6") // Or the latest stable version
-
-    implementation("org.springframework:spring-context:5.3.23")
-    testImplementation("org.jetbrains.kotlin:kotlin-script-runtime:1.7.10")
-
-    implementation("it.skrape:skrapeit:1.2.2")//1.3.0-alpha.2
-    //implementation("it.skrape:skrapeit-core:+")
-    //implementation("it.skrape:skrapeit-ktor:+")
-    //skrapeimplementation("io.ktor:ktor-client-core:3.2.3")
-
-    //{isChanging = true}
-    //implementation "it.skrape:skrapeit:1.1.5"
-    implementation("org.jsoup:jsoup:1.15.3")
-    implementation("org.jetbrains.kotlin:kotlin-reflect:1.7.21")
-    // https://mvnrepository.com/artifact/it.marplex.cloudflarebypass/cloudflare-bypass
-    //implementation("it.marplex.cloudflarebypass:cloudflare-bypass:1.0")
-}
-
-tasks.test {
-    useJUnitPlatform()
-}
-
-kotlin {
-    jvmToolchain(23)
-}
-
-configurations.all {
-    resolutionStrategy {
-        cacheChangingModulesFor(0, "seconds")
+//region API reference
+dokka {
+    moduleName.set("BotTools")
+    moduleVersion.set(provider { project(":bottools-core").version.toString() })   // all six share one version
+    dokkaPublications.configureEach { failOnWarning.set(true) }
+    pluginsConfiguration.html {
+        customStyleSheets.from(file("docs/dokka/styles/dokka-styles.css"))
+        customAssets.from(file("docs/brand/spartan-laboratories-logo.png"))
+        footerMessage.set("&copy; 2026 Spartan Laboratories")
     }
 }
+//endregion
+
+//region aggregate check
+// The aggregate holds a page for every feature module that has source. The source trees are task inputs, read at execution, so
+// adding a first source file to a module changes the check without a stale configuration-cache entry; only captured locals are used.
+val moduleSources: Map<String, FileTree> = featureModules.associateWith { m ->
+    fileTree(layout.projectDirectory.dir("$m/src/main/kotlin")) { include("**/*.kt") }
+}
+val verifyDocsAggregate = tasks.register("verifyDocsAggregate") {
+    group = "verification"
+    description = "Fails when the aggregated Dokka output lacks a page for a module that has source."
+    val html = layout.buildDirectory.dir("dokka/html")
+    val sources = moduleSources
+    dependsOn("dokkaGeneratePublicationHtml")
+    inputs.files(sources.values).withPropertyName("moduleSources").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(html)
+    doLast {
+        val withSource = sources.filterValues { !it.isEmpty }.keys
+        check(withSource.isNotEmpty()) { "$path: no feature module has source, nothing to check" }
+        val missing = withSource.filterNot { File(html.get().asFile, "$it/index.html").isFile }
+        check(missing.isEmpty()) { "$path: the aggregated Dokka output has no page for $missing (is the Kotlin plugin on the root classpath?)" }
+    }
+}
+// This puts the root's aggregate and verifyDocsAggregate on the root's check; each published module's check runs its own Dokka
+// task through bottools.published-library.
+tasks.named("check") { dependsOn("dokkaGeneratePublicationHtml", verifyDocsAggregate) }
+//endregion

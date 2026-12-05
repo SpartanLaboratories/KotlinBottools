@@ -129,6 +129,9 @@ written before the landing and lands with it:
   counts-only logs.
 - **Phase 1 (#3)** finds a `CHANGELOG.md` to extend, with the versioning statement still to add. Its `ci.yml` sits beside
   the secret-scan workflow and shares none of its names.
+
+  > **Dated note, 2026-12-05.** Closed by Phase 1 (#3): the changelog's header carries the versioning statement
+  > ([its as-built record, §1](../../3-phase-1-build-skeleton/final-implementation.md#1-what-was-built)).
 - **Any later suppression** takes the same shape as the one table, as the configuration's header now says:
   - one rule, one anchored path and one exact text, with `condition = "AND"` and a `description`;
   - the allowlist controls gain its fixtures, among them a literal credential at its path, the same text elsewhere and text
@@ -253,9 +256,17 @@ others are listed above.
   - `CHANGELOG.md` and the workflow's header: "the log shows counts by rule id only" is loose. The log also shows commit and
     byte counts, exit statuses, fixed markers and the controls' fixture names and modes; it never shows a path, a match or
     a secret.
+
+  > **Dated note, 2026-12-05.** Closed by Phase 1 (#3), whose change makes these corrections as
+  > [its plan](../../3-phase-1-build-skeleton/plan.md#the-ci-files-follow-ups) lists them, in comments, docstrings, help text
+  > and message text only: no scan behaves differently
+  > ([its as-built record, §3.4](../../3-phase-1-build-skeleton/final-implementation.md#34-the-secret-scan-files-s12-and-s13)).
 - **Python bytecode in the ignore list.** `.gitignore` has no pattern for `__pycache__/`, so importing the scripts without
   `-B` leaves an untracked folder under `.github/scripts/` that git does not ignore. A pattern for it suits whichever change
   next touches the ignore list.
+
+  > **Dated note, 2026-12-05.** Closed by Phase 1 (#3): `.gitignore` ignores `__pycache__/`
+  > ([its as-built record, §3.4](../../3-phase-1-build-skeleton/final-implementation.md#34-the-secret-scan-files-s12-and-s13)).
 
 **Possible, not planned:**
 

@@ -4141,6 +4141,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "issueBoards": {
     "1": "../../dashboard.html",
+    "3": "../../3-phase-1-build-skeleton/dashboard.html",
     "21": "../21-preparation/dashboard.html",
     "22": "../22-transfer-rehearsal/dashboard.html",
     "23": "../23-kotlinbottools-rewrite-and-swap/dashboard.html",

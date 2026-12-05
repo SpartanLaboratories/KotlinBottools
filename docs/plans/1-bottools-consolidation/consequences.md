@@ -53,6 +53,12 @@ Both codebases are superseded as a whole. No class carries over into the new mod
 The old code leaves `main` no later than the phase that replaces it. Its history, and the
 archived GKB2, keep it for reference.
 
+> **Dated note, 2026-11-18 — when the old code leaves `main`** ([`3-phase-1-build-skeleton/plan.md`](3-phase-1-build-skeleton/plan.md#the-legacy-folder)).
+> Phase 1 moves the 7.x sources, all 46 tracked files, unchanged into an unbuilt `legacy/` folder, and Phase 17 deletes that
+> folder. The old code therefore leaves `main` in Phase 17, not in the phase that replaces each part. The files that
+> architecture §10.6 gives verdicts of their own follow those verdicts when their phases arrive
+> ([the build skeleton's consequences, §6](3-phase-1-build-skeleton/consequences.md#6-follow-ups)).
+
 - **Post-roadmap potential features.** These leave the roadmap and are listed in roadmap §7:
   - activity points and promotion ranks;
   - playlists and channel duplication;
@@ -195,7 +201,7 @@ archived GKB2, keep it for reference.
   - **`CONTRIBUTING.md`:** commit scopes, module layout, build and test commands, and publishing.
     On versioning it follows the organisation standard.
   - **`CHANGELOG.md`:** in the Keep a Changelog format.
-  - **Dokka,** on Pages.
+  - **Dokka,** on GitHub Pages.
   - **The boundary-ring documents** in `docs/` (architecture §9):
     - the registration payload;
     - the `custom_id` scheme;
@@ -263,6 +269,9 @@ archived GKB2, keep it for reference.
 
 ### 3.2 Recorded for later phases
 
+- **Phase 1, `build-skeleton` (#3):** what it leaves for the units after it is in
+  [its consequences, §4](3-phase-1-build-skeleton/consequences.md#4-sibling-units-and-neighbouring-issues), with its known gaps
+  and follow-ups in §5 and §6 there.
 - **Phase 20** opens by reading the Marvel Rivals API's pricing and terms.
 - **Graduations:** `EconomyCapability` graduates after Phase 21, and `AchievementsCapability`
   after Phase 22, each in the library's next feature release.

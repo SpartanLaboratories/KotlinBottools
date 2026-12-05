@@ -1,0 +1,102 @@
+name: CI
+
+# The three jobs below are required checks of the ruleset on main, by these exact names. Rename one only together with the
+# ruleset. None has a paths filter or an `if:`: a skipped workflow leaves its required checks pending, and a skipped job reports success.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:       # for debugging only: a run started on demand never satisfies a required check
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (gradlew build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # actions/checkout v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      # actions/setup-java v6.3.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: "21"
+      # gradle/actions v5.0.2 (MIT; v6 bundles a separately licensed caching component). Validates the wrapper jar by default.
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
+      - run: ./gradlew build --stacktrace
+      - name: Publish to Maven Local
+        run: ./gradlew publishToMavenLocal --stacktrace
+      - name: Check the six published artifacts
+        run: |
+          set -euo pipefail
+          base="$HOME/.m2/repository/io/github/spartanlaboratories"
+          # The version folder: the build's own version, not a copy of it here. Maven Local also keeps
+          # maven-metadata-local.xml beside it, so only directories are listed.
+          ver="$(find "$base/bottools" -mindepth 1 -maxdepth 1 -type d -printf '%f\n')"
+          test "$(echo "$ver" | wc -l)" -eq 1
+          for m in bottools bottools-core bottools-data-sqlite bottools-http bottools-stats bottools-plugins; do
+            for suffix in .jar -sources.jar -javadoc.jar .pom .module; do
+              test -f "$base/$m/$ver/$m-$ver$suffix" || { echo "::error::missing $m$suffix"; exit 1; }
+            done
+          done
+      # actions/upload-artifact v7.0.2
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: build-reports
+          path: |
+            */build/reports/
+            build/reports/
+
+  docs:
+    name: API docs (Dokka)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # actions/checkout v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      # actions/setup-java v6.3.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: "21"
+      # gradle/actions v5.0.2
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
+      - run: ./gradlew dokkaGeneratePublicationHtml --stacktrace
+
+  build-logic:
+    name: build-logic (TestKit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # actions/checkout v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      # actions/setup-java v6.3.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: "21"
+      # gradle/actions v5.0.2
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
+      # build-logic is an included build: ./gradlew build does not run its own tests, so this job does.
+      - run: ./gradlew -p build-logic test integrationTest e2eTest nonfunctionalTest --stacktrace
+      # actions/upload-artifact v7.0.2
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: build-logic-reports
+          path: build-logic/build/reports/tests/

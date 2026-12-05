@@ -10,11 +10,11 @@
   owns, how they fit together and how they attach to what is already here. It is not an
   implementation plan: file lists, signatures, per-function error handling and the test matrix
   belong to the plans written from it.
-- **Branch:** `docs/issue-1-bottools-consolidation`, off `main` @ `b2f2078`; the branch tip at
-  the time of writing is `aae4a7e`. Both hashes predate the history rewrite (§11), after which
+- **Branch:** `docs/issue-1-bottools-consolidation`, off `main` at a commit from before the history rewrite; the branch tip at
+  the time of writing is another commit from before it. Both hashes predate the history rewrite (§11), after which
   commits are found by subject.
-- **Baselines:** `KotlinBottools` `main` @ `b2f2078` (one Gradle module, `7.5-SNAPSHOT`, Kotlin
-  2.1.10, JDA 5.6.1, Gradle 8.10) and `GKB2` `master` @ `9422f85` (Kotlin 1.7.20 multiplatform
+- **Baselines:** `KotlinBottools` `main` at a commit from before the history rewrite (one Gradle module, `7.5-SNAPSHOT`, Kotlin
+  2.1.10, JDA 5.6.1, Gradle 8.10) and `GKB2` `master` at a commit from before the history rewrite (Kotlin 1.7.20 multiplatform
   with Compose desktop, JDA 5.0.0-beta.2, Spring XML wiring, Gradle 7.5.1).
 - **Status:** systems design. [`roadmap.md`](roadmap.md) turns §14 into phases, sub-issues and
   target versions, and [`consequences.md`](consequences.md) holds the adoption, blast radius and follow-ups;
@@ -97,7 +97,10 @@
   unirest reaches the library's consumers; that exclusion is a constraint #55 places on WebTools.
   `bottools` `1.0.0` depends on a WebTools release that carries the stack; during development the
   library consumes WebTools through a Gradle composite build.
-- **Platform:** JDK 21 toolchain; Kotlin 2.2.x; Kotlin consumers on the JVM only; Apache-2.0.
+- **Platform:** JDK 21 toolchain; Kotlin 2.5 at language and API version 2.5, on the Kotlin Gradle plugin 2.5.0-RC until
+  2.5.0 is released, and on 2.5.0 before the first release; Kotlin consumers on the JVM only, compiling with Kotlin 2.4.0 or
+  newer and taking `kotlin-stdlib` 2.5 at compile and run time
+  ([what the move asks of consumers](3-phase-1-build-skeleton/research/README.md#7-what-the-move-asks-of-consumers)); Apache-2.0.
   Coroutines bridged to JDA through `jda-ktx`, internal to `bottools-core`.
 - **Conventions:** `Result` for expected failures and lookups that can miss; the slf4j API only
   in library code; KDoc on every public declaration; the three stability tiers; the five-level
@@ -120,6 +123,27 @@
   that it follows the organisation standard, where its version lives and which artifacts share
   it; the guidance on lettered versions and `strictly` lives in the organisation's guide and is
   not repeated in the repository's.
+
+> **Dated note, 2026-11-18 — the Java floor, the logging API and the test sets** ([`3-phase-1-build-skeleton/plan.md`](3-phase-1-build-skeleton/plan.md#the-toolchain-and-java-floor)).
+>
+> - **Platform.** The library's Java floor is 21. It is set apart from the JDK 21 toolchain, as the organisation's Java floor standard
+>   ([R-134](https://github.com/SpartanLaboratories/.github/blob/main/policy/build/jvm/java-floor.md)) asks of every repository that
+>   builds for the JVM:
+>   - the library's class files are Java 21 bytecode, compiled against the Java 21 API;
+>   - the floor is published as the `org.gradle.jvm.version` attribute of its variants;
+>   - a `verifyJavaFloor` task in `check` guards it.
+>
+>   The WebTools release condition "a JVM target of 21 or lower" (§3, §5.4, §10.7) is that floor.
+> - **Conventions.** Library code logs through kotlin-logging, not through the slf4j API directly, under the organisation's logging
+>   policy ([R-30](https://github.com/SpartanLaboratories/.github/blob/main/policy/logging/README.md)). The policy names one version,
+>   8.0.7, as an `implementation` dependency that never appears in a public signature; kotlin-logging runs on slf4j. No library module
+>   publishes a logging backend. logback is the tests' backend, and a build check fails when a published module's runtime dependencies
+>   carry a backend ([the build skeleton's plan](3-phase-1-build-skeleton/plan.md#logging-and-the-backend-check)).
+> - **Conventions, the tests.** The tests follow the organisation's seven test sets: gating, component, integration, deterministic,
+>   e2e, nonfunctional and uat. Each set lives in its own package, `com.spartanlabs.testing.<set>.bottools.*`, and has its own task:
+>   `gatingTest`, `componentTest`, `integrationTest`, `deterministicTest`, `e2eTest`, `nonfunctionalTest` and `uatTest`. They stand in
+>   place of "the five-level test hierarchy" above
+>   ([the build skeleton's plan](3-phase-1-build-skeleton/plan.md#the-test-sets-and-their-tasks)).
 
 ### 1.2 MagicBot
 
@@ -172,7 +196,7 @@
   rewrite is the first act and rewrites the planning branch too; the planning pull request is
   opened afterwards, from the rewritten branch. KotlinBottools turns public at the end of its
   rewrite, once its exit tests pass again following any GitHub Support ticket; everything that
-  needs a public repository — its Pages workflow on GitHub Free, and MagicBot's CI checking it
+  needs a public repository — its GitHub Pages workflow on GitHub Free, and MagicBot's CI checking it
   out without a credential — depends on that step, not on the other five purges.
 - After the `1.0.0` release the five source repositories are archived with README pointers to
   `bottools`. Their open issues are closed first, each pointing to what replaces it — GKB2 #2 to
@@ -263,7 +287,7 @@ OkHttp). The ones that shape systems:
 
 | Fact | Where |
 |---|---|
-| JDA 6.7.0 is the maintained line; jda-ktx 0.14.2 links against it, carries metadata 2.3.0 and needs coroutines 1.10.2; JDA brings `okhttp-jvm` 5.5.0 and `slf4j-api` 2.0.19 | README §3.3; `jda-and-coroutine-bridge.md` §3 F3, F5, F6 |
+| JDA 6.7.0 is the maintained line and JDA's newest release; jda-ktx 0.15.0, its newest release, is built against JDA 6.5.0, a plain requirement that resolves to 6.7.0, and needs coroutines 1.11.0; JDA brings `okhttp-jvm` 5.5.0 and `slf4j-api` 2.0.19 | README §3.3; `jda-and-coroutine-bridge.md` §3 F3, F5, F6; [library-set findings](3-phase-1-build-skeleton/research/kotlin-2-5-library-set.md) F1 to F3 |
 | A bare prefix in servers needs `MESSAGE_CONTENT`; mention, DM, reply and context-menu content arrives without it | README §3.2; `discord-platform-rules.md` §3.4 |
 | Interactions: acknowledge within 3 s; token lasts 15 min; ephemerality fixed at first acknowledgement; components keep arriving after a restart | README §3.2; `discord-platform-rules.md` §3.2 |
 | Registration limits JDA does not check (name pattern, 8,000-character total, 100/15/15 counts, 25 per level, depth three) | README §3.2; `discord-platform-rules.md` §3.1 |
@@ -275,7 +299,7 @@ OkHttp). The ones that shape systems:
 | Open-Meteo: keyless, non-commercial free tier, CC BY 4.0; geocoding resolves US and French postal codes and not UK ones | README §3.10; `game-and-weather-data-sources.md` §3.1, §3.2 |
 | SQLite (its own documentation): WAL needs a local disk; one writer; `PRAGMA user_version`; `VACUUM INTO` yields a consistent copy without deleted content; the WAL-reset bug of 3.7.0–3.51.2 is fixed in 3.51.3, and sqlite-jdbc 3.53.4.0 bundles SQLite 3.53.4 | README §3.7; `sqlite-persistence-stack.md` §3 F2, F4, F5 |
 | Kord Extensions acknowledges every interaction immediately after its checks pass, with the visibility its command class declares | README §3.4; `command-framework-prior-art.md` §3 F6 |
-| KGP 2.2.x is documented on Gradle 7.6.3 to 8.14 only; vanniktech 0.36.0/0.37.0 need Gradle 9.0.0; MyGameTools builds on KGP 2.2.0 + Gradle 9.7.1 | README §2.1 P2, §3.12; GeneralTools `kmp-build-and-kotlin-compat.md` §3 F11 |
+| KGP 2.5.0-RC enforces Gradle 8.14 as its minimum and checks no maximum, and its tests run Gradle 8.14.5 to 9.8.1, 9.7.0 among them; vanniktech 0.37.0 needs Gradle 9.0.0 and its tests run KGP 2.5.0-RC; WebTools and MyGameTools build on KGP 2.2.0 + Gradle 9.7.1 | [toolchain findings](3-phase-1-build-skeleton/research/kotlin-2-5-toolchain.md) F1, F2; [gates findings](3-phase-1-build-skeleton/research/documentation-abi-and-publishing-gates.md) F4; README §3.12 |
 | WebTools builds on Kotlin 2.2.0 and Gradle 9.7.1, sets `io.github.spartanlaboratories` and its version at the root, publishes `webtools-udp`, `webtools-scraping` and `webtools-browser`, and every published artifact is Java 23 bytecode (WebTools#47); it has no CI, changelog, contributing guide or tags (WebTools#58 is filed for them) | README §3.16; `webtools-consumption.md` §3 F1, F6; [WebTools#58](https://github.com/SpartanLaboratories/WebTools/issues/58) |
 | A Kotlin signature that includes an opt-in-requiring type must itself require the opt-in, so a WebTools Experimental type in a bottools public signature would make that declaration Experimental and put WebTools on consumers' compile classpath; used only inside `internal` code the opt-in stays local and WebTools can stay `implementation` | `webtools-consumption.md` §3 F9 (stability tiers) |
 | A published `bottools:1.0.0-SNAPSHOT` POM names the WebTools version it was built against; WebTools publishes no snapshots, so a lone MagicBot checkout cannot resolve the library until that WebTools version is on Central | `webtools-consumption.md` §3 F3 |
@@ -293,12 +317,12 @@ Each is relied on and not yet confirmed; the consequence names what changes if i
 
 | Assumption | If false |
 |---|---|
-| jda-ktx 0.14.2 behaves on JDA 6.7.0 (the linkage check proves symbols, not behaviour) | The bridge file (§7.2) is replaced by an in-house `await` and `CoroutineEventManager`; one internal file changes, no public surface |
-| KGP 2.2.x builds and publishes on Gradle 9.7.1 for this build as it does for MyGameTools | The build moves to the GeneralTools 3.0.0 shape: KGP 2.4.x with `languageVersion = apiVersion = 2.2`, stdlib pinned at 2.2.x, a compile check from a Kotlin 2.2.0 consumer (§15) |
+| jda-ktx 0.15.0 behaves on JDA 6.7.0 (it is built against JDA 6.5.0, and the linkage check proves symbols, not behaviour) | The bridge file (§7.2) is replaced by an in-house `await` and `CoroutineEventManager`; one internal file changes, no public surface |
+| KGP 2.5.0-RC, and 2.5.0 after it, builds and publishes on Gradle 9.7.1 with Dokka 2.3.0, binary-compatibility-validator 0.18.2, vanniktech 0.37.0 and detekt 2.0.0-alpha.6, as their sources and tests indicate (the plugin's tests name Gradle 9.7.0) | The wrapper moves to the newest Gradle the plugin tests (9.8.x); a tool that fails moves to the release or the documented workaround that works on Kotlin 2.5, and KGP's own ABI validation, with the same `api/<module>.api` files, takes the validator's place (§15) |
 | `bot.ready` can be defined as "every shard has reported ready", counted against `getShardsTotal()` | The registrar, jobs and import hang off the first shard's ready plus a settle delay; the lifecycle stays internal, so nothing public changes |
 | Automatic deferral at about 2 s leaves enough margin under Discord's 3 s limit | The default moves earlier; it is a parameter |
 | "Enable SNAPSHOTs" is switched on for the `io.github.spartanlaboratories` namespace before the first snapshot publish, and snapshots are republished at least every 90 days | JitPack (a `jitpack.yml` with JDK 21) serves the no-sibling path once the WebTools release is on Central (JitPack builds the library without a WebTools sibling, so it too resolves WebTools from Central); the composite path is unaffected |
-| WebTools delivers #55 and releases it with a JVM target of 21 or lower, Kotlin metadata readable by a 2.2.x compiler and no `-SNAPSHOT` in its POM ([#55 comment](https://github.com/SpartanLaboratories/WebTools/issues/55#issuecomment-6301722252)) | The library's `1.0.0` waits for that release; nothing in the library's shape changes. If WebTools declines #55, the draft stack returns to the library as `internal` classes of `bottools-http` behind the same call surface (§13); no provider or plugin changes |
+| WebTools delivers #55 and releases it with a JVM target of 21 or lower, Kotlin metadata a Kotlin 2.5 compiler reads (2.6.0 or older) and no `-SNAPSHOT` in its POM (the [#55 comment](https://github.com/SpartanLaboratories/WebTools/issues/55#issuecomment-6301722252) asks for metadata readable by 2.2.x, a stricter bound) | The library's `1.0.0` waits for that release; nothing in the library's shape changes. If WebTools declines #55, the draft stack returns to the library as `internal` classes of `bottools-http` behind the same call surface (§13); no provider or plugin changes |
 | WebTools' stack accepts the library's injected time source for its cache ticker and budget clock (#55 requirement 7), through the adapter | The adapter bridges the clock types; nothing outside `bottools-http` changes |
 | Central's rejection of a `-SNAPSHOT` dependency in a release holds as the public reports describe | If false, nothing changes: the release-metadata guard stays as hygiene |
 | `VACUUM INTO` runs on the writer lane without disturbing it; whether it may run on a read-only connection is not established | Only the lane the backup runs on changes |
@@ -401,7 +425,7 @@ graph TD
     magic[MagicBot]
     webtools[WebTools HTTP stack<br/>module per #55 — provisional<br/>implementation, exact + strictly]
     JDA[(JDA 6.7.0<br/>api)]
-    ktx[(jda-ktx 0.14.2<br/>implementation)]
+    ktx[(jda-ktx 0.15.0<br/>implementation)]
     jdbc[(sqlite-jdbc<br/>implementation)]
     okhttp[(okhttp-jvm 5.5.0<br/>via WebTools, aligned with JDA's)]
     rome[(Rome 2.1.0<br/>implementation — provisional)]
@@ -493,19 +517,32 @@ no bottools declaration.
 | Library | Version | Module | Scope | Why this version |
 |---|---|---|---|---|
 | `net.dv8tion:JDA` | 6.7.0, exact | core | `api` | the maintained line; carries channel obfuscation (2026-11-16); event and payload types reach consumers (README §3.3) |
-| `club.minnced:jda-ktx` | 0.14.2 | core | `implementation` | metadata 2.3.0, the newest a 2.2.x compiler reads; 0.15.0 needs Kotlin 2.4 (README §3.3) |
-| `org.jetbrains.kotlinx:kotlinx-coroutines-core` | 1.10.2 | core | `api` | jda-ktx 0.14.2's version; `CoroutineScope` is public API |
+| `club.minnced:jda-ktx` | 0.15.0 | core | `implementation` | its newest release; built against JDA 6.5.0, a plain requirement that resolves to 6.7.0; needs coroutines 1.11.0 and `kotlin-stdlib` 2.4.0 ([library-set findings](3-phase-1-build-skeleton/research/kotlin-2-5-library-set.md)) |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-core` | 1.11.0 | core | `api` | the newest release and jda-ktx 0.15.0's version; `CoroutineScope` is public API |
 | `org.slf4j:slf4j-api` | 2.0.19 | core | `api` | JDA's own version; the only logging API in library code |
 | `org.xerial:sqlite-jdbc` | 3.53.4.0 (floor 3.51.3.0) | data-sqlite | `implementation` | one jar, Apache-2.0; bundles SQLite 3.53.4, above the WAL-reset fix; `sqlite_version()` checked at open (README §3.7) |
-| `io.github.spartanlaboratories:webtools-<module>` (*provisional*: the module is #55's placement question) | the release WebTools cuts for #55, pinned exactly and `strictly`, never a range; substituted by the composite during development (substitution ignores the requested version) | http only | `implementation` | the HTTP stack (README §3.8, §3.16), reached only by the adapter. It brings `okhttp-jvm` 5.5.0 (JDA's version; how WebTools pins it is #55's OkHttp-policy question, *provisional*), Caffeine 3.3.1, coroutines 1.10.2 and `slf4j-api` 2.0.13 (resolves up to JDA's 2.0.19) onto the runtime classpath. Its release must target Java 21 or lower, carry metadata readable by 2.2.x and no `-SNAPSHOT` ([#55 comment](https://github.com/SpartanLaboratories/WebTools/issues/55#issuecomment-6301722252)) |
+| `io.github.spartanlaboratories:webtools-<module>` (*provisional*: the module is #55's placement question) | the release WebTools cuts for #55, pinned exactly and `strictly`, never a range; substituted by the composite during development (substitution ignores the requested version) | http only | `implementation` | the HTTP stack (README §3.8, §3.16), reached only by the adapter. It brings `okhttp-jvm` 5.5.0 (JDA's version; how WebTools pins it is #55's OkHttp-policy question, *provisional*), Caffeine 3.3.1, coroutines 1.10.2 (resolves up to the library's 1.11.0) and `slf4j-api` 2.0.13 (resolves up to JDA's 2.0.19) onto the runtime classpath. Its release must target Java 21 or lower, carry metadata a Kotlin 2.5 compiler reads and no `-SNAPSHOT` ([#55 comment](https://github.com/SpartanLaboratories/WebTools/issues/55#issuecomment-6301722252), which asks for metadata readable by 2.2.x, a stricter bound) |
 | WebTools' test fakes (*provisional*: a test-fixtures variant of the module, or a testing module — #55's fakes question) | the same release | http tests only | `testImplementation` | the adapter's Level 2 tests drive WebTools' fake transport; no other module's tests see a WebTools type |
-| `org.jetbrains.kotlinx:kotlinx-serialization-json` + compiler plugin | 1.9.0 / at the Kotlin version | stats, plugins, MagicBot | `implementation` | built for Kotlin 2.2; 1.12.0 needs a 2.4 compiler; decoding stays with each caller of an `ApiClient`; no serialization type in a public signature |
+| `org.jetbrains.kotlinx:kotlinx-serialization-json` + compiler plugin | 1.13.0 / at the Kotlin version | stats, plugins, MagicBot | `implementation` | the newest release, built on Kotlin 2.4.10; 1.12.0 is skipped, as its own notes advise; decoding stays with each caller of an `ApiClient`; no serialization type in a public signature |
 | `com.rometools:rome` | 2.1.0 | plugins (*provisional*: moves with feed parsing if WebTools takes it) | `implementation` | behind `FeedParser`; `rssreader` 3.12.0 is the named replacement (README §3.8) |
 | `ch.qos.logback:logback-classic` | current 1.5.x | tests, MagicBot | `testRuntimeOnly` / `runtimeOnly` | never in library code |
 | `com.squareup.okhttp3:mockwebserver3` | 5.5.0 | http, stats, plugins tests | `testImplementation` | Level 3: the default `ApiClient` (the adapter over WebTools' real transport) against a local server, for the adapter and for the library's own endpoints |
-| `org.jetbrains.kotlinx:kotlinx-coroutines-test` | 1.10.2 | tests | `testImplementation` | virtual time for jobs, budget signals and deferral |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-test` | 1.11.0 | tests | `testImplementation` | virtual time for jobs, budget signals and deferral |
 | JUnit Jupiter | the organisation's pin (`junit-bom` 5.11.4 in MyGameTools) | tests | `testImplementation` | |
-| Build: KGP 2.2.x, Dokka 2.2.0, `com.vanniktech.maven.publish` 0.37.0, binary-compatibility-validator 0.18.2, foojay resolver 1.0.0, Gradle 9.7.1, detekt (with `SuspendFunSwallowedCancellation` on), gitleaks binary; the `verifyClasspathAlignment` and `verifyReleasableMetadata` tasks in `build-logic` | | build-logic, CI | | README §3.5, §3.12, §3.14, §3.16 |
+| Build: KGP 2.5.0-RC (2.5.0 before the first release) at language and API version 2.5, Dokka 2.3.0, `com.vanniktech.maven.publish` 0.37.0, binary-compatibility-validator 0.18.2, foojay resolver 1.0.0, Gradle 9.7.1, detekt (with `SuspendFunSwallowedCancellation` on), gitleaks binary; the `verifyClasspathAlignment` and `verifyReleasableMetadata` tasks in `build-logic` | | build-logic, CI | | README §3.5, §3.12, §3.14, §3.16; [build skeleton research](3-phase-1-build-skeleton/research/README.md) |
+
+> **Dated note, 2026-11-18 — the logging rows** ([`3-phase-1-build-skeleton/plan.md`](3-phase-1-build-skeleton/plan.md#logging-and-the-backend-check)).
+>
+> - **In place of the `org.slf4j:slf4j-api` row.** Each module that logs, starting with core, declares two dependencies, both
+>   `implementation`:
+>   - `io.github.oshai:kotlin-logging-jvm` 8.0.7, the organisation's one kotlin-logging version;
+>   - `org.slf4j:slf4j-api` 2.0.19, JDA's own version.
+>
+>   kotlin-logging compiles against slf4j-api but does not bring it, so each such module declares both. Neither is `api` or `strictly`,
+>   and neither appears in a public signature
+>   ([the build skeleton's research](3-phase-1-build-skeleton/research/logging-backend-check.md)).
+> - **The `ch.qos.logback:logback-classic` row.** The version is 1.6.7: `testRuntimeOnly` in the library's tests, and `runtimeOnly` in
+>   MagicBot.
 
 The library's `build-logic` declares the pins of `okhttp-jvm`, `kotlinx-coroutines-core`,
 Caffeine and okio once as constraints and asserts them per resolved runtime classpath in
@@ -525,8 +562,8 @@ edges carry `strictly`. Every third-party pin stays a plain `require`.
 Excluded on purpose from the library: Exposed, SQLDelight, jOOQ, Flyway, Liquibase, HikariCP,
 Ktor, Jackson, Hoplite, Lightbend Config, Quartz, krontab, cron-utils, `kotlin-reflect`, Spring,
 Compose, GeneralTools, commons-math3, guava. Each has its reason in the findings' §6
-recommendations; the shared one is that none may reach a consumer's classpath or compile against
-a newer Kotlin than the 2.2.x pin. skrapeit, jsoup and unirest are excluded from the library's
+recommendations; the shared one is that none may reach a consumer's classpath or require a
+newer Kotlin than the library's 2.5. skrapeit, jsoup and unirest are excluded from the library's
 consumers by #55 as a constraint on WebTools: the module that carries the stack carries none of
 them.
 
@@ -1068,7 +1105,7 @@ WebTools coordinate and includes no WebTools build.
   Because it writes data that the reaction-roles plugin, the stats framework and the Dota 2
   registration own, it lands after them (§14).
 - Public-bot obligations: `docs/privacy-policy.md` and `docs/terms.md`, rendered to GitHub
-  Pages of the MagicBot repository (naming OpenDota, Valve and Steam, Open-Meteo and GeoNames,
+  GitHub Pages of the MagicBot repository (naming OpenDota, Valve and Steam, Open-Meteo and GeoNames,
   the feed hosts administrators subscribe to; the retention window for live data and the 14-day
   window for backups; where Steam data is stored; the report route; non-affiliation with
   Valve); the `privacy` built-in configured with both page URLs, the GitHub issues link and the
@@ -1076,14 +1113,15 @@ WebTools coordinate and includes no WebTools build.
   operator channel at a threshold (default 90 guilds) so the owner's identity check precedes
   100 servers; sharding configured through `BotConfig`; the tracker budget set in calls per
   day.
-- Repository shape: public from creation (its Pages serve the policy and terms; the legacy data
-  copies never enter it, and the importer reads them from outside); one Gradle module;
+- Repository shape: public from creation (its GitHub Pages site serves the policy and terms; the
+  legacy data copies never enter it, and the importer reads them from outside); one Gradle module
+  on Kotlin 2.4.0 or newer, the library's consumer floor (§1.1);
   `settings.gradle.kts` including `../KotlinBottools` when present
   (`-Pbottools.composite=false` and `-Pbottools.dir` override) and never `../WebTools`, because
   the nested composite through the library includes it; the Central snapshot repository limited
   to the library's group; `bottools.ref` pinning the library commit for CI, which then reads the
   library's `webtools.ref` for the WebTools checkout, so the chain has one pin per link; a
-  scheduled drift build against both `main` branches; a Pages workflow for `docs/`;
+  scheduled drift build against both `main` branches; a GitHub Pages workflow for `docs/`;
   `.gitleaks.toml` and secret scanning from the first commit; no registry credential anywhere.
   Its CI checks KotlinBottools out with the default token, which is scoped to MagicBot's own
   repository, so it needs KotlinBottools to be public — the end of the history rewrite (§11).
@@ -1349,8 +1387,11 @@ sequenceDiagram
   module metadata carries `strictly` on the umbrella's five module edges and on `bottools-http`'s
   WebTools edge, and no `-SNAPSHOT`; `@SubclassOptInRequired` on interfaces the library will
   extend (`CommandContext`, the ports, `ApiClient`), so "stable to call" and "stable to
-  implement" differ; no `data class` in API that must evolve; no Kotlin context parameters. An
-  incompatible change limited to Experimental surface is a feature release; graduation is
+  implement" differ; no `data class` in API that must evolve; no Kotlin context parameters in a
+  public signature: context arguments and callable references to such functions are still
+  experimental, and adding one to a published function later changes its signature (internal
+  code may use their stable form). An incompatible change limited to Experimental surface is a
+  feature release; graduation is
   recorded in the changelog. Versions follow the organisation's rule (§1.1): a bug fix is a
   MinorChange or a lettered version, and the strict pins keep a lettered fix effective in a
   consumer's graph.
@@ -1358,6 +1399,14 @@ sequenceDiagram
   payload, the `custom_id` scheme, the storage schema and the provider wire contracts are
   boundary-ring documents in `docs/`; this document and the sequence diagrams are the outer
   layer; `//region` and inline comments for the algorithms (parser, budget, migrations).
+
+> **Dated note, 2026-11-18 — logging events and the test tasks** ([`3-phase-1-build-skeleton/plan.md`](3-phase-1-build-skeleton/plan.md#logging-and-the-backend-check)).
+>
+> - **Logging events.** Library code logs its events through kotlin-logging, not through slf4j's fluent API, under the organisation's
+>   logging policy. The closed list of event names, and the rules on ids, secrets and repeated failures, stand as written above.
+> - **Testing by level.** The build registers seven test tasks: `gatingTest` and `uatTest` beside the five listed above. There is one task
+>   per test set of the organisation's testing standard, and each selects its set's package
+>   ([the build skeleton's plan](3-phase-1-build-skeleton/plan.md#the-test-sets-and-their-tasks)).
 
 ---
 
@@ -1470,8 +1519,9 @@ means the surface is kept and rewritten; **replace** means a new system takes th
   tracks WebTools' `master`. What the library requires of WebTools' release
   ([#55 comment](https://github.com/SpartanLaboratories/WebTools/issues/55#issuecomment-6301722252)):
   a JVM target of 21 or lower (every artifact published today is Java 23 bytecode, WebTools#47),
-  Kotlin metadata readable by a 2.2.x compiler, no `-SNAPSHOT` in its POM, and Gradle Module
-  Metadata; and a release cut by the organisation's steps — changelog entry, `v`-prefixed
+  Kotlin metadata a Kotlin 2.5 compiler reads (2.6.0 or older; the comment asks for the stricter
+  2.2.x), no `-SNAPSHOT` in its POM, and Gradle Module Metadata; and a release cut by the
+  organisation's steps — changelog entry, `v`-prefixed
   annotated tag, GitHub Release — so the pinned version traces to a commit. WebTools has no CI,
   changelog, contributing guide or tags today; [WebTools#58](https://github.com/SpartanLaboratories/WebTools/issues/58)
   is filed for them, and until it lands the library's CI is the first to build WebTools' code.
@@ -1510,7 +1560,7 @@ delete the `services` source packages.
 
 **Order relative to everything else.**
 
-1. Copy the legacy data out of every repository (KotlinBottools `main`, GKB2 at `af44c24^`,
+1. Copy the legacy data out of every repository (KotlinBottools `main`, GKB2 at the parent of a commit from before the history rewrite,
    the first private repository's `main`) to an access-restricted location, and record a manifest of blob ids to purge.
 2. KotlinBottools first: it blocks all later work and goes public at the end of this step, once
    its exit tests pass again following any Support ticket. The planning branch is in the same
@@ -1604,8 +1654,8 @@ next major, never done mid-phase.
 | `SharedFlow` per event type | a slow collector suspends the emitter, drop policies lose events, a throwing collector stops listening silently | — |
 | `ServiceLoader` plugin discovery | the umbrella puts every plugin on the classpath, so discovery would widen intents by adding a dependency; fat jars need merged service files | third-party drop-in plugins (an opt-in `discoverPlugins()` is additive) |
 | Quartz, krontab, cron-utils for jobs | thread-based with its own JDBC schema and misfire replay; the others only compute times | a cron-expression requirement from a consumer |
-| Exposed, SQLDelight, jOOQ, Flyway, Liquibase | six tables and a few dozen statements; Exposed 1.3+ raises the Kotlin and coroutines floor on every consumer; Liquibase 5 is FSL-licensed | the schema outgrowing hand-written SQL (SQLDelight next) |
-| Owning the HTTP stack in the library (the design #55 carries as its draft) | HTTP and scraping are WebTools' domain, and a bot that also used `webtools-scraping` would carry two transports, two request-forgery guards and two budgets on one classpath; GKB2's `Connector` already delegated to WebTools; one stack owned where OkHttp-adjacent code already lives is one place to pin OkHttp against JDA's version | WebTools declining #55, or its release missing the JVM 21, metadata 2.2.x or no-snapshot conditions — then the draft returns to the library as `internal` classes of `bottools-http` behind the same `ApiClient` surface, and no provider, plugin or consumer changes |
+| Exposed, SQLDelight, jOOQ, Flyway, Liquibase | six tables and a few dozen statements; Exposed 1.3+ adds `kotlin-reflect` and `kotlinx-datetime` to every consumer's classpath; Liquibase 5 is FSL-licensed | the schema outgrowing hand-written SQL (SQLDelight next) |
+| Owning the HTTP stack in the library (the design #55 carries as its draft) | HTTP and scraping are WebTools' domain, and a bot that also used `webtools-scraping` would carry two transports, two request-forgery guards and two budgets on one classpath; GKB2's `Connector` already delegated to WebTools; one stack owned where OkHttp-adjacent code already lives is one place to pin OkHttp against JDA's version | WebTools declining #55, or its release missing the JVM 21, Kotlin 2.5 metadata or no-snapshot conditions — then the draft returns to the library as `internal` classes of `bottools-http` behind the same `ApiClient` surface, and no provider, plugin or consumer changes |
 | Exposing WebTools' types to providers and plugins (WebTools as an `api` dependency; providers and plugins taking WebTools' ports as constructor arguments) | a WebTools type in a bottools signature makes WebTools' choices the library's: an Experimental WebTools port would make the bottools declaration Experimental (Kotlin propagates the opt-in), a WebTools major would be a bottools major, and WebTools' tiers would be the tiers consumers see; every consumer would pin two coordinates and write tests against WebTools' fakes; and the fallback if WebTools declines #55 would be a breaking change to every provider instead of an internal swap. A surface the library owns costs one adapter | WebTools' stack becoming the organisation's single HTTP API that consumers already depend on directly, with a semver history of its own to rely on |
 | The call surface in `bottools-core` | every bot would carry WebTools, Caffeine and the stack on its runtime classpath, including one that makes no HTTP call; the runtime must not own HTTP (§7.2) | a core that is already HTTP-bound for its own needs — it is not |
 | The call surface in `bottools-stats` | `bottools-plugins` would depend on `bottools-stats` for HTTP, so the graph would say "plugins need game statistics"; a plugin author wanting HTTP would depend on a coordinate about games; the provider framework's API changes would couple to every plugin release; a WebTools type could reach a stats signature by mistake, since WebTools would sit on its compile classpath | one artifact fewer mattering more than the false dependency — it does not, since all six share one version and one release path |
@@ -1613,7 +1663,7 @@ next major, never done mid-phase.
 | Version ranges or a shorthand floor for the WebTools pin | unreproducible POMs; Gradle may raise a floor through conflict resolution | — |
 | A plain `require` on the pins the library controls (the umbrella's modules, WebTools) | a lettered bug fix, which the versioning rule allows, sorts below its plain version in Gradle and would be silently dropped by conflict resolution in any consumer graph that also asks for the plain one; `strictly` is what the organisation's guide prescribes for a library pinning a lettered version, at the stated cost that a consumer asking for a newer version must declare `strictly` itself | bug fixes never taking a letter — the rule allows it, so the pins cannot assume it |
 | `failOnVersionConflict()` for classpath alignment | fails on the benign `slf4j-api` 2.0.13/2.0.19 difference and cannot see the `okhttp`/`okhttp-jvm` split; a targeted check asserts the versions that matter | — |
-| Ktor client | 19 artifacts and a runtime floor of coroutines 1.11.0 / stdlib 2.3.21 over the OkHttp JDA already brings (an argument the library makes to WebTools in #55; the choice is WebTools') | the toolchain moving to Kotlin 2.4 and a multiplatform need |
+| Ktor client | 19 artifacts over the OkHttp JDA already brings (an argument the library makes to WebTools in #55; the choice is WebTools'); its runtime floor of coroutines 1.11.0 and stdlib 2.3.21 sits below the library's own | a multiplatform need |
 | Jackson | JDA's copy is runtime-only; `jackson-module-kotlin` needs `kotlin-reflect` | — |
 | Hoplite / Lightbend Config in core | `kotlin-reflect` and an old coroutines on every consumer; home-directory sources change a public bot's behaviour | an application may still use either to feed `BotConfig` |
 | A sealed `AccountRef` | the library would have to know every game's identity scheme; MagicBot's later games live outside it | identity kinds being a storage protocol the library must exhaust (they are text, so it is not) |
@@ -1634,12 +1684,12 @@ is a dependency order, not a schedule.
 | Order | Slug | Scope | Depends on |
 |---|---|---|---|
 | 0 | `history-rewrite` | Copy the legacy data out; purge and force-push the six repositories in the order of §11; exit tests; `.gitignore`, gitleaks CI and secret scanning for KotlinBottools; the planning pull request opened from the rewritten branch; **KotlinBottools made public** once its exit tests pass again after any Support ticket. KotlinBottools' step comes first and is the only part later units wait for; the other five purges finish inside this unit, in parallel with later units, and only the archiving in unit 17 waits for them | — |
-| 1 | `build-skeleton` | The multi-module build with `build-logic` (`bottools.kotlin-library`, `bottools.published-library` setting group and version), JDK 21, KGP 2.2.x on Gradle 9.7.1, Dokka, BCV, detekt, per-level test tasks, `ci.yml`/`pages.yml`/`release.yml` (Pages needs the public repository on GitHub Free), `CONTRIBUTING.md` (commit scopes, module layout, build and test commands, publishing; on versioning, that it follows the organisation standard, where the version lives and the six artifacts that share it), `CHANGELOG.md`, `LICENSE`, the README stub, the `bottools` umbrella with its jar guards and its `strictly` pins on the five modules in the published metadata, `verifyReleasableMetadata` asserting them, the stability markers; the walking skeleton's compile-level checks (jda-ktx 0.14.2 on JDA 6.7.0, serialization 1.9.0, BCV on Gradle 9.7.1, a publish to Maven Local) | `history-rewrite` (KotlinBottools' step only) |
+| 1 | `build-skeleton` | The multi-module build with `build-logic` (`bottools.kotlin-library`, `bottools.published-library` setting group and version), JDK 21, Kotlin 2.5 at language and API version 2.5 (KGP 2.5.0-RC, then 2.5.0) on Gradle 9.7.1, Dokka, BCV, detekt, per-level test tasks, `ci.yml`/`pages.yml`/`release.yml` (GitHub Pages needs the public repository on GitHub Free), `CONTRIBUTING.md` (commit scopes, module layout, build and test commands, publishing; on versioning, that it follows the organisation standard, where the version lives and the six artifacts that share it), `CHANGELOG.md`, `LICENSE`, the README stub, the `bottools` umbrella with its jar guards and its `strictly` pins on the five modules in the published metadata, `verifyReleasableMetadata` asserting them, the stability markers; the walking skeleton's compile-level checks (jda-ktx 0.15.0 on JDA 6.7.0, serialization 1.13.0, BCV on Gradle 9.7.1, a publish to Maven Local and a consumer compile on Kotlin 2.4) | `history-rewrite` (KotlinBottools' step only) |
 | 2 | `core-foundation` | Ids, `BotToolsException` and the failure kinds, `Result` helpers and `suspendCatching`, `Setting<T>` and codecs, the storage ports and `InMemoryStorage` with the port contract suite, `BotConfig` and `Secret`, the logging-event list | `build-skeleton` |
 | 3 | `command-model` | §7.1 in full: tree and DSL, validator and slash projection, alias table, typed parser and prefix policy, context and acknowledgement, dispatcher and automatic deferral, preconditions, `CommandMessages`, help, components, `FakeCommandContext` | `core-foundation` |
 | 4 | `storage-sqlite` | §7.3's data-sqlite half: `SqliteStorage`, connections, schema, migrations, erasure, backup, `BackupJob`, the Level 3 suites | `core-foundation` (parallel with 3) |
 | 5 | `bot-runtime` | §7.2 in full: plugin host, event registry and router, gateway resolution, shard manager, lifecycle, registrar, jobs, messenger, the bridge, built-in `help` and `privacy`, the fake `Gateway`; the walking skeleton's runtime checks (one `CoroutineEventManager` per shard, all-shards-ready, the stop sequence, deferral on a controllable clock) | `command-model`, `core-foundation` |
-| — | *WebTools#55* (external, WebTools' work) | WebTools delivers the HTTP stack and releases it with a JVM target of 21 or lower, metadata readable by 2.2.x and no `-SNAPSHOT`. The library's `1.0.0` depends on that release; the roadmap records the dependency | — |
+| — | *WebTools#55* (external, WebTools' work) | WebTools delivers the HTTP stack and releases it with a JVM target of 21 or lower, metadata a Kotlin 2.5 compiler reads and no `-SNAPSHOT`. The library's `1.0.0` depends on that release; the roadmap records the dependency | — |
 | 6a | `http-call-surface` | The `bottools-http` module's public half (§7.4): `ApiClient`, `ApiClientFactory`, `ApiClientSpec`, `HttpConfig`, `Endpoint<T>`, `Lane`, `UrlTrust`, `RateSignalsReader`/`RateSignals`, `HttpFailure`, the request and response views; `FakeApiClient` in the module's unpublished test-fixtures source set, consumed in-build by the sibling modules' tests; the module's Dokka, ABI dump and the check that the dump names no WebTools package. Builds with no WebTools checkout, so units 7, 11 and 12 can proceed against `FakeApiClient`, and unit 14 against MagicBot's own fake of `ApiClient`, at Level 2 before the adapter exists | `core-foundation` |
 | 6b | `webtools-adapter` | The module's internal half and the build that consumes WebTools: the adapter onto WebTools' facade, transport, cache and budget with the clock bridge and the failure mapping; the nested composite include in `settings.gradle.kts` with its `-D` switches, `webtools.ref`, the exact `strictly` pin in the version catalog and its assertion in `verifyReleasableMetadata`, the `build-logic` constraints and `verifyClasspathAlignment`, the composite and published CI lanes and the drift build; the adapter's Level 2 tests on WebTools' fakes (*provisional*: fixtures variant or testing module) and Level 3 against `mockwebserver3`; the walking skeleton's checks of nested substitution, the configuration cache and OkHttp alignment with JDA's. Until WebTools' stack exists in a sibling checkout, the adapter cannot build | `http-call-surface`; WebTools#55 (external) |
 | 7 | `stats-provider-framework` | §7.5's model: provider SPI and capabilities, `AccountRef`, link service, `GameRegistration`, `GameCommands`, `MatchTracker` with `PollingPolicy`, `GameNewsSource` with `SteamNewsSource`, `NewsJob`; Level 2 on `FakeApiClient`, Level 3 once `webtools-adapter` exists | `http-call-surface`, `bot-runtime` (Level 3: `webtools-adapter`) |
@@ -1648,11 +1698,11 @@ is a dependency order, not a schedule.
 | 10 | `plugin-admin` | Typed get/set over the settings registry; plugin enable/disable | `bot-runtime` |
 | 11 | `plugin-weather` | Geocoder and weather ports, Open-Meteo and Zippopotam implementations over `Trusted` `ApiClient`s, the command and aliases | `http-call-surface`, `bot-runtime` (Level 3: `webtools-adapter`) |
 | 12 | `plugin-feeds` | `FeedParser` with Rome (*provisional* location), `FeedUrlPolicy`, subscription commands, `FeedPollJob` over an `Untrusted` `ApiClient`, the content safeguards | `http-call-surface`, `bot-runtime` (Level 3: `webtools-adapter`) |
-| 13 | `magicbot-skeleton` (MagicBot's track) | The public MagicBot repository: module, composite wiring (snapshot wiring declared but usable only after the WebTools release), `bottools.ref` CI reading the library's `webtools.ref` and checking KotlinBottools out without a credential, the drift job, the Pages workflow for `docs/`, `.gitleaks.toml` and secret scanning, configuration, logback, the assembly installing every plugin with its `FeedUrlPolicy` and creating its `ApiClient`s, the privacy-policy and terms pages' skeleton; no WebTools coordinate or include anywhere | `history-rewrite` (KotlinBottools public), `bot-runtime`, `storage-sqlite`, `http-call-surface`, the plugins (installed as they land) |
+| 13 | `magicbot-skeleton` (MagicBot's track) | The public MagicBot repository: module, composite wiring (snapshot wiring declared but usable only after the WebTools release), `bottools.ref` CI reading the library's `webtools.ref` and checking KotlinBottools out without a credential, the drift job, the GitHub Pages workflow for `docs/`, `.gitleaks.toml` and secret scanning, configuration, logback, the assembly installing every plugin with its `FeedUrlPolicy` and creating its `ApiClient`s, the privacy-policy and terms pages' skeleton; no WebTools coordinate or include anywhere | `history-rewrite` (KotlinBottools public), `bot-runtime`, `storage-sqlite`, `http-call-surface`, the plugins (installed as they land) |
 | 14 | `magicbot-dota2` (MagicBot's track) | `OpenDotaProvider` over a `Trusted` `ApiClient`, `DotaConstants`, `DotaPresentation`, `DotaNewsFilter`, the aliases, the `ApiClientSpec` with the budget configuration; MagicBot's own `ApiClient` fake for its tests | `stats-provider-framework`, `magicbot-skeleton` (Level 3 and the running bot: `webtools-adapter`) |
 | 15 | `magicbot-legacy-import` (MagicBot's track) | `LegacyImporter` and its report (links, reaction-roles records and default role, `GameNews` and `MatchFeed` subscriptions); `--import-legacy` | `magicbot-skeleton`, `storage-sqlite`, `plugin-reaction-roles`, `stats-provider-framework`, `magicbot-dota2` (it writes their data) |
-| 16 | `magicbot-public-obligations` (MagicBot's track) | The policy and terms pages complete and served from Pages, the `privacy` built-in configured with both URLs, the GitHub issues link and the contact address, `GuildCountWatch`, sharding and `jobs.enabled` configuration, `BackupJob` at the 14-day retention | `magicbot-skeleton`, `bot-runtime` |
-| 17 | `release-1.0.0-and-archive` | WebTools' release carrying #55 — tagged and with a changelog entry (WebTools#58) — resolves from Maven Central; the published lane passes on JDK 21, `verifyReleasableMetadata` confirming the `strictly` pins and no `-SNAPSHOT`; MagicBot's snapshot path is checked (the second half of acceptance criterion 4) against a `1.0.0-SNAPSHOT` built on the released WebTools, before `1.0.0` is published; CHANGELOG and README final, Dokka on Pages, `1.0.0` published by hand; the five predecessors' open issues closed (GKB2 #2–#5, BotTools #1, the first private repository #1), then GKB2, GKB, BotTools and the private repositories archived with pointers. **Complete when MagicBot `1.0.0` runs on the published `bottools` `1.0.0`** — that release is MagicBot's track's work, not the library's, and follows this unit's publish | all of the above, MagicBot's units 13 to 16 included; `history-rewrite` (all six repositories); the WebTools release (external) |
+| 16 | `magicbot-public-obligations` (MagicBot's track) | The policy and terms pages complete and served from GitHub Pages, the `privacy` built-in configured with both URLs, the GitHub issues link and the contact address, `GuildCountWatch`, sharding and `jobs.enabled` configuration, `BackupJob` at the 14-day retention | `magicbot-skeleton`, `bot-runtime` |
+| 17 | `release-1.0.0-and-archive` | WebTools' release carrying #55 — tagged and with a changelog entry (WebTools#58) — resolves from Maven Central; the published lane passes on JDK 21, `verifyReleasableMetadata` confirming the `strictly` pins and no `-SNAPSHOT`; MagicBot's snapshot path is checked (the second half of acceptance criterion 4) against a `1.0.0-SNAPSHOT` built on the released WebTools, before `1.0.0` is published; CHANGELOG and README final, Dokka on GitHub Pages, `1.0.0` published by hand; the five predecessors' open issues closed (GKB2 #2–#5, BotTools #1, the first private repository #1), then GKB2, GKB, BotTools and the private repositories archived with pointers. **Complete when MagicBot `1.0.0` runs on the published `bottools` `1.0.0`** — that release is MagicBot's track's work, not the library's, and follows this unit's publish | all of the above, MagicBot's units 13 to 16 included; `history-rewrite` (all six repositories); the WebTools release (external) |
 | 18 | `test-fixtures-artifact` (deferred, §17 C1; after 1.0.0) | Publication switched on for `bottools-http`'s test fixtures (`FakeApiClient`) and `bottools-core`'s (`FakeCommandContext`, the fake `Gateway`) and `bottools-stats`' provider test helpers, Experimental; plus a scripted-transport `ApiClientFactory` that runs the real adapter over WebTools' fake transport for consumers who need the cache and budget behaviour under scripted HTTP — which depends on where WebTools ships its fakes. Until then every fake stays unpublished in test sources and MagicBot writes its own | `release-1.0.0-and-archive`; WebTools#55 landed |
 | 19 | `poker` (post-1.0.0, a `1.N.0`) | Playable Texas hold 'em as a plugin, Experimental until one full game has been played; G2's table, seat and button flow as the idea; MagicBot installs the plugin, as it installs every plugin the library ships (a MagicBot feature release) | `release-1.0.0-and-archive`, `command-model` components |
 | 20 | `magicbot-marvel-rivals` (MagicBot's track; post-1.0.0; provisional) | Opens by reading the community API's pricing and terms; then the Experimental on-demand provider over a `Trusted` `ApiClient`; MagicBot `1.N.0` | `release-1.0.0-and-archive`, `stats-provider-framework` |
@@ -1691,15 +1741,15 @@ composite beside the library, locally and in CI, and never includes `../WebTools
 
 | Risk | Shape | Mitigation in the design |
 |---|---|---|
-| **KGP 2.2.x on Gradle 9** is an undocumented pairing (documented only to 8.14; vanniktech needs 9.0.0) | the whole build | MyGameTools already builds and publishes on it; `build-skeleton` proves compile, Dokka, BCV and a Maven Local publish first; the documented fallback is the GeneralTools 3.0.0 shape (KGP 2.4.x at language level 2.2 with the stdlib pinned and a 2.2.0-consumer compile check), which moves the compiler off the organisation's pin |
-| **jda-ktx 0.14.2 on JDA 6.7.0** is proven by linkage only | the bridge | one internal file; the walking skeleton's first runtime check; an in-house `await` and event manager is a single-file replacement |
+| **The build runs on a Kotlin release candidate** (KGP 2.5.0-RC until 2.5.0 is released) on Gradle 9.7.1, a patch release the plugin's tests do not name, with tools proven on it by their sources rather than by a run: Dokka 2.3.0, binary-compatibility-validator 0.18.2, and detekt 2.0.0-alpha.6, which analyses with Kotlin 2.4.10 | the whole build | `build-skeleton` proves compile, Dokka, BCV, detekt's rule and a Maven Local publish first, and a Kotlin 2.4 consumer compile proves the consumer floor; the wrapper can move to 9.8.x, which the plugin tests; KGP's own ABI validation stands beside the validator; the pin moves to 2.5.0 before the first release, a step of the release checked by hand |
+| **jda-ktx 0.15.0 on JDA 6.7.0** is proven by linkage only (it is built against JDA 6.5.0) | the bridge | one internal file; the walking skeleton's first runtime check; an in-house `await` and event manager is a single-file replacement |
 | **The automatic deferral timer** has no precedent in a surveyed framework | every slash command | an atomic acknowledgement state; a Level 2 test on a controllable clock before anything relies on it; the deadline is a parameter; `Immediate` (Kord Extensions' precedent) is the timer-free mode a leaf or the bot default can choose if the timer proves unreliable |
 | **JDA ships breaking changes in minors** | JDA-visible seams | exact pin, one reviewed bump; a JDA minor that breaks a JDA-visible signature is a feature release with the pin recorded; `native` is Experimental |
 | **OpenDota's limits and terms**: 3,000/day keyless, a refused request still spends quota, no `Retry-After`, no written terms on caching or commercial use | the tracker's reach | budget in calls per day with intervals that stretch; a 429 pauses the provider until the window boundary; a key is configuration with a hard daily stop; posts credit OpenDota; a question to its support address if the policy needs its position |
 | **The Marvel Rivals community API** is unofficial, its pricing and terms unread *(provisional)* | that phase | Experimental, on demand, isolated behind the SPI; the phase opens by reading the sources |
 | **The feeds plugin's exposure**: a public bot fetching administrator-supplied URLs and posting what they return, for which the operator is solely responsible under Discord's Terms | MagicBot | administrator-only subscription; the `Untrusted` `ApiClient`, with WebTools' outbound-URL policy behind it (DNS guard and caps); posts name the source and carry no media; any administrator can remove a subscription; MagicBot's `FeedUrlPolicy` deny and allow lists; the report route covers content |
 | **GitHub Support's handling of pull-request refs and cached views** cannot be known in advance | the purge of GKB2 and BotTools; KotlinBottools' visibility change | no PR is opened on KotlinBottools before its rewrite; the ticket is argued on personal data, not dead tokens; deleting and recreating a repository is the fallback for a public one |
-| **The cross-repository dependency on WebTools**: when #55 is delivered is WebTools' timing; every WebTools artifact published today is Java 23 bytecode (#47), so `1.0.0` needs a WebTools release with a JVM target of 21 or lower, metadata readable by 2.2.x and no `-SNAPSHOT` ([#55 comment](https://github.com/SpartanLaboratories/WebTools/issues/55#issuecomment-6301722252)); OkHttp must stay aligned with JDA's pin, which JDA moved four times between 6.0 and 6.6; WebTools has no CI, changelog, contributing guide or tags (WebTools#58), so the library's CI is the first to build it | `bottools-http`'s adapter and the `1.0.0` date; nothing above the call surface | WebTools is confined to one module's `implementation` dependency and `internal` adapter, so its timing, tiers, majors and open questions reach no provider, plugin or consumer; the call surface and `FakeApiClient` (unit 6a) let every other library unit proceed at Level 2 with no WebTools checkout, and the nested composite lets the adapter and Level 3 proceed against a sibling, so only the release waits; the exact `strictly` pin, `verifyClasspathAlignment` and `verifyReleasableMetadata`; the published lane gates `1.0.0`; `webtools.ref` and the drift build; the fallback is the draft stack returning as internals of `bottools-http` behind the same surface (§13), a change no consumer sees |
+| **The cross-repository dependency on WebTools**: when #55 is delivered is WebTools' timing; every WebTools artifact published today is Java 23 bytecode (#47), so `1.0.0` needs a WebTools release with a JVM target of 21 or lower, metadata a Kotlin 2.5 compiler reads and no `-SNAPSHOT` ([#55 comment](https://github.com/SpartanLaboratories/WebTools/issues/55#issuecomment-6301722252), which asks for the stricter 2.2.x); OkHttp must stay aligned with JDA's pin, which JDA moved four times between 6.0 and 6.6; WebTools has no CI, changelog, contributing guide or tags (WebTools#58), so the library's CI is the first to build it | `bottools-http`'s adapter and the `1.0.0` date; nothing above the call surface | WebTools is confined to one module's `implementation` dependency and `internal` adapter, so its timing, tiers, majors and open questions reach no provider, plugin or consumer; the call surface and `FakeApiClient` (unit 6a) let every other library unit proceed at Level 2 with no WebTools checkout, and the nested composite lets the adapter and Level 3 proceed against a sibling, so only the release waits; the exact `strictly` pin, `verifyClasspathAlignment` and `verifyReleasableMetadata`; the published lane gates `1.0.0`; `webtools.ref` and the drift build; the fallback is the draft stack returning as internals of `bottools-http` behind the same surface (§13), a change no consumer sees |
 | **Lettered bug-fix versions sort below the plain release in Gradle** (`1.0.0a` < `1.0.0`), and the versioning rule allows them | the umbrella's edges to the five modules; `bottools-http`'s edge to WebTools | both sets of edges are published with `strictly` (§1.1, §5.4), asserted by `verifyReleasableMetadata`, so a lettered fix the library pins is never out-ranked and a conflict fails loudly; the cost is Gradle's stated one — a consumer's graph asking for a newer version of a strictly pinned module fails to resolve until the library bumps its pin, and the consumer meanwhile declares `strictly` itself — and it is carried by the organisation's guide ("Lettered versions in dependency graphs"), not by a note of this repository's own; a Maven consumer would not see the pin, and the library has none |
 | **SQLite's WAL-reset bug** (3.7.0–3.51.2, fixed in 3.51.3 per SQLite's documentation) | data integrity | sqlite-jdbc 3.53.4.0 bundles 3.53.4; `open` checks `sqlite_version()`; one writer |
 | **Identify budget** (1,000 a day) and an unused token revoked after 30 days | availability | no in-process login retry; the development application is exercised |
@@ -1796,8 +1846,14 @@ each reaches.
   filed for all five, and its own open questions (retroactive tags, tag naming with two version
   lines, the release workflow's scope) are WebTools' to settle; Central's rejection of a
   `-SNAPSHOT` dependency in a release rests on public reports, not on Sonatype's documentation.
-- **Kotlin 2.4 at language version 2.2:** whether such a compiler reads metadata 2.4.0 is not
-  established; nothing depends on it while the pin stays at 2.2.x.
+- **Kotlin 2.5 tools:** the build skeleton runs on Kotlin 2.5.0-RC with tools proven on it by their
+  sources, not by a run, until its builds pass. detekt 2.0.0-alpha.6 analyses with Kotlin 2.4.10: in
+  a file that uses a language feature of Kotlin 2.5 its type-resolved rules lose accuracy, shown only
+  as a count of compiler errors in its output, until a detekt built on Kotlin 2.5.0 is released.
+  Dokka 2.3.0 has regression 4620, fixed in no release yet: until a Dokka release carries the fix, no
+  documented class inherits, from a class in another module, a private member whose type comes from
+  that module's `implementation` dependency (a class-level logger, for one). Kotlin 2.5.0 is planned
+  for December 2026, on an approximate schedule.
 - **User-installed commands:** whether one receives `member` in a guild without the bot is not
   established; it matters only once user installation is added.
 - **Hosting is not decided**, and with it: where MagicBot runs; encryption at rest; the written

@@ -1,12 +1,12 @@
 {
   "repo": "SpartanLaboratories/KotlinBottools",
-  "updated": "2026-11-22",
+  "updated": "2026-12-05",
   "systems": [
     {"slug": "kotlinbottools", "name": "KotlinBottools", "kind": "repo", "parent": null, "status": "built",
-     "function": "A Kotlin Discord bot framework on JDA: hierarchical text and slash commands, XML-backed guild and member data, event responders and polling services, built by one Gradle build at 7.5-SNAPSHOT.",
-     "paths": ["."], "version": null,
-     "asIs": {"ref": "main", "sha": "2e9ce98", "date": "2026-11-20T02:42:22Z"},
-     "lastAmended": {"issue": 28, "sha": "57b4ffb"},
+     "function": "BotTools, a Kotlin library for Discord bots on JDA, pre-release: a six-module Gradle build at 1.0.0-SNAPSHOT whose build and CI skeleton is built and whose library systems arrive phase by phase, with the 7.x framework's sources kept, unbuilt, under legacy/.",
+     "paths": ["."], "version": null, "referenceSite": "https://spartanlaboratories.github.io/KotlinBottools/api/",
+     "asIs": {"ref": "feat/issue-3-build-skeleton", "sha": "68ee5a5", "date": "2026-12-05T14:35:34Z"},
+     "lastAmended": {"issue": 3, "sha": "68ee5a5"},
      "board": "index.html", "dsl": "workspace.dsl"},
 
     {"slug": "toolchain", "name": "Toolchain", "kind": "system", "parent": "workspace-lifecycle", "core": true, "status": "planned", "visibility": "internal-repo",
@@ -68,11 +68,11 @@
      "paths": [".gitleaks.toml", ".github/scripts/secret_scan.py", ".github/scripts/allowlist_controls.py", ".github/workflows/secret-scan.yml"],
      "plannedBy": {"issue": 2, "architecture": "docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/architecture.md", "section": "10", "placement": ".gitignore, .gitleaks.toml, .github/scripts/secret_scan.py, .github/workflows/secret-scan.yml, README.md, CHANGELOG.md",
                    "units": [{"unit": 4, "slug": "repository-hygiene", "subIssue": 24}]},
-     "c4": {"workspace.dsl": "kbt.hygiene"}, "asIs": {"ref": "chore/issue-24-repository-hygiene", "sha": "0b64c47", "date": "2026-11-12T03:16:12Z"}, "lastAmended": {"issue": 24, "sha": "0b64c47"}},
+     "c4": {"workspace.dsl": "kbt.hygiene"}, "asIs": {"ref": "feat/issue-3-build-skeleton", "sha": "68ee5a5", "date": "2026-12-05T14:35:34Z"}, "lastAmended": {"issue": 3, "sha": "68ee5a5"}},
     {"slug": "internal-tooling", "name": "Internal Tooling", "kind": "supersystem", "parent": "kotlinbottools", "status": "built", "visibility": "internal-repo",
      "function": "The tooling that runs the Phase 0 history rewrite from this repository, in four groups: the workspace's lifecycle, the rewrite and cut-over, the exposure proofs, and the repository's hygiene files.",
      "paths": [],
-     "plannedBy": {"issue": 2, "architecture": "docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/architecture.md"}, "asIs": {"ref": "main", "sha": "3625163", "date": "2026-11-17T01:13:11Z"}},
+     "plannedBy": {"issue": 2, "architecture": "docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/architecture.md"}, "asIs": {"ref": "feat/issue-3-build-skeleton", "sha": "68ee5a5", "date": "2026-12-05T14:35:34Z"}, "lastAmended": {"issue": 3, "sha": "68ee5a5"}},
     {"slug": "workspace-lifecycle", "name": "Workspace lifecycle", "kind": "supersystem", "parent": "internal-tooling", "core": false, "status": "planned", "visibility": "internal-repo",
      "function": "Prepare the ground before anything is rewritten and clear it afterwards: pinned tools, untouched backups and the preserved data in, the workspace out.",
      "paths": [],
@@ -122,11 +122,11 @@
      "plannedBy": {"issue": 1, "architecture": "docs/plans/1-bottools-consolidation/architecture.md", "section": "7.6", "placement": "bottools-plugins, com.spartanlabs.bottools.plugins",
                    "units": [{"unit": 8, "slug": "plugin-reaction-roles", "subIssue": 11}, {"unit": 9, "slug": "plugin-math", "subIssue": 12}, {"unit": 10, "slug": "plugin-admin", "subIssue": 13}, {"unit": 11, "slug": "plugin-weather", "subIssue": 14}, {"unit": 12, "slug": "plugin-feeds", "subIssue": 15}, {"unit": 19, "slug": "poker", "subIssue": 18}]},
      "c4": {"workspace.dsl": "kbt.plugins"}},
-    {"slug": "build-and-ci-skeleton", "name": "Build and CI skeleton", "kind": "system", "parent": "kotlinbottools", "status": "planned", "visibility": "internal-org",
+    {"slug": "build-and-ci-skeleton", "name": "Build and CI skeleton", "kind": "system", "parent": "kotlinbottools", "status": "built", "visibility": "internal-org",
      "function": "The multi-module build, convention plugins, test-set tasks, the documentation, ABI, classpath-alignment, release-metadata and secret-scanning gates, the WebTools composite with its published lane, and the release path.",
-     "paths": ["build-logic"],
+     "paths": ["build-logic", "settings.gradle.kts", "build.gradle.kts", "gradle.properties", "gradle", "gradlew", "gradlew.bat", "config/detekt", ".github/workflows/ci.yml", ".github/workflows/pages.yml", ".github/workflows/release.yml", "website", "docs/dokka", "docs/brand"],
      "plannedBy": {"issue": 1, "architecture": "docs/plans/1-bottools-consolidation/architecture.md", "section": "6", "placement": "build-logic and .github",
                    "units": [{"unit": 1, "slug": "build-skeleton", "subIssue": 3}, {"unit": "6b", "slug": "webtools-adapter", "subIssue": 9}, {"unit": 17, "slug": "release-1.0.0-and-archive", "subIssue": 16}]},
-     "c4": {"workspace.dsl": "kbt.buildCi"}}
+     "c4": {"workspace.dsl": "kbt.buildCi"}, "asIs": {"ref": "feat/issue-3-build-skeleton", "sha": "68ee5a5", "date": "2026-12-05T14:35:34Z"}, "lastAmended": {"issue": 3, "sha": "68ee5a5"}}
   ]
 }

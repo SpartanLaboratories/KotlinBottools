@@ -2,16 +2,32 @@
 
 All notable changes to this project are documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This repository follows the
+organization's [versioning standard](https://github.com/SpartanLaboratories/.github/blob/main/policy/version/README.md):
+`Major.Feature.MinorChange`, with an optional trailing letter for a bug fix.
 
 ## [Unreleased]
 
 ### Added
 
+- The six-artifact multi-module build (`bottools-core`, `bottools-data-sqlite`, `bottools-http`, `bottools-stats`,
+  `bottools-plugins` and the `bottools` umbrella) at `1.0.0-SNAPSHOT`, with the `build-logic` convention plugins
+  `bottools.kotlin-library` and `bottools.published-library`; the stability markers `@SupportedExtension` and
+  `@ExperimentalBotToolsApi`; a JDK 21 toolchain with a Java floor of 21 and `verifyJavaFloor`; explicit API mode,
+  Dokka with `reportUndocumented` and `failOnWarning`, the binary-compatibility validator, and detekt with
+  `SuspendFunSwallowedCancellation` on the type-resolving tasks; the seven test-set tasks; `verifyNoLoggingBackend`
+  and `verifyReleasableMetadata`, and the umbrella's strict pins on its five modules; the umbrella's sources and
+  javadoc jars, which fold in its modules' sources and API pages, each checked by its own task; every module's POM
+  with its name and description and the project's license, developer and SCM details; the aggregated API reference at
+  the root, checked by `verifyDocsAggregate`; the `CI` workflow, which also publishes every module to Maven Local and
+  checks the six artifacts, and the `GitHub Pages` and `Release` workflows; the project site, with checks of its
+  accessibility and its links; `CONTRIBUTING.md` and `LICENSE`; compile-level checks of JDA 6.7.0 with jda-ktx 0.15.0
+  and of kotlinx-serialization 1.13.0. The Java floor check and the umbrella's jar checks take only a module's Kotlin
+  files as source.
 - The `Secret scan` workflow (`.github/workflows/secret-scan.yml`). On every push and pull request to `main`, it scans
   the full history and the working tree with gitleaks 8.30.1, pinned and checked against its checksum, through the scan
-  wrapper `.github/scripts/secret_scan.py`, after a canary has shown that the rules fire. Its log shows counts by rule
-  id only.
+  wrapper `.github/scripts/secret_scan.py`, after a canary has shown that the rules fire. Its log shows counts, rule
+  ids, exit statuses and fixed markers only, and never a path, a match or a secret.
 - The gitleaks configuration, `.gitleaks.toml`: gitleaks' default rules, plus rules for Discord bot tokens, the bot's
   token file, its legacy data files, the older bots' key files and their runtime-state directories. One allowlist entry,
   scoped to one rule, one document and one exact text, exempts a single known false positive.
@@ -21,6 +37,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The build moves to Gradle 9.7.1 and Kotlin 2.5 (the Kotlin Gradle plugin 2.5.0-RC, at language and API version 2.5),
+  with JDA 6.7.0, jda-ktx 0.15.0, kotlinx-coroutines 1.11.0 and kotlinx-serialization 1.13.0 pinned as one set;
+  consumers compile with Kotlin 2.4.0 or newer and take `kotlin-stdlib` 2.5; the README is a stub until `1.0.0`; the
+  version line of the 7.x framework (`7.5-SNAPSHOT`) ends with no further release, and its sources move, unbuilt, to
+  `legacy/` until Phase 17.
 - `.gitignore` ignores the bot's local files and runtime folders (`key.txt`, `BotData.xml`, `WebParseKeys.xml`,
   `guildData/`, `services/`, `res/`, `logs/`) at the repository root only, so source packages of the same name stay
   tracked, and adds patterns for credential files, databases, logs and binaries.
+- Comments, docstrings and message text of the secret-scan files corrected; `__pycache__/` ignored. No scan behaviour
+  changed.
+
+### Removed
+
+- The 7.x build: its build files, its `application` entry point and its dependencies, the logging backend among them.
