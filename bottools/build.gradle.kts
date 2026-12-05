@@ -31,7 +31,7 @@ tasks.named<Jar>("sourcesJar") {
 
 // Each guard takes its expectation from the modules' real source files, read at execution.
 val root = isolated.rootProject.projectDirectory
-val moduleSourceFiles = files(BotToolsBuild.FEATURE_MODULES.map { root.dir("$it/src/main/kotlin") }).asFileTree
+val moduleSourceFiles = files(BotToolsBuild.FEATURE_MODULES.map { root.dir("$it/src/main/kotlin") }).asFileTree.matching { include("**/*.kt") }
 val verifyUmbrellaSourcesJar = tasks.register<VerifyUmbrellaSourcesJar>("verifyUmbrellaSourcesJar") {
     archive.set(tasks.named<Jar>("sourcesJar").flatMap { it.archiveFile })
     modules.set(BotToolsBuild.FEATURE_MODULES)
