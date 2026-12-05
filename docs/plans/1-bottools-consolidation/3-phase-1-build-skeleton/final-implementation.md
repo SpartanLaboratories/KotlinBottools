@@ -289,3 +289,29 @@
   check run before each commit, and the markers' component tests cover them. The maintainer decided so.
 - **What that part of the plan was based on:** the Test plan's rows, which give the gating set to the agreement checks
   between the build's files alone.
+
+### The javadoc guard's failure paths and the site's accessibility have tests of their own
+
+- **Departs from:** [`plan.md`, Test plan, `build-logic`](plan.md#build-logic-1), whose row for
+  `UmbrellaJarsIntegrationTest` makes only the sources guard fail, whose row for `VerifyUmbrellaJarsComponentTest`
+  names no capped violation list, and whose one non-functional test is `ConfigurationCacheReuseNonFunctionalTest`;
+  the project site is checked only by [`plan.md`, S9 — The project site](plan.md#s9--the-project-site)'s one-off
+  commands.
+- **As built:**
+  - the integration test `UmbrellaJarsIntegrationTest` has a third generated umbrella, whose javadoc jar leaves out
+    one module's pages (`exclude("beta/**")`): the javadoc guard fails, naming `beta: beta/index.html is not in the
+    javadoc jar`, and writes no report;
+  - the component test `VerifyUmbrellaJarsComponentTest` has the javadoc task's case of the capped list: 25 modules
+    with source and a jar of the root pages alone list 20 violations and end with `... and 6 more`;
+  - the non-functional test `ProjectSiteAccessibilityNonFunctionalTest` reads `website/index.html` and
+    `website/404.html` and checks that each page declares its language and has one `<main>`, that every image has an
+    `alt` attribute, that every button has an accessible name, that every in-page link has its target on the page,
+    and that every relative link names a file of the site or lies under `api/` or `assets/brand/`, which the GitHub
+    Pages workflow supplies. With no HTML parser on the classpath, it reads the pages by their shape.
+  - In `build-logic/build.gradle.kts`, `nonfunctionalTest` passes the repository root to its tests and declares the
+    site's `*.html` pages as inputs, with relative path sensitivity.
+- **Reasoning:** the javadoc guard had no failing case in a real build and its capped list no test, though both
+  are behaviours of the plan's design. The site's pages had no repeatable check: S9's commands ran once, and a later
+  edit to a page could break a link or an accessible name unseen. The maintainer decided to add the three.
+- **What that part of the plan was based on:** the Test plan's rows, which tested the guards' shared behaviour through
+  the sources guard, and S9's check of the site.

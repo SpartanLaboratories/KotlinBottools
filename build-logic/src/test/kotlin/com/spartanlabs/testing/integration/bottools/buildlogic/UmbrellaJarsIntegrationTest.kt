@@ -22,7 +22,9 @@ import java.nio.file.Files
  * takes its expectation from the modules' real source files. In it:
  * - both guards pass, each writing its report;
  * - with one module's source file left out of the umbrella's sources jar, the sources guard fails,
- *   naming the module and the file, and writes no report.
+ *   naming the module and the file, and writes no report;
+ * - with one module's pages left out of the umbrella's javadoc jar, the javadoc guard fails, naming the
+ *   module and its missing index page, and writes no report.
  *
  * The umbrella's script registers the guards here, as the repository's umbrella will; nothing in the
  * convention plugins registers them. Every build runs with [NestedBuild.run], so that each test fails on
@@ -37,15 +39,17 @@ class UmbrellaJarsIntegrationTest {
     private lateinit var completeRun: BuildResult
     private lateinit var missing: ProjectWorkspace
     private lateinit var missingRun: BuildResult
+    private lateinit var undocumented: ProjectWorkspace
+    private lateinit var undocumentedRun: BuildResult
 
     private fun workspace(label: String, sample: SampleProject): ProjectWorkspace =
         ProjectWorkspace.create(label).getOrThrow().also { workspaces += it }.also { it.write(sample).getOrThrow() }
 
-    private fun umbrellaBuild(sourcesJarExtra: String): SampleProject =
+    private fun umbrellaBuild(sourcesJarExtra: String, javadocJarExtra: String = ""): SampleProject =
         SampleProject.publishedLibraryModules("sample", *MODULES.toTypedArray(), UMBRELLA)
             .withFile("alpha/src/main/kotlin/$ALPHA_PATH", documentedClass("alpha", "Alpha"))
             .withFile("beta/src/main/kotlin/$BETA_PATH", documentedClass("beta", "Beta"))
-            .withFile("$UMBRELLA/build.gradle.kts", umbrellaScript(sourcesJarExtra))
+            .withFile("$UMBRELLA/build.gradle.kts", umbrellaScript(sourcesJarExtra, javadocJarExtra))
 
     @BeforeAll
     fun runGuards() {
@@ -54,6 +58,9 @@ class UmbrellaJarsIntegrationTest {
 
         missing = workspace("ujm", umbrellaBuild(sourcesJarExtra = "    exclude(\"$BETA_PATH\")\n"))
         missingRun = NestedBuild(missing).run(":$UMBRELLA:$SOURCES_GUARD")
+
+        undocumented = workspace("uju", umbrellaBuild(sourcesJarExtra = "", javadocJarExtra = "    exclude(\"beta/**\")\n"))
+        undocumentedRun = NestedBuild(undocumented).run(":$UMBRELLA:$JAVADOC_GUARD")
     }
 
     @AfterAll
@@ -85,6 +92,13 @@ class UmbrellaJarsIntegrationTest {
         assertFalse(Files.exists(report(missing, SOURCES_GUARD)), "a report was written by a failing guard")
     }
 
+    @Test
+    fun `the javadoc guard fails when a module's pages are left out of the javadoc jar`() {
+        assertEquals(TaskOutcome.FAILED, undocumentedRun.task(":$UMBRELLA:$JAVADOC_GUARD")?.outcome, undocumentedRun.output)
+        assertTrue("beta: beta/index.html is not in the javadoc jar" in undocumentedRun.output, undocumentedRun.output)
+        assertFalse(Files.exists(report(undocumented, JAVADOC_GUARD)), "a report was written by a failing guard")
+    }
+
     private companion object {
         const val UMBRELLA: String = "umbrella"
         const val SOURCES_GUARD: String = "verifyUmbrellaSourcesJar"
@@ -111,7 +125,8 @@ class UmbrellaJarsIntegrationTest {
 
         // The repository's umbrella script, cut to its jars: the folded sources jar, the Dokka aggregate as
         // the javadoc jar, and the two guards in check. The guards read each module's src/main/kotlin.
-        fun umbrellaScript(sourcesJarExtra: String): String =
+        // Each extra is spliced into its jar task's configuration, to leave something out of that jar.
+        fun umbrellaScript(sourcesJarExtra: String, javadocJarExtra: String): String =
             //language=kotlin
             """
             plugins {
@@ -139,9 +154,11 @@ class UmbrellaJarsIntegrationTest {
                 exclude("META-INF/**")
                 duplicatesStrategy = DuplicatesStrategy.EXCLUDE
             $sourcesJarExtra}
+            tasks.named<org.gradle.jvm.tasks.Jar>("dokkaJavadocJar") {
+            $javadocJarExtra}
 
             val root = isolated.rootProject.projectDirectory
-            val moduleSourceFiles = files(folded.map { root.dir("${'$'}it/src/main/kotlin") }).asFileTree
+            val moduleSourceFiles = files(folded.map { root.dir("${'$'}it/src/main/kotlin") }).asFileTree.matching { include("**/*.kt") }
 
             val verifyUmbrellaSourcesJar = tasks.register<VerifyUmbrellaSourcesJar>("$SOURCES_GUARD") {
                 archive.set(tasks.named<Jar>("sourcesJar").flatMap { it.archiveFile })

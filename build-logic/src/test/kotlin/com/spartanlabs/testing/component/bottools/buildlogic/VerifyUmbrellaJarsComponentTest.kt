@@ -21,7 +21,7 @@ import java.util.zip.ZipOutputStream
  * modules' source files and the jars are written by the test. For each task: the report of a
  * passing run, a jar that lacks what a module's real source files call for (which shows the task
  * sorts the files into their modules), no source in any module, the "cannot read" failure and the
- * removal of a stale report; for the sources task also the capped violation list. It starts no
+ * removal of a stale report, and the capped violation list. It starts no
  * Gradle build; the task action is called directly.
  */
 class VerifyUmbrellaJarsComponentTest {
@@ -50,7 +50,7 @@ class VerifyUmbrellaJarsComponentTest {
         }
 
     // Every module's source tree, as the umbrella's build script hands them to the tasks.
-    private fun sourceTrees() = modules.map { module -> project.fileTree("$module/src/main/kotlin") { include("**/*.kt") } } // Action receives the tree as `this` (sam-with-receiver)
+    private fun sourceTrees(modules: List<String> = this.modules) = modules.map { module -> project.fileTree("$module/src/main/kotlin") { include("**/*.kt") } } // Action receives the tree as `this` (sam-with-receiver)
 
     private fun sourcesTask(archive: File): VerifyUmbrellaSourcesJar =
         project.tasks.register("verifyUmbrellaSourcesJar", VerifyUmbrellaSourcesJar::class.java).get().also { task ->
@@ -61,12 +61,12 @@ class VerifyUmbrellaJarsComponentTest {
             task.report.set(project.layout.buildDirectory.file("reports/umbrella-jars/verifyUmbrellaSourcesJar.txt"))
         }
 
-    private fun javadocTask(archive: File): VerifyUmbrellaJavadocJar =
+    private fun javadocTask(archive: File, modules: List<String> = this.modules): VerifyUmbrellaJavadocJar =
         project.tasks.register("verifyUmbrellaJavadocJar", VerifyUmbrellaJavadocJar::class.java).get().also { task ->
             task.archive.set(archive)
             task.modules.set(modules)
             task.rootDirectory.set(project.layout.projectDirectory)
-            task.sourceFiles.from(sourceTrees())
+            task.sourceFiles.from(sourceTrees(modules))
             task.report.set(project.layout.buildDirectory.file("reports/umbrella-jars/verifyUmbrellaJavadocJar.txt"))
         }
 
@@ -185,6 +185,18 @@ class VerifyUmbrellaJarsComponentTest {
 
         assertTrue(message.contains("cannot read"), "unexpected message: $message")
         assertTrue(message.contains("bottools-javadoc.jar"), "unexpected message: $message")
+    }
+
+    @Test
+    fun `more violations than the javadoc jar's list holds are counted as and N more`() {
+        // 25 modules with source and a jar of the root pages alone: 25 missing index pages and the root-pages line.
+        val manyModules = (1..25).map { "m$it" }
+        manyModules.forEach { module -> source(module, "p/P.kt") }
+
+        val message = failure { javadocTask(jar("bottools-javadoc.jar", *rootPages), manyModules).verify() }
+
+        assertEquals(20, message.lines().count { it.startsWith("  - ") }, "unexpected message: $message")
+        assertTrue(message.endsWith("\n  ... and 6 more"), "unexpected message: $message")
     }
 
     @Test
