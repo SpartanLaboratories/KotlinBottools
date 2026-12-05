@@ -40,8 +40,9 @@ import org.junit.jupiter.api.TestInstance
  * not read the standard library or a module's classes.
  *
  * Each project runs `apiDump` in a build of its own before `check`: `check` also runs `apiCheck`, which
- * fails while a module has no dump, and Gradle stops at the first failing task. Every build runs with
- * [NestedBuild.run], so that each test fails on its own assertion.
+ * fails while a module has no dump, and Gradle stops at the first failing task. The project without a
+ * configuration file runs `check` with `--continue`, since both its detekt tasks fail and either may run
+ * first. Every build runs with [NestedBuild.run], so that each test fails on its own assertion.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class DetektSuspendFunSwallowedCancellationIntegrationTest {
@@ -94,7 +95,7 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
 
         NestedBuild(workspace("dtn", seeded.withoutFile(CONFIG_PATH))).also { build ->
             build.run("apiDump")
-            noConfigCheck = build.run("check")
+            noConfigCheck = build.run("check", "--continue")
         }
 
         NestedBuild(workspace("dto", seeded.withFile(CONFIG_PATH, RULE_OFF_CONFIG))).also { build ->
