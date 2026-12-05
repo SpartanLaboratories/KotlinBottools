@@ -127,7 +127,7 @@ def run(a):
                GIT_COMMITTER_NAME="controls", GIT_COMMITTER_EMAIL="controls@example.invalid")
     # The checks of the document and of the binary run before the work directory is created, so a failed check
     # leaves no directory behind.
-    shown =subprocess.run(["git", "-C", a.repo, "show", "HEAD:" + DOCUMENT], capture_output=True)
+    shown = subprocess.run(["git", "-C", a.repo, "show", "HEAD:" + DOCUMENT], capture_output=True)
     if shown.returncode != 0:
         raise Failed("the document is not in the repository")
     planned = fixtures(shown.stdout)
