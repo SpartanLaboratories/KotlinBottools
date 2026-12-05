@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-11-20T20:55:30Z",
-  "asOf": "2026-11-20",
+  "generated": "2026-12-05T15:53:11Z",
+  "asOf": "2026-12-05",
   "tree": {
     "ref": "main",
-    "sha": "2e9ce98"
+    "sha": "68ee5a5"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -18,7 +18,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "name": "Build and CI skeleton",
       "slot": 7,
       "top": "Build and CI skeleton",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -186,7 +186,7 @@ window.dashboardLive&&window.dashboardLive("board",
           {
             "issue": 3,
             "slug": "build-skeleton",
-            "step": null
+            "step": "document"
           }
         ],
         "next": {
@@ -310,6 +310,7 @@ window.dashboardLive&&window.dashboardLive("board",
         ]
       },
       "systemName": "",
+      "run": null,
       "group": "1",
       "order": 0
     },
@@ -425,6 +426,7 @@ window.dashboardLive&&window.dashboardLive("board",
         ]
       },
       "systemName": "",
+      "run": null,
       "group": "1",
       "order": 1
     },
@@ -456,19 +458,1045 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-bottools-consolidation/3-phase-1-build-skeleton/dashboard.html",
+      "folder": "1-bottools-consolidation/3-phase-1-build-skeleton/",
+      "branch": "feat/issue-3-build-skeleton",
       "system": "build-and-ci-skeleton",
-      "step": "implementation",
-      "detail": "1 of 18 units landed; #3 in progress; #4 up next.",
-      "qa": [],
-      "qaMax": null,
+      "step": "document",
+      "detail": "Document: 5 of 7 tasks done; State boards current.",
+      "since": "2026-12-05T14:34:33Z",
+      "updated": "2026-12-05T15:46:09Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-05",
+          "at": "2026-12-05T12:27:51Z",
+          "findings": {
+            "test": 8,
+            "code": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/3-phase-1-build-skeleton/ca070e8d/tests/index.html",
+          "note": "Changes requested on four Rows: the workflows, the project site, the quality gates and the multi-module build. The CI workflow's check of the published artifacts counts every entry of the artifact folder, so the Maven Local metadata file beside the version folder fails it on every run. The project site links four modules' API pages that are never generated. No integration test drives the Java floor check's failure path through its real wiring, and three small cases are untested. Where the build-logic tests that read files, resolve a repository or test pure helpers belong, and the absence of gating tests for the new code, need a decision."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-05",
+          "at": "2026-12-05T13:50:14Z",
+          "findings": {
+            "test": 3,
+            "code": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/3-phase-1-build-skeleton/949b5d33/tests/index.html",
+          "note": "Changes requested on four Rows: the umbrella, the quality gates, the project site and the workflows. Every finding of the first review is resolved and the fixes brought no defect. Five smaller changes remain: the umbrella guards take every file under a module's source folder, not only its Kotlin files, so a stray file there would fail the umbrella's check; one line of the allowlist controls script lost a space; the umbrella's documentation check has no failing case in a real build and no case for its count of further violations; and the project site has no check of its accessibility."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-05",
+          "at": "2026-12-05T14:24:52Z",
+          "findings": {
+            "test": 7,
+            "code": 2
+          },
+          "route": "on-the-spot",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/3-phase-1-build-skeleton/dda89436/tests/index.html",
+          "note": "Changes requested on five Rows, every one minor: the umbrella, the quality gates, the project site, the workflows and the toolchain. Every finding of the second review is resolved. Nine minor changes remain, fixed on the spot with no further review: the Java floor check counts any file in a module's source folder as source, so a placeholder file there would fail the build; the umbrella guards' filter of Kotlin files has no test, and the configuration-cache fixture lacks it; the published POM's metadata is not checked; the site check accepts any API link and checks neither headings nor the targets of aria-controls; no gating test ties the GitHub Pages workflow's published folders to the site check; three gating tests take their test annotation from another library than the plan names; and four tests of the test support classes are missing from the as-built record.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
       "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
       "active": true,
       "systemName": "Build and CI skeleton",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-18T02:31:30Z",
+            "to": "2026-11-18T03:02:00Z",
+            "ms": 1830000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-18T03:28:13Z",
+            "to": "2026-11-18T03:34:46Z",
+            "ms": 393000
+          },
+          {
+            "step": "research",
+            "label": "Research · visit 1",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-11-18T03:34:46Z",
+            "to": "2026-11-18T04:21:37Z",
+            "ms": 2811000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-18T04:21:37Z",
+            "to": "2026-11-18T05:06:26Z",
+            "ms": 2689000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 4",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-18T15:15:05Z",
+            "to": "2026-11-18T15:21:02Z",
+            "ms": 357000
+          },
+          {
+            "step": "branch",
+            "label": "Branch · visit 1",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-18T15:21:02Z",
+            "to": "2026-11-18T15:24:51Z",
+            "ms": 229000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 1",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-18T15:24:51Z",
+            "to": "2026-11-18T15:25:19Z",
+            "ms": 28000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 2",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-20T01:31:02Z",
+            "to": "2026-11-20T01:34:18Z",
+            "ms": 196000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 3",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-20T01:49:36Z",
+            "to": "2026-11-20T01:53:20Z",
+            "ms": 224000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 4",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-20T02:11:55Z",
+            "to": "2026-11-20T02:12:24Z",
+            "ms": 29000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 5",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-20T02:55:10Z",
+            "to": "2026-11-20T02:57:27Z",
+            "ms": 137000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 6",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-20T20:26:44Z",
+            "to": "2026-11-20T20:27:19Z",
+            "ms": 35000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 7",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-20T20:43:34Z",
+            "to": "2026-11-20T20:44:04Z",
+            "ms": 30000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 8",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-20T20:51:30Z",
+            "to": "2026-11-20T20:52:04Z",
+            "ms": 34000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 9",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-22T23:41:29Z",
+            "to": "2026-11-22T23:55:53Z",
+            "ms": 864000
+          },
+          {
+            "step": "research",
+            "label": "Research · visit 2",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-11-22T23:55:53Z",
+            "to": "2026-11-23T00:47:14Z",
+            "ms": 3081000
+          },
+          {
+            "step": "research",
+            "label": "Research · visit 3",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-11-23T01:02:18Z",
+            "to": "2026-11-23T01:07:32Z",
+            "ms": 314000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 5",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-23T01:07:32Z",
+            "to": "2026-11-23T01:37:34Z",
+            "ms": 1802000
+          },
+          {
+            "step": "branch",
+            "label": "Branch · visit 2",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-23T01:37:34Z",
+            "to": "2026-11-23T01:38:35Z",
+            "ms": 61000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 10",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-23T02:07:20Z",
+            "to": "2026-11-25T17:17:27Z",
+            "ms": 227407000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 11",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-25T17:25:12Z",
+            "to": "2026-11-25T17:25:56Z",
+            "ms": 44000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 12",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-25T17:26:46Z",
+            "to": "2026-11-25T17:27:48Z",
+            "ms": 62000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 13",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-25T17:43:05Z",
+            "to": "2026-11-25T17:43:40Z",
+            "ms": 35000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 14",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-25T17:44:42Z",
+            "to": "2026-11-25T17:45:11Z",
+            "ms": 29000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 15",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-27T04:01:58Z",
+            "to": "2026-11-27T04:02:53Z",
+            "ms": 55000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 16",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T19:34:53Z",
+            "to": "2026-11-29T19:35:39Z",
+            "ms": 46000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 17",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T19:37:44Z",
+            "to": "2026-11-29T19:38:17Z",
+            "ms": 33000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 18",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T19:41:03Z",
+            "to": "2026-11-29T19:41:35Z",
+            "ms": 32000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 19",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T19:54:07Z",
+            "to": "2026-11-29T19:54:34Z",
+            "ms": 27000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 20",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T19:57:14Z",
+            "to": "2026-11-29T19:57:48Z",
+            "ms": 34000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 21",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T19:58:27Z",
+            "to": "2026-11-29T20:00:47Z",
+            "ms": 140000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 22",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T20:10:20Z",
+            "to": "2026-11-29T20:11:04Z",
+            "ms": 44000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 23",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T20:12:36Z",
+            "to": "2026-11-29T20:13:13Z",
+            "ms": 37000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 24",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T20:14:45Z",
+            "to": "2026-11-29T20:15:20Z",
+            "ms": 35000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 25",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T20:17:14Z",
+            "to": "2026-11-29T20:17:42Z",
+            "ms": 28000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 26",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T20:20:27Z",
+            "to": "2026-11-29T20:20:53Z",
+            "ms": 26000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 27",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T20:21:58Z",
+            "to": "2026-11-29T20:22:49Z",
+            "ms": 51000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 28",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T20:32:41Z",
+            "to": "2026-11-29T20:33:11Z",
+            "ms": 30000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 29",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T20:35:15Z",
+            "to": "2026-11-29T20:37:42Z",
+            "ms": 147000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 30",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T20:47:03Z",
+            "to": "2026-11-29T20:47:55Z",
+            "ms": 52000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 31",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T21:43:12Z",
+            "to": "2026-11-29T21:43:57Z",
+            "ms": 45000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 32",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T22:03:33Z",
+            "to": "2026-11-29T22:03:58Z",
+            "ms": 25000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 33",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-29T22:10:29Z",
+            "to": "2026-11-29T22:11:07Z",
+            "ms": 38000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 34",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-30T00:45:22Z",
+            "to": "2026-11-30T00:47:10Z",
+            "ms": 108000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 35",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-30T01:02:14Z",
+            "to": "2026-11-30T01:03:38Z",
+            "ms": 84000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 36",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-30T01:59:53Z",
+            "to": "2026-11-30T02:00:33Z",
+            "ms": 40000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 37",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-30T02:33:04Z",
+            "to": "2026-11-30T02:36:23Z",
+            "ms": 199000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 38",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-30T02:50:49Z",
+            "to": "2026-11-30T02:53:55Z",
+            "ms": 186000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 39",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-30T03:05:40Z",
+            "to": "2026-11-30T03:06:41Z",
+            "ms": 61000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 40",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-30T03:07:21Z",
+            "to": "2026-11-30T03:09:02Z",
+            "ms": 101000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 41",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-30T23:31:02Z",
+            "to": "2026-11-30T23:36:26Z",
+            "ms": 324000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 42",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-02T00:26:32Z",
+            "to": "2026-12-02T00:27:52Z",
+            "ms": 80000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 43",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-02T03:01:10Z",
+            "to": "2026-12-02T03:03:08Z",
+            "ms": 118000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 44",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-02T03:07:19Z",
+            "to": "2026-12-02T03:09:40Z",
+            "ms": 141000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 45",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-02T03:14:41Z",
+            "to": "2026-12-02T03:16:33Z",
+            "ms": 112000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 46",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T02:04:55Z",
+            "to": "2026-12-04T02:07:44Z",
+            "ms": 169000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 47",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T02:44:43Z",
+            "to": "2026-12-04T02:48:58Z",
+            "ms": 255000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 48",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T02:50:23Z",
+            "to": "2026-12-04T02:53:34Z",
+            "ms": 191000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 49",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T02:54:15Z",
+            "to": "2026-12-04T03:02:39Z",
+            "ms": 504000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 50",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T03:04:00Z",
+            "to": "2026-12-04T03:04:15Z",
+            "ms": 15000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 51",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T03:11:46Z",
+            "to": "2026-12-04T03:18:04Z",
+            "ms": 378000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 52",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T03:26:30Z",
+            "to": "2026-12-04T03:28:31Z",
+            "ms": 121000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 53",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T03:31:00Z",
+            "to": "2026-12-04T03:33:04Z",
+            "ms": 124000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 54",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T03:33:49Z",
+            "to": "2026-12-04T03:41:11Z",
+            "ms": 442000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 55",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T03:58:30Z",
+            "to": "2026-12-04T03:59:50Z",
+            "ms": 80000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 56",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T04:06:32Z",
+            "to": "2026-12-04T04:12:29Z",
+            "ms": 357000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 57",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T04:25:15Z",
+            "to": "2026-12-04T04:25:35Z",
+            "ms": 20000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 58",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T04:40:51Z",
+            "to": "2026-12-04T04:41:12Z",
+            "ms": 21000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 59",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T04:48:50Z",
+            "to": "2026-12-04T04:52:40Z",
+            "ms": 230000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 60",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T04:58:57Z",
+            "to": "2026-12-04T04:59:12Z",
+            "ms": 15000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 61",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T05:40:12Z",
+            "to": "2026-12-04T05:40:23Z",
+            "ms": 11000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 62",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T05:41:29Z",
+            "to": "2026-12-04T05:41:45Z",
+            "ms": 16000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 63",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T05:42:48Z",
+            "to": "2026-12-04T05:43:40Z",
+            "ms": 52000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 64",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T05:45:11Z",
+            "to": "2026-12-04T05:48:01Z",
+            "ms": 170000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 65",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T05:50:25Z",
+            "to": "2026-12-04T05:55:10Z",
+            "ms": 285000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 66",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T05:56:48Z",
+            "to": "2026-12-04T05:58:24Z",
+            "ms": 96000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 67",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T05:58:54Z",
+            "to": "2026-12-04T05:59:10Z",
+            "ms": 16000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 68",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T06:00:05Z",
+            "to": "2026-12-04T06:00:25Z",
+            "ms": 20000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 69",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T06:01:26Z",
+            "to": "2026-12-04T06:01:48Z",
+            "ms": 22000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 70",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T06:03:10Z",
+            "to": "2026-12-04T06:03:29Z",
+            "ms": 19000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 71",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T18:26:41Z",
+            "to": "2026-12-04T18:27:31Z",
+            "ms": 50000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 72",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T18:31:37Z",
+            "to": "2026-12-04T18:33:59Z",
+            "ms": 142000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 73",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T18:35:01Z",
+            "to": "2026-12-04T18:37:48Z",
+            "ms": 167000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 74",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T19:02:48Z",
+            "to": "2026-12-04T19:10:21Z",
+            "ms": 453000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 75",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T19:15:36Z",
+            "to": "2026-12-04T19:16:36Z",
+            "ms": 60000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 76",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T19:53:11Z",
+            "to": "2026-12-04T19:55:27Z",
+            "ms": 136000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 77",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T19:56:47Z",
+            "to": "2026-12-04T19:58:10Z",
+            "ms": 83000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 78",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T22:16:37Z",
+            "to": "2026-12-04T22:21:09Z",
+            "ms": 272000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 79",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T22:22:18Z",
+            "to": "2026-12-04T22:24:05Z",
+            "ms": 107000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 80",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T22:27:57Z",
+            "to": "2026-12-04T22:30:22Z",
+            "ms": 145000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 81",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T23:13:07Z",
+            "to": "2026-12-04T23:14:32Z",
+            "ms": 85000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 82",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T23:19:16Z",
+            "to": "2026-12-04T23:23:30Z",
+            "ms": 254000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 83",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T23:33:14Z",
+            "to": "2026-12-04T23:34:50Z",
+            "ms": 96000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 84",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T23:36:55Z",
+            "to": "2026-12-04T23:51:28Z",
+            "ms": 873000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 85",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-05T12:02:21Z",
+            "to": "2026-12-05T12:04:08Z",
+            "ms": 107000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 86",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-05T12:06:00Z",
+            "to": "2026-12-05T12:07:26Z",
+            "ms": 86000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-05T12:12:21Z",
+            "to": "2026-12-05T12:27:51Z",
+            "ms": 930000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-05T12:27:51Z",
+            "to": "2026-12-05T12:37:08Z",
+            "ms": 557000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-05T12:39:39Z",
+            "to": "2026-12-05T13:34:03Z",
+            "ms": 3264000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-05T13:34:03Z",
+            "to": "2026-12-05T13:50:14Z",
+            "ms": 971000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-05T13:50:14Z",
+            "to": "2026-12-05T13:58:18Z",
+            "ms": 484000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-05T13:58:18Z",
+            "to": "2026-12-05T14:24:52Z",
+            "ms": 1594000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-05T14:24:52Z",
+            "to": "2026-12-05T14:34:33Z",
+            "ms": 581000
+          }
+        ],
+        "activeMs": 260326000,
+        "untimed": 1,
+        "rows": 11,
+        "asBuilt": {
+          "deviated": 4,
+          "as-planned": 1,
+          "amended": 3,
+          "in-progress": 2,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-05T12:27:51Z",
+            "findings": {
+              "test": 8,
+              "code": 2
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-05T13:50:14Z",
+            "findings": {
+              "test": 3,
+              "code": 2
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-05T14:24:52Z",
+            "findings": {
+              "test": 7,
+              "code": 2
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-11-18T02:31:30Z",
+        "merged": null
+      },
       "group": "1",
       "order": 2
     },
@@ -532,6 +1560,7 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "systemName": "KotlinBottools",
+      "run": null,
       "group": "1",
       "order": 3
     },
@@ -579,6 +1608,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "Command model",
+      "run": null,
       "group": "1",
       "order": 4
     },
@@ -634,6 +1664,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "Storage",
+      "run": null,
       "group": "1",
       "order": 5
     },
@@ -719,6 +1750,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "Bot runtime",
+      "run": null,
       "group": "1",
       "order": 6
     },
@@ -782,6 +1814,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "Outbound HTTP",
+      "run": null,
       "group": "1",
       "order": 7
     },
@@ -849,6 +1882,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "KotlinBottools",
+      "run": null,
       "group": "1",
       "order": 8
     },
@@ -928,6 +1962,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "Stats framework",
+      "run": null,
       "group": "1",
       "order": 9
     },
@@ -971,6 +2006,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "Plugins",
+      "run": null,
       "group": "1",
       "order": 10
     },
@@ -1008,6 +2044,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "Plugins",
+      "run": null,
       "group": "1",
       "order": 11
     },
@@ -1045,6 +2082,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "Plugins",
+      "run": null,
       "group": "1",
       "order": 12
     },
@@ -1094,6 +2132,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "Plugins",
+      "run": null,
       "group": "1",
       "order": 13
     },
@@ -1143,6 +2182,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "Plugins",
+      "run": null,
       "group": "1",
       "order": 14
     },
@@ -1308,6 +2348,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "KotlinBottools",
+      "run": null,
       "group": "1",
       "order": 15
     },
@@ -1339,6 +2380,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "KotlinBottools",
+      "run": null,
       "group": "1",
       "order": 16
     },
@@ -1376,6 +2418,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "Plugins",
+      "run": null,
       "group": "1",
       "order": 17
     },
@@ -1400,6 +2443,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "KotlinBottools",
+      "run": null,
       "group": "1",
       "order": 18
     },
@@ -1483,6 +2527,137 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "active": false,
       "systemName": "KotlinBottools",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-08T21:15:43Z",
+            "to": "2026-11-08T22:05:48Z",
+            "ms": 3005000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-08T22:05:48Z",
+            "to": "2026-11-08T22:06:10Z",
+            "ms": 22000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-08T22:06:10Z",
+            "to": "2026-11-08T22:12:20Z",
+            "ms": 370000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-08T22:12:20Z",
+            "to": "2026-11-08T22:40:00Z",
+            "ms": 1660000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-08T22:40:00Z",
+            "to": "2026-11-08T22:40:31Z",
+            "ms": 31000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-08T22:40:31Z",
+            "to": "2026-11-08T22:57:17Z",
+            "ms": 1006000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-08T22:57:17Z",
+            "to": "2026-11-08T22:59:18Z",
+            "ms": 121000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-08T22:59:18Z",
+            "to": "2026-11-08T23:21:08Z",
+            "ms": 1310000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-11-08T23:21:08Z",
+            "to": "2026-11-08T23:22:55Z",
+            "ms": 107000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-11-08T23:22:55Z",
+            "to": "2026-11-08T23:23:04Z",
+            "ms": 9000
+          }
+        ],
+        "activeMs": 7641000,
+        "untimed": 2,
+        "rows": 14,
+        "asBuilt": {
+          "as-planned": 14
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-11-08T22:40:00Z",
+            "findings": {
+              "test": 6,
+              "code": 5
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "running",
+            "at": "2026-11-08T22:40:31Z",
+            "findings": {},
+            "route": null
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-11-08T22:57:17Z",
+            "findings": {
+              "test": 0,
+              "code": 3
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-11-08T21:15:43Z",
+        "merged": "2026-11-08T23:23:04Z"
+      },
       "group": "other",
       "order": 0
     },
@@ -1564,6 +2739,188 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "active": false,
       "systemName": "Repository swap",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-11-08T23:59:00Z",
+            "to": "2026-11-09T00:15:00Z",
+            "ms": 960000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-11-09T01:08:58Z",
+            "to": "2026-11-09T01:12:00Z",
+            "ms": 182000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-11-09T01:12:00Z",
+            "to": "2026-11-09T02:29:56Z",
+            "ms": 4676000
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-09T02:29:56Z",
+            "to": "2026-11-09T02:29:56Z",
+            "ms": 0
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-09T02:29:56Z",
+            "to": "2026-11-09T02:29:56Z",
+            "ms": 0
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 1",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-09T02:29:56Z",
+            "to": "2026-11-09T04:35:07Z",
+            "ms": 7511000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 2",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-09T04:40:00Z",
+            "to": "2026-11-09T05:00:57Z",
+            "ms": 1257000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 3",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-09T05:05:00Z",
+            "to": "2026-11-09T05:43:56Z",
+            "ms": 2336000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 4",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-09T05:46:00Z",
+            "to": "2026-11-09T07:01:18Z",
+            "ms": 4518000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-09T07:01:18Z",
+            "to": "2026-11-09T07:17:29Z",
+            "ms": 971000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-09T07:17:29Z",
+            "to": "2026-11-09T07:41:39Z",
+            "ms": 1450000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-09T07:41:39Z",
+            "to": "2026-11-09T07:47:51Z",
+            "ms": 372000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-09T07:47:51Z",
+            "to": "2026-11-09T07:48:46Z",
+            "ms": 55000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-09T07:48:46Z",
+            "to": "2026-11-09T07:49:14Z",
+            "ms": 28000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-09T23:16:07Z",
+            "to": "2026-11-10T00:14:07Z",
+            "ms": 3480000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-11-10T00:14:07Z",
+            "to": "2026-11-10T00:15:00Z",
+            "ms": 53000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-11-10T00:15:00Z",
+            "to": "2026-11-10T00:15:12Z",
+            "ms": 12000
+          }
+        ],
+        "activeMs": 27861000,
+        "untimed": 1,
+        "rows": 14,
+        "asBuilt": {
+          "as-planned": 11,
+          "amended": 3
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-11-09T07:17:29Z",
+            "findings": {},
+            "route": null
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-11-09T07:47:51Z",
+            "findings": {},
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-11-08T23:59:00Z",
+        "merged": "2026-11-10T00:15:12Z"
+      },
       "group": "other",
       "order": 1
     },
@@ -1644,6 +3001,158 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "active": false,
       "systemName": "KotlinBottools",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-10T01:12:41Z",
+            "to": "2026-11-10T02:00:00Z",
+            "ms": 2839000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-10T02:00:00Z",
+            "to": "2026-11-10T02:04:54Z",
+            "ms": 294000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-11-10T02:04:54Z",
+            "to": "2026-11-10T02:27:49Z",
+            "ms": 1375000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-10T19:27:15Z",
+            "to": "2026-11-10T19:27:15Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 4",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-10T19:46:35Z",
+            "to": "2026-11-10T20:01:04Z",
+            "ms": 869000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-10T20:01:04Z",
+            "to": "2026-11-10T20:02:19Z",
+            "ms": 75000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-10T20:02:19Z",
+            "to": "2026-11-11T06:48:43Z",
+            "ms": 38784000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1 · visit 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-11T06:48:43Z",
+            "to": "2026-11-11T06:59:11Z",
+            "ms": 628000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1 · visit 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-11T13:54:02Z",
+            "to": "2026-11-11T14:08:08Z",
+            "ms": 846000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-11T14:08:08Z",
+            "to": "2026-11-11T14:25:49Z",
+            "ms": 1061000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-11T14:25:49Z",
+            "to": "2026-11-11T15:07:48Z",
+            "ms": 2519000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-11T16:03:43Z",
+            "to": "2026-11-11T16:04:54Z",
+            "ms": 71000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-11-11T16:04:54Z",
+            "to": "2026-11-11T16:05:38Z",
+            "ms": 44000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-11-11T16:05:38Z",
+            "to": "2026-11-11T16:05:44Z",
+            "ms": 6000
+          }
+        ],
+        "activeMs": 49411000,
+        "untimed": 1,
+        "rows": 18,
+        "asBuilt": {
+          "as-planned": 4,
+          "amended": 13,
+          "deviated": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-11-11T14:08:08Z",
+            "findings": {
+              "test": 2,
+              "code": 3
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-11-10T01:12:41Z",
+        "merged": "2026-11-11T16:05:44Z"
+      },
       "group": "other",
       "order": 2
     },
@@ -1754,6 +3263,203 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "active": false,
       "systemName": "Repository hygiene",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-11T18:54:18Z",
+            "to": "2026-11-11T19:12:25Z",
+            "ms": 1087000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-11T19:20:17Z",
+            "to": "2026-11-11T19:21:34Z",
+            "ms": 77000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-11-11T19:21:34Z",
+            "to": "2026-11-11T19:42:46Z",
+            "ms": 1272000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-11T19:42:46Z",
+            "to": "2026-11-11T20:17:03Z",
+            "ms": 2057000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-11T20:17:03Z",
+            "to": "2026-11-11T20:20:36Z",
+            "ms": 213000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-11T20:20:36Z",
+            "to": "2026-11-11T20:27:00Z",
+            "ms": 384000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-11T20:27:00Z",
+            "to": "2026-11-11T20:46:16Z",
+            "ms": 1156000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-11T20:46:16Z",
+            "to": "2026-11-11T20:52:29Z",
+            "ms": 373000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-11T21:21:39Z",
+            "to": "2026-11-11T21:55:23Z",
+            "ms": 2024000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-11T21:55:23Z",
+            "to": "2026-11-11T22:22:42Z",
+            "ms": 1639000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-11T22:22:42Z",
+            "to": "2026-11-12T00:00:17Z",
+            "ms": 5855000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-12T00:00:17Z",
+            "to": "2026-11-12T00:38:33Z",
+            "ms": 2296000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-12T00:38:33Z",
+            "to": "2026-11-12T01:45:29Z",
+            "ms": 4016000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-12T01:45:29Z",
+            "to": "2026-11-12T01:59:34Z",
+            "ms": 845000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-12T02:10:54Z",
+            "to": "2026-11-12T04:03:24Z",
+            "ms": 6750000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-11-12T04:03:24Z",
+            "to": "2026-11-12T04:04:33Z",
+            "ms": 69000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-11-12T04:04:33Z",
+            "to": "2026-11-12T04:10:02Z",
+            "ms": 329000
+          }
+        ],
+        "activeMs": 30442000,
+        "untimed": 1,
+        "rows": 9,
+        "asBuilt": {
+          "as-planned": 9
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-11-11T20:46:16Z",
+            "findings": {
+              "test": 11,
+              "code": 0
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-11-11T22:22:42Z",
+            "findings": {
+              "test": 14,
+              "code": 1
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-11-12T00:38:33Z",
+            "findings": {
+              "test": 7,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-11-11T18:54:18Z",
+        "merged": "2026-11-12T04:10:02Z"
+      },
       "group": "other",
       "order": 3
     },
@@ -1846,6 +3552,203 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "active": false,
       "systemName": "KotlinBottools",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-12T04:44:41Z",
+            "to": "2026-11-12T05:15:36Z",
+            "ms": 1855000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-12T05:19:24Z",
+            "to": "2026-11-12T05:22:33Z",
+            "ms": 189000
+          },
+          {
+            "step": "research",
+            "label": "Research · visit 1",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-11-12T05:22:33Z",
+            "to": "2026-11-12T05:36:00Z",
+            "ms": 807000
+          },
+          {
+            "step": "research",
+            "label": "Research · visit 2",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-11-12T17:46:25Z",
+            "to": "2026-11-12T18:13:42Z",
+            "ms": 1637000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-12T18:13:42Z",
+            "to": "2026-11-12T19:27:03Z",
+            "ms": 4401000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 4",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-12T19:47:48Z",
+            "to": "2026-11-12T19:48:01Z",
+            "ms": 13000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-12T19:48:01Z",
+            "to": "2026-11-12T19:49:25Z",
+            "ms": 84000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 1",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-12T19:49:25Z",
+            "to": "2026-11-12T19:49:56Z",
+            "ms": 31000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 2",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-12T21:03:35Z",
+            "to": "2026-11-12T21:50:23Z",
+            "ms": 2808000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 3",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-12T22:11:51Z",
+            "to": "2026-11-12T23:29:39Z",
+            "ms": 4668000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-12T23:29:39Z",
+            "to": "2026-11-12T23:59:25Z",
+            "ms": 1786000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-12T23:59:25Z",
+            "to": "2026-11-13T00:12:56Z",
+            "ms": 811000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-13T00:12:56Z",
+            "to": "2026-11-13T00:43:53Z",
+            "ms": 1857000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-13T00:43:53Z",
+            "to": "2026-11-13T00:47:57Z",
+            "ms": 244000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-13T00:47:57Z",
+            "to": "2026-11-13T01:00:52Z",
+            "ms": 775000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-13T01:05:02Z",
+            "to": "2026-11-13T02:32:22Z",
+            "ms": 5240000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-11-13T02:32:22Z",
+            "to": "2026-11-13T02:32:58Z",
+            "ms": 36000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-11-13T02:32:58Z",
+            "to": "2026-11-13T02:36:14Z",
+            "ms": 196000
+          }
+        ],
+        "activeMs": 27438000,
+        "untimed": 1,
+        "rows": 10,
+        "asBuilt": {
+          "as-planned": 6,
+          "amended": 4
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-11-12T23:59:25Z",
+            "findings": {
+              "test": 12,
+              "code": 5
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-11-13T00:43:53Z",
+            "findings": {
+              "test": 9,
+              "code": 3
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-11-12T04:44:41Z",
+        "merged": "2026-11-13T02:36:14Z"
+      },
       "group": "other",
       "order": 4
     },
@@ -1938,6 +3841,167 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "active": false,
       "systemName": "Rewrite pipeline",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-13T02:57:18Z",
+            "to": "2026-11-13T03:14:37Z",
+            "ms": 1039000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-11-13T03:14:37Z",
+            "to": "2026-11-13T03:39:56Z",
+            "ms": 1519000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-13T03:39:56Z",
+            "to": "2026-11-13T05:18:52Z",
+            "ms": 5936000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-13T05:18:52Z",
+            "to": "2026-11-13T05:21:49Z",
+            "ms": 177000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 1",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-13T05:42:28Z",
+            "to": "2026-11-13T06:01:41Z",
+            "ms": 1153000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 2",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-13T06:13:26Z",
+            "to": "2026-11-13T06:16:20Z",
+            "ms": 174000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 3",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-13T06:16:48Z",
+            "to": "2026-11-13T06:37:05Z",
+            "ms": 1217000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-13T06:37:05Z",
+            "to": "2026-11-13T07:10:24Z",
+            "ms": 1999000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-13T07:26:38Z",
+            "to": "2026-11-13T07:37:48Z",
+            "ms": 670000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-13T07:37:48Z",
+            "to": "2026-11-13T08:10:40Z",
+            "ms": 1972000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-13T08:10:40Z",
+            "to": "2026-11-13T08:15:08Z",
+            "ms": 268000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-13T08:15:08Z",
+            "to": "2026-11-13T09:37:00Z",
+            "ms": 4912000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-11-13T09:37:00Z",
+            "to": "2026-11-13T09:37:54Z",
+            "ms": 54000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-11-13T09:37:54Z",
+            "to": "2026-11-13T09:38:29Z",
+            "ms": 35000
+          }
+        ],
+        "activeMs": 21125000,
+        "untimed": 1,
+        "rows": 10,
+        "asBuilt": {
+          "amended": 3,
+          "as-planned": 7
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-11-13T07:10:24Z",
+            "findings": {
+              "test": 19,
+              "code": 4
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-11-13T08:10:40Z",
+            "findings": {
+              "test": 8,
+              "code": 4
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-11-13T02:57:18Z",
+        "merged": "2026-11-13T09:38:29Z"
+      },
       "group": "other",
       "order": 5
     },
@@ -2029,6 +4093,7 @@ window.dashboardLive&&window.dashboardLive("board",
         ]
       },
       "systemName": "Internal Tooling",
+      "run": null,
       "group": "other",
       "order": 6
     },
@@ -2117,6 +4182,150 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "active": false,
       "systemName": "Residual-exposure measurement",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-16T20:48:25Z",
+            "to": "2026-11-16T22:32:16Z",
+            "ms": 6231000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-16T22:32:16Z",
+            "to": "2026-11-16T22:37:16Z",
+            "ms": 300000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 1",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-16T22:37:16Z",
+            "to": "2026-11-16T22:43:24Z",
+            "ms": 368000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 2",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-16T22:57:50Z",
+            "to": "2026-11-16T23:28:55Z",
+            "ms": 1865000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 3",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-16T23:37:37Z",
+            "to": "2026-11-16T23:38:00Z",
+            "ms": 23000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 4",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-16T23:46:42Z",
+            "to": "2026-11-16T23:51:28Z",
+            "ms": 286000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-16T23:51:28Z",
+            "to": "2026-11-17T00:05:45Z",
+            "ms": 857000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-17T00:07:08Z",
+            "to": "2026-11-17T00:40:17Z",
+            "ms": 1989000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-17T00:40:17Z",
+            "to": "2026-11-17T00:50:00Z",
+            "ms": 583000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-17T00:50:00Z",
+            "to": "2026-11-17T01:12:18Z",
+            "ms": 1338000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-11-17T01:12:18Z",
+            "to": "2026-11-17T01:13:03Z",
+            "ms": 45000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-11-17T01:13:03Z",
+            "to": "2026-11-17T01:13:11Z",
+            "ms": 8000
+          }
+        ],
+        "activeMs": 13893000,
+        "untimed": 2,
+        "rows": 7,
+        "asBuilt": {
+          "amended": 4,
+          "deviated": 1,
+          "as-planned": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-11-17T00:05:45Z",
+            "findings": {
+              "test": 7,
+              "code": 9
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-11-17T00:40:17Z",
+            "findings": {
+              "test": 5,
+              "code": 3
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-11-16T20:48:25Z",
+        "merged": "2026-11-17T01:13:11Z"
+      },
       "group": "other",
       "order": 7
     },
@@ -2236,6 +4445,214 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "active": false,
       "systemName": "Toolchain",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-13T21:05:13Z",
+            "to": "2026-11-14T05:20:13Z",
+            "ms": 29700000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-14T05:28:10Z",
+            "to": "2026-11-14T07:07:04Z",
+            "ms": 5934000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-14T07:07:04Z",
+            "to": "2026-11-14T07:10:33Z",
+            "ms": 209000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-14T07:10:33Z",
+            "to": "2026-11-14T07:37:23Z",
+            "ms": 1610000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-14T07:37:23Z",
+            "to": "2026-11-14T08:21:15Z",
+            "ms": 2632000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-14T08:21:15Z",
+            "to": "2026-11-14T12:22:58Z",
+            "ms": 14503000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-14T12:22:58Z",
+            "to": "2026-11-14T13:18:48Z",
+            "ms": 3350000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-14T13:18:48Z",
+            "to": "2026-11-14T20:00:30Z",
+            "ms": 24102000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-14T20:00:30Z",
+            "to": "2026-11-14T21:18:51Z",
+            "ms": 4701000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 3 · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-14T21:18:51Z",
+            "to": "2026-11-14T21:19:36Z",
+            "ms": 45000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 3 · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-14T21:23:04Z",
+            "to": "2026-11-15T05:43:30Z",
+            "ms": 30026000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 4",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-15T05:43:30Z",
+            "to": "2026-11-15T06:52:02Z",
+            "ms": 4112000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 4",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-15T06:52:02Z",
+            "to": "2026-11-15T06:54:35Z",
+            "ms": 153000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-15T06:54:35Z",
+            "to": "2026-11-15T07:00:28Z",
+            "ms": 353000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-15T10:12:32Z",
+            "to": "2026-11-15T12:02:27Z",
+            "ms": 6595000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-11-15T12:02:27Z",
+            "to": "2026-11-15T12:03:29Z",
+            "ms": 62000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-11-15T12:03:29Z",
+            "to": "2026-11-15T12:03:34Z",
+            "ms": 5000
+          }
+        ],
+        "activeMs": 128092000,
+        "untimed": 2,
+        "rows": 11,
+        "asBuilt": {
+          "amended": 3,
+          "as-planned": 8
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-11-14T08:21:15Z",
+            "findings": {
+              "test": 22,
+              "code": 10
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-11-14T13:18:48Z",
+            "findings": {
+              "test": 15,
+              "code": 3
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-11-14T21:18:51Z",
+            "findings": {
+              "test": 14,
+              "code": 8
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 4,
+            "verdict": "changes-requested",
+            "at": "2026-11-15T06:52:02Z",
+            "findings": {
+              "test": 3,
+              "code": 1
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-11-13T21:05:13Z",
+        "merged": "2026-11-15T12:03:34Z"
+      },
       "group": "other",
       "order": 8
     },
@@ -2318,6 +4735,121 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "active": false,
       "systemName": "Rewrite pipeline",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-15T12:10:29Z",
+            "to": "2026-11-15T12:49:38Z",
+            "ms": 2349000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-15T18:25:11Z",
+            "to": "2026-11-15T18:55:27Z",
+            "ms": 1816000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-15T18:55:27Z",
+            "to": "2026-11-15T18:57:24Z",
+            "ms": 117000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 1",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-15T18:57:24Z",
+            "to": "2026-11-15T19:07:42Z",
+            "ms": 618000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 2",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-15T19:39:52Z",
+            "to": "2026-11-15T19:55:06Z",
+            "ms": 914000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-15T19:55:06Z",
+            "to": "2026-11-15T20:13:40Z",
+            "ms": 1114000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-15T20:13:40Z",
+            "to": "2026-11-15T20:14:20Z",
+            "ms": 40000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-15T20:14:20Z",
+            "to": "2026-11-15T20:46:54Z",
+            "ms": 1954000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-11-15T20:46:54Z",
+            "to": "2026-11-15T20:48:23Z",
+            "ms": 89000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-11-15T20:48:23Z",
+            "to": "2026-11-15T20:48:29Z",
+            "ms": 6000
+          }
+        ],
+        "activeMs": 9017000,
+        "untimed": 2,
+        "rows": 11,
+        "asBuilt": {
+          "as-planned": 11
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-11-15T20:13:40Z",
+            "findings": {
+              "documentation": 0,
+              "test": 7,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-11-15T12:10:29Z",
+        "merged": "2026-11-15T20:48:29Z"
+      },
       "group": "other",
       "order": 9
     },
@@ -2384,6 +4916,112 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "active": false,
       "systemName": "Residual-exposure measurement",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-15T20:55:34Z",
+            "to": "2026-11-15T21:09:24Z",
+            "ms": 830000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-15T21:11:19Z",
+            "to": "2026-11-15T21:39:48Z",
+            "ms": 1709000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-15T21:39:48Z",
+            "to": "2026-11-15T21:42:41Z",
+            "ms": 173000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-15T21:42:41Z",
+            "to": "2026-11-16T02:21:47Z",
+            "ms": 16746000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-16T02:21:47Z",
+            "to": "2026-11-16T02:44:24Z",
+            "ms": 1357000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-16T02:44:24Z",
+            "to": "2026-11-16T02:50:34Z",
+            "ms": 370000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-16T02:50:34Z",
+            "to": "2026-11-16T03:23:06Z",
+            "ms": 1952000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-11-16T03:23:06Z",
+            "to": "2026-11-16T03:24:07Z",
+            "ms": 61000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-11-16T03:24:07Z",
+            "to": "2026-11-16T03:24:15Z",
+            "ms": 8000
+          }
+        ],
+        "activeMs": 23206000,
+        "untimed": 2,
+        "rows": 8,
+        "asBuilt": {
+          "as-planned": 6,
+          "amended": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-11-16T02:44:24Z",
+            "findings": {
+              "test": 4,
+              "code": 4
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-11-15T20:55:34Z",
+        "merged": "2026-11-16T03:24:15Z"
+      },
       "group": "other",
       "order": 10
     },
@@ -2450,6 +5088,121 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "active": false,
       "systemName": "Clone realignment",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-16T03:31:47Z",
+            "to": "2026-11-16T04:31:50Z",
+            "ms": 3603000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-16T04:31:50Z",
+            "to": "2026-11-16T04:35:47Z",
+            "ms": 237000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 1",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-16T04:35:47Z",
+            "to": "2026-11-16T04:35:59Z",
+            "ms": 12000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 2",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-16T05:57:48Z",
+            "to": "2026-11-16T06:07:27Z",
+            "ms": 579000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 3",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-16T19:23:43Z",
+            "to": "2026-11-16T19:52:03Z",
+            "ms": 1700000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-16T19:52:03Z",
+            "to": "2026-11-16T20:03:47Z",
+            "ms": 704000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-16T20:03:47Z",
+            "to": "2026-11-16T20:04:58Z",
+            "ms": 71000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-16T20:04:58Z",
+            "to": "2026-11-16T20:35:16Z",
+            "ms": 1818000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-11-16T20:35:16Z",
+            "to": "2026-11-16T20:36:45Z",
+            "ms": 89000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-11-16T20:36:45Z",
+            "to": "2026-11-16T20:36:53Z",
+            "ms": 8000
+          }
+        ],
+        "activeMs": 8821000,
+        "untimed": 2,
+        "rows": 9,
+        "asBuilt": {
+          "as-planned": 8,
+          "deviated": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-11-16T20:03:47Z",
+            "findings": {
+              "test": 0,
+              "code": 2
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-11-16T03:31:47Z",
+        "merged": "2026-11-16T20:36:53Z"
+      },
       "group": "other",
       "order": 11
     }
@@ -2557,6 +5310,35 @@ window.dashboardLive&&window.dashboardLive("board",
   ],
   "unscheduled": [
     {
+      "issue": 60,
+      "title": "Planning documents name commits from before the history rewrite",
+      "labels": [],
+      "created": "2026-12-05",
+      "system": null,
+      "unassigned": true
+    },
+    {
+      "issue": 58,
+      "title": "Group imports as the Commenting page sets out",
+      "labels": [],
+      "created": "2026-11-21",
+      "system": "kotlinbottools"
+    },
+    {
+      "issue": 57,
+      "title": "Set a Java floor apart from the toolchain",
+      "labels": [],
+      "created": "2026-11-21",
+      "system": "build-and-ci-skeleton"
+    },
+    {
+      "issue": 56,
+      "title": "Log through kotlin-logging instead of slf4j directly",
+      "labels": [],
+      "created": "2026-11-21",
+      "system": "kotlinbottools"
+    },
+    {
       "issue": 47,
       "title": "Workspace clone tools: the deletion and move-back requests carry the replacement's check sentences",
       "labels": [
@@ -2570,7 +5352,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "title": "Library ships a logging backend: logback-classic is an implementation dependency",
       "labels": [],
       "created": "2026-11-11",
-      "system": "kotlinbottools"
+      "system": "build-and-ci-skeleton"
     },
     {
       "issue": 29,
@@ -2579,7 +5361,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "type: feature"
       ],
       "created": "2026-11-08",
-      "system": "kotlinbottools"
+      "system": "build-and-ci-skeleton"
     }
   ]
 }
