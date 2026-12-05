@@ -2,6 +2,7 @@ package com.spartanlabs.testing.deterministic.bottools.buildlogic
 
 import BotToolsBuild
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -19,6 +20,12 @@ class BotToolsBuildDeterministicTest {
         // The values the JVM specification gives: Java 8 is 52 and Java 21 is 65.
         assertEquals(65, BotToolsBuild.classFileMajor(21))
         assertEquals(52, BotToolsBuild.classFileMajor(8))
+    }
+
+    @Test
+    fun `release 5 is the oldest the mapping takes, and an older one is rejected`() {
+        assertEquals(49, BotToolsBuild.classFileMajor(5))
+        assertFailsWith<IllegalArgumentException> { BotToolsBuild.classFileMajor(4) }
     }
 
     @Test

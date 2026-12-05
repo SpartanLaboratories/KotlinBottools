@@ -161,6 +161,12 @@ class LoggingBackendScanComponentTest {
         assertEquals("org.slf4j:slf4j-simple", LoggingBackendScan.barredBy("org.slf4j:slf4j-simple:1.7.36", barred))
         assertNull(LoggingBackendScan.barredBy("org.slf4j:slf4j-simple-extras:2.0.19", barred))
     }
+
+    @Test
+    fun `coordinates without a group and a module name are not barred`() {
+        assertNull(LoggingBackendScan.barredBy("logback-classic", LoggingBackendScan.DEFAULT_BARRED_MODULES))
+        assertNull(LoggingBackendScan.barredBy("", LoggingBackendScan.DEFAULT_BARRED_MODULES))
+    }
     //endregion
 
     //region finding lines
