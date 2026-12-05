@@ -5,27 +5,59 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
+import java.nio.file.Files
+import java.nio.file.Path
+import kotlin.streams.asSequence
 
 /**
  * Non-functional tests - the accessibility and link integrity of the project site's two hand-written
  * pages, `website/index.html` and `website/404.html`:
- * - each page declares its language on `<html lang="…">` and has exactly one `<main>`;
+ * - each page declares its language on `<html lang="…">`, has exactly one `<main>` and at least one heading;
  * - every `<img>` carries an `alt` attribute, empty for a decorative image;
  * - every `<button>` has an accessible name: text content, `aria-label` or `aria-labelledby`;
- * - every in-page link `href="#x"`, the skip link among them, has an element with `id="x"` on the same page;
- * - every relative `href` and `src` names a file under `website/`, or lies under `api/` or `assets/brand/`,
- *   which `.github/workflows/pages.yml` supplies when it publishes the site. The 404 page links from the
- *   site's root, `/KotlinBottools/`, which stands for `website/`; a link that ends in `/` names that
- *   folder's `index.html`.
+ * - every in-page link `href="#x"`, the skip link among them, has an element with `id="x"` on the same page,
+ *   and so has every id an `aria-controls` names;
+ * - every relative `href` and `src` names something the published site holds. `.github/workflows/pages.yml`
+ *   publishes `website/` at the root, `docs/brand/` under `assets/brand/` and the API reference under `api/`:
+ *   a target under `assets/brand/` names a file of `docs/brand/`; `api/` itself is accepted, and
+ *   `api/<module>/` only when `<module>/src/main/kotlin` holds a Kotlin file, since the reference has pages
+ *   only for a module with source; any other target names a file of `website/`. The 404 page links from the
+ *   site's root, `/KotlinBottools/`, which stands for `website/`; a link that ends in `/` names that folder's
+ *   `index.html`.
  *
  * No HTML parser is on the classpath, so the pages are read by their shape, with regular expressions over
- * their text. It starts no build.
+ * their text. The pages are read with [ModuleSource]; a folder and a binary file are looked up under the
+ * repository root that [ModuleSource.ROOT_PROPERTY] names, which [ModuleSource] has no function for. It
+ * starts no build.
  */
 class ProjectSiteAccessibilityNonFunctionalTest {
 
     private val pages: Map<String, String> = PAGES.associateWith { name ->
         ModuleSource.rootFile("$SITE/$name").getOrThrow().replace("\r", "")
     }
+
+    private val root: Path by lazy {
+        Path.of(assertNotNull(System.getProperty(ModuleSource.ROOT_PROPERTY), "${ModuleSource.ROOT_PROPERTY} is not set"))
+    }
+
+    private fun existsUnderRoot(path: String): Boolean = Files.isRegularFile(root.resolve(path).normalize())
+
+    private fun hasKotlinSource(module: String): Boolean {
+        val folder = root.resolve("$module/src/main/kotlin")
+        if (!Files.isDirectory(folder)) return false
+        return Files.walk(folder).use { files -> files.asSequence().any { Files.isRegularFile(it) && it.toString().endsWith(".kt") } }
+    }
+
+    // Whether the published site holds [path], a path under the site's root as [sitePath] gives it.
+    private fun published(path: String): Boolean =
+        when {
+            path.startsWith(BRAND_FOLDER) -> existsUnderRoot("docs/brand/" + path.removePrefix(BRAND_FOLDER))
+            path == API_FOLDER + "index.html" -> true
+            path.startsWith(API_FOLDER) && '/' in path.removePrefix(API_FOLDER) ->
+                hasKotlinSource(path.removePrefix(API_FOLDER).substringBefore('/'))
+            path.startsWith(API_FOLDER) -> true
+            else -> existsUnderRoot("$SITE/$path")
+        }
 
     // The value of each `name="…"` attribute in [text].
     private fun attributeValues(text: String, name: String): List<String> =
@@ -51,6 +83,23 @@ class ProjectSiteAccessibilityNonFunctionalTest {
             val lang = Regex("""<html\b[^>]*\blang="([^"]*)"""").find(text)?.groupValues?.get(1)
             assertTrue(!lang.isNullOrBlank(), "$name: <html> has no lang value")
             assertEquals(1, Regex("""<main\b""").findAll(text).count(), "$name: not exactly one <main>")
+        }
+    }
+
+    @Test
+    fun `each page has at least one heading`() {
+        pages.forEach { (name, text) ->
+            assertTrue(Regex("""<h[1-6]\b""").containsMatchIn(text), "$name: no heading")
+        }
+    }
+
+    @Test
+    fun `every id an aria-controls names is on the same page`() {
+        pages.forEach { (name, text) ->
+            val ids = attributeValues(text, "id").toSet()
+            attributeValues(text, "aria-controls").flatMap { it.trim().split(Regex("""\s+""")) }.filter { it.isNotEmpty() }.forEach { id ->
+                assertTrue(id in ids, "$name: aria-controls names $id, which no element has")
+            }
         }
     }
 
@@ -86,14 +135,13 @@ class ProjectSiteAccessibilityNonFunctionalTest {
     }
 
     @Test
-    fun `every relative link and source names a file of the site or a folder the publication supplies`() {
+    fun `every relative link and source names something the published site holds`() {
         pages.forEach { (name, text) ->
             (attributeValues(text, "href") + attributeValues(text, "src"))
                 .filterNot { it.startsWith("#") || isExternal(it) }
                 .forEach { target ->
                     val path = assertNotNull(sitePath(target), "$name: $target is outside the site")
-                    val supplied = PUBLISHED_FOLDERS.any { path.startsWith(it) }
-                    assertTrue(supplied || ModuleSource.rootFile("$SITE/$path").isSuccess, "$name: $target names no file under $SITE/")
+                    assertTrue(published(path), "$name: $target is not in the published site")
                 }
         }
     }
@@ -103,7 +151,8 @@ class ProjectSiteAccessibilityNonFunctionalTest {
         const val SITE_ROOT: String = "/KotlinBottools/"
         val PAGES: List<String> = listOf("index.html", "404.html")
 
-        // Folders the GitHub Pages workflow adds to the site when it publishes it.
-        val PUBLISHED_FOLDERS: List<String> = listOf("api/", "assets/brand/")
+        // The folders the GitHub Pages workflow adds to the site: the API reference and docs/brand/.
+        const val API_FOLDER: String = "api/"
+        const val BRAND_FOLDER: String = "assets/brand/"
     }
 }

@@ -143,9 +143,13 @@ registerBuildLogicTestSetTask(
     startsNestedBuilds = true,
 ).configure {
     systemProperty("bottools.root.dir", repositoryRootDir)
-    // The site's accessibility tests read the hand-written pages, so they are inputs of the task.
-    inputs.files(fileTree("../website") { include("*.html") })
-        .withPropertyName("sitePages").withPathSensitivity(PathSensitivity.RELATIVE)
+    // The site's accessibility tests read the hand-written pages, look up the brand files the pages
+    // name and the modules' Kotlin sources behind their API links, so all of them are inputs of the task.
+    inputs.files(
+        fileTree("../website") { include("*.html") },
+        fileTree("../docs/brand"),
+        fileTree("..") { include("bottools*/src/main/kotlin/**/*.kt") },
+    ).withPropertyName("sitePages").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 // `test` is the fast aggregate and build-logic's pre-commit gate: the sets that start no nested

@@ -1,10 +1,10 @@
 package com.spartanlabs.testing.gating.bottools.buildlogic
 
 import com.spartanlabs.testing.support.bottools.buildlogic.ModuleSource
-import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Test
 
 /**
  * Gating tests - the four workflow files agree with each other and with the repository's required checks:
@@ -12,7 +12,9 @@ import kotlin.test.assertTrue
  * shared between files; the CI workflow has no path filter and no job-level condition, which would leave a
  * required check pending or report it passed without running; every action is pinned to one of the six
  * planned commits; the Release workflow holds no write permission, triggers only on the four version-tag
- * patterns and on no branch; and the GitHub Pages workflow grants its deploy scopes to the deploy job alone.
+ * patterns and on no branch; and the GitHub Pages workflow grants its deploy scopes to the deploy job alone
+ * and assembles the site with `docs/brand/` under `assets/brand/` and the Dokka output under `api/`, the two
+ * folders the project site's own checks take as published.
  *
  * No YAML parser is on the classpath, so the files are read by their shape, line by line. It starts no build.
  */
@@ -99,6 +101,17 @@ class WorkflowsAgreementGatingTest {
         }
         assertTrue(Regex("""(?m)^\s+cancel-in-progress: false$""").containsMatchIn(pages), "deployments may cancel one another")
         assertTrue(Regex("""(?m)^\s+include-hidden-files: true""").containsMatchIn(pages), ".nojekyll would be dropped")
+    }
+
+    @Test
+    fun `the GitHub Pages workflow publishes docs brand under assets brand and the Dokka output under api`() {
+        // The step runs from its name line to the next step, the next line that opens a list item at its indentation.
+        val assemble = workflow("pages").substringAfter("- name: Assemble _site\n", "").substringBefore("\n      - ")
+
+        assertTrue(assemble.isNotEmpty(), "no 'Assemble _site' step in pages.yml")
+        assertTrue(Regex("""(?m)^\s+cp -R docs/brand/\. _site/assets/brand/\s*(#.*)?$""").containsMatchIn(assemble), assemble)
+        assertTrue(Regex("""(?m)^\s+docs="build/dokka/html"\s*(#.*)?$""").containsMatchIn(assemble), assemble)
+        assertTrue(Regex("""(?m)^\s+cp -R "\${'$'}docs" _site/api\s*(#.*)?$""").containsMatchIn(assemble), assemble)
     }
 
     private companion object {

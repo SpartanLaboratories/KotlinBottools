@@ -1,9 +1,9 @@
 package com.spartanlabs.testing.gating.bottools.buildlogic
 
 import com.spartanlabs.testing.support.bottools.buildlogic.BuildLogicSource
-import kotlin.test.Test
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Test
 import java.nio.file.Files
 import java.nio.file.Path
 

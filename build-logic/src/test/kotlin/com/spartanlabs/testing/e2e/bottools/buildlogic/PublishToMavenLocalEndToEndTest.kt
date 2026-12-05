@@ -12,7 +12,9 @@ import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
+import org.w3c.dom.Element
 import java.nio.file.Files
+import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.streams.asSequence
 
 /**
@@ -22,6 +24,9 @@ import kotlin.streams.asSequence
  * - each of `lib-a` (with source), `lib-b` (without) and the umbrella has its `.jar`, `-sources.jar`,
  *   `-javadoc.jar`, `.pom` and `.module`;
  * - nothing is signed: no `.asc` file is written;
+ * - `lib-a`'s POM carries what `bottools.published-library` sets for every module (the inception year, the
+ *   project's URL, the Apache 2.0 license, the one developer and the SCM block) and the name and description
+ *   its own script sets;
  * - no module has Maven Local among its repositories.
  *
  * The publication runs at the shared snapshot version, and the harness removes every
@@ -73,6 +78,35 @@ class PublishToMavenLocalEndToEndTest {
         }
     }
 
+    // The direct child element at [path] (tag names joined by '/') under [element], or null.
+    private fun child(element: Element, path: String): Element? =
+        path.split('/').fold(element as Element?) { parent, tag ->
+            parent?.let { (0 until it.childNodes.length).map(it.childNodes::item).filterIsInstance<Element>().firstOrNull { node -> node.tagName == tag } }
+        }
+
+    private fun text(element: Element, path: String): String? = child(element, path)?.textContent?.trim()
+
+    @Test
+    fun `a module's POM carries the project's metadata and the module's own name and description`() {
+        assertTrue("BUILD SUCCESSFUL" in publishRun.output, publishRun.output)
+        val pom = workspace.resolve("$SCRATCH_MAVEN_LOCAL/io/github/spartanlaboratories/$POM_MODULE/$VERSION/$POM_MODULE-$VERSION.pom")
+        val project = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(pom.toFile()).documentElement
+
+        assertEquals(POM_NAME, text(project, "name"))
+        assertEquals(POM_DESCRIPTION, text(project, "description"))
+        assertEquals("2026", text(project, "inceptionYear"))
+        assertEquals("https://github.com/SpartanLaboratories/KotlinBottools", text(project, "url"))
+        assertEquals("The Apache License, Version 2.0", text(project, "licenses/license/name"))
+        assertEquals("http://www.apache.org/licenses/LICENSE-2.0.txt", text(project, "licenses/license/url"))
+        val developers = child(project, "developers")?.let { list ->
+            (0 until list.childNodes.length).map(list.childNodes::item).filterIsInstance<Element>()
+        }.orEmpty()
+        assertEquals(listOf("SpaSinghOut"), developers.map { text(it, "id") })
+        assertEquals("https://github.com/SpartanLaboratories/KotlinBottools/", text(project, "scm/url"))
+        assertEquals("scm:git:git://github.com/SpartanLaboratories/KotlinBottools.git", text(project, "scm/connection"))
+        assertEquals("scm:git:ssh://git@github.com/SpartanLaboratories/KotlinBottools.git", text(project, "scm/developerConnection"))
+    }
+
     @Test
     fun `nothing is signed`() {
         assertTrue("BUILD SUCCESSFUL" in publishRun.output, publishRun.output)
@@ -105,6 +139,21 @@ class PublishToMavenLocalEndToEndTest {
 
         const val REPOSITORIES_LINE: String = "bottools-repositories="
 
+        // The module whose POM is read, and the name and description its script sets.
+        const val POM_MODULE: String = "lib-a"
+        const val POM_NAME: String = "Sample lib-a"
+        const val POM_DESCRIPTION: String = "The sample library's module with source."
+
+        //language=kotlin
+        val POM_SCRIPT: String = "\n" + """
+            mavenPublishing {
+                pom {
+                    name.set("$POM_NAME")
+                    description.set("$POM_DESCRIPTION")
+                }
+            }
+            """.trimIndent() + "\n"
+
         // Prints the project's path and the name of each of its repositories.
         //language=kotlin
         val PRINT_REPOSITORIES: String = "\n" + """
@@ -120,6 +169,7 @@ class PublishToMavenLocalEndToEndTest {
                 .withFile("settings.gradle.kts", LIBRARY_SETTINGS)
                 .withFile("lib-a/src/main/kotlin/sample/a/Greeter.kt", GREETER)
                 .withFile("$UMBRELLA/build.gradle.kts", UMBRELLA_SCRIPT)
+                .let { it.withFile("$POM_MODULE/build.gradle.kts", it.files.getValue("$POM_MODULE/build.gradle.kts") + POM_SCRIPT) }
             return (MODULES + UMBRELLA)
                 .fold(sample) { project, module ->
                     val script = "$module/build.gradle.kts"

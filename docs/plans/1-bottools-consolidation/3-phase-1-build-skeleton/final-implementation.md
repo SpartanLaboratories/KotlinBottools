@@ -315,3 +315,55 @@
   edit to a page could break a link or an accessible name unseen. The maintainer decided to add the three.
 - **What that part of the plan was based on:** the Test plan's rows, which tested the guards' shared behaviour through
   the sources guard, and S9's check of the site.
+
+### The Java floor check takes only a module's Kotlin files as its source
+
+- **Departs from:** [`plan.md`, File-by-file changes, `build-logic/`](plan.md#build-logic), whose listing of
+  `bottools.published-library.gradle.kts` passes `fileTree("src/main/kotlin")` to `registerVerifyJavaFloor` as the
+  module's sources.
+- **As built:** the plugin passes `fileTree("src/main/kotlin") { include("**/*.kt") }`, and the comment above it says
+  that any other file in the folder is no source.
+- **Reasoning:** `VerifyJavaFloor`'s own KDoc says that a module whose sources hold no file passes with a count of
+  zero. With the unfiltered tree, a file that is not Kotlin, such as a `.gitkeep` in a module with no source yet, made
+  the check fail with "no class to verify". A `.gitkeep` in `bottools-http/src/main/kotlin` now leaves
+  `:bottools-http:verifyJavaFloor` passing, with zero classes checked.
+- **What that part of the plan was based on:** the plan's listing, which took the folder to hold Kotlin files alone.
+
+### The test support classes have component tests of their own
+
+- **Departs from:** [`plan.md`, Test plan, `build-logic`](plan.md#build-logic-1), which describes the test support
+  classes under `support/bottools/buildlogic/` and names no test of them.
+- **As built:** four component tests cover support classes: `JarClassesComponentTest` (the class-file versions,
+  multi-release entries and entry names of a written jar), `ModuleMetadataComponentTest` (the variants, lookups and
+  JVM version attribute of a written metadata file), `NestedBuildEnvironmentComponentTest` (the variables removed from
+  a nested build's environment) and `TestReportsComponentTest` (the class names read from JUnit XML reports).
+- **Reasoning:** the integration and end-to-end tests draw their conclusions through these classes, so a fault in one
+  would pass or fail those tests for the wrong reason. The maintainer agreed each test as it was written.
+- **What that part of the plan was based on:** the harness adapted from WebTools, whose support classes the plan takes
+  as given.
+
+### The umbrella's guards, the published POM and the project site have further tests
+
+- **Departs from:** [`plan.md`, Test plan, `build-logic`](plan.md#build-logic-1), whose rows hold none of the cases
+  below, and [`plan.md`, File-by-file changes, The project site](plan.md#the-project-site), whose `404.html` is the
+  WebTools page, retitled.
+- **As built:**
+  - the integration test `UmbrellaJarsIntegrationTest` puts a `README.txt` in the `src/main/kotlin` of the generated
+    module without source; both guards still pass with the same counts, so their `**/*.kt` filter leaves the file out;
+  - the end-to-end test `PublishToMavenLocalEndToEndTest` reads a published module's `.pom` and checks what
+    `bottools.published-library` sets for every module (the inception year 2026, the project URL, the Apache 2.0
+    license's name and URL, the one developer `SpaSinghOut`, the SCM URL, connection and developer connection) and the
+    name and description the module's own script sets;
+  - the non-functional test `ProjectSiteAccessibilityNonFunctionalTest` accepts an `api/<module>/` link only when the
+    module has a Kotlin source file, resolves `assets/brand/` to `docs/brand/` and requires the file there, and checks
+    that each page has a heading and that every id an `aria-controls` names is on the page. Its task also takes
+    `docs/brand/` and the modules' Kotlin sources as inputs;
+  - the gating test `WorkflowsAgreementGatingTest` checks that the GitHub Pages workflow's "Assemble _site" step
+    copies `docs/brand/` to `assets/brand/` and the Dokka output to `api/`, the two folders the site test takes as
+    published;
+  - `website/404.html` holds its "Not found" message in an `<h1>` in place of a paragraph, with the same classes, so
+    the page has a heading.
+- **Reasoning:** each case checks a behaviour the plan's design sets and no test reached: the filter of the guards'
+  sources, the published POM's metadata, the targets of the site's links as the publication supplies them, and the
+  headings and controls a screen reader relies on. The maintainer decided to add them.
+- **What that part of the plan was based on:** the Test plan's rows and S9's one-off check of the site's links.

@@ -131,7 +131,7 @@ class ConfigurationCacheReuseNonFunctionalTest {
             }
 
             val root = isolated.rootProject.projectDirectory
-            val moduleSourceFiles = files(pinned.map { root.dir("${'$'}it/src/main/kotlin") }).asFileTree
+            val moduleSourceFiles = files(pinned.map { root.dir("${'$'}it/src/main/kotlin") }).asFileTree.matching { include("**/*.kt") }
             val verifyUmbrellaSourcesJar = tasks.register<VerifyUmbrellaSourcesJar>("verifyUmbrellaSourcesJar") {
                 archive.set(tasks.named<Jar>("sourcesJar").flatMap { it.archiveFile })
                 modules.set(pinned)

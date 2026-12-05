@@ -20,7 +20,8 @@ import java.nio.file.Files
  * umbrella is set up as the repository's is: its sources jar folds in each module's sources jar, and its
  * javadoc jar is the Dokka publication over the modules, with its own source sets suppressed. Each guard
  * takes its expectation from the modules' real source files. In it:
- * - both guards pass, each writing its report;
+ * - both guards pass, each writing its report, and count only the Kotlin files: the module without
+ *   source holds a `README.txt` in its `src/main/kotlin`, which neither guard takes as source;
  * - with one module's source file left out of the umbrella's sources jar, the sources guard fails,
  *   naming the module and the file, and writes no report;
  * - with one module's pages left out of the umbrella's javadoc jar, the javadoc guard fails, naming the
@@ -53,7 +54,8 @@ class UmbrellaJarsIntegrationTest {
 
     @BeforeAll
     fun runGuards() {
-        complete = workspace("ujc", umbrellaBuild(sourcesJarExtra = ""))
+        // A file that is not Kotlin in the module without source: the guards' **/*.kt filter leaves it out.
+        complete = workspace("ujc", umbrellaBuild(sourcesJarExtra = "").withFile("empty/src/main/kotlin/README.txt", "Not a source file.\n"))
         completeRun = NestedBuild(complete).run(":$UMBRELLA:$SOURCES_GUARD", ":$UMBRELLA:$JAVADOC_GUARD")
 
         missing = workspace("ujm", umbrellaBuild(sourcesJarExtra = "    exclude(\"$BETA_PATH\")\n"))
