@@ -1,7 +1,9 @@
+//region 2. Intended Function
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinJvm
 import com.vanniktech.maven.publish.SourcesJar
 import org.gradle.api.publish.maven.tasks.AbstractPublishToMaven
+//endregion
 
 // The convention every published BotTools module applies on top of `bottools.kotlin-library`: the shared
 // group and version, the Maven Central publication with its sources jar and its Dokka javadoc jar, the

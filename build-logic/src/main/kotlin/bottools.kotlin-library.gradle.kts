@@ -1,5 +1,7 @@
+//region 2. Intended Function
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+//endregion
 
 // The convention every BotTools module applies: a Kotlin/JVM library in explicit API mode, compiled
 // on the JDK toolchain to the Java floor at Kotlin 2.5, with its public API dumped and checked, detekt's
