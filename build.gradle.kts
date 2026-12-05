@@ -1,13 +1,18 @@
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
+//endregion
 
 // The root project has no source. It builds the project-wide API reference, one Dokka aggregate over the
 // feature modules, and checks that the aggregate holds a page for every module that has source.
 
 plugins {
     base
-    // Dokka and the Kotlin Gradle plugin must share one plugin classloader. Without the Kotlin plugin on the root classpath the
-    // aggregate renders every module empty and the build still passes; verifyDocsAggregate guards the page.
+    // Dokka and the two Kotlin Gradle plugins, Kotlin/JVM and the serialization compiler plugin, share one plugin classloader on
+    // the root classpath. Without the Kotlin plugin there, the aggregate renders every module empty and the build still passes;
+    // verifyDocsAggregate guards the page.
     id("org.jetbrains.kotlin.jvm") apply false
+    id("org.jetbrains.kotlin.plugin.serialization") apply false
     id("org.jetbrains.dokka")
 }
 
@@ -52,6 +57,7 @@ val verifyDocsAggregate = tasks.register("verifyDocsAggregate") {
         check(missing.isEmpty()) { "$path: the aggregated Dokka output has no page for $missing (is the Kotlin plugin on the root classpath?)" }
     }
 }
-// Dokka registers no check dependency of its own, so an undocumented public declaration fails the build only through this.
+// This puts the root's aggregate and verifyDocsAggregate on the root's check; each published module's check runs its own Dokka
+// task through bottools.published-library.
 tasks.named("check") { dependsOn("dokkaGeneratePublicationHtml", verifyDocsAggregate) }
 //endregion
