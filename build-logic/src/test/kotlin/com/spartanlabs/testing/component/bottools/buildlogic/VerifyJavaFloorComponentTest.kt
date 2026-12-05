@@ -1,11 +1,12 @@
 package com.spartanlabs.testing.component.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import BotToolsBuild
 import VerifyJavaFloor
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
+//endregion
+
+//region 2. Intended Function
 import org.gradle.api.GradleException
 import org.gradle.api.InvalidUserDataException
 import org.gradle.api.Project
@@ -13,12 +14,25 @@ import org.gradle.api.file.FileCollection
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.TaskProvider
-import org.gradle.testfixtures.ProjectBuilder
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.io.TempDir
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import org.gradle.testfixtures.ProjectBuilder
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
+//endregion
 
 /**
  * Component tests - [VerifyJavaFloor.verify] in isolation, on a [ProjectBuilder] project with the
@@ -57,11 +71,11 @@ class VerifyJavaFloorComponentTest {
     private fun metadata(publication: String, variants: String): File =
         File(dir, "$publication/module.json").also { file ->
             file.parentFile.mkdirs()
-            file.writeText("""{"formatVersion": "1.1", "variants": [$variants]}""")
+            file.writeText(/*language=JSON*/ """{"formatVersion": "1.1", "variants": [$variants]}""")
         }
 
     private fun variant(name: String, usage: String, category: String, jvmVersion: Int?): String =
-        """{"name": "$name", "attributes": {"org.gradle.usage": "$usage", "org.gradle.category": "$category"""" +
+        /*language=JSON*/ """{"name": "$name", "attributes": {"org.gradle.usage": "$usage", "org.gradle.category": "$category"""" +
             (jvmVersion?.let { """, "org.gradle.jvm.version": $it""" } ?: "") + "}}"
 
     private fun libraryMetadata(): File =

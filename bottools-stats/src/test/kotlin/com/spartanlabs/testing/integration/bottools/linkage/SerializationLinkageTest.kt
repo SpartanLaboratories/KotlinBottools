@@ -1,9 +1,15 @@
 package com.spartanlabs.testing.integration.bottools.linkage
 
+//region 2. Intended Function
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.Test
 import kotlin.test.assertEquals
+//endregion
 
 /**
  * Integration tests - kotlinx-serialization-json 1.13.0 works with the serialization compiler plugin at the
@@ -19,7 +25,7 @@ class SerializationLinkageTest {
         val probe = Probe(id = 7, name = "probe")
         val json = Json.encodeToString(probe)
 
-        assertEquals("""{"id":7,"name":"probe"}""", json)
+        assertEquals(/*language=JSON*/ """{"id":7,"name":"probe"}""", json)
         assertEquals(probe, Json.decodeFromString<Probe>(json))
     }
 

@@ -1,5 +1,6 @@
 package com.spartanlabs.testing.integration.bottools.linkage
 
+//region 2. Intended Function
 import dev.minn.jda.ktx.coroutines.await
 import dev.minn.jda.ktx.jdabuilder.injectKTX
 import kotlinx.coroutines.CoroutineScope
@@ -7,8 +8,13 @@ import net.dv8tion.jda.api.JDABuilder
 import net.dv8tion.jda.api.JDAInfo
 import net.dv8tion.jda.api.hooks.IEventManager
 import net.dv8tion.jda.api.requests.RestAction
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.Test
 import kotlin.test.assertTrue
+//endregion
 
 /**
  * Integration tests - the library set links: jda-ktx 0.15.0, built against JDA 6.5.0, compiles and loads

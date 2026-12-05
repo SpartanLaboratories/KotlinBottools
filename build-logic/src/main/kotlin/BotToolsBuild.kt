@@ -1,3 +1,4 @@
+//region 2. Intended Function
 import org.gradle.api.Project
 import org.gradle.api.artifacts.Configuration
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
@@ -6,6 +7,7 @@ import org.gradle.api.publish.tasks.GenerateModuleMetadata
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.api.tasks.testing.Test
 import org.gradle.kotlin.dsl.register
+//endregion
 
 /**
  * One of the organisation's seven test sets, as a test task selects it.
@@ -35,6 +37,7 @@ data class TestSet(val id: String, val description: String) {
  * this build and, where a module needs them, by module build scripts.
  */
 object BotToolsBuild {
+    //region the build constants
     /** The Maven group every published BotTools module shares. */
     const val GROUP: String = "io.github.spartanlaboratories"
 
@@ -101,7 +104,9 @@ object BotToolsBuild {
         "bottools-stats",
         "bottools-plugins",
     )
+    //endregion
 
+    //region the test sets
     /** The seven test sets, in order, as a read-only list. */
     val TEST_SETS: List<TestSet> = listOf(
         TestSet("gating", "Local development gating / pre-commit validation tests"),
@@ -112,7 +117,9 @@ object BotToolsBuild {
         TestSet("nonfunctional", "Non-functional validation tests"),
         TestSet("uat", "User-acceptance and exploratory evaluation (manual; mostly disabled)"),
     )
+    //endregion
 
+    //region the Java release mapping
     /**
      * The class-file major version of Java release [javaRelease]: the release number plus 44
      * (Java 8 is 52, Java 21 is 65).
@@ -125,7 +132,9 @@ object BotToolsBuild {
         require(javaRelease >= 5) { "A Java release is 5 or newer, but was $javaRelease" }
         return javaRelease + 44
     }
+    //endregion
 
+    //region the task registration
     /**
      * Registers one plain [Test] task per test set on [project]: `gatingTest` … `uatTest`.
      *
@@ -257,4 +266,5 @@ object BotToolsBuild {
             report.set(project.layout.buildDirectory.file("reports/releasable-metadata/$VERIFY_RELEASABLE_METADATA_TASK.txt"))
         }.also { project.logger.info("bottools: registered {} in {}", VERIFY_RELEASABLE_METADATA_TASK, project.path) }
     }
+    //endregion
 }

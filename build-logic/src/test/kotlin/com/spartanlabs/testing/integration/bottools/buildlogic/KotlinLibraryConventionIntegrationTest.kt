@@ -1,10 +1,21 @@
 package com.spartanlabs.testing.integration.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.JarClasses
 import com.spartanlabs.testing.support.bottools.buildlogic.NestedBuild
 import com.spartanlabs.testing.support.bottools.buildlogic.ProjectWorkspace
 import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
 import com.spartanlabs.testing.support.bottools.buildlogic.TestReports
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.nio.file.Files
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -14,7 +25,7 @@ import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
-import java.nio.file.Files
+//endregion
 
 /**
  * Integration tests - TestKit checks of `bottools.kotlin-library`, the convention plugin every module
@@ -37,6 +48,7 @@ import java.nio.file.Files
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class KotlinLibraryConventionIntegrationTest {
 
+    //region setup
     private val workspaces = mutableListOf<ProjectWorkspace>()
 
     private lateinit var library: ProjectWorkspace
@@ -95,7 +107,9 @@ class KotlinLibraryConventionIntegrationTest {
     fun closeWorkspaces() {
         workspaces.forEach { it.close() }
     }
+    //endregion
 
+    //region cases
     @Test
     fun `a declaration without a visibility modifier fails the compilation`() {
         assertEquals(TaskOutcome.FAILED, noVisibilityResult.task(":compileKotlin")?.outcome, noVisibilityResult.output)
@@ -164,7 +178,9 @@ class KotlinLibraryConventionIntegrationTest {
 
         assertTrue("$KOTLIN_PLUGIN_LINE$KOTLIN_VERSION" in printResult.output.lines(), printResult.output)
     }
+    //endregion
 
+    //region fixtures
     private companion object {
         // The Kotlin version of the build: the Kotlin Gradle plugin's and the standard library's.
         const val KOTLIN_VERSION: String = "2.5.0-RC"
@@ -187,4 +203,5 @@ class KotlinLibraryConventionIntegrationTest {
             }
             """.trimIndent() + "\n"
     }
+    //endregion
 }

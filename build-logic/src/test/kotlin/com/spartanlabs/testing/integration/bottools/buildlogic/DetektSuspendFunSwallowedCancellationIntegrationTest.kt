@@ -1,8 +1,14 @@
 package com.spartanlabs.testing.integration.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.NestedBuild
 import com.spartanlabs.testing.support.bottools.buildlogic.ProjectWorkspace
 import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -12,6 +18,7 @@ import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
+//endregion
 
 /**
  * Integration tests - TestKit checks that detekt's `SuspendFunSwallowedCancellation` rule, which
@@ -39,6 +46,7 @@ import org.junit.jupiter.api.TestInstance
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class DetektSuspendFunSwallowedCancellationIntegrationTest {
 
+    //region setup
     private val workspaces = mutableListOf<ProjectWorkspace>()
 
     private lateinit var seededDump: BuildResult
@@ -99,7 +107,9 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
     fun closeWorkspaces() {
         workspaces.forEach { it.close() }
     }
+    //endregion
 
+    //region cases
     // A finding of the rule in a file: one output line naming both.
     private fun BuildResult.reportsRuleIn(fileName: String): Boolean =
         output.lineSequence().any { RULE in it && fileName in it }
@@ -160,7 +170,9 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
             assertFalse(COMPILER_ERRORS_LINE in result.output, result.output)
         }
     }
+    //endregion
 
+    //region fixtures
     private companion object {
         const val RULE: String = "SuspendFunSwallowedCancellation"
 
@@ -186,7 +198,7 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
         const val CROSS_MODULE_FIXTURE_FILE: String = "FetchOrFailure.kt"
         const val CROSS_MODULE_FIXTURE_PATH: String = "src/main/kotlin/sample/b/$CROSS_MODULE_FIXTURE_FILE"
 
-        // The fixtures' one library, at the plan's version, and detekt's debug output.
+        // The fixtures' one library, kotlinx-coroutines-core at the version catalog's 1.11.0, and detekt's debug output.
         //language=kotlin
         val COROUTINES_AND_DEBUG: String = "\n" + """
             dependencies {
@@ -259,4 +271,5 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
             internal suspend fun fetchOrFailure(): Result<Int> = runCatching { fetch() }
             """.trimIndent() + "\n"
     }
+    //endregion
 }

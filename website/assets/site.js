@@ -1,4 +1,4 @@
-/* WebTools - project site behaviour.
+/* BotTools - project site behaviour.
    No dependencies: theme toggle, mobile nav, tabs, copy buttons, scroll-spy and a
    small syntax highlighter for the code samples. Everything degrades to plain,
    readable HTML if this file never loads. */

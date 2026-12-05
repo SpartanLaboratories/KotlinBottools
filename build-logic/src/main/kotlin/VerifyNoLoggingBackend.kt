@@ -1,3 +1,4 @@
+//region 2. Intended Function
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.file.ConfigurableFileCollection
@@ -8,6 +9,7 @@ import org.gradle.api.tasks.Classpath
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.TaskAction
+//endregion
 
 /**
  * Fails the build when a published module's runtime dependencies bring in a logging backend.
@@ -57,7 +59,7 @@ abstract class VerifyNoLoggingBackend : DefaultTask() {
     /**
      * Runs the check and writes [report].
      *
-     * @throws GradleException listing the findings (at most [MAX_LISTED]) and the fix when a file is
+     * @throws GradleException listing the findings (at most 20) and the fix when a file is
      *   a logging backend, or when a file cannot be read.
      */
     @TaskAction

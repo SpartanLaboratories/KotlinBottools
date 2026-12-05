@@ -1,7 +1,10 @@
 package com.spartanlabs.testing.support.bottools.buildlogic
 
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.nio.file.Path
 import java.util.zip.ZipFile
+//endregion
 
 /**
  * Reads the class-file major versions of the classes in a jar a nested build produced, as an

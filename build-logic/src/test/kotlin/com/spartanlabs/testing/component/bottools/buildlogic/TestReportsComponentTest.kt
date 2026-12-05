@@ -1,13 +1,24 @@
 package com.spartanlabs.testing.component.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.TestReports
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import org.xml.sax.SAXException
-import java.io.File
+//endregion
 
 /**
  * Component tests - [TestReports] in isolation, on JUnit XML reports the test writes itself into a
@@ -22,9 +33,9 @@ class TestReportsComponentTest {
 
     // A report as a Gradle test task writes it: one <testcase> per test, each naming its class.
     private fun report(fileName: String, suite: String, vararg testCases: Pair<String, String>) {
-        val cases = testCases.joinToString("\n") { (className, test) -> """  <testcase name="$test" classname="$className" time="0.001"/>""" }
+        val cases = testCases.joinToString("\n") { (className, test) -> /*language=XML*/ """  <testcase name="$test" classname="$className" time="0.001"/>""" }
         File(dir, fileName).writeText(
-            """<?xml version="1.0" encoding="UTF-8"?>
+            /*language=XML*/ """<?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="$suite" tests="${testCases.size}" skipped="0" failures="0" errors="0" timestamp="2026-01-01T00:00:00" hostname="host" time="0.001">
   <properties/>
 $cases
@@ -98,7 +109,7 @@ $cases
     @Test
     fun `a report with a DOCTYPE declaration is refused`() {
         File(dir, "TEST-com.example.component.AComponentTest.xml").writeText(
-            """<?xml version="1.0" encoding="UTF-8"?>
+            /*language=XML*/ """<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE testsuite [ <!ENTITY name "com.example.component.AComponentTest"> ]>
 <testsuite name="suite"><testcase name="a test" classname="&name;"/></testsuite>
 """,

@@ -1,14 +1,25 @@
 package com.spartanlabs.testing.component.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import JarScan
 import UmbrellaJarScan
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
+//endregion
 
 /**
  * Component tests - [UmbrellaJarScan] in isolation: reading a jar's entry names from a jar the test

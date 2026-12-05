@@ -1,14 +1,25 @@
 package com.spartanlabs.testing.component.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.JarClasses
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.io.TempDir
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
 import java.nio.file.Path
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
+//endregion
 
 /**
  * Component tests - [JarClasses] in isolation, on jars the test writes itself: the class-file major

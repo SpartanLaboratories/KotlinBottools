@@ -49,7 +49,7 @@ network on their first run.
 
 | Command | What it does |
 |---|---|
-| `./gradlew build` | everything below, on every module |
+| `./gradlew build` | compiles, runs `test` (every set) and every check on every module: the API dump check, detekt, Dokka, the Java floor, logging-backend and metadata checks, and the umbrella's jar checks; at the root, the aggregated API reference and its check |
 | `./gradlew gatingTest componentTest deterministicTest` | the fast sets; run them before every push |
 | `./gradlew integrationTest e2eTest nonfunctionalTest uatTest` | the slower sets |
 | `./gradlew test` | every set |

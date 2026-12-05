@@ -1,9 +1,15 @@
 package com.spartanlabs.testing.e2e.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.BuildLogicSource
 import com.spartanlabs.testing.support.bottools.buildlogic.NestedBuild
 import com.spartanlabs.testing.support.bottools.buildlogic.ProjectWorkspace
 import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -13,6 +19,7 @@ import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
+//endregion
 
 /**
  * End-to-end tests - what a Gradle consumer meets when it takes a pinned library from a repository. One
@@ -33,6 +40,7 @@ import org.junit.jupiter.api.TestInstance
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class StrictPinConsumerEndToEndTest {
 
+    //region setup
     private lateinit var workspace: ProjectWorkspace
     private lateinit var libraryPublish: BuildResult
     private lateinit var secondPublish: BuildResult
@@ -64,7 +72,9 @@ class StrictPinConsumerEndToEndTest {
     fun closeWorkspace() {
         workspace.close()
     }
+    //endregion
 
+    //region cases
     private fun report(name: String): BuildResult = reports.getValue(name)
 
     // A line of the dependency report that resolves lib-a to version.
@@ -122,7 +132,9 @@ class StrictPinConsumerEndToEndTest {
         assertTrue(result.resolvesLibATo(SECOND_VERSION), result.output)
         assertFalse("FAILED" in result.output, result.output)
     }
+    //endregion
 
+    //region fixtures
     private companion object {
         const val LIBRARY: String = "library"
         const val SECOND: String = "second"
@@ -268,4 +280,5 @@ class StrictPinConsumerEndToEndTest {
             }
             """.trimIndent() + "\n"
     }
+    //endregion
 }

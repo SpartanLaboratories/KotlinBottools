@@ -19,9 +19,10 @@ the entry exempts that match and nothing else:
   other-rule      the document at its path, plus another rule's finding .. reported, as that rule
 
 Every line this script prints is a fixture name, a mode, an exit status, rule ids with counts, or a fixed marker. A
-CONTROLS FAILED line carries either one of the fixed reasons or the class name of the exception that stopped the run
-(FileExistsError, FileNotFoundError, CalledProcessError), never its message. The credentials and words the fixtures
-hold are generated at run time and never printed. The fixtures, reports and logs stay in the work directory.
+CONTROLS FAILED line carries either one of the fixed reasons or the class name of the exception that stopped the run,
+an OSError such as FileExistsError or FileNotFoundError, or CalledProcessError, never its message. The credentials and
+words the fixtures hold are generated at run time and never printed. The fixtures, reports and logs stay in the work
+directory.
 
 usage: python3 -I allowlist_controls.py --gitleaks BINARY --work NEW-DIRECTORY
                                         [--repo DIRECTORY] [--config FILE] [--wrapper FILE]

@@ -2,7 +2,8 @@
 """Safe wrapper around "gitleaks git" / "gitleaks dir" for history purges and CI.
 
 Every line this script prints is a count, a rule id, a fixed marker, or a command exit status. It never prints
-a file path, a secret, a match, a commit id, an author or a commit message, whatever the report contains.
+a file path found in a report or in the history (a control probe line echoes only the name or prefix its caller
+passed), a secret, a match, a commit id, an author or a commit message, whatever the report contains.
 
 Subcommands
   scan           run gitleaks, check that the scan really happened, print counts by rule id
@@ -181,7 +182,7 @@ def cmd_scan(a):
 
 
 def cmd_control(a):
-    """Print, per path rule, the files the report holds and the files git log shows the rule matching, and the probes.
+    """Print, per path rule, how many files the report holds and how many git log shows the rule matching, and the probes.
 
     A path rule fires on a file's changed hunks only, so a report can never name more files than git shows; a
     report count above the git count is marked IMPOSSIBLE. It prints facts and decides nothing: always returns 0.
@@ -198,11 +199,11 @@ def cmd_control(a):
         x = len({f["File"] for f in findings if f["RuleID"] == rule_id})
         y = sum(1 for p in git_paths if pat.search(p))
         print("rule %s report_files=%d git_files=%d%s" % (rule_id, x, y, "" if x <= y else " IMPOSSIBLE"))
-    for spec in a.probe_name:  # RULE:FILENAME, a fixed name taken from the plan
+    for spec in a.probe_name:  # RULE:FILENAME, a fixed file name the caller passes
         rule_id, name = spec.split(":", 1)
         n = sum(1 for f in findings if f["RuleID"] == rule_id and f["File"] == name)
         print("probe %s file=%s findings=%d" % (rule_id, name, n))
-    for spec in a.probe_prefix:  # RULE:PREFIX, a fixed directory prefix taken from the plan
+    for spec in a.probe_prefix:  # RULE:PREFIX, a fixed directory prefix the caller passes
         rule_id, prefix = spec.split(":", 1)
         x = len({f["File"] for f in findings if f["RuleID"] == rule_id and f["File"].startswith(prefix)})
         pat = rule_paths.get(rule_id)

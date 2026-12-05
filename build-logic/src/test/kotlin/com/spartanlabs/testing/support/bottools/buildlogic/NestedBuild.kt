@@ -1,11 +1,19 @@
 package com.spartanlabs.testing.support.bottools.buildlogic
 
-import org.gradle.testkit.runner.BuildResult
-import org.gradle.testkit.runner.GradleRunner
-import org.slf4j.Logger
-import org.slf4j.LoggerFactory
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
 import java.nio.file.Path
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.1 Logging
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
+// 4.3 Testing
+import org.gradle.testkit.runner.BuildResult
+import org.gradle.testkit.runner.GradleRunner
+//endregion
 
 /**
  * Runs nested Gradle builds of a [ProjectWorkspace] through Gradle TestKit.
@@ -29,9 +37,7 @@ import java.nio.file.Path
  * property and beats a workspace's `gradle.properties`, so a release workflow that exports a signing
  * key as `ORG_GRADLE_PROJECT_signingInMemoryKey` would otherwise hand it to a nested build. The scrub
  * covers that prefix only: JVM options that set `org.gradle.project.*` system properties
- * (`JAVA_TOOL_OPTIONS`, `GRADLE_OPTS`) are out of scope - no supported release path passes a key that
- * way, filtering them needs a quoted-JVM-argument parser, and dropping the variables would break
- * proxy or trust-store hosts.
+ * (`JAVA_TOOL_OPTIONS`, `GRADLE_OPTS`) reach the nested build unchanged.
  *
  * A cold TestKit home downloads the Kotlin compiler and the test dependencies, so the first run needs
  * the network. [build], [buildAndFail] and [run] block until the nested build ends and have no timeout
@@ -102,7 +108,7 @@ class NestedBuild(
         }
     }
 
-    /** The system property the harness reads for the shared TestKit directory, the scrub rule and the class logger. */
+    /** The TestKit-directory property, the environment scrub rule and its prefix. */
     companion object {
         /** The system property naming the TestKit directory every nested build shares. */
         const val TESTKIT_HOME_PROPERTY: String = "bottools.testkit.home"

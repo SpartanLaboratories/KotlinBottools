@@ -1,10 +1,17 @@
 package com.spartanlabs.testing.deterministic.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import MetadataScan
 import ReleasableMetadataScan
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import org.junit.jupiter.api.Test
+//endregion
 
 /**
  * Deterministic tests - pure input-to-output checks over [ReleasableMetadataScan.tagViolation] and

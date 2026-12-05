@@ -1,17 +1,28 @@
 package com.spartanlabs.testing.component.bottools.annotation
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.lang.annotation.Documented
+import java.lang.annotation.ElementType
+import java.lang.annotation.Retention as JvmRetention
+import java.lang.annotation.RetentionPolicy
+import java.lang.annotation.Target as JvmTarget
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import java.lang.annotation.Documented
-import java.lang.annotation.ElementType
-import java.lang.annotation.RetentionPolicy
-import java.lang.annotation.Retention as JvmRetention
-import java.lang.annotation.Target as JvmTarget
+//endregion
 
 /**
  * Component tests - [ExperimentalBotToolsApi] in isolation: the targets it applies to, its meta-annotations

@@ -1,10 +1,21 @@
 package com.spartanlabs.testing.e2e.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.BuildLogicSource
 import com.spartanlabs.testing.support.bottools.buildlogic.ModuleSource
 import com.spartanlabs.testing.support.bottools.buildlogic.NestedBuild
 import com.spartanlabs.testing.support.bottools.buildlogic.ProjectWorkspace
 import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.nio.file.Files
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import org.gradle.testkit.runner.BuildResult
@@ -13,7 +24,7 @@ import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
-import java.nio.file.Files
+//endregion
 
 /**
  * End-to-end tests - the repository's real root build script, read from the repository root

@@ -1,17 +1,24 @@
 package com.spartanlabs.testing.gating.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.ModuleSource
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
+//endregion
 
 /**
  * Gating tests - the four workflow files agree with each other and with the repository's required checks:
  * the four required jobs exist under their exact names; no workflow name, job name or concurrency group is
  * shared between files; the CI workflow has no path filter and no job-level condition, which would leave a
- * required check pending or report it passed without running; every action is pinned to one of the six
- * planned commits; the Release workflow holds no write permission, triggers only on the four version-tag
+ * required check pending or report it passed without running; every action uses one of the six
+ * pinned action commits; the Release workflow holds no write permission, triggers only on the four version-tag
  * patterns and on no branch; and the GitHub Pages workflow grants its deploy scopes to the deploy job alone
  * and assembles the site with `docs/brand/` under `assets/brand/` and the Dokka output under `api/`, the two
  * folders the project site's own checks take as published.
@@ -28,12 +35,12 @@ class WorkflowsAgreementGatingTest {
 
     // A job's name: the `name:` line at the job's own indentation, four spaces in.
     private fun jobNames(name: String): List<String> =
-        Regex("""(?m)^ {4}name: (.+)$""").findAll(workflow(name)).map { it.groupValues[1].trim() }.toList()
+        Regex(/*language=RegExp*/ """(?m)^ {4}name: (.+)$""").findAll(workflow(name)).map { it.groupValues[1].trim() }.toList()
 
-    private fun workflowName(name: String): String? = Regex("""(?m)^name: (.+)$""").find(workflow(name))?.groupValues?.get(1)?.trim()
+    private fun workflowName(name: String): String? = Regex(/*language=RegExp*/ """(?m)^name: (.+)$""").find(workflow(name))?.groupValues?.get(1)?.trim()
 
     private fun concurrencyGroups(name: String): List<String> =
-        Regex("""(?m)^\s+group: (.+)$""").findAll(workflow(name)).map { it.groupValues[1].trim() }.toList()
+        Regex(/*language=RegExp*/ """(?m)^\s+group: (.+)$""").findAll(workflow(name)).map { it.groupValues[1].trim() }.toList()
 
     @Test
     fun `the four required checks exist under their exact names`() {
@@ -62,29 +69,29 @@ class WorkflowsAgreementGatingTest {
     fun `the CI workflow has no path filter and no job-level condition`() {
         val ci = workflow("ci")
 
-        assertFalse(Regex("""(?m)^\s+paths(-ignore)?:""").containsMatchIn(ci), "a paths filter in ci.yml")
-        assertFalse(Regex("""(?m)^ {2,4}if:""").containsMatchIn(ci), "a workflow- or job-level if: in ci.yml")
+        assertFalse(Regex(/*language=RegExp*/ """(?m)^\s+paths(-ignore)?:""").containsMatchIn(ci), "a paths filter in ci.yml")
+        assertFalse(Regex(/*language=RegExp*/ """(?m)^ {2,4}if:""").containsMatchIn(ci), "a workflow- or job-level if: in ci.yml")
     }
 
     @Test
     fun `every action is pinned to one of the six planned commits`() {
         val uses = NEW_WORKFLOWS.flatMap { name ->
-            Regex("""(?m)uses: (\S+)""").findAll(workflow(name)).map { it.groupValues[1] }.toList()
+            Regex(/*language=RegExp*/ """(?m)uses: (\S+)""").findAll(workflow(name)).map { it.groupValues[1] }.toList()
         }
 
         assertTrue(uses.isNotEmpty())
-        uses.forEach { use -> assertTrue(Regex("""^[\w.-]+/[\w./-]+@[0-9a-f]{40}$""").matches(use), "not pinned to a commit: $use") }
+        uses.forEach { use -> assertTrue(Regex(/*language=RegExp*/ """^[\w.-]+/[\w./-]+@[0-9a-f]{40}$""").matches(use), "not pinned to a commit: $use") }
         assertEquals(PINNED_COMMITS, uses.map { it.substringAfter('@') }.toSet())
     }
 
     @Test
     fun `the Release workflow holds no write permission and triggers only on the four version tags`() {
         val release = workflow("release")
-        val tags = Regex("""(?m)^\s+- '([^']+)'""").findAll(release.substringBefore("permissions:")).map { it.groupValues[1] }.toList()
+        val tags = Regex(/*language=RegExp*/ """(?m)^\s+- '([^']+)'""").findAll(release.substringBefore("permissions:")).map { it.groupValues[1] }.toList()
 
         assertFalse("write" in release.lines().filterNot { it.trimStart().startsWith("#") }.joinToString("\n"), "a write permission")
         assertEquals(TAG_PATTERNS, tags)
-        assertFalse(Regex("""(?m)^\s+branches:""").containsMatchIn(release), "a branches trigger")
+        assertFalse(Regex(/*language=RegExp*/ """(?m)^\s+branches:""").containsMatchIn(release), "a branches trigger")
     }
 
     @Test
@@ -94,13 +101,13 @@ class WorkflowsAgreementGatingTest {
         val deployJob = pages.substringAfter("\n  deploy:")
         val otherJobs = pages.substringAfter("\njobs:").substringBefore("\n  deploy:")
 
-        assertTrue(Regex("""(?m)^permissions:\n {2}contents: read$""").containsMatchIn(beforeJobs), "no workflow-level contents: read")
+        assertTrue(Regex(/*language=RegExp*/ """(?m)^permissions:\n {2}contents: read$""").containsMatchIn(beforeJobs), "no workflow-level contents: read")
         listOf("pages: write", "id-token: write").forEach { scope ->
             assertTrue(scope in deployJob, "$scope is not in the deploy job")
             assertFalse(scope in beforeJobs || scope in otherJobs, "$scope is granted outside the deploy job")
         }
-        assertTrue(Regex("""(?m)^\s+cancel-in-progress: false$""").containsMatchIn(pages), "deployments may cancel one another")
-        assertTrue(Regex("""(?m)^\s+include-hidden-files: true""").containsMatchIn(pages), ".nojekyll would be dropped")
+        assertTrue(Regex(/*language=RegExp*/ """(?m)^\s+cancel-in-progress: false$""").containsMatchIn(pages), "deployments may cancel one another")
+        assertTrue(Regex(/*language=RegExp*/ """(?m)^\s+include-hidden-files: true""").containsMatchIn(pages), ".nojekyll would be dropped")
     }
 
     @Test
@@ -109,8 +116,8 @@ class WorkflowsAgreementGatingTest {
         val assemble = workflow("pages").substringAfter("- name: Assemble _site\n", "").substringBefore("\n      - ")
 
         assertTrue(assemble.isNotEmpty(), "no 'Assemble _site' step in pages.yml")
-        assertTrue(Regex("""(?m)^\s+cp -R docs/brand/\. _site/assets/brand/\s*(#.*)?$""").containsMatchIn(assemble), assemble)
-        assertTrue(Regex("""(?m)^\s+docs="build/dokka/html"\s*(#.*)?$""").containsMatchIn(assemble), assemble)
+        assertTrue(Regex(/*language=RegExp*/ """(?m)^\s+cp -R docs/brand/\. _site/assets/brand/\s*(#.*)?$""").containsMatchIn(assemble), assemble)
+        assertTrue(Regex(/*language=RegExp*/ """(?m)^\s+docs="build/dokka/html"\s*(#.*)?$""").containsMatchIn(assemble), assemble)
         assertTrue(Regex("""(?m)^\s+cp -R "\${'$'}docs" _site/api\s*(#.*)?$""").containsMatchIn(assemble), assemble)
     }
 
@@ -121,7 +128,7 @@ class WorkflowsAgreementGatingTest {
         val REQUIRED_CI_JOBS: List<String> = listOf("Build (gradlew build)", "API docs (Dokka)", "build-logic (TestKit)")
         const val SECRET_SCAN_JOB: String = "Secret scan (gitleaks)"
 
-        // The six actions of the plan's table, by the commit each release tag points at.
+        // The six pinned action commits, each the commit its release tag points at.
         val PINNED_COMMITS: Set<String> = setOf(
             "3d3c42e5aac5ba805825da76410c181273ba90b1", // actions/checkout v7.0.1
             "d1374f8ac74474200d16ef8ecee22c7ae7a51880", // actions/setup-java v6.3.0

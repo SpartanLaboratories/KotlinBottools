@@ -1,13 +1,24 @@
 package com.spartanlabs.testing.component.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.ModuleMetadata
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+import java.nio.file.Path
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
-import java.nio.file.Path
+//endregion
 
 /**
  * Component tests - [ModuleMetadata] in isolation, on module metadata files the test writes itself:
@@ -26,7 +37,7 @@ class ModuleMetadataComponentTest {
     private fun umbrella(): ModuleMetadata = ModuleMetadata.parse(
         file(
             "module.json",
-            """
+            /*language=JSON*/ """
             {
               "formatVersion": "1.1",
               "component": { "group": "com.example", "module": "umbrella", "version": "1.0.0" },
@@ -137,7 +148,7 @@ class ModuleMetadataComponentTest {
     @Test
     fun `the JVM version fails for an unknown variant, a variant without the attribute and a text value`() {
         val text = ModuleMetadata.parse(
-            file("text.json", """{ "variants": [ { "name": "apiElements", "attributes": { "org.gradle.jvm.version": "21" } } ] }"""),
+            file("text.json", /*language=JSON*/ """{ "variants": [ { "name": "apiElements", "attributes": { "org.gradle.jvm.version": "21" } } ] }"""),
         ).getOrThrow()
 
         assertIs<NoSuchElementException>(umbrella().jvmVersion("missingElements").exceptionOrNull())
@@ -147,7 +158,7 @@ class ModuleMetadataComponentTest {
 
     @Test
     fun `a file with an empty variants list has no variant`() {
-        val metadata = ModuleMetadata.parse(file("empty.json", """{ "variants": [] }""")).getOrThrow()
+        val metadata = ModuleMetadata.parse(file("empty.json", /*language=JSON*/ """{ "variants": [] }""")).getOrThrow()
 
         assertTrue(metadata.variants.isEmpty())
         assertTrue(metadata.variantAttributes.isEmpty())
@@ -158,7 +169,7 @@ class ModuleMetadataComponentTest {
         assertTrue(ModuleMetadata.parse(File(dir, "missing.json").toPath()).isFailure)
         assertTrue(ModuleMetadata.parse(file("plain.json", "plain text")).isFailure)
         assertTrue(ModuleMetadata.parse(file("array.json", "[]")).isFailure)
-        assertTrue(ModuleMetadata.parse(file("no-variants.json", """{ "formatVersion": "1.1" }""")).isFailure)
-        assertTrue(ModuleMetadata.parse(file("variants-not-a-list.json", """{ "variants": "none" }""")).isFailure)
+        assertTrue(ModuleMetadata.parse(file("no-variants.json", /*language=JSON*/ """{ "formatVersion": "1.1" }""")).isFailure)
+        assertTrue(ModuleMetadata.parse(file("variants-not-a-list.json", /*language=JSON*/ """{ "variants": "none" }""")).isFailure)
     }
 }

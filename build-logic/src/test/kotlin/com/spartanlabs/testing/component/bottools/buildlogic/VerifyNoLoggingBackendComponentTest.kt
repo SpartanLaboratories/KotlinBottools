@@ -1,18 +1,32 @@
 package com.spartanlabs.testing.component.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import VerifyNoLoggingBackend
+//endregion
+
+//region 2. Intended Function
+import org.gradle.api.GradleException
+import org.gradle.api.Project
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.gradle.api.GradleException
-import org.gradle.api.Project
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
+//endregion
 
 /**
  * Component tests - [VerifyNoLoggingBackend.verify] in isolation, on a [ProjectBuilder] project with

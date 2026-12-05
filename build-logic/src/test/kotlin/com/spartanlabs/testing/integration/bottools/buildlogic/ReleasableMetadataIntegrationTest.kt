@@ -1,9 +1,20 @@
 package com.spartanlabs.testing.integration.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.ModuleMetadata
 import com.spartanlabs.testing.support.bottools.buildlogic.NestedBuild
 import com.spartanlabs.testing.support.bottools.buildlogic.ProjectWorkspace
 import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.nio.file.Files
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
@@ -14,7 +25,7 @@ import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
-import java.nio.file.Files
+//endregion
 
 /**
  * Integration tests - TestKit checks of the umbrella's strict pins and of `verifyReleasableMetadata`,
@@ -39,6 +50,7 @@ import java.nio.file.Files
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class ReleasableMetadataIntegrationTest {
 
+    //region setup
     private val workspaces = mutableListOf<ProjectWorkspace>()
 
     private lateinit var pinned: ProjectWorkspace
@@ -83,7 +95,9 @@ class ReleasableMetadataIntegrationTest {
     fun closeWorkspaces() {
         workspaces.forEach { it.close() }
     }
+    //endregion
 
+    //region cases
     @Test
     fun `the umbrella's metadata carries each pin as strictly in the constraints of both library variants`() {
         assertEquals(TaskOutcome.SUCCESS, pinnedRun.task(":$UMBRELLA:generateMetadataFileForMavenPublication")?.outcome, pinnedRun.output)
@@ -154,7 +168,9 @@ class ReleasableMetadataIntegrationTest {
         assertEquals(TaskOutcome.FAILED, tagRun.task(":$UMBRELLA:$TASK")?.outcome, tagRun.output)
         assertTrue("the release tag v9.9.9 is not the published version $PIN" in tagRun.output, tagRun.output)
     }
+    //endregion
 
+    //region fixtures
     private companion object {
         const val TASK: String = "verifyReleasableMetadata"
 
@@ -218,4 +234,5 @@ class ReleasableMetadataIntegrationTest {
             }
             """.trimIndent() + "\n"
     }
+    //endregion
 }

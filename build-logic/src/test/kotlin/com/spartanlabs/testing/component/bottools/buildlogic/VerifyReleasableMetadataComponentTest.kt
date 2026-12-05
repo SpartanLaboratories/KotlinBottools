@@ -1,21 +1,35 @@
 package com.spartanlabs.testing.component.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import BotToolsBuild
 import VerifyReleasableMetadata
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
+//endregion
+
+//region 2. Intended Function
 import org.gradle.api.GradleException
 import org.gradle.api.InvalidUserDataException
 import org.gradle.api.Project
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.TaskProvider
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
+//endregion
 
 /**
  * Component tests - [VerifyReleasableMetadata.verify] in isolation, on a [ProjectBuilder] project
@@ -44,11 +58,11 @@ class VerifyReleasableMetadataComponentTest {
     private fun entry(coordinates: String, requires: String? = null, strictly: String? = null): String {
         val (entryGroup, entryModule) = coordinates.split(':')
         val version = listOfNotNull(requires?.let { """"requires": "$it"""" }, strictly?.let { """"strictly": "$it"""" }).joinToString(", ")
-        return """{"group": "$entryGroup", "module": "$entryModule", "version": {$version}}"""
+        return /*language=JSON*/ """{"group": "$entryGroup", "module": "$entryModule", "version": {$version}}"""
     }
 
     private fun variant(name: String, usage: String, category: String = "library", dependencies: List<String> = emptyList()): String =
-        """{"name": "$name", "attributes": {"org.gradle.usage": "$usage", "org.gradle.category": "$category"}, """ +
+        /*language=JSON*/ """{"name": "$name", "attributes": {"org.gradle.usage": "$usage", "org.gradle.category": "$category"}, """ +
             """"dependencies": [${dependencies.joinToString(", ")}], "dependencyConstraints": []}"""
 
     // The two library variants of a JVM module, with the same dependencies in both.
@@ -59,7 +73,7 @@ class VerifyReleasableMetadataComponentTest {
         File(dir, "$publication/module.json").also { file ->
             file.parentFile.mkdirs()
             file.writeText(
-                """{"formatVersion": "1.1", "component": {"group": "$group", "module": "bottools", "version": "$componentVersion"}, """ +
+                /*language=JSON*/ """{"formatVersion": "1.1", "component": {"group": "$group", "module": "bottools", "version": "$componentVersion"}, """ +
                     """"variants": [${variants.joinToString(", ")}]}""",
             )
         }

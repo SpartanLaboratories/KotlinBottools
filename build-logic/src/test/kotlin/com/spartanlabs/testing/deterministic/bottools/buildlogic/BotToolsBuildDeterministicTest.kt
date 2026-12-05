@@ -1,10 +1,17 @@
 package com.spartanlabs.testing.deterministic.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import BotToolsBuild
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
+//endregion
 
 /**
  * Deterministic tests - pure input-to-output checks over [BotToolsBuild]: the mapping from a Java
@@ -30,13 +37,10 @@ class BotToolsBuildDeterministicTest {
 
     @Test
     fun `the test set ids are the seven sets in order with no duplicates`() {
-        // Assert that the test-internal set list has no duplicates
         assertEquals(testSetIds.size, testSetIds.toSet().size)
 
-        // Get the real test set ids
         val ids = BotToolsBuild.TEST_SETS.map { it.id }
-        /* Make sure they match the expected list,
-        which also dupe-checks since the expected list was already dupe-checked */
+        // The expected list has no duplicates, so equality with it also rules them out.
         assertEquals(testSetIds, ids)
     }
 

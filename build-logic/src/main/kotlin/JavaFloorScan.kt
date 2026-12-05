@@ -1,8 +1,14 @@
+//region 2. Intended Function
 import groovy.json.JsonSlurper
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.InputStream
 import java.util.zip.ZipFile
+//endregion
 
 /**
  * What one scan looked at and what it found. Immutable: a scan is a value, and [plus] returns a

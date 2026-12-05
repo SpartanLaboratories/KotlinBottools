@@ -1,21 +1,33 @@
 package com.spartanlabs.testing.e2e.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.BuildLogicSource
 import com.spartanlabs.testing.support.bottools.buildlogic.NestedBuild
 import com.spartanlabs.testing.support.bottools.buildlogic.ProjectWorkspace
 import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.nio.file.Files
+// 3.2 Kotlin
+// 3.2.1 Standard library
+import kotlin.streams.asSequence
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import org.gradle.testkit.runner.BuildResult
-import org.gradle.testkit.runner.TaskOutcome
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
 import org.w3c.dom.Element
-import java.nio.file.Files
-import javax.xml.parsers.DocumentBuilderFactory
-import kotlin.streams.asSequence
+//endregion
 
 /**
  * End-to-end tests - a generated multi-module library, built like the repository with the convention
@@ -36,6 +48,7 @@ import kotlin.streams.asSequence
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class PublishToMavenLocalEndToEndTest {
 
+    //region setup
     private lateinit var workspace: ProjectWorkspace
     private lateinit var publishRun: BuildResult
     private lateinit var repositoriesRun: BuildResult
@@ -58,7 +71,9 @@ class PublishToMavenLocalEndToEndTest {
     fun closeWorkspace() {
         workspace.close()
     }
+    //endregion
 
+    //region cases
     // The names of the files in the scratch Maven Local's folder of module at the shared version.
     private fun publishedFiles(module: String): List<String> {
         val folder = workspace.resolve("$SCRATCH_MAVEN_LOCAL/io/github/spartanlaboratories/$module/$VERSION")
@@ -125,7 +140,9 @@ class PublishToMavenLocalEndToEndTest {
         assertEquals((MODULES + UMBRELLA).size, listed.size, repositoriesRun.output)
         listed.forEach { line -> assertTrue("MavenLocal" !in line, line) }
     }
+    //endregion
 
+    //region fixtures
     private companion object {
         const val LIBRARY: String = "library"
         const val UMBRELLA: String = "umbrella"
@@ -218,4 +235,5 @@ class PublishToMavenLocalEndToEndTest {
             }
             """.trimIndent() + "\n"
     }
+    //endregion
 }

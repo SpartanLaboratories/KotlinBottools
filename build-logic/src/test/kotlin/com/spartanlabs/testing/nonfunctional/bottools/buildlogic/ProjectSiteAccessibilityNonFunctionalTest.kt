@@ -1,13 +1,26 @@
 package com.spartanlabs.testing.nonfunctional.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.ModuleSource
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.nio.file.Files
+import java.nio.file.Path
+// 3.2 Kotlin
+// 3.2.1 Standard library
+import kotlin.streams.asSequence
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
-import java.nio.file.Files
-import java.nio.file.Path
-import kotlin.streams.asSequence
+//endregion
 
 /**
  * Non-functional tests - the accessibility and link integrity of the project site's two hand-written
@@ -61,9 +74,9 @@ class ProjectSiteAccessibilityNonFunctionalTest {
 
     // The value of each `name="…"` attribute in [text].
     private fun attributeValues(text: String, name: String): List<String> =
-        Regex("""\b$name="([^"]*)"""").findAll(text).map { it.groupValues[1] }.toList()
+        Regex(/*language=RegExp*/ """\b$name="([^"]*)"""").findAll(text).map { it.groupValues[1] }.toList()
 
-    private fun isExternal(target: String): Boolean = Regex("""^([a-zA-Z][a-zA-Z0-9+.-]*:|//)""").containsMatchIn(target)
+    private fun isExternal(target: String): Boolean = Regex(/*language=RegExp*/ """^([a-zA-Z][a-zA-Z0-9+.-]*:|//)""").containsMatchIn(target)
 
     // A target as a path under website/: the query and fragment dropped, the 404 page's site-root prefix
     // removed, and a folder link pointed at its index.html. `null` for a root-absolute path outside the site.
@@ -80,16 +93,16 @@ class ProjectSiteAccessibilityNonFunctionalTest {
     @Test
     fun `each page declares its language and has exactly one main element`() {
         pages.forEach { (name, text) ->
-            val lang = Regex("""<html\b[^>]*\blang="([^"]*)"""").find(text)?.groupValues?.get(1)
+            val lang = Regex(/*language=RegExp*/ """<html\b[^>]*\blang="([^"]*)"""").find(text)?.groupValues?.get(1)
             assertTrue(!lang.isNullOrBlank(), "$name: <html> has no lang value")
-            assertEquals(1, Regex("""<main\b""").findAll(text).count(), "$name: not exactly one <main>")
+            assertEquals(1, Regex(/*language=RegExp*/ """<main\b""").findAll(text).count(), "$name: not exactly one <main>")
         }
     }
 
     @Test
     fun `each page has at least one heading`() {
         pages.forEach { (name, text) ->
-            assertTrue(Regex("""<h[1-6]\b""").containsMatchIn(text), "$name: no heading")
+            assertTrue(Regex(/*language=RegExp*/ """<h[1-6]\b""").containsMatchIn(text), "$name: no heading")
         }
     }
 
@@ -97,7 +110,7 @@ class ProjectSiteAccessibilityNonFunctionalTest {
     fun `every id an aria-controls names is on the same page`() {
         pages.forEach { (name, text) ->
             val ids = attributeValues(text, "id").toSet()
-            attributeValues(text, "aria-controls").flatMap { it.trim().split(Regex("""\s+""")) }.filter { it.isNotEmpty() }.forEach { id ->
+            attributeValues(text, "aria-controls").flatMap { it.trim().split(Regex(/*language=RegExp*/ """\s+""")) }.filter { it.isNotEmpty() }.forEach { id ->
                 assertTrue(id in ids, "$name: aria-controls names $id, which no element has")
             }
         }
@@ -106,8 +119,8 @@ class ProjectSiteAccessibilityNonFunctionalTest {
     @Test
     fun `every image has an alt attribute`() {
         pages.forEach { (name, text) ->
-            Regex("""<img\b[^>]*>""").findAll(text).forEach { image ->
-                assertTrue(Regex("""\balt="""").containsMatchIn(image.value), "$name: an image has no alt: ${image.value}")
+            Regex(/*language=RegExp*/ """<img\b[^>]*>""").findAll(text).forEach { image ->
+                assertTrue(Regex(/*language=RegExp*/ """\balt="""").containsMatchIn(image.value), "$name: an image has no alt: ${image.value}")
             }
         }
     }
@@ -115,10 +128,10 @@ class ProjectSiteAccessibilityNonFunctionalTest {
     @Test
     fun `every button has an accessible name`() {
         pages.forEach { (name, text) ->
-            Regex("""(?s)<button\b([^>]*)>(.*?)</button>""").findAll(text).forEach { button ->
+            Regex(/*language=RegExp*/ """(?s)<button\b([^>]*)>(.*?)</button>""").findAll(text).forEach { button ->
                 val attributes = button.groupValues[1]
                 val label = (attributeValues(attributes, "aria-label") + attributeValues(attributes, "aria-labelledby")).any { it.isNotBlank() }
-                val content = button.groupValues[2].replace(Regex("""<[^>]*>"""), "").isNotBlank()
+                val content = button.groupValues[2].replace(Regex(/*language=RegExp*/ """<[^>]*>"""), "").isNotBlank()
                 assertTrue(label || content, "$name: a button has no accessible name: <button$attributes>")
             }
         }

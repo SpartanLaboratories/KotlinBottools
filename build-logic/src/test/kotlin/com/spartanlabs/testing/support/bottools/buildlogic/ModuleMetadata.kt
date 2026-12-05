@@ -1,7 +1,14 @@
 package com.spartanlabs.testing.support.bottools.buildlogic
 
-import groovy.json.JsonSlurper
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.nio.file.Path
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import groovy.json.JsonSlurper
+//endregion
 
 /**
  * The variants of a Gradle Module Metadata file (`module.json` or a published `.module`): each variant's

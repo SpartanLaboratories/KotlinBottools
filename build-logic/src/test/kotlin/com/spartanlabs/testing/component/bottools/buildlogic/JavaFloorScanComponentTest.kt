@@ -1,14 +1,25 @@
 package com.spartanlabs.testing.component.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import FloorScan
 import JavaFloorScan
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
+//endregion
 
 /**
  * Component tests - [JavaFloorScan] in isolation, on jars, class directories and metadata files that
@@ -41,11 +52,11 @@ class JavaFloorScanComponentTest {
     private fun metadata(publication: String, variants: String): File =
         File(dir, "$publication/module.json").also { file ->
             file.parentFile.mkdirs()
-            file.writeText("""{"formatVersion": "1.1", "variants": [$variants]}""")
+            file.writeText(/*language=JSON*/ """{"formatVersion": "1.1", "variants": [$variants]}""")
         }
 
     private fun variant(name: String, usage: String, category: String, jvmVersion: Int?): String =
-        """{"name": "$name", "attributes": {"org.gradle.usage": "$usage", "org.gradle.category": "$category"""" +
+        /*language=JSON*/ """{"name": "$name", "attributes": {"org.gradle.usage": "$usage", "org.gradle.category": "$category"""" +
             (jvmVersion?.let { """, "org.gradle.jvm.version": $it""" } ?: "") + "}}"
 
     //region class files
@@ -175,7 +186,7 @@ class JavaFloorScanComponentTest {
 
     @Test
     fun `metadata without a variants list is a failure`() {
-        val file = File(dir, "module.json").apply { writeText("""{"formatVersion": "1.1"}""") }
+        val file = File(dir, "module.json").apply { writeText(/*language=JSON*/ """{"formatVersion": "1.1"}""") }
 
         assertTrue(JavaFloorScan.moduleMetadata(file, 21).isFailure)
     }
@@ -199,7 +210,7 @@ class JavaFloorScanComponentTest {
         // A value that is not a number is read as absent, so a string "21" "declares ... nothing".
         val file = metadata(
             "maven",
-            """{"name": "apiElements", "attributes": {"org.gradle.usage": "java-api", "org.gradle.category": "library", "org.gradle.jvm.version": "21"}}""",
+            /*language=JSON*/ """{"name": "apiElements", "attributes": {"org.gradle.usage": "java-api", "org.gradle.category": "library", "org.gradle.jvm.version": "21"}}""",
         )
 
         assertEquals(

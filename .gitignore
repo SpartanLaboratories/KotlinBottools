@@ -1,5 +1,5 @@
 # The names below that start with "/" (/key.txt ... /logs/) match at the repository root only. The leading
-# "/" is deliberate: source packages of the same name, such as bottools/services under legacy/, stay tracked.
+# "/" keeps source packages of the same name, such as bottools/services under legacy/, tracked.
 
 # credentials and local configuration
 /key.txt

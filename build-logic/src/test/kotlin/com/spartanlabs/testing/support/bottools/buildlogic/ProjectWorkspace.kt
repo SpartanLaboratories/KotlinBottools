@@ -1,9 +1,16 @@
 package com.spartanlabs.testing.support.bottools.buildlogic
 
-import org.slf4j.Logger
-import org.slf4j.LoggerFactory
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.nio.file.Files
 import java.nio.file.Path
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.1 Logging
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
+//endregion
 
 /**
  * A harness-owned directory that holds one generated project for a TestKit check.

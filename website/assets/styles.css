@@ -1,4 +1,4 @@
-/* WebTools - project site
+/* BotTools - project site
    Single stylesheet, no build step. Tokens live on :root and are redefined for the
    light theme; every theme colour goes through one of them. The code-card chrome, white
    text on brand surfaces and a few fixed shades (shadows, hover overlays, one gradient stop) are literal values.

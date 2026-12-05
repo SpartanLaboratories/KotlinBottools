@@ -1,22 +1,33 @@
 package com.spartanlabs.testing.gating.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import BotToolsBuild
 import com.spartanlabs.testing.support.bottools.buildlogic.BuildLogicSource
 import com.spartanlabs.testing.support.bottools.buildlogic.ModuleSource
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.nio.file.Files
+import java.nio.file.Path
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
-import java.nio.file.Files
-import java.nio.file.Path
+//endregion
 
 /**
  * Gating tests - the repository's scripts that must agree with each other and with build-logic do: the
  * plugin versions the root settings request equal build-logic's marker dependencies, so the four lines that
  * name the Kotlin version agree; the modules the settings include, the root aggregates and the folders hold
  * are `BotToolsBuild.FEATURE_MODULES` and the umbrella; every module applies the published-library plugin;
- * the version catalog holds the planned library versions; the experimental marker the build names exists;
+ * the version catalog pins the library versions written out here; the experimental marker the build names exists;
  * and the detekt configuration switches the swallowed-cancellation rule on.
  *
  * It reads the files themselves, with comments taken out, and starts no build.
@@ -35,11 +46,11 @@ class RootScriptsAgreementGatingTest {
 
     // The version the root settings request for the plugin id.
     private fun rootVersion(id: String): String? =
-        Regex("""(?m)^\s*id\("${Regex.escape(id)}"\) version "([^"]+)"""").find(settings)?.groupValues?.get(1)
+        Regex(/*language=RegExp*/ """(?m)^\s*id\("${Regex.escape(id)}"\) version "([^"]+)"""").find(settings)?.groupValues?.get(1)
 
     // The version of the plugin's marker dependency in build-logic's build script.
     private fun markerVersion(id: String): String? =
-        Regex("""(?m)^\s*implementation\("${Regex.escape(id)}:${Regex.escape(id)}\.gradle\.plugin:([^"]+)"\)""")
+        Regex(/*language=RegExp*/ """(?m)^\s*implementation\("${Regex.escape(id)}:${Regex.escape(id)}\.gradle\.plugin:([^"]+)"\)""")
             .find(buildLogicScript)?.groupValues?.get(1)
 
     @Test
@@ -58,8 +69,8 @@ class RootScriptsAgreementGatingTest {
 
     @Test
     fun `the settings include the feature modules and the umbrella`() {
-        val included = Regex("""(?m)(?:^|;)\s*include\(([^)]*)\)""").findAll(settings)
-            .flatMap { statement -> Regex("""":?([\w-]+)"""").findAll(statement.groupValues[1]).map { it.groupValues[1] } }
+        val included = Regex(/*language=RegExp*/ """(?m)(?:^|;)\s*include\(([^)]*)\)""").findAll(settings)
+            .flatMap { statement -> Regex(/*language=RegExp*/ """":?([\w-]+)"""").findAll(statement.groupValues[1]).map { it.groupValues[1] } }
             .toList()
 
         assertEquals(modules, included)
@@ -68,12 +79,12 @@ class RootScriptsAgreementGatingTest {
 
     @Test
     fun `the root aggregates the feature modules`() {
-        val literal = assertNotNull(Regex("""(?m)^val featureModules = listOf\(([^)]*)\)""").find(rootScript), "no featureModules list")
-        val listed = Regex(""""([\w-]+)"""").findAll(literal.groupValues[1]).map { it.groupValues[1] }.toList()
+        val literal = assertNotNull(Regex(/*language=RegExp*/ """(?m)^val featureModules = listOf\(([^)]*)\)""").find(rootScript), "no featureModules list")
+        val listed = Regex(/*language=RegExp*/ """"([\w-]+)"""").findAll(literal.groupValues[1]).map { it.groupValues[1] }.toList()
 
         assertEquals(BotToolsBuild.FEATURE_MODULES, listed)
         assertTrue(
-            Regex("""featureModules\.forEach\s*\{\s*dokka\(project\(":\${'$'}it"\)\)\s*\}""").containsMatchIn(rootScript),
+            Regex(/*language=RegExp*/ """featureModules\.forEach\s*\{\s*dokka\(project\(":\${'$'}it"\)\)\s*\}""").containsMatchIn(rootScript),
             "the root does not aggregate featureModules with dokka(project(...))",
         )
     }
@@ -84,7 +95,7 @@ class RootScriptsAgreementGatingTest {
             val buildFile = rootDir.resolve("$module/build.gradle.kts")
             assertTrue(Files.isRegularFile(buildFile), "no $module/build.gradle.kts")
             assertTrue(
-                Regex("""(?m)^\s*(?:plugins\s*\{\s*)?id\("bottools\.published-library"\)""")
+                Regex(/*language=RegExp*/ """(?m)^\s*(?:plugins\s*\{\s*)?id\("bottools\.published-library"\)""")
                     .containsMatchIn(uncommented(Files.readString(buildFile))),
                 "$module does not apply bottools.published-library",
             )
@@ -95,7 +106,7 @@ class RootScriptsAgreementGatingTest {
     fun `the version catalog holds the planned library versions`() {
         val catalog = ModuleSource.rootFile("gradle/libs.versions.toml").getOrThrow()
         val versions = catalog.substringAfter("[versions]").substringBefore("[").lines()
-            .mapNotNull { Regex("""^\s*([\w-]+)\s*=\s*"([^"]+)"""").find(it) }
+            .mapNotNull { Regex(/*language=RegExp*/ """^\s*([\w-]+)\s*=\s*"([^"]+)"""").find(it) }
             .associate { it.groupValues[1] to it.groupValues[2] }
 
         assertEquals(PLANNED_VERSIONS, versions)
@@ -108,7 +119,7 @@ class RootScriptsAgreementGatingTest {
         val source = rootDir.resolve("bottools-core/src/main/kotlin/${packageName.replace('.', '/')}/$simpleName.kt")
 
         assertTrue(Files.isRegularFile(source), "no $source")
-        assertTrue(Regex("""(?m)^package ${Regex.escape(packageName)}$""").containsMatchIn(Files.readString(source).replace("\r", "")))
+        assertTrue(Regex(/*language=RegExp*/ """(?m)^package ${Regex.escape(packageName)}$""").containsMatchIn(Files.readString(source).replace("\r", "")))
     }
 
     @Test
@@ -116,7 +127,7 @@ class RootScriptsAgreementGatingTest {
         val config = ModuleSource.rootFile("config/detekt/detekt.yml").getOrThrow().replace("\r", "")
 
         assertTrue(
-            Regex("""(?m)^coroutines:\n\s+SuspendFunSwallowedCancellation:\n\s+active: true$""").containsMatchIn(config),
+            Regex(/*language=RegExp*/ """(?m)^coroutines:\n\s+SuspendFunSwallowedCancellation:\n\s+active: true$""").containsMatchIn(config),
             config,
         )
     }
@@ -126,7 +137,7 @@ class RootScriptsAgreementGatingTest {
         const val SERIALIZATION: String = "org.jetbrains.kotlin.plugin.serialization"
         const val DOKKA: String = "org.jetbrains.dokka"
 
-        // The library versions of the design, written out.
+        // The library versions the version catalog pins, written out.
         val PLANNED_VERSIONS: Map<String, String> = mapOf(
             "jda" to "6.7.0",
             "jda-ktx" to "0.15.0",
@@ -136,6 +147,6 @@ class RootScriptsAgreementGatingTest {
 
         // The text with every line comment taken out, so that a version or a name in a comment cannot satisfy a check.
         fun uncommented(text: String): String =
-            Regex("""(?m)^((?:[^"/\r\n]|"(?:[^"\\\r\n]|\\.)*"|/(?!/))*+)//.*$""").replace(text) { it.groupValues[1] }
+            Regex(/*language=RegExp*/ """(?m)^((?:[^"/\r\n]|"(?:[^"\\\r\n]|\\.)*"|/(?!/))*+)//.*$""").replace(text) { it.groupValues[1] }
     }
 }

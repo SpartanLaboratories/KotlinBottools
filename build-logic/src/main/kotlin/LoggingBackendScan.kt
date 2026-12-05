@@ -1,6 +1,9 @@
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
 import java.io.FileNotFoundException
 import java.util.zip.ZipFile
+//endregion
 
 /**
  * The pure checks behind the `verifyNoLoggingBackend` task: they read a jar or a class directory

@@ -1,5 +1,11 @@
+//region 2. Intended Function
 import groovy.json.JsonSlurper
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
+//endregion
 
 /**
  * What one scan of a Gradle Module Metadata file looked at and what it found. Immutable: a scan is

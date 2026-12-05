@@ -246,6 +246,11 @@ class SampleProject private constructor(val files: Map<String, String>) {
             }
             """.trimIndent() + "\n"
 
+        // The nested builds' Gradle properties: the configuration cache on; file-system watching off, so the Gradle daemon
+        // keeps no watch on a workspace's files between builds; the Kotlin compiler run inside the Gradle daemon's process,
+        // with no Kotlin daemon of its own; and the Gradle daemon's heap capped at 2 GB and its class metadata (Metaspace)
+        // at 1 GB.
+        //language=Properties
         private val GRADLE_PROPERTIES: String = """
             org.gradle.configuration-cache=true
             org.gradle.vfs.watch=false
@@ -253,6 +258,7 @@ class SampleProject private constructor(val files: Map<String, String>) {
             org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=1g
             """.trimIndent() + "\n"
 
+        //language=Properties
         private val DOKKA_V2_PROPERTIES: String = """
             org.jetbrains.dokka.experimental.gradle.pluginMode=V2Enabled
             org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true

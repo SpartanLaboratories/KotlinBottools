@@ -1,3 +1,4 @@
+//region 2. Intended Function
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.file.ConfigurableFileCollection
@@ -11,6 +12,7 @@ import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
+//endregion
 
 /**
  * Fails the build when a module's Gradle Module Metadata is not fit to publish.
@@ -60,7 +62,7 @@ abstract class VerifyReleasableMetadata : DefaultTask() {
     /**
      * Runs the checks and writes [report].
      *
-     * @throws GradleException listing the violations (at most [MAX_LISTED]) when any check fails, or
+     * @throws GradleException listing the violations (at most 20) when any check fails, or
      *   when an input file cannot be read, or when there is nothing to check.
      */
     @TaskAction

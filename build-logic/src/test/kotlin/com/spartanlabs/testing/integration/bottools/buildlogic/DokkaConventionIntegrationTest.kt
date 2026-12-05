@@ -1,9 +1,24 @@
 package com.spartanlabs.testing.integration.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.JarClasses
 import com.spartanlabs.testing.support.bottools.buildlogic.NestedBuild
 import com.spartanlabs.testing.support.bottools.buildlogic.ProjectWorkspace
 import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.nio.file.Files
+import java.nio.file.Path
+// 3.2 Kotlin
+// 3.2.1 Standard library
+import kotlin.streams.asSequence
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
@@ -13,9 +28,7 @@ import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
-import java.nio.file.Files
-import java.nio.file.Path
-import kotlin.streams.asSequence
+//endregion
 
 /**
  * Integration tests - TestKit checks of the Dokka convention in `bottools.published-library`. In a
@@ -34,6 +47,7 @@ import kotlin.streams.asSequence
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class DokkaConventionIntegrationTest {
 
+    //region setup
     private val workspaces = mutableListOf<ProjectWorkspace>()
 
     private lateinit var documented: ProjectWorkspace
@@ -77,7 +91,9 @@ class DokkaConventionIntegrationTest {
     fun closeWorkspaces() {
         workspaces.forEach { it.close() }
     }
+    //endregion
 
+    //region cases
     // The paths of the regular files under root, relative to it, with forward slashes.
     private fun filesUnder(root: Path): List<String> =
         Files.walk(root).use { paths ->
@@ -152,7 +168,9 @@ class DokkaConventionIntegrationTest {
         assertEquals(TaskOutcome.FAILED, missingLogoRun.task(":$TASK")?.outcome, missingLogoRun.output)
         assertTrue("NoSuchFileException" in missingLogoRun.output, missingLogoRun.output)
     }
+    //endregion
 
+    //region fixtures
     private companion object {
         const val TASK: String = "dokkaGeneratePublicationHtml"
 
@@ -164,6 +182,7 @@ class DokkaConventionIntegrationTest {
 
         const val SOURCE_LINK: String =
             "href=\"https://github.com/SpartanLaboratories/KotlinBottools/blob/main/sample/src/main/kotlin/sample/Greeter.kt#L"
+        //language=HTML
         const val FOOTER: String = "<div>&copy; 2026 Spartan Laboratories</div>"
 
         const val SOURCE_SET_LINE: String = "bottools-dokka-source-set="
@@ -195,4 +214,5 @@ class DokkaConventionIntegrationTest {
             public fun broken() {}
             """.trimIndent() + "\n"
     }
+    //endregion
 }

@@ -1,8 +1,19 @@
 package com.spartanlabs.testing.integration.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.NestedBuild
 import com.spartanlabs.testing.support.bottools.buildlogic.ProjectWorkspace
 import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.nio.file.Files
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -12,7 +23,7 @@ import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
-import java.nio.file.Files
+//endregion
 
 /**
  * Integration tests - TestKit checks of the umbrella's two jar guards, `VerifyUmbrellaSourcesJar` and
@@ -27,7 +38,7 @@ import java.nio.file.Files
  * - with one module's pages left out of the umbrella's javadoc jar, the javadoc guard fails, naming the
  *   module and its missing index page, and writes no report.
  *
- * The umbrella's script registers the guards here, as the repository's umbrella will; nothing in the
+ * The umbrella's script registers the guards here, as the repository's umbrella does; nothing in the
  * convention plugins registers them. Every build runs with [NestedBuild.run], so that each test fails on
  * its own assertion.
  */

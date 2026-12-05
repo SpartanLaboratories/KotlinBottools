@@ -1,8 +1,15 @@
 package com.spartanlabs.testing.component.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.NestedBuild
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import org.junit.jupiter.api.Test
+//endregion
 
 /**
  * Component tests - [NestedBuild.scrubbedEnvironment] in isolation, on environments the test

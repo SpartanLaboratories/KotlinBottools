@@ -1,18 +1,25 @@
 package com.spartanlabs.testing.support.bottools.buildlogic
 
-import org.slf4j.Logger
-import org.slf4j.LoggerFactory
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.nio.file.Files
 import java.nio.file.NoSuchFileException
 import java.nio.file.Path
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.1 Logging
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
+//endregion
 
 /**
  * Reads the repository root's own files, so that a generated build can run the real root scripts, or the
  * parts of them a test needs, rather than a copy written into the test.
  *
  * The root directory comes from the system property [ROOT_PROPERTY], which build-logic's `e2eTest`,
- * `gatingTest` and `test` set to the repository root, the parent of this build's directory. Nothing is
- * written there.
+ * `gatingTest`, `nonfunctionalTest` and `test` set to the repository root, the parent of this build's
+ * directory. Nothing is written there.
  */
 object ModuleSource {
     /** The system property naming the repository root. */

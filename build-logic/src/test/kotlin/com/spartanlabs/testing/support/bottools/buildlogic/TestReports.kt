@@ -1,10 +1,19 @@
 package com.spartanlabs.testing.support.bottools.buildlogic
 
-import org.w3c.dom.Element
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.nio.file.Files
 import java.nio.file.Path
-import javax.xml.parsers.DocumentBuilderFactory
+// 3.2 Kotlin
+// 3.2.1 Standard library
 import kotlin.streams.asSequence
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import javax.xml.parsers.DocumentBuilderFactory
+import org.w3c.dom.Element
+//endregion
 
 /**
  * Reads which test classes a nested build's test task ran, from the JUnit XML reports it wrote.

@@ -1,13 +1,24 @@
 package com.spartanlabs.testing.component.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import MetadataScan
 import ReleasableMetadataScan
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
+//endregion
 
 /**
  * Component tests - [ReleasableMetadataScan] in isolation, on Gradle Module Metadata files that the
@@ -33,7 +44,7 @@ class ReleasableMetadataScanComponentTest {
             strictly?.let { """"strictly": "$it"""" },
             prefers?.let { """"prefers": "$it"""" },
         ).joinToString(", ")
-        return """{"group": "$entryGroup", "module": "$entryModule", "version": {$version}}"""
+        return /*language=JSON*/ """{"group": "$entryGroup", "module": "$entryModule", "version": {$version}}"""
     }
 
     private fun variant(
@@ -43,7 +54,7 @@ class ReleasableMetadataScanComponentTest {
         dependencies: List<String> = emptyList(),
         constraints: List<String> = emptyList(),
     ): String =
-        """{"name": "$name", "attributes": {"org.gradle.usage": "$usage", "org.gradle.category": "$category"}, """ +
+        /*language=JSON*/ """{"name": "$name", "attributes": {"org.gradle.usage": "$usage", "org.gradle.category": "$category"}, """ +
             """"dependencies": [${dependencies.joinToString(", ")}], "dependencyConstraints": [${constraints.joinToString(", ")}]}"""
 
     private fun apiElements(dependencies: List<String> = emptyList(), constraints: List<String> = emptyList()): String =
@@ -56,7 +67,7 @@ class ReleasableMetadataScanComponentTest {
         File(dir, "maven/module.json").also { file ->
             file.parentFile.mkdirs()
             file.writeText(
-                """{"formatVersion": "1.1", "component": {"group": "$group", "module": "bottools", "version": "$componentVersion"}, """ +
+                /*language=JSON*/ """{"formatVersion": "1.1", "component": {"group": "$group", "module": "bottools", "version": "$componentVersion"}, """ +
                     """"variants": [${variants.joinToString(", ")}]}""",
             )
         }
@@ -208,7 +219,7 @@ class ReleasableMetadataScanComponentTest {
     @Test
     fun `a file that is missing, is not JSON or has no variants list is a failure`() {
         val notJson = File(dir, "not-json.json").apply { writeText("not json") }
-        val noVariants = File(dir, "no-variants.json").apply { writeText("""{"formatVersion": "1.1", "component": {"version": "1.0.0"}}""") }
+        val noVariants = File(dir, "no-variants.json").apply { writeText(/*language=JSON*/ """{"formatVersion": "1.1", "component": {"version": "1.0.0"}}""") }
 
         assertTrue(ReleasableMetadataScan.scan(File(dir, "missing.json"), "1.0.0", emptyMap()).isFailure)
         assertTrue(ReleasableMetadataScan.scan(notJson, "1.0.0", emptyMap()).isFailure)

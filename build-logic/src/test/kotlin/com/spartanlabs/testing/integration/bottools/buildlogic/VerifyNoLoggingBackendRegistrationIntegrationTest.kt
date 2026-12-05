@@ -1,22 +1,36 @@
 package com.spartanlabs.testing.integration.bottools.buildlogic
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import BotToolsBuild
 import LoggingBackendScan
 import VerifyNoLoggingBackend
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertTrue
+//endregion
+
+//region 2. Intended Function
 import org.gradle.api.GradleException
 import org.gradle.api.InvalidUserDataException
 import org.gradle.api.Project
 import org.gradle.api.artifacts.Configuration
 import org.gradle.api.tasks.TaskProvider
-import org.gradle.testfixtures.ProjectBuilder
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.io.TempDir
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
+import org.gradle.testfixtures.ProjectBuilder
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
+//endregion
 
 /**
  * Integration tests - [BotToolsBuild.registerVerifyNoLoggingBackend] on a [ProjectBuilder] project,
@@ -62,7 +76,7 @@ class VerifyNoLoggingBackendRegistrationIntegrationTest {
     private fun published(group: String, module: String, version: String, vararg entryNames: String): File {
         val folder = "repo/${group.replace('.', '/')}/$module/$version"
         File(dir, "$folder/$module-$version.pom").apply { parentFile.mkdirs() }.writeText(
-            """<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>""" +
+            /*language=XML*/ """<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>""" +
                 "<groupId>$group</groupId><artifactId>$module</artifactId><version>$version</version></project>",
         )
         return jar("$folder/$module-$version.jar", *entryNames)

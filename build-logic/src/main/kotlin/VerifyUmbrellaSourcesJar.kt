@@ -1,3 +1,4 @@
+//region 2. Intended Function
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.file.ConfigurableFileCollection
@@ -12,6 +13,7 @@ import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
+//endregion
 
 /**
  * Fails the build when the umbrella module's sources jar does not hold the sources of the modules
@@ -57,7 +59,7 @@ abstract class VerifyUmbrellaSourcesJar : DefaultTask() {
     /**
      * Runs the check and writes [report].
      *
-     * @throws GradleException listing the violations (at most [MAX_LISTED]) when the jar does not
+     * @throws GradleException listing the violations (at most 20) when the jar does not
      *   hold the modules' sources, or when [archive] cannot be read.
      */
     @TaskAction

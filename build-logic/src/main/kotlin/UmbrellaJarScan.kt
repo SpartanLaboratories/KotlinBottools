@@ -1,6 +1,9 @@
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
 import java.io.FileNotFoundException
 import java.util.zip.ZipFile
+//endregion
 
 /**
  * What a check of one of the umbrella's jars found. Immutable.
