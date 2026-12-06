@@ -36,9 +36,9 @@ window.dashboardLive&&window.dashboardLive("plan",
   ],
   "wip": {
     "step": "document",
-    "since": "2026-12-05T14:34:33Z",
-    "updated": "2026-12-05T15:57:01Z",
-    "detail": "Document: 7 of 7 tasks done; every task done.",
+    "since": "2026-12-05T16:52:56Z",
+    "updated": "2026-12-06T05:06:07Z",
+    "detail": "Your answer: granted at the team's console, as the job KotlinBottools #3 landing settings. The GitHub Pages source is set first, then the pull request is opened and merged once its four checks pass, then the merge methods, the ruleset on main and the two issue-body edits.",
     "steps": [
       "sizing",
       "interview",
@@ -702,7 +702,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       {
         "id": "S15",
         "name": "The landing",
-        "state": "current",
+        "state": "done",
         "rows": [
           "workflows",
           "project-site"
@@ -736,12 +736,15 @@ window.dashboardLive&&window.dashboardLive("plan",
           }
         ],
         "ref": "plan.md#s15--the-landing",
-        "started": "2026-12-05T12:06:37Z"
+        "started": "2026-12-05T12:06:37Z",
+        "finished": "2026-12-06T04:54:39Z",
+        "report": "The GitHub Pages source is GitHub Actions. Pull request 61 merged into main as 24d579d once its four checks had passed on it, after one test was made independent of the order of two failing detekt tasks on the hosted runner; it closed #3, #29, #33 and #57, and #1 stays open. On main's head the four checks and the GitHub Pages build and deployment succeeded; the site and its API reference answer 200, a missing page 404; the deployed artifact holds .nojekyll, api/index.html and the brand logo, and not the site's README; and the secret scan's log reads six step headers and sixty-two lines, none of another shape, on the pull request and on main. The settings after the landing are next.",
+        "result": "passed"
       },
       {
         "id": "S16",
         "name": "Settings after the landing",
-        "state": "todo",
+        "state": "done",
         "rows": [
           "workflows"
         ],
@@ -769,7 +772,10 @@ window.dashboardLive&&window.dashboardLive("plan",
             "name": "Read every setting back"
           }
         ],
-        "ref": "plan.md#s16--settings-after-the-landing"
+        "ref": "plan.md#s16--settings-after-the-landing",
+        "started": "2026-12-06T04:54:39Z",
+        "finished": "2026-12-06T05:06:07Z",
+        "report": "The repository now allows merge commits only (read back false, false, true). The ruleset main, active on the default branch, holds deletion, non-fast-forward, pull request with merge commits only, and the four required checks, strict, each from GitHub Actions, with no bypass actor. The body of #3 now names the issue's folder, Kotlin 2.5, jda-ktx 0.15.0 and kotlinx-serialization 1.13.0, and the body of #1 Kotlin 2.5 at language and API version 2.5; each read back holds every new string once and no old one, and nothing else changed. #1 stays open."
       }
     ],
     "remediation": {
@@ -828,9 +834,9 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-05T15:57:01Z",
-      "note": "7 of 7 tasks done"
+      "name": "implementation-stage",
+      "at": "2026-12-06T05:06:07Z",
+      "note": "S16 reported done"
     },
     "history": {
       "sizing": [
@@ -53888,6 +53894,90 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-05T14:34:33Z",
+          "ended": "2026-12-05T15:59:03Z",
+          "endedBy": "halted",
+          "to": "document",
+          "event": {
+            "name": "document",
+            "at": "2026-12-05T15:57:01Z",
+            "note": "7 of 7 tasks done"
+          },
+          "detail": "Document: 7 of 7 tasks done; every task done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-05T14:34:33Z",
+                "finished": "2026-12-05T14:43:28Z",
+                "report": "The branch is up to date with main at 68ee5a5, with no version moved. The documentation check found the KDoc contracts thorough and accurate, and eighteen things to correct: the imports are not yet grouped as the organisation's commenting rule asks; a few comments and two KDoc blocks are stale or give reasons for a design rather than the contract; copied headers still name WebTools; some test comments point at the plan rather than stating the fact; and the root build keeps only one of the two Kotlin plugins on its classpath for the API reference. They are applied now, with no behaviour, API or test changed."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-05T14:43:28Z",
+                "finished": "2026-12-05T15:19:26Z",
+                "report": "The inline documentation now meets the organisation's documentation levels and its import rule: the imports of every changed Kotlin file are grouped, stale and plan-citing comments are corrected, copied headers name BotTools, and the root build keeps both Kotlin plugins on its classpath for the API reference. A second reading found the API reference and the imports compliant, and its last small corrections are made. With comments, regions and imports set aside, the code is unchanged but for that one plugin line; every build-logic test and the root build pass. The API reference builds from scratch with no warning. The plan's as-built record and consequences are now being brought to their final state."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-05T15:19:26Z",
+                "report": "The inline documentation now meets the organisation's documentation levels and its import rule: the imports of every changed Kotlin file are grouped, stale and plan-citing comments are corrected, copied headers name BotTools, and the root build keeps both Kotlin plugins on its classpath for the API reference. A second reading found the API reference and the imports compliant, and its last small corrections are made. With comments, regions and imports set aside, the code is unchanged but for that one plugin line; every build-logic test and the root build pass. The API reference builds from scratch with no warning. The plan's as-built record and consequences are now being brought to their final state."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-05T15:19:26Z",
+                "finished": "2026-12-05T15:43:12Z",
+                "report": "The as-built record now holds what was built, the acceptance of the plan's eighteen requirements, the measurements and twenty-three deviations in one section, each citing the plan section it departs from; consequences.md holds the outcome of every assumption, none of which failed, the follow-ups still open and the known gaps. The parent consequences links this unit, and the earlier hygiene, residual-report and publication units' consequences carry dated notes closing the follow-ups this change completes. The README and the changelog are next."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-05T15:43:12Z",
+                "finished": "2026-12-05T15:45:07Z",
+                "report": "The README already describes what landed and needs no change. The changelog's Added entry now also names the umbrella's checked sources and javadoc jars, every module's POM metadata, the aggregated API reference and its check, the CI workflow's Maven Local publication and artifact check, the project site's accessibility and link checks, and that the Java floor check and the umbrella's jar checks take only a module's Kotlin files as source. The state boards are built next."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-05T15:45:07Z",
+                "finished": "2026-12-05T15:53:45Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-05T15:53:45Z",
+                "finished": "2026-12-05T15:57:01Z"
+              }
+            ]
+          },
+          "held": true,
+          "asked": [
+            {
+              "text": "Grant, for the build skeleton's landing in this repository, the repository settings (the GitHub Pages source, the merge methods, the ruleset on main) and the edits of the bodies of #3 and #1, at the team's console, and say the grant's job name?",
+              "options": [
+                "Granted",
+                "Not now"
+              ],
+              "answer": null,
+              "asked": "2026-12-05T15:59:03Z",
+              "answered": "2026-12-05T16:52:56Z"
+            }
+          ]
+        }
       ]
     },
     "next": null,
@@ -55082,6 +55172,17 @@ window.dashboardLive&&window.dashboardLive("plan",
         "answer": null,
         "asked": "2026-12-05T12:37:08Z",
         "answered": "2026-12-05T12:39:39Z"
+      },
+      {
+        "step": "document",
+        "text": "Grant, for the build skeleton's landing in this repository, the repository settings (the GitHub Pages source, the merge methods, the ruleset on main) and the edits of the bodies of #3 and #1, at the team's console, and say the grant's job name?",
+        "options": [
+          "Granted",
+          "Not now"
+        ],
+        "answer": null,
+        "asked": "2026-12-05T15:59:03Z",
+        "answered": "2026-12-05T16:52:56Z"
       }
     ],
     "waits": [
@@ -55623,6 +55724,12 @@ window.dashboardLive&&window.dashboardLive("plan",
         "step": "remediation",
         "since": "2026-12-05T12:37:08Z",
         "ended": "2026-12-05T12:39:39Z",
+        "by": "halted"
+      },
+      {
+        "step": "document",
+        "since": "2026-12-05T15:59:03Z",
+        "ended": "2026-12-05T16:52:56Z",
         "by": "halted"
       }
     ],
@@ -56579,6 +56686,26 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-05",
       "column": "built",
       "label": "Document: every task done"
+    },
+    {
+      "date": "2026-12-05",
+      "column": "built",
+      "label": "Halted at the Document step: waiting on you (Your grant at the team's console for the landing's repository settings and the two issue-body edits; the GitHub Pages source must be set before the merge)"
+    },
+    {
+      "date": "2026-12-05",
+      "column": "built",
+      "label": "Resumed at the Document step"
+    },
+    {
+      "date": "2026-12-06",
+      "column": "built",
+      "label": "S15 done; S16 current: Settings after the landing"
+    },
+    {
+      "date": "2026-12-06",
+      "column": "built",
+      "label": "Implementation done (16 stages)"
     }
   ],
   "rows": [
