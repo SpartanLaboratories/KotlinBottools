@@ -1,8 +1,8 @@
 {
   "slug": "kotlinbottools",
   "version": null,
-  "asIs": {"ref": "feat/issue-3-build-skeleton", "sha": "68ee5a5", "date": "2026-12-05T14:35:34Z"},
-  "lastAmended": {"issue": 3, "title": "Phase 1 — Build skeleton: multi-module build, conventions, CI and repository scaffolding", "sha": "68ee5a5"},
+  "asIs": {"ref": "docs/issue-4-core-foundation-plan", "sha": "23d2ab4", "date": "2026-12-06T18:10:58Z"},
+  "lastAmended": {"issue": 4, "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration", "sha": "23d2ab4"},
   "written": {"sha": "68ee5a5"},
-  "consumers": {"computed": {"sha": "68ee5a5", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-05T15:46:50Z", "scanned": {"read": 7, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []}
+  "consumers": {"computed": {"sha": "23d2ab4", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-06T20:04:05Z", "scanned": {"read": 7, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": [{"slug": "failure-and-result", "org": 0, "repos": [], "inside": 1, "outside": 0}, {"slug": "ids-and-names", "org": 0, "repos": [], "inside": 3, "outside": 0}, {"slug": "text-codecs", "org": 0, "repos": [], "inside": 2, "outside": 0}, {"slug": "settings", "org": 0, "repos": [], "inside": 0, "outside": 0}, {"slug": "logging-events", "org": 0, "repos": [], "inside": 1, "outside": 0}]}
 }

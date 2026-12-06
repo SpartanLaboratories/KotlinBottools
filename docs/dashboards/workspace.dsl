@@ -1,5 +1,5 @@
 // KotlinBottools — C4 model as code (Structurizr DSL): the repository's systems and how they interact. Source of truth for docs/dashboards/index.html.
-// As-is at KotlinBottools feat/issue-3-build-skeleton 68ee5a5 (2026-12-05): the BotTools library's six-module build at 1.0.0-SNAPSHOT, the 7.x framework's sources kept unbuilt under legacy/, the ten systems of the Phase 0 history-rewrite architecture (Repository hygiene built, the other nine planned and drawn dashed), and the seven systems of the BotTools library's architecture (Build and CI skeleton built, the other six planned and drawn dashed). Code is authoritative on any conflict.
+// As-is at KotlinBottools docs/issue-4-core-foundation-plan 23d2ab4 (2026-12-06): the BotTools library's six-module build at 1.0.0-SNAPSHOT, the 7.x framework's sources kept unbuilt under legacy/, the ten systems of the Phase 0 history-rewrite architecture (Repository hygiene built, the other nine planned and drawn dashed), the seven systems of the BotTools library's architecture (Build and CI skeleton built, the other six planned and drawn dashed), and the five new systems of the core foundation's architecture, planned and drawn dashed. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, with its build and CI skeleton built and its library systems planned, and the planned systems that purge the bot repositories' histories." {
 
     !identifiers hierarchical
@@ -23,11 +23,17 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             // ---- the BotTools library's systems (architecture section 6, 7): Build and CI skeleton built, the other six planned ----
             commandModel = container "Command model" "The command tree and DSL, the validator and slash projection, the alias table, the typed parser, the context, the dispatcher with automatic deferral, preconditions, messages, help and components." "planned · bottools-core" "Public,Planned"
             runtime      = container "Bot runtime" "Start-up and shutdown, the coroutine scope, the gateway and shard manager, the event registry and router, the plugin host, jobs, configuration and the built-in help and privacy commands." "planned · bottools-core" "Public,Planned"
-            storage      = container "Storage" "The snowflake-keyed storage ports with the in-memory implementation in core, and SqliteStorage with migrations, backups and atomic erasure in bottools-data-sqlite." "planned · bottools-core, bottools-data-sqlite" "Public,Planned"
+            storage      = container "Storage" "The snowflake-keyed storage ports with their failure kinds, the in-memory implementation and the port contract suite in core, and SqliteStorage with migrations, backups and atomic erasure in bottools-data-sqlite." "planned · bottools-core, bottools-data-sqlite" "Public,Planned"
             http         = container "Outbound HTTP" "The library-owned call surface: ApiClient and its factory, endpoint descriptors, lanes, decode functions, typed failures, the Trusted and Untrusted choice and the RateSignals reader, and the internal adapter onto WebTools' stack." "planned · bottools-http" "Public,Planned"
             stats        = container "Stats framework" "The provider SPI and capabilities, account links, the match tracker, game news sources and the GameCommands factory, every call through an ApiClient." "planned · bottools-stats" "Public,Planned"
             plugins      = container "Plugins" "Reaction roles, math, admin, weather and feeds, each a plugin over the runtime's contracts." "planned · bottools-plugins" "Public,Planned"
-            buildCi      = container "Build and CI skeleton" "The six-module build with its two convention plugins, the seven test-set tasks, Dokka, the ABI check, detekt and the Java-floor, logging-backend, release-metadata and umbrella-jar checks, the project site, and the CI, GitHub Pages and Release workflows; the WebTools composite with its published lane and the release to Maven Central are planned." "build-logic, root build, .github/workflows, website · in the repository" "Internal"
+            buildCi      = container "Build and CI skeleton" "The six-module build with its two convention plugins, the seven test-set tasks, Dokka, the ABI check, detekt and the Java-floor, logging-backend, release-metadata and umbrella-jar checks, the project site, and the CI, GitHub Pages and Release workflows; the WebTools composite with its published lane, the conventions for unpublished test fixtures and the release to Maven Central are planned." "build-logic, root build, .github/workflows, website · in the repository" "Internal"
+            // ---- the core foundation's new systems (its architecture section 6, 7): every one planned, in bottools-core ----
+            failure       = container "Failure model and Result helpers" "BotToolsException, the stackless base of every expected failure, and ValueFormatException; foldFailure, flatMap, recoverFailure and suspendCatching." "planned · bottools-core" "Public,Planned"
+            ids           = container "Ids and names" "GuildId, UserId, ChannelId, RoleId and MessageId over a snowflake; the six stored names SubscriptionKind, GameId, AccountKind, PluginId, JobId and SettingKey under one grammar." "planned · bottools-core" "Public,Planned"
+            text          = container "Text parsing and codecs" "TextParser and TextCodec, the vocabulary that turns text into typed values and typed values into stored text, and the codecs TextCodecs supplies." "planned · bottools-core" "Public,Planned"
+            settings      = container "Settings" "Setting<T>, a setting key with its codec and an optional default, and typed access to the settings port." "planned · bottools-core" "Public,Planned"
+            loggingEvents = container "Logging events" "EventName, a catalogue of event names per module, core's catalogue, and the emitter EventLog with typed EventFields, hiding the logging library." "planned · bottools-core" "Public,Planned"
             // ---- the Phase 0 repository hygiene, built ----
             hygiene   = container "Repository hygiene" "The root-anchored .gitignore, .gitleaks.toml with one scoped allowlist table, the scan wrapper, the allowlist controls and the Secret scan workflow." ".gitleaks.toml, .github/ · in the repository" "Internal"
         }
@@ -59,6 +65,15 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.plugins -> kbt.runtime "Installs its plugins"
         kbt.plugins -> kbt.http "Weather through a Trusted ApiClient, feeds through an Untrusted one"
         kbt.buildCi -> github "Runs the CI, GitHub Pages and Release workflows: ci.yml, pages.yml and release.yml"
+        // ---- the core foundation's relationships (its architecture section 5.2, 8), every one planned ----
+        kbt.ids -> kbt.failure "Fails a parse with ValueFormatException"
+        kbt.text -> kbt.ids "Builds and prints the ids in their stored form"
+        kbt.settings -> kbt.text "Decodes and encodes each setting with its TextCodec"
+        kbt.settings -> kbt.storage "Reads and writes a setting's text through GuildSettingStore"
+        kbt.storage -> kbt.ids "Keys every stored row by ids and validated names"
+        kbt.loggingEvents -> kbt.ids "Validates each event name with the names' grammar"
+        kbt.runtime -> kbt.text "Configuration parses each key with a TextParser"
+        kbt.runtime -> kbt.loggingEvents "Configuration emits config.loaded and config.unknown_key"
     }
 
     views {
@@ -66,7 +81,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        container kbt "Containers" "The history-rewrite systems and the BotTools library's systems, the planned ones dashed, and how they depend on each other." {
+        container kbt "Containers" "The history-rewrite systems, the BotTools library's systems and the core foundation's, the planned ones dashed, and how they depend on each other." {
             include *
             autoLayout lr
         }
