@@ -272,6 +272,9 @@ archived GKB2, keep it for reference.
 - **Phase 1, `build-skeleton` (#3):** what it leaves for the units after it is in
   [its consequences, §4](3-phase-1-build-skeleton/consequences.md#4-sibling-units-and-neighbouring-issues), with its known gaps
   and follow-ups in §5 and §6 there.
+- **Phase 2, `core-foundation` (#4):** carried out as nine sub-issues of #4. What it leaves for the units after it is in
+  [its consequences, §4](4-phase-2-core-foundation/consequences.md#4-sibling-units-and-neighbouring-issues), with its known
+  gaps and follow-ups in §5 and §6 there.
 - **Phase 20** opens by reading the Marvel Rivals API's pricing and terms.
 - **Graduations:** `EconomyCapability` graduates after Phase 21, and `AchievementsCapability`
   after Phase 22, each in the library's next feature release.

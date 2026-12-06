@@ -345,6 +345,11 @@ still open:
     Phase 13 (MagicBot#2).
 - **MockK, `kotlinx-coroutines-test`, kotlin-logging and slf4j-api** are declared by #4, each with the first code that needs it;
   **the WebTools composite and its checks** are #9's.
+
+  > **Dated note, 2026-12-06.** `kotlinx-coroutines-test`, kotlin-logging and slf4j-api are declared by #4's units, each with the
+  > first code that needs it. No unit of #4 mocks a collaborator, so MockK passes to the first later unit whose tests do, in the
+  > parent's order the command model (#5)
+  > ([Phase 2's consequences, §6](../4-phase-2-core-foundation/consequences.md#6-follow-ups)).
 - **The first release's tag (#16).** The roadmap names `v1.0.0`, while the release process tags a bare `X.Y.Z` in a repository with no
   tags. `release.yml` matches both forms; which one the first release takes is Phase 17's to settle.
 - **[#60](https://github.com/SpartanLaboratories/KotlinBottools/issues/60), filed.** Ten planning documents committed earlier,
