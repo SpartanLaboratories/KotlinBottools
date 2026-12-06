@@ -99,6 +99,8 @@ Tiers: **Consensus** = official documentation, source or several independent sou
 - **Snowflake storage.** Discord snowflakes are unsigned 64-bit; current values fit a signed `Long`, so the value class's `Long` is stored as `INTEGER` without conversion. Printing uses the unsigned form (`idiomatic-kotlin-api-shape.md` F4).
 - **Table options (Consensus).** `STRICT` tables exist from 3.37.0 (2021-11-27); a database containing one can only be read and written by 3.37.0 or later, which matters to an operator inspecting the file with an old `sqlite3` shell [C27]. Upsert exists from 3.24.0 (2018-06-04) and `DO UPDATE` without a conflict target from 3.35.0 [C27]. Both are far below the 3.51.3 floor. `WITHOUT ROWID` fits composite natural keys. sqlite-jdbc exposes `foreign_keys`, `journal_mode`, `synchronous`, `busy_timeout`, `wal_autocheckpoint` and `transaction_mode` through `SQLiteConfig` [C17].
 
+> **Dated note, 2026-12-06.** Each subscription row also stores its `next_poll_at`, and due reads are indexed by `(kind, paused, next_poll_at, guild_id, channel_id, target)` rather than `(kind, last_polled_at)`: with only `now` as its time argument, the store can decide "due" only from an instant the caller stored ([Phase 2's design, §11.3](../4-phase-2-core-foundation/architecture.md#113-the-earlier-research)).
+
 ## 4. How comparable projects do it
 
 | Project (pinned) | Access layer | Pool / connections | Migrations | Coroutines |
@@ -153,6 +155,14 @@ Tiers: **Consensus** = official documentation, source or several independent sou
 6. Settings are typed by a `Setting<T>(key, codec, default)` value in core; the port reads and writes encoded text, so storage never learns setting types.
 7. The legacy importer uses idempotent upserts (`link`, `subscribe`, `set`) so a rerun is safe, and runs through the same writer lane; it needs no bulk API.
 8. Ports are `fun interface`/interfaces with default implementations only where the default is real (the in-memory store). They are stable to call; implementing them is covered by the `@SubclassOptInRequired` convention (`idiomatic-kotlin-api-shape.md` F8) because the library will add port methods in feature releases.
+
+> **Dated note, 2026-12-06** ([Phase 2's design, §11.3](../4-phase-2-core-foundation/architecture.md#113-the-earlier-research)).
+>
+> - **The schema bullet and constraint 4.** A subscription row also stores `next_poll_at`, with the due index `(kind, paused, next_poll_at, guild_id, channel_id, target)` in place of `(kind, last_polled_at)`. `recordPoll` is two named transitions: `recordSuccess`, and `recordFailure` with a pause threshold, which returns the updated row.
+> - **Constraint 1.** The named operations are those of the ports in Phase 2's design: `subscribe` keeps a live row, `link` and `set` are upserts, job state moves by `recordStart`, `recordSuccess` and `recordFailure`, and `eraseUser` and `eraseGuild` stand. There is no `replaceLink` or `claimDueJob`.
+> - **Constraint 2.** `update(key, transform: (String?) -> String)` returns the stored value, and a removal is `remove`. There is no `putIfAbsent` or `compareAndSet`.
+> - **Constraint 5.** The report's counts are keyed by logical dataset names, such as `core.account_links` and `kv.<pluginId>`, never by table.
+> - **Constraint 8.** A gated port is a plain `interface`, never a `fun interface`, because the opt-in gate does not apply to a `fun interface`.
 
 ## 7. Load-bearing claims
 

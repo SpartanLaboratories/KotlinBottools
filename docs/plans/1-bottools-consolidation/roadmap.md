@@ -370,6 +370,29 @@ graph TD
 
 ### Phase 2 — Core foundation
 
+> **Dated note, 2026-12-06 — Phase 2 as designed** ([`4-phase-2-core-foundation/architecture.md`](4-phase-2-core-foundation/architecture.md)).
+>
+> - **Scope changes:**
+>   - an open catalogue of logging events per module, with core's emitter, in place of the closed list;
+>   - a public configuration reader, Experimental, on which `BotConfig.load` is built, so an application reads its own keys in
+>     the same pass as the library's and gets one problem list;
+>   - `suspendCatching` public, with `flatMap` and `recoverFailure` beside `foldFailure`;
+>   - one text-parsing vocabulary, `TextParser` and `TextCodec`, for settings and configuration alike;
+>   - the marker `ExperimentalForInheritanceBotToolsApi`, which implementing a port needs;
+>   - unpublished test fixtures in the build conventions, which hold the port contract suite.
+> - **Units,** sub-issues of #4: `failure-foundations`; `test-fixtures-packaging`; `ids-and-names`; `text-codecs`;
+>   `logging-events`; `storage-keyed-stores`; `typed-settings`; `storage-subscriptions-and-erasure`; `configuration`.
+> - **Unblocks** each phase once the units it needs have landed, not the whole phase:
+>   - Phase 3: `typed-settings` and `logging-events`;
+>   - Phase 4: `storage-subscriptions-and-erasure` and `logging-events`;
+>   - Phase 5: `configuration`, `storage-subscriptions-and-erasure` and `typed-settings`, with Phase 3;
+>   - Phase 6a: `failure-foundations` and `test-fixtures-packaging`.
+>
+>   Phase 17 still waits for the whole phase. The "Depends on" lines of Phases 3, 4, 5 and 6a, their rows in §4 and the first
+>   side-by-side line in §3 read accordingly.
+> - **Done when:** `storage-subscriptions-and-erasure` meets the first criterion, with the suite run in the component test set,
+>   and `configuration` the second.
+
 - **Scope** (architecture §7.3, the core half, §9 and §14 unit 2):
   - ids;
   - `BotToolsException` and the failure kinds;

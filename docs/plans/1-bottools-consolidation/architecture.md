@@ -412,6 +412,14 @@ setting,id,failure,annotation}` in core; `com.spartanlabs.bottools.sqlite`;
 `com.spartanlabs.magicbot.{dota,importer,privacy}`. Tests sit in
 `com.spartanlabs.testing.<level>.bottools.*` (and `...magicbot.*`), one folder per level.
 
+> **Dated note, 2026-12-06 — core's packages** ([`4-phase-2-core-foundation/architecture.md`](4-phase-2-core-foundation/architecture.md#111-the-parent-architecture)).
+>
+> - **Three more package roots in core:** `result` for the `Result` helpers and `suspendCatching`, `text` for the parsing
+>   vocabulary, and `logging` for the event catalogues and their emitter.
+> - **The names the ports key data by are in `id`:** `PluginId`, `JobId`, `GameId` and `AccountKind`, beside `SubscriptionKind`
+>   and `SettingKey`. `JobState` is in `storage`, with the port that stores it. The modules that give these names meaning define
+>   their values.
+
 ### 5.2 Dependency direction
 
 ```mermaid
@@ -512,6 +520,18 @@ The tiers WebTools assigns them (*provisional*: #55's stability-tier question) t
 the adapter alone; an Experimental WebTools port needs an `@OptIn` inside the adapter and changes
 no bottools declaration.
 
+> **Dated note, 2026-12-06 — core's tiers** ([`4-phase-2-core-foundation/architecture.md`](4-phase-2-core-foundation/architecture.md#111-the-parent-architecture)).
+>
+> - **Implementing a gated interface.** A third marker, `ExperimentalForInheritanceBotToolsApi`, is the one
+>   `@SubclassOptInRequired` names. Implementing a storage port is Experimental behind it, not a `@SupportedExtension`, because
+>   feature releases add port methods. It graduates to `@SupportedExtension`, recorded in the changelog, once the SQLite storage
+>   and an application have built against the ports. Calling a port stays Stable Core. The same marker gates implementing
+>   `CommandContext` and `ApiClient`, so implementing `ApiClient` is Experimental too, not a `@SupportedExtension`.
+> - **Core's further surface.** Stable Core: `ValueFormatException`, the `Result` helpers and `suspendCatching`, the six
+>   validated names, `TextCodecs`, `ErasureReport` and `DataSetName`. `@SupportedExtension`: `TextParser` and `TextCodec`.
+>   Experimental: the configuration reader, the logging events and the storage ports' `Flow` page helpers.
+> - **`AccountKind` and `GameId`** are core types at Stable Core. `AccountRef` and `AccountRefParser` stay in the stats row.
+
 ### 5.4 Third-party libraries
 
 | Library | Version | Module | Scope | Why this version |
@@ -543,6 +563,13 @@ no bottools declaration.
 >   ([the build skeleton's research](3-phase-1-build-skeleton/research/logging-backend-check.md)).
 > - **The `ch.qos.logback:logback-classic` row.** The version is 1.6.7: `testRuntimeOnly` in the library's tests, and `runtimeOnly` in
 >   MagicBot.
+
+> **Dated note, 2026-12-06 — the test rows** ([`4-phase-2-core-foundation/architecture.md`](4-phase-2-core-foundation/architecture.md#111-the-parent-architecture)).
+>
+> - **`ch.qos.logback:logback-classic`** is `testImplementation` in the library's tests, not `testRuntimeOnly`, because tests
+>   capture log records with logback's `ListAppender`. No published runtime classpath gains it.
+> - **`kotlinx-coroutines-test` and JUnit Jupiter, with `kotlin-test`,** are also `testFixturesApi` of `bottools-core`, whose
+>   unpublished test fixtures hold the port contract suite, written on `runTest`.
 
 The library's `build-logic` declares the pins of `okhttp-jvm`, `kotlinx-coroutines-core`,
 Caffeine and okio once as constraints and asserts them per resolved runtime classpath in
@@ -812,6 +839,20 @@ never a 4014 close. Handler failures are isolated per handler by the supervisor;
 catch `Exception`, record the failure in `JobState` and back off, logging `job.degraded` once.
 Login failure is classified and returned; restart policy belongs to the host.
 
+> **Dated note, 2026-12-06 — configuration, events and job state** ([`4-phase-2-core-foundation/architecture.md`](4-phase-2-core-foundation/architecture.md#111-the-parent-architecture)).
+>
+> - **`BotConfig`** is loaded by `BotConfig.load(prefix, environment, properties)`, with the key prefix as a parameter. It is
+>   built on a public configuration reader, Experimental, through which an application reads its own keys under its prefix in the
+>   same pass as the library's and gets one problem list covering both. Its keys are dotted segments in kebab case
+>   (`sharding.total`, `shutdown.cancel-timeout`, `erasure.on-guild-leave`); the environment wins over the properties file, and
+>   the token is read from `…_TOKEN_FILE` or `…_TOKEN` only. Its timeouts are `kotlin.time.Duration`, and the allowed privileged
+>   intents are held as the names of JDA's `GatewayIntent` constants, so its signature names no JDA type. The fields, keys and
+>   defaults are in [the Phase 2 design, §7.9](4-phase-2-core-foundation/architecture.md#79-configuration).
+> - **Logging events** are an open catalogue per module, not a closed list. Core's catalogue holds `config.loaded` and
+>   `config.unknown_key`, and the runtime's names join it with the code that emits them. The emitter is in the note under §9.
+> - **`JobId`** is a core name in `id`, and `JobState` a value type of the `JobStateStore` port in `storage`; `JobSpec` uses both.
+> - **The clock** follows the note under §9.
+
 ### 7.3 Storage
 
 **Owns (core).** The ports and their shape: `AccountLinkStore` (global per user),
@@ -860,6 +901,20 @@ none of the deleted content, so a backup taken before an erasure holds the user 
 14-day retention, and no erasure log exists. That `secure_delete` with a `TRUNCATE` checkpoint
 removes an erased user's bytes from the WAL file is an inference, not a documented guarantee
 (§16).
+
+> **Dated note, 2026-12-06 — the ports' shapes** ([`4-phase-2-core-foundation/architecture.md`](4-phase-2-core-foundation/architecture.md#111-the-parent-architecture)).
+>
+> - **`SubscriptionKind`** is an open validated name, not a namespace of typed kinds. Core holds no list of kinds: the module that
+>   polls a kind defines its constant and the helpers that build and read its keys, so `MatchFeed`, `GameNews` and `Feed` are
+>   helpers over `(kind, target)` in the stats framework and the feeds plugin.
+> - **Each subscription row** stores the person it is about apart from its key, as its subject, and erasure deletes by subject. It
+>   also stores its `nextPollAt`, and a due read returns the most overdue rows first.
+> - **Erasure** returns counts per logical dataset name (`core.account_links`, `core.subscriptions`, `core.guild_settings`,
+>   `kv.<pluginId>`), never per table.
+> - **Implementing a port** needs the opt-in `ExperimentalForInheritanceBotToolsApi` (the note under §5.3), and a gated port is a
+>   plain `interface`, never a `fun interface`.
+> - **The ports' operations,** each with its contract, are in
+>   [the Phase 2 design, §7.6](4-phase-2-core-foundation/architecture.md#76-storage-ports).
 
 ### 7.4 Outbound HTTP (`bottools-http`)
 
@@ -1021,6 +1076,11 @@ and `HttpFailure` (§7.4) carried through unchanged — `RateLimited(retryAfter)
 job sees one hierarchy under `BotToolsException`. A 429 reaches the job as `RetryAfter`. Lookups
 that can miss never return null.
 
+> **Dated note, 2026-12-06 — `AccountKind` and `GameId`** ([`4-phase-2-core-foundation/architecture.md`](4-phase-2-core-foundation/architecture.md#111-the-parent-architecture)).
+> `AccountKind` and `GameId` are core names in `id`, because `AccountLinkStore` is keyed by them. The module that owns a game or
+> an account kind defines its constant, as an extension property on the name's companion. `AccountRef` and `AccountRefParser` stay
+> in the stats framework.
+
 ### 7.6 Plugins
 
 Each is a `Plugin` value installed in code; each declares its needs; each stores through its KV
@@ -1057,6 +1117,11 @@ the bot cannot post to) is paused with its health recorded and listed as such; a
 can remove it. Math: `ParseError(position)`; evaluation is bounded (depth and length caps).
 Reaction roles: a role the bot cannot assign (hierarchy, missing permission) is reported in the
 confirmation and logged, never thrown on the event path.
+
+> **Dated note, 2026-12-06 — the reaction-roles setting keys** ([`4-phase-2-core-foundation/architecture.md`](4-phase-2-core-foundation/architecture.md#111-the-parent-architecture)).
+> A setting key is a stored name with its owner as the first segment: the two settings are `reactionroles.default_role`
+> (`Setting<RoleId>`) and `reactionroles.welcome_message` (`Setting<String>`). `defaultRole` and `welcomeMessage` in §7.7 name
+> the elements of the legacy data, which the importer reads and writes under these keys.
 
 ### 7.7 MagicBot
 
@@ -1149,6 +1214,12 @@ is a feature release (`1.N.0`); nothing is released before `1.0.0`.
 **Failure model.** Start-up failures print the listed problems and exit non-zero; the host's
 restart policy applies. The importer's failures are per entry in the report, never aborts. The
 budget absorbs the keyless/keyed choice: a key is configuration, not code.
+
+> **Dated note, 2026-12-06 — MagicBot's configuration** ([`4-phase-2-core-foundation/architecture.md`](4-phase-2-core-foundation/architecture.md#111-the-parent-architecture)).
+> MagicBot declares its own keys (the database and backup paths, the OpenDota and Steam keys, the tracker's calls per day, the
+> feed host lists) in a `ConfigSchema`, combines it with `BotConfig.keys`, and reads both in one pass of the configuration reader
+> under the prefix `MAGICBOT`. `BotConfig.from` takes the library's values from the result, and one problem list covers MagicBot's
+> keys and the library's. The reader stays Experimental until an application has built against it.
 
 ---
 
@@ -1304,6 +1375,17 @@ sequenceDiagram
     C->>U: ephemeral / DM reply with the counts; no log kept
 ```
 
+> **Dated note, 2026-12-06 — the storage calls in §8.3 to §8.5** ([`4-phase-2-core-foundation/architecture.md`](4-phase-2-core-foundation/architecture.md#111-the-parent-architecture)).
+>
+> - **§8.3 and §8.4.** `recordPoll` is two named transitions. `recordSuccess` writes the cursor, the feed's seen ids and
+>   validators included. `recordFailure` takes a pause threshold, counts the failure, pauses the row in the same unit of work when
+>   the count reaches the threshold, and returns the updated row. A denied feed URL is `pause`, as drawn, and the due reads return
+>   the most overdue rows first.
+> - **§8.5.** `ErasureReport` counts per logical dataset name, never per table, and the store's report and each plugin's are
+>   merged with `plus`.
+>
+> Each flow's port calls are in [the Phase 2 design, §7.6](4-phase-2-core-foundation/architecture.md#76-storage-ports).
+
 ---
 
 ## 9. Cross-cutting principles
@@ -1407,6 +1489,24 @@ sequenceDiagram
 > - **Testing by level.** The build registers seven test tasks: `gatingTest` and `uatTest` beside the five listed above. There is one task
 >   per test set of the organisation's testing standard, and each selects its set's package
 >   ([the build skeleton's plan](3-phase-1-build-skeleton/plan.md#the-test-sets-and-their-tasks)).
+
+> **Dated note, 2026-12-06 — failures, time, logging events and markers** ([`4-phase-2-core-foundation/architecture.md`](4-phase-2-core-foundation/architecture.md#111-the-parent-architecture)).
+>
+> - **Result and the failure hierarchy.** `BotToolsException` is an abstract class with a protected, stackless constructor, and
+>   `ValueFormatException` is the kind for text that does not parse. `suspendCatching` is public, Stable Core and non-inline. It
+>   lets the caller's cancellation propagate, returns every `Exception` as a failure, a `CancellationException` thrown while the
+>   caller is still active included, and never catches an `Error`, so an inner timeout is a failure and not a silent cancellation
+>   of the caller. `flatMap` and `recoverFailure` stand beside `foldFailure`.
+> - **Time.** Points and spans on the time line are `kotlin.time` types (`Instant`, `Clock`, `Duration`, and `TimeSource` for
+>   monotonic readings), not `java.time`'s `InstantSource`. Injected time is a wall `Clock` and a monotonic `TimeSource`, and
+>   `java.time` stays for calendar values (`Schedule.DailyAt`) and at the JDA edge. This holds wherever this document names the
+>   clock: here, and in §5.2, §7.2 and §7.4.
+> - **Logging events.** The list of event names is not closed. Each module declares its names in an open catalogue,
+>   Experimental, and logs them through core's emitter, which wraps kotlin-logging's event builder; the name travels as the
+>   key-value `event.name`, and no kotlin-logging type crosses a module boundary. The 2026-11-18 note above keeps its rules on ids,
+>   secrets and repeated failures; its closed list of names does not hold.
+> - **Stability tiers.** Core holds three markers: `@SupportedExtension`, `@ExperimentalBotToolsApi`, and
+>   `ExperimentalForInheritanceBotToolsApi`, which `@SubclassOptInRequired` names on `CommandContext`, the ports and `ApiClient`.
 
 ---
 
@@ -1641,6 +1741,15 @@ report has been checked.
 Retroactive openings of anything shipped closed are weighed per surface and batched into the
 next major, never done mid-phase.
 
+> **Dated note, 2026-12-06 — core's rows** ([`4-phase-2-core-foundation/architecture.md`](4-phase-2-core-foundation/architecture.md#111-the-parent-architecture)).
+>
+> - **`CommandContext`, the storage ports and `ApiClient`** are Stable Core to call. Implementing any of them needs the opt-in
+>   `ExperimentalForInheritanceBotToolsApi` and is Experimental; implementing the ports graduates to `@SupportedExtension` as the
+>   note under §5.3 says.
+> - **`BotConfig` and `Secret`** are Stable Core, and the configuration reader beside them is Experimental.
+> - **`AccountKind`** is a core type; the `AccountRef` row holds `AccountRef` and `AccountRefParser`.
+> - **Core's further surface** takes the tiers the note under §5.3 lists.
+
 ---
 
 ## 13. Alternatives considered
@@ -1714,6 +1823,15 @@ is a dependency order, not a schedule.
 > KotlinBottools publication; GKB2 and GKB rewrite; BotTools and the private repositories rewrite;
 > residual report and cleanup ([`2-phase-0-history-rewrite/architecture.md`](2-phase-0-history-rewrite/architecture.md) §15). `build-skeleton` waits for the KotlinBottools
 > rewrite-and-swap unit, and MagicBot's skeleton waits for the publication unit.
+
+> **Dated note, 2026-12-06 — unit 2.** It is carried out as nine sub-issues of #4, in this order: `failure-foundations`;
+> `test-fixtures-packaging`; `ids-and-names`; `text-codecs`; `logging-events`; `storage-keyed-stores`; `typed-settings`;
+> `storage-subscriptions-and-erasure`; `configuration`
+> ([`4-phase-2-core-foundation/architecture.md`](4-phase-2-core-foundation/architecture.md#13-decomposition) §13).
+> `command-model` waits for `typed-settings` and `logging-events`; `storage-sqlite` for `storage-subscriptions-and-erasure` and
+> `logging-events`; `bot-runtime` for `configuration`, `storage-subscriptions-and-erasure` and `typed-settings`, with
+> `command-model`; `http-call-surface` for `failure-foundations` and `test-fixtures-packaging`. `release-1.0.0-and-archive` waits
+> for the whole unit.
 
 **MagicBot's track.** Units 13 to 16 and 20 to 22 are planned and tracked in
 `SpartanLaboratories/MagicBot`, under a MagicBot tracking issue of its own, with their plan

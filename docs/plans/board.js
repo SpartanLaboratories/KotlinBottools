@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-05T15:53:11Z",
-  "asOf": "2026-12-05",
+  "generated": "2026-12-06T20:06:55Z",
+  "asOf": "2026-12-06",
   "tree": {
-    "ref": "main",
-    "sha": "68ee5a5"
+    "ref": "docs/issue-4-core-foundation-plan",
+    "sha": "23d2ab4"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -20,14 +20,6 @@ window.dashboardLive&&window.dashboardLive("board",
       "top": "Build and CI skeleton",
       "status": "built",
       "board": null
-    },
-    {
-      "slug": "kotlinbottools",
-      "name": "KotlinBottools",
-      "slot": 0,
-      "top": "KotlinBottools",
-      "status": "built",
-      "board": "docs/dashboards/index.html"
     },
     {
       "slug": "command-model",
@@ -60,6 +52,14 @@ window.dashboardLive&&window.dashboardLive("board",
       "top": "Outbound HTTP",
       "status": "planned",
       "board": null
+    },
+    {
+      "slug": "kotlinbottools",
+      "name": "KotlinBottools",
+      "slot": 0,
+      "top": "KotlinBottools",
+      "status": "built",
+      "board": "docs/dashboards/index.html"
     },
     {
       "slug": "stats-framework",
@@ -160,9 +160,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "1 of 18 units landed; #3 in progress; #4 up next.",
+      "detail": "2 of 18 units landed; #4 in progress; #5 up next.",
       "since": "2026-11-07T07:05:00Z",
-      "updated": "2026-11-20T20:50:51Z",
+      "updated": "2026-12-06T16:13:43Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -170,13 +170,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 1,
+        "landed": 2,
         "total": 18
       },
       "active": false,
       "chain": {
         "total": 18,
-        "landed": 1,
+        "landed": 2,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -184,17 +184,17 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 3,
-            "slug": "build-skeleton",
+            "issue": 4,
+            "slug": "core-foundation",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 4,
-          "slug": "core-foundation",
+          "issue": 5,
+          "slug": "command-model",
           "blockedBy": [
             {
-              "issue": 3
+              "issue": 4
             }
           ]
         },
@@ -209,13 +209,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 2,
             "issue": 3,
             "name": "Build skeleton",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 3,
             "issue": 4,
             "name": "Core foundation",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 4,
@@ -336,7 +336,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 3,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-05T17:18:51Z",
           "hold": "enables"
         }
       ],
@@ -433,7 +435,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 3,
       "title": "Phase 1 — Build skeleton: multi-module build, conventions, CI and repository scaffolding",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-10-20",
       "parent": 1,
       "waitsOn": [
@@ -450,22 +453,22 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 16,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 4,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/3-phase-1-build-skeleton/dashboard.html",
       "folder": "1-bottools-consolidation/3-phase-1-build-skeleton/",
-      "branch": "feat/issue-3-build-skeleton",
+      "branch": null,
       "system": "build-and-ci-skeleton",
-      "step": "document",
-      "detail": "Document: 5 of 7 tasks done; State boards current.",
-      "since": "2026-12-05T14:34:33Z",
-      "updated": "2026-12-05T15:46:09Z",
+      "step": "landed",
+      "detail": "Landed in PR #61.",
+      "since": "2026-12-06T05:18:03Z",
+      "updated": "2026-12-06T05:18:03Z",
       "qa": [
         {
           "pass": 1,
@@ -512,15 +515,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 61,
+        "merge": "24d579d73e4191c581b318b95338f71532ab3ea0",
+        "version": null,
+        "date": "2026-12-06"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Build and CI skeleton",
       "run": {
         "visits": [
@@ -1450,17 +1458,51 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-05T14:24:52Z",
             "to": "2026-12-05T14:34:33Z",
             "ms": 581000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-05T14:34:33Z",
+            "to": "2026-12-05T15:59:03Z",
+            "ms": 5070000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-05T16:52:56Z",
+            "to": "2026-12-06T05:10:06Z",
+            "ms": 44230000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-06T05:10:06Z",
+            "to": "2026-12-06T05:10:06Z",
+            "ms": 0
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-06T05:10:06Z",
+            "to": "2026-12-06T05:18:03Z",
+            "ms": 477000
           }
         ],
-        "activeMs": 260326000,
+        "activeMs": 310103000,
         "untimed": 1,
         "rows": 11,
         "asBuilt": {
           "deviated": 4,
-          "as-planned": 1,
-          "amended": 3,
-          "in-progress": 2,
-          "pending": 1
+          "as-planned": 2,
+          "amended": 5
         },
         "qa": [
           {
@@ -1495,7 +1537,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-11-18T02:31:30Z",
-        "merged": null
+        "merged": "2026-12-05T17:18:49Z"
       },
       "group": "1",
       "order": 2
@@ -1509,8 +1551,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 3,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-05T17:18:51Z",
+          "build": "pre-built",
           "locality": "local-repository"
         }
       ],
@@ -1541,25 +1585,97 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
-      "system": "kotlinbottools",
-      "step": null,
-      "detail": "Filed as #4; its run has not started. It starts once #3 has landed.",
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/",
+      "branch": "docs/issue-4-core-foundation-plan",
+      "system": null,
+      "step": "document",
+      "detail": "Document: 1 of 3 tasks done; Draw the planned systems on the state boards current.",
+      "since": "2026-12-06T19:56:09Z",
+      "updated": "2026-12-06T19:59:43Z",
       "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "qaMax": 3,
+      "status": "planning",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": 0,
+        "total": 9
+      },
       "active": false,
-      "next": true,
-      "blockedBy": [
-        {
-          "issue": 3
-        }
-      ],
-      "systemName": "KotlinBottools",
+      "chain": {
+        "total": 9,
+        "landed": 0,
+        "dropped": 0,
+        "deferred": 0,
+        "left": 0,
+        "planned": true,
+        "done": false,
+        "current": [],
+        "next": {
+          "issue": null,
+          "slug": "failure-foundations",
+          "blockedBy": []
+        },
+        "units": [
+          {
+            "n": 1,
+            "issue": null,
+            "name": "Failure foundations",
+            "state": "todo"
+          },
+          {
+            "n": 2,
+            "issue": null,
+            "name": "Unpublished test fixtures",
+            "state": "todo"
+          },
+          {
+            "n": 3,
+            "issue": null,
+            "name": "Ids and names",
+            "state": "todo"
+          },
+          {
+            "n": 4,
+            "issue": null,
+            "name": "Text codecs",
+            "state": "todo"
+          },
+          {
+            "n": 5,
+            "issue": null,
+            "name": "Logging events",
+            "state": "todo"
+          },
+          {
+            "n": 6,
+            "issue": null,
+            "name": "Keyed stores",
+            "state": "todo"
+          },
+          {
+            "n": 7,
+            "issue": null,
+            "name": "Typed settings",
+            "state": "todo"
+          },
+          {
+            "n": 8,
+            "issue": null,
+            "name": "Subscriptions and erasure",
+            "state": "todo"
+          },
+          {
+            "n": 9,
+            "issue": null,
+            "name": "Configuration",
+            "state": "todo"
+          }
+        ]
+      },
+      "systemName": "KotlinBottools, Build and CI skeleton, Storage, Bot runtime, Failure model and Result helpers, Ids and names, Text parsing and codecs, Settings, Logging events",
       "run": null,
       "group": "1",
       "order": 3
@@ -1603,10 +1719,16 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #5; its run has not started. It starts once #4 has landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 4
+        }
+      ],
       "systemName": "Command model",
       "run": null,
       "group": "1",
@@ -2304,8 +2426,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 3,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-05T17:18:51Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -5223,7 +5347,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 3,
           "title": "Phase 1 — Build skeleton: multi-module build, conventions, CI and repository scaffolding",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 4,
@@ -5306,6 +5431,13 @@ window.dashboardLive&&window.dashboardLive("board",
           "state": "OPEN"
         }
       ]
+    },
+    {
+      "issue": 4,
+      "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
+      "state": "OPEN",
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+      "items": []
     }
   ],
   "unscheduled": [
@@ -5325,13 +5457,6 @@ window.dashboardLive&&window.dashboardLive("board",
       "system": "kotlinbottools"
     },
     {
-      "issue": 57,
-      "title": "Set a Java floor apart from the toolchain",
-      "labels": [],
-      "created": "2026-11-21",
-      "system": "build-and-ci-skeleton"
-    },
-    {
       "issue": 56,
       "title": "Log through kotlin-logging instead of slf4j directly",
       "labels": [],
@@ -5346,22 +5471,6 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "created": "2026-11-16",
       "system": "toolchain"
-    },
-    {
-      "issue": 33,
-      "title": "Library ships a logging backend: logback-classic is an implementation dependency",
-      "labels": [],
-      "created": "2026-11-11",
-      "system": "build-and-ci-skeleton"
-    },
-    {
-      "issue": 29,
-      "title": "Adopt the organization's Dokka and project site standard",
-      "labels": [
-        "type: feature"
-      ],
-      "created": "2026-11-08",
-      "system": "build-and-ci-skeleton"
     }
   ]
 }
