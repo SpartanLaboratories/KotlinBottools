@@ -370,6 +370,35 @@ on slf4j-api 2.0.19. No backend is shipped, and logback 1.6.7 is the tests' back
   publish a catalogue of their log events; the organisation's own libraries' practice, where they have one.
 - **Findings file:** [`logging-events.md`](logging-events.md).
 
+### 9. Do the `Result` helpers, `suspendCatching` and the failure base behave on this build's toolchain when called from another module?
+
+The answers to questions 1, 2, 5 and 6 rest in part on reading sources rather than running them. Kotlin 2.5.0 has a
+regression, KT-92303: a `suspend inline` function returning `Result`, declared in one module and called from another,
+hands its caller a boxed `Result` when the inlined call suspends. The helpers beside `suspendCatching` (`foldFailure`,
+`flatMap`, `recoverFailure`) are public, `inline` and not `suspend`, return `Result` or a caller-chosen type, and are called
+from other modules with lambdas that suspend. Whether they share the defect decides whether they can stay `inline`.
+
+- **Options worth comparing.**
+  - The helpers stay public, non-suspend and `inline`.
+  - The helpers become non-inline: a `suspend` form taking a `suspend` lambda, a plain form taking a plain lambda, or both.
+  - The helpers stay `inline`, with the defect's shapes documented and covered by a cross-module test.
+- **Requirements an answer must meet.**
+  - A helper called from another module, with a lambda that really suspends, returns the value or failure it would return
+    in its own module, on Kotlin 2.5.0 and on 2.5.0-RC, the version the build pins.
+  - The `ensureActive`-first body of `suspendCatching` passes `SuspendFunSwallowedCancellation` at detekt
+    2.0.0-alpha.6 in a real run, and a variant that breaks the rule's accepted shape is reported, so the run is known to
+    inspect the body.
+  - `BotToolsException`'s supertype call to the protected four-argument `Exception` constructor compiles in explicit API
+    mode at language and API version 2.5, and an instance has an empty stack trace while its cause keeps its own.
+  - A non-suspend `fun interface` method returning `Result`, implemented by a lambda in another module, returns its value
+    without a second wrapping.
+  - `Duration.parseOrNull` reads the forms configuration accepts (`10s`, `1h 30m`, `PT1H30M`) and returns null, without
+    throwing, for the forms it rejects; the `kotlin.time` types in a public signature need no opt-in at API version 2.5.
+- **Evidence that would settle it.** Small builds compiled and run on Kotlin 2.5.0 and 2.5.0-RC, with the declarations in
+  one module and the callers in another; a detekt 2.0.0-alpha.6 run with type resolution on the recommended body; KT-92303
+  and the issues it links.
+- **Findings file:** [`result-helpers-on-the-toolchain.md`](result-helpers-on-the-toolchain.md).
+
 ---
 
 ## Verification results
