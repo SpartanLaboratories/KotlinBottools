@@ -1631,7 +1631,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "title": "Phase 1 build skeleton",
   "issueTitle": "Phase 1 — Build skeleton: multi-module build, conventions, CI and repository scaffolding",
   "function": "Phase 1 of the BotTools consolidation. It replaces the single-module build with the multi-module one the library's six artifacts need: convention plugins in build-logic, a JDK 21 toolchain on Kotlin 2.2.x and Gradle 9.7.1, the documentation, ABI and static-analysis gates and one test task per test set. It adds the CI, GitHub Pages and release workflows, the repository files, the bottools umbrella with its strict pins and the stability markers, and proves the walking skeleton's compile-level checks. It also brings the repository onto the organisation's Dokka and project site standard (#29).",
-  "status": "building",
+  "status": "built",
   "sized": "2026-11-18T02:31:30Z",
   "parent": {
     "issue": 1,
@@ -1644,7 +1644,1183 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "sha": "0c7c9ca593098d60519831d6936fc8fb2c7bc51a",
     "date": "2026-11-17"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "24d579d73e4191c581b318b95338f71532ab3ea0",
+    "merge": "24d579d73e4191c581b318b95338f71532ab3ea0",
+    "pr": 61,
+    "date": "2026-12-06",
+    "at": "2026-12-05T17:18:49Z",
+    "commits": [
+      {
+        "sha": "3ba5e9d",
+        "at": "2026-11-18T03:40:44Z",
+        "step": "research"
+      },
+      {
+        "sha": "43e5d83",
+        "at": "2026-11-18T04:11:45Z",
+        "step": "research"
+      },
+      {
+        "sha": "1a955cf",
+        "at": "2026-11-18T04:19:51Z",
+        "step": "research"
+      },
+      {
+        "sha": "3a525a0",
+        "at": "2026-11-18T04:23:31Z",
+        "step": "research"
+      },
+      {
+        "sha": "f696ba9",
+        "at": "2026-11-23T00:01:46Z",
+        "step": "research"
+      },
+      {
+        "sha": "6e08058",
+        "at": "2026-11-23T00:27:43Z",
+        "step": "research"
+      },
+      {
+        "sha": "2226eb7",
+        "at": "2026-11-23T00:46:21Z",
+        "step": "research"
+      },
+      {
+        "sha": "8131b1c",
+        "at": "2026-11-23T01:06:26Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "f7d4309",
+        "merge": "24d579d",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 238,
+        "add": 400372,
+        "del": 5037,
+        "byKind": {
+          "code": {
+            "files": 91,
+            "add": 3858,
+            "del": 3805
+          },
+          "tests": {
+            "files": 53,
+            "add": 7789,
+            "del": 159
+          },
+          "dump": {
+            "files": 6,
+            "add": 6,
+            "del": 0
+          },
+          "build": {
+            "files": 35,
+            "add": 2288,
+            "del": 172
+          },
+          "documents": {
+            "files": 37,
+            "add": 14568,
+            "del": 426
+          },
+          "boards": {
+            "files": 16,
+            "add": 371863,
+            "del": 475
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 41,
+          "add": 385193,
+          "del": 527,
+          "kinds": {
+            "documents": 13382,
+            "boards": 372338
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 35,
+              "add": 383636,
+              "del": 454,
+              "kinds": {
+                "documents": 13136,
+                "boards": 370954
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 32,
+                  "add": 374176,
+                  "del": 397,
+                  "kinds": {
+                    "documents": 13136,
+                    "boards": 361437
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/",
+                      "files": 18,
+                      "add": 194429,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 10193,
+                        "boards": 184236
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/superseded/",
+                      "files": 2,
+                      "add": 2752,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 2752
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/",
+                      "files": 6,
+                      "add": 22,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 19,
+                        "boards": 3
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 1311,
+              "del": 73,
+              "kinds": {
+                "boards": 1384
+              },
+              "system": null
+            },
+            {
+              "path": "docs/dokka/",
+              "files": 1,
+              "add": 246,
+              "del": 0,
+              "kinds": {
+                "documents": 246
+              },
+              "system": "build-and-ci-skeleton",
+              "children": [
+                {
+                  "path": "docs/dokka/styles/",
+                  "files": 1,
+                  "add": 246,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 246
+                  },
+                  "system": "build-and-ci-skeleton"
+                }
+              ]
+            },
+            {
+              "path": "docs/brand/",
+              "files": 1,
+              "add": 0,
+              "del": 0,
+              "kinds": {
+                "documents": 0
+              },
+              "system": "build-and-ci-skeleton"
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 59,
+          "add": 9000,
+          "del": 0,
+          "kinds": {
+            "tests": 7342,
+            "build": 1658
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 57,
+              "add": 8818,
+              "del": 0,
+              "kinds": {
+                "tests": 7342,
+                "build": 1476
+              },
+              "system": "build-and-ci-skeleton",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 45,
+                  "add": 7342,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 7342
+                  },
+                  "system": "build-and-ci-skeleton",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 45,
+                      "add": 7342,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 7342
+                      },
+                      "system": "build-and-ci-skeleton"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 12,
+                  "add": 1476,
+                  "del": 0,
+                  "kinds": {
+                    "build": 1476
+                  },
+                  "system": "build-and-ci-skeleton",
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 12,
+                      "add": 1476,
+                      "del": 0,
+                      "kinds": {
+                        "build": 1476
+                      },
+                      "system": "build-and-ci-skeleton"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "legacy/",
+          "files": 46,
+          "add": 3964,
+          "del": 0,
+          "kinds": {
+            "code": 3805,
+            "tests": 159
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "legacy/src/",
+              "files": 46,
+              "add": 3964,
+              "del": 0,
+              "kinds": {
+                "code": 3805,
+                "tests": 159
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "legacy/src/main/",
+                  "files": 44,
+                  "add": 3805,
+                  "del": 0,
+                  "kinds": {
+                    "code": 3805
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "legacy/src/main/kotlin/",
+                      "files": 42,
+                      "add": 3752,
+                      "del": 0,
+                      "kinds": {
+                        "code": 3752
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "legacy/src/main/resources/",
+                      "files": 2,
+                      "add": 53,
+                      "del": 0,
+                      "kinds": {
+                        "code": 53
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "legacy/src/test/",
+                  "files": 2,
+                  "add": 159,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 159
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "legacy/src/test/kotlin/",
+                      "files": 2,
+                      "add": 159,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 159
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/",
+          "files": 46,
+          "add": 0,
+          "del": 3964,
+          "kinds": {
+            "code": 3805,
+            "tests": 159
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "src/main/",
+              "files": 44,
+              "add": 0,
+              "del": 3805,
+              "kinds": {
+                "code": 3805
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "src/main/kotlin/",
+                  "files": 42,
+                  "add": 0,
+                  "del": 3752,
+                  "kinds": {
+                    "code": 3752
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "src/main/kotlin/bottools/",
+                      "files": 41,
+                      "add": 0,
+                      "del": 3751,
+                      "kinds": {
+                        "code": 3751
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "src/main/resources/",
+                  "files": 2,
+                  "add": 0,
+                  "del": 53,
+                  "kinds": {
+                    "code": 53
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "src/test/",
+              "files": 2,
+              "add": 0,
+              "del": 159,
+              "kinds": {
+                "tests": 159
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "src/test/kotlin/",
+                  "files": 2,
+                  "add": 0,
+                  "del": 159,
+                  "kinds": {
+                    "tests": 159
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "website/",
+          "files": 8,
+          "add": 864,
+          "del": 0,
+          "kinds": {
+            "documents": 864
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "website/assets/",
+              "files": 3,
+              "add": 656,
+              "del": 0,
+              "kinds": {
+                "documents": 656
+              },
+              "system": "build-and-ci-skeleton"
+            }
+          ]
+        },
+        {
+          "path": ".github/",
+          "files": 6,
+          "add": 340,
+          "del": 35,
+          "kinds": {
+            "build": 375
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": ".github/workflows/",
+              "files": 4,
+              "add": 235,
+              "del": 6,
+              "kinds": {
+                "build": 241
+              },
+              "system": null,
+              "systems": 2
+            },
+            {
+              "path": ".github/scripts/",
+              "files": 2,
+              "add": 105,
+              "del": 29,
+              "kinds": {
+                "build": 134
+              },
+              "system": "repository-hygiene"
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 7,
+          "add": 326,
+          "del": 0,
+          "kinds": {
+            "code": 47,
+            "tests": 254,
+            "dump": 6,
+            "build": 19
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 5,
+              "add": 301,
+              "del": 0,
+              "kinds": {
+                "code": 47,
+                "tests": 254
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 3,
+                  "add": 254,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 254
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 3,
+                      "add": 254,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 254
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 2,
+                  "add": 47,
+                  "del": 0,
+                  "kinds": {
+                    "code": 47
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 2,
+                      "add": 47,
+                      "del": 0,
+                      "kinds": {
+                        "code": 47
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "bottools-core/api/",
+              "files": 1,
+              "add": 6,
+              "del": 0,
+              "kinds": {
+                "dump": 6
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "bottools/",
+          "files": 2,
+          "add": 53,
+          "del": 0,
+          "kinds": {
+            "dump": 0,
+            "build": 53
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "bottools/api/",
+              "files": 1,
+              "add": 0,
+              "del": 0,
+              "kinds": {
+                "dump": 0
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "bottools-stats/",
+          "files": 3,
+          "add": 51,
+          "del": 0,
+          "kinds": {
+            "tests": 34,
+            "dump": 0,
+            "build": 17
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "bottools-stats/src/",
+              "files": 1,
+              "add": 34,
+              "del": 0,
+              "kinds": {
+                "tests": 34
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "bottools-stats/src/test/",
+                  "files": 1,
+                  "add": 34,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 34
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-stats/src/test/kotlin/",
+                      "files": 1,
+                      "add": 34,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 34
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "bottools-stats/api/",
+              "files": 1,
+              "add": 0,
+              "del": 0,
+              "kinds": {
+                "dump": 0
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "gradle/",
+          "files": 3,
+          "add": 17,
+          "del": 2,
+          "kinds": {
+            "build": 19
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "gradle/wrapper/",
+              "files": 2,
+              "add": 6,
+              "del": 2,
+              "kinds": {
+                "build": 8
+              },
+              "system": "build-and-ci-skeleton"
+            }
+          ]
+        },
+        {
+          "path": "bottools-plugins/",
+          "files": 2,
+          "add": 15,
+          "del": 0,
+          "kinds": {
+            "dump": 0,
+            "build": 15
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "bottools-plugins/api/",
+              "files": 1,
+              "add": 0,
+              "del": 0,
+              "kinds": {
+                "dump": 0
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "bottools-data-sqlite/",
+          "files": 2,
+          "add": 14,
+          "del": 0,
+          "kinds": {
+            "dump": 0,
+            "build": 14
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "bottools-data-sqlite/api/",
+              "files": 1,
+              "add": 0,
+              "del": 0,
+              "kinds": {
+                "dump": 0
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "bottools-http/",
+          "files": 2,
+          "add": 14,
+          "del": 0,
+          "kinds": {
+            "dump": 0,
+            "build": 14
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "bottools-http/api/",
+              "files": 1,
+              "add": 0,
+              "del": 0,
+              "kinds": {
+                "dump": 0
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "config/",
+          "files": 1,
+          "add": 6,
+          "del": 0,
+          "kinds": {
+            "code": 6
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "config/detekt/",
+              "files": 1,
+              "add": 6,
+              "del": 0,
+              "kinds": {
+                "code": 6
+              },
+              "system": "build-and-ci-skeleton"
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/dashboard.html",
+          "add": 64931,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 60435,
+          "del": 309,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/plan.js",
+          "add": 59654,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/plan.json",
+          "add": 59651,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 58209,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 58209,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 3862,
+          "del": 23,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 2799,
+          "del": 17,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 2799,
+          "del": 17,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/plan.md",
+          "add": 2545,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/superseded/plan-2026-11-23.md",
+          "add": 2094,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/superseded/architecture-2026-11-23.md",
+          "add": 1848,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 1289,
+          "del": 52,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/superseded/roadmap-2026-11-23.md",
+          "add": 904,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "legacy/src/main/kotlin/bottools/dataprocessing/GuildDataParser.kt",
+          "add": 692,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "src/main/kotlin/bottools/dataprocessing/GuildDataParser.kt",
+          "add": 0,
+          "del": 692,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/research/README.md",
+          "add": 663,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/research/umbrella-strict-pins.md",
+          "add": 617,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/final-implementation.md",
+          "add": 610,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/research/github-workflows-and-settings.md",
+          "add": 590,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/research/documentation-abi-and-publishing-gates.md",
+          "add": 542,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/research/kotlin-2-5-consumers.md",
+          "add": 501,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/research/detekt-on-the-toolchain.md",
+          "add": 485,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/research/logging-backend-check.md",
+          "add": 425,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 37,
+          "del": 371,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "website/assets/styles.css",
+          "add": 406,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/research/kotlin-2-5-toolchain.md",
+          "add": 402,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "legacy/src/main/kotlin/bottools/commands/Command.kt",
+          "add": 391,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "src/main/kotlin/bottools/commands/Command.kt",
+          "add": 0,
+          "del": 391,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/consequences.md",
+          "add": 377,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/bottools/buildlogic/SampleProject.kt",
+          "add": 312,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/bottools/buildlogic/StrictPinConsumerEndToEndTest.kt",
+          "add": 284,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektSuspendFunSwallowedCancellationIntegrationTest.kt",
+          "add": 276,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/BotToolsBuild.kt",
+          "add": 270,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/VerifyJavaFloorComponentTest.kt",
+          "add": 269,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/VerifyReleasableMetadataComponentTest.kt",
+          "add": 267,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/ReleasableMetadataScanComponentTest.kt",
+          "add": 255,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/dokka/styles/dokka-styles.css",
+          "add": 246,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/LoggingBackendScanComponentTest.kt",
+          "add": 242,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/buildlogic/UmbrellaJarScanDeterministicTest.kt",
+          "add": 241,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/bottools/buildlogic/PublishToMavenLocalEndToEndTest.kt",
+          "add": 239,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "website/assets/site.js",
+          "add": 239,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/ReleasableMetadataIntegrationTest.kt",
+          "add": 238,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "legacy/src/main/kotlin/bottools/botactions/online/Connector.kt",
+          "add": 231,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "src/main/kotlin/bottools/botactions/online/Connector.kt",
+          "add": 0,
+          "del": 231,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/VerifyUmbrellaJarsComponentTest.kt",
+          "add": 227,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/JavaFloorScanComponentTest.kt",
+          "add": 222,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DokkaConventionIntegrationTest.kt",
+          "add": 218,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/KotlinLibraryConventionIntegrationTest.kt",
+          "add": 207,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "LICENSE",
+          "add": 202,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 188,
+        "add": 9720,
+        "del": 2898
+      }
+    }
+  },
   "systems": [
     {
       "slug": "build-and-ci-skeleton",
@@ -1656,10 +2832,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-05T16:52:56Z",
-    "updated": "2026-12-06T05:06:07Z",
-    "detail": "Your answer: granted at the team's console, as the job KotlinBottools #3 landing settings. The GitHub Pages source is set first, then the pull request is opened and merged once its four checks pass, then the merge methods, the ruleset on main and the two issue-body edits.",
+    "step": "landed",
+    "since": "2026-12-06T05:18:03Z",
+    "updated": "2026-12-06T05:18:03Z",
+    "detail": "Landed in PR #61.",
     "steps": [
       "sizing",
       "interview",
@@ -1674,9 +2850,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -2455,9 +3629,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     },
     "open": [],
     "event": {
-      "name": "implementation-stage",
-      "at": "2026-12-06T05:06:07Z",
-      "note": "S16 reported done"
+      "name": "landed",
+      "at": "2026-12-06T05:18:03Z"
     },
     "history": {
       "sizing": [
@@ -55598,6 +56771,88 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "answered": "2026-12-05T16:52:56Z"
             }
           ]
+        },
+        {
+          "since": "2026-12-05T16:52:56Z",
+          "ended": "2026-12-06T05:10:06Z",
+          "endedBy": "landed",
+          "to": "merge",
+          "event": {
+            "name": "implementation-stage",
+            "at": "2026-12-06T05:06:07Z",
+            "note": "S16 reported done"
+          },
+          "detail": "Your answer: granted at the team's console, as the job KotlinBottools #3 landing settings. The GitHub Pages source is set first, then the pull request is opened and merged once its four checks pass, then the merge methods, the ruleset on main and the two issue-body edits.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-05T14:34:33Z",
+                "finished": "2026-12-05T14:43:28Z",
+                "report": "The branch is up to date with main at 68ee5a5, with no version moved. The documentation check found the KDoc contracts thorough and accurate, and eighteen things to correct: the imports are not yet grouped as the organisation's commenting rule asks; a few comments and two KDoc blocks are stale or give reasons for a design rather than the contract; copied headers still name WebTools; some test comments point at the plan rather than stating the fact; and the root build keeps only one of the two Kotlin plugins on its classpath for the API reference. They are applied now, with no behaviour, API or test changed."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-05T14:43:28Z",
+                "finished": "2026-12-05T15:19:26Z",
+                "report": "The inline documentation now meets the organisation's documentation levels and its import rule: the imports of every changed Kotlin file are grouped, stale and plan-citing comments are corrected, copied headers name BotTools, and the root build keeps both Kotlin plugins on its classpath for the API reference. A second reading found the API reference and the imports compliant, and its last small corrections are made. With comments, regions and imports set aside, the code is unchanged but for that one plugin line; every build-logic test and the root build pass. The API reference builds from scratch with no warning. The plan's as-built record and consequences are now being brought to their final state."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-05T15:19:26Z",
+                "report": "The inline documentation now meets the organisation's documentation levels and its import rule: the imports of every changed Kotlin file are grouped, stale and plan-citing comments are corrected, copied headers name BotTools, and the root build keeps both Kotlin plugins on its classpath for the API reference. A second reading found the API reference and the imports compliant, and its last small corrections are made. With comments, regions and imports set aside, the code is unchanged but for that one plugin line; every build-logic test and the root build pass. The API reference builds from scratch with no warning. The plan's as-built record and consequences are now being brought to their final state."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-05T15:19:26Z",
+                "finished": "2026-12-05T15:43:12Z",
+                "report": "The as-built record now holds what was built, the acceptance of the plan's eighteen requirements, the measurements and twenty-three deviations in one section, each citing the plan section it departs from; consequences.md holds the outcome of every assumption, none of which failed, the follow-ups still open and the known gaps. The parent consequences links this unit, and the earlier hygiene, residual-report and publication units' consequences carry dated notes closing the follow-ups this change completes. The README and the changelog are next."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-05T15:43:12Z",
+                "finished": "2026-12-05T15:45:07Z",
+                "report": "The README already describes what landed and needs no change. The changelog's Added entry now also names the umbrella's checked sources and javadoc jars, every module's POM metadata, the aggregated API reference and its check, the CI workflow's Maven Local publication and artifact check, the project site's accessibility and link checks, and that the Java floor check and the umbrella's jar checks take only a module's Kotlin files as source. The state boards are built next."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-05T15:45:07Z",
+                "finished": "2026-12-05T15:53:45Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-05T15:53:45Z",
+                "finished": "2026-12-05T15:57:01Z"
+              }
+            ]
+          }
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-06T05:10:06Z",
+          "ended": "2026-12-06T05:18:03Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-06T05:10:06Z"
+          },
+          "detail": "Landed in PR #61."
         }
       ]
     },
@@ -57454,6 +58709,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-11-23",
       "ref": "plan.md#the-move-to-kotlin-25-and-the-work-already-built",
       "note": "the same sixteen stages, revised for Kotlin 2.5: the Kotlin Gradle plugin 2.5.0-RC at language and API version 2.5, Dokka 2.3.0 and the library set chosen with it, with Gradle 9.7.1, JDA 6.7.0 and the Java floor of 21 unchanged; of the work built, S1 and S2 stand and three lines of build-logic's build file change, and the plan's earlier version is kept beside it"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-05",
+      "ref": "PR #61",
+      "note": "merged as 24d579d"
     }
   ],
   "trail": [
@@ -58327,6 +59589,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-06",
       "column": "built",
       "label": "Implementation done (16 stages)"
+    },
+    {
+      "date": "2026-12-06",
+      "column": "built",
+      "label": "Landed in PR #61, merge 24d579d",
+      "ref": "PR #61"
     }
   ],
   "rows": [
@@ -58357,76 +59625,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#52-dependency-direction"
         }
       ],
-      "asBuilt": {
-        "state": "deviated",
-        "summary": null,
-        "changes": [
-          {
-            "what": "`gradle/libs.versions.toml` pins jda-ktx 0.15.0, kotlinx-coroutines 1.11.0 and kotlinx-serialization 1.13.0 beside JDA 6.7.0, in place of jda-ktx 0.14.2, kotlinx-coroutines 1.10.2 and kotlinx-serialization 1.9.0.",
-            "why": "The library set is chosen again with the move to Kotlin 2.5: each is its library's newest release, and they work together on Kotlin 2.5 with JDA 6.7.0.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#the-multi-module-build-and-convention-plugins",
-            "link": "research/README.md#8-the-library-set-on-kotlin-25"
-          },
-          {
-            "what": "The step `constants` wrote `BotToolsBuild.kt` without `registerVerifyJavaFloor`, `registerVerifyNoLoggingBackend` and `registerVerifyReleasableMetadata`; each was added, with the component test that it wires its task's inputs, in the step that wrote its task, `floor`, `logging` or `metadata`. The file and its tests are the plan's once those steps ended.",
-            "why": "Each function returns a task type a later step writes, and those task files use `BotToolsBuild` in turn: with the three functions in it, `BotToolsBuild.kt` does not compile at the step `constants`, and the order of the steps cannot be reversed.",
-            "when": "stage S3, steps constants, floor, logging and metadata",
-            "ref": "final-implementation.md#the-three-registerverify-functions-are-built-with-their-tasks-not-in-the-step-constants"
-          },
-          {
-            "what": "`BuildLogicPluginsGatingTest` is written in stage S7, beside `RootScriptsAgreementGatingTest`; until then `build-logic` has no gating test and its `gatingTest` task, which fails on an empty run, is not run on its own.",
-            "why": "The plan's test plan holds the test, but no stage of its stage table writes it. The two gating tests are written together, so `gatingTest` gains both at once and S7's check runs it.",
-            "when": "stage S7",
-            "ref": "final-implementation.md#the-build-logic-plugins-gating-test-is-written-in-s7",
-            "link": "plan.md#build-logic-1"
-          }
-        ],
-        "statements": [
-          {
-            "text": "Built in stages S6 and S7: the five feature modules, `bottools-core`, `bottools-data-sqlite`, `bottools-http`, `bottools-stats` and `bottools-plugins`, and the umbrella `bottools`, each applying `bottools.published-library` with its published name and description, so all six share the group `io.github.spartanlaboratories` and the version `1.0.0-SNAPSHOT`; `RootScriptsAgreementGatingTest`, which checks that each module directory equals its artifact id, passes.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The included build `bottools-build-logic` holds `bottools.kotlin-library` and `bottools.published-library`, the second applying the first and setting the shared group and version; `IncludedBuildEndToEndTest` passes: a generated build applies both plugins from the included build, and a composite consumer resolves the umbrella and every module to projects whatever version it asks for. `BuildLogicPluginsGatingTest`, which no stage of the plan writes, was written in stage S7 beside `RootScriptsAgreementGatingTest`, and the two pass, 11 tests in two classes.",
-            "state": "amended",
-            "ref": "final-implementation.md#the-build-logic-plugins-gating-test-is-written-in-s7",
-            "excerpt": {
-              "ref": "final-implementation.md#the-build-logic-plugins-gating-test-is-written-in-s7",
-              "heading": "The build-logic plugins gating test is written in S7",
-              "paragraph": "Departs from: `plan.md`, Test plan, `build-logic`, which holds `BuildLogicPluginsGatingTest` (both convention plugin ids exist as files, `bottools.published-library` applies `bottools.kotlin-library`, the build identity is `bottools-build-logic`) while no stage of `plan.md`, The stages writes it. · As built: it is written in S7, beside `RootScriptsAgreementGatingTest`, which S7 writes. Until then `build-logic` has no gating test, and its `gatingTest` task, which fails on an empty run, is not run on its own; `test` runs the gating, component and deterministic packages together and passes. · …",
-              "hash": "027d81b31bec"
-            }
-          },
-          {
-            "text": "`BotToolsBuild.kt` holds the one version constant, `BotToolsBuild.VERSION` at `1.0.0-SNAPSHOT`, beside the group and the build’s other constants, and `bottools.published-library` sets it on every module; its component and deterministic tests pass. Its three `registerVerify…` functions were added in the steps that wrote their tasks, `floor`, `logging` and `metadata`, not in the step `constants`, and the file and its tests are the plan’s once those steps ended.",
-            "state": "amended",
-            "ref": "final-implementation.md#the-three-registerverify-functions-are-built-with-their-tasks-not-in-the-step-constants",
-            "excerpt": {
-              "ref": "final-implementation.md#the-three-registerverify-functions-are-built-with-their-tasks-not-in-the-step-constants",
-              "heading": "The three `registerVerify…` functions are built with their tasks, not in the step `constants`",
-              "paragraph": "Departs from: `plan.md`, S3 — build-logic foundation, whose step `constants` writes all of `BotToolsBuild.kt` and passes the component test of every behaviour the Test plan names for it, before the steps `floor`, `logging` and `metadata` write the task types. · As built: the step `constants` writes `BotToolsBuild.kt` without `registerVerifyJavaFloor`, `registerVerifyNoLoggingBackend` and `registerVerifyReleasableMetadata`, with the tests of everything else in it. Each of the three functions, and the component test that it wires its task's inputs, is added in the step that writes the task it …",
-              "hash": "83c062699607"
-            }
-          },
-          {
-            "text": "`gradle/libs.versions.toml` holds the library versions the module scripts use: JDA 6.7.0, jda-ktx 0.15.0, kotlinx-coroutines 1.11.0 and kotlinx-serialization 1.13.0, the last three in place of 0.14.2, 1.10.2 and 1.9.0, as the plan revised for Kotlin 2.5 decided.",
-            "state": "deviated"
-          },
-          {
-            "text": "In stage S2 all 46 tracked 7.x source files moved unchanged into `legacy/src/` as pure renames, a folder nothing builds from. In stage S13 a scratch clone of the change set held `legacy/` at its new paths and no `src/`, the history and tree scans read it clean, each scanned commit count equal to git’s own, and the canary found every planted secret.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The five files with verdicts of their own in the architecture moved into `legacy/src/` unchanged with the rest; their verdicts wait for the phases that take them up.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The old root `settings.gradle.kts`, `build.gradle.kts` and `gradle.properties` were replaced in place in stage S6, and the full build of the five modules and the root, every task re-executed, ended BUILD SUCCESSFUL with no warning.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -58557,6 +59755,76 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, The multi-module build and convention plugins; The `legacy/` folder; S2, S3, S4, S6",
         "link": "plan.md#the-multi-module-build-and-convention-plugins"
+      },
+      "asBuilt": {
+        "state": "deviated",
+        "summary": null,
+        "changes": [
+          {
+            "what": "`gradle/libs.versions.toml` pins jda-ktx 0.15.0, kotlinx-coroutines 1.11.0 and kotlinx-serialization 1.13.0 beside JDA 6.7.0, in place of jda-ktx 0.14.2, kotlinx-coroutines 1.10.2 and kotlinx-serialization 1.9.0.",
+            "why": "The library set is chosen again with the move to Kotlin 2.5: each is its library's newest release, and they work together on Kotlin 2.5 with JDA 6.7.0.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#the-multi-module-build-and-convention-plugins",
+            "link": "research/README.md#8-the-library-set-on-kotlin-25"
+          },
+          {
+            "what": "The step `constants` wrote `BotToolsBuild.kt` without `registerVerifyJavaFloor`, `registerVerifyNoLoggingBackend` and `registerVerifyReleasableMetadata`; each was added, with the component test that it wires its task's inputs, in the step that wrote its task, `floor`, `logging` or `metadata`. The file and its tests are the plan's once those steps ended.",
+            "why": "Each function returns a task type a later step writes, and those task files use `BotToolsBuild` in turn: with the three functions in it, `BotToolsBuild.kt` does not compile at the step `constants`, and the order of the steps cannot be reversed.",
+            "when": "stage S3, steps constants, floor, logging and metadata",
+            "ref": "final-implementation.md#42-three-pieces-are-built-in-later-steps-than-the-stage-table-gives-them"
+          },
+          {
+            "what": "`BuildLogicPluginsGatingTest` is written in stage S7, beside `RootScriptsAgreementGatingTest`; until then `build-logic` has no gating test and its `gatingTest` task, which fails on an empty run, is not run on its own.",
+            "why": "The plan's test plan holds the test, but no stage of its stage table writes it. The two gating tests are written together, so `gatingTest` gains both at once and S7's check runs it.",
+            "when": "stage S7",
+            "ref": "final-implementation.md#42-three-pieces-are-built-in-later-steps-than-the-stage-table-gives-them",
+            "link": "plan.md#build-logic-1"
+          }
+        ],
+        "statements": [
+          {
+            "text": "Built in stages S6 and S7: the five feature modules, `bottools-core`, `bottools-data-sqlite`, `bottools-http`, `bottools-stats` and `bottools-plugins`, and the umbrella `bottools`, each applying `bottools.published-library` with its published name and description, so all six share the group `io.github.spartanlaboratories` and the version `1.0.0-SNAPSHOT`; `RootScriptsAgreementGatingTest`, which checks that each module directory equals its artifact id, passes.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The included build `bottools-build-logic` holds `bottools.kotlin-library` and `bottools.published-library`, the second applying the first and setting the shared group and version; `IncludedBuildEndToEndTest` passes: a generated build applies both plugins from the included build, and a composite consumer resolves the umbrella and every module to projects whatever version it asks for. `BuildLogicPluginsGatingTest`, which no stage of the plan writes, was written in stage S7 beside `RootScriptsAgreementGatingTest`, and the two pass, 11 tests in two classes.",
+            "state": "amended",
+            "ref": "final-implementation.md#42-three-pieces-are-built-in-later-steps-than-the-stage-table-gives-them",
+            "excerpt": {
+              "ref": "final-implementation.md#42-three-pieces-are-built-in-later-steps-than-the-stage-table-gives-them",
+              "heading": "4.2 Three pieces are built in later steps than the stage table gives them",
+              "paragraph": "Departs from: `plan.md`, The stages: the step `constants` of S3 writes all of `BotToolsBuild.kt`; S4's step `e2e-and-cache-tests` (S4) holds every end-to-end test of the Test plan; and no stage writes `BuildLogicPluginsGatingTest`, which the Test plan holds. · As built: · the step `constants` writes `BotToolsBuild.kt` without `registerVerifyJavaFloor`, `registerVerifyNoLoggingBackend` and `registerVerifyReleasableMetadata`; each of the three, with the component test of its wiring, is written in the step that writes the task it registers: `floor`, `logging` and `metadata`; · …",
+              "hash": "4d5908a9b6d5"
+            }
+          },
+          {
+            "text": "`BotToolsBuild.kt` holds the one version constant, `BotToolsBuild.VERSION` at `1.0.0-SNAPSHOT`, beside the group and the build’s other constants, and `bottools.published-library` sets it on every module; its component and deterministic tests pass. Its three `registerVerify…` functions were added in the steps that wrote their tasks, `floor`, `logging` and `metadata`, not in the step `constants`, and the file and its tests are the plan’s once those steps ended.",
+            "state": "amended",
+            "ref": "final-implementation.md#42-three-pieces-are-built-in-later-steps-than-the-stage-table-gives-them",
+            "excerpt": {
+              "ref": "final-implementation.md#42-three-pieces-are-built-in-later-steps-than-the-stage-table-gives-them",
+              "heading": "4.2 Three pieces are built in later steps than the stage table gives them",
+              "paragraph": "Departs from: `plan.md`, The stages: the step `constants` of S3 writes all of `BotToolsBuild.kt`; S4's step `e2e-and-cache-tests` (S4) holds every end-to-end test of the Test plan; and no stage writes `BuildLogicPluginsGatingTest`, which the Test plan holds. · As built: · the step `constants` writes `BotToolsBuild.kt` without `registerVerifyJavaFloor`, `registerVerifyNoLoggingBackend` and `registerVerifyReleasableMetadata`; each of the three, with the component test of its wiring, is written in the step that writes the task it registers: `floor`, `logging` and `metadata`; · …",
+              "hash": "4d5908a9b6d5"
+            }
+          },
+          {
+            "text": "`gradle/libs.versions.toml` holds the library versions the module scripts use: JDA 6.7.0, jda-ktx 0.15.0, kotlinx-coroutines 1.11.0 and kotlinx-serialization 1.13.0, the last three in place of 0.14.2, 1.10.2 and 1.9.0, as the plan revised for Kotlin 2.5 decided.",
+            "state": "deviated"
+          },
+          {
+            "text": "In stage S2 all 46 tracked 7.x source files moved unchanged into `legacy/src/` as pure renames, a folder nothing builds from. In stage S13 a scratch clone of the change set held `legacy/` at its new paths and no `src/`, the history and tree scans read it clean, each scanned commit count equal to git’s own, and the canary found every planted secret.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The five files with verdicts of their own in the architecture moved into `legacy/src/` unchanged with the rest; their verdicts wait for the phases that take them up.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The old root `settings.gradle.kts`, `build.gradle.kts` and `gradle.properties` were replaced in place in stage S6, and the full build of the five modules and the root, every task re-executed, ended BUILD SUCCESSFUL with no warning.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -58597,68 +59865,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#15-risks-at-the-systems-level"
         }
       ],
-      "asBuilt": {
-        "state": "deviated",
-        "summary": null,
-        "changes": [
-          {
-            "what": "The Kotlin Gradle plugin and the serialization compiler plugin are pinned at 2.5.0-RC, in place of 2.2.21, and move to 2.5.0 when it is released, before the first release; every module compiles at language and API version 2.5, set in `bottools.kotlin-library`.",
-            "why": "The build moves to Kotlin 2.5, the newest Kotlin line. The Gradle 9.7.1 wrapper is inside the 2.5.0-RC plugin's range, so it stays, and so do the JDK 21 toolchain and the Java floor of 21.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#the-toolchain-and-java-floor",
-            "link": "research/README.md#6-the-kotlin-250-rc-toolchain"
-          },
-          {
-            "what": "Library code may use the language features of Kotlin 2.5, and no Kotlin context parameters appear in a public signature; internal code may use their stable form.",
-            "why": "Decided with the move. Context arguments and callable references to such functions are still experimental in 2.5.0-RC, and adding one to a published function later changes its signature.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#the-toolchain-and-java-floor",
-            "link": "research/README.md#7-what-the-move-asks-of-consumers"
-          },
-          {
-            "what": "Consumers compile with Kotlin 2.4.0 or newer and take `kotlin-stdlib` 2.5 at compile and run time.",
-            "why": "A class compiled at language version 2.5 carries Kotlin metadata 2.5.0, which Kotlin 2.4 reads and older compilers do not, and API version 2.5 needs a 2.5 standard library at run time.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#the-toolchain-and-java-floor",
-            "link": "research/README.md#7-what-the-move-asks-of-consumers"
-          },
-          {
-            "what": "`JavaFloorCheckIntegrationTest`, five tests, drives `verifyJavaFloor` through its real wiring in generated published modules: a module within the floor passes and writes its report, and a `runtimeOnly` jar holding a class of major 66 fails `check`, naming the entry and its version, with no report written. The plan named no integration test of the failure path.",
-            "why": "Stage S8 leaves the failure path to a TestKit proof that no planned test gave. The dependency is `runtimeOnly` so that it is on the runtime classpath the check reads and off the compile classpath, whose readers would reject a header-only class first.",
-            "when": "the Correction after Quality Review 1, during stage S15",
-            "ref": "final-implementation.md#the-java-floor-checks-failure-path-has-an-integration-test",
-            "link": "plan.md#s8--the-real-build"
-          },
-          {
-            "what": "`bottools.published-library` gives `verifyJavaFloor` only the Kotlin files of a module's `src/main/kotlin` as the module's sources; the plan's listing gave it the whole folder.",
-            "why": "`VerifyJavaFloor` passes a module whose sources hold no file, with a count of zero, but with the whole folder a file that is not Kotlin, such as a `.gitkeep` in a module with no source yet, failed it with \"no class to verify\". With the filter, such a file leaves `:bottools-http:verifyJavaFloor` passing, with no class checked.",
-            "when": "the Correction after Quality Review 3, during stage S15",
-            "ref": "final-implementation.md#the-java-floor-check-takes-only-a-modules-kotlin-files-as-its-source",
-            "link": "plan.md#build-logic"
-          }
-        ],
-        "statements": [
-          {
-            "text": "Built on the Gradle 9.7.1 wrapper, its distribution checksum pinned, with the JDK 21 toolchain and the foojay resolver 1.0.0, as planned; the Kotlin Gradle plugin and the serialization plugin were pinned at `2.5.0-RC` in place of 2.2.21, as the plan revised for Kotlin 2.5 decided, and every module compiles at language and API version 2.5. In stage S8 the whole build passed from a clean copy of the change set with no warning, and a consumer on the Kotlin JVM plugin 2.4.21 compiled against the published modules, taking `kotlin-stdlib` 2.5.0-RC.",
-            "state": "deviated"
-          },
-          {
-            "text": "`BotToolsBuild` holds `JAVA_FLOOR`, 21, as a constant apart from `JDK_TOOLCHAIN`; `bottools.kotlin-library` sets `jvmTarget`, `-Xjdk-release` and the Java compatibility at the floor, so both published variants declare `org.gradle.jvm.version` 21, which `PublishedJvmVersionAttributeIntegrationTest` asserts.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`VerifyJavaFloor`, registered by `BotToolsBuild.registerVerifyJavaFloor` and joined to `check` by `bottools.published-library`, fails a class above the floor or a variant that declares another floor, as its component tests show. In stage S8 it ran and passed in each of the six projects of the clean build; with `-Xjdk-release=21` removed it still passed, as the plan expected, since it reads the bytes and the metadata, not the flags. In the Correction after Quality Review 1, `JavaFloorCheckIntegrationTest` was added to drive its failure path through its real wiring in generated published modules: a runtime-only dependency jar holding a class of major 66 fails `check` at the floor check, naming the jar entry and its version, and no report is written. Corrected after Quality Review 3, it takes only the Kotlin files under a module's `src/main/kotlin` as the module's sources, so a placeholder file in a module with no source leaves it passing with no class checked.",
-            "state": "amended",
-            "ref": "final-implementation.md#the-java-floor-checks-failure-path-has-an-integration-test",
-            "excerpt": {
-              "ref": "final-implementation.md#the-java-floor-checks-failure-path-has-an-integration-test",
-              "heading": "The Java floor check's failure path has an integration test",
-              "paragraph": "Departs from: `plan.md`, Test plan, `build-logic`, which names no integration test of `verifyJavaFloor`'s failure path, while `plan.md`, S8 — The real build says that path \"is proved by the TestKit tests on generated jars\". · As built: the integration test `JavaFloorCheckIntegrationTest` (five tests) runs `check` on generated published modules: a module within the floor passes and writes the report, and a `runtimeOnly` file dependency holding a header-only class of major 66 (Java 22) fails `check` at `verifyJavaFloor`, naming the entry and its version, with no report written. The module's own …",
-              "hash": "269a5aa75195"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -58668,8 +59874,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "excerpt": {
               "ref": "plan.md#the-toolchain-and-java-floor",
               "heading": "The toolchain and Java floor",
-              "paragraph": "`bottools.kotlin-library` sets `kotlin { jvmToolchain(21) }` (`BotToolsBuild.JDK_TOOLCHAIN`). `settings.gradle.kts` applies `org.gradle.toolchains.foojay-resolver-convention` 1.0.0, which Gradle 9 needs. · One constant, `BotToolsBuild.JAVA_FLOOR = 21`, sets the Kotlin `jvmTarget`, `-Xjdk-release=21` (it fails unless `jvmTarget` is the same, because the Kotlin plugin always passes `-jvm-target`) and the Java `sourceCompatibility`/`targetCompatibility`, which write `org.gradle.jvm.version` on the `apiElements` and `runtimeElements` variants. Both constants are 21 and are separate on purpose: …",
-              "hash": "b84a6dd11895"
+              "paragraph": "`bottools.kotlin-library` sets `kotlin { jvmToolchain(21) }` (`BotToolsBuild.JDK_TOOLCHAIN`). `settings.gradle.kts` applies `org.gradle.toolchains.foojay-resolver-convention` 1.0.0, which Gradle 9 needs. · Kotlin 2.5. The Kotlin Gradle plugin and the serialization compiler plugin are `2.5.0-RC` and move to `2.5.0` when it is released and in any case before the first release (planned for December 2026 on Kotlin's approximate schedule). The Gradle wrapper stays 9.7.1: the plugin enforces a minimum of 8.14, checks no maximum and tests 8.14.5 to 9.8.1 with 9.7.0 named, and no Gradle release …",
+              "hash": "eef73e2f3d6e"
             }
           },
           {
@@ -58737,6 +59943,68 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, The toolchain and Java floor; Assumptions; S1, S3, S8",
         "link": "plan.md#the-toolchain-and-java-floor"
+      },
+      "asBuilt": {
+        "state": "deviated",
+        "summary": null,
+        "changes": [
+          {
+            "what": "The Kotlin Gradle plugin and the serialization compiler plugin are pinned at 2.5.0-RC, in place of 2.2.21, and move to 2.5.0 when it is released, before the first release; every module compiles at language and API version 2.5, set in `bottools.kotlin-library`.",
+            "why": "The build moves to Kotlin 2.5, the newest Kotlin line. The Gradle 9.7.1 wrapper is inside the 2.5.0-RC plugin's range, so it stays, and so do the JDK 21 toolchain and the Java floor of 21.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#the-toolchain-and-java-floor",
+            "link": "research/README.md#6-the-kotlin-250-rc-toolchain"
+          },
+          {
+            "what": "Library code may use the language features of Kotlin 2.5, and no Kotlin context parameters appear in a public signature; internal code may use their stable form.",
+            "why": "Decided with the move. Context arguments and callable references to such functions are still experimental in 2.5.0-RC, and adding one to a published function later changes its signature.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#the-toolchain-and-java-floor",
+            "link": "research/README.md#7-what-the-move-asks-of-consumers"
+          },
+          {
+            "what": "Consumers compile with Kotlin 2.4.0 or newer and take `kotlin-stdlib` 2.5 at compile and run time.",
+            "why": "A class compiled at language version 2.5 carries Kotlin metadata 2.5.0, which Kotlin 2.4 reads and older compilers do not, and API version 2.5 needs a 2.5 standard library at run time.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#the-toolchain-and-java-floor",
+            "link": "research/README.md#7-what-the-move-asks-of-consumers"
+          },
+          {
+            "what": "`JavaFloorCheckIntegrationTest`, five tests, drives `verifyJavaFloor` through its real wiring in generated published modules: a module within the floor passes and writes its report, and a `runtimeOnly` jar holding a class of major 66 fails `check`, naming the entry and its version, with no report written. The plan named no integration test of the failure path.",
+            "why": "Stage S8 leaves the failure path to a TestKit proof that no planned test gave. The dependency is `runtimeOnly` so that it is on the runtime classpath the check reads and off the compile classpath, whose readers would reject a header-only class first.",
+            "when": "the Correction after Quality Review 1, during stage S15",
+            "ref": "final-implementation.md#48-the-java-floor-checks-failure-path-has-an-integration-test",
+            "link": "plan.md#s8--the-real-build"
+          },
+          {
+            "what": "`bottools.published-library` gives `verifyJavaFloor` only the Kotlin files of a module's `src/main/kotlin` as the module's sources; the plan's listing gave it the whole folder.",
+            "why": "`VerifyJavaFloor` passes a module whose sources hold no file, with a count of zero, but with the whole folder a file that is not Kotlin, such as a `.gitkeep` in a module with no source yet, failed it with \"no class to verify\". With the filter, such a file leaves `:bottools-http:verifyJavaFloor` passing, with no class checked.",
+            "when": "the Correction after Quality Review 3, during stage S15",
+            "ref": "final-implementation.md#415-the-java-floor-check-takes-only-a-modules-kotlin-files-as-its-source",
+            "link": "plan.md#build-logic"
+          }
+        ],
+        "statements": [
+          {
+            "text": "Built on the Gradle 9.7.1 wrapper, its distribution checksum pinned, with the JDK 21 toolchain and the foojay resolver 1.0.0, as planned; the Kotlin Gradle plugin and the serialization plugin were pinned at `2.5.0-RC` in place of 2.2.21, as the plan revised for Kotlin 2.5 decided, and every module compiles at language and API version 2.5. In stage S8 the whole build passed from a clean copy of the change set with no warning, and a consumer on the Kotlin JVM plugin 2.4.21 compiled against the published modules, taking `kotlin-stdlib` 2.5.0-RC.",
+            "state": "deviated"
+          },
+          {
+            "text": "`BotToolsBuild` holds `JAVA_FLOOR`, 21, as a constant apart from `JDK_TOOLCHAIN`; `bottools.kotlin-library` sets `jvmTarget`, `-Xjdk-release` and the Java compatibility at the floor, so both published variants declare `org.gradle.jvm.version` 21, which `PublishedJvmVersionAttributeIntegrationTest` asserts.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`VerifyJavaFloor`, registered by `BotToolsBuild.registerVerifyJavaFloor` and joined to `check` by `bottools.published-library`, fails a class above the floor or a variant that declares another floor, as its component tests show. In stage S8 it ran and passed in each of the six projects of the clean build; with `-Xjdk-release=21` removed it still passed, as the plan expected, since it reads the bytes and the metadata, not the flags. In the Correction after Quality Review 1, `JavaFloorCheckIntegrationTest` was added to drive its failure path through its real wiring in generated published modules: a runtime-only dependency jar holding a class of major 66 fails `check` at the floor check, naming the jar entry and its version, and no report is written. Corrected after Quality Review 3, it takes only the Kotlin files under a module's `src/main/kotlin` as the module's sources, so a placeholder file in a module with no source leaves it passing with no class checked.",
+            "state": "amended",
+            "ref": "final-implementation.md#48-the-java-floor-checks-failure-path-has-an-integration-test",
+            "excerpt": {
+              "ref": "final-implementation.md#48-the-java-floor-checks-failure-path-has-an-integration-test",
+              "heading": "4.8 The Java floor check's failure path has an integration test",
+              "paragraph": "Departs from: `plan.md`, Test plan, `build-logic`, which names no integration test of `verifyJavaFloor`'s failure path, while `plan.md`, S8 — The real build says that path \"is proved by the TestKit tests on generated jars\". · As built: the integration test `JavaFloorCheckIntegrationTest` (five tests) runs `check` on generated published modules: a module within the floor passes and writes the report, and a `runtimeOnly` file dependency holding a header-only class of major 66 (Java 22) fails `check` at `verifyJavaFloor`, naming the entry and its version, with no report written. The module's own …",
+              "hash": "969a1085fe4b"
+            }
+          }
+        ]
       }
     },
     {
@@ -58819,98 +60087,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "research/README.md#5-logging"
         }
       ],
-      "asBuilt": {
-        "state": "deviated",
-        "changes": [
-          {
-            "what": "Dokka is pinned at 2.3.0, in place of 2.2.0, and every Dokka source set analyses at language and API version 2.5.",
-            "why": "Dokka analyses with the compiler it embeds: 2.2.0's reads metadata only up to 2.4.0, so the 2.5.0-RC standard library is unreadable to it, while 2.3.0's reads metadata 2.5.0. Setting the version keeps a later Dokka at the build's version.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#the-documentation-abi-and-static-analysis-gates",
-            "link": "research/README.md#3-versions-the-documentation-and-abi-gates-and-modules-with-no-source-yet"
-          },
-          {
-            "what": "Until the Dokka pin moves to a release with the fix of regression 4620, no documented class inherits from another module's class a private member typed from that module's `implementation` dependency.",
-            "why": "Dokka 2.3.0 carries regression 4620 under `failOnWarning`; its fix is merged and in no release, and the move to the first release that carries it is a follow-up.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#the-documentation-abi-and-static-analysis-gates",
-            "link": "research/README.md#3-versions-the-documentation-and-abi-gates-and-modules-with-no-source-yet"
-          },
-          {
-            "what": "detekt stays at 2.0.0-alpha.6, now as the release whose type-resolved analysis reads this build's Kotlin 2.5 classes; in a file that uses a language feature that exists only from Kotlin 2.5, its analysis loses accuracy without failing the build, and nothing bars the feature.",
-            "why": "No detekt release is built on Kotlin 2.5 yet: alpha.6 embeds Kotlin 2.4.10, one minor below the build's. The pin moves to the first detekt release built on Kotlin 2.5.0.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#the-documentation-abi-and-static-analysis-gates",
-            "link": "research/README.md#1-static-analysis-with-detekt"
-          },
-          {
-            "what": "`DetektSuspendFunSwallowedCancellationIntegrationTest` asserts that without `config/detekt/detekt.yml`, `detektMain` and the plain `detekt` task fail, naming the missing file, and the rule is not reported; a further generated project holds the file with the rule switched off, where `check` passes without the finding. The plan's test said that without the file the rule does not run.",
-            "why": "`bottools.kotlin-library` passes the file's path to detekt whether or not it exists, so detekt stops before any rule runs: the absent file alone cannot show the override's part. The two cases together show that the file is required and that its one override switches the rule on.",
-            "when": "stage S4, step integration-tests",
-            "ref": "final-implementation.md#without-the-detekt-configuration-file-detekt-fails-rather-than-running-without-the-rule",
-            "link": "research/detekt-on-the-toolchain.md"
-          },
-          {
-            "what": "The five tests of `registerVerifyNoLoggingBackend` (the task's name, group, resolved files and their coordinates, its barred list and report path, a file from no module, a backend among the resolved modules, and a second registration) are the integration test `VerifyNoLoggingBackendRegistrationIntegrationTest`, unchanged in what they assert; `VerifyNoLoggingBackendComponentTest` keeps the nine tests of the task's action. The plan placed them in the component test.",
-            "why": "They resolve a real runtime classpath from jars and POMs published to a Maven repository in a local folder and share a Gradle home outside the test's temporary directory, so they cross the boundary of the component they test.",
-            "when": "the Correction after Quality Review 1, during stage S15",
-            "ref": "final-implementation.md#the-logging-checks-registration-tests-are-integration-tests",
-            "link": "plan.md#build-logic-1"
-          },
-          {
-            "what": "`PublishToMavenLocalEndToEndTest` reads a published module's POM and checks the metadata `bottools.published-library` sets for every module (the inception year, the project URL, the Apache 2.0 license's name and URL, the one developer, and the SCM URL, connection and developer connection) and the name and description the module's own script sets. The plan's test rows held no check of the POM's metadata.",
-            "why": "The plan's design sets this metadata and no test reached it.",
-            "when": "the Correction after Quality Review 3, during stage S15",
-            "ref": "final-implementation.md#the-umbrellas-guards-the-published-pom-and-the-project-site-have-further-tests",
-            "link": "plan.md#build-logic-1"
-          }
-        ],
-        "summary": null,
-        "statements": [
-          {
-            "text": "`bottools.kotlin-library` compiles every module in explicit API mode; in stage S8 a top-level declaration without a visibility modifier failed `compileKotlin` with the explicit-API error.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Dokka was pinned at 2.3.0 in place of 2.2.0, every source set analysed at language and API version 2.5, as the plan revised for Kotlin 2.5 decided; it runs in V2 mode, and `bottools.published-library` runs it with `reportUndocumented` and `failOnWarning` and joins its publication task to `check`. In stage S8 an undocumented public class failed `dokkaGeneratePublicationHtml`, and the clean build read `kotlin-stdlib` 2.5.0-RC with no warning.",
-            "state": "deviated"
-          },
-          {
-            "text": "The binary-compatibility validator 0.18.2 runs `apiCheck` in every module's `check`, with `@ExperimentalBotToolsApi` as its non-public marker, as `ApiValidationIntegrationTest` shows; in stage S8 the undocumented class also failed `apiCheck` until its dump, as the plan expected.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Every module committed its ABI dump: `bottools-core`'s holds exactly the two stability markers, and the four other feature modules' and the umbrella's are zero bytes, with no placeholder declaration.",
-            "state": "as-planned"
-          },
-          {
-            "text": "detekt stayed pinned at exactly 2.0.0-alpha.6, now as the release whose type-resolved analysis reads this build's Kotlin 2.5 classes; in a file that uses a language feature only Kotlin 2.5 has, and on a member the serialization compiler plugin generates, its analysis loses accuracy without failing the build.",
-            "state": "amended"
-          },
-          {
-            "text": "`bottools.kotlin-library` joins each compilation's type-resolving detekt task to `check`, over detekt's defaults and `config/detekt/detekt.yml`, whose one override switches `SuspendFunSwallowedCancellation` on; without the file detekt fails, naming it, which the integration test asserts in place of the rule not running. In stage S8 a `runCatching` around a suspend call failed `detektMain` naming the rule, while the plain `detekt` task passed.",
-            "state": "amended",
-            "ref": "final-implementation.md#without-the-detekt-configuration-file-detekt-fails-rather-than-running-without-the-rule",
-            "excerpt": {
-              "ref": "final-implementation.md#without-the-detekt-configuration-file-detekt-fails-rather-than-running-without-the-rule",
-              "heading": "Without the detekt configuration file, detekt fails rather than running without the rule",
-              "paragraph": "Departs from: `plan.md`, Test plan, `build-logic`, whose row for `DetektSuspendFunSwallowedCancellationIntegrationTest` says that with `config/detekt/detekt.yml` absent the rule does not run. · As built: with the file absent, `detektMain` and the plain `detekt` task fail with \"Path '…/detekt.yml' passed to --config does not exist.\", because `bottools.kotlin-library` passes the file's path to detekt whether or not it exists. The test asserts that failure and that the rule is not reported. A further generated project holds the file with the rule switched off (`active: false`, detekt's default); …",
-              "hash": "a22d8c9994ca"
-            }
-          },
-          {
-            "text": "`VerifyNoLoggingBackend`, registered by `BotToolsBuild.registerVerifyNoLoggingBackend`, runs in every published module's `check`; in stage S8 logback as an `implementation` dependency of `bottools-core` failed it, naming the module, the jar, the coordinates and the fix. Its registration tests are the integration test `VerifyNoLoggingBackendRegistrationIntegrationTest`, and its component test keeps the task's action: a departure from the plan's test plan, made in the Correction after Quality Review 1.",
-            "state": "amended",
-            "ref": "final-implementation.md#the-logging-checks-registration-tests-are-integration-tests",
-            "excerpt": {
-              "ref": "final-implementation.md#the-logging-checks-registration-tests-are-integration-tests",
-              "heading": "The logging check's registration tests are integration tests",
-              "paragraph": "Departs from: `plan.md`, Test plan, `build-logic`, whose component row for `VerifyNoLoggingBackendComponentTest` includes that `registerVerifyNoLoggingBackend` wires the runtime classpath's artifact files and their coordinates and that a second registration throws `InvalidUserDataException`. · As built: the five registration tests are the integration test `VerifyNoLoggingBackendRegistrationIntegrationTest`, unchanged in what they assert: the task's name and group, the resolved files, their coordinates, the default barred list and the report's path, a file from no module, a backend among the …",
-              "hash": "199034fa8c52"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -58931,7 +60107,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "plan.md#the-documentation-abi-and-static-analysis-gates",
               "heading": "The documentation, ABI and static-analysis gates",
               "paragraph": "Explicit API. `kotlin { explicitApi() }` in `bottools.kotlin-library`: a public declaration without a visibility modifier or an explicit return type fails `compileKotlin`. Tests are not subject to it.",
-              "hash": "95805b7805cc"
+              "hash": "3ee1b0cfe9af"
             }
           },
           {
@@ -58961,7 +60137,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "plan.md#the-documentation-abi-and-static-analysis-gates",
               "heading": "The documentation, ABI and static-analysis gates",
               "paragraph": "Explicit API. `kotlin { explicitApi() }` in `bottools.kotlin-library`: a public declaration without a visibility modifier or an explicit return type fails `compileKotlin`. Tests are not subject to it.",
-              "hash": "95805b7805cc"
+              "hash": "3ee1b0cfe9af"
             }
           },
           {
@@ -59039,6 +60215,98 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, The documentation, ABI and static-analysis gates; Logging and the backend check; S3, S4, S6, S8",
         "link": "plan.md#the-documentation-abi-and-static-analysis-gates"
+      },
+      "asBuilt": {
+        "state": "deviated",
+        "changes": [
+          {
+            "what": "Dokka is pinned at 2.3.0, in place of 2.2.0, and every Dokka source set analyses at language and API version 2.5.",
+            "why": "Dokka analyses with the compiler it embeds: 2.2.0's reads metadata only up to 2.4.0, so the 2.5.0-RC standard library is unreadable to it, while 2.3.0's reads metadata 2.5.0. Setting the version keeps a later Dokka at the build's version.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#the-documentation-abi-and-static-analysis-gates",
+            "link": "research/README.md#3-versions-the-documentation-and-abi-gates-and-modules-with-no-source-yet"
+          },
+          {
+            "what": "Until the Dokka pin moves to a release with the fix of regression 4620, no documented class inherits from another module's class a private member typed from that module's `implementation` dependency.",
+            "why": "Dokka 2.3.0 carries regression 4620 under `failOnWarning`; its fix is merged and in no release, and the move to the first release that carries it is a follow-up.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#the-documentation-abi-and-static-analysis-gates",
+            "link": "research/README.md#3-versions-the-documentation-and-abi-gates-and-modules-with-no-source-yet"
+          },
+          {
+            "what": "detekt stays at 2.0.0-alpha.6, now as the release whose type-resolved analysis reads this build's Kotlin 2.5 classes; in a file that uses a language feature that exists only from Kotlin 2.5, its analysis loses accuracy without failing the build, and nothing bars the feature.",
+            "why": "No detekt release is built on Kotlin 2.5 yet: alpha.6 embeds Kotlin 2.4.10, one minor below the build's. The pin moves to the first detekt release built on Kotlin 2.5.0.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#the-documentation-abi-and-static-analysis-gates",
+            "link": "research/README.md#1-static-analysis-with-detekt"
+          },
+          {
+            "what": "`DetektSuspendFunSwallowedCancellationIntegrationTest` asserts that without `config/detekt/detekt.yml`, `detektMain` and the plain `detekt` task fail, naming the missing file, and the rule is not reported; a further generated project holds the file with the rule switched off, where `check` passes without the finding. The plan's test said that without the file the rule does not run.",
+            "why": "`bottools.kotlin-library` passes the file's path to detekt whether or not it exists, so detekt stops before any rule runs: the absent file alone cannot show the override's part. The two cases together show that the file is required and that its one override switches the rule on.",
+            "when": "stage S4, step integration-tests",
+            "ref": "final-implementation.md#46-without-the-detekt-configuration-file-detekt-fails-rather-than-running-without-the-rule",
+            "link": "research/detekt-on-the-toolchain.md"
+          },
+          {
+            "what": "The five tests of `registerVerifyNoLoggingBackend` (the task's name, group, resolved files and their coordinates, its barred list and report path, a file from no module, a backend among the resolved modules, and a second registration) are the integration test `VerifyNoLoggingBackendRegistrationIntegrationTest`, unchanged in what they assert; `VerifyNoLoggingBackendComponentTest` keeps the nine tests of the task's action. The plan placed them in the component test.",
+            "why": "They resolve a real runtime classpath from jars and POMs published to a Maven repository in a local folder and share a Gradle home outside the test's temporary directory, so they cross the boundary of the component they test.",
+            "when": "the Correction after Quality Review 1, during stage S15",
+            "ref": "final-implementation.md#49-the-logging-checks-registration-tests-are-integration-tests",
+            "link": "plan.md#build-logic-1"
+          },
+          {
+            "what": "`PublishToMavenLocalEndToEndTest` reads a published module's POM and checks the metadata `bottools.published-library` sets for every module (the inception year, the project URL, the Apache 2.0 license's name and URL, the one developer, and the SCM URL, connection and developer connection) and the name and description the module's own script sets. The plan's test rows held no check of the POM's metadata.",
+            "why": "The plan's design sets this metadata and no test reached it.",
+            "when": "the Correction after Quality Review 3, during stage S15",
+            "ref": "final-implementation.md#414-the-umbrellas-jar-guards-the-published-pom-the-workflows-and-the-project-site-have-further-tests",
+            "link": "plan.md#build-logic-1"
+          }
+        ],
+        "summary": null,
+        "statements": [
+          {
+            "text": "`bottools.kotlin-library` compiles every module in explicit API mode; in stage S8 a top-level declaration without a visibility modifier failed `compileKotlin` with the explicit-API error.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Dokka was pinned at 2.3.0 in place of 2.2.0, every source set analysed at language and API version 2.5, as the plan revised for Kotlin 2.5 decided; it runs in V2 mode, and `bottools.published-library` runs it with `reportUndocumented` and `failOnWarning` and joins its publication task to `check`. In stage S8 an undocumented public class failed `dokkaGeneratePublicationHtml`, and the clean build read `kotlin-stdlib` 2.5.0-RC with no warning.",
+            "state": "deviated"
+          },
+          {
+            "text": "The binary-compatibility validator 0.18.2 runs `apiCheck` in every module's `check`, with `@ExperimentalBotToolsApi` as its non-public marker, as `ApiValidationIntegrationTest` shows; in stage S8 the undocumented class also failed `apiCheck` until its dump, as the plan expected.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Every module committed its ABI dump: `bottools-core`'s holds exactly the two stability markers, and the four other feature modules' and the umbrella's are zero bytes, with no placeholder declaration.",
+            "state": "as-planned"
+          },
+          {
+            "text": "detekt stayed pinned at exactly 2.0.0-alpha.6, now as the release whose type-resolved analysis reads this build's Kotlin 2.5 classes; in a file that uses a language feature only Kotlin 2.5 has, and on a member the serialization compiler plugin generates, its analysis loses accuracy without failing the build.",
+            "state": "amended"
+          },
+          {
+            "text": "`bottools.kotlin-library` joins each compilation's type-resolving detekt task to `check`, over detekt's defaults and `config/detekt/detekt.yml`, whose one override switches `SuspendFunSwallowedCancellation` on; without the file detekt fails, naming it, which the integration test asserts in place of the rule not running. In stage S8 a `runCatching` around a suspend call failed `detektMain` naming the rule, while the plain `detekt` task passed.",
+            "state": "amended",
+            "ref": "final-implementation.md#46-without-the-detekt-configuration-file-detekt-fails-rather-than-running-without-the-rule",
+            "excerpt": {
+              "ref": "final-implementation.md#46-without-the-detekt-configuration-file-detekt-fails-rather-than-running-without-the-rule",
+              "heading": "4.6 Without the detekt configuration file, detekt fails rather than running without the rule",
+              "paragraph": "Departs from: `plan.md`, Test plan, `build-logic`, whose row for `DetektSuspendFunSwallowedCancellationIntegrationTest` says that with `config/detekt/detekt.yml` absent the rule does not run. · As built: with the file absent, `detektMain` and the plain `detekt` task fail with \"Path '…/detekt.yml' passed to --config does not exist.\", because `bottools.kotlin-library` passes the file's path to detekt whether or not it exists. The test asserts that failure and that the rule is not reported. A further generated project holds the file with the rule switched off (`active: false`, detekt's default); …",
+              "hash": "985811c9f967"
+            }
+          },
+          {
+            "text": "`VerifyNoLoggingBackend`, registered by `BotToolsBuild.registerVerifyNoLoggingBackend`, runs in every published module's `check`; in stage S8 logback as an `implementation` dependency of `bottools-core` failed it, naming the module, the jar, the coordinates and the fix. Its registration tests are the integration test `VerifyNoLoggingBackendRegistrationIntegrationTest`, and its component test keeps the task's action: a departure from the plan's test plan, made in the Correction after Quality Review 1.",
+            "state": "amended",
+            "ref": "final-implementation.md#49-the-logging-checks-registration-tests-are-integration-tests",
+            "excerpt": {
+              "ref": "final-implementation.md#49-the-logging-checks-registration-tests-are-integration-tests",
+              "heading": "4.9 The logging check's registration tests are integration tests",
+              "paragraph": "Departs from: `plan.md`, Test plan, `build-logic`, whose component row for `VerifyNoLoggingBackendComponentTest` includes that `registerVerifyNoLoggingBackend` wires the runtime classpath's artifact files and their coordinates and that a second registration throws `InvalidUserDataException`. · As built: the five registration tests are the integration test `VerifyNoLoggingBackendRegistrationIntegrationTest`, asserting the task's name and group, the resolved files, their coordinates, the default barred list and the report's path, a file from no module, a backend among the resolved modules, and …",
+              "hash": "e6215dc9e5ff"
+            }
+          }
+        ]
       }
     },
     {
@@ -59068,20 +60336,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#9-cross-cutting-principles"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`bottools-core` holds `@SupportedExtension` and `@ExperimentalBotToolsApi` in `com.spartanlabs.bottools.annotation`, both public, documented and of binary retention, as `SupportedExtensionTest` and `ExperimentalBotToolsApiTest` assert; in stage S8 `apiCheck` read their class files in the clean build.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`@ExperimentalBotToolsApi` alone requires an opt-in, at error level; in stage S8 a consumer's use of a class it marks failed to compile without the opt-in and compiled with it.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -59137,6 +60391,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, The stability markers; S6, S8",
         "link": "plan.md#the-stability-markers"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`bottools-core` holds `@SupportedExtension` and `@ExperimentalBotToolsApi` in `com.spartanlabs.bottools.annotation`, both public, documented and of binary retention, as `SupportedExtensionTest` and `ExperimentalBotToolsApiTest` assert; in stage S8 `apiCheck` read their class files in the clean build.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`@ExperimentalBotToolsApi` alone requires an opt-in, at error level; in stage S8 a consumer's use of a class it marks failed to compile without the opt-in and compiled with it.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -59168,84 +60436,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#9-cross-cutting-principles"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "changes": [
-          {
-            "what": "`build-logic`'s tests assert with `kotlin.test` on JUnit 5.",
-            "why": "The revised plan names the assertion library: the tests of stage S3's step `constants` were written with it, and the plan's test plan is written to match them.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#test-plan"
-          },
-          {
-            "what": "`readsRootScripts()` in `build-logic/build.gradle.kts`, used by `gatingTest` and `test`, declares `build-logic`'s own `settings.gradle.kts` and `build.gradle.kts` as inputs beside the five root inputs the plan names.",
-            "why": "The gating tests read both files: the root-scripts agreement test compares the root settings' plugin versions with the marker dependencies in `build-logic/build.gradle.kts`, and the plugins test reads the build's name from `build-logic/settings.gradle.kts`. A file a test reads is an input of the task that runs it; left undeclared, an edit to either would not by itself run the gating tests again.",
-            "when": "stage S3, step build-files",
-            "ref": "final-implementation.md#the-gating-tasks-inputs-include-the-build-logic-builds-own-two-scripts",
-            "link": "plan.md#the-test-sets-and-their-tasks"
-          },
-          {
-            "what": "The integration and non-functional tests run their generated projects with TestKit's injected plugin classpath, `NestedBuild`'s default; only the end-to-end tests copy the `build-logic` sources into a generated composite and build them there. `build-logic/build.gradle.kts` is unchanged.",
-            "why": "The plugin under test is the working tree's either way: the injected classpath is this build's own `main` output with its runtime classpath, which holds the same Kotlin, Dokka and detekt plugins a composite would resolve, and the included-build path keeps an end-to-end test of its own. A composite for every integration test would compile the copied `build-logic` in each generated build and need the source directory and the sources added to two more tasks.",
-            "when": "stage S3, step support, for the TestKit tests of S4",
-            "ref": "final-implementation.md#the-integration-and-non-functional-tests-reach-the-plugins-through-testkits-injected-classpath",
-            "link": "plan.md#the-test-sets-and-their-tasks"
-          },
-          {
-            "what": "`readsRootScripts()` in `build-logic/build.gradle.kts`, used by `gatingTest` and `test`, also declares `config/detekt/detekt.yml`, the folder `bottools-core/src/main/kotlin/com/spartanlabs/bottools/annotation` and `build-logic`'s own `src/main/kotlin/*.gradle.kts` as inputs, beside the root scripts, the modules' build files, the version catalog and the workflows the plan names.",
-            "why": "The gating tests read these files: `RootScriptsAgreementGatingTest` checks that the detekt configuration activates the rule and that `BotToolsBuild.EXPERIMENTAL_MARKER` names an existing file and package, and `BuildLogicPluginsGatingTest` reads the two convention plugin files. A file a test reads is an input of the task that runs it; left undeclared, a change to one of them would not by itself run the gating tests again.",
-            "when": "stage S7",
-            "ref": "final-implementation.md#the-gating-tasks-inputs-include-the-detekt-configuration-the-markers-and-the-convention-plugin-files",
-            "link": "plan.md#the-test-sets-and-their-tasks"
-          },
-          {
-            "what": "Three deterministic tests cover the scans' pure functions beside their unchanged component tests: `ReleasableMetadataScanDeterministicTest`, `UmbrellaJarScanDeterministicTest` and `JavaFloorScanDeterministicTest`. `BotToolsBuildDeterministicTest` gains a seventh test, that release 5 maps to major 49 and an older release is rejected, and `LoggingBackendScanComponentTest` a case for coordinates without a group and a module name. The plan's one deterministic test was `BotToolsBuildDeterministicTest`.",
-            "why": "These functions map input to output with no side effect, which is what the deterministic tests cover; the added cases reach documented edges of `classFileMajor` and `barredBy` that no test reached.",
-            "when": "the Correction after Quality Review 1, during stage S15",
-            "ref": "final-implementation.md#the-scans-pure-helpers-have-deterministic-tests",
-            "link": "plan.md#build-logic-1"
-          },
-          {
-            "what": "The `build-logic` component tests that write and read files in a JUnit temporary directory (the scans' tests over generated jars, class directories and metadata files, and the task tests on a `ProjectBuilder` project) stay component tests, as the plan placed them.",
-            "why": "Each temporary directory is private to its test and deleted after it, nothing is shared and nothing reaches the network, so the tests stay isolated and repeatable; a test of a scan writes the files it reads. Kept where they are by the maintainer's decision.",
-            "when": "the Correction after Quality Review 1, during stage S15",
-            "ref": "final-implementation.md#the-build-logic-component-tests-that-use-a-temporary-directory-stay-component-tests",
-            "link": "plan.md#test-plan"
-          },
-          {
-            "what": "No gating test is added for `@SupportedExtension` and `@ExperimentalBotToolsApi` or for the `build-logic` units; the gating tests are the plan's three.",
-            "why": "Each build's `test` task, which runs the gating, component and deterministic tests together, is the check run before each commit, and the markers' component tests cover them. The maintainer's decision.",
-            "when": "the Correction after Quality Review 1, during stage S15",
-            "ref": "final-implementation.md#no-gating-test-covers-the-stability-markers-or-the-build-logic-units",
-            "link": "plan.md#the-test-sets-and-their-tasks"
-          },
-          {
-            "what": "Four component tests cover the test support classes: `JarClassesComponentTest` (the class-file versions, multi-release entries and entry names of a written jar), `ModuleMetadataComponentTest` (the variants, lookups and JVM version attribute of a written metadata file), `NestedBuildEnvironmentComponentTest` (the variables removed from a nested build's environment) and `TestReportsComponentTest` (the class names read from JUnit XML reports). The plan's test plan named no test of them.",
-            "why": "The integration and end-to-end tests draw their conclusions through these classes, so a fault in one would pass or fail those tests for the wrong reason.",
-            "when": "stage S3, step support; recorded in the Correction after Quality Review 3, during stage S15",
-            "ref": "final-implementation.md#the-test-support-classes-have-component-tests-of-their-own",
-            "link": "plan.md#build-logic-1"
-          }
-        ],
-        "summary": null,
-        "statements": [
-          {
-            "text": "`BotToolsBuild.TEST_SETS` names the seven test sets and `registerTestSetTasks` registers one `Test` task per set, `gatingTest` to `uatTest`, each filtered to its set's package `com.spartanlabs.testing.<set>.bottools.*` in the one `test` source set; `bottools.kotlin-library` registers them in every module and runs its tests on JUnit 5. In stage S4 `TestSetSelectionIntegrationTest` passed: each set's task runs only its package's tests, a set with no test passes, `test` runs every set and `check` none.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`build-logic` runs its own tests in the same set packages, `com.spartanlabs.testing.<set>.bottools.buildlogic.*`, through six test-set tasks of its own and a `test` that runs the gating, component and deterministic packages, each failing on an empty run; the `build-logic (TestKit)` job of `ci.yml` runs `test`, `integrationTest`, `e2eTest` and `nonfunctionalTest`, since `./gradlew build` does not run an included build's tests. The integration and non-functional tests reach the plugins through TestKit's injected classpath and only the end-to-end tests through a composite, the gating tasks declare every file the gating tests read as an input, and four component tests cover the test support classes: departures from the plan.",
-            "state": "amended",
-            "ref": "final-implementation.md#the-integration-and-non-functional-tests-reach-the-plugins-through-testkits-injected-classpath",
-            "excerpt": {
-              "ref": "final-implementation.md#the-integration-and-non-functional-tests-reach-the-plugins-through-testkits-injected-classpath",
-              "heading": "The integration and non-functional tests reach the plugins through TestKit's injected classpath",
-              "paragraph": "Departs from: `plan.md`, S4 — The convention plugins, where a generated project applies the plugin under test through a composite that includes a copy of the `build-logic` sources (`BuildLogicSource`), for every TestKit test of the stage; the stage's check repeats it (\"every generated project applies the plugins through the composite\"). · As built: the integration and non-functional tests run their generated projects with TestKit's injected plugin classpath (`NestedBuild`'s default, `GradleRunner.withPluginClasspath()`). Only the end-to-end tests copy the `build-logic` sources into a …",
-              "hash": "938476a0a1c6"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -59302,6 +60492,84 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, The test sets and their tasks; Current state; S3, S5",
         "link": "plan.md#the-test-sets-and-their-tasks"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "changes": [
+          {
+            "what": "`build-logic`'s tests assert with `kotlin.test` on JUnit 5.",
+            "why": "The revised plan names the assertion library: the tests of stage S3's step `constants` were written with it, and the plan's test plan is written to match them.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#test-plan"
+          },
+          {
+            "what": "`readsRootScripts()` in `build-logic/build.gradle.kts`, used by `gatingTest` and `test`, declares `build-logic`'s own `settings.gradle.kts` and `build.gradle.kts` as inputs beside the five root inputs the plan names.",
+            "why": "The gating tests read both files: the root-scripts agreement test compares the root settings' plugin versions with the marker dependencies in `build-logic/build.gradle.kts`, and the plugins test reads the build's name from `build-logic/settings.gradle.kts`. A file a test reads is an input of the task that runs it; left undeclared, an edit to either would not by itself run the gating tests again.",
+            "when": "stage S3, step build-files",
+            "ref": "final-implementation.md#41-the-gating-tasks-inputs-include-every-file-the-gating-tests-read",
+            "link": "plan.md#the-test-sets-and-their-tasks"
+          },
+          {
+            "what": "The integration and non-functional tests run their generated projects with TestKit's injected plugin classpath, `NestedBuild`'s default; only the end-to-end tests copy the `build-logic` sources into a generated composite and build them there. `build-logic/build.gradle.kts` is unchanged.",
+            "why": "The plugin under test is the working tree's either way: the injected classpath is this build's own `main` output with its runtime classpath, which holds the same Kotlin, Dokka and detekt plugins a composite would resolve, and the included-build path keeps an end-to-end test of its own. A composite for every integration test would compile the copied `build-logic` in each generated build and need the source directory and the sources added to two more tasks.",
+            "when": "stage S3, step support, for the TestKit tests of S4",
+            "ref": "final-implementation.md#44-the-integration-and-non-functional-tests-reach-the-plugins-through-testkits-injected-classpath",
+            "link": "plan.md#the-test-sets-and-their-tasks"
+          },
+          {
+            "what": "`readsRootScripts()` in `build-logic/build.gradle.kts`, used by `gatingTest` and `test`, also declares `config/detekt/detekt.yml`, the folder `bottools-core/src/main/kotlin/com/spartanlabs/bottools/annotation` and `build-logic`'s own `src/main/kotlin/*.gradle.kts` as inputs, beside the root scripts, the modules' build files, the version catalog and the workflows the plan names.",
+            "why": "The gating tests read these files: `RootScriptsAgreementGatingTest` checks that the detekt configuration activates the rule and that `BotToolsBuild.EXPERIMENTAL_MARKER` names an existing file and package, and `BuildLogicPluginsGatingTest` reads the two convention plugin files. A file a test reads is an input of the task that runs it; left undeclared, a change to one of them would not by itself run the gating tests again.",
+            "when": "stage S7",
+            "ref": "final-implementation.md#41-the-gating-tasks-inputs-include-every-file-the-gating-tests-read",
+            "link": "plan.md#the-test-sets-and-their-tasks"
+          },
+          {
+            "what": "Three deterministic tests cover the scans' pure functions beside their unchanged component tests: `ReleasableMetadataScanDeterministicTest`, `UmbrellaJarScanDeterministicTest` and `JavaFloorScanDeterministicTest`. `BotToolsBuildDeterministicTest` gains a seventh test, that release 5 maps to major 49 and an older release is rejected, and `LoggingBackendScanComponentTest` a case for coordinates without a group and a module name. The plan's one deterministic test was `BotToolsBuildDeterministicTest`.",
+            "why": "These functions map input to output with no side effect, which is what the deterministic tests cover; the added cases reach documented edges of `classFileMajor` and `barredBy` that no test reached.",
+            "when": "the Correction after Quality Review 1, during stage S15",
+            "ref": "final-implementation.md#411-the-scans-pure-helpers-have-deterministic-tests",
+            "link": "plan.md#build-logic-1"
+          },
+          {
+            "what": "The `build-logic` component tests that write and read files in a JUnit temporary directory (the scans' tests over generated jars, class directories and metadata files, and the task tests on a `ProjectBuilder` project) stay component tests, as the plan placed them.",
+            "why": "Each temporary directory is private to its test and deleted after it, nothing is shared and nothing reaches the network, so the tests stay isolated and repeatable; a test of a scan writes the files it reads. Kept where they are by the maintainer's decision.",
+            "when": "the Correction after Quality Review 1, during stage S15",
+            "ref": "final-implementation.md#410-the-build-logic-component-tests-that-use-a-temporary-directory-stay-component-tests",
+            "link": "plan.md#test-plan"
+          },
+          {
+            "what": "No gating test is added for `@SupportedExtension` and `@ExperimentalBotToolsApi` or for the `build-logic` units; the gating tests are the plan's three.",
+            "why": "Each build's `test` task, which runs the gating, component and deterministic tests together, is the check run before each commit, and the markers' component tests cover them. The maintainer's decision.",
+            "when": "the Correction after Quality Review 1, during stage S15",
+            "ref": "final-implementation.md#412-no-gating-test-covers-the-stability-markers-or-the-build-logic-units",
+            "link": "plan.md#the-test-sets-and-their-tasks"
+          },
+          {
+            "what": "Four component tests cover the test support classes: `JarClassesComponentTest` (the class-file versions, multi-release entries and entry names of a written jar), `ModuleMetadataComponentTest` (the variants, lookups and JVM version attribute of a written metadata file), `NestedBuildEnvironmentComponentTest` (the variables removed from a nested build's environment) and `TestReportsComponentTest` (the class names read from JUnit XML reports). The plan's test plan named no test of them.",
+            "why": "The integration and end-to-end tests draw their conclusions through these classes, so a fault in one would pass or fail those tests for the wrong reason.",
+            "when": "stage S3, step support; recorded in the Correction after Quality Review 3, during stage S15",
+            "ref": "final-implementation.md#413-the-test-support-classes-have-component-tests-of-their-own",
+            "link": "plan.md#build-logic-1"
+          }
+        ],
+        "summary": null,
+        "statements": [
+          {
+            "text": "`BotToolsBuild.TEST_SETS` names the seven test sets and `registerTestSetTasks` registers one `Test` task per set, `gatingTest` to `uatTest`, each filtered to its set's package `com.spartanlabs.testing.<set>.bottools.*` in the one `test` source set; `bottools.kotlin-library` registers them in every module and runs its tests on JUnit 5. In stage S4 `TestSetSelectionIntegrationTest` passed: each set's task runs only its package's tests, a set with no test passes, `test` runs every set and `check` none.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`build-logic` runs its own tests in the same set packages, `com.spartanlabs.testing.<set>.bottools.buildlogic.*`, through six test-set tasks of its own and a `test` that runs the gating, component and deterministic packages, each failing on an empty run; the `build-logic (TestKit)` job of `ci.yml` runs `test`, `integrationTest`, `e2eTest` and `nonfunctionalTest`, since `./gradlew build` does not run an included build's tests. The integration and non-functional tests reach the plugins through TestKit's injected classpath and only the end-to-end tests through a composite, the gating tasks declare every file the gating tests read as an input, and four component tests cover the test support classes: departures from the plan.",
+            "state": "amended",
+            "ref": "final-implementation.md#44-the-integration-and-non-functional-tests-reach-the-plugins-through-testkits-injected-classpath",
+            "excerpt": {
+              "ref": "final-implementation.md#44-the-integration-and-non-functional-tests-reach-the-plugins-through-testkits-injected-classpath",
+              "heading": "4.4 The integration and non-functional tests reach the plugins through TestKit's injected classpath",
+              "paragraph": "Departs from: `plan.md`, S4 — The convention plugins, where a generated project applies the plugin under test through a composite that includes a copy of the `build-logic` sources (`BuildLogicSource`), for every TestKit test of the stage; the stage's check repeats it (\"every generated project applies the plugins through the composite\"). · As built: the integration and non-functional tests run their generated projects with TestKit's injected plugin classpath (`NestedBuild`'s default, `GradleRunner.withPluginClasspath()`). Only the end-to-end tests copy the `build-logic` sources into a …",
+              "hash": "ce7e43dcad25"
+            }
+          }
+        ]
       }
     },
     {
@@ -59341,62 +60609,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "research/README.md#3-versions-the-documentation-and-abi-gates-and-modules-with-no-source-yet"
         }
       ],
-      "asBuilt": {
-        "state": "deviated",
-        "changes": [
-          {
-            "what": "The integration tests check jda-ktx 0.15.0 against JDA 6.7.0, and kotlinx-serialization-json 1.13.0 with the compiler plugin at 2.5.0-RC, in place of jda-ktx 0.14.2 and kotlinx-serialization-json 1.9.0.",
-            "why": "The library set is chosen again with the move to Kotlin 2.5.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#the-walking-skeletons-checks",
-            "link": "research/README.md#8-the-library-set-on-kotlin-25"
-          },
-          {
-            "what": "A consumer build on the Kotlin JVM plugin 2.4.21 compiles against the published modules once, in the real build's check.",
-            "why": "It proves the consumer floor of Kotlin 2.4.0 that the README states: 2.4.21, the newest of the 2.4 line, reads metadata as 2.4.0 does.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#s8--the-real-build",
-            "link": "research/README.md#7-what-the-move-asks-of-consumers"
-          },
-          {
-            "what": "With a signing key configured in the user-level Gradle properties, a snapshot publication is signed: S8's publication to a scratch Maven Local wrote `.asc` files beside every artifact. With none, as in `PublishToMavenLocalEndToEndTest`, which runs on a Gradle home of its own, it is unsigned. `signAllPublications()` is unchanged, and its comment in `bottools.published-library.gradle.kts` now says so.",
-            "why": "The plan expected the signing tasks skipped and no `.asc` file at `1.0.0-SNAPSHOT`, read for a machine and a CI runner with no key. Signing a snapshot does no harm, and keeping `signAllPublications()` as it is keeps one signing path for snapshots and releases.",
-            "when": "stage S8, step publish",
-            "ref": "final-implementation.md#a-snapshot-publication-is-signed-when-a-signing-key-is-configured",
-            "link": "research/documentation-abi-and-publishing-gates.md"
-          }
-        ],
-        "summary": null,
-        "statements": [
-          {
-            "text": "`JdaKtxLinkageTest` in `bottools-core`'s integration tests compiled jda-ktx 0.15.0's `await` on a `RestAction` and `injectKTX` on a `JDABuilder` against JDA 6.7.0 and loaded its coroutine event manager as a JDA event manager, with kotlinx-coroutines 1.11.0 on the classpath; jda-ktx 0.15.0 stood in place of 0.14.2, as the plan revised for Kotlin 2.5 decided. It passes.",
-            "state": "deviated"
-          },
-          {
-            "text": "`SerializationLinkageTest` in `bottools-stats` encoded a class the serialization compiler plugin processes to the expected JSON and decoded it back equal, with kotlinx-serialization-json 1.13.0 and the compiler plugin at 2.5.0-RC in place of 1.9.0, as the plan revised for Kotlin 2.5 decided. It passes.",
-            "state": "deviated"
-          },
-          {
-            "text": "`bottools.kotlin-library` applies the binary-compatibility validator to every module, so `apiCheck` runs in each module's `check`, as `ApiValidationIntegrationTest` shows; in stage S8 the clean build of all six projects ran it and passed with no warning.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The `Build (gradlew build)` job of `ci.yml` runs `publishToMavenLocal` after `build`, then checks that each of the six artifact folders holds its `.jar`, `-sources.jar`, `-javadoc.jar`, `.pom` and `.module`; the job runs for the first time once the workflow reaches GitHub. `PublishToMavenLocalEndToEndTest` publishes a generated build the same way, unsigned. In stage S8 the six modules were published to a scratch Maven Local with their five files each and, with a signing key configured on the machine, signed: `signAllPublications()` is unchanged, and its comment now says a snapshot is signed when a key is present.",
-            "state": "amended",
-            "ref": "final-implementation.md#a-snapshot-publication-is-signed-when-a-signing-key-is-configured",
-            "excerpt": {
-              "ref": "final-implementation.md#a-snapshot-publication-is-signed-when-a-signing-key-is-configured",
-              "heading": "A snapshot publication is signed when a signing key is configured",
-              "paragraph": "Departs from: `plan.md`, S8 — The real build, whose step `publish` expects the signing tasks to be skipped and no `.asc` file to be written at `1.0.0-SNAPSHOT`, and the comment in `plan.md`, File-by-file changes, `build-logic/` on `signAllPublications()`, \"signing is skipped for a -SNAPSHOT version; releases are signed\". · As built: S8's publication to a scratch Maven Local ran each module's `signMavenPublication` and wrote `.asc` files beside every artifact, because the machine it ran on configures a signing key in its user-level Gradle properties, outside the repository. With no key …",
-              "hash": "69dffcf49e0b"
-            }
-          },
-          {
-            "text": "No module holds a placeholder declaration: the four feature modules with no main source and the umbrella pass `apiCheck` with zero-byte dumps.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -59406,8 +60618,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "excerpt": {
               "ref": "plan.md#the-walking-skeletons-checks",
               "heading": "The walking skeleton's checks",
-              "paragraph": "Every one is committed and runs on every build, with no placeholder declaration in any main source:",
-              "hash": "b832468b4d8c"
+              "paragraph": "The first four are committed and run on every build, the fifth runs once in S8, all with no placeholder declaration in any main source:",
+              "hash": "fdb61c1571ff"
             }
           },
           {
@@ -59416,8 +60628,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "excerpt": {
               "ref": "plan.md#the-walking-skeletons-checks",
               "heading": "The walking skeleton's checks",
-              "paragraph": "Every one is committed and runs on every build, with no placeholder declaration in any main source:",
-              "hash": "b832468b4d8c"
+              "paragraph": "The first four are committed and run on every build, the fifth runs once in S8, all with no placeholder declaration in any main source:",
+              "hash": "fdb61c1571ff"
             }
           },
           {
@@ -59492,6 +60704,62 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, The walking skeleton's checks; Assumptions; S6, S8, S10",
         "link": "plan.md#the-walking-skeletons-checks"
+      },
+      "asBuilt": {
+        "state": "deviated",
+        "changes": [
+          {
+            "what": "The integration tests check jda-ktx 0.15.0 against JDA 6.7.0, and kotlinx-serialization-json 1.13.0 with the compiler plugin at 2.5.0-RC, in place of jda-ktx 0.14.2 and kotlinx-serialization-json 1.9.0.",
+            "why": "The library set is chosen again with the move to Kotlin 2.5.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#the-walking-skeletons-checks",
+            "link": "research/README.md#8-the-library-set-on-kotlin-25"
+          },
+          {
+            "what": "A consumer build on the Kotlin JVM plugin 2.4.21 compiles against the published modules once, in the real build's check.",
+            "why": "It proves the consumer floor of Kotlin 2.4.0 that the README states: 2.4.21, the newest of the 2.4 line, reads metadata as 2.4.0 does.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#s8--the-real-build",
+            "link": "research/README.md#7-what-the-move-asks-of-consumers"
+          },
+          {
+            "what": "With a signing key configured in the user-level Gradle properties, a snapshot publication is signed: S8's publication to a scratch Maven Local wrote `.asc` files beside every artifact. With none, as in `PublishToMavenLocalEndToEndTest`, which runs on a Gradle home of its own, it is unsigned. `signAllPublications()` is unchanged, and its comment in `bottools.published-library.gradle.kts` now says so.",
+            "why": "The plan expected the signing tasks skipped and no `.asc` file at `1.0.0-SNAPSHOT`, read for a machine and a CI runner with no key. Signing a snapshot does no harm, and keeping `signAllPublications()` as it is keeps one signing path for snapshots and releases.",
+            "when": "stage S8, step publish",
+            "ref": "final-implementation.md#418-a-snapshot-publication-is-signed-when-a-signing-key-is-configured",
+            "link": "research/documentation-abi-and-publishing-gates.md"
+          }
+        ],
+        "summary": null,
+        "statements": [
+          {
+            "text": "`JdaKtxLinkageTest` in `bottools-core`'s integration tests compiled jda-ktx 0.15.0's `await` on a `RestAction` and `injectKTX` on a `JDABuilder` against JDA 6.7.0 and loaded its coroutine event manager as a JDA event manager, with kotlinx-coroutines 1.11.0 on the classpath; jda-ktx 0.15.0 stood in place of 0.14.2, as the plan revised for Kotlin 2.5 decided. It passes.",
+            "state": "deviated"
+          },
+          {
+            "text": "`SerializationLinkageTest` in `bottools-stats` encoded a class the serialization compiler plugin processes to the expected JSON and decoded it back equal, with kotlinx-serialization-json 1.13.0 and the compiler plugin at 2.5.0-RC in place of 1.9.0, as the plan revised for Kotlin 2.5 decided. It passes.",
+            "state": "deviated"
+          },
+          {
+            "text": "`bottools.kotlin-library` applies the binary-compatibility validator to every module, so `apiCheck` runs in each module's `check`, as `ApiValidationIntegrationTest` shows; in stage S8 the clean build of all six projects ran it and passed with no warning.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The `Build (gradlew build)` job of `ci.yml` runs `publishToMavenLocal` after `build`, then checks that each of the six artifact folders holds its `.jar`, `-sources.jar`, `-javadoc.jar`, `.pom` and `.module`; the job runs for the first time once the workflow reaches GitHub. `PublishToMavenLocalEndToEndTest` publishes a generated build the same way, unsigned. In stage S8 the six modules were published to a scratch Maven Local with their five files each and, with a signing key configured on the machine, signed: `signAllPublications()` is unchanged, and its comment now says a snapshot is signed when a key is present.",
+            "state": "amended",
+            "ref": "final-implementation.md#418-a-snapshot-publication-is-signed-when-a-signing-key-is-configured",
+            "excerpt": {
+              "ref": "final-implementation.md#418-a-snapshot-publication-is-signed-when-a-signing-key-is-configured",
+              "heading": "4.18 A snapshot publication is signed when a signing key is configured",
+              "paragraph": "Departs from: `plan.md`, S8 — The real build, whose step `publish` expects the signing tasks to be skipped and no `.asc` file to be written at `1.0.0-SNAPSHOT`, and the comment in `plan.md`, File-by-file changes, `build-logic/` on `signAllPublications()`, \"signing is skipped for a -SNAPSHOT version; releases are signed\". · As built: S8's publication to a scratch Maven Local ran each module's `signMavenPublication` and wrote `.asc` files beside every artifact, because the machine it ran on configures a signing key in its user-level Gradle properties, outside the repository. With no key …",
+              "hash": "18ed83c33ae5"
+            }
+          },
+          {
+            "text": "No module holds a placeholder declaration: the four feature modules with no main source and the umbrella pass `apiCheck` with zero-byte dumps.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -59521,50 +60789,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#106-tests-resources-build-files-readme"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "changes": [
-          {
-            "what": "`CONTRIBUTING.md`'s publishing section checks by hand, before a release, that the Kotlin pin is a released Kotlin and that the published `kotlin-stdlib` requirement carries no pre-release qualifier; it also states the Kotlin rules a later unit follows.",
-            "why": "`verifyReleasableMetadata` refuses `-SNAPSHOT` only, so nothing in the build stops a release cut while the Kotlin pin is the release candidate.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#the-repository-files",
-            "link": "research/README.md#2-the-umbrellas-strict-pins-and-the-release-metadata-check"
-          },
-          {
-            "what": "The README stub also says what a consumer needs: Kotlin 2.4.0 or newer to compile, and `kotlin-stdlib` 2.5 at compile and run time.",
-            "why": "The library is compiled at Kotlin language and API version 2.5, which sets that floor.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#the-repository-files",
-            "link": "research/README.md#7-what-the-move-asks-of-consumers"
-          },
-          {
-            "what": "`CONTRIBUTING.md`'s Kotlin rules carry one line more than the plan gives: detekt analyses code without the kotlinx-serialization compiler plugin, so a direct call to a member that plugin generates, such as `Probe.serializer()`, is reported as a compiler error; the line has a later unit use the type-driven calls, `Json.encodeToString(value)` and `Json.decodeFromString<T>(text)`, instead.",
-            "why": "Stage S6 found that detekt reads such a call as an unresolved reference and analyses the file with lowered accuracy, though the build passes, and the linkage test moved to the type-driven calls; the line, added at your word, keeps a later unit from meeting it again.",
-            "when": "stage S11",
-            "ref": "plan.md#the-repository-files"
-          }
-        ],
-        "summary": null,
-        "statements": [
-          {
-            "text": "`LICENSE` holds the Apache-2.0 text as MyGameTools has it, ending with `Copyright 2026 Spartan Laboratories`; the README no longer says the repository has no licence.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`CONTRIBUTING.md` is new, with the coding rules, the module layout, the commit scopes, the build and test commands, the Kotlin rules and the publishing section, whose hand check before a release asks for a Kotlin pin of 2.5.0 or later and a published `kotlin-stdlib` requirement with no pre-release qualifier; on versioning it says only that the repository follows the organization's standard, that the version lives in `BotToolsBuild.VERSION` and that the six artifacts share it. Its Kotlin rules carry one line more than the plan gives: detekt analyses without the kotlinx-serialization compiler plugin, so a direct call to a member that plugin generates is reported as a compiler error, and the type-driven calls avoid it.",
-            "state": "amended"
-          },
-          {
-            "text": "`README.md` replaced the 7.x description with a stub that names the pre-release state at `1.0.0-SNAPSHOT`, the six artifacts, what a consumer needs (Kotlin 2.4.0 or newer to compile, `kotlin-stdlib` 2.5 at compile and run time), the build, the site and the licence, and says that `legacy/` holds the 7.x framework, unbuilt and deleted in Phase 17.",
-            "state": "amended"
-          },
-          {
-            "text": "`CHANGELOG.md`'s header gained the versioning statement and `[Unreleased]` this change's entries, with the secret-scan entry's corrected wording of what its log shows.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -59628,6 +60852,50 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "risks": [],
         "source": "plan.md, The repository files; File-by-file changes; S11",
         "link": "plan.md#the-repository-files"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "changes": [
+          {
+            "what": "`CONTRIBUTING.md`'s publishing section checks by hand, before a release, that the Kotlin pin is a released Kotlin and that the published `kotlin-stdlib` requirement carries no pre-release qualifier; it also states the Kotlin rules a later unit follows.",
+            "why": "`verifyReleasableMetadata` refuses `-SNAPSHOT` only, so nothing in the build stops a release cut while the Kotlin pin is the release candidate.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#the-repository-files",
+            "link": "research/README.md#2-the-umbrellas-strict-pins-and-the-release-metadata-check"
+          },
+          {
+            "what": "The README stub also says what a consumer needs: Kotlin 2.4.0 or newer to compile, and `kotlin-stdlib` 2.5 at compile and run time.",
+            "why": "The library is compiled at Kotlin language and API version 2.5, which sets that floor.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#the-repository-files",
+            "link": "research/README.md#7-what-the-move-asks-of-consumers"
+          },
+          {
+            "what": "`CONTRIBUTING.md`'s Kotlin rules carry one line more than the plan gives: detekt analyses code without the kotlinx-serialization compiler plugin, so a direct call to a member that plugin generates, such as `Probe.serializer()`, is reported as a compiler error; the line has a later unit use the type-driven calls, `Json.encodeToString(value)` and `Json.decodeFromString<T>(text)`, instead.",
+            "why": "Stage S6 found that detekt reads such a call as an unresolved reference and analyses the file with lowered accuracy, though the build passes, and the linkage test moved to the type-driven calls; the line, added at your word, keeps a later unit from meeting it again.",
+            "when": "stage S11",
+            "ref": "plan.md#the-repository-files"
+          }
+        ],
+        "summary": null,
+        "statements": [
+          {
+            "text": "`LICENSE` holds the Apache-2.0 text as MyGameTools has it, ending with `Copyright 2026 Spartan Laboratories`; the README no longer says the repository has no licence.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`CONTRIBUTING.md` is new, with the coding rules, the module layout, the commit scopes, the build and test commands, the Kotlin rules and the publishing section, whose hand check before a release asks for a Kotlin pin of 2.5.0 or later and a published `kotlin-stdlib` requirement with no pre-release qualifier; on versioning it says only that the repository follows the organization's standard, that the version lives in `BotToolsBuild.VERSION` and that the six artifacts share it. Its Kotlin rules carry one line more than the plan gives: detekt analyses without the kotlinx-serialization compiler plugin, so a direct call to a member that plugin generates is reported as a compiler error, and the type-driven calls avoid it.",
+            "state": "amended"
+          },
+          {
+            "text": "`README.md` replaced the 7.x description with a stub that names the pre-release state at `1.0.0-SNAPSHOT`, the six artifacts, what a consumer needs (Kotlin 2.4.0 or newer to compile, `kotlin-stdlib` 2.5 at compile and run time), the build, the site and the licence, and says that `legacy/` holds the 7.x framework, unbuilt and deleted in Phase 17.",
+            "state": "amended"
+          },
+          {
+            "text": "`CHANGELOG.md`'s header gained the versioning statement and `[Unreleased]` this change's entries, with the secret-scan entry's corrected wording of what its log shows.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -59658,40 +60926,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#14-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "in-progress",
-        "summary": "Built in stage S4: `bottools.published-library` themes each module's Dokka output with the Dokka stylesheet and the Spartan Laboratories logo, read from `docs/dokka/styles/` and `docs/brand/` at the root, with the footer and source links into the repository, and makes each module's javadoc jar the output of `dokkaGeneratePublicationHtml`. `DokkaConventionIntegrationTest` passes: a missing stylesheet or logo fails the Dokka task, and the javadoc jar holds the publication. The Dokka aggregation end-to-end test moves to S6, after the root script it reads, a departure from the plan. Built in stage S6: the Spartan Laboratories logo and the Dokka stylesheet, copied from WebTools at the commit the plan names, in `docs/brand/` and `docs/dokka/styles/`, each the blob the plan records; and the root aggregate in the root `build.gradle.kts`, themed with the same stylesheet and logo, with `verifyDocsAggregate`, joined to `check`, which fails when the aggregate lacks a page for a feature module that has source. In the full build the aggregate holds every module's page. `DokkaAggregationEndToEndTest` is written in this stage, as the as-built record's move set out, with `ModuleSource`, the test harness class that reads the repository root's files. Built in stage S9: the `website/` landing page and its assets. The 404 page, stylesheet, script and favicon are copied from WebTools at the commit the plan names, each matching its blob there, the 404 page retitled for this site; the landing page is hand-written, honest about the pre-release state, with the six artifacts' planned coordinates and their published descriptions, the build status and the link to the API reference; with them the robots file, the sitemap and the folder README. The stage's check passed: the files are present, the page shows the logo, every relative link target exists or is supplied by the publishing workflow, and the page parses. Built in stage S10: `pages.yml` runs `dokkaGeneratePublicationHtml` and `verifyDocsAggregate`, assembles `_site` from `website/` with the logo under `assets/brand/` and the aggregate under `api/`, failing when the aggregate's index page is missing, adds `.nojekyll` and uploads the site with hidden files included; its deploy job alone holds the GitHub Pages scopes. No departure from the plan in S9 or S10. Corrected after Quality Review 1, in stage S15: the landing page's libraries table linked the API reference of `bottools-data-sqlite`, `bottools-http`, `bottools-stats` and `bottools-plugins`, whose folders in the aggregate are empty while those modules have no source; their rows now show a dash, as the umbrella's row does, and `bottools-core` keeps its link. Every relative link on the site's two pages now points at a file in `website/` or at the API reference or brand assets the GitHub Pages workflow supplies. Corrected after Quality Review 2, in stage S15: the non-functional test `ProjectSiteAccessibilityNonFunctionalTest` reads the site’s two pages, `website/index.html` and `website/404.html`, and checks that each declares its language and has one `<main>`, that every image has an `alt` attribute and every button an accessible name, that every in-page link has its target on the page, and that every relative link names a file of the site or lies under `api/` or `assets/brand/`, which the GitHub Pages workflow supplies; the pages are inputs of the `nonfunctionalTest` task, so an edit to one runs the checks again. A departure from the plan, which checked the site only by the stage’s one-off commands. Corrected after Quality Review 3, in stage S15: the site check accepts a link into the API reference only for a module with a Kotlin source file, requires each brand file a page names under `docs/brand/`, and checks that each page has a heading and that every id an `aria-controls` names is on the page, its task taking the brand files and the modules' Kotlin sources as inputs; the 404 page's \"Not found\" message is now its heading. A departure from the plan, whose 404 page was the WebTools page, retitled. Left: the GitHub Pages source set to GitHub Actions before the landing merges, and the first deployment read (S15).",
-        "changes": [
-          {
-            "what": "`DokkaAggregationEndToEndTest` is written in S6, right after the step `root` writes the root `build.gradle.kts`; S4's step `e2e-and-cache-tests` holds the other three end-to-end tests and the configuration-cache test.",
-            "why": "The test reads the real root script's Dokka block and its `verifyDocsAggregate` task from the repository root, which S6 writes; until then the root script is the earlier build's, so the test could not pass in S4.",
-            "when": "stage S4, step e2e-and-cache-tests",
-            "ref": "final-implementation.md#the-dokka-aggregation-end-to-end-test-is-written-in-s6-after-the-root-build-script",
-            "link": "plan.md#the-stages"
-          },
-          {
-            "what": "The landing page's libraries table shows a dash in the API column of `bottools-data-sqlite`, `bottools-http`, `bottools-stats` and `bottools-plugins`, as it does for the umbrella; `bottools-core` keeps its link into the API reference.",
-            "why": "The four modules have no source yet, so their folders in the API reference are empty and a link would serve the 404 page, against the plan's rule that every relative link target exists.",
-            "when": "the Correction after Quality Review 1, during stage S15",
-            "ref": "final-implementation.md#the-landing-page-shows-a-dash-for-the-api-reference-of-the-four-modules-with-no-source",
-            "link": "plan.md#the-project-site"
-          },
-          {
-            "what": "The non-functional test `ProjectSiteAccessibilityNonFunctionalTest` checks the site’s two pages for their language, one `<main>`, the images’ `alt` attributes, the buttons’ accessible names, the in-page link targets and the relative link targets; `nonfunctionalTest` takes the pages as inputs. The plan checked the site only by the one-off commands of stage S9.",
-            "why": "The stage’s commands ran once, so a later edit to a page could break a link or an accessible name unseen; the test makes the check repeatable.",
-            "when": "the Correction after Quality Review 2, during stage S15",
-            "ref": "final-implementation.md#the-javadoc-guards-failure-paths-and-the-sites-accessibility-have-tests-of-their-own",
-            "link": "plan.md#s9--the-project-site"
-          },
-          {
-            "what": "`ProjectSiteAccessibilityNonFunctionalTest` accepts an `api/<module>/` link only when the module has a Kotlin source file, resolves `assets/brand/` to `docs/brand/` and requires the file there, and checks that each page has a heading and that every id an `aria-controls` names is on the page; its task also takes `docs/brand/` and the modules' Kotlin sources as inputs. `website/404.html` holds its \"Not found\" message in an `<h1>` in place of a paragraph, with the same classes. The plan's 404 page was the WebTools page, retitled.",
-            "why": "Each case checks what the plan's design sets and no test reached: the targets of the site's links as the publication supplies them, and the headings and controls a screen reader relies on; the not-found page had no heading.",
-            "when": "the Correction after Quality Review 3, during stage S15",
-            "ref": "final-implementation.md#the-umbrellas-guards-the-published-pom-and-the-project-site-have-further-tests",
-            "link": "plan.md#the-project-site"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -59779,6 +61013,79 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, The project site; S6, S9, S15; 29-dokka-and-project-site/plan.md",
         "link": "plan.md#the-project-site"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "`DokkaAggregationEndToEndTest` is written in S6, right after the step `root` writes the root `build.gradle.kts`; S4's step `e2e-and-cache-tests` holds the other three end-to-end tests and the configuration-cache test.",
+            "why": "The test reads the real root script's Dokka block and its `verifyDocsAggregate` task from the repository root, which S6 writes; until then the root script is the earlier build's, so the test could not pass in S4.",
+            "when": "stage S4, step e2e-and-cache-tests",
+            "ref": "final-implementation.md#42-three-pieces-are-built-in-later-steps-than-the-stage-table-gives-them",
+            "link": "plan.md#the-stages"
+          },
+          {
+            "what": "The landing page's libraries table shows a dash in the API column of `bottools-data-sqlite`, `bottools-http`, `bottools-stats` and `bottools-plugins`, as it does for the umbrella; `bottools-core` keeps its link into the API reference.",
+            "why": "The four modules have no source yet, so their folders in the API reference are empty and a link would serve the 404 page, against the plan's rule that every relative link target exists.",
+            "when": "the Correction after Quality Review 1, during stage S15",
+            "ref": "final-implementation.md#419-the-landing-page-shows-a-dash-for-the-api-reference-of-the-four-modules-with-no-source",
+            "link": "plan.md#the-project-site"
+          },
+          {
+            "what": "The non-functional test `ProjectSiteAccessibilityNonFunctionalTest` checks the site’s two pages for their language, one `<main>`, the images’ `alt` attributes, the buttons’ accessible names, the in-page link targets and the relative link targets; `nonfunctionalTest` takes the pages as inputs. The plan checked the site only by the one-off commands of stage S9.",
+            "why": "The stage’s commands ran once, so a later edit to a page could break a link or an accessible name unseen; the test makes the check repeatable.",
+            "when": "the Correction after Quality Review 2, during stage S15",
+            "ref": "final-implementation.md#414-the-umbrellas-jar-guards-the-published-pom-the-workflows-and-the-project-site-have-further-tests",
+            "link": "plan.md#s9--the-project-site"
+          },
+          {
+            "what": "`ProjectSiteAccessibilityNonFunctionalTest` accepts an `api/<module>/` link only when the module has a Kotlin source file, resolves `assets/brand/` to `docs/brand/` and requires the file there, and checks that each page has a heading and that every id an `aria-controls` names is on the page; its task also takes `docs/brand/` and the modules' Kotlin sources as inputs. `website/404.html` holds its \"Not found\" message in an `<h1>` in place of a paragraph, with the same classes. The plan's 404 page was the WebTools page, retitled.",
+            "why": "Each case checks what the plan's design sets and no test reached: the targets of the site's links as the publication supplies them, and the headings and controls a screen reader relies on; the not-found page had no heading.",
+            "when": "the Correction after Quality Review 3, during stage S15",
+            "ref": "final-implementation.md#414-the-umbrellas-jar-guards-the-published-pom-the-workflows-and-the-project-site-have-further-tests",
+            "link": "plan.md#the-project-site"
+          },
+          {
+            "what": "The header comments of `docs/dokka/styles/dokka-styles.css`, `website/assets/styles.css` and `website/assets/site.js` name BotTools in place of WebTools, and the Dokka theme's names `bottools.published-library` as the plugin that loads it; nothing else in them differs from WebTools' files, and the Dokka stylesheet's blob id is no longer the one the plan records. The logo keeps its blob id.",
+            "why": "A header comment describes the file in the repository that holds it; WebTools' names there would send a reader to a project and a plugin this repository does not have.",
+            "when": "the comment corrections of the Document step, before the landing",
+            "ref": "final-implementation.md#420-the-copied-site-assets-and-the-dokka-theme-name-bottools-in-their-header-comments",
+            "link": "plan.md#the-project-site-1"
+          }
+        ],
+        "statements": [
+          {
+            "text": "The hand-written landing page in `website/` is deployed at the site root with the aggregated API reference at `api/`: the merge's `GitHub Pages` run built the site and deployed it, the site and its API reference answer 200 and a missing page 404, and the deployed artifact holds `.nojekyll`, `api/index.html` and the brand logo, and not the site's `README.md`. The page shows a dash in place of an API link for the four modules with no source, `website/404.html` holds its not-found message in a heading, and the non-functional test `ProjectSiteAccessibilityNonFunctionalTest` checks the two pages' language, headings, images, controls and link targets on every run of its task.",
+            "state": "amended",
+            "ref": "final-implementation.md#414-the-umbrellas-jar-guards-the-published-pom-the-workflows-and-the-project-site-have-further-tests",
+            "excerpt": {
+              "ref": "final-implementation.md#414-the-umbrellas-jar-guards-the-published-pom-the-workflows-and-the-project-site-have-further-tests",
+              "heading": "4.14 The umbrella's jar guards, the published POM, the workflows and the project site have further tests",
+              "paragraph": "Departs from: `plan.md`, Test plan, `build-logic`, whose row for `UmbrellaJarsIntegrationTest` makes only the sources guard fail, whose row for `VerifyUmbrellaJarsComponentTest` names no capped violation list, whose row for `PublishToMavenLocalEndToEndTest` checks which files are published and not what the POM says, whose row for `WorkflowsAgreementGatingTest` does not read how the site is assembled, and whose one non-functional test is `ConfigurationCacheReuseNonFunctionalTest`; the project site is checked only by the one-off commands of `plan.md`, S9 — The project site, and its `404.html` …",
+              "hash": "f35e918554da"
+            }
+          },
+          {
+            "text": "The Spartan Laboratories logo and the Dokka stylesheet, copied from WebTools into `docs/brand/` and `docs/dokka/styles/`, theme each module's Dokka output and the root aggregate, which `verifyDocsAggregate` checks in `check`. The stylesheet's header comment names BotTools and `bottools.published-library`, as the site's copied stylesheet and script name BotTools, so its blob id is no longer WebTools'; the logo keeps its blob id. `DokkaAggregationEndToEndTest` is written in S6, after the root build script it reads.",
+            "state": "amended",
+            "ref": "final-implementation.md#420-the-copied-site-assets-and-the-dokka-theme-name-bottools-in-their-header-comments",
+            "excerpt": {
+              "ref": "final-implementation.md#420-the-copied-site-assets-and-the-dokka-theme-name-bottools-in-their-header-comments",
+              "heading": "4.20 The copied site assets and the Dokka theme name BotTools in their header comments",
+              "paragraph": "Departs from: `plan.md`, File-by-file changes, The project site, where `website/assets/styles.css` and `website/assets/site.js` are copied from WebTools and only the 404 page's text names BotTools, and `plan.md`, S6, whose step `theme-assets` copies `docs/dokka/styles/dokka-styles.css` and checks its blob id against WebTools'. · As built: the header comment of each of the three files names BotTools in place of WebTools, and the Dokka theme's header names `bottools.published-library` as the plugin that loads it. Nothing else in them differs from WebTools' files; the Dokka stylesheet's blob id …",
+              "hash": "6a7a5b9804cf"
+            }
+          },
+          {
+            "text": "`bottools.published-library` makes each module's javadoc jar the output of `dokkaGeneratePublicationHtml`, and `DokkaConventionIntegrationTest` asserts that the javadoc jar holds the publication.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The repository's GitHub Pages source was set to GitHub Actions before the merge, its `build_type` read back as `workflow`, and the merge's `GitHub Pages` run made the site's first deployment.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -59858,38 +61165,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "research/README.md#4-the-workflows-and-the-repositorys-settings"
         }
       ],
-      "asBuilt": {
-        "state": "in-progress",
-        "changes": [
-          {
-            "what": "`pages.yml` is named `GitHub Pages`.",
-            "why": "The revised plan names the deployment workflow by the service's name; it changes the wording only.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#the-workflows"
-          },
-          {
-            "what": "After the landing, the bodies of #3 and #1 are edited to carry this plan's Kotlin and library versions.",
-            "why": "Both bodies still name Kotlin 2.2.x, and #3's the library versions that went with it.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#the-repository-settings"
-          },
-          {
-            "what": "The `Build (gradlew build)` job's check of the published artifacts finds the version folder by listing only the directories in the artifact's folder, and still requires exactly one; the plan's step listed every entry there.",
-            "why": "Maven Local keeps `maven-metadata-local.xml` beside the version folder, so the plan's listing held two lines and the required Build check would have failed on every run; confirmed against a real publication to a scratch Maven Local.",
-            "when": "the Correction after Quality Review 1, during stage S15",
-            "ref": "final-implementation.md#the-ci-workflows-artifact-check-lists-only-directories",
-            "link": "plan.md#workflows"
-          },
-          {
-            "what": "`WorkflowsAgreementGatingTest` checks that the GitHub Pages workflow's \"Assemble _site\" step copies `docs/brand/` to `assets/brand/` and the Dokka output to `api/`, the two folders the site test takes as published. The plan's test rows held no such case.",
-            "why": "The site test takes those two folders as published by the workflow, and no test tied it to what the workflow publishes.",
-            "when": "the Correction after Quality Review 3, during stage S15",
-            "ref": "final-implementation.md#the-umbrellas-guards-the-published-pom-and-the-project-site-have-further-tests",
-            "link": "plan.md#build-logic-1"
-          }
-        ],
-        "summary": "Built in stage S10: `ci.yml`, named `CI`, runs on pushes and pull requests to `main` with three jobs under their required names, `Build (gradlew build)`, which also publishes to Maven Local and checks the six published folders, `API docs (Dokka)` and `build-logic (TestKit)`, none with a path filter or a job-level condition; `pages.yml`, named `GitHub Pages`, builds the site with the aggregated API reference and deploys it, the GitHub Pages scopes on the deploy job alone and no deployment cancelling another; `release.yml`, named `Release`, only verifies a tagged build on the four version-tag patterns and holds no write permission. Every action is pinned to the commit its release tag names, each of the six checked against its tag. `WorkflowsAgreementGatingTest` passes with the rest of the gating tests, and the plan's local checks of the three files give their expected results. No departure from the plan. Built in stage S12: the secret-scan files’ comments, docstrings, help text and message text are corrected. `secret_scan.py` gains its usage, its exit statuses and its Python 3.11 floor, the reasons behind its ref selections, git log options, patterns and canary counts, and help text on every option; `allowlist_controls.py`’s docstring and comments give what it needs, its defaults and the reasons for its settings and its check order; `secret-scan.yml`’s header and comments are completed, and its two error annotations now say status 1 can also be an uncaught error of the wrapper. `.gitignore` says why its root-only names start with a slash and ignores `__pycache__/`, and `CHANGELOG.md` records the edits in one Changed line. Each script’s syntax tree, its docstrings and help text set aside, equals the one on `main`, so no scan behaviour changed, and the gating tests pass. No departure from the plan. Checked in stage S13: the secret-scan checks that the S12 edits bear on ran again on the change set, in a scratch folder outside the repository, against the committed scripts and workflow, and all 226 passed with no stop: the allowlist controls pass and each of the ten mutated configurations fails them; every failure path of `secret_scan.py` prints its marker; the run blocks of `secret-scan.yml` pass and stop where they should; and the log filter gives its four counts. No departure from the plan. Corrected after Quality Review 1, in stage S15: the check of the published artifacts in the `Build (gradlew build)` job counted every entry of the `bottools` artifact folder in looking for its one version folder, so the `maven-metadata-local.xml` that Maven Local keeps beside it failed the check on every run; the step now lists only the directories there. Against a real publication to a scratch Maven Local the old step fails and the new one passes, the new one still fails when an artifact file is missing, and `WorkflowsAgreementGatingTest` passes. Corrected after Quality Review 2, in stage S15: one code line of `allowlist_controls.py` had lost a space in the S12 edits; it is restored, the line again as it is on `main`, and the script’s syntax tree, its docstrings set aside, equals the one on `main`. No departure from the plan. Corrected after Quality Review 3, in stage S15: `WorkflowsAgreementGatingTest` checks that the GitHub Pages workflow copies the brand files to `assets/brand/` and the API reference to `api/`, the two folders the site check takes as published, a departure from the plan's test plan. Left: the first hosted runs, read at the landing (S15), and the ruleset on `main` with squash and rebase merging turned off (S16)."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -60014,6 +61289,82 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, The workflows; The CI files' follow-ups; The repository settings; S10, S12, S13, S16",
         "link": "plan.md#the-workflows"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "changes": [
+          {
+            "what": "`pages.yml` is named `GitHub Pages`.",
+            "why": "The revised plan names the deployment workflow by the service's name; it changes the wording only.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#the-workflows"
+          },
+          {
+            "what": "After the landing, the bodies of #3 and #1 are edited to carry this plan's Kotlin and library versions.",
+            "why": "Both bodies still name Kotlin 2.2.x, and #3's the library versions that went with it.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#the-repository-settings"
+          },
+          {
+            "what": "The `Build (gradlew build)` job's check of the published artifacts finds the version folder by listing only the directories in the artifact's folder, and still requires exactly one; the plan's step listed every entry there.",
+            "why": "Maven Local keeps `maven-metadata-local.xml` beside the version folder, so the plan's listing held two lines and the required Build check would have failed on every run; confirmed against a real publication to a scratch Maven Local.",
+            "when": "the Correction after Quality Review 1, during stage S15",
+            "ref": "final-implementation.md#421-the-ci-workflows-artifact-check-lists-only-directories",
+            "link": "plan.md#workflows"
+          },
+          {
+            "what": "`WorkflowsAgreementGatingTest` checks that the GitHub Pages workflow's \"Assemble _site\" step copies `docs/brand/` to `assets/brand/` and the Dokka output to `api/`, the two folders the site test takes as published. The plan's test rows held no such case.",
+            "why": "The site test takes those two folders as published by the workflow, and no test tied it to what the workflow publishes.",
+            "when": "the Correction after Quality Review 3, during stage S15",
+            "ref": "final-implementation.md#414-the-umbrellas-jar-guards-the-published-pom-the-workflows-and-the-project-site-have-further-tests",
+            "link": "plan.md#build-logic-1"
+          }
+        ],
+        "summary": null,
+        "statements": [
+          {
+            "text": "`ci.yml`, named `CI`, runs `Build (gradlew build)`, `API docs (Dokka)` and `build-logic (TestKit)` as three jobs with fixed names on every push and pull request to `main`, every action pinned to the commit its release tag names. The Build job's check of the published artifacts lists only the directories in the artifact's folder, so the metadata file Maven Local keeps beside the version folder no longer fails it. The four checks passed on the pull request and on `main`'s head at the merge.",
+            "state": "amended",
+            "ref": "final-implementation.md#421-the-ci-workflows-artifact-check-lists-only-directories",
+            "excerpt": {
+              "ref": "final-implementation.md#421-the-ci-workflows-artifact-check-lists-only-directories",
+              "heading": "4.21 The CI workflow's artifact check lists only directories",
+              "paragraph": "Departs from: `plan.md`, File-by-file changes, Workflows, whose `ci.yml` step \"Check the six published artifacts\" takes the version folder with `ls \"$base/bottools\"` and requires the listing to be one line. · As built: the step takes the version folder with `find \"$base/bottools\" -mindepth 1 -maxdepth 1 -type d -printf '%f\\n'`, so only directories are listed, and still requires one line. Its comment says why. The rest of the step is the plan's. · Reasoning: Maven Local keeps `maven-metadata-local.xml` beside the version folder, so `ls` lists two lines and the count fails; the required Build …",
+              "hash": "733263f1d437"
+            }
+          },
+          {
+            "text": "`pages.yml`, named `GitHub Pages`, deploys on each push to `main`, holds the GitHub Pages scopes on its deploy job alone and never cancels a deployment in progress; its first run, at the merge, built and deployed the site. `WorkflowsAgreementGatingTest` also checks that its \"Assemble _site\" step copies `docs/brand/` to `assets/brand/` and the API reference to `api/`, the two folders the site check takes as published.",
+            "state": "amended",
+            "ref": "final-implementation.md#414-the-umbrellas-jar-guards-the-published-pom-the-workflows-and-the-project-site-have-further-tests",
+            "excerpt": {
+              "ref": "final-implementation.md#414-the-umbrellas-jar-guards-the-published-pom-the-workflows-and-the-project-site-have-further-tests",
+              "heading": "4.14 The umbrella's jar guards, the published POM, the workflows and the project site have further tests",
+              "paragraph": "Departs from: `plan.md`, Test plan, `build-logic`, whose row for `UmbrellaJarsIntegrationTest` makes only the sources guard fail, whose row for `VerifyUmbrellaJarsComponentTest` names no capped violation list, whose row for `PublishToMavenLocalEndToEndTest` checks which files are published and not what the POM says, whose row for `WorkflowsAgreementGatingTest` does not read how the site is assembled, and whose one non-functional test is `ConfigurationCacheReuseNonFunctionalTest`; the project site is checked only by the one-off commands of `plan.md`, S9 — The project site, and its `404.html` …",
+              "hash": "f35e918554da"
+            }
+          },
+          {
+            "text": "`release.yml`, named `Release`, only verifies a tagged build on the four version-tag patterns, building the tagged commit and checking its release metadata; it holds no write permission and creates nothing.",
+            "state": "as-planned"
+          },
+          {
+            "text": "After the landing, the ruleset `main` is active on the default branch: no deletion, no force-push, a pull request with merge commits only, and the four required checks, `Secret scan (gitleaks)`, `Build (gradlew build)`, `API docs (Dokka)` and `build-logic (TestKit)`, each from GitHub Actions, with the branch up to date and no bypass actor; each rule read back as set.",
+            "state": "as-planned"
+          },
+          {
+            "text": "After the landing, squash and rebase merging are turned off and merge commits stay allowed, read back as false, false and true.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The secret-scan files' comments, docstrings, help text and message text are corrected, and each script's syntax tree, its docstrings and help text set aside, equals the one on `main`, so no scan behaves differently; the secret scan's log reads six step headers and sixty-two lines, none of another shape, on the pull request and on `main`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`.gitignore` ignores `__pycache__/` and says why its root-only names start with a slash.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -60070,75 +61421,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "research/README.md#2-the-umbrellas-strict-pins-and-the-release-metadata-check"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "changes": [
-          {
-            "what": "`verifyReleasableMetadata` reads no pre-release qualifier, so a `kotlin-stdlib` 2.5.0-RC requirement passes it; no guard is added, and the pin's move to 2.5.0 is checked by hand before a release.",
-            "why": "`kotlin-stdlib` 2.5.0-RC is published with the status of a release, and Gradle's ordering cannot tell `2.5.0-RC` from a lettered version, so only a lexical reading of the version would tell them apart. The check stays at `-SNAPSHOT` only.",
-            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
-            "ref": "plan.md#the-umbrella-and-its-strict-pins",
-            "link": "research/README.md#2-the-umbrellas-strict-pins-and-the-release-metadata-check"
-          },
-          {
-            "what": "`UmbrellaJarScan` has a fourth function, `moduleSources(rootDirectory, modules, sourceFiles)`, which sorts the source files into their modules by folder and returns each module's paths relative to its `src/main/kotlin`; `VerifyUmbrellaSourcesJar` and `VerifyUmbrellaJavadocJar` both call it, and the tasks' inputs, output and checks are the plan's.",
-            "why": "The two tasks need the same map from the same inputs: built in each task, the same lines would stand twice and could be tested only through a task. As one function of the scan it is written once, touches no Gradle API, and has component tests of its own.",
-            "when": "stage S3, step umbrella-jars",
-            "ref": "final-implementation.md#the-umbrella-jar-scan-sorts-the-source-files-into-their-modules",
-            "link": "plan.md#the-umbrella-and-its-strict-pins"
-          },
-          {
-            "what": "`ReleasableMetadataIntegrationTest`'s release-version case sets only the check's `publishedVersion` to `1.0.0`, the umbrella staying at `1.0.0-SNAPSHOT`, and asserts that the check fails on each pinned module's snapshot version and also reports the component's version as not the published one.",
-            "why": "A generated module cannot be published at a release version: `bottools.published-library` sets the coordinates to `BotToolsBuild.VERSION`, and the publishing plugin refuses a second setting. The case still runs the real task over the metadata Gradle wrote, and the check's component tests cover the snapshot rule alone.",
-            "when": "stage S4, step integration-tests",
-            "ref": "final-implementation.md#the-release-version-case-gives-the-release-version-to-the-metadata-check-alone",
-            "link": "plan.md#the-umbrella-and-its-strict-pins"
-          },
-          {
-            "what": "`UmbrellaJarsIntegrationTest` has a third generated umbrella, whose javadoc jar leaves out one module’s pages: the javadoc guard fails on it, naming the module’s missing index page, and writes no report. `VerifyUmbrellaJarsComponentTest` has the javadoc task’s case of the capped list: 25 modules with source and a jar of the root pages alone list 20 violations and end with the count of the 6 more. The plan’s test rows made only the sources guard fail and named no capped list.",
-            "why": "Both are behaviours of the plan’s design that no test reached: the javadoc guard had no failing case in a real build, and its capped list no test.",
-            "when": "the Correction after Quality Review 2, during stage S15",
-            "ref": "final-implementation.md#the-javadoc-guards-failure-paths-and-the-sites-accessibility-have-tests-of-their-own",
-            "link": "plan.md#build-logic-1"
-          },
-          {
-            "what": "`UmbrellaJarsIntegrationTest` puts a `README.txt` in the `src/main/kotlin` of its generated module without source, and both guards still pass with the same counts, so their filter of Kotlin files has a test; the configuration-cache test's generated umbrella gives its sources guard the same filter. The plan's test rows held no such case.",
-            "why": "The filter is the plan's design and no test reached it.",
-            "when": "the Correction after Quality Review 3, during stage S15",
-            "ref": "final-implementation.md#the-umbrellas-guards-the-published-pom-and-the-project-site-have-further-tests",
-            "link": "plan.md#build-logic-1"
-          }
-        ],
-        "summary": null,
-        "statements": [
-          {
-            "text": "`bottools/build.gradle.kts` re-exports the five modules as `api`, each with a `strictly` constraint at the shared version beside its plain edge. In stage S8 the published umbrella's module metadata held ten strict pins, five modules in two library variants, and its POM none, and a consumer took `bottools-core` through its strict pin.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`VerifyReleasableMetadata` reads the generated metadata before every publication and in `check`, and fails on a missing strict pin, a `-SNAPSHOT` dependency in a release or a tag that differs from the version; it reads no pre-release qualifier, so the Kotlin pin's move to 2.5.0 is checked by hand before a release, and its integration test gives the release version to the check alone. In stage S8 a `require` in place of `strictly` failed it, naming the variant and the edge.",
-            "state": "amended",
-            "ref": "final-implementation.md#the-release-version-case-gives-the-release-version-to-the-metadata-check-alone",
-            "excerpt": {
-              "ref": "final-implementation.md#the-release-version-case-gives-the-release-version-to-the-metadata-check-alone",
-              "heading": "The release-version case gives the release version to the metadata check alone",
-              "paragraph": "Departs from: `plan.md`, Test plan, `build-logic`, whose row for `ReleasableMetadataIntegrationTest` says that the check fails at a release version with a `-SNAPSHOT` dependency, in a generated umbrella-shaped build. · As built: a generated module cannot be published at a release version. `bottools.published-library` sets the published coordinates to `BotToolsBuild.VERSION`, and the publishing plugin refuses a second setting (\"The value for extension 'mavenPublishing' property … is final and cannot be changed any further\"). The test therefore sets only the check's `publishedVersion` to …",
-              "hash": "25c3c5e49f28"
-            }
-          },
-          {
-            "text": "The umbrella's sources jar folds in the five modules' sources and its javadoc jar is built from their Dokka pages, guarded in `check` by `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar`, which sort each module's real sources through one function of `UmbrellaJarScan`, `moduleSources`, in place of the same lines in each task. Corrected after Quality Review 2, the two guards take only the Kotlin files under each module’s `src/main/kotlin`, as the plan says, so a stray file there no longer fails the umbrella’s `check`; the javadoc guard fails in a real build on a jar that leaves out a module’s pages, naming the missing page, and its list of violations stops at 20 with the count of the rest, both tested beyond the plan’s test plan. Since Quality Review 3, a test holds a file that is not Kotlin in a module's source folder, and both guards pass with the same counts.",
-            "state": "amended",
-            "ref": "final-implementation.md#the-umbrella-jar-scan-sorts-the-source-files-into-their-modules",
-            "excerpt": {
-              "ref": "final-implementation.md#the-umbrella-jar-scan-sorts-the-source-files-into-their-modules",
-              "heading": "The umbrella-jar scan sorts the source files into their modules",
-              "paragraph": "Departs from: `plan.md`, File-by-file changes, `build-logic/`, where `UmbrellaJarScan` has three functions, `entries`, `sources` and `javadoc`, and each of the two tasks builds its map of module to source paths itself at execution. · As built: `UmbrellaJarScan` has a fourth function, `moduleSources(rootDirectory, modules, sourceFiles): Map<String, List<String>>`, which sorts the source files into their modules by folder and returns each module's paths relative to its `src/main/kotlin` folder. Both `VerifyUmbrellaSourcesJar` and `VerifyUmbrellaJavadocJar` call it. The tasks' inputs, their …",
-              "hash": "1482cd0235ac"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -60219,6 +61501,75 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, The umbrella and its strict pins; Assumptions; S3, S7, S8",
         "link": "plan.md#the-umbrella-and-its-strict-pins"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "changes": [
+          {
+            "what": "`verifyReleasableMetadata` reads no pre-release qualifier, so a `kotlin-stdlib` 2.5.0-RC requirement passes it; no guard is added, and the pin's move to 2.5.0 is checked by hand before a release.",
+            "why": "`kotlin-stdlib` 2.5.0-RC is published with the status of a release, and Gradle's ordering cannot tell `2.5.0-RC` from a lettered version, so only a lexical reading of the version would tell them apart. The check stays at `-SNAPSHOT` only.",
+            "when": "the plan revised for Kotlin 2.5, accepted on 2026-11-23 during stage S3",
+            "ref": "plan.md#the-umbrella-and-its-strict-pins",
+            "link": "research/README.md#2-the-umbrellas-strict-pins-and-the-release-metadata-check"
+          },
+          {
+            "what": "`UmbrellaJarScan` has a fourth function, `moduleSources(rootDirectory, modules, sourceFiles)`, which sorts the source files into their modules by folder and returns each module's paths relative to its `src/main/kotlin`; `VerifyUmbrellaSourcesJar` and `VerifyUmbrellaJavadocJar` both call it, and the tasks' inputs, output and checks are the plan's.",
+            "why": "The two tasks need the same map from the same inputs: built in each task, the same lines would stand twice and could be tested only through a task. As one function of the scan it is written once, touches no Gradle API, and has component tests of its own.",
+            "when": "stage S3, step umbrella-jars",
+            "ref": "final-implementation.md#43-the-umbrella-jar-scan-sorts-the-source-files-into-their-modules",
+            "link": "plan.md#the-umbrella-and-its-strict-pins"
+          },
+          {
+            "what": "`ReleasableMetadataIntegrationTest`'s release-version case sets only the check's `publishedVersion` to `1.0.0`, the umbrella staying at `1.0.0-SNAPSHOT`, and asserts that the check fails on each pinned module's snapshot version and also reports the component's version as not the published one.",
+            "why": "A generated module cannot be published at a release version: `bottools.published-library` sets the coordinates to `BotToolsBuild.VERSION`, and the publishing plugin refuses a second setting. The case still runs the real task over the metadata Gradle wrote, and the check's component tests cover the snapshot rule alone.",
+            "when": "stage S4, step integration-tests",
+            "ref": "final-implementation.md#47-the-release-version-case-gives-the-release-version-to-the-metadata-check-alone",
+            "link": "plan.md#the-umbrella-and-its-strict-pins"
+          },
+          {
+            "what": "`UmbrellaJarsIntegrationTest` has a third generated umbrella, whose javadoc jar leaves out one module’s pages: the javadoc guard fails on it, naming the module’s missing index page, and writes no report. `VerifyUmbrellaJarsComponentTest` has the javadoc task’s case of the capped list: 25 modules with source and a jar of the root pages alone list 20 violations and end with the count of the 6 more. The plan’s test rows made only the sources guard fail and named no capped list.",
+            "why": "Both are behaviours of the plan’s design that no test reached: the javadoc guard had no failing case in a real build, and its capped list no test.",
+            "when": "the Correction after Quality Review 2, during stage S15",
+            "ref": "final-implementation.md#414-the-umbrellas-jar-guards-the-published-pom-the-workflows-and-the-project-site-have-further-tests",
+            "link": "plan.md#build-logic-1"
+          },
+          {
+            "what": "`UmbrellaJarsIntegrationTest` puts a `README.txt` in the `src/main/kotlin` of its generated module without source, and both guards still pass with the same counts, so their filter of Kotlin files has a test; the configuration-cache test's generated umbrella gives its sources guard the same filter. The plan's test rows held no such case.",
+            "why": "The filter is the plan's design and no test reached it.",
+            "when": "the Correction after Quality Review 3, during stage S15",
+            "ref": "final-implementation.md#414-the-umbrellas-jar-guards-the-published-pom-the-workflows-and-the-project-site-have-further-tests",
+            "link": "plan.md#build-logic-1"
+          }
+        ],
+        "summary": null,
+        "statements": [
+          {
+            "text": "`bottools/build.gradle.kts` re-exports the five modules as `api`, each with a `strictly` constraint at the shared version beside its plain edge. In stage S8 the published umbrella's module metadata held ten strict pins, five modules in two library variants, and its POM none, and a consumer took `bottools-core` through its strict pin.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`VerifyReleasableMetadata` reads the generated metadata before every publication and in `check`, and fails on a missing strict pin, a `-SNAPSHOT` dependency in a release or a tag that differs from the version; it reads no pre-release qualifier, so the Kotlin pin's move to 2.5.0 is checked by hand before a release, and its integration test gives the release version to the check alone. In stage S8 a `require` in place of `strictly` failed it, naming the variant and the edge.",
+            "state": "amended",
+            "ref": "final-implementation.md#47-the-release-version-case-gives-the-release-version-to-the-metadata-check-alone",
+            "excerpt": {
+              "ref": "final-implementation.md#47-the-release-version-case-gives-the-release-version-to-the-metadata-check-alone",
+              "heading": "4.7 The release-version case gives the release version to the metadata check alone",
+              "paragraph": "Departs from: `plan.md`, Test plan, `build-logic`, whose row for `ReleasableMetadataIntegrationTest` says that the check fails at a release version with a `-SNAPSHOT` dependency, in a generated umbrella-shaped build. · As built: a generated module cannot be published at a release version. `bottools.published-library` sets the published coordinates to `BotToolsBuild.VERSION`, and the publishing plugin refuses a second setting (\"The value for extension 'mavenPublishing' property … is final and cannot be changed any further\"). The test therefore sets only the check's `publishedVersion` to …",
+              "hash": "20304ae465b6"
+            }
+          },
+          {
+            "text": "The umbrella's sources jar folds in the five modules' sources and its javadoc jar is built from their Dokka pages, guarded in `check` by `verifyUmbrellaSourcesJar` and `verifyUmbrellaJavadocJar`, which sort each module's real sources through one function of `UmbrellaJarScan`, `moduleSources`, in place of the same lines in each task. Corrected after Quality Review 2, the two guards take only the Kotlin files under each module’s `src/main/kotlin`, as the plan says, so a stray file there no longer fails the umbrella’s `check`; the javadoc guard fails in a real build on a jar that leaves out a module’s pages, naming the missing page, and its list of violations stops at 20 with the count of the rest, both tested beyond the plan’s test plan. Since Quality Review 3, a test holds a file that is not Kotlin in a module's source folder, and both guards pass with the same counts.",
+            "state": "amended",
+            "ref": "final-implementation.md#43-the-umbrella-jar-scan-sorts-the-source-files-into-their-modules",
+            "excerpt": {
+              "ref": "final-implementation.md#43-the-umbrella-jar-scan-sorts-the-source-files-into-their-modules",
+              "heading": "4.3 The umbrella-jar scan sorts the source files into their modules",
+              "paragraph": "Departs from: `plan.md`, File-by-file changes, `build-logic/`, where `UmbrellaJarScan` has three functions, `entries`, `sources` and `javadoc`, and each of the two tasks builds its map of module to source paths itself at execution. · As built: `UmbrellaJarScan` has a fourth function, `moduleSources(rootDirectory, modules, sourceFiles): Map<String, List<String>>`, which sorts the source files into their modules by folder and returns each module's paths relative to its `src/main/kotlin` folder. Both `VerifyUmbrellaSourcesJar` and `VerifyUmbrellaJavadocJar` call it. The tasks' inputs, their …",
+              "hash": "16b4742cc988"
+            }
+          }
+        ]
       }
     },
     {
@@ -60254,9 +61605,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#14-decomposition"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -60274,11 +61622,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "defense": "None of these parts can be proved before WebTools' stack exists in a sibling checkout, and the decomposition gives them to the adapter unit. This phase leaves that unit what it builds on: the release-metadata check's edge map, the settings ready for the include, and the CI workflow it adds its lanes to.",
         "source": "plan.md, Non-goals; Interfaces with sibling units",
         "link": "plan.md#interfaces-with-sibling-units"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Left alone, as decided: at the merge `settings.gradle.kts` includes the `build-logic` build alone, and the WebTools composite include, the classpath-alignment check and the composite and published CI lanes stay with the WebTools adapter unit, #9.",
+            "state": "as-planned"
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "The single-module 7.x build becomes a six-module build under `io.github.spartanlaboratories` at `1.0.0-SNAPSHOT`, with gates every later change meets, while nothing is published or released. What changes for people is on GitHub: three workflows, a public project site, and from the landing a ruleset that puts every change to `main` through a pull request whose four checks pass. The 7.x sources move unbuilt to `legacy/` until Phase 17.",
     "none": null,
     "release": {
@@ -60413,7 +61770,147 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       }
     ],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "f7d4309",
+        "merge": "24d579d",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": true,
+          "before": null,
+          "after": {
+            "lines": 6,
+            "classes": 2,
+            "members": 0
+          },
+          "classes": {
+            "added": [
+              "ExperimentalBotToolsApi",
+              "SupportedExtension"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {
+            "annotation": 2
+          },
+          "seams": []
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": null,
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": null,
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": null,
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": null,
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": null,
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "base": "main",
@@ -61388,6 +62885,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "from": "sha256:0cc729960c68",
           "to": "sha256:7b2ddb9d78b3"
         }
+      },
+      {
+        "what": "The as-built record's departures were numbered after the board's references to them were written, and seven of them were merged into three (4.1, 4.2 and 4.14), so 34 references in the As built column named no section of final-implementation.md. Each now names the section that holds its departure; the statements, their states and the changes are unchanged.",
+        "when": "2026-12-05"
       }
     ]
   },
