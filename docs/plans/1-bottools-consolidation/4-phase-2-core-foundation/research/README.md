@@ -369,3 +369,100 @@ on slf4j-api 2.0.19. No backend is shipped, and logback 1.6.7 is the tests' back
   JSON encoders; structured-logging naming conventions (OpenTelemetry's event names, Elastic Common Schema); how libraries
   publish a catalogue of their log events; the organisation's own libraries' practice, where they have one.
 - **Findings file:** [`logging-events.md`](logging-events.md).
+
+---
+
+## Verification results
+
+Each findings file ends with the load-bearing claims its recommendation rests on. All 159 were checked again on 2026-12-06
+against their sources, at the version or date each names, and every source was reached. 158 hold and one fails; none is
+left unclear.
+
+| Findings file | Claims | Hold | Fail |
+|---|---|---|---|
+| [`suspend-catching-and-result-helpers.md`](suspend-catching-and-result-helpers.md) | 35 | 35 | 0 |
+| [`configuration-reader.md`](configuration-reader.md) | 18 | 18 | 0 |
+| [`storage-port-shapes.md`](storage-port-shapes.md) | 19 | 19 | 0 |
+| [`settings-and-names.md`](settings-and-names.md) | 16 | 16 | 0 |
+| [`implementation-opt-in-and-binary-surface.md`](implementation-opt-in-and-binary-surface.md) | 15 | 15 | 0 |
+| [`time-types.md`](time-types.md) | 22 | 22 | 0 |
+| [`contract-suite-packaging.md`](contract-suite-packaging.md) | 14 | 14 | 0 |
+| [`logging-events.md`](logging-events.md) | 20 | 19 | 1 |
+
+**The claim that fails.** `logging-events.md` claim 20 cites the slf4j manual for what slf4j does with two providers on one
+classpath, and the manual does not say it. The behaviour holds in the code: `LoggerFactory.bind()` at `v_2.0.19`
+([lines 195–198](https://github.com/qos-ch/slf4j/blob/v_2.0.19/slf4j-api/src/main/java/org/slf4j/LoggerFactory.java))
+warns "Class path contains multiple SLF4J providers" and binds the first provider in the list `ServiceLoader` builds in
+classpath order, and slf4j's [error codes page](https://www.slf4j.org/codes.html) says the choice is to be treated as
+random. The finding's conclusion, that the test classpath carries one provider and no second, recording one, stands on
+that source.
+
+**Claims that hold with a narrower reading.** Fourteen claims hold with a caveat. Three rest on experiments, listed
+below. Four differ from their sources in wording only: a paraphrase, or a quoted comment that differs from the line it
+names while the quoted code matches. The other seven, and one claim whose source puts it in an implementation note,
+change what a finding may be used for or where its source is read:
+
+- `suspend-catching-and-result-helpers.md` claim 18. kotlinx.coroutines' `FlowExceptions.kt` shows that
+  `AbortFlowException` is a `CancellationException`. That a collector's `emit` throws it rests on claim 14, not on that file.
+- `configuration-reader.md` claim 16. The time stability of `MessageDigest.isEqual` is an `@implNote` of the JDK's
+  implementation, not part of the method's specification. `Secret`'s documentation can say it compares through
+  `MessageDigest.isEqual`; it cannot promise constant time as a contract of its own.
+- `storage-port-shapes.md` claim 18. Red-DiscordBot runs one shared suite once per backend, choosing the backend with the
+  `RED_STORAGE_TYPE` environment variable in separate tox environments; there is no test file per backend. The
+  shared-suite pattern the finding takes from it holds.
+- `settings-and-names.md` claim 2. Ktor's `AttributeKey` is a `data class` over its name and its `TypeInfo`, so its
+  equality includes the type and its name is more than a diagnostic. The finding's recommendation for `Setting<T>`,
+  identity equality with the runtime's registry rejecting a duplicate key, does not rest on Ktor's equality.
+- `settings-and-names.md` claim 10. Spring's issue #32324 is closed as completed (2024-03-01): Spring now calls a value
+  class's constructor function. The hazard it illustrates remains for any reflective or generated construction, which is
+  why every storage adapter and the importer build names through `parse`.
+- `time-types.md` claim 6. The standard library has `TimeSource.asClock` and no conversion the other way, while
+  kotlinx-datetime 0.8.0 still ships a deprecated `Clock.asTimeSource()`. The claim is true of the standard library, which
+  is all `bottools-core` depends on.
+- `contract-suite-packaging.md` claim 5. vanniktech maven-publish adds the test fixtures' sources variant only when the
+  module's sources jar is configured as sources, as this build's is. The recommended skip looks each variant up by name and
+  skips only those that exist, so it holds either way.
+- `contract-suite-packaging.md` claim 14. WebTools' default branch is `master`; the claim's `blob/main` link is dead, and
+  the text it quotes is at `webtools-http/build.gradle.kts` lines 70–71 and 92 on `master` at `3cbbd37`.
+
+**Experiments not reproduced.** Three claims rest on an experiment and were checked against source only:
+
+- `configuration-reader.md` F6, the measured behaviours of `java.util.Properties` on JDK 23.0.2. Its `loadConvert` is
+  byte-identical at `jdk-21+35` and `jdk-23+37`, so the measurements carry to the JDK 21 toolchain.
+- `implementation-opt-in-and-binary-surface.md` claim 10, that KT-77950 does not reproduce on Kotlin 2.5.0-RC. The issue
+  itself is open and its quotes match.
+- `time-types.md` claim 14, WebTools' measurement of a cache entry's lifetime on real and virtual time. The quoted
+  document holds both quotes.
+
+**Newer releases than the versions cited.** None changes a cited fact:
+
+- Kotlin 2.5.0 is final on Maven Central since 2026-12-02. The standard-library files cited (`Clock.kt`, `Instant.kt`,
+  `Duration.kt`, `Clocks.kt` and both conversion files) and `OptIn.kt` are byte-identical between `v2.5.0-RC` and
+  `v2.5.0`. The build pins the Kotlin Gradle plugin at 2.5.0-RC.
+- detekt 2.0.0-alpha.7 (2026-11-29) leaves `SuspendFunSwallowedCancellation`'s logic and tests as alpha.6 has them, and
+  `ForbiddenMethodCall` still inactive by default.
+- logback 1.6.8 (2026-11-19) keeps `ListAppender` and `AppenderBase` unchanged, and its rewritten `JsonEncoder` still
+  writes key-values. slf4j 2.0.20 leaves `DefaultLoggingEventBuilder` unchanged. logstash-logback-encoder 9.0 keeps the
+  key-value logic on Jackson 3.
+- MockK 1.14.13 (2026-12-01) is the newest release, and its issue #1073 is open.
+- Gradle 9.9.3 keeps the test-fixtures text cited at 9.7.1. vanniktech maven-publish 0.37.0 and the binary-compatibility
+  validator 0.18.2 are still the newest releases.
+
+**Claims about this repository.** Checked directly against the code, and all hold:
+
+- `build-logic/src/main/kotlin/bottools.kotlin-library.gradle.kts`: line 42 lists `ExperimentalBotToolsApi` in
+  `nonPublicMarkers`, line 67 declares logback `testRuntimeOnly`, and line 72 hands the seven test-set tasks the `test`
+  source set's classes and runtime classpath.
+- `build-logic/src/main/kotlin/bottools.published-library.gradle.kts` line 99: the no-backend check reads each published
+  module's `runtimeClasspath`.
+- `config/detekt/detekt.yml` lines 5–6 switch `SuspendFunSwallowedCancellation` on.
+- `DetektSuspendFunSwallowedCancellationIntegrationTest.kt` line 236 holds the rethrow-first shape that passes the rule
+  in a real build.
+- The two markers in `com.spartanlabs.bottools.annotation` are declared as the current state above describes, and they
+  are `bottools-core`'s only main sources. The version catalog has no entry for kotlin-logging, slf4j-api, MockK or
+  `kotlinx-coroutines-test`.
+- The test-support package `com.spartanlabs.testing.support.bottools.buildlogic` exists in `build-logic`'s tests.
+- `legacy/src/main/kotlin/bottools/commands/PropertyCommand.kt` lines 6–30 hold `PropertyCommand`, and line 31 starts
+  `TargetablePropertyCommand`.
+- The parent architecture's lines cited by the findings (659–661, 809–814, 980, 1032–1035, 1311 and 1428) say what the
+  findings quote.
