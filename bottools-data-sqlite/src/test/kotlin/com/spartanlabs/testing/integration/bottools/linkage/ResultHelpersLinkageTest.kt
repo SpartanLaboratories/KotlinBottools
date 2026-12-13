@@ -40,6 +40,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertIsNot
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
@@ -172,6 +173,17 @@ class ResultHelpersLinkageTest {
         }
 
         assertSame(foreign, thrown)
+    }
+
+    @Test
+    fun `foldFailure throws a captured timeout wrapped in an IllegalStateException`() = inBothContexts {
+        val thrown = assertFailsWith<IllegalStateException> {
+            suspendCatching { withTimeout(10) { delay(1_000) } }.foldFailure({ suspendInt(1) }, { -1 })
+        }
+
+        assertIsNot<CancellationException>(thrown)
+        assertIs<TimeoutCancellationException>(thrown.cause)
+        assertTrue(isActive)
     }
     //endregion
 
