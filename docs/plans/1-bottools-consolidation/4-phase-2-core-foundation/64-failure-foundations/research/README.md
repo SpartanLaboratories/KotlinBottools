@@ -102,6 +102,17 @@ test asserts a console line that holds the rule's id and the fixture's file name
 `DetektSuspendFunSwallowedCancellationIntegrationTest`); and the sample projects write a copy of the configuration of
 their own (`SampleProject.DETEKT_CONFIG`).
 
+**Did not hold in the build:** the dump claim of
+[`implementation-opt-in-and-binary-surface.md`](../../research/implementation-opt-in-and-binary-surface.md) F5, that a
+function returning `Result`, suspend or not, has a mangled JVM name in the dump, does not hold for the top-level
+functions of `bottools-core`'s `ResultsKt`, each of which takes or returns `kotlin.Result`. The dump the validator
+generates for them holds `flatMap`, `foldFailure` and `suspendCatching` under their own names, and no line for
+`recoverFailure`, which the compiler marks synthetic as an `inline` function with a reified type parameter; `javap`
+lists all four under their own names. The dump lines F5 quotes are those of interface methods, most of them taking a
+value class. What the build found is recorded in
+[`../final-implementation.md`](../final-implementation.md#34-the-compiled-facade) §3.4 and §4.13, and the plan's
+description of the dump follows it ([`../plan.md` §6.10](../plan.md#610-the-abi-dump-and-the-version)).
+
 ---
 
 ## Summary

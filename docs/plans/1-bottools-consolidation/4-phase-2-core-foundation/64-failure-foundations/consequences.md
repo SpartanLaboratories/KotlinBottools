@@ -32,15 +32,23 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
     facade `ResultsKt`;
   - `ExperimentalForInheritanceBotToolsApi`, in `com.spartanlabs.bottools.annotation`.
 
-  The ABI dump, `bottools-core/api/bottools-core.api`, records all of them; the marker stays out of `nonPublicMarkers`
+  The ABI dump, `bottools-core/api/bottools-core.api`, records the two classes, the marker, and three functions of
+  `ResultsKt`: `flatMap`, `foldFailure` and `suspendCatching`, each under its own name. `recoverFailure` has no line:
+  the compiler marks an `inline` function with a reified type parameter synthetic, and the validator leaves synthetic
+  members out. No line records an inline body. The marker stays out of `nonPublicMarkers`
   ([plan §6.10](plan.md#610-the-abi-dump-and-the-version)).
 - **What the artifact asks of a consumer.** Nothing new at runtime: the functions need kotlinx-coroutines, which
   `bottools-core` already exposes as `api`. `kotlinx-coroutines-test` is a test dependency of two modules and reaches no
   published metadata.
+- **A captured cancellation at the end of a chain.** `foldFailure` throws a captured `CancellationException` as the
+  cause of an `IllegalStateException`, so a coroutine that folds one fails instead of ending as if it had been
+  cancelled. A consumer maps a captured cancellation, an inner timeout's above all, to a failure kind of its own before
+  the chain ends ([plan §14.3](plan.md#143-foldfailure-and-a-captured-cancellation)).
 - **Names fixed for good.** The packages `failure` and `result`, the facade `ResultsKt` (from the file name `Results.kt`),
-  the four functions' signatures with the JVM names mangled from them, and the marker's name. The three helpers are public
-  `inline` functions, so a caller compiled against them carries their bodies, which bind the library to `Result.fold` and
-  `BotToolsException` ([plan §9](plan.md#9-risks-and-edge-cases)).
+  the four functions' signatures, under which each function keeps its own name on the JVM, and the marker's name. The
+  three helpers are public `inline` functions, so a caller compiled against them carries their bodies, which bind the
+  library to `Result.fold` and `BotToolsException`, and, in `foldFailure`, to `CancellationException` and
+  `IllegalStateException` ([plan §9](plan.md#9-risks-and-edge-cases)).
 
 ---
 
@@ -49,8 +57,12 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 ### 2.1 This repository
 
 - **`bottools-core`:** four new main files; component tests under
-  `com.spartanlabs.testing.component.bottools` in the packages `failure`, `result` and `annotation`; a test dependency on
-  `kotlinx-coroutines-test`; the regenerated dump.
+  `com.spartanlabs.testing.component.bottools` in the packages `failure`, `result` and `annotation`; gating,
+  deterministic and nonfunctional tests under `com.spartanlabs.testing.gating.bottools`, `.deterministic.bottools` and
+  `.nonfunctional.bottools` ([plan §14.5](plan.md#145-the-gating-deterministic-and-nonfunctional-sets)); a test
+  dependency on `kotlinx-coroutines-test`; the regenerated dump. The module's `test` task runs every set, so the
+  nonfunctional test, which compares the construction cost of a stackless failure with a traced exception, runs on every
+  `check`, in well under a second.
 - **`bottools-data-sqlite`** gains its first test source, the cross-module guard, in its integration set, and the same test
   dependency. Its main code and its dump stay empty.
 - **`gradle/libs.versions.toml`:** `[libraries]` gains `kotlinx-coroutines-test` on the `kotlinx-coroutines` version;
@@ -60,25 +72,39 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   `bottools-plugins` and the umbrella `bottools`. The call ban reads every source set the type-resolving tasks read in each
   of them; the import guard reads `bottools-core`'s source sets only. No source of these modules trips either today.
   detekt does not analyse `build-logic`, and the unbuilt `legacy/` is outside the build.
+- **The same file loosens two default rules** for every one of those modules: `InjectDispatcher` leaves test sources
+  alone, so a test may name the real dispatcher it runs on, and `MaxLineLength` leaves comment lines alone, so a KDoc
+  table row may pass 120 characters. A dispatcher named in main sources and an over-long code line are still reported;
+  a gating test pins each entry and a nested build proves both
+  ([plan §14.6](plan.md#146-the-two-loosened-detekt-rules)).
 - **`build-logic`'s tests.** `SampleProject` writes the repository's own configuration into every sample project, so every
   nested build that runs a detekt task runs the two guards as well (the classes in
   [plan §8.3](plan.md#83-what-to-run-r-1025)). Their samples call no banned function, and none of their modules is named
-  `bottools-core`. `RootScriptsAgreementGatingTest` gains four tests, two nested-build classes are new, and the
-  swallowed-cancellation class gains the two fixtures of the shape `suspendCatching` ships.
+  `bottools-core`. `RootScriptsAgreementGatingTest` gains six tests, three nested-build classes are new (the two guards'
+  proofs and the proof of the two loosened rules), and the swallowed-cancellation class gains the two fixtures of the
+  shape `suspendCatching` ships.
 - **Documentation:** `README.md`, `CHANGELOG.md` (`[Unreleased]`) and `CONTRIBUTING.md` (the markers, the module table, the
   coding rules), as [plan §6.9](plan.md#69-readme-and-changelog) sets out.
 
 ### 2.2 GitHub
 
-- **CI.** The build job (`./gradlew build`) runs the new component and integration tests and the two guards in every
-  module's detekt tasks. The build-logic job runs the extended gating test and the three nested-build classes of the
-  guards; each of the two new classes adds a nested build of some minutes to it.
+- **CI.** The build job (`./gradlew build`) runs the new tests of every set, since `test` runs every set in a library
+  module, and the two guards and the two loosened rules in every module's detekt tasks. The build-logic job runs the
+  extended gating test and the four nested-build classes of the detekt configuration; each of the three new classes adds
+  a nested build of some minutes to it.
 - Nothing else on GitHub changes: no workflow, label, setting or release.
 
 ### 2.3 Documents and boards
 
 - **The phase's [`consequences.md`](../consequences.md)** gains one line for this unit, linking to
   [§4](#4-sibling-units-and-neighbouring-issues) here.
+- **Three documents describe `foldFailure` without its wrap:** the phase's
+  [`architecture.md` §7.2](../architecture.md#72-failure-model-and-result-helpers) says it narrows a failure to
+  `BotToolsException` and rethrows any other, and that the helpers' bodies bind the library to `Result.fold` and
+  `BotToolsException`; the phase's research summary ([`../research/README.md`](../research/README.md)) says the same of
+  the rethrow; and the roadmap's [`architecture.md`](../../architecture.md) says `foldFailure` narrows to the base and
+  rethrows others. None says what happens to a captured `CancellationException`; this unit's plan does
+  ([plan §14.3](plan.md#143-foldfailure-and-a-captured-cancellation)). This change does not edit them.
 - **The state boards** under `docs/dashboards/` are regenerated from the code when the work lands.
 - **The work boards** of this issue and of the issues above it (#4, #1) record the change; they are generated.
 
@@ -120,11 +146,15 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   call the helpers and `suspendCatching` by the signatures of [plan §6.2](plan.md#62-the-result-helpers) and
   [§6.3](plan.md#63-suspendcatching) wherever they handle a `Result` or wrap a suspend call.
 - **The dump.** Units that touch `bottools-core/api/bottools-core.api` land one after the other; this one lands first.
+- **Every unit that ends a chain in `foldFailure`** maps a captured `CancellationException`, an inner timeout's above
+  all, to a failure kind of its own first: `foldFailure` throws one wrapped in an `IllegalStateException`, which fails
+  the calling coroutine ([plan §11](plan.md#11-interfaces-with-sibling-units)).
 
 **Neighbouring issues:**
 
 - **#8, the HTTP call surface:** `HttpFailure` extends `BotToolsException`, and its calls are wrapped with
-  `suspendCatching`.
+  `suspendCatching`. A timeout around a call is captured as a `TimeoutCancellationException`, which #8 maps to a failure
+  kind of its own before a chain ends in `foldFailure`.
 - **#5 (the command model), #6 (the SQLite storage) and #7 (the bot runtime)** use the failure model and the helpers. #6's
   main code joins `bottools-data-sqlite`, which already holds the cross-module guard.
 
@@ -145,7 +175,27 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 - **KT-92303 is open with no fix version.** Its control is not built, as the library publishes no `suspend inline`
   function that returns `Result`.
 - **The Dokka rendering** of `suspendCatching`'s contract table is checked by reading the generated page.
-- **The plan's assumptions** ([plan §3](plan.md#3-assumptions)) stay open until the change is built.
+- **The ABI dump records no inline body, and no line for `recoverFailure`.** A change to the body of `foldFailure`,
+  `flatMap` or `recoverFailure`, or any change to `recoverFailure`'s signature, passes `apiCheck`. The component tests,
+  the cross-module guard and review hold them ([plan §6.10](plan.md#610-the-abi-dump-and-the-version)).
+- **A coroutine being cancelled can fail instead of ending cancelled.** The wrap in `foldFailure` reads no coroutine
+  state, so a coroutine that is being cancelled when it folds a captured `CancellationException` completes failed, the
+  wrapper its final cause: after a `cancel()` from another thread that lands between `suspendCatching` and
+  `foldFailure`, or when code other than `suspendCatching` captured the coroutine's own cancellation
+  ([plan §9](plan.md#9-risks-and-edge-cases)).
+
+**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them
+([`final-implementation.md` §3](final-implementation.md#3-measurements)):
+
+| Assumption | Outcome |
+|---|---|
+| The plain-name entries `kotlin.mapCatching` and `kotlin.recoverCatching` match the two functions | Held: the call-ban proof reports each in main and in test sources |
+| detekt 2.0.0-alpha.6 resolves the Kotlin 2.5 standard library without analysis errors | Held: no nested build's output holds the compiler-errors line |
+| `@Suppress("TooGenericExceptionCaught")` on `suspendCatching` passes the full `check` | Held: `:bottools-core:check` passes with it |
+| `@Target()` is emitted as an empty `java.lang.annotation.Target` | Held: the marker's component test reads it |
+| Stack-trace recovery leaves a stackless failure thrown across a suspension usable | Not exercised: no test throws a stackless failure across a suspension. It stays an assumption; were it false, failures would gain a recovered trace in debug mode only |
+| A library built on one Kotlin version behaves when called from a module built on another | Not exercised: the library and its caller build on the same Kotlin version. The helpers' bodies, the wrap included, still hold no suspension point, and the cross-module guard checks the call on the next Kotlin move |
+| Test code needs no `try`/`catch` around a suspend call | Held: `detektTest` passes in both modules, and no test file of the change holds a `try`/`catch` |
 
 ---
 
@@ -158,7 +208,8 @@ Each with its owner:
 - **A `detektTestFixtures` seed for the two guards:** whichever change first applies `java-test-fixtures` to a sample
   project (#65) or to `bottools-core` (#69).
 - **`kotlinx-coroutines-test` in core's test fixtures:** #69, on the catalog entry this change adds.
-- **A detekt bump** re-runs the three nested-build classes of the guards. At 2.0.0-alpha.7 the import guard matches star
+- **A detekt bump** re-runs the four nested-build classes of the detekt configuration: those of the swallowed-cancellation
+  rule and the two guards, and the proof of the two loosened rules. At 2.0.0-alpha.7 the import guard matches star
   imports with their star and rules move between rule sets, so the keys of `config/detekt/detekt.yml` and of its copy are
   checked then. The detekt pin stays the build skeleton's follow-up
   ([its consequences, §6](../../3-phase-1-build-skeleton/consequences.md#6-follow-ups)).

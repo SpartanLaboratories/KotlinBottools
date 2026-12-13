@@ -12,7 +12,8 @@
 - **Research:** [`research/README.md`](research/README.md) for the two source guards, and the phase's
   [`../research/README.md`](../research/README.md) for the rest.
 - **What this document is:** what the change built and what it measured on its branch, before the landing. The stage ids
-  are those of the plan's stage table ([plan §5.4](plan.md#54-stages)).
+  are those of the plan's two stage tables: s1 to s9 ([plan §5.4](plan.md#54-stages)) and, for the remediation, r1 to r7
+  ([plan §14.1](plan.md#141-stages)).
 
 ---
 
@@ -103,6 +104,57 @@ Everything below is at version `1.0.0-SNAPSHOT`. Nothing is published, tagged or
   ([§4.14](#414-the-documents-name-the-two-default-rules-the-detekt-configuration-loosens)).
 - **s9, the verification.** [§3](#3-measurements).
 
+**The remediation** ([plan §14](plan.md#14-remediation)) changes what stages s1 to s9 built in three ways. It is built
+as that section gives it, with no departure from it. No public signature changes, and `config/detekt/detekt.yml`,
+`SampleProject`, the build scripts, `README.md`, `CHANGELOG.md` and `CONTRIBUTING.md` are as stage s8 left them.
+
+- **r1, a captured cancellation in `foldFailure`.** In `Results.kt`:
+  - The body of `foldFailure` is a `when` over the failure: a `BotToolsException` goes to `onFailure`; a
+    `CancellationException` is thrown as the cause of a new `IllegalStateException`, whose message is "A captured
+    CancellationException reached foldFailure as a failure; map it to a failure kind instead."; any other failure is
+    rethrown, the same instance. The signature is unchanged.
+  - The KDoc of `foldFailure` is that of [plan §14.3](plan.md#143-foldfailure-and-a-captured-cancellation), with a
+    `@throws IllegalStateException` beside the `@throws Throwable`. The second paragraph of `recoverFailure`'s KDoc and
+    the second limit of `suspendCatching`'s name the wrap; the contract table of `suspendCatching` is unchanged.
+  - The component test `FoldFailureTest` gains two cases: a captured cancellation is thrown wrapped, with the same
+    instance as its cause and the message above, and neither callback runs; and, on `runTest` under a `supervisorScope`,
+    a timeout captured by `suspendCatching` fails the coroutine that folds it, which hands a `CoroutineExceptionHandler`
+    an `IllegalStateException` that is not a `CancellationException` and whose cause is a `TimeoutCancellationException`.
+  - The ABI dump is unchanged: `apiDump` rewrites nothing ([§3.5](#35-the-remediations-verification-runs)).
+- **r2, a cancelled caller of `suspendCatching`.** The component test `SuspendCatchingTest` gains the two cases of
+  [plan §14.4](plan.md#144-the-tests-of-the-wrap-and-of-a-cancelled-caller): a cancelled caller receives the value of a
+  block that finishes, and is cancelled at its next `yield()`; and a cancelled caller whose block throws a
+  `CancellationException` of its own ends with its own cancellation, not the block's. Every row of the contract table
+  now has its component case.
+- **r3, the wrap across modules.** The integration test `ResultHelpersLinkageTest`, in `bottools-data-sqlite`, gains one
+  case in its `foldFailure` region, run on both contexts: a timeout captured by `suspendCatching` and folded with a
+  lambda that suspends is thrown as an `IllegalStateException` that is not a `CancellationException`, its cause the
+  `TimeoutCancellationException`, and the calling coroutine is still active.
+- **r4, the gating, deterministic and nonfunctional tests of `bottools-core`,** each class in
+  `com.spartanlabs.testing.<set>.bottools.<package>`, its name ending with its set:
+  - the gating tests `BotToolsExceptionGatingTest`, `ValueFormatExceptionGatingTest`, `ResultsGatingTest` and
+    `ExperimentalForInheritanceBotToolsApiGatingTest`, one smoke case for each unit;
+  - the deterministic tests `ValueFormatExceptionDeterministicTest`, over the six phrases of
+    [plan §14.5](plan.md#145-the-gating-deterministic-and-nonfunctional-sets), and `ResultsDeterministicTest`, one case
+    for each helper over that section's rows;
+  - the nonfunctional test `BotToolsExceptionNonFunctionalTest`, which builds batches of a stackless and of a traced
+    probe under a recursion of 128 frames, alternating their order over the rounds, and asserts that the traced
+    minimum is at least 5 times the stackless one. Its constants are the plan's: a depth of 128, a batch of 500, 20
+    warm-up rounds and 30 measured ones.
+
+  Each set's task runs its own classes ([§3.5](#35-the-remediations-verification-runs)).
+- **r5, the pins of the two loosened rules,** in build-logic's tests:
+  - In the gating test `RootScriptsAgreementGatingTest`, the helper `styleRule` is now `ruleOf`, which reads the block of
+    any rule set, and two cases assert that the whole of `MaxLineLength`'s entry is `excludeCommentStatements: true` and
+    the whole of `InjectDispatcher`'s is `excludes: ['**/src/test/**']`.
+  - The integration test `DetektLoosenedRulesIntegrationTest` (new) builds one sample project with the repository's
+    configuration: a dispatcher named in main sources fails `detektMain` under `InjectDispatcher` and the same
+    declaration in test sources passes `detektTest`; a code line over 120 characters is reported under `MaxLineLength`,
+    and a `//` line and a row of a KDoc table of that length are not.
+- **r6, the records:** this document. [`consequences.md`](consequences.md) and
+  [`research/README.md`](research/README.md) were brought up to date with the plan.
+- **r7, the verification.** [§3.5](#35-the-remediations-verification-runs).
+
 ---
 
 ## 2. Acceptance
@@ -114,6 +166,9 @@ Everything below is at version `1.0.0-SNAPSHOT`. Nothing is published, tagged or
 | A seeded `mapCatching` or `recoverCatching` fails `check` at `detektMain` and at `detektTest`; a seeded import of `java.time.Instant`, `Clock` or `Duration`, also aliased, fails `check` in a module named `bottools-core` and passes in a sibling; the braces variant of the `ensureActive` shape is reported and the shipped shape accepted; the nested builds run with the repository's `config/detekt/detekt.yml` | Met: the integration tests `DetektForbiddenMethodCallIntegrationTest`, `DetektForbiddenImportIntegrationTest` and `DetektSuspendFunSwallowedCancellationIntegrationTest`; every sample project is written from `SampleProject.DETEKT_CONFIG`, which the gating tests hold equal to the file |
 | A gating test fails when the repository's detekt configuration and `SampleProject`'s copy differ, or when either guard is missing from the file | Met: the four new tests of the gating test `RootScriptsAgreementGatingTest` assert it, and pass on the files as they stand. Neither file was changed to watch one fail |
 | `README.md`, `CHANGELOG.md` and `CONTRIBUTING.md` describe what `bottools-core` holds | Met: stage s8 ([§1](#1-what-was-built)) |
+| A coroutine on `runTest` that runs `suspendCatching { withTimeout(10) { delay(1_000) } }.foldFailure(...)` fails with an `IllegalStateException` that is not a `CancellationException` and whose cause is the `TimeoutCancellationException`; the component set and, across modules, the integration set pin it | Met: the component test `FoldFailureTest`, and the integration test `ResultHelpersLinkageTest` on a real dispatcher and on the test scheduler |
+| `:bottools-core:gatingTest`, `:bottools-core:deterministicTest` and `:bottools-core:nonfunctionalTest` each run their new classes and pass | Met: each task's results hold a file for each class of its set, and every test passed ([§3.5](#35-the-remediations-verification-runs)) |
+| A gating test asserts the exact entries of `InjectDispatcher` and `MaxLineLength`, and a nested build shows a dispatcher named in main sources reported and one in test sources not, and an over-long code line reported and over-long comment lines not | Met: the two new cases of the gating test `RootScriptsAgreementGatingTest`, and the integration test `DetektLoosenedRulesIntegrationTest` |
 
 ---
 
@@ -167,6 +222,49 @@ other integration classes, its end-to-end set and its component and deterministi
 `javap` on `com.spartanlabs.bottools.result.ResultsKt` lists `foldFailure`, `flatMap`, `recoverFailure` and
 `suspendCatching`, each under its own name, and gives `recoverFailure` the flags `ACC_PUBLIC, ACC_STATIC, ACC_FINAL,
 ACC_SYNTHETIC` ([§4.13](#413-the-abi-dump-holds-three-functions-of-resultskt-under-their-own-names)).
+
+### 3.5 The remediation's verification runs
+
+The commands of [plan §14.8](plan.md#148-what-to-run), run on the branch with stages r1 to r5 in the working tree. Every
+one ends in `BUILD SUCCESSFUL`.
+
+| Command | Result |
+|---|---|
+| `./gradlew :bottools-core:check` | passes: every test set of the module, `apiCheck`, `detekt`, `detektMain`, `detektTest` and Dokka |
+| `./gradlew :bottools-core:apiDump`, then `git diff --exit-code bottools-core/api/` | the dump is unchanged: the diff is empty |
+| `./gradlew :bottools-core:gatingTest :bottools-core:deterministicTest :bottools-core:nonfunctionalTest` | passes; `bottools-core/build/test-results/<task>/` holds a result file for each class of the task's set, and for no other class |
+| `./gradlew :bottools-data-sqlite:check` | passes: the linkage test on both contexts, and the module's detekt |
+| `./gradlew :bottools:verifyUmbrellaJavadocJar verifyDocsAggregate` | passes |
+| `./gradlew -p build-logic gatingTest` | passes |
+| `./gradlew -p build-logic integrationTest --tests com.spartanlabs.testing.integration.bottools.buildlogic.DetektLoosenedRulesIntegrationTest` | passes |
+
+- **Declared against run.** In each class the remediation adds or changes, the tests the result file reports are as many
+  as the class declares, with none skipped: `FoldFailureTest`, `SuspendCatchingTest`, `ResultHelpersLinkageTest`, the
+  seven new classes of `bottools-core`, `RootScriptsAgreementGatingTest` and `DetektLoosenedRulesIntegrationTest`.
+- **The nonfunctional test's bound.** `:bottools-core:nonfunctionalTest`, run nine times in a row on one machine, passed
+  each time, the case taking about 0.2 seconds. A passing run prints no figure: the two minima and their ratio are in
+  the failure message alone.
+- **The API reference.** In the module's reference and in the aggregated one, the pages of `foldFailure`,
+  `recoverFailure` and `suspendCatching` link `IllegalStateException` to the standard library's page, and the last two
+  link `foldFailure`'s page. Dokka reports no broken link.
+
+### 3.6 The remediation's tests
+
+Every test of every class below passed, and none was skipped.
+
+| Set | Module | Classes |
+|---|---|---|
+| gating | `bottools-core` | `BotToolsExceptionGatingTest`, `ValueFormatExceptionGatingTest`, `ResultsGatingTest`, `ExperimentalForInheritanceBotToolsApiGatingTest` |
+| component | `bottools-core` | `FoldFailureTest` and `SuspendCatchingTest`, with their new cases; and the module's other component tests, which `check` runs |
+| deterministic | `bottools-core` | `ValueFormatExceptionDeterministicTest`, `ResultsDeterministicTest` |
+| nonfunctional | `bottools-core` | `BotToolsExceptionNonFunctionalTest` |
+| integration | `bottools-core` | `JdaKtxLinkageTest`, which `check` runs |
+| integration | `bottools-data-sqlite` | `ResultHelpersLinkageTest`, with its new case |
+| gating | `build-logic` | `RootScriptsAgreementGatingTest`, with its new cases; and `BuildLogicPluginsGatingTest` and `WorkflowsAgreementGatingTest`, which the task also runs |
+| integration | `build-logic` | `DetektLoosenedRulesIntegrationTest` |
+
+Not run, as plan §14.8 sets out: build-logic's other nested-build classes, the tests of `bottools-http`, `bottools-stats`
+and `bottools-plugins`, the detekt tasks of the modules the remediation leaves untouched, and `verifyUmbrellaSourcesJar`.
 
 ---
 
