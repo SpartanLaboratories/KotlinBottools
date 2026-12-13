@@ -29,8 +29,8 @@ import org.junit.jupiter.api.Test
  * name the Kotlin version agree; the modules the settings include, the root aggregates and the folders hold
  * are `BotToolsBuild.FEATURE_MODULES` and the umbrella; every module applies the published-library plugin;
  * the version catalog pins the library versions written out here; the experimental marker the build names exists;
- * and the detekt configuration switches the swallowed-cancellation rule on and holds the two source guards, and the
- * sample projects write it unchanged.
+ * and the detekt configuration switches the swallowed-cancellation rule on, holds the two source guards and loosens
+ * two default rules no further than comment lines and test sources, and the sample projects write it unchanged.
  *
  * It reads the files themselves, with comments taken out, and starts no build.
  */
@@ -138,7 +138,7 @@ class RootScriptsAgreementGatingTest {
 
     @Test
     fun `the detekt configuration holds the call ban`() {
-        val rule = styleRule(detektConfig, "ForbiddenMethodCall")
+        val rule = ruleOf(detektConfig, "style", "ForbiddenMethodCall")
 
         assertTrue("    active: true" in rule.lines(), rule)
         assertEquals(listOf("kotlin.mapCatching", "kotlin.recoverCatching"), values(rule))
@@ -148,7 +148,7 @@ class RootScriptsAgreementGatingTest {
 
     @Test
     fun `the detekt configuration holds the java time import guard`() {
-        val rule = styleRule(detektConfig, "ForbiddenImport")
+        val rule = ruleOf(detektConfig, "style", "ForbiddenImport")
 
         assertTrue("    active: true" in rule.lines(), rule)
         assertTrue("    includes: ['**/$GUARDED_MODULE/**']" in rule.lines(), rule)
@@ -162,6 +162,14 @@ class RootScriptsAgreementGatingTest {
         assertTrue(Files.isDirectory(rootDir.resolve(GUARDED_MODULE)), "no $GUARDED_MODULE folder")
         assertTrue(GUARDED_MODULE in BotToolsBuild.FEATURE_MODULES, BotToolsBuild.FEATURE_MODULES.toString())
     }
+
+    @Test
+    fun `the detekt configuration exempts comment lines alone from the line limit`() =
+        assertEquals("    excludeCommentStatements: true", ruleOf(detektConfig, "style", "MaxLineLength"))
+
+    @Test
+    fun `the detekt configuration exempts test sources alone from the dispatcher rule`() =
+        assertEquals("    excludes: ['**/src/test/**']", ruleOf(detektConfig, "coroutines", "InjectDispatcher"))
 
     @Test
     fun `the sample projects write the repository's detekt configuration`() =
@@ -191,9 +199,9 @@ class RootScriptsAgreementGatingTest {
         fun withoutHashComments(text: String): String =
             text.lineSequence().filterNot { it.trimStart().startsWith("#") }.joinToString("\n")
 
-        // The lines under one rule of the `style:` block: those indented deeper than the rule's own line.
-        fun styleRule(config: String, rule: String): String =
-            config.substringAfter("\nstyle:\n", missingDelimiterValue = "")
+        // The lines under one rule of a rule set's block: those indented deeper than the rule's own line.
+        fun ruleOf(config: String, ruleSet: String, rule: String): String =
+            "\n$config".substringAfter("\n$ruleSet:\n", missingDelimiterValue = "")
                 .lineSequence()
                 .takeWhile { it.isBlank() || it.startsWith(" ") }
                 .dropWhile { it != "  $rule:" }
