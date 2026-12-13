@@ -10,10 +10,21 @@ adds what is specific to this repository.
 - Tests sit in `com.spartanlabs.testing.<set>.bottools.*`, one package per test set: gating, component, deterministic,
   integration, e2e, nonfunctional and uat. Each set has its own task (below).
 - The Experimental tier's opt-in marker is `@ExperimentalBotToolsApi`; the Supported Extension tier's marker is
-  `@SupportedExtension`. Both are in `com.spartanlabs.bottools.annotation`, in `bottools-core`.
+  `@SupportedExtension`; the marker that gates implementing a seam is `ExperimentalForInheritanceBotToolsApi`, which is
+  the argument of `@SubclassOptInRequired` and `@OptIn` and is never applied to a declaration directly. All three are in
+  `com.spartanlabs.bottools.annotation`, in `bottools-core`.
 - Every public declaration has KDoc. Dokka fails the build on a missing one.
 - A library module declares no logging backend; `verifyNoLoggingBackend` fails the build if one reaches its runtime
   classpath.
+- A suspend call is wrapped with `suspendCatching`, never `runCatching`, `mapCatching` or `recoverCatching`. detekt's
+  `ForbiddenMethodCall` fails the build on a call of `mapCatching` or `recoverCatching` in any library module.
+- `bottools-core` uses the `kotlin.time` types `Instant`, `Clock` and `Duration` (other `java.time` types stay allowed
+  at calendar and JDA edges). detekt's `ForbiddenImport` fails the build on an import of `java.time.Instant`, `Clock`
+  or `Duration` in `bottools-core`.
+- `config/detekt/detekt.yml` holds the call ban and the import ban beside `SuspendFunSwallowedCancellation`, and
+  loosens two of detekt's default rules: `InjectDispatcher` leaves test sources alone, and `MaxLineLength` leaves
+  comment lines alone, since a KDoc table row cannot wrap. `SampleProject`, in the build-logic tests' support, keeps a
+  copy of the file that a gating test keeps equal.
 
 ## Module layout
 
@@ -21,7 +32,7 @@ Module directories equal artifact ids. Every artifact is published under `io.git
 
 | Directory | Coordinate | Package root | Contents today | Depends on |
 |---|---|---|---|---|
-| `bottools-core` | `io.github.spartanlaboratories:bottools-core` | `com.spartanlabs.bottools.*` | the stability markers | JDA, kotlinx-coroutines (`api`); jda-ktx (`implementation`) |
+| `bottools-core` | `io.github.spartanlaboratories:bottools-core` | `com.spartanlabs.bottools.*` | the stability markers; the failure base and the `Result` helpers | JDA, kotlinx-coroutines (`api`); jda-ktx (`implementation`) |
 | `bottools-data-sqlite` | `io.github.spartanlaboratories:bottools-data-sqlite` | `com.spartanlabs.bottools.sqlite` | nothing yet | `bottools-core` |
 | `bottools-http` | `io.github.spartanlaboratories:bottools-http` | `com.spartanlabs.bottools.http` | nothing yet | `bottools-core` |
 | `bottools-stats` | `io.github.spartanlaboratories:bottools-stats` | `com.spartanlabs.bottools.stats` | nothing yet | `bottools-core`, `bottools-http` (`api`); kotlinx-serialization-json (`implementation`) |

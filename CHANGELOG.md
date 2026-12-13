@@ -34,6 +34,14 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 - The allowlist controls, `.github/scripts/allowlist_controls.py`, which the workflow runs on every push and pull
   request. They build throwaway repositories at run time and show that the one allowlist entry exempts its own match
   and nothing else.
+- The failure model of `bottools-core`: `BotToolsException`, the stackless base of every expected failure, and
+  `ValueFormatException`; the `Result` helpers `foldFailure`, `flatMap` and `recoverFailure`; `suspendCatching`, which
+  turns an exception into a failure without swallowing the calling coroutine's cancellation; the marker
+  `ExperimentalForInheritanceBotToolsApi`, which gates implementing a seam; `kotlinx-coroutines-test` in the version
+  catalog; a test in `bottools-data-sqlite` that calls the helpers across modules; and two detekt guards, a ban on
+  `mapCatching` and `recoverCatching` in every library module and a ban on importing `java.time.Instant`, `Clock` and
+  `Duration` in `bottools-core`. The detekt configuration also loosens two default rules: `InjectDispatcher` leaves
+  test sources alone, and `MaxLineLength` leaves comment lines alone.
 
 ### Changed
 
