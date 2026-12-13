@@ -17,9 +17,15 @@ import kotlinx.coroutines.ensureActive
 /**
  * Ends a chain of results: turns a success or an expected failure into one value.
  *
- * A failure that is not a [BotToolsException] is rethrown, the same instance: it is a programming error, or something
- * a port should not have returned, and this function has no [Result] to carry it in. [recoverFailure] differs: it
- * returns a [Result], so it passes such a failure through as a value.
+ * A failure that is not a [BotToolsException] is thrown: it is a programming error, or something a port should not
+ * have returned, and this function has no [Result] to carry it in.
+ * - A captured [CancellationException] is thrown as the cause of an [IllegalStateException], so that the coroutine that
+ *   folds it fails instead of ending as if it had been cancelled. The wrap reads no coroutine state, so a coroutine
+ *   that is itself being cancelled fails with it too. Map a captured cancellation, such as an inner timeout's, to a
+ *   failure kind before the chain ends.
+ * - Any other is rethrown, the same instance.
+ *
+ * [recoverFailure] differs: it returns a [Result], so it passes such a failure through as a value.
  *
  * An exception thrown by [onSuccess] or [onFailure] is not captured; it propagates.
  *
@@ -35,12 +41,22 @@ import kotlinx.coroutines.ensureActive
  * @param onSuccess maps the success value.
  * @param onFailure maps the expected failure.
  * @return what [onSuccess] or [onFailure] returned.
- * @throws Throwable the failure itself, if it is not a [BotToolsException].
+ * @throws IllegalStateException if the failure is a [CancellationException], which is its cause.
+ * @throws Throwable the failure itself, if it is neither a [BotToolsException] nor a [CancellationException].
  */
 public inline fun <T, R> Result<T>.foldFailure(
     onSuccess: (T) -> R,
     onFailure: (BotToolsException) -> R,
-): R = fold(onSuccess, { e -> if (e is BotToolsException) onFailure(e) else throw e })
+): R = fold(onSuccess) { e ->
+    when (e) {
+        is BotToolsException -> onFailure(e)
+        is CancellationException -> throw IllegalStateException(
+            "A captured CancellationException reached foldFailure as a failure; map it to a failure kind instead.",
+            e,
+        )
+        else -> throw e
+    }
+}
 
 /**
  * Chains a second step that can itself fail.
@@ -66,8 +82,9 @@ public inline fun <T, R> Result<T>.flatMap(transform: (T) -> Result<R>): Result<
  * Recovers one kind of expected failure with a value.
  *
  * A failure that is an [F], an instance of a subclass included, becomes the success [transform] returns. Every other
- * failure is passed through as a value, the same instance, one that is not a [BotToolsException] included.
- * [foldFailure] differs: it returns a plain value, so it rethrows such a failure.
+ * failure is passed through as a value, the same instance, one that is not a [BotToolsException] included, a captured
+ * [CancellationException] among them. [foldFailure] differs: it returns a plain value, so it throws such a failure: the
+ * same instance, or, for a captured [CancellationException], wrapped in an [IllegalStateException].
  *
  * An exception thrown by [transform] is not captured; it propagates.
  *
@@ -102,7 +119,8 @@ public inline fun <reified F : BotToolsException, T> Result<T>.recoverFailure(tr
  * Two limits:
  * - Never wrap the `emit` of a `Flow`. A downstream operator's abort is a [CancellationException], and this function
  *   would capture it.
- * - Never rethrow a captured [CancellationException] without `ensureActive()`. Map it to a failure kind instead.
+ * - Never rethrow a captured [CancellationException] without `ensureActive()`. Map it to a failure kind instead:
+ *   [foldFailure] throws one that reaches it wrapped in an [IllegalStateException], which fails the calling coroutine.
  *
  * @param T the type of the value [block] returns.
  * @param block the work to run.
