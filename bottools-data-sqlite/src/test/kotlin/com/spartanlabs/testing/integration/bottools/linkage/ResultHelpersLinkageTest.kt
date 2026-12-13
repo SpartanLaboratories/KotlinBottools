@@ -17,6 +17,7 @@ import java.io.IOException
 // 3.2.1 Standard library
 import kotlin.coroutines.cancellation.CancellationException
 // 3.2.2 Coroutines
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -244,18 +245,26 @@ class ResultHelpersLinkageTest {
     @Test
     fun `a cancelled caller receives its block's failure and is cancelled at its next yield`() = inBothContexts {
         val failure = IOException("lower level")
+        val entered = CompletableDeferred<Unit>()
+        val released = CompletableDeferred<Unit>()
         var received: Throwable? = null
         var resumed = false
         val job = launch(start = CoroutineStart.UNDISPATCHED) {
             received = suspendCatching<Int> {
-                withContext(NonCancellable) { delay(50) }
+                withContext(NonCancellable) {
+                    entered.complete(Unit)
+                    released.await()
+                }
                 throw failure
             }.exceptionOrNull()
             yield()
             resumed = true
         }
 
-        job.cancelAndJoin()
+        entered.await()
+        job.cancel()
+        released.complete(Unit)
+        job.join()
 
         assertSame(failure, received)
         assertFalse(resumed)
@@ -263,33 +272,48 @@ class ResultHelpersLinkageTest {
 
     @Test
     fun `a cancelled caller receives the value of a block that finishes`() = inBothContexts {
+        val entered = CompletableDeferred<Unit>()
+        val released = CompletableDeferred<Unit>()
         var received: Result<Int>? = null
         val job = launch(start = CoroutineStart.UNDISPATCHED) {
             received = suspendCatching {
-                withContext(NonCancellable) { delay(50) }
+                withContext(NonCancellable) {
+                    entered.complete(Unit)
+                    released.await()
+                }
                 5
             }
         }
 
-        job.cancelAndJoin()
+        entered.await()
+        job.cancel()
+        released.complete(Unit)
+        job.join()
 
         assertEquals(Result.success(5), received)
     }
 
     @Test
     fun `a cancelled caller's own cancellation replaces one its block throws`() = inBothContexts {
+        val entered = CompletableDeferred<Unit>()
+        val released = CompletableDeferred<Unit>()
         var continued = false
         var cause: Throwable? = null
         val job = launch(start = CoroutineStart.UNDISPATCHED) {
             suspendCatching<Int> {
-                withContext(NonCancellable) { delay(50) }
+                withContext(NonCancellable) {
+                    entered.complete(Unit)
+                    released.await()
+                }
                 throw CancellationException("the block's")
             }
             continued = true
         }
         job.invokeOnCompletion { cause = it }
 
+        entered.await()
         job.cancel(CancellationException("the caller's"))
+        released.complete(Unit)
         job.join()
 
         assertFalse(continued)
