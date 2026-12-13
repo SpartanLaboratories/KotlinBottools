@@ -146,6 +146,46 @@ class SuspendCatchingTest {
     }
 
     @Test
+    fun `a cancelled caller receives the value of a block that finishes`() = runTest {
+        var received: Result<Int>? = null
+        var resumed = false
+        val job = launch {
+            received = suspendCatching {
+                currentCoroutineContext().cancel()
+                5
+            }
+            yield()
+            resumed = true
+        }
+
+        job.join()
+
+        assertEquals(Result.success(5), received)
+        assertFalse(resumed)
+        assertTrue(job.isCancelled)
+    }
+
+    @Test
+    fun `a cancelled caller's own cancellation replaces one its block throws`() = runTest {
+        var continued = false
+        var cause: Throwable? = null
+        val job = launch {
+            suspendCatching<Int> {
+                currentCoroutineContext().cancel(CancellationException("the caller's"))
+                throw CancellationException("the block's")
+            }
+            continued = true
+        }
+        job.invokeOnCompletion { cause = it }
+
+        job.join()
+
+        assertFalse(continued)
+        assertTrue(job.isCancelled)
+        assertEquals("the caller's", cause?.message)
+    }
+
+    @Test
     fun `a Result the block returns is not flattened`() = runTest {
         val kind = ValueFormatException("a whole number")
 
