@@ -5,6 +5,7 @@ package com.spartanlabs.testing.gating.bottools.buildlogic
 import BotToolsBuild
 import com.spartanlabs.testing.support.bottools.buildlogic.BuildLogicSource
 import com.spartanlabs.testing.support.bottools.buildlogic.ModuleSource
+import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
 //endregion
 
 //region 3. Utility / Catch-all
@@ -28,7 +29,8 @@ import org.junit.jupiter.api.Test
  * name the Kotlin version agree; the modules the settings include, the root aggregates and the folders hold
  * are `BotToolsBuild.FEATURE_MODULES` and the umbrella; every module applies the published-library plugin;
  * the version catalog pins the library versions written out here; the experimental marker the build names exists;
- * and the detekt configuration switches the swallowed-cancellation rule on.
+ * and the detekt configuration switches the swallowed-cancellation rule on and holds the two source guards, and the
+ * sample projects write it unchanged.
  *
  * It reads the files themselves, with comments taken out, and starts no build.
  */
@@ -41,6 +43,8 @@ class RootScriptsAgreementGatingTest {
     private val settings: String = uncommented(ModuleSource.rootFile("settings.gradle.kts").getOrThrow())
     private val rootScript: String = uncommented(ModuleSource.rootFile("build.gradle.kts").getOrThrow())
     private val buildLogicScript: String = uncommented(Files.readString(buildLogicDir.resolve("build.gradle.kts")))
+    private val detektFile: String = ModuleSource.rootFile("config/detekt/detekt.yml").getOrThrow().replace("\r", "")
+    private val detektConfig: String = withoutHashComments(detektFile)
 
     private val modules: List<String> = BotToolsBuild.FEATURE_MODULES + BotToolsBuild.UMBRELLA
 
@@ -132,6 +136,37 @@ class RootScriptsAgreementGatingTest {
         )
     }
 
+    @Test
+    fun `the detekt configuration holds the call ban`() {
+        val rule = styleRule(detektConfig, "ForbiddenMethodCall")
+
+        assertTrue("    active: true" in rule.lines(), rule)
+        assertEquals(listOf("kotlin.mapCatching", "kotlin.recoverCatching"), values(rule))
+        assertEquals(2, reasons(rule).count { it.isNotBlank() }, rule)
+        assertFalse(Regex(/*language=RegExp*/ """(?m)^\s+(includes|excludes):""").containsMatchIn(rule), rule)
+    }
+
+    @Test
+    fun `the detekt configuration holds the java time import guard`() {
+        val rule = styleRule(detektConfig, "ForbiddenImport")
+
+        assertTrue("    active: true" in rule.lines(), rule)
+        assertTrue("    includes: ['**/$GUARDED_MODULE/**']" in rule.lines(), rule)
+        assertEquals(listOf("java.time.Instant", "java.time.Clock", "java.time.Duration"), values(rule))
+        assertEquals(3, reasons(rule).count { it.isNotBlank() }, rule)
+        assertFalse(Regex(/*language=RegExp*/ """(?m)^\s+excludes:""").containsMatchIn(rule), rule)
+    }
+
+    @Test
+    fun `the import guard names a folder that exists`() {
+        assertTrue(Files.isDirectory(rootDir.resolve(GUARDED_MODULE)), "no $GUARDED_MODULE folder")
+        assertTrue(GUARDED_MODULE in BotToolsBuild.FEATURE_MODULES, BotToolsBuild.FEATURE_MODULES.toString())
+    }
+
+    @Test
+    fun `the sample projects write the repository's detekt configuration`() =
+        assertEquals(detektFile, SampleProject.DETEKT_CONFIG.replace("\r", ""))
+
     private companion object {
         const val KOTLIN_JVM: String = "org.jetbrains.kotlin.jvm"
         const val SERIALIZATION: String = "org.jetbrains.kotlin.plugin.serialization"
@@ -148,5 +183,30 @@ class RootScriptsAgreementGatingTest {
         // The text with every line comment taken out, so that a version or a name in a comment cannot satisfy a check.
         fun uncommented(text: String): String =
             Regex(/*language=RegExp*/ """(?m)^((?:[^"/\r\n]|"(?:[^"\\\r\n]|\\.)*"|/(?!/))*+)//.*$""").replace(text) { it.groupValues[1] }
+
+        // The one module the import guard reads.
+        const val GUARDED_MODULE: String = "bottools-core"
+
+        // The text with every `#` comment line taken out, so that a name in a comment cannot satisfy a check.
+        fun withoutHashComments(text: String): String =
+            text.lineSequence().filterNot { it.trimStart().startsWith("#") }.joinToString("\n")
+
+        // The lines under one rule of the `style:` block: those indented deeper than the rule's own line.
+        fun styleRule(config: String, rule: String): String =
+            config.substringAfter("\nstyle:\n", missingDelimiterValue = "")
+                .lineSequence()
+                .takeWhile { it.isBlank() || it.startsWith(" ") }
+                .dropWhile { it != "  $rule:" }
+                .drop(1)
+                .takeWhile { it.startsWith("    ") }
+                .joinToString("\n")
+
+        // The quoted text of every `- value:` entry of a rule, in the file's order.
+        fun values(rule: String): List<String> =
+            Regex(/*language=RegExp*/ """(?m)^\s+- value: '([^']*)'$""").findAll(rule).map { it.groupValues[1] }.toList()
+
+        // The quoted text of every `reason:` entry of a rule; a doubled quote is YAML's escaped quote.
+        fun reasons(rule: String): List<String> =
+            Regex(/*language=RegExp*/ """(?m)^\s+reason: '((?:[^']|'')*)'$""").findAll(rule).map { it.groupValues[1] }.toList()
     }
 }

@@ -80,7 +80,8 @@ class SampleProject private constructor(val files: Map<String, String>) {
          *   compiles with is provided where the build runs on another Java, and names the root project;
          * - `build.gradle.kts` (the plugin, `group = "sample.bottools"`, `version = "1.0.0"`);
          * - `gradle.properties`;
-         * - `config/detekt/detekt.yml`, which the plugin reads from the root project;
+         * - `config/detekt/detekt.yml`, the repository's configuration, which the plugin reads from the
+         *   root project;
          * - the documented public class `sample.Greeter` at [GREETER_PATH];
          * - [COMPONENT_TEST_CLASS] at [COMPONENT_TEST_PATH], with one test of `Greeter` and the test
          *   [METADATA_VERSION_TEST].
@@ -137,7 +138,8 @@ class SampleProject private constructor(val files: Map<String, String>) {
          * - `settings.gradle.kts`, which applies the foojay toolchain resolver, names the root project
          *   and includes every module;
          * - the root `build.gradle.kts` (the plugin with `apply false`);
-         * - `gradle.properties` and `config/detekt/detekt.yml`, both at the root;
+         * - `gradle.properties` and `config/detekt/detekt.yml`, the repository's configuration, both at
+         *   the root;
          * - `<module>/build.gradle.kts` for each module (the plugin, `group = "sample.bottools"`,
          *   `version = "1.0.0"`).
          *
@@ -264,12 +266,51 @@ class SampleProject private constructor(val files: Map<String, String>) {
             org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
             """.trimIndent() + "\n"
 
-        // The repository's one rule override.
+        /** The repository's `config/detekt/detekt.yml`, comments included; a gating test keeps the two equal. */
         //language=yaml
-        private val DETEKT_CONFIG: String = """
+        internal val DETEKT_CONFIG: String = """
+            # Only the overrides live here: buildUponDefaultConfig keeps the rest of detekt's default rule set.
+            # Three rules are switched on, each inactive by default:
+            # - SuspendFunSwallowedCancellation needs type resolution, which only detektMain and detektTest have; the
+            #   convention plugin puts both on `check`.
+            # - ForbiddenMethodCall is a source guard and needs type resolution as well; the plain `detekt` task drops it.
+            # - ForbiddenImport is a source guard that reads import lines only, so every detekt task runs it.
+            # Two default rules are loosened:
+            # - InjectDispatcher leaves test sources alone: a test may name the real dispatcher it runs on.
+            # - MaxLineLength leaves comment lines alone: a KDoc table row cannot wrap.
             coroutines:
               SuspendFunSwallowedCancellation:
                 active: true
+              InjectDispatcher:
+                excludes: ['**/src/test/**']
+
+            style:
+              ForbiddenMethodCall:
+                active: true
+                # This list replaces detekt's five inactive defaults (print, println, the two BigDecimal constructors and
+                # measureTimeMillis): it is everything the rule bans in this build. There is no `excludes`, so it reads every
+                # source set the type-resolving tasks read, in every library module.
+                methods:
+                  - value: 'kotlin.mapCatching'
+                    reason: 'It wraps its lambda in runCatching, which catches the caller''s cancellation around a suspend call. Use suspendCatching, or fold.'
+                  - value: 'kotlin.recoverCatching'
+                    reason: 'It wraps its lambda in runCatching, which catches the caller''s cancellation around a suspend call. Use suspendCatching, or fold.'
+              ForbiddenImport:
+                active: true
+                # Only bottools-core's sources, in every source set: the pattern is matched against the file's path relative to the
+                # root project directory, written ./bottools-core/src/<set>/kotlin/...
+                includes: ['**/bottools-core/**']
+                # One entry per name. There is no java.time or java.time.* entry: that would also ban OffsetDateTime, LocalTime and
+                # ZoneId, and a star import is failed by detekt's default WildcardImport.
+                forbiddenImports:
+                  - value: 'java.time.Instant'
+                    reason: 'bottools-core uses kotlin.time.Instant.'
+                  - value: 'java.time.Clock'
+                    reason: 'bottools-core uses kotlin.time.Clock.'
+                  - value: 'java.time.Duration'
+                    reason: 'bottools-core uses kotlin.time.Duration.'
+              MaxLineLength:
+                excludeCommentStatements: true
             """.trimIndent() + "\n"
         //endregion
 
