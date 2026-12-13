@@ -7,6 +7,12 @@ import com.spartanlabs.bottools.failure.ValueFormatException
 import com.spartanlabs.bottools.result.recoverFailure
 //endregion
 
+//region 3. Utility / Catch-all
+// 3.2 Kotlin
+// 3.2.1 Standard library
+import kotlin.coroutines.cancellation.CancellationException
+//endregion
+
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.Test
@@ -59,6 +65,16 @@ class RecoverFailureTest {
             foreign,
             Result.failure<Int>(foreign).recoverFailure { _: ValueFormatException -> 1 }.exceptionOrNull(),
         )
+
+    @Test
+    fun `a captured cancellation passes through as a value`() {
+        val captured = CancellationException("captured")
+
+        assertSame(
+            captured,
+            Result.failure<Int>(captured).recoverFailure { _: ValueFormatException -> 1 }.exceptionOrNull(),
+        )
+    }
 
     @Test
     fun `a success is kept and the transform does not run`() {
