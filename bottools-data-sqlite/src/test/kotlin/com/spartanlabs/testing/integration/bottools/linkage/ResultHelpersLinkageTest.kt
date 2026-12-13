@@ -16,7 +16,7 @@ import java.io.IOException
 // 3.2 Kotlin
 // 3.2.1 Standard library
 import kotlin.coroutines.cancellation.CancellationException
-// 3.2.2 Coroutines
+// 3.2.2 Kotlinx extensions
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -215,6 +215,7 @@ class ResultHelpersLinkageTest {
     @Test
     fun `a caller cancelled while the block is suspended runs nothing after the call`() = inBothContexts {
         var continued = false
+        // Undispatched, the child runs to its first suspension before launch returns, so the cancel lands in the block.
         val job = launch(start = CoroutineStart.UNDISPATCHED) {
             suspendCatching { awaitCancellation() }
             continued = true
@@ -251,6 +252,7 @@ class ResultHelpersLinkageTest {
         var resumed = false
         val job = launch(start = CoroutineStart.UNDISPATCHED) {
             received = suspendCatching<Int> {
+                // The block is held here: the caller is cancelled while it is held, and then the block is released.
                 withContext(NonCancellable) {
                     entered.complete(Unit)
                     released.await()
@@ -277,6 +279,7 @@ class ResultHelpersLinkageTest {
         var received: Result<Int>? = null
         val job = launch(start = CoroutineStart.UNDISPATCHED) {
             received = suspendCatching {
+                // The block is held here: the caller is cancelled while it is held, and then the block is released.
                 withContext(NonCancellable) {
                     entered.complete(Unit)
                     released.await()
@@ -301,6 +304,7 @@ class ResultHelpersLinkageTest {
         var cause: Throwable? = null
         val job = launch(start = CoroutineStart.UNDISPATCHED) {
             suspendCatching<Int> {
+                // The block is held here: the caller is cancelled while it is held, and then the block is released.
                 withContext(NonCancellable) {
                     entered.complete(Unit)
                     released.await()

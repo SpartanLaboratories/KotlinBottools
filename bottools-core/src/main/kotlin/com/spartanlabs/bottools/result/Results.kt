@@ -9,7 +9,7 @@ import com.spartanlabs.bottools.failure.BotToolsException
 // 3.2 Kotlin
 // 3.2.1 Standard library
 import kotlin.coroutines.cancellation.CancellationException
-// 3.2.2 Coroutines
+// 3.2.2 Kotlinx extensions
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 //endregion
@@ -62,7 +62,7 @@ public inline fun <T, R> Result<T>.foldFailure(
  * Chains a second step that can itself fail.
  *
  * On a success, [transform] runs and its result is returned as it is. On a failure, [transform] is skipped and the
- * failure is returned, the same instance.
+ * result returned holds the same exception instance this one held.
  *
  * An exception thrown by [transform] is not captured; it propagates.
  *
@@ -82,9 +82,10 @@ public inline fun <T, R> Result<T>.flatMap(transform: (T) -> Result<R>): Result<
  * Recovers one kind of expected failure with a value.
  *
  * A failure that is an [F], an instance of a subclass included, becomes the success [transform] returns. Every other
- * failure is passed through as a value, the same instance, one that is not a [BotToolsException] included, a captured
- * [CancellationException] among them. [foldFailure] differs: it returns a plain value, so it throws such a failure: the
- * same instance, or, for a captured [CancellationException], wrapped in an [IllegalStateException].
+ * failure is passed through as a value: the result returned holds the same exception instance this one held. That
+ * includes one that is not a [BotToolsException], a captured [CancellationException] among them. [foldFailure]
+ * differs: it returns a plain value, so it hands a [BotToolsException] to its `onFailure` and throws any other
+ * failure: the same instance, or, for a captured [CancellationException], wrapped in an [IllegalStateException].
  *
  * An exception thrown by [transform] is not captured; it propagates.
  *
@@ -108,7 +109,7 @@ public inline fun <reified F : BotToolsException, T> Result<T>.recoverFailure(tr
  * | The block ... | `suspendCatching` returns or throws |
  * |---|---|
  * | returns a value | `Result.success(value)`; a [Result] the block returns is not flattened |
- * | throws an [Exception], [InterruptedException] included | `Result.failure(e)`, the same instance |
+ * | throws an [Exception] other than a [CancellationException], [InterruptedException] included | `Result.failure(e)`, the same instance |
  * | throws a [CancellationException] while the calling coroutine is no longer active | the caller's own cancellation is thrown; the instance may differ from the one the block threw |
  * | throws a [CancellationException] while the caller is still active (an inner `withTimeout`, the `await` of a cancelled `Deferred`, one thrown with nothing cancelled) | `Result.failure`, unchanged |
  * | throws an [Error] | never caught; it propagates |

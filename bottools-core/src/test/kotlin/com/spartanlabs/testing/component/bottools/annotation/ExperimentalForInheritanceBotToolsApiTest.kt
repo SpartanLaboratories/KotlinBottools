@@ -89,6 +89,7 @@ class ExperimentalForInheritanceBotToolsApiTest {
 
     private companion object {
         // The class file's bytes as text, so its constant pool can be searched for names that reflection does not show.
+        // ISO-8859-1 maps each byte to one char, so a search of the text is an exact search of the bytes.
         fun classFileText(type: Class<*>): String =
             assertNotNull(type.getResourceAsStream("${type.simpleName}.class"))
                 .use { String(it.readBytes(), Charsets.ISO_8859_1) }

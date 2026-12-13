@@ -12,9 +12,10 @@ package com.spartanlabs.bottools.failure
  *
  * A message carries constant text and named, non-sensitive fields, never a secret or a key's text.
  *
- * An instance is immutable once built; its suppressed list is the JDK's own and is safe to read from any thread.
+ * The message and the cause are fixed at construction. The suppressed list grows as failures are attached; it is the
+ * JDK's own and is safe to read from any thread.
  *
- * @param message the failure's message, constant text and non-sensitive fields only.
+ * @param message the failure's message, constant text and non-sensitive fields only, or `null` when it has none.
  * @param cause the lower-level exception this failure wraps, or `null` when it wraps none.
  */
 // Abstract with no abstract member by design: a bare instance has no meaning, only a kind does.

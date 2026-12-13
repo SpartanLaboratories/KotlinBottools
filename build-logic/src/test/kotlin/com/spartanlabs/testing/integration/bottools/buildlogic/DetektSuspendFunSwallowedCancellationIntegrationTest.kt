@@ -39,11 +39,12 @@ import org.junit.jupiter.api.TestInstance
  * - with a configuration file that switches the rule off, `check` passes without the finding, so the
  *   file's override is what switches the rule on.
  *
- * Every project is built with the repository's configuration, which the sample projects write unchanged.
- * Every fixture compiles at the plugin's language version, 2.5, and uses no language feature that
- * exists only from Kotlin 2.5. Every fixture project turns detekt's debug output on, and no detekt
- * output holds the line detekt prints when its analysis met compiler errors, which would mean it could
- * not read the standard library or a module's classes.
+ * Every project is built with the repository's configuration, which the sample projects write unchanged,
+ * except the two that test the file itself: one has no configuration file, and one has the file with the
+ * rule switched off. Every fixture compiles at the plugin's language version, 2.5, and uses no language
+ * feature that exists only from Kotlin 2.5. Every fixture project turns detekt's debug output on, and no
+ * detekt output holds the line detekt prints when its analysis met compiler errors, which would mean it
+ * could not read the standard library or a module's classes.
  *
  * Each project runs `apiDump` in a build of its own before `check`: `check` also runs `apiCheck`, which
  * fails while a module has no dump, and Gradle stops at the first failing task. The project without a
@@ -78,6 +79,7 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
         val seeded = library.withFile(FIXTURE_PATH, SEEDED_FIXTURE).withFile(BRACES_PATH, BRACES_FIXTURE)
 
         NestedBuild(workspace("dts", seeded)).also { build ->
+            // In a build of its own before check: check also runs apiCheck, which fails while a module has no dump.
             seededDump = build.run("apiDump")
             // Before check, which runs the plain task too and would leave it up to date.
             seededPlainDetekt = build.run("detekt")
@@ -102,6 +104,7 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
 
         NestedBuild(workspace("dtn", seeded.withoutFile(CONFIG_PATH))).also { build ->
             build.run("apiDump")
+            // With --continue: without the file both detekt tasks fail, and either may run first.
             noConfigCheck = build.run("check", "--continue")
         }
 
@@ -179,6 +182,7 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
 
     @Test
     fun `with the rule switched off in the configuration file, check passes without the finding`() {
+        // Guards against the replacement matching nothing, which would leave the rule on.
         assertNotEquals(SampleProject.DETEKT_CONFIG, RULE_OFF_CONFIG)
         assertEquals(TaskOutcome.SUCCESS, ruleOffCheck.task(":check")?.outcome, ruleOffCheck.output)
         assertEquals(TaskOutcome.SUCCESS, ruleOffCheck.task(":detektMain")?.outcome, ruleOffCheck.output)
@@ -207,7 +211,9 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
 
         // The repository's configuration with the swallowed-cancellation rule turned back to detekt's default.
         val RULE_OFF_CONFIG: String = SampleProject.DETEKT_CONFIG.replace(
+            //language=yaml
             "  SuspendFunSwallowedCancellation:\n    active: true\n",
+            //language=yaml
             "  SuspendFunSwallowedCancellation:\n    active: false\n",
         )
 

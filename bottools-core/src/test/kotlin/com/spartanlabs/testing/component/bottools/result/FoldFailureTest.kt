@@ -12,7 +12,7 @@ import com.spartanlabs.bottools.result.suspendCatching
 // 3.2 Kotlin
 // 3.2.1 Standard library
 import kotlin.coroutines.cancellation.CancellationException
-// 3.2.2 Coroutines
+// 3.2.2 Kotlinx extensions
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.delay
@@ -118,6 +118,8 @@ class FoldFailureTest {
         var failure: Throwable? = null
         var continued = false
 
+        // The handler is where the launched coroutine's failure is observed; the supervisor keeps that failure from
+        // cancelling the test's scope.
         supervisorScope {
             launch(CoroutineExceptionHandler { _, e -> failure = e }) {
                 suspendCatching { withTimeout(10) { delay(1_000) } }.foldFailure({ 1 }, { 0 })

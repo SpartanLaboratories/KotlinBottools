@@ -4,10 +4,10 @@ package com.spartanlabs.bottools.failure
  * The failure of text that does not parse.
  *
  * [expected] says what was expected, for the person who typed the text. It never holds, quotes or derives from the
- * input, so a secret's text cannot reach a message.
+ * input, so a secret's text cannot reach a message. The message is "The text is not valid: expected " followed by
+ * [expected], and nothing else.
  *
- * There is no cause, by design: a parser's own exception quotes the input in its message. A subclass that adds a cause
- * takes it from its own parser, never from a parse of secret text.
+ * There is no cause, by design: a parser's own exception quotes the input in its message.
  *
  * The instance is stackless, as every [BotToolsException] is. The class is open, so a codec may refine it.
  *
