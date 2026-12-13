@@ -1508,6 +1508,13 @@ sequenceDiagram
 > - **Stability tiers.** Core holds three markers: `@SupportedExtension`, `@ExperimentalBotToolsApi`, and
 >   `ExperimentalForInheritanceBotToolsApi`, which `@SubclassOptInRequired` names on `CommandContext`, the ports and `ApiClient`.
 
+> **Dated note, 2026-12-13 — `foldFailure` and a captured cancellation** ([`4-phase-2-core-foundation/64-failure-foundations/plan.md`](4-phase-2-core-foundation/64-failure-foundations/plan.md#143-foldfailure-and-a-captured-cancellation)).
+>
+> `foldFailure` throws a captured `CancellationException` as the cause of an `IllegalStateException`, so the coroutine that folds
+> it fails instead of ending as if it had been cancelled, and it rethrows every other failure that is not a `BotToolsException`,
+> the same instance. A captured cancellation, an inner timeout's above all, is mapped to a failure kind before a chain ends in
+> `foldFailure`.
+
 ---
 
 ## 10. Integration with existing systems and adoption

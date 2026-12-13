@@ -1,6 +1,25 @@
 public abstract interface annotation class com/spartanlabs/bottools/annotation/ExperimentalBotToolsApi : java/lang/annotation/Annotation {
 }
 
+public abstract interface annotation class com/spartanlabs/bottools/annotation/ExperimentalForInheritanceBotToolsApi : java/lang/annotation/Annotation {
+}
+
 public abstract interface annotation class com/spartanlabs/bottools/annotation/SupportedExtension : java/lang/annotation/Annotation {
+}
+
+public abstract class com/spartanlabs/bottools/failure/BotToolsException : java/lang/Exception {
+	protected fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public class com/spartanlabs/bottools/failure/ValueFormatException : com/spartanlabs/bottools/failure/BotToolsException {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getExpected ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/result/ResultsKt {
+	public static final fun flatMap (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun foldFailure (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun suspendCatching (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 

@@ -5,6 +5,7 @@ package com.spartanlabs.testing.gating.bottools.buildlogic
 import BotToolsBuild
 import com.spartanlabs.testing.support.bottools.buildlogic.BuildLogicSource
 import com.spartanlabs.testing.support.bottools.buildlogic.ModuleSource
+import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
 //endregion
 
 //region 3. Utility / Catch-all
@@ -25,12 +26,16 @@ import org.junit.jupiter.api.Test
 /**
  * Gating tests - the repository's scripts that must agree with each other and with build-logic do: the
  * plugin versions the root settings request equal build-logic's marker dependencies, so the four lines that
- * name the Kotlin version agree; the modules the settings include, the root aggregates and the folders hold
- * are `BotToolsBuild.FEATURE_MODULES` and the umbrella; every module applies the published-library plugin;
+ * name the Kotlin version agree; the modules the settings include and the folders hold are
+ * `BotToolsBuild.FEATURE_MODULES` and the umbrella, and the modules the root aggregates for Dokka are the feature
+ * modules alone; every module applies the published-library plugin;
  * the version catalog pins the library versions written out here; the experimental marker the build names exists;
- * and the detekt configuration switches the swallowed-cancellation rule on.
+ * and the detekt configuration switches the swallowed-cancellation rule on, holds the two source guards and loosens
+ * two default rules no further than comment lines and test sources, and the sample projects write it unchanged.
  *
- * It reads the files themselves, with comments taken out, and starts no build.
+ * It reads the files themselves and starts no build. The Gradle scripts are read with their `//` line comments taken
+ * out, and the rules of the detekt configuration with its `#` comment lines taken out. The version catalog and the
+ * marker's source are read as written, and so is the detekt configuration where it is matched or compared whole.
  */
 class RootScriptsAgreementGatingTest {
 
@@ -41,6 +46,8 @@ class RootScriptsAgreementGatingTest {
     private val settings: String = uncommented(ModuleSource.rootFile("settings.gradle.kts").getOrThrow())
     private val rootScript: String = uncommented(ModuleSource.rootFile("build.gradle.kts").getOrThrow())
     private val buildLogicScript: String = uncommented(Files.readString(buildLogicDir.resolve("build.gradle.kts")))
+    private val detektFile: String = ModuleSource.rootFile("config/detekt/detekt.yml").getOrThrow().replace("\r", "")
+    private val detektConfig: String = withoutHashComments(detektFile)
 
     private val modules: List<String> = BotToolsBuild.FEATURE_MODULES + BotToolsBuild.UMBRELLA
 
@@ -53,6 +60,7 @@ class RootScriptsAgreementGatingTest {
         Regex(/*language=RegExp*/ """(?m)^\s*implementation\("${Regex.escape(id)}:${Regex.escape(id)}\.gradle\.plugin:([^"]+)"\)""")
             .find(buildLogicScript)?.groupValues?.get(1)
 
+    //region plugin versions
     @Test
     fun `the root's plugin versions equal build-logic's markers`() {
         listOf(KOTLIN_JVM, SERIALIZATION, DOKKA).forEach { id ->
@@ -66,9 +74,12 @@ class RootScriptsAgreementGatingTest {
         assertEquals(rootVersion(KOTLIN_JVM), rootVersion(SERIALIZATION))
         assertEquals(markerVersion(KOTLIN_JVM), markerVersion(SERIALIZATION))
     }
+    //endregion
 
+    //region modules
     @Test
     fun `the settings include the feature modules and the umbrella`() {
+        // Each include(...) statement, at a line's start or after a semicolon, then each quoted name without its colon.
         val included = Regex(/*language=RegExp*/ """(?m)(?:^|;)\s*include\(([^)]*)\)""").findAll(settings)
             .flatMap { statement -> Regex(/*language=RegExp*/ """":?([\w-]+)"""").findAll(statement.groupValues[1]).map { it.groupValues[1] } }
             .toList()
@@ -79,11 +90,13 @@ class RootScriptsAgreementGatingTest {
 
     @Test
     fun `the root aggregates the feature modules`() {
+        // The names quoted in the root's `val featureModules = listOf(...)`, in the order written.
         val literal = assertNotNull(Regex(/*language=RegExp*/ """(?m)^val featureModules = listOf\(([^)]*)\)""").find(rootScript), "no featureModules list")
         val listed = Regex(/*language=RegExp*/ """"([\w-]+)"""").findAll(literal.groupValues[1]).map { it.groupValues[1] }.toList()
 
         assertEquals(BotToolsBuild.FEATURE_MODULES, listed)
         assertTrue(
+            // `${'$'}` writes a literal dollar sign: in a raw string a bare one before a name starts a template.
             Regex(/*language=RegExp*/ """featureModules\.forEach\s*\{\s*dokka\(project\(":\${'$'}it"\)\)\s*\}""").containsMatchIn(rootScript),
             "the root does not aggregate featureModules with dokka(project(...))",
         )
@@ -101,10 +114,13 @@ class RootScriptsAgreementGatingTest {
             )
         }
     }
+    //endregion
 
+    //region the version catalog and the experimental marker
     @Test
     fun `the version catalog holds the planned library versions`() {
         val catalog = ModuleSource.rootFile("gradle/libs.versions.toml").getOrThrow()
+        // The versions section ends at the next `[`; each line of it that reads name = "version" is one entry.
         val versions = catalog.substringAfter("[versions]").substringBefore("[").lines()
             .mapNotNull { Regex(/*language=RegExp*/ """^\s*([\w-]+)\s*=\s*"([^"]+)"""").find(it) }
             .associate { it.groupValues[1] to it.groupValues[2] }
@@ -121,7 +137,9 @@ class RootScriptsAgreementGatingTest {
         assertTrue(Files.isRegularFile(source), "no $source")
         assertTrue(Regex(/*language=RegExp*/ """(?m)^package ${Regex.escape(packageName)}$""").containsMatchIn(Files.readString(source).replace("\r", "")))
     }
+    //endregion
 
+    //region the detekt configuration
     @Test
     fun `the detekt configuration switches the swallowed-cancellation rule on`() {
         val config = ModuleSource.rootFile("config/detekt/detekt.yml").getOrThrow().replace("\r", "")
@@ -131,6 +149,46 @@ class RootScriptsAgreementGatingTest {
             config,
         )
     }
+
+    @Test
+    fun `the detekt configuration holds the call ban`() {
+        val rule = ruleOf(detektConfig, "style", "ForbiddenMethodCall")
+
+        assertTrue("    active: true" in rule.lines(), rule)
+        assertEquals(listOf("kotlin.mapCatching", "kotlin.recoverCatching"), values(rule))
+        assertEquals(2, reasons(rule).count { it.isNotBlank() }, rule)
+        assertFalse(Regex(/*language=RegExp*/ """(?m)^\s+(includes|excludes):""").containsMatchIn(rule), rule)
+    }
+
+    @Test
+    fun `the detekt configuration holds the java time import guard`() {
+        val rule = ruleOf(detektConfig, "style", "ForbiddenImport")
+
+        assertTrue("    active: true" in rule.lines(), rule)
+        assertTrue("    includes: ['**/$GUARDED_MODULE/**']" in rule.lines(), rule)
+        assertEquals(listOf("java.time.Instant", "java.time.Clock", "java.time.Duration"), values(rule))
+        assertEquals(3, reasons(rule).count { it.isNotBlank() }, rule)
+        assertFalse(Regex(/*language=RegExp*/ """(?m)^\s+excludes:""").containsMatchIn(rule), rule)
+    }
+
+    @Test
+    fun `the import guard names a folder that exists`() {
+        assertTrue(Files.isDirectory(rootDir.resolve(GUARDED_MODULE)), "no $GUARDED_MODULE folder")
+        assertTrue(GUARDED_MODULE in BotToolsBuild.FEATURE_MODULES, BotToolsBuild.FEATURE_MODULES.toString())
+    }
+
+    @Test
+    fun `the detekt configuration exempts comment lines alone from the line limit`() =
+        assertEquals("    excludeCommentStatements: true", ruleOf(detektConfig, "style", "MaxLineLength"))
+
+    @Test
+    fun `the detekt configuration exempts test sources alone from the dispatcher rule`() =
+        assertEquals("    excludes: ['**/src/test/**']", ruleOf(detektConfig, "coroutines", "InjectDispatcher"))
+
+    @Test
+    fun `the sample projects write the repository's detekt configuration`() =
+        assertEquals(detektFile, SampleProject.DETEKT_CONFIG.replace("\r", ""))
+    //endregion
 
     private companion object {
         const val KOTLIN_JVM: String = "org.jetbrains.kotlin.jvm"
@@ -146,7 +204,35 @@ class RootScriptsAgreementGatingTest {
         )
 
         // The text with every line comment taken out, so that a version or a name in a comment cannot satisfy a check.
+        // The group is the line up to its comment: characters other than a quote, a slash or a line end; whole string
+        // literals with their escapes, so that a `//` inside a string is kept; and a slash no second slash follows.
+        // Its quantifier is possessive: what the group has matched is not given back.
         fun uncommented(text: String): String =
             Regex(/*language=RegExp*/ """(?m)^((?:[^"/\r\n]|"(?:[^"\\\r\n]|\\.)*"|/(?!/))*+)//.*$""").replace(text) { it.groupValues[1] }
+
+        // The one module the import guard reads.
+        const val GUARDED_MODULE: String = "bottools-core"
+
+        // The text with every `#` comment line taken out, so that a name in a comment cannot satisfy a check.
+        fun withoutHashComments(text: String): String =
+            text.lineSequence().filterNot { it.trimStart().startsWith("#") }.joinToString("\n")
+
+        // The lines under one rule of a rule set's block: those indented deeper than the rule's own line.
+        fun ruleOf(config: String, ruleSet: String, rule: String): String =
+            "\n$config".substringAfter("\n$ruleSet:\n", missingDelimiterValue = "")
+                .lineSequence()
+                .takeWhile { it.isBlank() || it.startsWith(" ") }
+                .dropWhile { it != "  $rule:" }
+                .drop(1)
+                .takeWhile { it.startsWith("    ") }
+                .joinToString("\n")
+
+        // The quoted text of every `- value:` entry of a rule, in the file's order.
+        fun values(rule: String): List<String> =
+            Regex(/*language=RegExp*/ """(?m)^\s+- value: '([^']*)'$""").findAll(rule).map { it.groupValues[1] }.toList()
+
+        // The quoted text of every `reason:` entry of a rule; a doubled quote is YAML's escaped quote.
+        fun reasons(rule: String): List<String> =
+            Regex(/*language=RegExp*/ """(?m)^\s+reason: '((?:[^']|'')*)'$""").findAll(rule).map { it.groupValues[1] }.toList()
     }
 }

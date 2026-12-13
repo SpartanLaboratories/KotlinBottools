@@ -1,8 +1,9 @@
 {
   "slug": "kotlinbottools",
   "version": null,
-  "asIs": {"ref": "docs/issue-4-core-foundation-plan", "sha": "23d2ab4", "date": "2026-12-06T18:10:58Z"},
-  "lastAmended": {"issue": 4, "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration", "sha": "23d2ab4"},
-  "written": {"sha": "68ee5a5"},
-  "consumers": {"computed": {"sha": "23d2ab4", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-06T20:04:05Z", "scanned": {"read": 7, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": [{"slug": "failure-and-result", "org": 0, "repos": [], "inside": 1, "outside": 0}, {"slug": "ids-and-names", "org": 0, "repos": [], "inside": 3, "outside": 0}, {"slug": "text-codecs", "org": 0, "repos": [], "inside": 2, "outside": 0}, {"slug": "settings", "org": 0, "repos": [], "inside": 0, "outside": 0}, {"slug": "logging-events", "org": 0, "repos": [], "inside": 1, "outside": 0}]}
+  "asIs": {"ref": "feat/issue-64-failure-foundations-2", "sha": "489ae43", "date": "2026-12-13T08:12:24Z"},
+  "lastAmended": {"issue": 64, "title": "Phase 2 · 1 — Failure base, Result helpers, suspendCatching and the inheritance marker", "sha": "489ae43"},
+  "written": {"sha": "489ae43"},
+  "consumers": {"computed": {"sha": "489ae43", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-13T09:09:22Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": [{"slug": "failure-and-result", "org": 0, "repos": [], "inside": 1, "outside": 0}, {"slug": "ids-and-names", "org": 0, "repos": [], "inside": 3, "outside": 0}, {"slug": "text-codecs", "org": 0, "repos": [], "inside": 2, "outside": 0}, {"slug": "settings", "org": 0, "repos": [], "inside": 0, "outside": 0}, {"slug": "logging-events", "org": 0, "repos": [], "inside": 1, "outside": 0}]},
+  "figures": {"computed": {"sha": "489ae43", "from": "git"}, "systems": [{"slug": "failure-and-result", "source": {"files": 3, "lines": 188}, "types": {"public": 2, "internal": 0}, "seams": 2, "dump": {"lines": 25, "classes": 6, "members": 7}, "tests": null}]}
 }

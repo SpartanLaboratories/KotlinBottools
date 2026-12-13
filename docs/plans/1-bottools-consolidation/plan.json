@@ -1359,7 +1359,7 @@
               "ref": "architecture.md#14-decomposition",
               "heading": "14. Decomposition",
               "paragraph": "Each unit is one system or one coherent cluster that can be planned and implemented on its own. The roadmap turns this list into phases, sub-issues and target versions; the landing order below is a dependency order, not a schedule.",
-              "hash": "7880ca4b34fd"
+              "hash": "cd3e95713fbb"
             }
           },
           {
@@ -1379,7 +1379,7 @@
               "ref": "architecture.md#14-decomposition",
               "heading": "14. Decomposition",
               "paragraph": "Each unit is one system or one coherent cluster that can be planned and implemented on its own. The roadmap turns this list into phases, sub-issues and target versions; the landing order below is a dependency order, not a schedule.",
-              "hash": "7880ca4b34fd"
+              "hash": "cd3e95713fbb"
             }
           }
         ],
@@ -2274,10 +2274,6 @@
             "classes": 0,
             "members": 0
           }
-        },
-        "landing": {
-          "pr": 61,
-          "merge": "24d579d73e4191c581b318b95338f71532ab3ea0"
         },
         "run": {
           "visits": [
@@ -3287,6 +3283,10 @@
           ],
           "sized": "2026-11-18T02:31:30Z",
           "merged": "2026-12-05T17:18:49Z"
+        },
+        "landing": {
+          "pr": 61,
+          "merge": "24d579d73e4191c581b318b95338f71532ab3ea0"
         }
       },
       "gap": {
@@ -3397,10 +3397,10 @@
         "board": "4-phase-2-core-foundation/dashboard.html",
         "folder": "4-phase-2-core-foundation/",
         "live": {
-          "step": "document",
-          "since": "2026-12-06T19:56:09Z",
-          "updated": "2026-12-06T20:13:53Z",
-          "detail": "Document: 3 of 3 tasks done; every task done.",
+          "step": "implementation",
+          "since": "2026-12-07T00:33:53Z",
+          "updated": "2026-12-07T00:33:53Z",
+          "detail": "0 of 9 units landed; #64 in progress; #65 up next.",
           "steps": [
             "sizing",
             "interview",
@@ -3417,12 +3417,12 @@
           "resume": null,
           "qa": [],
           "qaMax": 3,
-          "status": "planned",
+          "status": "building",
           "branch": "docs/issue-4-core-foundation-plan",
           "event": {
-            "name": "document",
-            "at": "2026-12-06T20:13:53Z",
-            "note": "3 of 3 tasks done"
+            "name": "sub-issues-filed",
+            "at": "2026-12-06T20:32:39Z",
+            "note": "final: filing done"
           },
           "asked": [
             {
@@ -3868,8 +3868,93 @@
                   }
                 ]
               }
+            ],
+            "document": [
+              {
+                "since": "2026-12-06T19:56:09Z",
+                "ended": "2026-12-06T20:17:02Z",
+                "endedBy": "landing",
+                "to": "landing",
+                "event": {
+                  "name": "document",
+                  "at": "2026-12-06T20:13:53Z",
+                  "note": "3 of 3 tasks done"
+                },
+                "detail": "Document: 3 of 3 tasks done; every task done.",
+                "document": {
+                  "tasks": [
+                    {
+                      "id": "reconcile-plan",
+                      "name": "Confirm the design and its consequences are final",
+                      "state": "done",
+                      "started": "2026-12-06T19:57:39Z",
+                      "finished": "2026-12-06T19:58:52Z"
+                    },
+                    {
+                      "id": "state-boards",
+                      "name": "Draw the planned systems on the state boards",
+                      "state": "done",
+                      "started": "2026-12-06T19:58:52Z",
+                      "finished": "2026-12-06T20:07:15Z"
+                    },
+                    {
+                      "id": "document-landing",
+                      "name": "Document commit",
+                      "state": "done",
+                      "started": "2026-12-06T20:07:15Z",
+                      "finished": "2026-12-06T20:13:53Z"
+                    }
+                  ]
+                }
+              }
+            ],
+            "landing": [
+              {
+                "since": "2026-12-06T20:17:02Z",
+                "ended": "2026-12-06T20:17:31Z",
+                "endedBy": "merge",
+                "to": "merge",
+                "event": {
+                  "name": "landing",
+                  "at": "2026-12-06T20:17:02Z",
+                  "note": "land accepted"
+                },
+                "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+              }
+            ],
+            "merge": [
+              {
+                "since": "2026-12-06T20:17:31Z",
+                "ended": "2026-12-06T20:31:22Z",
+                "endedBy": "sub-issues-filed",
+                "to": "sub-issues",
+                "event": {
+                  "name": "landed",
+                  "at": "2026-12-06T20:26:45Z"
+                },
+                "detail": "The plan landed in PR #63; its units are filed next."
+              }
+            ],
+            "sub-issues": [
+              {
+                "since": "2026-12-06T20:31:22Z",
+                "ended": "2026-12-07T00:33:53Z",
+                "endedBy": "sized",
+                "to": "implementation",
+                "event": {
+                  "name": "sub-issues-filed",
+                  "at": "2026-12-06T20:32:39Z",
+                  "note": "final: filing done"
+                },
+                "detail": "9 of 9 units filed as sub-issues; each unit's board appears when its run starts.",
+                "units": {
+                  "done": 9,
+                  "total": 9
+                }
+              }
             ]
           },
+          "deviations": 0,
           "recon": {
             "interview": {
               "reconstructed": true,
@@ -3878,7 +3963,193 @@
               "milestones": []
             }
           }
-        }
+        },
+        "runs": [
+          {
+            "issue": 64,
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 1",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-07T00:33:53Z",
+                  "to": "2026-12-07T00:55:19Z",
+                  "ms": 1286000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 50,
+                  "from": "2026-12-07T00:55:19Z",
+                  "to": "2026-12-07T01:13:11Z",
+                  "ms": 1072000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 2",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-07T01:13:11Z",
+                  "to": "2026-12-07T01:48:35Z",
+                  "ms": 2124000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-07T01:48:35Z",
+                  "to": "2026-12-07T01:49:59Z",
+                  "ms": 84000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation · visit 1",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-07T01:49:59Z",
+                  "to": "2026-12-07T01:50:18Z",
+                  "ms": 19000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation · visit 2",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-07T04:45:50Z",
+                  "to": "2026-12-07T05:12:26Z",
+                  "ms": 1596000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation · visit 3",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-07T18:13:01Z",
+                  "to": "2026-12-13T04:44:38Z",
+                  "ms": 469897000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-13T04:44:38Z",
+                  "to": "2026-12-13T05:06:38Z",
+                  "ms": 1320000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-13T05:06:38Z",
+                  "to": "2026-12-13T07:35:14Z",
+                  "ms": 8916000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-13T07:35:14Z",
+                  "to": "2026-12-13T07:53:14Z",
+                  "ms": 1080000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-13T07:53:14Z",
+                  "to": "2026-12-13T07:59:01Z",
+                  "ms": 347000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3 · visit 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-13T07:59:01Z",
+                  "to": "2026-12-13T08:11:06Z",
+                  "ms": 725000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3 · visit 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-13T08:11:06Z",
+                  "to": "2026-12-13T08:11:06Z",
+                  "ms": 0
+                },
+                {
+                  "step": "document",
+                  "label": "Document · visit 1",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-13T08:11:06Z",
+                  "to": "2026-12-13T08:11:06Z",
+                  "ms": 0
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-13T08:11:06Z",
+                  "to": "2026-12-13T08:24:21Z",
+                  "ms": 795000
+                }
+              ],
+              "activeMs": 489261000,
+              "untimed": 1,
+              "rows": 12,
+              "asBuilt": {
+                "amended": 6,
+                "deviated": 2,
+                "as-planned": 4
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-13T05:06:38Z",
+                  "findings": {
+                    "test": 7,
+                    "code": 4
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-13T07:53:14Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 2
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-13T08:11:06Z",
+                  "findings": {
+                    "test": 0,
+                    "code": 2
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
+              "sized": "2026-12-07T00:33:53Z",
+              "merged": null
+            }
+          }
+        ]
       },
       "gap": {
         "kind": "missing",
@@ -3917,8 +4188,8 @@
             "excerpt": {
               "ref": "roadmap.md#phase-2--core-foundation",
               "heading": "Phase 2 — Core foundation",
-              "paragraph": "Scope (architecture §7.3, the core half, §9 and §14 unit 2): · ids; · `BotToolsException` and the failure kinds; · the `Result` helpers and `suspendCatching`; · `Setting<T>` and its codecs; · the storage ports, plus `InMemoryStorage` with the port contract suite; · `BotConfig` and `Secret`; · the closed list of logging events. · Depends on: Phase 1. · Version: `1.0.0-SNAPSHOT`. · Done when: · the port contract suite passes against `InMemoryStorage` (Level 2); · `BotConfig.load` returns every configuration problem in one `Result` (Level 2).",
-              "hash": "f46e139f73eb"
+              "paragraph": "> Dated note, 2026-12-06 — Phase 2 as designed (`4-phase-2-core-foundation/architecture.md`). > > - Scope changes: > - an open catalogue of logging events per module, with core's emitter, in place of the closed list; > - a public configuration reader, Experimental, on which `BotConfig.load` is built, so an application reads its own keys in > the same pass as the library's and gets one problem list; > - `suspendCatching` public, with `flatMap` and `recoverFailure` beside `foldFailure`; > - one text-parsing vocabulary, `TextParser` and `TextCodec`, for settings and configuration alike; > - the …",
+              "hash": "6219ef771b5c"
             }
           },
           {
@@ -3928,7 +4199,7 @@
               "ref": "architecture.md#73-storage",
               "heading": "7.3 Storage",
               "paragraph": "Owns (core). The ports and their shape: `AccountLinkStore` (global per user), `SubscriptionStore` (per guild channel, with a `SubscriptionKind` namespace — `MatchFeed(game, userId)`, `GameNews(game)`, `Feed(url)` — each row carrying its own cursor and health), `GuildSettingStore` (encoded text under `Setting<T>` keys), `JobStateStore`, `PluginKvStore` (owner columns `guildId` and `userId`, 0 when absent; paged scan per plugin and per guild), `UserDataEraser` (`eraseUser`, `eraseGuild` as single atomic operations returning per-table counts), and `InMemoryStorage`, the pure-Kotlin reference …",
-              "hash": "b1ddb8428188"
+              "hash": "51c73c390882"
             }
           },
           {
@@ -3937,8 +4208,8 @@
             "excerpt": {
               "ref": "roadmap.md#phase-2--core-foundation",
               "heading": "Phase 2 — Core foundation",
-              "paragraph": "Scope (architecture §7.3, the core half, §9 and §14 unit 2): · ids; · `BotToolsException` and the failure kinds; · the `Result` helpers and `suspendCatching`; · `Setting<T>` and its codecs; · the storage ports, plus `InMemoryStorage` with the port contract suite; · `BotConfig` and `Secret`; · the closed list of logging events. · Depends on: Phase 1. · Version: `1.0.0-SNAPSHOT`. · Done when: · the port contract suite passes against `InMemoryStorage` (Level 2); · `BotConfig.load` returns every configuration problem in one `Result` (Level 2).",
-              "hash": "f46e139f73eb"
+              "paragraph": "> Dated note, 2026-12-06 — Phase 2 as designed (`4-phase-2-core-foundation/architecture.md`). > > - Scope changes: > - an open catalogue of logging events per module, with core's emitter, in place of the closed list; > - a public configuration reader, Experimental, on which `BotConfig.load` is built, so an application reads its own keys in > the same pass as the library's and gets one problem list; > - `suspendCatching` public, with `flatMap` and `recoverFailure` beside `foldFailure`; > - one text-parsing vocabulary, `TextParser` and `TextCodec`, for settings and configuration alike; > - the …",
+              "hash": "6219ef771b5c"
             }
           }
         ],
@@ -3947,7 +4218,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #4; its run has not started. It starts once #3 has landed."
+        "summary": "Filed as #4; its run started on 2026-12-06 and is under way. Its plan, which splits the phase into nine units, landed through PR #63 as 84ed6ea on 2026-12-06; the nine units are filed as sub-issues of #4 next, and nothing of the phase is built yet."
       }
     },
     {
@@ -4197,7 +4468,7 @@
               "ref": "architecture.md#72-bot-runtime",
               "heading": "7.2 Bot runtime",
               "paragraph": "Owns. `BotConfig` and `Secret`; the plugin host; the frozen event registry and the single router; gateway resolution (intents, cache flags, member policy, chunking) and the `DefaultShardManagerBuilder`; the lifecycle and its order; the registrar; jobs; the channel messenger; the built-in `help` and `privacy` commands; the jda-ktx bridge.",
-              "hash": "349364103dbc"
+              "hash": "a06eba0a1b4a"
             }
           },
           {
@@ -4406,7 +4677,7 @@
               "ref": "architecture.md#14-decomposition",
               "heading": "14. Decomposition",
               "paragraph": "Each unit is one system or one coherent cluster that can be planned and implemented on its own. The roadmap turns this list into phases, sub-issues and target versions; the landing order below is a dependency order, not a schedule.",
-              "hash": "7880ca4b34fd"
+              "hash": "cd3e95713fbb"
             }
           }
         ],
@@ -4493,7 +4764,7 @@
               "ref": "architecture.md#75-stats-framework",
               "heading": "7.5 Stats framework",
               "paragraph": "Consumes. `ApiClient` from `bottools-http` (§7.4); no WebTools type. Per provider the framework or the provider supplies the `ApiClientSpec` (budget windows from the published limits, lanes' shares), the `Endpoint<T>` descriptors, the `UrlTrust` (always `Trusted` for a game API), the `RateSignalsReader`, and the decode functions over the provider's own `internal` wire types.",
-              "hash": "ed7365290c75"
+              "hash": "6e5fe4cbf1d8"
             }
           }
         ],
@@ -4965,7 +5236,7 @@
               "ref": "architecture.md#14-decomposition",
               "heading": "14. Decomposition",
               "paragraph": "Each unit is one system or one coherent cluster that can be planned and implemented on its own. The roadmap turns this list into phases, sub-issues and target versions; the landing order below is a dependency order, not a schedule.",
-              "hash": "7880ca4b34fd"
+              "hash": "cd3e95713fbb"
             }
           }
         ],
@@ -5411,5 +5682,8 @@
   "links": {
     "workBoard": "../index.html",
     "repoBoard": "../../dashboards/index.html"
+  },
+  "issueBoards": {
+    "64": "4-phase-2-core-foundation/64-failure-foundations/dashboard.html"
   }
 }

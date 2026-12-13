@@ -17,7 +17,9 @@ Six artifacts under `io.github.spartanlaboratories`, one version:
 | `bottools` | the umbrella: re-exports the five |
 
 This describes the planned shape; each module's code arrives phase by phase ([roadmap](docs/plans/1-bottools-consolidation/roadmap.md)). Today
-`bottools-core` holds the two stability markers, `@SupportedExtension` and `@ExperimentalBotToolsApi`.
+`bottools-core` holds the three stability markers, `@SupportedExtension`, `@ExperimentalBotToolsApi` and
+`ExperimentalForInheritanceBotToolsApi`, and the failure model: `BotToolsException`, `ValueFormatException`, `foldFailure`, `flatMap`,
+`recoverFailure` and `suspendCatching`.
 
 ## What a consumer needs
 

@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-06T20:06:55Z",
-  "asOf": "2026-12-06",
+  "generated": "2026-12-13T09:17:50Z",
+  "asOf": "2026-12-13",
   "tree": {
-    "ref": "docs/issue-4-core-foundation-plan",
-    "sha": "23d2ab4"
+    "ref": "feat/issue-64-failure-foundations-2",
+    "sha": "489ae43"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -76,6 +76,14 @@
       "board": null
     },
     {
+      "slug": "failure-and-result",
+      "name": "Failure model and Result helpers",
+      "slot": 8,
+      "top": "Failure model and Result helpers",
+      "status": "built",
+      "board": null
+    },
+    {
       "slug": "repository-swap",
       "name": "Repository swap",
       "slot": 0,
@@ -138,6 +146,12 @@
       "board": "1-bottools-consolidation/dashboard.html"
     },
     {
+      "key": "4",
+      "issue": 4,
+      "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
+    },
+    {
       "key": "other",
       "issue": null,
       "title": "Other runs, oldest first",
@@ -184,7 +198,7 @@
           {
             "issue": 4,
             "slug": "core-foundation",
-            "step": "document"
+            "step": "implementation"
           }
         ],
         "next": {
@@ -1563,12 +1577,7 @@
           "hold": "blocks"
         },
         {
-          "issue": 8,
-          "state": "OPEN",
-          "hold": "blocks"
-        },
-        {
-          "issue": 7,
+          "issue": 5,
           "state": "OPEN",
           "hold": "blocks"
         },
@@ -1578,22 +1587,27 @@
           "hold": "blocks"
         },
         {
-          "issue": 5,
+          "issue": 7,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 8,
           "state": "OPEN",
           "hold": "blocks"
         }
       ],
       "board": "1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
       "folder": "1-bottools-consolidation/4-phase-2-core-foundation/",
-      "branch": "docs/issue-4-core-foundation-plan",
+      "branch": null,
       "system": null,
-      "step": "document",
-      "detail": "Document: 1 of 3 tasks done; Draw the planned systems on the state boards current.",
-      "since": "2026-12-06T19:56:09Z",
-      "updated": "2026-12-06T19:59:43Z",
+      "step": "implementation",
+      "detail": "0 of 9 units landed; #64 in progress; #65 up next.",
+      "since": "2026-12-07T00:33:53Z",
+      "updated": "2026-12-07T00:33:53Z",
       "qa": [],
       "qaMax": 3,
-      "status": "planning",
+      "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
@@ -1608,66 +1622,72 @@
         "dropped": 0,
         "deferred": 0,
         "left": 0,
-        "planned": true,
+        "planned": false,
         "done": false,
-        "current": [],
+        "current": [
+          {
+            "issue": 64,
+            "slug": "failure-foundations",
+            "step": "document"
+          }
+        ],
         "next": {
-          "issue": null,
-          "slug": "failure-foundations",
+          "issue": 65,
+          "slug": "test-fixtures-packaging",
           "blockedBy": []
         },
         "units": [
           {
             "n": 1,
-            "issue": null,
+            "issue": 64,
             "name": "Failure foundations",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 2,
-            "issue": null,
+            "issue": 65,
             "name": "Unpublished test fixtures",
             "state": "todo"
           },
           {
             "n": 3,
-            "issue": null,
+            "issue": 66,
             "name": "Ids and names",
             "state": "todo"
           },
           {
             "n": 4,
-            "issue": null,
+            "issue": 67,
             "name": "Text codecs",
             "state": "todo"
           },
           {
             "n": 5,
-            "issue": null,
+            "issue": 68,
             "name": "Logging events",
             "state": "todo"
           },
           {
             "n": 6,
-            "issue": null,
+            "issue": 69,
             "name": "Keyed stores",
             "state": "todo"
           },
           {
             "n": 7,
-            "issue": null,
+            "issue": 70,
             "name": "Typed settings",
             "state": "todo"
           },
           {
             "n": 8,
-            "issue": null,
+            "issue": 71,
             "name": "Subscriptions and erasure",
             "state": "todo"
           },
           {
             "n": 9,
-            "issue": null,
+            "issue": 72,
             "name": "Configuration",
             "state": "todo"
           }
@@ -1686,9 +1706,21 @@
       "parent": 1,
       "waitsOn": [
         {
-          "issue": 4,
+          "issue": 68,
           "state": "OPEN",
           "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 70,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 4,
+          "state": "OPEN",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1725,6 +1757,12 @@
       "blockedBy": [
         {
           "issue": 4
+        },
+        {
+          "issue": 68
+        },
+        {
+          "issue": 70
         }
       ],
       "systemName": "Command model",
@@ -1740,9 +1778,21 @@
       "parent": 1,
       "waitsOn": [
         {
-          "issue": 4,
+          "issue": 68,
           "state": "OPEN",
           "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 71,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 4,
+          "state": "OPEN",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1796,6 +1846,24 @@
       "parent": 1,
       "waitsOn": [
         {
+          "issue": 70,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 71,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 72,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
           "issue": 5,
           "state": "OPEN",
           "build": "blocking",
@@ -1804,7 +1872,7 @@
         {
           "issue": 4,
           "state": "OPEN",
-          "build": "blocking",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -1882,9 +1950,21 @@
       "parent": 1,
       "waitsOn": [
         {
-          "issue": 4,
+          "issue": 65,
           "state": "OPEN",
           "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 64,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 4,
+          "state": "OPEN",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -2419,7 +2499,7 @@
         {
           "issue": 4,
           "state": "OPEN",
-          "build": "blocking",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -2568,6 +2648,647 @@
       "run": null,
       "group": "1",
       "order": 18
+    },
+    {
+      "issue": 64,
+      "title": "Phase 2 · 1 — Failure base, Result helpers, suspendCatching and the inheritance marker",
+      "state": "OPEN",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 8,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 66,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/",
+      "branch": "feat/issue-64-failure-foundations",
+      "system": "failure-and-result",
+      "step": "document",
+      "detail": "Document: 5 of 7 tasks done; State boards current.",
+      "since": "2026-12-13T08:24:21Z",
+      "updated": "2026-12-13T09:08:42Z",
+      "qa": [
+        {
+          "note": "No defect in the production code; every test passes and none is skipped. Asked for: a component test of `suspendCatching` in which a cancelled caller receives the value of a block that finishes; the first two work commits passing the static analysis on their own, since the two loosened rules (`MaxLineLength` for comment lines, `InjectDispatcher` for test sources) arrive only with the third; the consequences matching the built ABI dump; and recorded decisions on the test sets the plan left open and on pinning the two loosened rules.",
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-13",
+          "at": "2026-12-13T05:06:38Z",
+          "findings": {
+            "test": 7,
+            "code": 4
+          },
+          "severity": {
+            "minor": 2,
+            "other": 9
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/ca070e8d/tests/index.html"
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-13",
+          "at": "2026-12-13T07:53:14Z",
+          "findings": {
+            "test": 2,
+            "code": 2
+          },
+          "severity": {
+            "minor": 2,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/949b5d33/tests/index.html",
+          "note": "No defect in the production code; all 231 tests pass, none is skipped, and each of the first two work commits now passes on its own. Asked for: a component test in which a cancellation captured as a failure passes through `recoverFailure` as a value, in `RecoverFailureTest`; two cancellation cases of the cross-module test, `ResultHelpersLinkageTest`, made independent of real elapsed time; and two corrections to the consequences document, which touch no Row."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-13",
+          "at": "2026-12-13T08:11:06Z",
+          "findings": {
+            "test": 0,
+            "code": 2
+          },
+          "severity": {
+            "minor": 2,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dda89436/tests/index.html",
+          "note": "No defect in the code or the tests; all 120 tests of the modules the fixes touched pass, none is skipped, and every test set is compliant. Two sentences of the record documents were corrected on the spot: the consequences document now names one more build-logic call site left as it is, `PublishedJvmVersionAttributeIntegrationTest`, which touches no Row; and the as-built record's deviation 4.8 now names both tests `RecoverFailureTest` holds beyond the plan's row, under its new heading, which the Row for the `Result` helpers now refers to.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Failure model and Result helpers",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-07T00:33:53Z",
+            "to": "2026-12-07T00:55:19Z",
+            "ms": 1286000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-12-07T00:55:19Z",
+            "to": "2026-12-07T01:13:11Z",
+            "ms": 1072000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-07T01:13:11Z",
+            "to": "2026-12-07T01:48:35Z",
+            "ms": 2124000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-07T01:48:35Z",
+            "to": "2026-12-07T01:49:59Z",
+            "ms": 84000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 1",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-07T01:49:59Z",
+            "to": "2026-12-07T01:50:18Z",
+            "ms": 19000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 2",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-07T04:45:50Z",
+            "to": "2026-12-07T05:12:26Z",
+            "ms": 1596000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 3",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-07T18:13:01Z",
+            "to": "2026-12-13T04:44:38Z",
+            "ms": 469897000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-13T04:44:38Z",
+            "to": "2026-12-13T05:06:38Z",
+            "ms": 1320000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-13T05:06:38Z",
+            "to": "2026-12-13T07:35:14Z",
+            "ms": 8916000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-13T07:35:14Z",
+            "to": "2026-12-13T07:53:14Z",
+            "ms": 1080000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-13T07:53:14Z",
+            "to": "2026-12-13T07:59:01Z",
+            "ms": 347000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3 · visit 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-13T07:59:01Z",
+            "to": "2026-12-13T08:11:06Z",
+            "ms": 725000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3 · visit 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-13T08:11:06Z",
+            "to": "2026-12-13T08:11:06Z",
+            "ms": 0
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-13T08:11:06Z",
+            "to": "2026-12-13T08:11:06Z",
+            "ms": 0
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-13T08:11:06Z",
+            "to": "2026-12-13T08:24:21Z",
+            "ms": 795000
+          }
+        ],
+        "activeMs": 489261000,
+        "untimed": 1,
+        "rows": 12,
+        "asBuilt": {
+          "amended": 6,
+          "deviated": 2,
+          "as-planned": 4
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-13T05:06:38Z",
+            "findings": {
+              "test": 7,
+              "code": 4
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-13T07:53:14Z",
+            "findings": {
+              "test": 2,
+              "code": 2
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-13T08:11:06Z",
+            "findings": {
+              "test": 0,
+              "code": 2
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-07T00:33:53Z",
+        "merged": null
+      },
+      "group": "4",
+      "order": 1
+    },
+    {
+      "issue": 65,
+      "title": "Phase 2 · 2 — Unpublished test fixtures in the build conventions",
+      "state": "OPEN",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 8,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 69,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "build-and-ci-skeleton",
+      "step": null,
+      "detail": "Filed as #65; its run has not started. No other unit blocks it.",
+      "qa": [],
+      "qaMax": null,
+      "status": "next",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "next": true,
+      "blockedBy": [],
+      "systemName": "Build and CI skeleton",
+      "run": null,
+      "group": "4",
+      "order": 2
+    },
+    {
+      "issue": 66,
+      "title": "Phase 2 · 3 — Ids and validated names",
+      "state": "OPEN",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 64,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 69,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 68,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 67,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "kotlinbottools",
+      "step": null,
+      "detail": "Filed as #66; its run has not started. It starts once #64 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "KotlinBottools",
+      "run": null,
+      "group": "4",
+      "order": 3
+    },
+    {
+      "issue": 67,
+      "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
+      "state": "OPEN",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 66,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 72,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 70,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "kotlinbottools",
+      "step": null,
+      "detail": "Filed as #67; its run has not started. It starts once #66 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "KotlinBottools",
+      "run": null,
+      "group": "4",
+      "order": 4
+    },
+    {
+      "issue": 68,
+      "title": "Phase 2 · 5 — Named logging events and their emitter",
+      "state": "OPEN",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 66,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 6,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 5,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 72,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "kotlinbottools",
+      "step": null,
+      "detail": "Filed as #68; its run has not started. It starts once #66 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "KotlinBottools",
+      "run": null,
+      "group": "4",
+      "order": 5
+    },
+    {
+      "issue": 69,
+      "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
+      "state": "OPEN",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 66,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 65,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 71,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 70,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "storage",
+      "step": null,
+      "detail": "Filed as #69; its run has not started. It starts once #65 and #66 have landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Storage",
+      "run": null,
+      "group": "4",
+      "order": 6
+    },
+    {
+      "issue": 70,
+      "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
+      "state": "OPEN",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 69,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 67,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 7,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 5,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "kotlinbottools",
+      "step": null,
+      "detail": "Filed as #70; its run has not started. It starts once #67 and #69 have landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "KotlinBottools",
+      "run": null,
+      "group": "4",
+      "order": 7
+    },
+    {
+      "issue": 71,
+      "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
+      "state": "OPEN",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 69,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 7,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 6,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "storage",
+      "step": null,
+      "detail": "Filed as #71; its run has not started. It starts once #69 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Storage",
+      "run": null,
+      "group": "4",
+      "order": 8
+    },
+    {
+      "issue": 72,
+      "title": "Phase 2 · 9 — Configuration reader, Secret and BotConfig",
+      "state": "OPEN",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 68,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 67,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 7,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "bot-runtime",
+      "step": null,
+      "detail": "Filed as #72; its run has not started. It starts once #67 and #68 have landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Bot runtime",
+      "run": null,
+      "group": "4",
+      "order": 9
     },
     {
       "issue": 21,
@@ -5435,7 +6156,53 @@
       "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
       "state": "OPEN",
       "board": "1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
-      "items": []
+      "items": [
+        {
+          "issue": 64,
+          "title": "Phase 2 · 1 — Failure base, Result helpers, suspendCatching and the inheritance marker",
+          "state": "OPEN"
+        },
+        {
+          "issue": 65,
+          "title": "Phase 2 · 2 — Unpublished test fixtures in the build conventions",
+          "state": "OPEN"
+        },
+        {
+          "issue": 66,
+          "title": "Phase 2 · 3 — Ids and validated names",
+          "state": "OPEN"
+        },
+        {
+          "issue": 67,
+          "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
+          "state": "OPEN"
+        },
+        {
+          "issue": 68,
+          "title": "Phase 2 · 5 — Named logging events and their emitter",
+          "state": "OPEN"
+        },
+        {
+          "issue": 69,
+          "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
+          "state": "OPEN"
+        },
+        {
+          "issue": 70,
+          "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
+          "state": "OPEN"
+        },
+        {
+          "issue": 71,
+          "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
+          "state": "OPEN"
+        },
+        {
+          "issue": 72,
+          "title": "Phase 2 · 9 — Configuration reader, Secret and BotConfig",
+          "state": "OPEN"
+        }
+      ]
     }
   ],
   "unscheduled": [
