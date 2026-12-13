@@ -1,6 +1,11 @@
-# Only the override lives here: buildUponDefaultConfig keeps the rest of detekt's default rule set.
+# Only the overrides live here: buildUponDefaultConfig keeps the rest of detekt's default rule set.
 # SuspendFunSwallowedCancellation is inactive by default and needs type resolution, which only
 # detektMain and detektTest have; the convention plugin puts both on `check`.
+# MaxLineLength, a default rule, leaves comment lines alone: a KDoc table row cannot wrap.
 coroutines:
   SuspendFunSwallowedCancellation:
     active: true
+
+style:
+  MaxLineLength:
+    excludeCommentStatements: true

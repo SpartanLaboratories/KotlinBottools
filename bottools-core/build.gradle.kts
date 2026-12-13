@@ -7,6 +7,7 @@ dependencies {
     api(libs.jda)
     api(libs.kotlinx.coroutines.core)
     implementation(libs.jda.ktx)
+    testImplementation(libs.kotlinx.coroutines.test)
 }
 
 mavenPublishing {
