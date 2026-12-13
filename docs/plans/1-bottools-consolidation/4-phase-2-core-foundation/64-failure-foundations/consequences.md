@@ -96,16 +96,20 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 ### 2.3 Documents and boards
 
-- **Three design documents describe `foldFailure` without its wrap:** the phase's
-  [`architecture.md` §7.2](../architecture.md#72-failure-model-and-result-helpers) says it narrows a failure to
-  `BotToolsException` and rethrows any other, and that the helpers' bodies bind the library to `Result.fold` and
-  `BotToolsException`; the phase's research summary ([`../research/README.md`](../research/README.md)) says the same of
-  the rethrow; and the roadmap's [`architecture.md`](../../architecture.md) says `foldFailure` narrows to the base and
-  rethrows others. None says what happens to a captured `CancellationException`; this unit's plan does
-  ([plan §14.3](plan.md#143-foldfailure-and-a-captured-cancellation)). This change does not edit them. Two of the
-  phase's research findings describe the same rethrow and stay as written, as records of what was found:
+- **The two architecture documents carry a dated note of 2026-12-13** on `foldFailure` and a captured cancellation,
+  pointing to [plan §14.3](plan.md#143-foldfailure-and-a-captured-cancellation): the phase's
+  [`architecture.md` §7.2](../architecture.md#72-failure-model-and-result-helpers), whose text says `foldFailure`
+  narrows a failure to `BotToolsException` and rethrows any other, and that the helpers' bodies bind the library to
+  `Result.fold` and `BotToolsException`; and the roadmap's
+  [`architecture.md` §9](../../architecture.md#9-cross-cutting-principles), whose text says `foldFailure` narrows to the
+  base and rethrows others. Each note says that `foldFailure` throws a captured `CancellationException` wrapped in an
+  `IllegalStateException` and rethrows every other failure that is not a `BotToolsException`.
+- **The research describes the plain rethrow and stays as written,** as the record of what was found: the phase's
+  research summary ([`../research/README.md`](../research/README.md)) and its findings
   [`suspend-catching-and-result-helpers.md`](../research/suspend-catching-and-result-helpers.md) and
-  [`result-helpers-on-the-toolchain.md`](../research/result-helpers-on-the-toolchain.md).
+  [`result-helpers-on-the-toolchain.md`](../research/result-helpers-on-the-toolchain.md), and the roadmap's finding
+  [`idiomatic-kotlin-api-shape.md`](../../research/idiomatic-kotlin-api-shape.md). None says what happens to a captured
+  `CancellationException`.
 - **The state boards** under `docs/dashboards/` are regenerated from the code when the work lands.
 - **The work boards** of this issue and of the issues above it (#4, #1) record the change; they are generated.
 
@@ -121,7 +125,8 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
     Neither catches an exception around a suspend call; the cross-module guard follows their package and set.
   - `build-logic`'s own `runCatching` and `mapCatching` calls, in its main sources and in its test support
     (`BuildLogicSource`, `JarClasses`, `ModuleMetadata`, `ModuleSource`, `ProjectWorkspace`), and in one integration
-    test, `PublishedJvmVersionAttributeIntegrationTest`. `build-logic` depends on no coroutines library, its lambdas do not suspend, and detekt does not analyse it.
+    test, `PublishedJvmVersionAttributeIntegrationTest`. `build-logic` depends on no coroutines library, its lambdas do
+    not suspend, and detekt does not analyse it.
 - **No built module** holds a call site that could adopt the new functions today: `bottools-core`'s main code holds only the
   markers, and the other feature modules have no main code.
 - **Later adopters** are every later unit of the phase and every later phase ([§4](#4-sibling-units-and-neighbouring-issues)),
@@ -133,10 +138,11 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 **The units of this phase** that this change meets ([architecture §13.1](../architecture.md#131-the-units)):
 
-- **#65 `test-fixtures-packaging`** (either order). Both change `config/detekt/detekt.yml`. The one that lands second
-  rebases the file and makes `SampleProject.DETEKT_CONFIG` equal to it again. The file keeps one `style:` key, and #65
-  adds no `excludes` under `ForbiddenMethodCall` or `ForbiddenImport`; the gating tests enforce both
-  ([plan §11](plan.md#11-interfaces-with-sibling-units)).
+- **#65 `test-fixtures-packaging`** (either order). Both change `config/detekt/detekt.yml`. The file keeps one `style:`
+  key: an entry #65 adds for a rule of the `style` rule set goes inside the block this change adds. Neither guard gets
+  an `excludes`: #65's `**/testFixtures/**` goes only to the rules test code trips, and the gating tests fail on an
+  `excludes` under either guard. Whichever of the two lands second makes `SampleProject.DETEKT_CONFIG` equal to the file
+  again; the gating equality fails until it does ([plan §11](plan.md#11-interfaces-with-sibling-units)).
 - **#66 `ids-and-names`, #67 `text-codecs`, #72 `configuration`** build on `ValueFormatException(expected: String)` as
   [plan §6.1](plan.md#61-the-failure-base-and-parse-failure) fixes it: open, `expected` public, no cause, a blank `expected`
   refused. They pass a constant phrase, never the input.
@@ -184,6 +190,13 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   wrapper its final cause: after a `cancel()` from another thread that lands between `suspendCatching` and
   `foldFailure`, or when code other than `suspendCatching` captured the coroutine's own cancellation
   ([plan §9](plan.md#9-risks-and-edge-cases)).
+- **The real-dispatcher half of the cross-module guard has no time bound.** Every case of `ResultHelpersLinkageTest`
+  runs on `runBlocking(Dispatchers.Default)` as well as on `runTest`, and the first sets no timeout, so a defect that
+  left a case waiting would hang the integration task instead of failing it. Each case is built to end on its own: a
+  block that waits is released or cancelled by the test, and the three cases of a cancelled caller hand off through two
+  `CompletableDeferred` signals that the test completes
+  ([`final-implementation.md` §1](final-implementation.md#1-what-was-built)). On the test scheduler, the same cases run
+  under `runTest`'s timeout.
 
 **The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them
 ([`final-implementation.md` §3](final-implementation.md#3-measurements)):
@@ -195,8 +208,17 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 | `@Suppress("TooGenericExceptionCaught")` on `suspendCatching` passes the full `check` | Held: `:bottools-core:check` passes with it |
 | `@Target()` is emitted as an empty `java.lang.annotation.Target` | Held: the marker's component test reads it |
 | Stack-trace recovery leaves a stackless failure thrown across a suspension usable | Not exercised: no test throws a stackless failure across a suspension. It stays an assumption; were it false, failures would gain a recovered trace in debug mode only |
-| A library built on one Kotlin version behaves when called from a module built on another | Not exercised: the library and its caller build on the same Kotlin version. The helpers' bodies, the wrap included, still hold no suspension point, and the cross-module guard checks the call on the next Kotlin move |
+| A library built on one Kotlin version behaves when called from a module built on another | Not exercised: the library and its caller build on the same Kotlin version. The helpers' bodies, the wrap included, hold no suspension point, and the cross-module guard checks the call on the next Kotlin move |
 | Test code needs no `try`/`catch` around a suspend call | Held: `detektTest` passes in both modules, and no test file of the change holds a `try`/`catch` |
+
+**The phase design's assumptions** that concern this unit ([architecture §3](../architecture.md#3-assumptions)): three
+are rows of the table above (the Kotlin version, stack-trace recovery and the `@Suppress` on `suspendCatching`), and the
+other two stand as follows.
+
+| Assumption | Outcome |
+|---|---|
+| KT-92303's trigger is limited to `suspend inline` functions that return `Result`, and the library publishes none | Held as far as the build reaches: the library publishes no `suspend inline` function, and the cross-module guard shows no second failing shape. Each of the three inline helpers and `suspendCatching` is called from a second module with lambdas that really suspend, on a real dispatcher and on the test scheduler |
+| detekt 2.0.0-alpha.6 offers `ForbiddenImport` and `ForbiddenMethodCall` | Held: both guards are those detekt rules, in `config/detekt/detekt.yml`, and the nested-build proofs show each reporting its seeded violations and passing its controls |
 
 ---
 
@@ -215,3 +237,6 @@ Each with its owner:
   checked then. The detekt pin stays the build skeleton's follow-up
   ([its consequences, §6](../../3-phase-1-build-skeleton/consequences.md#6-follow-ups)).
 - **A Kotlin version move** runs the cross-module guard; a helper that fails it becomes non-inline before `1.0.0`.
+- **Deleting the first branch,** `feat/issue-64-failure-foundations`, which holds commits 1 to 4 as first committed:
+  this issue's landing, once the work has landed from `feat/issue-64-failure-foundations-2`
+  ([plan §10](plan.md#10-version-control)).

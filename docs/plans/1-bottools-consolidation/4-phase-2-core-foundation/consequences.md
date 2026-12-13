@@ -166,6 +166,10 @@ systems replace or sit beside:
 side, as can 7, 8 and 9. Two units that touch `bottools-core`'s ABI dump land one after the other, the later one regenerating
 it. As each unit lands, a line here links what it leaves for the units after it.
 
+`failure-foundations` (#64) has landed; what it leaves for the units after it is in
+[its consequences, §4](64-failure-foundations/consequences.md#4-sibling-units-and-neighbouring-issues), with its known gaps,
+the outcome of the design's assumptions that concern it, and its follow-ups in §5 and §6 there.
+
 **What the later phases take from this phase** ([architecture §13.2](architecture.md#132-what-the-later-phases-need)):
 
 - **The command model (#5),** blocked by `typed-settings` and `logging-events`:

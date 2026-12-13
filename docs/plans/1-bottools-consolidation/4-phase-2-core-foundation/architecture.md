@@ -355,6 +355,15 @@ An inline body is compiled into its caller, so these three commit the library to
 touch: `Result.fold` and `BotToolsException`. The standard library's `mapCatching` and `recoverCatching` are never used
 with a suspending lambda, because both call `runCatching`; a guard bans them in library code.
 
+> **Dated note, 2026-12-13 — `foldFailure` and a captured cancellation**
+> ([`64-failure-foundations/plan.md`](64-failure-foundations/plan.md#143-foldfailure-and-a-captured-cancellation)).
+>
+> `foldFailure` throws a captured `CancellationException` as the cause of an `IllegalStateException`, so the coroutine
+> that folds it fails instead of ending as if it had been cancelled, and rethrows every other failure that is not a
+> `BotToolsException`, the same instance. Its body therefore also commits the library to `CancellationException` and
+> `IllegalStateException`. A captured cancellation, an inner timeout's above all, is mapped to a failure kind before a
+> chain ends in `foldFailure`.
+
 **`suspendCatching`.**
 
 ```kotlin

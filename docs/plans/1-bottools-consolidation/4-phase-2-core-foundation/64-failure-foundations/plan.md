@@ -9,8 +9,8 @@
 - **Architecture:** [`../architecture.md`](../architecture.md), unit `failure-foundations` (§13.1, row 1), with the
   systems it implements in [§7.1](../architecture.md#71-stability-markers),
   [§7.2](../architecture.md#72-failure-model-and-result-helpers) and [§7.11](../architecture.md#711-build-changes).
-- **Branch:** `feat/issue-64-failure-foundations`, cut from `main`. This plan document is committed in the same commit as
-  the first stage of the implementation it describes ([§10](#10-version-control)).
+- **Branch:** `feat/issue-64-failure-foundations-2`, cut from `main`; this plan document is committed on it with the
+  implementation it describes ([§10](#10-version-control)).
 - **What this plans:** the stackless failure base `BotToolsException` and the parse failure `ValueFormatException`; the
   helpers `foldFailure`, `flatMap` and `recoverFailure` and the function `suspendCatching`; the marker
   `ExperimentalForInheritanceBotToolsApi`; the `kotlinx-coroutines-test` catalog entry; the cross-module test in
@@ -19,9 +19,9 @@
   ([§14](#14-remediation)) adds three things: `foldFailure` throws a captured `CancellationException` wrapped in a
   non-cancellation exception; `bottools-core` gains gating, deterministic and nonfunctional tests of the four units; and
   the two default detekt rules the configuration loosens are pinned and proved.
-- **Status:** stages s1 to s9 are built; what was built and measured is in
-  [`final-implementation.md`](final-implementation.md). The remediation of [§14](#14-remediation) is planned. The plan the
-  nine stages were built to is kept as [`superseded/plan-2026-12-13.md`](superseded/plan-2026-12-13.md).
+- **Status:** built, stages s1 to s9 and those of [§14](#14-remediation); what was built and measured is in
+  [`final-implementation.md`](final-implementation.md). The plan the nine stages were built to is kept as
+  [`superseded/plan-2026-12-13.md`](superseded/plan-2026-12-13.md).
 - **Version:** unchanged, `1.0.0-SNAPSHOT`.
 
 ---
@@ -991,11 +991,10 @@ The remediation runs a smaller set, given with its reasons in [§14.8](#148-what
   10. `docs: record the remediation of the failure foundations`. Stage r6: `consequences.md`, `research/README.md` and
       `final-implementation.md`.
 - **The rebuild of commits 1 and 2.** Commits 1 to 4 are made again on the new branch so that the first two each carry
-  their entry of
-  `config/detekt/detekt.yml` as above: as first committed, commit 1 failed `detekt` on `Results.kt` and commit 2 failed
-  `detektTest` on the linkage test, because both entries arrived with commit 3. Commit 3 then changes the file from the
-  text commit 2 leaves to its final text, and commit 4 is unchanged. Each rebuilt commit is checked on its own before
-  commit 5 is made: commit 1 with `./gradlew :bottools-core:check`, commit 2 with
+  their entry of `config/detekt/detekt.yml` as above: as first committed, commit 1 failed `detekt` on `Results.kt` and
+  commit 2 failed `detektTest` on the linkage test, because both entries arrived with commit 3. Commit 3 then changes the
+  file from the text commit 2 leaves to its final text, and commit 4 is unchanged. Each rebuilt commit is checked on its
+  own before commit 5 is made: commit 1 with `./gradlew :bottools-core:check`, commit 2 with
   `./gradlew :bottools-data-sqlite:check`, and commit 3 with `./gradlew -p build-logic gatingTest`. The tree of commit 4
   is the tree the first branch holds. The first branch is on the remote, with no pull request open; nothing on it is
   overwritten, the work lands from the new branch, and the first branch is deleted once it has.

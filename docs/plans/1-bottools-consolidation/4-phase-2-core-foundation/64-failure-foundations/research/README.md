@@ -110,8 +110,8 @@ generates for them holds `flatMap`, `foldFailure` and `suspendCatching` under th
 `recoverFailure`, which the compiler marks synthetic as an `inline` function with a reified type parameter; `javap`
 lists all four under their own names. The dump lines F5 quotes are those of interface methods, most of them taking a
 value class. What the build found is recorded in
-[`../final-implementation.md`](../final-implementation.md#34-the-compiled-facade) §3.4 and §4.13, and the plan's
-description of the dump follows it ([`../plan.md` §6.10](../plan.md#610-the-abi-dump-and-the-version)).
+[`../final-implementation.md`](../final-implementation.md#34-the-compiled-facade) §1 and §3.4, and the plan describes
+the dump as built ([`../plan.md` §6.10](../plan.md#610-the-abi-dump-and-the-version)).
 
 ---
 
