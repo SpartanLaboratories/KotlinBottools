@@ -1,10 +1,14 @@
 # Only the overrides live here: buildUponDefaultConfig keeps the rest of detekt's default rule set.
 # SuspendFunSwallowedCancellation is inactive by default and needs type resolution, which only
 # detektMain and detektTest have; the convention plugin puts both on `check`.
-# MaxLineLength, a default rule, leaves comment lines alone: a KDoc table row cannot wrap.
+# Two default rules are loosened:
+# - InjectDispatcher leaves test sources alone: a test may name the real dispatcher it runs on.
+# - MaxLineLength leaves comment lines alone: a KDoc table row cannot wrap.
 coroutines:
   SuspendFunSwallowedCancellation:
     active: true
+  InjectDispatcher:
+    excludes: ['**/src/test/**']
 
 style:
   MaxLineLength:
