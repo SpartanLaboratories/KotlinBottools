@@ -96,15 +96,16 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 ### 2.3 Documents and boards
 
-- **The phase's [`consequences.md`](../consequences.md)** gains one line for this unit, linking to
-  [§4](#4-sibling-units-and-neighbouring-issues) here.
-- **Three documents describe `foldFailure` without its wrap:** the phase's
+- **Three design documents describe `foldFailure` without its wrap:** the phase's
   [`architecture.md` §7.2](../architecture.md#72-failure-model-and-result-helpers) says it narrows a failure to
   `BotToolsException` and rethrows any other, and that the helpers' bodies bind the library to `Result.fold` and
   `BotToolsException`; the phase's research summary ([`../research/README.md`](../research/README.md)) says the same of
   the rethrow; and the roadmap's [`architecture.md`](../../architecture.md) says `foldFailure` narrows to the base and
   rethrows others. None says what happens to a captured `CancellationException`; this unit's plan does
-  ([plan §14.3](plan.md#143-foldfailure-and-a-captured-cancellation)). This change does not edit them.
+  ([plan §14.3](plan.md#143-foldfailure-and-a-captured-cancellation)). This change does not edit them. Two of the
+  phase's research findings describe the same rethrow and stay as written, as records of what was found:
+  [`suspend-catching-and-result-helpers.md`](../research/suspend-catching-and-result-helpers.md) and
+  [`result-helpers-on-the-toolchain.md`](../research/result-helpers-on-the-toolchain.md).
 - **The state boards** under `docs/dashboards/` are regenerated from the code when the work lands.
 - **The work boards** of this issue and of the issues above it (#4, #1) record the change; they are generated.
 
@@ -119,7 +120,7 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   - the two linkage tests, `JdaKtxLinkageTest` in `bottools-core` and `SerializationLinkageTest` in `bottools-stats`.
     Neither catches an exception around a suspend call; the cross-module guard follows their package and set.
   - `build-logic`'s own `runCatching` and `mapCatching` calls, in its main sources and in its test support
-    (`BuildLogicSource`, `ModuleMetadata`, `ModuleSource`, `ProjectWorkspace`). `build-logic` depends on no coroutines
+    (`BuildLogicSource`, `JarClasses`, `ModuleMetadata`, `ModuleSource`, `ProjectWorkspace`). `build-logic` depends on no coroutines
     library, its lambdas do not suspend, and detekt does not analyse it.
 - **No built module** holds a call site that could adopt the new functions today: `bottools-core`'s main code holds only the
   markers, and the other feature modules have no main code.

@@ -239,7 +239,8 @@ one ends in `BUILD SUCCESSFUL`.
 | `./gradlew -p build-logic integrationTest --tests com.spartanlabs.testing.integration.bottools.buildlogic.DetektLoosenedRulesIntegrationTest` | passes |
 
 - **Declared against run.** In each class the remediation adds or changes, the tests the result file reports are as many
-  as the class declares, with none skipped: `FoldFailureTest`, `SuspendCatchingTest`, `ResultHelpersLinkageTest`, the
+  as the class declares, with none skipped: `FoldFailureTest`, `RecoverFailureTest`, `SuspendCatchingTest`,
+  `ResultHelpersLinkageTest`, the
   seven new classes of `bottools-core`, `RootScriptsAgreementGatingTest` and `DetektLoosenedRulesIntegrationTest`.
 - **The nonfunctional test's bound.** `:bottools-core:nonfunctionalTest`, run nine times in a row on one machine, passed
   each time, the case taking about 0.2 seconds. A passing run prints no figure: the two minima and their ratio are in
@@ -255,7 +256,7 @@ Every test of every class below passed, and none was skipped.
 | Set | Module | Classes |
 |---|---|---|
 | gating | `bottools-core` | `BotToolsExceptionGatingTest`, `ValueFormatExceptionGatingTest`, `ResultsGatingTest`, `ExperimentalForInheritanceBotToolsApiGatingTest` |
-| component | `bottools-core` | `FoldFailureTest` and `SuspendCatchingTest`, with their new cases; and the module's other component tests, which `check` runs |
+| component | `bottools-core` | `FoldFailureTest`, `RecoverFailureTest` and `SuspendCatchingTest`, with their new cases; and the module's other component tests, which `check` runs |
 | deterministic | `bottools-core` | `ValueFormatExceptionDeterministicTest`, `ResultsDeterministicTest` |
 | nonfunctional | `bottools-core` | `BotToolsExceptionNonFunctionalTest` |
 | integration | `bottools-core` | `JdaKtxLinkageTest`, which `check` runs |
