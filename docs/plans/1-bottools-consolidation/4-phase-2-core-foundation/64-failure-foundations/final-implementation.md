@@ -365,13 +365,15 @@ and `bottools-plugins`, the detekt tasks of the modules the remediation leaves u
   [architecture §7.2](../architecture.md#72-failure-model-and-result-helpers); no research finding bears on how the test
   builds its instances.
 
-### 4.8 `RecoverFailureTest` has one test more than the plan's row
+### 4.8 `RecoverFailureTest` has two tests more than the plan's row
 
 - **Departs from:** [`plan.md` §8.1](plan.md#81-component-set-bottools-core), the row for `RecoverFailureTest`.
 - **As built:** beside the row's behaviours, the test `the transform receives the same failure instance` asserts that
-  `transform` is handed the failure the result holds.
-- **Reasoning:** it pins for `recoverFailure` what the row for `FoldFailureTest` pins for `onFailure`: the callback
-  receives the same instance, not a copy.
+  `transform` is handed the failure the result holds, and the test `a captured cancellation passes through as a value`
+  asserts that a captured `CancellationException` comes back as the same instance and is not thrown.
+- **Reasoning:** the first pins for `recoverFailure` what the row for `FoldFailureTest` pins for `onFailure`: the
+  callback receives the same instance, not a copy. The second pins the sentence of `recoverFailure`'s KDoc that sets it
+  against the wrap in `foldFailure` ([plan §14.3](plan.md#143-foldfailure-and-a-captured-cancellation)).
 - **What that part of the plan was based on:** the helper's body in [plan §6.2](plan.md#62-the-result-helpers).
 
 ### 4.9 The gating test of the import guard has no dot in its name

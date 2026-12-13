@@ -120,8 +120,8 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   - the two linkage tests, `JdaKtxLinkageTest` in `bottools-core` and `SerializationLinkageTest` in `bottools-stats`.
     Neither catches an exception around a suspend call; the cross-module guard follows their package and set.
   - `build-logic`'s own `runCatching` and `mapCatching` calls, in its main sources and in its test support
-    (`BuildLogicSource`, `JarClasses`, `ModuleMetadata`, `ModuleSource`, `ProjectWorkspace`). `build-logic` depends on no coroutines
-    library, its lambdas do not suspend, and detekt does not analyse it.
+    (`BuildLogicSource`, `JarClasses`, `ModuleMetadata`, `ModuleSource`, `ProjectWorkspace`), and in one integration
+    test, `PublishedJvmVersionAttributeIntegrationTest`. `build-logic` depends on no coroutines library, its lambdas do not suspend, and detekt does not analyse it.
 - **No built module** holds a call site that could adopt the new functions today: `bottools-core`'s main code holds only the
   markers, and the other feature modules have no main code.
 - **Later adopters** are every later unit of the phase and every later phase ([§4](#4-sibling-units-and-neighbouring-issues)),
