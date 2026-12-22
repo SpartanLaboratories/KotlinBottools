@@ -41,6 +41,7 @@ class BuildLogicPluginsGatingTest {
     @Test
     fun `the published-library plugin applies the Kotlin library plugin`() {
         val script = Files.readString(pluginFile(PUBLISHED_LIBRARY)).replace("\r", "")
+        // The plugins block: from its opening line to the first line that is a closing brace alone.
         val plugins = assertNotNull(Regex(/*language=RegExp*/ """(?ms)^plugins \{.*?^\}$""").find(script), "no plugins block").value
 
         assertTrue("id(\"$KOTLIN_LIBRARY\")" in plugins, plugins)
@@ -69,6 +70,8 @@ class BuildLogicPluginsGatingTest {
             "configurations.findByName",
             "withVariantsFromConfiguration",
         ).forEach { expected -> assertTrue(expected in code, "the script does not hold $expected") }
+        // Each configuration found by name is handed to a lambda that skips its variants. `\1` repeats the lambda parameter's
+        // name, so what is skipped is the configuration that was looked up.
         val skip = Regex(/*language=RegExp*/ """configurations\.findByName\(\w+\)\s*}\s*\.onEach \{ (\w+) -> \w+\.withVariantsFromConfiguration\(\1\) \{\s*skip\(\)\s*}\s*}""")
         assertTrue(skip.containsMatchIn(code), "skip() is not called on the variants looked up by name")
         val configure = code.indexOf("configure(KotlinJvm(")
@@ -81,11 +84,13 @@ class BuildLogicPluginsGatingTest {
         val code = publishedLibraryCode()
 
         assertTrue("BotToolsBuild.registerVerifyNoPublishedTestFixtures(project)" in code, "the script does not register the fixtures check")
+        // The block that configures every publishing task: up to its first closing brace, since it nests none.
         val hook = assertNotNull(
             Regex(/*language=RegExp*/ """tasks\.withType<AbstractPublishToMaven>\(\)\.configureEach \{[^}]*\}""").find(code),
             "no publication hook",
         ).value
         assertTrue("verifyNoPublishedTestFixtures" in hook, hook)
+        // The block that configures `check`: up to the first closing brace at the start of a line.
         val check = assertNotNull(Regex(/*language=RegExp*/ """(?s)tasks\.named\("check"\) \{.*?\n\}""").find(code), "no check wiring").value
         assertTrue("verifyNoPublishedTestFixtures" in check, check)
     }

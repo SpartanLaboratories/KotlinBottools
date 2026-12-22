@@ -36,7 +36,8 @@ abstract class VerifyNoPublishedTestFixtures : DefaultTask() {
     abstract val report: RegularFileProperty
 
     /**
-     * Runs the check and writes [report].
+     * Runs the check and writes [report]. It first removes the report of an earlier run, so a failing run leaves none. It
+     * reads each metadata file in full, one after another, on the thread that runs the task.
      *
      * @throws GradleException listing the findings (at most 20) and the fix when a variant publishes test fixtures, when an
      *   input file cannot be read, or when there is nothing to check.

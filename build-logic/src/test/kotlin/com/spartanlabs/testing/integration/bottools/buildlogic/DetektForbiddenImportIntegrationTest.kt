@@ -38,8 +38,8 @@ import org.junit.jupiter.api.TestInstance
  * holds the line detekt prints when its analysis met compiler errors.
  *
  * `apiDump` runs in a build of its own before `check`, which also runs `apiCheck`, and `check` runs with
- * `--continue`, since three detekt tasks fail and any may run first. Every build runs with [NestedBuild.run], so
- * that each test fails on its own assertion.
+ * `--continue`, since all four detekt tasks of `bottools-core` fail and any may run first. Every build runs with
+ * [NestedBuild.run], so that each test fails on its own assertion.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class DetektForbiddenImportIntegrationTest {

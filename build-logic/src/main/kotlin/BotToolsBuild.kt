@@ -136,6 +136,7 @@ object BotToolsBuild {
      */
     fun classFileMajor(javaRelease: Int): Int {
         require(javaRelease >= 5) { "A Java release is 5 or newer, but was $javaRelease" }
+        // Java 5's class files are major version 49, and each release since has added one.
         return javaRelease + 44
     }
     //endregion
@@ -246,9 +247,9 @@ object BotToolsBuild {
      * Registers the [VerifyReleasableMetadata] task `verifyReleasableMetadata` on [project], checking
      * every Gradle Module Metadata file the project generates against the project's version. The
      * task starts with no pin; a module that pins its dependencies adds them to the task's
-     * `strictEdges`. The release tag is the Gradle property `bottools.releaseTag`, absent when the
-     * property is. The caller wires the task into `check` and before every publication. On success
-     * the task writes its one-line summary to
+     * `strictEdges`. The task's `releaseTag` is the Gradle property `bottools.releaseTag`; when that
+     * property is not set, `releaseTag` has no value and the tag is not checked. The caller wires the
+     * task into `check` and before every publication. On success the task writes its one-line summary to
      * `build/reports/releasable-metadata/verifyReleasableMetadata.txt`; on failure it writes nothing.
      *
      * [project]'s version is read here, once: it must be set before this function is called.

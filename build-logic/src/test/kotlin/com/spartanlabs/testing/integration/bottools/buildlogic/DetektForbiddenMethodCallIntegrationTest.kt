@@ -37,8 +37,8 @@ import org.junit.jupiter.api.TestInstance
  * the line detekt prints when its analysis met compiler errors: an unresolved call would report nothing.
  *
  * `apiDump` runs in a build of its own before `check`, which also runs `apiCheck`; the plain `detekt` task runs
- * before `check`, which would leave it up to date; and `check` runs with `--continue`, since both type-resolving
- * tasks fail and either may run first. Every build runs with [NestedBuild.run], so that each test fails on its own
+ * before `check`, which would leave it up to date; and `check` runs with `--continue`, since all three type-resolving
+ * tasks fail and any may run first. Every build runs with [NestedBuild.run], so that each test fails on its own
  * assertion.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -174,7 +174,7 @@ class DetektForbiddenMethodCallIntegrationTest {
             }
             """.trimIndent() + "\n"
 
-        // The control: the two functions the banned ones are built on, which catch nothing.
+        // The control: `map` and `recover`, the counterparts of the two banned functions that catch nothing.
         //language=kotlin
         val ALLOWED_CALLS: String = """
             package sample

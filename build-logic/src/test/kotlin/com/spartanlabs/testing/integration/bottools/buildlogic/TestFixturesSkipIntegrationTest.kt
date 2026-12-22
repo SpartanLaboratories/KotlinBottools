@@ -33,7 +33,7 @@ import org.junit.jupiter.api.TestInstance
  * - the fixtures compile and their jar builds, so an absent variant is not an absent fixture;
  * - the generated Gradle Module Metadata holds `apiElements`, `runtimeElements` and `sourcesElements`, no variant named
  *   `testFixtures…` and no capability named `…-test-fixtures`;
- * - the POM lists no dependency only the fixtures bring;
+ * - the POM does not list `junit-jupiter-api`, the dependency the fixtures alone bring;
  * - `verifyNoPublishedTestFixtures` passes and writes its report;
  * - `check` passes, `detektTestFixtures` included: explicit API mode, Dokka's undocumented-declaration report and the
  *   binary-compatibility validator do not reach the fixtures' undocumented class.

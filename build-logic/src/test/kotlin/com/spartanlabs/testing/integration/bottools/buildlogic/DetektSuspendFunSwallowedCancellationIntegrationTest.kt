@@ -51,9 +51,10 @@ import org.junit.jupiter.api.TestInstance
  * could not read the standard library or a module's classes.
  *
  * Each project runs `apiDump` in a build of its own before `check`: `check` also runs `apiCheck`, which
- * fails while a module has no dump, and Gradle stops at the first failing task. The project without a
- * configuration file runs `check` with `--continue`, since both its detekt tasks fail and either may run
- * first. Every build runs with [NestedBuild.run], so that each test fails on its own assertion.
+ * fails while a module has no dump, and Gradle stops at the first failing task. Two projects run `check` with
+ * `--continue`: the one without a configuration file, since every detekt task fails there and any may run
+ * first, and the one with test fixtures, so that its other detekt tasks run although `detektTestFixtures`
+ * fails. Every build runs with [NestedBuild.run], so that each test fails on its own assertion.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class DetektSuspendFunSwallowedCancellationIntegrationTest {
@@ -109,7 +110,7 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
 
         NestedBuild(workspace("dtn", seeded.withoutFile(CONFIG_PATH))).also { build ->
             build.run("apiDump")
-            // With --continue: without the file both detekt tasks fail, and either may run first.
+            // With --continue: without the file every detekt task fails, and any may run first.
             noConfigCheck = build.run("check", "--continue")
         }
 
@@ -264,7 +265,8 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
         const val FIXTURES_COMPLIANT_FILE: String = "CompliantInFixtures.kt"
         const val FIXTURES_COMPLIANT_PATH: String = "src/testFixtures/kotlin/sample/$FIXTURES_COMPLIANT_FILE"
 
-        // The fixtures' one library, kotlinx-coroutines-core at the version catalog's 1.11.0, and detekt's debug output.
+        // For main sources: kotlinx-coroutines-core at the version catalog's 1.11.0, the one library they call, and detekt's
+        // debug output.
         //language=kotlin
         val COROUTINES_AND_DEBUG: String = "\n" + """
             dependencies {
@@ -276,8 +278,8 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
             }
             """.trimIndent() + "\n"
 
-        // The same library for test fixtures as well, whose compile classpath does not hold main's implementation
-        // dependencies, and detekt's debug output.
+        // The same library for main sources and for src/testFixtures, whose compile classpath does not hold main's
+        // implementation dependencies, and detekt's debug output.
         //language=kotlin
         val COROUTINES_FIXTURES_AND_DEBUG: String = "\n" + """
             dependencies {

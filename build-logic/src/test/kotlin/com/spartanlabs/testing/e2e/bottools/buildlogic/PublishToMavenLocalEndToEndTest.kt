@@ -13,6 +13,8 @@ import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
 //region 3. Utility / Catch-all
 // 3.1 Java Standard library
 import java.nio.file.Files
+import javax.xml.parsers.DocumentBuilderFactory
+import org.w3c.dom.Element
 // 3.2 Kotlin
 // 3.2.1 Standard library
 import kotlin.streams.asSequence
@@ -20,7 +22,6 @@ import kotlin.streams.asSequence
 
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
-import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -29,7 +30,6 @@ import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
-import org.w3c.dom.Element
 //endregion
 
 /**
@@ -39,8 +39,8 @@ import org.w3c.dom.Element
  * - each of `lib-a` (with source and test fixtures), `lib-b` (without) and the umbrella has its `.jar`,
  *   `-sources.jar`, `-javadoc.jar`, `.pom` and `.module`;
  * - the fixtures of `lib-a` are published in no file: no file name holds `test-fixtures`, no entry of its three jars
- *   names the fixture class, its `.module` holds no test-fixtures variant or capability, and its POM lists no
- *   dependency only the fixtures bring;
+ *   names the fixture class, its `.module` holds no test-fixtures variant or capability, and its POM does not
+ *   list `junit-jupiter-api`, the dependency the fixtures alone bring;
  * - nothing is signed: no `.asc` file is written;
  * - `lib-a`'s POM carries what `bottools.published-library` sets for every module (the inception year, the
  *   project's URL, the Apache 2.0 license, the one developer and the SCM block) and the name and description

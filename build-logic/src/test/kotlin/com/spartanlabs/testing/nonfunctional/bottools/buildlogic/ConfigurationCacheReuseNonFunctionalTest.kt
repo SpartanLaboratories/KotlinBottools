@@ -40,6 +40,7 @@ import org.junit.jupiter.api.TestInstance
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class ConfigurationCacheReuseNonFunctionalTest {
 
+    //region setup
     private lateinit var workspace: ProjectWorkspace
     private lateinit var firstCheck: BuildResult
     private lateinit var secondCheck: BuildResult
@@ -65,7 +66,9 @@ class ConfigurationCacheReuseNonFunctionalTest {
     fun closeWorkspace() {
         workspace.close()
     }
+    //endregion
 
+    //region cases
     private fun assertCleanRun(result: BuildResult, entry: String) {
         assertTrue("BUILD SUCCESSFUL" in result.output, result.output)
         assertTrue(entry in result.output, result.output)
@@ -104,7 +107,9 @@ class ConfigurationCacheReuseNonFunctionalTest {
         assertEquals(TaskOutcome.UP_TO_DATE, secondCheck.task(":$FIXTURES_MODULE:verifyNoPublishedTestFixtures")?.outcome, secondCheck.output)
         assertEquals(TaskOutcome.UP_TO_DATE, secondPublish.task(":$FIXTURES_MODULE:verifyNoPublishedTestFixtures")?.outcome, secondPublish.output)
     }
+    //endregion
 
+    //region fixtures
     private companion object {
         const val STORED: String = "Configuration cache entry stored."
         const val REUSED: String = "Configuration cache entry reused."
@@ -188,4 +193,5 @@ class ConfigurationCacheReuseNonFunctionalTest {
             }
             """.trimIndent() + "\n"
     }
+    //endregion
 }

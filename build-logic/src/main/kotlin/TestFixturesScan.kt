@@ -49,7 +49,8 @@ object TestFixturesScan {
     const val CAPABILITY_SUFFIX: String = "-test-fixtures"
 
     /**
-     * The findings of one variant: first one for its name, then one for each of its capabilities, in file order.
+     * The findings of one variant: one for its name when the name starts with [VARIANT_PREFIX], then one for each capability
+     * whose name ends with [CAPABILITY_SUFFIX], in file order.
      *
      * @param label the file as the findings name it, `<publication folder>/<file name>`.
      * @param variant one entry of the file's `variants` list; a field of another type than the file format gives is read as absent.
@@ -77,9 +78,14 @@ object TestFixturesScan {
     /**
      * Reads one Gradle Module Metadata file and finds the variants that publish test fixtures.
      *
+     * The file is a JSON object whose `variants` list holds one object per variant; of each, [findingsOf] reads the `name` and
+     * the `capabilities` list, whose entries are objects with a `group`, a `name` and a `version`. An entry of `variants` that
+     * is not an object is dropped and not counted. The whole file is read on the calling thread.
+     *
      * @param file the `module.json` or `.module` file.
-     * @return the scan, one variant per count; or a failure when [file] is missing or unreadable, is not JSON, is not a JSON
-     *   object or has no `variants` list.
+     * @return a [Result] holding the scan, whose `checkedVariants` counts the object entries of `variants` and whose findings
+     *   are in variant order; or a failure when [file] is missing or unreadable, is not JSON, is not a JSON object or has no
+     *   `variants` list.
      */
     fun scan(file: File): Result<FixturesScan> = runCatching {
         val root = JsonSlurper().parse(file) as? Map<*, *> ?: throw IllegalArgumentException("$file is not a JSON object")

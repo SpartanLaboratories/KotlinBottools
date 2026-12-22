@@ -4,10 +4,10 @@
 #   detektTest and, in a module with test fixtures, detektTestFixtures); the convention plugin puts each on `check`.
 # - ForbiddenMethodCall is a source guard and needs type resolution as well; the plain `detekt` task drops it.
 # - ForbiddenImport is a source guard that reads import lines only, so every detekt task runs it.
-# Two default rules are loosened:
+# Eleven default rules are loosened. Two of them:
 # - InjectDispatcher leaves test sources and test fixtures alone: a test may name the real dispatcher it runs on.
 # - MaxLineLength leaves comment lines alone: a KDoc table row cannot wrap.
-# Nine default rules that test code trips also leave test fixtures (src/testFixtures) alone, as detekt's defaults leave
+# The other nine, which test code trips, leave test fixtures (src/testFixtures) alone, as detekt's defaults leave
 # test sources alone: FunctionNaming, TooManyFunctions, MagicNumber, UnsafeCallOnNullableType,
 # ThrowingExceptionsWithoutMessageOrCause, TooGenericExceptionCaught, InstanceOfCheckForException, ForEachOnRange and
 # SpreadOperator. detekt's test paths stop at `**/test/**` and its siblings, and a list set here replaces the default

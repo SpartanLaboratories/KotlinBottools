@@ -113,7 +113,9 @@ class DetektTestFixturesExemptionsIntegrationTest {
         assertTrue(Regex(/*language=RegExp*/ """(?m)^internal fun """).findAll(manyFunctions).count() > ALLOWED_FUNCTIONS, manyFunctions)
 
         val magic = SEEDS.single { it.rule == "MagicNumber" }.source(IN_FIXTURES)
+        // The number the MagicNumber seed multiplies by.
         val number = Regex(/*language=RegExp*/ """value \* (\d+)""").find(magic)?.groupValues?.get(1)?.toInt()
+        // -1, 0, 1 and 2 are the numbers MagicNumber ignores by default.
         assertTrue(number != null && number !in -1..2, magic)
     }
 

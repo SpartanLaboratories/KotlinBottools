@@ -72,7 +72,9 @@ class VerifyNoPublishedTestFixturesIntegrationTest {
         )
         NestedBuild(project).also { build ->
             build.run("apiDump")
+            // With --continue: the check fails in two modules, and Gradle would stop at the first.
             checkRun = build.run("check", "--continue")
+            // With --continue: the two seeded modules fail here too, and the plain one must still be published.
             publishRun = build.run("publishToMavenLocal", "--continue", "-Dmaven.repo.local=${project.resolve("m2")}")
         }
     }

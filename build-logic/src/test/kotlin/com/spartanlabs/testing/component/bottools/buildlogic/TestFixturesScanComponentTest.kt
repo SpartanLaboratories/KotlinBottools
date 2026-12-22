@@ -135,7 +135,7 @@ class TestFixturesScanComponentTest {
 
     @Test
     fun `a variant with no attributes and no capabilities is counted and gives no finding`() {
-        assertEquals(Result.success(FixturesScan(1, emptyList())), TestFixturesScan.scan(metadata("""{"name": "bareElements"}""")))
+        assertEquals(Result.success(FixturesScan(1, emptyList())), TestFixturesScan.scan(metadata(/*language=JSON*/ """{"name": "bareElements"}""")))
     }
 
     @Test

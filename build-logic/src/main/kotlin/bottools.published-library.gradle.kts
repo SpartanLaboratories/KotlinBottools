@@ -32,7 +32,8 @@ mavenPublishing {
     // publication is unsigned.
     signAllPublications()
     coordinates(BotToolsBuild.GROUP, project.name, BotToolsBuild.VERSION)
-    // The javadoc jar is the output of the Dokka task that also builds the project site's API reference.
+    // The javadoc jar is the output of this module's own Dokka task, which builds the module's pages. The project site's API
+    // reference is the root project's run of the task of the same name, over all the feature modules.
     configure(KotlinJvm(javadocJar = JavadocJar.Dokka(BotToolsBuild.DOKKA_PUBLICATION_TASK), sourcesJar = SourcesJar.Sources()))
     // name and description are set per module.
     pom {
@@ -90,7 +91,8 @@ dokka {
     }
     dokkaPublications.configureEach { failOnWarning.set(true) }
     dokkaSourceSets.configureEach {
-        // Dokka analyses with the compiler it embeds, whatever the project's language version; 2.5 keeps a later Dokka at the build's.
+        // Dokka analyses the sources with the compiler it embeds and does not read the project's language version. Setting it
+        // here keeps the analysis at 2.5, the version the modules compile at, when a later Dokka embeds a newer compiler.
         languageVersion.set("2.5")
         apiVersion.set("2.5")
         reportUndocumented.set(true)
@@ -109,8 +111,10 @@ val verifyJavaFloor = BotToolsBuild.registerVerifyJavaFloor(
     project,
     files(tasks.named<Jar>("jar").flatMap { it.archiveFile }),
     configurations.getByName("runtimeClasspath"),
-    // The module's Kotlin files, read at execution, so a module's first source file changes the task's inputs; any other
-    // file in the folder is no source.
+    // The module's Kotlin files, an input of the task beside the jar, the module metadata and the runtime classpath. The
+    // task requires a class in the jar only when there is a source file. The tree is read in each build, not fixed when the
+    // task is registered, so a module's first source file changes this input and the check runs again. Any other file in
+    // the folder is no source.
     fileTree("src/main/kotlin") { include("**/*.kt") },
 )
 val verifyNoLoggingBackend = BotToolsBuild.registerVerifyNoLoggingBackend(project, configurations.getByName("runtimeClasspath"))

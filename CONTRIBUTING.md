@@ -17,20 +17,21 @@ adds what is specific to this repository.
 - A library module declares no logging backend; `verifyNoLoggingBackend` fails the build if one reaches its runtime
   classpath.
 - Test fixtures stay out of every publication. A module may apply `java-test-fixtures`: `bottools.published-library`
-  skips its three variants, and `verifyNoPublishedTestFixtures` fails the build on a variant named `testFixtures…` or a
-  capability named `…-test-fixtures` in any generated `.module` file. There is no per-module opt-out; publishing the
-  fixtures is a later change to the convention.
+  skips the two variants that plugin adds and the fixtures' sources variant the publishing plugin adds, and
+  `verifyNoPublishedTestFixtures` fails the build on a variant named `testFixtures…` or a capability named
+  `…-test-fixtures` in any generated `.module` file. There is no per-module opt-out; publishing the fixtures is a later
+  change to the convention.
 - A suspend call is wrapped with `suspendCatching`, never `runCatching`, `mapCatching` or `recoverCatching`. detekt's
   `ForbiddenMethodCall` fails the build on a call of `mapCatching` or `recoverCatching` in any library module.
 - `bottools-core` uses the `kotlin.time` types `Instant`, `Clock` and `Duration` (other `java.time` types stay allowed
   at calendar and JDA edges). detekt's `ForbiddenImport` fails the build on an import of `java.time.Instant`, `Clock`
   or `Duration` in `bottools-core`.
 - `config/detekt/detekt.yml` holds the call ban and the import ban beside `SuspendFunSwallowedCancellation`, and
-  loosens two of detekt's default rules: `InjectDispatcher` leaves test sources and test fixtures alone, and
-  `MaxLineLength` leaves comment lines alone, since a KDoc table row cannot wrap. Nine rules that test code trips
+  loosens eleven of detekt's default rules. `InjectDispatcher` leaves test sources and test fixtures alone, and
+  `MaxLineLength` leaves comment lines alone, since a KDoc table row cannot wrap. The other nine, which test code trips
   (`FunctionNaming`, `TooManyFunctions`, `MagicNumber`, `UnsafeCallOnNullableType`,
   `ThrowingExceptionsWithoutMessageOrCause`, `TooGenericExceptionCaught`, `InstanceOfCheckForException`, `ForEachOnRange`
-  and `SpreadOperator`) also leave `src/testFixtures` alone, each restating detekt's list of test paths, which stops at
+  and `SpreadOperator`), leave `src/testFixtures` alone, each restating detekt's list of test paths, which stops at
   `**/test/**`. Neither source guard has an exemption, so fixtures are held to both. `SampleProject`, in the build-logic
   tests' support, keeps a copy of the file that a gating test keeps equal.
 
