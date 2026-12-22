@@ -225,3 +225,37 @@ public final class com/spartanlabs/bottools/result/ResultsKt {
 	public static final fun suspendCatching (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
+public abstract interface class com/spartanlabs/bottools/text/TextCodec : com/spartanlabs/bottools/text/TextParser {
+	public abstract fun decode-IoAF18A (Ljava/lang/String;)Ljava/lang/Object;
+	public abstract fun encode (Ljava/lang/Object;)Ljava/lang/String;
+	public fun format (Ljava/lang/Object;)Ljava/lang/String;
+	public abstract fun getExpects ()Ljava/lang/String;
+	public fun parse-IoAF18A (Ljava/lang/String;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/text/TextCodec$DefaultImpls {
+	public static fun format (Lcom/spartanlabs/bottools/text/TextCodec;Ljava/lang/Object;)Ljava/lang/String;
+	public static fun parse-IoAF18A (Lcom/spartanlabs/bottools/text/TextCodec;Ljava/lang/String;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/text/TextCodecs {
+	public static final field INSTANCE Lcom/spartanlabs/bottools/text/TextCodecs;
+	public final fun duration (Lkotlin/ranges/ClosedRange;)Lcom/spartanlabs/bottools/text/TextCodec;
+	public final fun enumeration (Ljava/util/List;)Lcom/spartanlabs/bottools/text/TextCodec;
+	public final fun enumeration (Ljava/util/List;Lkotlin/jvm/functions/Function1;)Lcom/spartanlabs/bottools/text/TextCodec;
+	public final fun getBoolean ()Lcom/spartanlabs/bottools/text/TextCodec;
+	public final fun getChannelId ()Lcom/spartanlabs/bottools/text/TextCodec;
+	public final fun getGuildId ()Lcom/spartanlabs/bottools/text/TextCodec;
+	public final fun getMessageId ()Lcom/spartanlabs/bottools/text/TextCodec;
+	public final fun getRoleId ()Lcom/spartanlabs/bottools/text/TextCodec;
+	public final fun getUserId ()Lcom/spartanlabs/bottools/text/TextCodec;
+	public final fun int (Lkotlin/ranges/IntRange;)Lcom/spartanlabs/bottools/text/TextCodec;
+	public final fun list (Lcom/spartanlabs/bottools/text/TextCodec;Lkotlin/ranges/IntRange;)Lcom/spartanlabs/bottools/text/TextCodec;
+	public final fun long (Lkotlin/ranges/LongRange;)Lcom/spartanlabs/bottools/text/TextCodec;
+	public final fun text (I)Lcom/spartanlabs/bottools/text/TextCodec;
+}
+
+public abstract interface class com/spartanlabs/bottools/text/TextParser {
+	public abstract fun parse-IoAF18A (Ljava/lang/String;)Ljava/lang/Object;
+}
+
