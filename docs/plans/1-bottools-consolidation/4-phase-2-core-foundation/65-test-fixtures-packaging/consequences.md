@@ -10,12 +10,13 @@
   - the blast radius in this repository, on GitHub and in the documents;
   - adoption;
   - the sibling units and the neighbouring issues;
-  - the known gaps;
+  - the known gaps, and the outcome of the plan's assumptions;
   - the follow-ups.
 
   It is written with the plan and brought up to date once the change is built.
 - **Related:**
   - [`plan.md`](plan.md): the change, file by file;
+  - [`final-implementation.md`](final-implementation.md): the change as built, and what it measured;
   - the phase design, [`../architecture.md`](../architecture.md#131-the-units), unit `test-fixtures-packaging` (§13.1, row 2),
     with the systems it implements in [§7.8](../architecture.md#78-the-port-contract-suite) and
     [§7.11](../architecture.md#711-build-changes);
@@ -64,8 +65,9 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   - `SampleProject` gains `withTestFixtures` and `FixturesOrder`, and its copy of the detekt configuration follows the file;
   - the two gating classes pin the skip, the check's two hooks and the ten `testFixtures` entries of the detekt file
     ([plan §8.3](plan.md#83-gating-set));
-  - two component classes and one deterministic class are new ([plan §8.1](plan.md#81-component-set),
-    [§8.2](plan.md#82-deterministic-set));
+  - three component classes, one of them for the factory
+    ([`final-implementation.md` §4.2](final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8)), and one
+    deterministic class are new ([plan §8.1](plan.md#81-component-set), [§8.2](plan.md#82-deterministic-set));
   - three integration classes are new, for the skip, the check and the detekt exemptions, and the four classes of the detekt
     configuration seed `src/testFixtures` as well ([plan §8.4](plan.md#84-integration-set));
   - the Maven Local end-to-end test and the configuration-cache test each give one module test fixtures
@@ -89,11 +91,10 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 ### 2.3 Documents and boards
 
 - **The phase research names other rules to restate.** Its finding F7, in
-  [`../research/contract-suite-packaging.md`](../research/contract-suite-packaging.md), lists `StringLiteralDuplication` and
-  `LateinitUsage`, which are inactive by default at detekt 2.0.0-alpha.6, and leaves out `InstanceOfCheckForException`,
-  `ForEachOnRange` and `SpreadOperator`, which are active and carry detekt's test paths. The change restates the nine active
-  rules of the fifteen that carry them ([plan §5.3](plan.md#53-what-the-detekt-exemption-is)). The research stays as
-  written, as the record of what was found.
+  [`../research/contract-suite-packaging.md`](../research/contract-suite-packaging.md), lists rules that are not the nine
+  the change restates ([plan §5.3](plan.md#53-what-the-detekt-exemption-is)). The finding stays as written, as the record of
+  what was found, and the phase research's verification results record what the build found against it
+  ([`../research/README.md`](../research/README.md#verification-results)).
 - **The state boards** under `docs/dashboards/` are regenerated from the code when the work lands.
 - **The work boards** of this issue and of the issues above it (#4, #1) record the change; they are generated.
 
@@ -174,13 +175,18 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 - **The check knows test fixtures by their names.** A variant named otherwise, whose capability does not end in
   `-test-fixtures`, passes it whatever it holds; the convention reserves the prefix and the suffix for test fixtures, and
   `CONTRIBUTING.md` says so ([plan §9](plan.md#9-risks-and-edge-cases)).
+- **The check's failure message credits `java-test-fixtures` with all three variants.** Its last sentence says that
+  `bottools.published-library` "skips the three variants of java-test-fixtures"; the plugin adds two of them, and
+  vanniktech adds the third, the fixtures' sources variant ([plan §2.2](plan.md#22-outside-world-facts-this-unit-rests-on),
+  [§6.2](plan.md#62-the-task)). `VerifyNoPublishedTestFixturesComponentTest` pins the sentence as it stands. The skip
+  names all three; only the sentence is inexact.
 - **`**/testFixtures/**` matches a directory of that name anywhere in a path,** as detekt's own `**/test/**` does: a package
   directory named `testFixtures` in main sources would be exempt from the nine rules. `InjectDispatcher`'s entry is anchored at
   `src/`. No source set or package of that name exists, and the gating test pins the ten entries.
 - **No nested build shows that the nine rules still leave `src/test` alone under their restated lists.** Each list holds
   detekt's default test paths again, and the gating test pins every path of the nine lists; the proofs run the nine rules on
   main sources and test fixtures alone ([plan §6.6](plan.md#66-the-detekt-file-its-copy-and-its-pins),
-  [§6.8](plan.md#68-the-detekt-proofs)).
+  [§6.8](plan.md#68-the-detekt-proofs), [§8.6](plan.md#86-the-existing-classes-and-whether-they-change)).
 - **No sample project consumes one module's test fixtures from another.** The proofs read each module's own fixtures. That
   `testFixtures(project(…))` still resolves under the skip rests on the phase research, which observed it in
   `bottools-data-sqlite`'s test run, and on spring-framework's build, which pairs the same skip with that dependency between
@@ -194,6 +200,23 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   always configures the sources jar, and a module script cannot configure it again. Only an edit of the convention reaches
   the path. A composite sample could make that edit in its copy of the convention, and no proof does, because no module can
   reach the path ([plan §9](plan.md#9-risks-and-edge-cases), [§8.6](plan.md#86-the-existing-classes-and-whether-they-change)).
+  A sample built by hand took the path once
+  ([`final-implementation.md` §3.3](final-implementation.md#33-the-skip-with-the-sources-jar-off)).
+
+**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them
+([`final-implementation.md` §3](final-implementation.md#3-measurements)):
+
+| Assumption | Outcome |
+|---|---|
+| The seeds of plan §6.7 and §6.8 trip only the rule each is written for | Held: every seed ran. In test fixtures `detektTestFixtures` passes and no finding names a seed of the nine, so no rule outside them reports one; in main sources each is reported by its own rule. The seeds of the two guards and of `SuspendFunSwallowedCancellation` each fail `detektTestFixtures`, naming the rule, and the rule's compliant shape passes |
+| The Kotlin Gradle plugin creates the `testFixtures` compilation, and so `detektTestFixtures` and `compileTestFixturesKotlin`, with `java-test-fixtures` applied before the convention plugin as well as after it | Held: in both modules of the skip proof, one for each order, `compileTestFixturesKotlin`, `testFixturesJar` and `detektTestFixtures` succeed |
+| A feature registered with `registerFeature` on a source set of its own, with or without a `capability(…)` call, generates metadata and a POM with no error in a published module | Held: the check proof's `named` module registers one without the call and its `capable` module one with it; both generate their metadata with no error, and the features' variants reach the `.module` past the skip |
+| Gradle's Kotlin DSL resolves `the<JavaPluginExtension>()`, `sourceSets.create(…)` and `registerFeature(name) { … }` in a module script whose plugins come from a convention plugin | Held: the check proof's module scripts call all three, the feature's block with its receiver, and compile |
+| A string-invoked configuration, `"testFixturesApi"("…")`, resolves in either plugin order | Held: both modules of the skip proof, one for each order, declare the fixtures' dependency in that form, and build |
+| No default rule that is active and has no test-path `excludes` is tripped by a contract suite, or its trips are fixed in the suite's code | Not exercised: no contract suite exists yet. It stays an assumption, which #69 meets first ([§4](#4-sibling-units-and-neighbouring-issues)) |
+| detekt 2.0.0-alpha.6 matches a restated list in `excludes` the same way as the default one it replaces | Held: under its restated list each of the nine rules reports its seed in `src/main` and leaves it alone in `src/testFixtures` |
+
+None of the phase design's assumptions ([architecture §3](../architecture.md#3-assumptions)) concerns this unit.
 
 ---
 
@@ -217,3 +240,7 @@ Each with its owner:
   fails the check by its name, and the skip then names it ([plan §9](plan.md#9-risks-and-edge-cases)).
 - **A proof of the skip with the sources variant missing,** where it skips and logs two variants: the change that moves the
   convention off `SourcesJar.Sources()`, which lets a module take that path ([§5](#5-known-gaps)).
+- **The failure message's last sentence,** a one-line change of the string in `VerifyNoPublishedTestFixtures.kt`, to say
+  that the convention skips the variants `java-test-fixtures` and vanniktech add, with the assertion of
+  `VerifyNoPublishedTestFixturesComponentTest` that pins it ([§5](#5-known-gaps)): the next change to the check, or #17 at
+  the latest, which publishes the fixtures and so rewrites the message ([§4](#4-sibling-units-and-neighbouring-issues)).

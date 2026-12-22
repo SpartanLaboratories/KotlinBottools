@@ -504,6 +504,20 @@ text, so `coroutineContext.ensureActive()` or a braced body is reported.
 - The parent architecture's lines cited by the findings (659–661, 809–814, 980, 1032–1035, 1311 and 1428) say what the
   findings quote.
 
+**Did not hold in the build.** What a unit's build found against a finding its plan rests on:
+
+- `contract-suite-packaging.md` F7, on the rules whose `excludes` gain `'**/testFixtures/**'`. Of the eight rules it names
+  as the ones a contract suite hits, `StringLiteralDuplication` and `LateinitUsage` are inactive by default at detekt
+  2.0.0-alpha.6, so they report nothing to exempt; and it leaves out `InstanceOfCheckForException`, `ForEachOnRange` and
+  `SpreadOperator`, which are active and carry detekt's test paths, so each reports test code in `src/testFixtures` that
+  trips it ([default-detekt-config.yml at v2.0.0-alpha.6](https://github.com/detekt/detekt/blob/v2.0.0-alpha.6/detekt-core/src/main/resources/default-detekt-config.yml),
+  lines 145, 238, 404, 407 and 491). `test-fixtures-packaging` (#65) restates the nine active rules of the fifteen that
+  carry the test paths. In its nested builds each of the nine reports a seed in `src/main`, naming its rule, and leaves the
+  same seed alone in `src/testFixtures`
+  ([its as-built record, §2](../65-test-fixtures-packaging/final-implementation.md#2-acceptance)). The finding's other
+  claims that those builds reach held there: `detektTestFixtures` joins `check`, and it runs with type resolution, since
+  `ForbiddenMethodCall` and `SuspendFunSwallowedCancellation`, which need it, report their seeds in test fixtures.
+
 ---
 
 ## Summary

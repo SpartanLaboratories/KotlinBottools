@@ -15,8 +15,8 @@
 - **Branch:** `feat/issue-65-unpublished-test-fixtures`, cut from `main` at `d08368e`; this plan document is committed on it
   with the work it describes ([§10](#10-version-control)).
 - **What this plans:** build configuration alone, in three parts and their proofs on sample projects.
-  - `bottools.published-library` skips the three test-fixtures variants of `java-test-fixtures`, each looked up by name,
-    wherever the plugin is applied, with no per-module opt-out.
+  - `bottools.published-library` skips the three test-fixtures variants, the two `java-test-fixtures` adds and the sources
+    variant vanniktech adds with them, each looked up by name, wherever the plugin is applied, with no per-module opt-out.
   - A fourth check of what is published, `verifyNoPublishedTestFixtures`, fails on a test-fixtures variant or capability in
     a generated `.module` file, joins `check` and runs before every publication.
   - `config/detekt/detekt.yml` leaves `src/testFixtures` alone in nine default rules that test code trips and in
@@ -1118,6 +1118,10 @@ and [§6.8](#68-the-detekt-proofs).
   reaches it. A composite sample could make that edit: `BuildLogicSource.copyInto` copies build-logic's sources, the
   convention script among them, into the workspace of an end-to-end test, where the test can change them before its build
   runs. The case is left out because no module can reach it.
+- The nine rules on `src/test` under their restated lists. Each list holds detekt's eight test paths again, and the gating
+  test pins every path of the nine lists ([§8.3](#83-gating-set)); the proofs of [§6.8](#68-the-detekt-proofs) run the nine
+  rules on `src/main` and `src/testFixtures`, which shows detekt reading a restated list, and seed no `src/test`. The case
+  is left out because the restated paths are detekt's own, pinned one by one.
 
 ### 8.7 What to run (R-1025)
 
@@ -1134,7 +1138,7 @@ Only what exercises the change; nothing that belongs only to an untouched module
 | `./gradlew -p build-logic nonfunctionalTest --tests com.spartanlabs.testing.nonfunctional.bottools.buildlogic.ConfigurationCacheReuseNonFunctionalTest` | the new task and the skip under the configuration cache |
 | `./gradlew verifyNoPublishedTestFixtures` | the check runs in all six modules of the repository and passes: the published output of the five feature modules and the umbrella is shown free of fixtures without running their tests |
 | `./gradlew check --dry-run` | the new task is in the graph of every module's `check` |
-| `./gradlew publishToMavenLocal -Dmaven.repo.local="$PWD/build/scratch-m2"` | the publication of all six modules runs the new check first, as CI's second step does; nothing is signed at a snapshot version |
+| `./gradlew publishToMavenLocal -Dmaven.repo.local="$PWD/build/scratch-m2"` | the publication of all six modules runs the new check first, as CI's second step does; a snapshot publication is signed where a signing key is configured and unsigned where none is ([the build skeleton's as-built record, §4.18](../../3-phase-1-build-skeleton/final-implementation.md#418-a-snapshot-publication-is-signed-when-a-signing-key-is-configured)) |
 | `./gradlew detekt detektMain detektTest --continue` | the configuration is shared, so every library module's analysis tasks read the changed file; these are analysis tasks, not test suites of an untouched module |
 
 **Not run, and why.** The test sets of `bottools-core`, `bottools-data-sqlite`, `bottools-http`, `bottools-stats` and

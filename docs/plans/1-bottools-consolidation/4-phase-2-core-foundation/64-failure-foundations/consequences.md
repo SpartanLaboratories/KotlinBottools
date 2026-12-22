@@ -143,6 +143,11 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   an `excludes`: #65's `**/testFixtures/**` goes only to the rules test code trips, and the gating tests fail on an
   `excludes` under either guard. Whichever of the two lands second makes `SampleProject.DETEKT_CONFIG` equal to the file
   again; the gating equality fails until it does ([plan §11](plan.md#11-interfaces-with-sibling-units)).
+
+  > **Dated note, 2026-12-22.** Closed by `test-fixtures-packaging` (#65), which lands second: `SampleProject.DETEKT_CONFIG`
+  > equals the file again, `MagicNumber` sits in this change's `style:` block, neither guard has an `excludes`, and the
+  > gating equality passes
+  > ([its as-built record, §1](../65-test-fixtures-packaging/final-implementation.md#1-what-was-built)).
 - **#66 `ids-and-names`, #67 `text-codecs`, #72 `configuration`** build on `ValueFormatException(expected: String)` as
   [plan §6.1](plan.md#61-the-failure-base-and-parse-failure) fixes it: open, `expected` public, no cause, a blank `expected`
   refused. They pass a constant phrase, never the input.
@@ -230,6 +235,10 @@ Each with its owner:
 - **`mapFailure`:** the first unit with a second call site ([architecture §4](../architecture.md#4-non-goals)).
 - **A `detektTestFixtures` seed for the two guards:** whichever change first applies `java-test-fixtures` to a sample
   project (#65) or to `bottools-core` (#69).
+
+  > **Dated note, 2026-12-22.** Closed by `test-fixtures-packaging` (#65): a seed of each guard in a sample's
+  > `src/testFixtures` fails `detektTestFixtures`, naming its rule
+  > ([its as-built record, §2](../65-test-fixtures-packaging/final-implementation.md#2-acceptance)).
 - **`kotlinx-coroutines-test` in core's test fixtures:** #69, on the catalog entry this change adds.
 - **A detekt bump** re-runs the four nested-build classes of the detekt configuration: those of the swallowed-cancellation
   rule and the two guards, and the proof of the two loosened rules. At 2.0.0-alpha.7 the import guard matches star
