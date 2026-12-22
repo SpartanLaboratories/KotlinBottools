@@ -437,6 +437,21 @@ embeds the id class's qualified name, so a later move breaks every such method.
 **Failure model.** A literal that breaks the grammar throws at construction. Data that breaks it is
 `Result.failure(ValueFormatException)`; a store that meets an unparsable stored name returns `Corrupt`.
 
+> **Dated note, 2026-12-22 — an id refuses `0`, and an owner constant fails when it is read**
+> ([`66-ids-and-names/plan.md`](66-ids-and-names/plan.md#1-requirements),
+> [§9](66-ids-and-names/plan.md#9-risks-and-edge-cases)).
+>
+> An id is never `0`: each id's constructor throws `IllegalArgumentException` for `0` and accepts every other `Long`, a
+> negative one included. `0` is how JDA and the stored data mark an absent id, and BotTools models that absence in the
+> type that needs it, never as an id, so code that turns text or stored data into an id maps a `0` to its absence before
+> it constructs one; the id codecs of [§7.4](#74-text-parsing-and-codecs) reject `0` in text.
+>
+> Kotlin allows no initializer on an extension property, so an owner's constant on a name's companion is written with a
+> getter, `public val GameId.Companion.Dota2: GameId get() = GameId("dota2")`, and an invalid literal throws
+> `IllegalArgumentException` each time the constant is read, not at class initialisation. A getter that returns a private
+> top-level `val` checks the literal once instead, at the initialisation of the file's class, where an invalid one fails
+> with `ExceptionInInitializerError`. Either way the owning module's test that reads every constant catches it.
+
 ### 7.4 Text parsing and codecs
 
 **Owns.** The one vocabulary that turns text into typed values, for configuration keys and for settings alike.

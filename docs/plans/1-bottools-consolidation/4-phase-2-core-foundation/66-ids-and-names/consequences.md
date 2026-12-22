@@ -10,12 +10,13 @@
   - the blast radius in this repository, on GitHub and in the documents;
   - adoption;
   - the sibling units and the neighbouring issues;
-  - the known gaps;
+  - the known gaps, and the outcome of the plan's assumptions;
   - the follow-ups.
 
   It is written with the plan and brought up to date once the change is built.
 - **Related:**
   - [`plan.md`](plan.md): the change, file by file;
+  - [`final-implementation.md`](final-implementation.md): the change as built, and what it measured;
   - the phase design, [`../architecture.md`](../architecture.md#131-the-units), unit `ids-and-names` (§13.1, row 3), with the
     systems it implements in [§7.3](../architecture.md#73-ids-and-names);
   - the phase's findings on the names, [`../research/settings-and-names.md`](../research/settings-and-names.md), and on the
@@ -35,9 +36,11 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   - the six names `SubscriptionKind`, `GameId`, `AccountKind`, `PluginId`, `JobId` and `SettingKey`, value classes over text
     in one grammar, each `Comparable` and each with a public companion that holds `parse`.
 
-  The grammar's validator, `NameSyntax`, is internal. The ABI dump, `bottools-core/api/bottools-core.api`, gains the eleven
-  classes and the six companions, with `parse` and the names' `compareTo` under mangled JVM names, and no line for the
-  validator ([plan §6.6](plan.md#66-the-abi-dump-and-the-version)).
+  The grammar's validator, `NameSyntax`, is internal. The ABI dump, `bottools-core/api/bottools-core.api`, gains 202 lines
+  and loses none: the eleven classes, each `final`, and the six companions, with `parse` as `parse-IoAF18A` on each
+  companion and the names' `compareTo` as `compareTo-<hash>`, a hash of each class's own, beside the `Comparable` bridge,
+  and no line for the validator ([plan §6.6](plan.md#66-the-abi-dump-and-the-version),
+  [`final-implementation.md` §1](final-implementation.md#1-what-was-built)).
 - **What the artifact asks of a consumer.** No new dependency. A consumer builds a name from stored or typed text through
   `parse`, which returns a `Result` and never throws, and from a literal through the constructor, which throws for text
   outside the grammar. It builds an id only from a `Long` it knows is not `0`: the constructor throws for `0`, which JDA and
@@ -60,11 +63,13 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   sets, under `com.spartanlabs.testing.<set>.bottools.id`; two shared tables, `IdKind` and `NameKind`, in
   `com.spartanlabs.testing.support.bottools.id`, a package no test-set task selects ([plan §8](plan.md#8-the-tests)); the
   regenerated dump. The module's `test` task runs every set, so the nonfunctional class, with its million-character inputs,
-  its eight threads and its timing comparison, runs on every `check`.
+  its eight threads and its timing comparison, runs on every `check`; it takes under half a second there
+  ([`final-implementation.md` §3.3](final-implementation.md#33-the-cost-of-an-oversized-input)).
 - **No other module changes.** `bottools-data-sqlite`, `bottools-http`, `bottools-stats`, `bottools-plugins` and the umbrella
   `bottools` name no id and no name, and their dumps stay as they are. The umbrella's sources and javadoc jars, which
   re-export core, gain the `id` package, and the root Dokka aggregate gains its page
-  ([plan §7](plan.md#7-documentation-impact)).
+  ([plan §7](plan.md#7-documentation-impact),
+  [`final-implementation.md` §3.1](final-implementation.md#31-the-verification-runs)).
 - **The build is unchanged:** no build script, convention, catalog entry or detekt configuration moves, so `build-logic` and
   its tests are untouched ([plan §8.7](plan.md#87-what-to-run-r-1025)).
 - **Documentation:** `README.md` (the sentence on what `bottools-core` holds today), `CHANGELOG.md` (`[Unreleased]`, one
@@ -82,12 +87,12 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 ### 2.3 Documents and boards
 
-- **The phase design does not say that an id refuses `0`.** [Architecture §7.3](../architecture.md#73-ids-and-names) gives the
-  ids as value classes over `Long`, printed unsigned, and [§7.4](../architecture.md#74-text-parsing-and-codecs) has the id
-  codecs reject `0` in text; the constructor's own refusal is the plan's ([plan §1](plan.md#1-requirements)). §7.3 also says
-  that an owner's invalid constant fails at class initialisation, which holds for a constant kept in a private top-level
-  `val`; a constant written with a getter, the form Kotlin allows for an extension property, fails at each read
-  ([plan §9](plan.md#9-risks-and-edge-cases)). A dated note on §7.3 is a follow-up ([§6](#6-follow-ups)).
+- **The phase design's [§7.3](../architecture.md#73-ids-and-names) carries a dated note of 2026-12-22.** §7.3 gives the ids
+  as value classes over `Long`, printed unsigned, and [§7.4](../architecture.md#74-text-parsing-and-codecs) has the id
+  codecs reject `0` in text; the constructor's own refusal of `0` is the plan's ([plan §1](plan.md#1-requirements)). §7.3
+  also says that an owner's invalid constant fails at class initialisation, which holds for a constant kept in a private
+  top-level `val`; a constant written with a getter, the form Kotlin allows for an extension property, fails at each read
+  ([plan §9](plan.md#9-risks-and-edge-cases)). The note, at the end of §7.3, states both.
 - **The phase research's sketch of a name**
   ([`settings-and-names.md` §6](../research/settings-and-names.md#6-recommendation-for-this-repository)) passes the text to
   the function that builds the constructor's message, and gives an owner constant an initializer, `= GameId("dota2")`, which
@@ -128,7 +133,8 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   no companion and no `parse`, so nothing competes with a codec ([plan §11](plan.md#11-interfaces-with-sibling-units)).
 - **#68 `logging-events`** builds `EventName` on the validator at the names' bound of 64, `requireValid` in its constructor
   and the validator's `parse` in its own `parse`, so it carries the names' phrase. A catalogue holding a name outside the
-  grammar fails its class initialisation. Its tests may reuse the shared tables `IdKind` and `NameKind`.
+  grammar fails its class initialisation. Its tests may reuse the shared tables `IdKind` and `NameKind`, whose rows print
+  as their type's name in an assertion message.
 - **#69 `storage-keyed-stores`:**
   - its ports take the ids and the names, so their JVM names embed this change's package and class names;
   - `DataSetName` calls the validator with a bound of its own, at least 67 so that `kv.` fits before a 64-character
@@ -157,8 +163,9 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   before any id is constructed, and a name as its text, read back through `parse`; it orders text by its UTF-8 bytes, which a
   name's natural order equals.
 - **The bot runtime (#7)** holds the plugin host and the jobs, which give `PluginId` and `JobId` their values, and the
-  settings registry, which reads `SettingKey.value` to reject a duplicate key. The registry can check the owner prefix of a
-  setting key, a subscription kind or a job id against the owning `PluginId`; the grammar does not.
+  settings registry, which reads `SettingKey.value` to reject a duplicate key. The owner prefix of a setting key, a
+  subscription kind or a job id is a convention of the owning modules, as the names' KDoc says, and the grammar does not
+  check it; the registry can check it against the owning `PluginId`.
 - **The stats provider framework (#10)** defines its `GameId` and `AccountKind` constants (`GameId.Dota2`, `AccountKind.Steam`)
   as extension properties on their companions, and builds derived kinds such as `dota2.matches` through `parse`.
 - **The reaction-roles plugin (#11)** defines its setting keys, and **the feeds plugin (#15)** its subscription kind, as
@@ -173,26 +180,42 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 ## 5. Known gaps
 
 - **A value class's check can be bypassed.** Reflection, a mock, a serialization plugin or generated code can build an id of
-  `0` or a name outside the grammar through the boxing entry point, which is public in the bytecode. Data enters through
-  `parse` by contract, which the names' KDoc states and the storage contract suite holds the adapters to; no test of this
-  change asserts the bypass ([plan §9](plan.md#9-risks-and-edge-cases)).
+  `0` or a name outside the grammar through the boxing entry point, `box-impl`, which is public in the bytecode and in the
+  dump. Data enters through `parse` by contract: the names' KDoc says that data enters only through it and that a value
+  made around the constructor and `parse` is unchecked, and the storage units' contract suite is to hold the adapters to
+  it (#69). No test of this change asserts the bypass ([plan §9](plan.md#9-risks-and-edge-cases)).
 - **An id's print and its order disagree once the sign bit is set.** `toString()` is unsigned and the ports order by the
   signed `value`. The two agree for every snowflake until its timestamp sets the sign bit, around 2084.
 - **A name's natural order equals the UTF-8 byte order only while the grammar is ASCII.** A loosening beyond ASCII changes
   `compareTo`, and the stores' text order with it, in the same release.
-- **The grammar's sentence is written in six KDocs,** beside the phrase in the validator. A loosening touches all of them,
-  and no test compares the KDocs with the validator ([plan §6.2](plan.md#62-the-six-names)).
+- **The grammar is written out beside the phrase:** in the six names' KDoc, in the validator's KDoc, and in two of its
+  line comments, on `isValid` and on `step`. A loosening touches all of them, and no test compares a comment with the
+  validator ([plan §6.2](plan.md#62-the-six-names)).
 - **JDA's `0` reaches an id as an exception.** A caller that passes JDA's absent id, such as the parent-category id of a
   channel with none, straight to a constructor gets `IllegalArgumentException`. Each id's KDoc says so; no test drives a real
   `ICategorizableChannel` ([plan §8.4](plan.md#84-integration-set)).
 - **No test calls `parse` from another module.** The measured hazard, KT-92303, concerns `suspend inline` functions that
   return `Result`, and `parse` is neither; the failure foundations' cross-module guard is the one that runs on a Kotlin move
   ([plan §8.4](plan.md#84-integration-set)).
-- **The Dokka rendering** of the companions' code samples is checked by reading the generated page
-  ([plan §8.7](plan.md#87-what-to-run-r-1025)).
+- **No test checks the Dokka rendering** of the companions' code samples. The pages generated from the final tree hold
+  each sample as a Kotlin code block ([`final-implementation.md` §3.4](final-implementation.md#34-the-api-reference)); a
+  later Dokka that renders one otherwise fails no build ([plan §8.7](plan.md#87-what-to-run-r-1025)).
 
-**The plan's assumptions** ([plan §3](plan.md#3-assumptions)) stay open until the change is built; their outcome is recorded
-here then.
+**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them
+([`final-implementation.md` §3](final-implementation.md#3-measurements)):
+
+| Assumption | Outcome |
+|---|---|
+| A non-suspend, non-inline function that returns `Result<X>`, with `X` a value class declared beside it, compiles and runs correctly on the build's Kotlin (2.5 release candidate, then 2.5.0) | Held on 2.5.0-RC, the build's Kotlin: the six `parse` functions compile to `parse-IoAF18A`, and the tests that call them, in the gating, component, deterministic and nonfunctional sets, pass. The build has not moved to 2.5.0; the move runs them again ([§6](#6-follow-ups)) |
+| The hand-written scanner accepts and rejects exactly the language `[a-z][a-z0-9]*(_[a-z0-9]+)*` joined by `.` | Held for every row tested: the deterministic test `NameSyntaxDeterministicTest` passes the nine tables of plan §8.2 through the validator, and `NamesDeterministicTest` the parse and order tables through the six names |
+| `Long.toULong().toString()` prints what `Long.toUnsignedString` prints for every `Long` | Held for every value tested: the integration test compares each id's print with `getId()` of JDA's `ISnowflake`, which is `Long.toUnsignedString`, for `1`, a real snowflake, `Long.MAX_VALUE`, `Long.MIN_VALUE`, `-1` and `-2`, and the deterministic print table pins the literals |
+| The test source set sees `internal` declarations of the main source set of the same module | Held: the deterministic test of the grammar calls `NameSyntax`'s four functions and its constant directly |
+| detekt 2.0.0-alpha.6's default rules accept the shapes of plan §6 without a suppression | Held: no file of the change holds a `@Suppress`, and `detektMain` and `detektTest` pass. In test sources, `ObjectLiteralToLambda` reports the object literal plan §8.4 gives the integration test, which builds its `ISnowflake` as a lambda instead ([`final-implementation.md` §4.1](final-implementation.md#41-the-integration-test-builds-its-isnowflake-as-a-lambda)) |
+
+**The phase design's assumptions** ([architecture §3](../architecture.md#3-assumptions)): one bears on this unit, that
+KT-92303's trigger is limited to `suspend inline` functions that return `Result` and that the library publishes none. The
+change publishes none: `parse` returns a `Result` and is neither `suspend` nor `inline`. No test calls `parse` from another
+module (above), so the build does not exercise the trigger's limit.
 
 ---
 
@@ -209,6 +232,6 @@ Each with its owner:
   polls a kind for its `SubscriptionKind`; the module that owns a setting for its `SettingKey`, the reaction-roles plugin's
   (#11) among the first.
 - **A natural order of ids,** if a second use for one appears: an additive change, by the unit that needs it.
-- **A dated note on the phase design's [§7.3](../architecture.md#73-ids-and-names)** saying that an id's constructor refuses
-  `0`, and that an owner constant written with a getter fails at its read: this issue, when the change lands
-  ([§2.3](#23-documents-and-boards)).
+- **The Kotlin pin to 2.5.0** runs again the tests that call `parse`, which hold the plan's first assumption on the release
+  candidate only ([§5](#5-known-gaps)): the build skeleton's follow-up that moves the pin
+  ([its consequences, §6](../../3-phase-1-build-skeleton/consequences.md#6-follow-ups)).
