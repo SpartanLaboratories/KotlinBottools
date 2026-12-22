@@ -76,8 +76,8 @@
       "name": "Text parsing and codecs",
       "slot": 10,
       "top": "Text parsing and codecs",
-      "status": "planned",
-      "board": null
+      "status": "built",
+      "board": "docs/dashboards/text-codecs/index.html"
     },
     {
       "slug": "settings",
@@ -99,8 +99,8 @@
   "wip": {
     "step": "implementation",
     "since": "2026-12-07T00:33:53Z",
-    "updated": "2026-12-22T17:01:07Z",
-    "detail": "2 of 9 units landed; #66 complete, awaiting its landing; #67 up next.",
+    "updated": "2026-12-22T20:45:41Z",
+    "detail": "3 of 9 units landed; #67 complete, awaiting its landing; #68 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -114,7 +114,7 @@
       "landed"
     ],
     "current": [
-      "ids-and-names.built"
+      "text-codecs.built"
     ],
     "questions": [],
     "research": null,
@@ -549,7 +549,7 @@
         }
       ]
     },
-    "next": "text-codecs",
+    "next": "logging-events",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -953,6 +953,21 @@
       "date": "2026-12-22",
       "column": "built",
       "label": "#66 complete: the review approved"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "#66 landed"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "#67 started"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "#67 complete: the review approved"
     }
   ],
   "rows": [
@@ -2732,786 +2747,10 @@
         "issue": 66,
         "dates": {
           "created": "2026-12-06",
-          "landed": null
+          "landed": "2026-12-22"
         },
         "board": "66-ids-and-names/dashboard.html",
         "folder": "66-ids-and-names/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-22T17:01:07Z",
-          "updated": "2026-12-22T17:56:01Z",
-          "detail": "Document: 7 of 7 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "approved",
-              "date": "2026-12-22",
-              "at": "2026-12-22T17:01:07Z",
-              "findings": {
-                "test": 0,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 0
-              },
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/ca070e8d/tests/index.html"
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-66-ids-and-validated-names",
-          "event": {
-            "name": "document",
-            "at": "2026-12-22T17:56:01Z",
-            "note": "7 of 7 stages done"
-          },
-          "interview": [
-            {
-              "text": "Is 0 an id? Do the five ids accept every Long, or refuse 0?",
-              "options": [
-                "Every Long is an id",
-                "0 is not an id and the constructor throws (recommended)"
-              ],
-              "answer": "0 is not an id: each of the five constructors refuses it and throws.",
-              "asked": "2026-12-22T15:33:09Z",
-              "answered": "2026-12-22T16:12:01Z"
-            },
-            {
-              "text": "Are the five ids Comparable, and if so in which order?",
-              "options": [
-                "Not Comparable in this unit (recommended)",
-                "Comparable by signed Long",
-                "Comparable by unsigned value"
-              ],
-              "answer": "Not Comparable in this unit.",
-              "asked": "2026-12-22T15:33:09Z",
-              "answered": "2026-12-22T16:12:01Z"
-            }
-          ],
-          "stages": [
-            {
-              "id": "s1",
-              "name": "The grammar",
-              "state": "done",
-              "rows": [
-                "grammar",
-                "grammar-tests"
-              ],
-              "brief": "Adds the one validator every name is checked by, with its input-to-output tables.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "NameSyntax",
-                  "state": "done",
-                  "finished": "2026-12-22T16:47:54Z"
-                },
-                {
-                  "id": "b",
-                  "name": "Its deterministic tests",
-                  "state": "done",
-                  "finished": "2026-12-22T16:47:58Z"
-                }
-              ],
-              "started": "2026-12-22T16:46:22Z",
-              "finished": "2026-12-22T16:48:32Z",
-              "report": "NameSyntax, the internal validator of the names' grammar, is in bottools-core's id package with its phrase, its constructor check and its parse; its deterministic tables pass (12 tests) and bottools-core's check is green, the ABI dump unchanged."
-            },
-            {
-              "id": "s2",
-              "name": "The five ids",
-              "state": "done",
-              "rows": [
-                "ids",
-                "abi-dump-and-version"
-              ],
-              "brief": "Adds the five snowflake ids that refuse zero and print unsigned, with their tests and their entries in the ABI dump.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "The five value classes",
-                  "state": "done",
-                  "finished": "2026-12-22T16:49:05Z"
-                },
-                {
-                  "id": "b",
-                  "name": "The shared test table",
-                  "state": "done",
-                  "finished": "2026-12-22T16:49:23Z"
-                },
-                {
-                  "id": "c",
-                  "name": "Component and deterministic tests",
-                  "state": "done",
-                  "finished": "2026-12-22T16:49:55Z"
-                },
-                {
-                  "id": "d",
-                  "name": "The gating smoke case",
-                  "state": "done",
-                  "finished": "2026-12-22T16:50:09Z"
-                },
-                {
-                  "id": "e",
-                  "name": "The JDA integration test",
-                  "state": "done",
-                  "finished": "2026-12-22T16:50:27Z"
-                },
-                {
-                  "id": "f",
-                  "name": "The ABI dump",
-                  "state": "done",
-                  "finished": "2026-12-22T16:50:59Z"
-                }
-              ],
-              "started": "2026-12-22T16:48:32Z",
-              "finished": "2026-12-22T16:51:04Z",
-              "report": "GuildId, UserId, ChannelId, RoleId and MessageId are value classes over a Long that refuse 0 and print the unsigned decimal JDA's getId() prints; their component, deterministic, gating and JDA integration tests pass, the ABI dump gains the five final classes and nothing else, and bottools-core's check is green."
-            },
-            {
-              "id": "s3",
-              "name": "The six names",
-              "state": "done",
-              "rows": [
-                "names",
-                "parse",
-                "grammar-tests",
-                "abi-dump-and-version"
-              ],
-              "brief": "Adds the six validated names with a constructor for literals and a parse for data, with their tests and their entries in the ABI dump.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "The six value classes",
-                  "state": "done",
-                  "finished": "2026-12-22T16:51:42Z"
-                },
-                {
-                  "id": "b",
-                  "name": "The shared test tables",
-                  "state": "done",
-                  "finished": "2026-12-22T16:51:59Z"
-                },
-                {
-                  "id": "c",
-                  "name": "Component tests",
-                  "state": "done",
-                  "finished": "2026-12-22T16:53:18Z"
-                },
-                {
-                  "id": "d",
-                  "name": "Deterministic tests",
-                  "state": "done",
-                  "finished": "2026-12-22T16:53:39Z"
-                },
-                {
-                  "id": "e",
-                  "name": "The gating smoke case",
-                  "state": "done",
-                  "finished": "2026-12-22T16:53:56Z"
-                },
-                {
-                  "id": "f",
-                  "name": "The ABI dump",
-                  "state": "done",
-                  "finished": "2026-12-22T16:54:19Z"
-                }
-              ],
-              "started": "2026-12-22T16:51:04Z",
-              "finished": "2026-12-22T16:54:23Z",
-              "report": "SubscriptionKind, GameId, AccountKind, PluginId, JobId and SettingKey are comparable value classes over text in the one grammar, with a throwing constructor for literals and a parse on a public companion that returns a ValueFormatException failure; their component, deterministic and gating tests pass, the ABI dump gains the six classes and their companions and nothing for the internal validator, and bottools-core's check is green."
-            },
-            {
-              "id": "s4",
-              "name": "Robustness of the names",
-              "state": "done",
-              "rows": [
-                "grammar-tests"
-              ],
-              "brief": "Pins that an oversized or hostile text fails cleanly and that no failure carries the input.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "The nonfunctional tests",
-                  "state": "done",
-                  "finished": "2026-12-22T16:55:10Z"
-                }
-              ],
-              "started": "2026-12-22T16:54:23Z",
-              "finished": "2026-12-22T16:55:14Z",
-              "report": "The names' parse is pinned in the nonfunctional set: inputs of a million characters fail cleanly with a short message, no failure or exception shows any part of its input, eight threads get the single-thread results, and an oversized input costs within 20 times one just past the bound. All four cases pass."
-            },
-            {
-              "id": "s5",
-              "name": "Documents",
-              "state": "done",
-              "rows": [
-                "readme-changelog"
-              ],
-              "brief": "Brings the README, the CHANGELOG and CONTRIBUTING up to date.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "README",
-                  "state": "done",
-                  "finished": "2026-12-22T16:55:28Z"
-                },
-                {
-                  "id": "b",
-                  "name": "CHANGELOG",
-                  "state": "done",
-                  "finished": "2026-12-22T16:55:36Z"
-                },
-                {
-                  "id": "c",
-                  "name": "CONTRIBUTING",
-                  "state": "done",
-                  "finished": "2026-12-22T16:55:41Z"
-                }
-              ],
-              "started": "2026-12-22T16:55:14Z",
-              "finished": "2026-12-22T16:55:45Z",
-              "report": "The README names the five snowflake ids and the six validated names among what bottools-core holds, the CHANGELOG's Unreleased section adds them under Added, and CONTRIBUTING's module table lists them in bottools-core's contents."
-            },
-            {
-              "id": "s6",
-              "name": "Verification",
-              "state": "done",
-              "rows": [],
-              "brief": "Runs every check and test the change exercises.",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "Run the commands of section 8.7",
-                  "state": "done",
-                  "finished": "2026-12-22T16:57:15Z"
-                }
-              ],
-              "started": "2026-12-22T16:55:45Z",
-              "finished": "2026-12-22T16:57:21Z",
-              "report": "Every check of section 8.7 passes: bottools-core's check (detekt, apiCheck, Dokka, the published-artifact checks and every test set), a final apiDump that leaves the dump unchanged, each set's own task with its new classes (gating 2, component 5, deterministic 3, integration 1, nonfunctional 1), the umbrella's sources and javadoc jar checks with the docs aggregate, and the test compiles of bottools-data-sqlite and bottools-stats. Two deviations are recorded in final-implementation.md: the JDA integration test builds ISnowflake as a lambda, and the two shared test tables print their type name.",
-              "result": "passed"
-            }
-          ],
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Review the documentation",
-                "state": "done",
-                "started": "2026-12-22T17:01:07Z",
-                "finished": "2026-12-22T17:10:27Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile the documentation",
-                "state": "done",
-                "started": "2026-12-22T17:10:27Z",
-                "finished": "2026-12-22T17:21:03Z"
-              },
-              {
-                "id": "dokka-check",
-                "name": "Check Dokka",
-                "state": "done",
-                "started": "2026-12-22T17:21:03Z",
-                "finished": "2026-12-22T17:21:32Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile the plan",
-                "state": "done",
-                "started": "2026-12-22T17:21:32Z",
-                "finished": "2026-12-22T17:42:12Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-22T17:42:12Z",
-                "finished": "2026-12-22T17:42:53Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-22T17:42:53Z",
-                "finished": "2026-12-22T17:52:06Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-22T17:52:06Z",
-                "finished": "2026-12-22T17:56:01Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-22T15:20:20Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-22T15:20:20Z",
-                "ended": "2026-12-22T15:33:09Z",
-                "endedBy": "halted",
-                "to": "interview",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-22T15:20:20Z"
-                },
-                "detail": "Sized; the interview starts.",
-                "interview": [
-                  {
-                    "text": "Is 0 an id? Do the five ids accept every Long, or refuse 0?",
-                    "options": [
-                      "Every Long is an id",
-                      "0 is not an id and the constructor throws (recommended)"
-                    ],
-                    "answer": "0 is not an id: each of the five constructors refuses it and throws.",
-                    "asked": "2026-12-22T15:33:09Z",
-                    "answered": "2026-12-22T16:12:01Z"
-                  },
-                  {
-                    "text": "Are the five ids Comparable, and if so in which order?",
-                    "options": [
-                      "Not Comparable in this unit (recommended)",
-                      "Comparable by signed Long",
-                      "Comparable by unsigned value"
-                    ],
-                    "answer": "Not Comparable in this unit.",
-                    "asked": "2026-12-22T15:33:09Z",
-                    "answered": "2026-12-22T16:12:01Z"
-                  }
-                ],
-                "held": true
-              },
-              {
-                "since": "2026-12-22T16:12:01Z",
-                "ended": "2026-12-22T16:14:53Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-22T16:12:01Z"
-                },
-                "detail": "0 is not an id: the five constructors refuse it. The ids are not Comparable in this unit.",
-                "interview": [
-                  {
-                    "text": "Is 0 an id? Do the five ids accept every Long, or refuse 0?",
-                    "options": [
-                      "Every Long is an id",
-                      "0 is not an id and the constructor throws (recommended)"
-                    ],
-                    "answer": "0 is not an id: each of the five constructors refuses it and throws.",
-                    "asked": "2026-12-22T15:33:09Z",
-                    "answered": "2026-12-22T16:12:01Z"
-                  },
-                  {
-                    "text": "Are the five ids Comparable, and if so in which order?",
-                    "options": [
-                      "Not Comparable in this unit (recommended)",
-                      "Comparable by signed Long",
-                      "Comparable by unsigned value"
-                    ],
-                    "answer": "Not Comparable in this unit.",
-                    "asked": "2026-12-22T15:33:09Z",
-                    "answered": "2026-12-22T16:12:01Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-22T16:14:53Z",
-                "ended": "2026-12-22T16:45:23Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-22T16:43:45Z"
-                },
-                "detail": "The consequences record a larger core ABI dump with no new dependency and no version change, no existing code to adopt the types, the contracts the later units of the phase build on, the gaps the design leaves open and the follow-ups, among them the owner constants in their modules and a dated note on the phase design.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-22T16:14:53Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-22T16:14:53Z",
-                      "finished": "2026-12-22T16:17:51Z",
-                      "report": "The slice holds against the code as it stands, with the parse failure on main as the failure foundations built it and no existing caller to adopt the new types; an id is never zero, the ids take no natural order, and nothing needed research beyond the phase's own."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-22T16:17:51Z",
-                      "finished": "2026-12-22T16:30:05Z",
-                      "report": "The draft holds the five ids that refuse zero and print unsigned, the six names with their checking constructor and a parse that never throws, one internal validator that takes the length bound, tests in the gating, component, deterministic, integration and nonfunctional sets, and the README, changelog and contributing updates."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-22T16:30:05Z",
-                      "finished": "2026-12-22T16:38:22Z",
-                      "report": "The plan holds against the code on main and the landed failure foundations; the owner-prefix wording of the names' KDoc, the list of checks to run and the year a snowflake first sets the sign bit were corrected in place, and the plan is accepted.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-22T16:38:22Z",
-                      "finished": "2026-12-22T16:43:45Z",
-                      "report": "The consequences record a larger core ABI dump with no new dependency and no version change, no existing code to adopt the types, the contracts the later units of the phase build on, the gaps the design leaves open and the follow-ups, among them the owner constants in their modules and a dated note on the phase design."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-22T16:43:45Z",
-                      "finished": "2026-12-22T16:45:23Z",
-                      "report": "The plan is complete: five ids and six names in bottools-core, checked by one internal grammar, with nothing left to decide."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-22T16:45:23Z",
-                "ended": "2026-12-22T16:46:22Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-22T16:45:23Z"
-                },
-                "detail": "The plan is complete: five ids and six names in bottools-core, checked by one internal grammar, with nothing left to decide.",
-                "branch": "feat/issue-66-ids-and-validated-names"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-22T16:46:22Z",
-                "ended": "2026-12-22T16:57:47Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-22T16:57:21Z",
-                  "note": "s6 reported done; Quality Review next"
-                },
-                "detail": "Every check of section 8.7 passes: bottools-core's check (detekt, apiCheck, Dokka, the published-artifact checks and every test set), a final apiDump that leaves the dump unchanged, each set's own task with its new classes (gating 2, component 5, deterministic 3, integration 1, nonfunctional 1), the umbrella's sources and javadoc jar checks with the docs aggregate, and the test compiles of bottools-data-sqlite and bottools-stats. Two deviations are recorded in final-implementation.md: the JDA integration test builds ISnowflake as a lambda, and the two shared test tables print their type name.",
-                "stages": [
-                  {
-                    "id": "s1",
-                    "name": "The grammar",
-                    "state": "done",
-                    "rows": [
-                      "grammar",
-                      "grammar-tests"
-                    ],
-                    "brief": "Adds the one validator every name is checked by, with its input-to-output tables.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "NameSyntax",
-                        "state": "done",
-                        "finished": "2026-12-22T16:47:54Z"
-                      },
-                      {
-                        "id": "b",
-                        "name": "Its deterministic tests",
-                        "state": "done",
-                        "finished": "2026-12-22T16:47:58Z"
-                      }
-                    ],
-                    "started": "2026-12-22T16:46:22Z",
-                    "finished": "2026-12-22T16:48:32Z",
-                    "report": "NameSyntax, the internal validator of the names' grammar, is in bottools-core's id package with its phrase, its constructor check and its parse; its deterministic tables pass (12 tests) and bottools-core's check is green, the ABI dump unchanged."
-                  },
-                  {
-                    "id": "s2",
-                    "name": "The five ids",
-                    "state": "done",
-                    "rows": [
-                      "ids",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "Adds the five snowflake ids that refuse zero and print unsigned, with their tests and their entries in the ABI dump.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "The five value classes",
-                        "state": "done",
-                        "finished": "2026-12-22T16:49:05Z"
-                      },
-                      {
-                        "id": "b",
-                        "name": "The shared test table",
-                        "state": "done",
-                        "finished": "2026-12-22T16:49:23Z"
-                      },
-                      {
-                        "id": "c",
-                        "name": "Component and deterministic tests",
-                        "state": "done",
-                        "finished": "2026-12-22T16:49:55Z"
-                      },
-                      {
-                        "id": "d",
-                        "name": "The gating smoke case",
-                        "state": "done",
-                        "finished": "2026-12-22T16:50:09Z"
-                      },
-                      {
-                        "id": "e",
-                        "name": "The JDA integration test",
-                        "state": "done",
-                        "finished": "2026-12-22T16:50:27Z"
-                      },
-                      {
-                        "id": "f",
-                        "name": "The ABI dump",
-                        "state": "done",
-                        "finished": "2026-12-22T16:50:59Z"
-                      }
-                    ],
-                    "started": "2026-12-22T16:48:32Z",
-                    "finished": "2026-12-22T16:51:04Z",
-                    "report": "GuildId, UserId, ChannelId, RoleId and MessageId are value classes over a Long that refuse 0 and print the unsigned decimal JDA's getId() prints; their component, deterministic, gating and JDA integration tests pass, the ABI dump gains the five final classes and nothing else, and bottools-core's check is green."
-                  },
-                  {
-                    "id": "s3",
-                    "name": "The six names",
-                    "state": "done",
-                    "rows": [
-                      "names",
-                      "parse",
-                      "grammar-tests",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "Adds the six validated names with a constructor for literals and a parse for data, with their tests and their entries in the ABI dump.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "The six value classes",
-                        "state": "done",
-                        "finished": "2026-12-22T16:51:42Z"
-                      },
-                      {
-                        "id": "b",
-                        "name": "The shared test tables",
-                        "state": "done",
-                        "finished": "2026-12-22T16:51:59Z"
-                      },
-                      {
-                        "id": "c",
-                        "name": "Component tests",
-                        "state": "done",
-                        "finished": "2026-12-22T16:53:18Z"
-                      },
-                      {
-                        "id": "d",
-                        "name": "Deterministic tests",
-                        "state": "done",
-                        "finished": "2026-12-22T16:53:39Z"
-                      },
-                      {
-                        "id": "e",
-                        "name": "The gating smoke case",
-                        "state": "done",
-                        "finished": "2026-12-22T16:53:56Z"
-                      },
-                      {
-                        "id": "f",
-                        "name": "The ABI dump",
-                        "state": "done",
-                        "finished": "2026-12-22T16:54:19Z"
-                      }
-                    ],
-                    "started": "2026-12-22T16:51:04Z",
-                    "finished": "2026-12-22T16:54:23Z",
-                    "report": "SubscriptionKind, GameId, AccountKind, PluginId, JobId and SettingKey are comparable value classes over text in the one grammar, with a throwing constructor for literals and a parse on a public companion that returns a ValueFormatException failure; their component, deterministic and gating tests pass, the ABI dump gains the six classes and their companions and nothing for the internal validator, and bottools-core's check is green."
-                  },
-                  {
-                    "id": "s4",
-                    "name": "Robustness of the names",
-                    "state": "done",
-                    "rows": [
-                      "grammar-tests"
-                    ],
-                    "brief": "Pins that an oversized or hostile text fails cleanly and that no failure carries the input.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "The nonfunctional tests",
-                        "state": "done",
-                        "finished": "2026-12-22T16:55:10Z"
-                      }
-                    ],
-                    "started": "2026-12-22T16:54:23Z",
-                    "finished": "2026-12-22T16:55:14Z",
-                    "report": "The names' parse is pinned in the nonfunctional set: inputs of a million characters fail cleanly with a short message, no failure or exception shows any part of its input, eight threads get the single-thread results, and an oversized input costs within 20 times one just past the bound. All four cases pass."
-                  },
-                  {
-                    "id": "s5",
-                    "name": "Documents",
-                    "state": "done",
-                    "rows": [
-                      "readme-changelog"
-                    ],
-                    "brief": "Brings the README, the CHANGELOG and CONTRIBUTING up to date.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "README",
-                        "state": "done",
-                        "finished": "2026-12-22T16:55:28Z"
-                      },
-                      {
-                        "id": "b",
-                        "name": "CHANGELOG",
-                        "state": "done",
-                        "finished": "2026-12-22T16:55:36Z"
-                      },
-                      {
-                        "id": "c",
-                        "name": "CONTRIBUTING",
-                        "state": "done",
-                        "finished": "2026-12-22T16:55:41Z"
-                      }
-                    ],
-                    "started": "2026-12-22T16:55:14Z",
-                    "finished": "2026-12-22T16:55:45Z",
-                    "report": "The README names the five snowflake ids and the six validated names among what bottools-core holds, the CHANGELOG's Unreleased section adds them under Added, and CONTRIBUTING's module table lists them in bottools-core's contents."
-                  },
-                  {
-                    "id": "s6",
-                    "name": "Verification",
-                    "state": "done",
-                    "rows": [],
-                    "brief": "Runs every check and test the change exercises.",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Run the commands of section 8.7",
-                        "state": "done",
-                        "finished": "2026-12-22T16:57:15Z"
-                      }
-                    ],
-                    "started": "2026-12-22T16:55:45Z",
-                    "finished": "2026-12-22T16:57:21Z",
-                    "report": "Every check of section 8.7 passes: bottools-core's check (detekt, apiCheck, Dokka, the published-artifact checks and every test set), a final apiDump that leaves the dump unchanged, each set's own task with its new classes (gating 2, component 5, deterministic 3, integration 1, nonfunctional 1), the umbrella's sources and javadoc jar checks with the docs aggregate, and the test compiles of bottools-data-sqlite and bottools-stats. Two deviations are recorded in final-implementation.md: the JDA integration test builds ISnowflake as a lambda, and the two shared test tables print their type name.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-22T16:57:47Z",
-                "ended": "2026-12-22T17:01:07Z",
-                "endedBy": "qa-pass",
-                "to": "document",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-22T16:57:47Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "approved",
-                    "date": "2026-12-22",
-                    "at": "2026-12-22T17:01:07Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 0
-                    },
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/ca070e8d/tests/index.html"
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "ids": "The five ids",
-            "names": "The six stored names",
-            "grammar": "The one grammar for names",
-            "parse": "Two ways in: the constructor and `parse`",
-            "grammar-tests": "The grammar's tests",
-            "readme-changelog": "The README and the changelog",
-            "abi-dump-and-version": "The ABI dump and the version"
-          },
-          "recon": {
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-22",
-              "trail": [
-                {
-                  "date": "2026-12-22",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-06",
-                  "label": "Research verified, in #4's run",
-                  "ref": "../research/README.md",
-                  "note": "written on this board at sized from #4's research summary (identifiers and names), its findings on settings and names and on the binary surface, and architecture §2.1, with this unit's row in §13.1"
-                }
-              ]
-            },
-            "remediation": {
-              "reconstructed": true,
-              "ended": null,
-              "trail": [],
-              "milestones": []
-            }
-          }
-        },
         "tests": {
           "updated": "2026-12-22T17:01:07Z",
           "added": [
@@ -3840,14 +3079,40 @@
               "from": "2026-12-22T16:57:47Z",
               "to": "2026-12-22T17:01:07Z",
               "ms": 200000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-22T17:01:07Z",
+              "to": "2026-12-22T18:00:15Z",
+              "ms": 3548000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-22T18:00:15Z",
+              "to": "2026-12-22T18:01:05Z",
+              "ms": 50000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-22T18:01:05Z",
+              "to": "2026-12-22T18:13:30Z",
+              "ms": 745000
             }
           ],
-          "activeMs": 3715000,
+          "activeMs": 8058000,
           "untimed": 1,
           "rows": 10,
           "asBuilt": {
-            "as-planned": 7,
-            "pending": 3
+            "as-planned": 10
           },
           "qa": [
             {
@@ -3862,7 +3127,36 @@
             }
           ],
           "sized": "2026-12-22T15:20:20Z",
-          "merged": null
+          "merged": "2026-12-22T18:13:30Z"
+        },
+        "dump": {
+          "merge": "3a97b4a",
+          "dumps": 6,
+          "changed": true,
+          "lines": [
+            25,
+            227
+          ],
+          "classes": [
+            6,
+            23
+          ],
+          "members": [
+            7,
+            158
+          ],
+          "added": {
+            "classes": 17,
+            "members": 151
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 77,
+          "merge": "3a97b4a2a8de988f454c49c4bd7a98a143038309"
         }
       },
       "gap": {
@@ -3981,8 +3275,8 @@
         "link": "architecture.md#73-ids-and-names"
       },
       "asBuilt": {
-        "state": "complete",
-        "summary": "#66's run: the review approved; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #77 as 3a97b4a. `bottools-core` holds, at Stable Core, the five snowflake ids, whose constructors refuse `0` and which print unsigned, and the six validated names, each with a throwing constructor for literals and a `parse` for data. One internal validator checks the names' grammar, ready for `EventName` and `DataSetName`. The ABI dump gains eleven classes and six companions and loses nothing."
       }
     },
     {
@@ -4002,6 +3296,2660 @@
         "dates": {
           "created": "2026-12-06",
           "landed": null
+        },
+        "board": "67-text-codecs/dashboard.html",
+        "folder": "67-text-codecs/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-22T20:45:41Z",
+          "updated": "2026-12-22T21:56:02Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-22",
+              "at": "2026-12-22T20:29:18Z",
+              "findings": {
+                "test": 5,
+                "code": 2
+              },
+              "severity": {
+                "minor": 5,
+                "other": 2
+              },
+              "route": "remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/ca070e8d/tests/index.html",
+              "note": "The tests this review ran passed: 293 tests, none failed or skipped. Asked for: a parser sample in the documentation corrected, because it throws where the contract says a parser never does; one assertion on a JDA mention; and four gaps in the tests closed. The findings touch the parse-only interface, the id codecs, the list codec and the round-trip tests."
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-22",
+              "at": "2026-12-22T20:37:38Z",
+              "findings": {
+                "test": 6,
+                "code": 0
+              },
+              "severity": {
+                "minor": 5,
+                "other": 1
+              },
+              "route": "remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/949b5d33/tests/index.html",
+              "note": "The tests this review ran passed: 295 tests, none failed or skipped, and no code defect was found. Asked for: six gaps in the tests closed. They are the gating set's refusals for the duration, enumeration and list codecs; a wire name function that throws; mentions with an empty body; a list and an enumeration checked across the module boundary; literal rows for the shared failure helpers; and the cost the list codec's documentation claims, for one huge item. The findings touch the scalar codecs, the id codecs, the list codec, the round-trip tests and the cross-module check."
+            },
+            {
+              "pass": 3,
+              "verdict": "approved",
+              "date": "2026-12-22",
+              "at": "2026-12-22T20:45:41Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 0
+              },
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dda89436/tests/index.html"
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-67-text-codecs",
+          "event": {
+            "name": "document",
+            "at": "2026-12-22T21:56:02Z",
+            "note": "7 of 7 stages done"
+          },
+          "asked": [
+            {
+              "step": "plan",
+              "text": "What does encode do with a value its codec cannot hold?",
+              "options": [
+                "Throw IllegalArgumentException",
+                "Never check; the typed write checks before storing"
+              ],
+              "answer": null,
+              "asked": "2026-12-22T19:08:56Z",
+              "answered": "2026-12-22T19:16:44Z"
+            },
+            {
+              "step": "plan",
+              "text": "What are the TextCodecs factories called, and what shapes do they take?",
+              "options": [
+                "Properties where there is no argument, functions with required parameters otherwise",
+                "Every codec a function",
+                "As the first, with defaults now",
+                "Other names"
+              ],
+              "answer": null,
+              "asked": "2026-12-22T19:08:56Z",
+              "answered": "2026-12-22T19:16:44Z"
+            },
+            {
+              "step": "plan",
+              "text": "Is the list codec bounded, and can it hold the empty list?",
+              "options": [
+                "No bound; the empty list is a value",
+                "A required maximum count",
+                "A required range for the count",
+                "No bound and no empty list"
+              ],
+              "answer": null,
+              "asked": "2026-12-22T19:08:56Z",
+              "answered": "2026-12-22T19:16:44Z"
+            },
+            {
+              "step": "plan",
+              "text": "What does the text codec hold: is empty or blank text a value, and what does the maximum length count?",
+              "options": [
+                "Empty and blank are values",
+                "Empty and blank fail",
+                "A required length range",
+                "Count UTF-16 units",
+                "Count code points",
+                "Empty and blank fail, and count code points"
+              ],
+              "answer": null,
+              "asked": "2026-12-22T19:08:56Z",
+              "answered": "2026-12-22T19:16:44Z"
+            },
+            {
+              "step": "plan",
+              "text": "What does format, what a person sees, give for each supplied codec?",
+              "options": [
+                "The stored form everywhere",
+                "A readable form where the stored form is not what a person types",
+                "The readable form, with ids shown as mentions"
+              ],
+              "answer": null,
+              "asked": "2026-12-22T19:08:56Z",
+              "answered": "2026-12-22T19:16:44Z"
+            }
+          ],
+          "stages": [
+            {
+              "id": "s1",
+              "name": "The two interfaces",
+              "state": "done",
+              "rows": [
+                "text-parser",
+                "text-codec",
+                "abi-dump-and-version"
+              ],
+              "brief": "Adds the parse-only interface and the codec interface with their defaults and contract, and their entries in the ABI dump.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "TextParser",
+                  "state": "done",
+                  "finished": "2026-12-22T19:57:27Z"
+                },
+                {
+                  "id": "b",
+                  "name": "TextCodec",
+                  "state": "done",
+                  "finished": "2026-12-22T19:57:27Z"
+                },
+                {
+                  "id": "c",
+                  "name": "Their component tests",
+                  "state": "done",
+                  "finished": "2026-12-22T19:58:01Z"
+                },
+                {
+                  "id": "d",
+                  "name": "The ABI dump",
+                  "state": "done",
+                  "finished": "2026-12-22T19:58:32Z"
+                }
+              ],
+              "started": "2026-12-22T19:55:46Z",
+              "finished": "2026-12-22T19:58:32Z",
+              "report": "TextParser, a fun interface whose one member is parse, and TextCodec, with encode, decode and expects abstract and parse and format defaulting to decode of the trimmed input and to encode, are in bottools-core's text package, both marked Supported Extension. The ABI dump gains TextParser, TextCodec and TextCodec$DefaultImpls; bottools-core check passes."
+            },
+            {
+              "id": "s2",
+              "name": "The scalar codecs",
+              "state": "done",
+              "rows": [
+                "scalar-codecs",
+                "abi-dump-and-version"
+              ],
+              "brief": "Adds the shared helpers and the boolean, bounded text and whole-number codecs behind `TextCodecs`, with their tests.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "CodecSupport",
+                  "state": "done",
+                  "finished": "2026-12-22T19:59:24Z"
+                },
+                {
+                  "id": "b",
+                  "name": "BooleanCodec",
+                  "state": "done",
+                  "finished": "2026-12-22T19:59:24Z"
+                },
+                {
+                  "id": "c",
+                  "name": "BoundedTextCodec",
+                  "state": "done",
+                  "finished": "2026-12-22T19:59:24Z"
+                },
+                {
+                  "id": "d",
+                  "name": "WholeNumberCodec",
+                  "state": "done",
+                  "finished": "2026-12-22T19:59:24Z"
+                },
+                {
+                  "id": "e",
+                  "name": "The first members of TextCodecs",
+                  "state": "done",
+                  "finished": "2026-12-22T19:59:58Z"
+                },
+                {
+                  "id": "f",
+                  "name": "Component tests",
+                  "state": "done",
+                  "finished": "2026-12-22T20:00:59Z"
+                },
+                {
+                  "id": "g",
+                  "name": "Deterministic tables",
+                  "state": "done",
+                  "finished": "2026-12-22T20:01:51Z"
+                },
+                {
+                  "id": "h",
+                  "name": "The ABI dump",
+                  "state": "done",
+                  "finished": "2026-12-22T20:02:34Z"
+                }
+              ],
+              "started": "2026-12-22T19:58:32Z",
+              "finished": "2026-12-22T20:02:34Z",
+              "report": "The shared helpers (the one failure builder, the refusal message, the ASCII fold, the canonical unsigned read) and the boolean, bounded text and whole-number codecs are in place, and TextCodecs supplies boolean, text, int and long. The dump gains TextCodecs with those four members; bottools-core check passes."
+            },
+            {
+              "id": "s3",
+              "name": "The id codecs",
+              "state": "done",
+              "rows": [
+                "id-codecs",
+                "abi-dump-and-version"
+              ],
+              "brief": "Adds the five id codecs that read the unsigned decimal and the mention and refuse zero, with their tests and the JDA check.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "IdCodec and the five properties",
+                  "state": "done",
+                  "finished": "2026-12-22T20:03:18Z"
+                },
+                {
+                  "id": "b",
+                  "name": "The shared table",
+                  "state": "done",
+                  "finished": "2026-12-22T20:03:39Z"
+                },
+                {
+                  "id": "c",
+                  "name": "Component tests",
+                  "state": "done",
+                  "finished": "2026-12-22T20:04:03Z"
+                },
+                {
+                  "id": "d",
+                  "name": "Deterministic tables",
+                  "state": "done",
+                  "finished": "2026-12-22T20:04:56Z"
+                },
+                {
+                  "id": "e",
+                  "name": "The JDA integration test",
+                  "state": "done",
+                  "finished": "2026-12-22T20:04:56Z"
+                },
+                {
+                  "id": "f",
+                  "name": "The ABI dump",
+                  "state": "done",
+                  "finished": "2026-12-22T20:05:47Z"
+                }
+              ],
+              "started": "2026-12-22T20:02:34Z",
+              "finished": "2026-12-22T20:05:47Z",
+              "report": "The five id codecs store the unsigned decimal up to 18446744073709551615, refuse 0 before any id is built, and read the matching mention in parse: <@id> and <@!id> for a user, <@&id> for a role, <#id> for a channel, none for a guild or a message. The JDA check agrees with Message.MentionType and MiscUtil.parseSnowflake and names where the codecs are stricter. The dump gains the five getters; bottools-core check passes."
+            },
+            {
+              "id": "s4",
+              "name": "The duration codec",
+              "state": "done",
+              "rows": [
+                "duration-codec",
+                "abi-dump-and-version"
+              ],
+              "brief": "Adds the duration codec over a finite positive range, reading the ISO form strictly and every parseable form leniently.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "DurationCodec",
+                  "state": "done",
+                  "finished": "2026-12-22T20:06:23Z"
+                },
+                {
+                  "id": "b",
+                  "name": "Component tests",
+                  "state": "done",
+                  "finished": "2026-12-22T20:06:55Z"
+                },
+                {
+                  "id": "c",
+                  "name": "Deterministic tables",
+                  "state": "done",
+                  "finished": "2026-12-22T20:07:20Z"
+                },
+                {
+                  "id": "d",
+                  "name": "The ABI dump",
+                  "state": "done",
+                  "finished": "2026-12-22T20:07:39Z"
+                }
+              ],
+              "started": "2026-12-22T20:05:47Z",
+              "finished": "2026-12-22T20:07:39Z",
+              "report": "TextCodecs.duration stores exactly Duration.toIsoString(), reads every form Duration.parseOrNull reads in parse, shows Duration.toString() in format, and refuses at the factory an empty range, a lower bound not above zero and an infinite upper bound. The deterministic table pins the Kotlin 2.5.0 literals; the dump gains duration; bottools-core check passes."
+            },
+            {
+              "id": "s5",
+              "name": "The enumeration codecs",
+              "state": "done",
+              "rows": [
+                "scalar-codecs",
+                "abi-dump-and-version"
+              ],
+              "brief": "Adds the two enum codecs, by name and by wire name, checked when built.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "EnumCodec and its two factories",
+                  "state": "done",
+                  "finished": "2026-12-22T20:08:24Z"
+                },
+                {
+                  "id": "b",
+                  "name": "The sample enums",
+                  "state": "done",
+                  "finished": "2026-12-22T20:08:38Z"
+                },
+                {
+                  "id": "c",
+                  "name": "Component tests",
+                  "state": "done",
+                  "finished": "2026-12-22T20:09:31Z"
+                },
+                {
+                  "id": "d",
+                  "name": "Deterministic tables",
+                  "state": "done",
+                  "finished": "2026-12-22T20:09:31Z"
+                },
+                {
+                  "id": "e",
+                  "name": "The ABI dump",
+                  "state": "done",
+                  "finished": "2026-12-22T20:10:03Z"
+                }
+              ],
+              "started": "2026-12-22T20:07:39Z",
+              "finished": "2026-12-22T20:10:03Z",
+              "report": "The two enumeration factories store a constant's name or wire name exactly, read it in parse in any ASCII case and no Unicode fold, show the lowered name or the wire name, and check every spelling once when the codec is built: non-blank, unpadded and unique ignoring ASCII case. The dump gains both enumeration overloads; bottools-core check passes."
+            },
+            {
+              "id": "s6",
+              "name": "The list codec",
+              "state": "done",
+              "rows": [
+                "list-codec",
+                "abi-dump-and-version"
+              ],
+              "brief": "Adds the list codec with its escapes and its size range.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "ListCodec",
+                  "state": "done",
+                  "finished": "2026-12-22T20:11:19Z"
+                },
+                {
+                  "id": "b",
+                  "name": "The permissive element codec",
+                  "state": "done",
+                  "finished": "2026-12-22T20:11:29Z"
+                },
+                {
+                  "id": "c",
+                  "name": "Component tests",
+                  "state": "done",
+                  "finished": "2026-12-22T20:12:13Z"
+                },
+                {
+                  "id": "d",
+                  "name": "Deterministic tables",
+                  "state": "done",
+                  "finished": "2026-12-22T20:12:13Z"
+                },
+                {
+                  "id": "e",
+                  "name": "The ABI dump",
+                  "state": "done",
+                  "finished": "2026-12-22T20:13:16Z"
+                }
+              ],
+              "started": "2026-12-22T20:10:03Z",
+              "finished": "2026-12-22T20:13:16Z",
+              "report": "TextCodecs.list stores the items joined by commas with \\, and \\\\ escapes, reads them in one pass that stops at the first empty item, bad escape or item beyond the size range, trims items in parse only, returns immutable lists and carries the list's phrase on every failure. The dump gains list; bottools-core check passes."
+            },
+            {
+              "id": "s7",
+              "name": "The round trip",
+              "state": "done",
+              "rows": [
+                "round-trip-tests"
+              ],
+              "brief": "Pins stored, typed and shown forms of every supplied codec on one table, and the surface of the object.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "The codec table",
+                  "state": "done",
+                  "finished": "2026-12-22T20:14:56Z"
+                },
+                {
+                  "id": "b",
+                  "name": "The round-trip test",
+                  "state": "done",
+                  "finished": "2026-12-22T20:15:10Z"
+                },
+                {
+                  "id": "c",
+                  "name": "The failure test",
+                  "state": "done",
+                  "finished": "2026-12-22T20:15:25Z"
+                },
+                {
+                  "id": "d",
+                  "name": "The surface test",
+                  "state": "done",
+                  "finished": "2026-12-22T20:15:44Z"
+                },
+                {
+                  "id": "e",
+                  "name": "The phrase table",
+                  "state": "done",
+                  "finished": "2026-12-22T20:16:20Z"
+                },
+                {
+                  "id": "f",
+                  "name": "The gating smoke cases",
+                  "state": "done",
+                  "finished": "2026-12-22T20:16:20Z"
+                }
+              ],
+              "started": "2026-12-22T20:13:16Z",
+              "finished": "2026-12-22T20:16:34Z",
+              "report": "One table, CodecCase.ALL, lists every supplied codec with its chosen values, invalid texts and unheld values. Every value round-trips through the stored, typed and shown forms; every invalid text is a fresh, stackless ValueFormatException of the codec's phrase that holds no part of the sentinel; every unheld value is refused. The surface of TextCodecs is exactly its six properties and seven factories, and the phrases are pinned literally. bottools-core check passes."
+            },
+            {
+              "id": "s8",
+              "name": "Robustness",
+              "state": "done",
+              "rows": [
+                "round-trip-tests"
+              ],
+              "brief": "Pins that a hostile or oversized text fails cleanly and cheaply and that no failure carries the input.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "The nonfunctional tests",
+                  "state": "done",
+                  "finished": "2026-12-22T20:18:07Z"
+                }
+              ],
+              "started": "2026-12-22T20:16:34Z",
+              "finished": "2026-12-22T20:18:07Z",
+              "report": "Every supplied codec fails cleanly on inputs of a million characters, with messages under 400 characters; no failure or refusal shows any part of a sentinel input; eight threads get the single-thread results; and an oversized text or list costs within 20 times one just past the bound, the text failing on its length and the list stopping at the fourth item. bottools-core check passes."
+            },
+            {
+              "id": "s9",
+              "name": "The cross-module check",
+              "state": "done",
+              "rows": [
+                "cross-module-parser"
+              ],
+              "brief": "Adds the check that a lambda parser, a codec over a value class and a supplied id codec work across the module boundary.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "The linkage test",
+                  "state": "done",
+                  "finished": "2026-12-22T20:19:04Z"
+                }
+              ],
+              "started": "2026-12-22T20:18:07Z",
+              "finished": "2026-12-22T20:19:04Z",
+              "report": "From bottools-data-sqlite, a lambda TextParser, a TextCodec over a value class declared there and the supplied guild and role id codecs all return their values through the interfaces with no second wrapping, the interface's default parse and format run for the module's own codec, and a parsed Result chains with flatMap's suspending lambda, each on Dispatchers.Default and on runTest. bottools-data-sqlite check passes, its dump unchanged."
+            },
+            {
+              "id": "s10",
+              "name": "Documents",
+              "state": "done",
+              "rows": [
+                "readme-changelog"
+              ],
+              "brief": "Brings the README, the CHANGELOG and CONTRIBUTING up to date.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "README",
+                  "state": "done",
+                  "finished": "2026-12-22T20:19:32Z"
+                },
+                {
+                  "id": "b",
+                  "name": "CHANGELOG",
+                  "state": "done",
+                  "finished": "2026-12-22T20:19:42Z"
+                },
+                {
+                  "id": "c",
+                  "name": "CONTRIBUTING",
+                  "state": "done",
+                  "finished": "2026-12-22T20:19:50Z"
+                }
+              ],
+              "started": "2026-12-22T20:19:04Z",
+              "finished": "2026-12-22T20:19:50Z",
+              "report": "The README's account of what bottools-core holds today ends with the text parsing vocabulary; the CHANGELOG's Unreleased Added list gains the text vocabulary entry after the ids and names; and the bottools-core row of CONTRIBUTING's module table names the text parsing vocabulary."
+            },
+            {
+              "id": "s11",
+              "name": "Verification",
+              "state": "done",
+              "rows": [],
+              "brief": "Runs every check and test the change exercises.",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "Run the commands of section 8.7",
+                  "state": "done",
+                  "finished": "2026-12-22T20:21:40Z"
+                }
+              ],
+              "started": "2026-12-22T20:19:50Z",
+              "finished": "2026-12-22T20:21:40Z",
+              "report": "Every command of section 8.7 passed. The final apiDump leaves the dump as reviewed: the text package alone, TextParser, TextCodec with TextCodec$DefaultImpls, and TextCodecs with INSTANCE, six getters and seven factories, no internal class and no $default method. bottools-core check, every task rerun, passed with 255 tests in 53 classes, 0 failures; each set task holds its new classes (gating 1, component 12, deterministic 9, integration 1, nonfunctional 1). bottools-data-sqlite check passed with both linkage classes (29 and 8 tests) and its dump unchanged. The umbrella sources and javadoc jars, the docs aggregate, which holds the text package page, and the bottools-stats test compile all passed. The bottools-stats and build-logic tests were not run, as the plan says.",
+              "result": "passed"
+            }
+          ],
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-22T20:45:41Z",
+                "finished": "2026-12-22T21:01:11Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-22T21:01:11Z",
+                "finished": "2026-12-22T21:16:24Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-22T21:16:24Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-22T21:16:24Z",
+                "finished": "2026-12-22T21:41:45Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-22T21:41:45Z",
+                "finished": "2026-12-22T21:54:24Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T21:42:22Z",
+                "finished": "2026-12-22T21:52:52Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-22T21:52:52Z",
+                "finished": "2026-12-22T21:56:02Z"
+              }
+            ]
+          },
+          "open": [
+            {
+              "text": "A list failure named the position of the item that failed, which a failure phrase that never derives from the input does not allow.",
+              "raised": "plan-stage",
+              "ref": "plan.md#52-what-each-codec-reads-and-writes",
+              "shownOpen": "2026-12-22T19:48:08Z",
+              "resolved": "2026-12-22T19:53:41Z"
+            },
+            {
+              "text": "Whether strict reading of the stored form is part of the codec contract or a property of the supplied codecs only.",
+              "raised": "plan-stage",
+              "ref": "plan.md#1-requirements",
+              "shownOpen": "2026-12-22T19:48:08Z",
+              "resolved": "2026-12-22T19:53:41Z"
+            }
+          ],
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-22T18:41:21Z",
+                "endedBy": "sized",
+                "to": "plan"
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-22T18:41:21Z",
+                "ended": "2026-12-22T19:08:56Z",
+                "endedBy": "halted",
+                "to": "plan",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-22T18:41:21Z"
+                },
+                "detail": "Sized; the plan starts.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-22T18:41:21Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "current",
+                      "started": "2026-12-22T18:41:21Z"
+                    },
+                    {
+                      "id": "write",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "check",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "report",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "What does encode do with a value its codec cannot hold?",
+                    "options": [
+                      "Throw IllegalArgumentException",
+                      "Never check; the typed write checks before storing"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-22T19:08:56Z",
+                    "answered": "2026-12-22T19:16:44Z"
+                  },
+                  {
+                    "text": "What are the TextCodecs factories called, and what shapes do they take?",
+                    "options": [
+                      "Properties where there is no argument, functions with required parameters otherwise",
+                      "Every codec a function",
+                      "As the first, with defaults now",
+                      "Other names"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-22T19:08:56Z",
+                    "answered": "2026-12-22T19:16:44Z"
+                  },
+                  {
+                    "text": "Is the list codec bounded, and can it hold the empty list?",
+                    "options": [
+                      "No bound; the empty list is a value",
+                      "A required maximum count",
+                      "A required range for the count",
+                      "No bound and no empty list"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-22T19:08:56Z",
+                    "answered": "2026-12-22T19:16:44Z"
+                  },
+                  {
+                    "text": "What does the text codec hold: is empty or blank text a value, and what does the maximum length count?",
+                    "options": [
+                      "Empty and blank are values",
+                      "Empty and blank fail",
+                      "A required length range",
+                      "Count UTF-16 units",
+                      "Count code points",
+                      "Empty and blank fail, and count code points"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-22T19:08:56Z",
+                    "answered": "2026-12-22T19:16:44Z"
+                  },
+                  {
+                    "text": "What does format, what a person sees, give for each supplied codec?",
+                    "options": [
+                      "The stored form everywhere",
+                      "A readable form where the stored form is not what a person types",
+                      "The readable form, with ids shown as mentions"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-22T19:08:56Z",
+                    "answered": "2026-12-22T19:16:44Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T19:16:44Z",
+                "ended": "2026-12-22T19:54:49Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-22T19:53:41Z"
+                },
+                "detail": "The consequences record sets out the new text package, its reach into two modules, what the typed settings and configuration units take from it, and eight known gaps.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-22T18:41:21Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-22T18:41:21Z",
+                      "finished": "2026-12-22T19:19:55Z",
+                      "report": "The slice holds against the landed failure model and ids, and the factory names, the refusal of values a codec cannot hold, the list and text bounds and the display forms are settled."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-22T19:19:55Z",
+                      "finished": "2026-12-22T19:38:16Z",
+                      "report": "The draft plans the two interfaces, the thirteen members of the supplied codecs object, their tests in five sets and the cross-module check, in eleven stages."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-22T19:38:16Z",
+                      "finished": "2026-12-22T19:48:08Z",
+                      "report": "The check made every list failure carry the list's own phrase, made strict reading of the stored form part of the codec contract, and left no call open.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-22T19:48:08Z",
+                      "finished": "2026-12-22T19:53:41Z",
+                      "report": "The consequences record sets out the new text package, its reach into two modules, what the typed settings and configuration units take from it, and eight known gaps."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-22T19:53:41Z",
+                      "finished": "2026-12-22T19:54:49Z",
+                      "report": "The plan and its consequences are written and checked: the two interfaces, the thirteen supplied codecs and their tests, built in eleven stages."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-22T19:54:49Z",
+                "ended": "2026-12-22T19:55:46Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-22T19:54:49Z"
+                },
+                "detail": "The plan and its consequences are written and checked: the two interfaces, the thirteen supplied codecs and their tests, built in eleven stages.",
+                "branch": "feat/issue-67-text-codecs"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-22T19:55:46Z",
+                "ended": "2026-12-22T20:22:28Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T20:21:40Z",
+                  "note": "s11 reported done; Quality Review next"
+                },
+                "detail": "Every command of section 8.7 passed. The final apiDump leaves the dump as reviewed: the text package alone, TextParser, TextCodec with TextCodec$DefaultImpls, and TextCodecs with INSTANCE, six getters and seven factories, no internal class and no $default method. bottools-core check, every task rerun, passed with 255 tests in 53 classes, 0 failures; each set task holds its new classes (gating 1, component 12, deterministic 9, integration 1, nonfunctional 1). bottools-data-sqlite check passed with both linkage classes (29 and 8 tests) and its dump unchanged. The umbrella sources and javadoc jars, the docs aggregate, which holds the text package page, and the bottools-stats test compile all passed. The bottools-stats and build-logic tests were not run, as the plan says.",
+                "stages": [
+                  {
+                    "id": "s1",
+                    "name": "The two interfaces",
+                    "state": "done",
+                    "rows": [
+                      "text-parser",
+                      "text-codec",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "Adds the parse-only interface and the codec interface with their defaults and contract, and their entries in the ABI dump.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "TextParser",
+                        "state": "done",
+                        "finished": "2026-12-22T19:57:27Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "TextCodec",
+                        "state": "done",
+                        "finished": "2026-12-22T19:57:27Z"
+                      },
+                      {
+                        "id": "c",
+                        "name": "Their component tests",
+                        "state": "done",
+                        "finished": "2026-12-22T19:58:01Z"
+                      },
+                      {
+                        "id": "d",
+                        "name": "The ABI dump",
+                        "state": "done",
+                        "finished": "2026-12-22T19:58:32Z"
+                      }
+                    ],
+                    "started": "2026-12-22T19:55:46Z",
+                    "finished": "2026-12-22T19:58:32Z",
+                    "report": "TextParser, a fun interface whose one member is parse, and TextCodec, with encode, decode and expects abstract and parse and format defaulting to decode of the trimmed input and to encode, are in bottools-core's text package, both marked Supported Extension. The ABI dump gains TextParser, TextCodec and TextCodec$DefaultImpls; bottools-core check passes."
+                  },
+                  {
+                    "id": "s2",
+                    "name": "The scalar codecs",
+                    "state": "done",
+                    "rows": [
+                      "scalar-codecs",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "Adds the shared helpers and the boolean, bounded text and whole-number codecs behind `TextCodecs`, with their tests.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "CodecSupport",
+                        "state": "done",
+                        "finished": "2026-12-22T19:59:24Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "BooleanCodec",
+                        "state": "done",
+                        "finished": "2026-12-22T19:59:24Z"
+                      },
+                      {
+                        "id": "c",
+                        "name": "BoundedTextCodec",
+                        "state": "done",
+                        "finished": "2026-12-22T19:59:24Z"
+                      },
+                      {
+                        "id": "d",
+                        "name": "WholeNumberCodec",
+                        "state": "done",
+                        "finished": "2026-12-22T19:59:24Z"
+                      },
+                      {
+                        "id": "e",
+                        "name": "The first members of TextCodecs",
+                        "state": "done",
+                        "finished": "2026-12-22T19:59:58Z"
+                      },
+                      {
+                        "id": "f",
+                        "name": "Component tests",
+                        "state": "done",
+                        "finished": "2026-12-22T20:00:59Z"
+                      },
+                      {
+                        "id": "g",
+                        "name": "Deterministic tables",
+                        "state": "done",
+                        "finished": "2026-12-22T20:01:51Z"
+                      },
+                      {
+                        "id": "h",
+                        "name": "The ABI dump",
+                        "state": "done",
+                        "finished": "2026-12-22T20:02:34Z"
+                      }
+                    ],
+                    "started": "2026-12-22T19:58:32Z",
+                    "finished": "2026-12-22T20:02:34Z",
+                    "report": "The shared helpers (the one failure builder, the refusal message, the ASCII fold, the canonical unsigned read) and the boolean, bounded text and whole-number codecs are in place, and TextCodecs supplies boolean, text, int and long. The dump gains TextCodecs with those four members; bottools-core check passes."
+                  },
+                  {
+                    "id": "s3",
+                    "name": "The id codecs",
+                    "state": "done",
+                    "rows": [
+                      "id-codecs",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "Adds the five id codecs that read the unsigned decimal and the mention and refuse zero, with their tests and the JDA check.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "IdCodec and the five properties",
+                        "state": "done",
+                        "finished": "2026-12-22T20:03:18Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "The shared table",
+                        "state": "done",
+                        "finished": "2026-12-22T20:03:39Z"
+                      },
+                      {
+                        "id": "c",
+                        "name": "Component tests",
+                        "state": "done",
+                        "finished": "2026-12-22T20:04:03Z"
+                      },
+                      {
+                        "id": "d",
+                        "name": "Deterministic tables",
+                        "state": "done",
+                        "finished": "2026-12-22T20:04:56Z"
+                      },
+                      {
+                        "id": "e",
+                        "name": "The JDA integration test",
+                        "state": "done",
+                        "finished": "2026-12-22T20:04:56Z"
+                      },
+                      {
+                        "id": "f",
+                        "name": "The ABI dump",
+                        "state": "done",
+                        "finished": "2026-12-22T20:05:47Z"
+                      }
+                    ],
+                    "started": "2026-12-22T20:02:34Z",
+                    "finished": "2026-12-22T20:05:47Z",
+                    "report": "The five id codecs store the unsigned decimal up to 18446744073709551615, refuse 0 before any id is built, and read the matching mention in parse: <@id> and <@!id> for a user, <@&id> for a role, <#id> for a channel, none for a guild or a message. The JDA check agrees with Message.MentionType and MiscUtil.parseSnowflake and names where the codecs are stricter. The dump gains the five getters; bottools-core check passes."
+                  },
+                  {
+                    "id": "s4",
+                    "name": "The duration codec",
+                    "state": "done",
+                    "rows": [
+                      "duration-codec",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "Adds the duration codec over a finite positive range, reading the ISO form strictly and every parseable form leniently.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "DurationCodec",
+                        "state": "done",
+                        "finished": "2026-12-22T20:06:23Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "Component tests",
+                        "state": "done",
+                        "finished": "2026-12-22T20:06:55Z"
+                      },
+                      {
+                        "id": "c",
+                        "name": "Deterministic tables",
+                        "state": "done",
+                        "finished": "2026-12-22T20:07:20Z"
+                      },
+                      {
+                        "id": "d",
+                        "name": "The ABI dump",
+                        "state": "done",
+                        "finished": "2026-12-22T20:07:39Z"
+                      }
+                    ],
+                    "started": "2026-12-22T20:05:47Z",
+                    "finished": "2026-12-22T20:07:39Z",
+                    "report": "TextCodecs.duration stores exactly Duration.toIsoString(), reads every form Duration.parseOrNull reads in parse, shows Duration.toString() in format, and refuses at the factory an empty range, a lower bound not above zero and an infinite upper bound. The deterministic table pins the Kotlin 2.5.0 literals; the dump gains duration; bottools-core check passes."
+                  },
+                  {
+                    "id": "s5",
+                    "name": "The enumeration codecs",
+                    "state": "done",
+                    "rows": [
+                      "scalar-codecs",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "Adds the two enum codecs, by name and by wire name, checked when built.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "EnumCodec and its two factories",
+                        "state": "done",
+                        "finished": "2026-12-22T20:08:24Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "The sample enums",
+                        "state": "done",
+                        "finished": "2026-12-22T20:08:38Z"
+                      },
+                      {
+                        "id": "c",
+                        "name": "Component tests",
+                        "state": "done",
+                        "finished": "2026-12-22T20:09:31Z"
+                      },
+                      {
+                        "id": "d",
+                        "name": "Deterministic tables",
+                        "state": "done",
+                        "finished": "2026-12-22T20:09:31Z"
+                      },
+                      {
+                        "id": "e",
+                        "name": "The ABI dump",
+                        "state": "done",
+                        "finished": "2026-12-22T20:10:03Z"
+                      }
+                    ],
+                    "started": "2026-12-22T20:07:39Z",
+                    "finished": "2026-12-22T20:10:03Z",
+                    "report": "The two enumeration factories store a constant's name or wire name exactly, read it in parse in any ASCII case and no Unicode fold, show the lowered name or the wire name, and check every spelling once when the codec is built: non-blank, unpadded and unique ignoring ASCII case. The dump gains both enumeration overloads; bottools-core check passes."
+                  },
+                  {
+                    "id": "s6",
+                    "name": "The list codec",
+                    "state": "done",
+                    "rows": [
+                      "list-codec",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "Adds the list codec with its escapes and its size range.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "ListCodec",
+                        "state": "done",
+                        "finished": "2026-12-22T20:11:19Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "The permissive element codec",
+                        "state": "done",
+                        "finished": "2026-12-22T20:11:29Z"
+                      },
+                      {
+                        "id": "c",
+                        "name": "Component tests",
+                        "state": "done",
+                        "finished": "2026-12-22T20:12:13Z"
+                      },
+                      {
+                        "id": "d",
+                        "name": "Deterministic tables",
+                        "state": "done",
+                        "finished": "2026-12-22T20:12:13Z"
+                      },
+                      {
+                        "id": "e",
+                        "name": "The ABI dump",
+                        "state": "done",
+                        "finished": "2026-12-22T20:13:16Z"
+                      }
+                    ],
+                    "started": "2026-12-22T20:10:03Z",
+                    "finished": "2026-12-22T20:13:16Z",
+                    "report": "TextCodecs.list stores the items joined by commas with \\, and \\\\ escapes, reads them in one pass that stops at the first empty item, bad escape or item beyond the size range, trims items in parse only, returns immutable lists and carries the list's phrase on every failure. The dump gains list; bottools-core check passes."
+                  },
+                  {
+                    "id": "s7",
+                    "name": "The round trip",
+                    "state": "done",
+                    "rows": [
+                      "round-trip-tests"
+                    ],
+                    "brief": "Pins stored, typed and shown forms of every supplied codec on one table, and the surface of the object.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "The codec table",
+                        "state": "done",
+                        "finished": "2026-12-22T20:14:56Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "The round-trip test",
+                        "state": "done",
+                        "finished": "2026-12-22T20:15:10Z"
+                      },
+                      {
+                        "id": "c",
+                        "name": "The failure test",
+                        "state": "done",
+                        "finished": "2026-12-22T20:15:25Z"
+                      },
+                      {
+                        "id": "d",
+                        "name": "The surface test",
+                        "state": "done",
+                        "finished": "2026-12-22T20:15:44Z"
+                      },
+                      {
+                        "id": "e",
+                        "name": "The phrase table",
+                        "state": "done",
+                        "finished": "2026-12-22T20:16:20Z"
+                      },
+                      {
+                        "id": "f",
+                        "name": "The gating smoke cases",
+                        "state": "done",
+                        "finished": "2026-12-22T20:16:20Z"
+                      }
+                    ],
+                    "started": "2026-12-22T20:13:16Z",
+                    "finished": "2026-12-22T20:16:34Z",
+                    "report": "One table, CodecCase.ALL, lists every supplied codec with its chosen values, invalid texts and unheld values. Every value round-trips through the stored, typed and shown forms; every invalid text is a fresh, stackless ValueFormatException of the codec's phrase that holds no part of the sentinel; every unheld value is refused. The surface of TextCodecs is exactly its six properties and seven factories, and the phrases are pinned literally. bottools-core check passes."
+                  },
+                  {
+                    "id": "s8",
+                    "name": "Robustness",
+                    "state": "done",
+                    "rows": [
+                      "round-trip-tests"
+                    ],
+                    "brief": "Pins that a hostile or oversized text fails cleanly and cheaply and that no failure carries the input.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "The nonfunctional tests",
+                        "state": "done",
+                        "finished": "2026-12-22T20:18:07Z"
+                      }
+                    ],
+                    "started": "2026-12-22T20:16:34Z",
+                    "finished": "2026-12-22T20:18:07Z",
+                    "report": "Every supplied codec fails cleanly on inputs of a million characters, with messages under 400 characters; no failure or refusal shows any part of a sentinel input; eight threads get the single-thread results; and an oversized text or list costs within 20 times one just past the bound, the text failing on its length and the list stopping at the fourth item. bottools-core check passes."
+                  },
+                  {
+                    "id": "s9",
+                    "name": "The cross-module check",
+                    "state": "done",
+                    "rows": [
+                      "cross-module-parser"
+                    ],
+                    "brief": "Adds the check that a lambda parser, a codec over a value class and a supplied id codec work across the module boundary.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "The linkage test",
+                        "state": "done",
+                        "finished": "2026-12-22T20:19:04Z"
+                      }
+                    ],
+                    "started": "2026-12-22T20:18:07Z",
+                    "finished": "2026-12-22T20:19:04Z",
+                    "report": "From bottools-data-sqlite, a lambda TextParser, a TextCodec over a value class declared there and the supplied guild and role id codecs all return their values through the interfaces with no second wrapping, the interface's default parse and format run for the module's own codec, and a parsed Result chains with flatMap's suspending lambda, each on Dispatchers.Default and on runTest. bottools-data-sqlite check passes, its dump unchanged."
+                  },
+                  {
+                    "id": "s10",
+                    "name": "Documents",
+                    "state": "done",
+                    "rows": [
+                      "readme-changelog"
+                    ],
+                    "brief": "Brings the README, the CHANGELOG and CONTRIBUTING up to date.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "README",
+                        "state": "done",
+                        "finished": "2026-12-22T20:19:32Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "CHANGELOG",
+                        "state": "done",
+                        "finished": "2026-12-22T20:19:42Z"
+                      },
+                      {
+                        "id": "c",
+                        "name": "CONTRIBUTING",
+                        "state": "done",
+                        "finished": "2026-12-22T20:19:50Z"
+                      }
+                    ],
+                    "started": "2026-12-22T20:19:04Z",
+                    "finished": "2026-12-22T20:19:50Z",
+                    "report": "The README's account of what bottools-core holds today ends with the text parsing vocabulary; the CHANGELOG's Unreleased Added list gains the text vocabulary entry after the ids and names; and the bottools-core row of CONTRIBUTING's module table names the text parsing vocabulary."
+                  },
+                  {
+                    "id": "s11",
+                    "name": "Verification",
+                    "state": "done",
+                    "rows": [],
+                    "brief": "Runs every check and test the change exercises.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "Run the commands of section 8.7",
+                        "state": "done",
+                        "finished": "2026-12-22T20:21:40Z"
+                      }
+                    ],
+                    "started": "2026-12-22T20:19:50Z",
+                    "finished": "2026-12-22T20:21:40Z",
+                    "report": "Every command of section 8.7 passed. The final apiDump leaves the dump as reviewed: the text package alone, TextParser, TextCodec with TextCodec$DefaultImpls, and TextCodecs with INSTANCE, six getters and seven factories, no internal class and no $default method. bottools-core check, every task rerun, passed with 255 tests in 53 classes, 0 failures; each set task holds its new classes (gating 1, component 12, deterministic 9, integration 1, nonfunctional 1). bottools-data-sqlite check passed with both linkage classes (29 and 8 tests) and its dump unchanged. The umbrella sources and javadoc jars, the docs aggregate, which holds the text package page, and the bottools-stats test compile all passed. The bottools-stats and build-logic tests were not run, as the plan says.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-22T20:22:28Z",
+                "ended": "2026-12-22T20:29:18Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-22T20:22:28Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T20:29:18Z",
+                    "findings": {
+                      "test": 5,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 5,
+                      "other": 2
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/ca070e8d/tests/index.html",
+                    "note": "The tests this review ran passed: 293 tests, none failed or skipped. Asked for: a parser sample in the documentation corrected, because it throws where the contract says a parser never does; one assertion on a JDA mention; and four gaps in the tests closed. The findings touch the parse-only interface, the id codecs, the list codec and the round-trip tests."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T20:32:10Z",
+                "ended": "2026-12-22T20:37:38Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-22T20:32:10Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T20:37:38Z",
+                    "findings": {
+                      "test": 6,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 5,
+                      "other": 1
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/949b5d33/tests/index.html",
+                    "note": "The tests this review ran passed: 295 tests, none failed or skipped, and no code defect was found. Asked for: six gaps in the tests closed. They are the gating set's refusals for the duration, enumeration and list codecs; a wire name function that throws; mentions with an empty body; a list and an enumeration checked across the module boundary; literal rows for the shared failure helpers; and the cost the list codec's documentation claims, for one huge item. The findings touch the scalar codecs, the id codecs, the list codec, the round-trip tests and the cross-module check."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T20:41:02Z",
+                "ended": "2026-12-22T20:45:41Z",
+                "endedBy": "qa-pass",
+                "to": "document",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-22T20:41:02Z",
+                  "note": "Quality Review 3: running"
+                },
+                "detail": "Quality Review 3 running.",
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "approved",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T20:45:41Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 0
+                    },
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dda89436/tests/index.html"
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-22T20:29:18Z",
+                "ended": "2026-12-22T20:32:10Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T20:32:10Z",
+                  "note": "1 of 2 stages done; the next current"
+                },
+                "detail": "The parser sample now returns a failure, and the JDA, list, hostile-input, threading and gating tests are tightened. Both modules' checks pass.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 1's findings",
+                      "state": "done",
+                      "finished": "2026-12-22T20:32:10Z",
+                      "report": "The parser sample now returns a failure, and the JDA, list, hostile-input, threading and gating tests are tightened. Both modules' checks pass."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 2",
+                      "state": "current",
+                      "started": "2026-12-22T20:32:10Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T20:29:18Z",
+                    "findings": {
+                      "test": 5,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 5,
+                      "other": 2
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/ca070e8d/tests/index.html",
+                    "note": "The tests this review ran passed: 293 tests, none failed or skipped. Asked for: a parser sample in the documentation corrected, because it throws where the contract says a parser never does; one assertion on a JDA mention; and four gaps in the tests closed. The findings touch the parse-only interface, the id codecs, the list codec and the round-trip tests."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T20:37:38Z",
+                "ended": "2026-12-22T20:41:02Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T20:41:02Z",
+                  "note": "1 of 2 stages done; the next current"
+                },
+                "detail": "Tests now cover the other codecs' refusals in the gating set, a throwing wire name function, empty-bodied mentions, a list and enumerations across the module boundary and the failure helpers. The list codec's documentation now bounds the items read, not the cost. Both modules' checks pass.",
+                "remediation": {
+                  "pass": 2,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 2's findings",
+                      "state": "done",
+                      "finished": "2026-12-22T20:41:02Z",
+                      "report": "Tests now cover the other codecs' refusals in the gating set, a throwing wire name function, empty-bodied mentions, a list and enumerations across the module boundary and the failure helpers. The list codec's documentation now bounds the items read, not the cost. Both modules' checks pass."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 3",
+                      "state": "current",
+                      "started": "2026-12-22T20:41:02Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T20:37:38Z",
+                    "findings": {
+                      "test": 6,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 5,
+                      "other": 1
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/949b5d33/tests/index.html",
+                    "note": "The tests this review ran passed: 295 tests, none failed or skipped, and no code defect was found. Asked for: six gaps in the tests closed. They are the gating set's refusals for the duration, enumeration and list codecs; a wire name function that throws; mentions with an empty body; a list and an enumeration checked across the module boundary; literal rows for the shared failure helpers; and the cost the list codec's documentation claims, for one huge item. The findings touch the scalar codecs, the id codecs, the list codec, the round-trip tests and the cross-module check."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "text-parser": "`TextParser`, the parse-only seam",
+            "text-codec": "`TextCodec`, the stored form and the typed form",
+            "scalar-codecs": "The text, number, boolean and enum codecs",
+            "id-codecs": "The id codecs",
+            "duration-codec": "The duration codec",
+            "list-codec": "The list codec",
+            "round-trip-tests": "The round-trip tests",
+            "cross-module-parser": "A lambda parser across modules",
+            "readme-changelog": "The README and the changelog",
+            "abi-dump-and-version": "The ABI dump and the version"
+          },
+          "recon": {
+            "interview": {
+              "reconstructed": true,
+              "ended": null,
+              "trail": [],
+              "milestones": []
+            },
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-22",
+              "trail": [
+                {
+                  "date": "2026-12-22",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-06",
+                  "label": "Research verified, in #4's run",
+                  "ref": "../research/README.md",
+                  "note": "written on this board at sized from #4's research summary (settings, codecs and one parsing vocabulary; time), its findings on settings and names, on the configuration reader and on the toolchain, and architecture §2.1, with this unit's row in §13.1"
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "updated": "2026-12-22T20:45:41Z",
+          "added": [
+            {
+              "class": "TextParserTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextParserTest.kt",
+              "tests": 5,
+              "stage": "s1",
+              "rows": [
+                "text-parser"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecTest.kt",
+              "tests": 8,
+              "stage": "s1",
+              "rows": [
+                "text-codec"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsBooleanTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsBooleanTest.kt",
+              "tests": 6,
+              "stage": "s2",
+              "rows": [
+                "scalar-codecs"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsTextTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsTextTest.kt",
+              "tests": 6,
+              "stage": "s2",
+              "rows": [
+                "scalar-codecs"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsWholeNumberTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsWholeNumberTest.kt",
+              "tests": 5,
+              "stage": "s2",
+              "rows": [
+                "scalar-codecs"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "CodecSupportDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/CodecSupportDeterministicTest.kt",
+              "tests": 5,
+              "stage": "s2",
+              "rows": [
+                "scalar-codecs"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsBooleanDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsBooleanDeterministicTest.kt",
+              "tests": 3,
+              "stage": "s2",
+              "rows": [
+                "scalar-codecs"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsTextDeterministicTest.kt",
+              "tests": 3,
+              "stage": "s2",
+              "rows": [
+                "scalar-codecs"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsWholeNumberDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsWholeNumberDeterministicTest.kt",
+              "tests": 4,
+              "stage": "s2",
+              "rows": [
+                "scalar-codecs"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsIdsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsIdsTest.kt",
+              "tests": 8,
+              "stage": "s3",
+              "rows": [
+                "id-codecs"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsIdsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsIdsDeterministicTest.kt",
+              "tests": 6,
+              "stage": "s3",
+              "rows": [
+                "id-codecs"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsJdaIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/text/TextCodecsJdaIntegrationTest.kt",
+              "tests": 6,
+              "stage": "s3",
+              "rows": [
+                "id-codecs"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsDurationTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsDurationTest.kt",
+              "tests": 6,
+              "stage": "s4",
+              "rows": [
+                "duration-codec"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsDurationDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsDurationDeterministicTest.kt",
+              "tests": 4,
+              "stage": "s4",
+              "rows": [
+                "duration-codec"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsEnumerationTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsEnumerationTest.kt",
+              "tests": 11,
+              "stage": "s5",
+              "rows": [
+                "scalar-codecs"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsEnumerationDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsEnumerationDeterministicTest.kt",
+              "tests": 3,
+              "stage": "s5",
+              "rows": [
+                "scalar-codecs"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsListTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsListTest.kt",
+              "tests": 10,
+              "stage": "s6",
+              "rows": [
+                "list-codec"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsListDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsListDeterministicTest.kt",
+              "tests": 6,
+              "stage": "s6",
+              "rows": [
+                "list-codec"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsRoundTripTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsRoundTripTest.kt",
+              "tests": 1,
+              "stage": "s7",
+              "rows": [
+                "round-trip-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsFailureTest.kt",
+              "tests": 2,
+              "stage": "s7",
+              "rows": [
+                "round-trip-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsSurfaceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsSurfaceTest.kt",
+              "tests": 4,
+              "stage": "s7",
+              "rows": [
+                "round-trip-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsPhrasesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsPhrasesDeterministicTest.kt",
+              "tests": 1,
+              "stage": "s7",
+              "rows": [
+                "round-trip-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/text/TextCodecsGatingTest.kt",
+              "tests": 6,
+              "stage": "s7",
+              "rows": [
+                "round-trip-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextCodecsNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/text/TextCodecsNonFunctionalTest.kt",
+              "tests": 4,
+              "stage": "s8",
+              "rows": [
+                "round-trip-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            },
+            {
+              "class": "TextParserLinkageTest",
+              "module": "bottools-data-sqlite",
+              "testSet": "integration",
+              "path": "bottools-data-sqlite/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/TextParserLinkageTest.kt",
+              "tests": 10,
+              "stage": "s9",
+              "rows": [
+                "cross-module-parser"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              }
+            }
+          ],
+          "amended": [],
+          "relevant": [
+            {
+              "class": "ExperimentalForInheritanceBotToolsApiGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/annotation/ExperimentalForInheritanceBotToolsApiGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "ExperimentalBotToolsApiTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalBotToolsApiTest.kt",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "ExperimentalForInheritanceBotToolsApiTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalForInheritanceBotToolsApiTest.kt",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "SupportedExtensionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/SupportedExtensionTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "BotToolsExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/BotToolsExceptionTest.kt",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "ValueFormatExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/ValueFormatExceptionTest.kt",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "IdsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/IdsTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "NameComparisonTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameComparisonTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "NameConstantTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameConstantTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "NameConstructorTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameConstructorTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "NameParseTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameParseTest.kt",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "FlatMapTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FlatMapTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "FoldFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FoldFailureTest.kt",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "RecoverFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/RecoverFailureTest.kt",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "SuspendCatchingTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/SuspendCatchingTest.kt",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "ValueFormatExceptionDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/failure/ValueFormatExceptionDeterministicTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "IdsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/IdsDeterministicTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "NamesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/NamesDeterministicTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "NameSyntaxDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/NameSyntaxDeterministicTest.kt",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "ResultsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/result/ResultsDeterministicTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "BotToolsExceptionGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/BotToolsExceptionGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "ValueFormatExceptionGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/ValueFormatExceptionGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "IdsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/id/IdsGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "NamesGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/id/NamesGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "ResultsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/result/ResultsGatingTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "IdsJdaIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/id/IdsJdaIntegrationTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "JdaKtxLinkageTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/JdaKtxLinkageTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "BotToolsExceptionNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/failure/BotToolsExceptionNonFunctionalTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "NamesNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/id/NamesNonFunctionalTest.kt",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "ResultHelpersLinkageTest",
+              "module": "bottools-data-sqlite",
+              "testSet": "integration",
+              "path": "bottools-data-sqlite/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/ResultHelpersLinkageTest.kt",
+              "tests": 29,
+              "result": {
+                "state": "passed",
+                "passed": 29,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            },
+            {
+              "class": "SerializationLinkageTest",
+              "module": "bottools-stats",
+              "testSet": "integration",
+              "path": "bottools-stats/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/SerializationLinkageTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T20:45:41Z"
+              },
+              "rows": []
+            }
+          ],
+          "other": {
+            "byModule": {
+              "build-logic": {
+                "gating": 3,
+                "component": 16,
+                "integration": 17,
+                "deterministic": 5,
+                "e2e": 4,
+                "nonfunctional": 2
+              }
+            }
+          },
+          "rowNames": {
+            "text-parser": "`TextParser`, the parse-only seam",
+            "text-codec": "`TextCodec`, the stored form and the typed form",
+            "scalar-codecs": "The text, number, boolean and enum codecs",
+            "id-codecs": "The id codecs",
+            "duration-codec": "The duration codec",
+            "list-codec": "The list codec",
+            "round-trip-tests": "The round-trip tests",
+            "cross-module-parser": "A lambda parser across modules"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "plan",
+              "label": "Plan · visit 1",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-22T18:41:21Z",
+              "to": "2026-12-22T19:08:56Z",
+              "ms": 1655000
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 2",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-22T19:16:44Z",
+              "to": "2026-12-22T19:54:49Z",
+              "ms": 2285000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-22T19:54:49Z",
+              "to": "2026-12-22T19:55:46Z",
+              "ms": 57000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-22T19:55:46Z",
+              "to": "2026-12-22T20:22:28Z",
+              "ms": 1602000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-22T20:22:28Z",
+              "to": "2026-12-22T20:29:18Z",
+              "ms": 410000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-22T20:29:18Z",
+              "to": "2026-12-22T20:32:10Z",
+              "ms": 172000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-22T20:32:10Z",
+              "to": "2026-12-22T20:37:38Z",
+              "ms": 328000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-22T20:37:38Z",
+              "to": "2026-12-22T20:41:02Z",
+              "ms": 204000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 3",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-22T20:41:02Z",
+              "to": "2026-12-22T20:45:41Z",
+              "ms": 279000
+            }
+          ],
+          "activeMs": 6992000,
+          "untimed": 2,
+          "rows": 11,
+          "asBuilt": {
+            "as-planned": 9,
+            "amended": 2
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-22T20:29:18Z",
+              "findings": {
+                "test": 5,
+                "code": 2
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-22T20:37:38Z",
+              "findings": {
+                "test": 6,
+                "code": 0
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "approved",
+              "at": "2026-12-22T20:45:41Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "route": null
+            }
+          ],
+          "sized": "2026-12-22T18:41:21Z",
+          "merged": null
         }
       },
       "gap": {
@@ -4049,7 +5997,7 @@
               "ref": "architecture.md#74-text-parsing-and-codecs",
               "heading": "7.4 Text parsing and codecs",
               "paragraph": "Owns. The one vocabulary that turns text into typed values, for configuration keys and for settings alike.",
-              "hash": "1e3d7dd72c57"
+              "hash": "806254968cb6"
             }
           },
           {
@@ -4059,7 +6007,7 @@
               "ref": "architecture.md#74-text-parsing-and-codecs",
               "heading": "7.4 Text parsing and codecs",
               "paragraph": "Owns. The one vocabulary that turns text into typed values, for configuration keys and for settings alike.",
-              "hash": "1e3d7dd72c57"
+              "hash": "806254968cb6"
             }
           },
           {
@@ -4079,7 +6027,7 @@
               "ref": "architecture.md#74-text-parsing-and-codecs",
               "heading": "7.4 Text parsing and codecs",
               "paragraph": "Owns. The one vocabulary that turns text into typed values, for configuration keys and for settings alike.",
-              "hash": "1e3d7dd72c57"
+              "hash": "806254968cb6"
             }
           },
           {
@@ -4089,7 +6037,7 @@
               "ref": "architecture.md#74-text-parsing-and-codecs",
               "heading": "7.4 Text parsing and codecs",
               "paragraph": "Owns. The one vocabulary that turns text into typed values, for configuration keys and for settings alike.",
-              "hash": "1e3d7dd72c57"
+              "hash": "806254968cb6"
             }
           }
         ],
@@ -4110,8 +6058,8 @@
         "link": "architecture.md#74-text-parsing-and-codecs"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #67; its run has not started. It starts once #66 has landed."
+        "state": "complete",
+        "summary": "#67's run: the review approved; it is not merged yet."
       }
     },
     {
@@ -5098,7 +7046,7 @@
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "kotlinbottools",
-        "summary": "`GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId` over `Long`; `SubscriptionKind`, `GameId`, `AccountKind`, `PluginId`, `JobId` and `SettingKey` over text checked by one grammar, built from data only through `parse`.",
+        "summary": "`GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId` over a `Long` that is never `0`, which the constructor refuses; `SubscriptionKind`, `GameId`, `AccountKind`, `PluginId`, `JobId` and `SettingKey` over text checked by one grammar, built from data only through `parse`. An owner's constant is an extension property with a getter on the name's companion.",
         "link": "architecture.md#73-ids-and-names"
       },
       {
@@ -5267,8 +7215,8 @@
       },
       {
         "unit": "ids-and-names",
-        "basis": "plan",
-        "summary": "`bottools-core` gains, at Stable Core, the package `com.spartanlabs.bottools.id`: the five snowflake ids, value classes over a `Long` that is never `0`, printed unsigned, and the six names, value classes over text in one grammar, each `Comparable` with a public companion that holds `parse`, which returns a `Result` and never throws. The grammar's validator is internal, and the later units call it for `EventName` and `DataSetName`. The ABI dump gains eleven classes and six companions; no other module, build file or dependency changes. Nothing is published.",
+        "basis": "as-built",
+        "summary": "`bottools-core` gains, at Stable Core, the package `com.spartanlabs.bottools.id`: the five snowflake ids, value classes over a `Long` that is never `0`, printed unsigned, and the six names, value classes over text in one grammar, each `Comparable` with a public companion that holds `parse`, which returns a `Result` and never throws. The grammar's validator is internal, and the later units call it for `EventName` and `DataSetName`. The ABI dump gains eleven classes and six companions, 202 lines, and loses none; no other module, build file or dependency changes. Nothing is published.",
         "release": {
           "bump": "none",
           "version": "1.0.0-SNAPSHOT",
@@ -5276,7 +7224,22 @@
           "note": "`bottools-core` has never been released: the ids and the names reach consumers with its first release, and this unit publishes nothing"
         },
         "source": "66-ids-and-names/consequences.md §1 to §4",
-        "link": "66-ids-and-names/consequences.md#1-published-artifacts"
+        "link": "66-ids-and-names/consequences.md#1-published-artifacts",
+        "changes": []
+      },
+      {
+        "unit": "text-codecs",
+        "basis": "plan",
+        "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.text`: `TextParser`, a parse-only interface, and `TextCodec`, which adds a strict stored form, both Supported Extensions open for a consumer to implement, and `TextCodecs`, at Stable Core, which supplies a codec for booleans, bounded text, whole numbers, the five ids, durations, enums and lists. The codec classes are internal, and the ABI dump gains the `text` package and nothing else. No other module's API, build file or dependency changes, nothing is published and the version stays at `1.0.0-SNAPSHOT`.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "`bottools-core` has never been released: the text parsing vocabulary reaches consumers with its first release, and this unit publishes nothing"
+        },
+        "source": "67-text-codecs/consequences.md §1 to §4",
+        "link": "67-text-codecs/consequences.md#1-published-artifacts",
+        "changes": []
       }
     ],
     "changes": [
@@ -5302,6 +7265,24 @@
         "unit": "test-fixtures-packaging",
         "when": "#65 landing",
         "none": true
+      },
+      {
+        "unit": "ids-and-names",
+        "when": "#66 landing",
+        "entry": "api.3",
+        "system": "kotlinbottools",
+        "what": "An id is never `0`: each id's constructor throws `IllegalArgumentException` for `0` and accepts every other `Long`, so code that turns text or stored data into an id maps a `0` to the absence it stands for first.",
+        "why": "The design gave the ids as value classes over `Long` and had only the id codecs reject `0`; JDA and the stored data use `0` to mark an absent id. The design carries a dated note of 2026-12-22 on it.",
+        "ref": "architecture.md#73-ids-and-names"
+      },
+      {
+        "unit": "ids-and-names",
+        "when": "#66 landing",
+        "entry": "api.3",
+        "system": "kotlinbottools",
+        "what": "An owner's constant for a name is written with a getter, so an invalid literal throws each time the constant is read, not at class initialisation; the owning module's test reads every constant it defines.",
+        "why": "Kotlin allows no initializer on an extension property; the design had an invalid constant fail at class initialisation. The same dated note covers it.",
+        "ref": "architecture.md#73-ids-and-names"
       }
     ]
   },
@@ -5481,7 +7462,8 @@
     "repoBoard": "../../../dashboards/index.html",
     "boards": {
       "kotlinbottools": "../../../dashboards/index.html",
-      "ids-and-names": "../../../dashboards/ids-and-names/index.html"
+      "ids-and-names": "../../../dashboards/ids-and-names/index.html",
+      "text-codecs": "../../../dashboards/text-codecs/index.html"
     }
   }
 }

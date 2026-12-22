@@ -1,5 +1,5 @@
 // ids-and-names — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/ids-and-names/index.html.
-// As-is at KotlinBottools feat/issue-66-ids-and-validated-names ef7c76d (2026-12-22), the ids and names inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): five ids over a Discord snowflake, six stored names under one grammar, and the internal validator that holds the grammar. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-67-text-codecs 1299c1c (2026-12-22), the ids and names inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): five ids over a Discord snowflake, six stored names under one grammar, and the internal validator that holds the grammar. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -17,9 +17,9 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
                 syntax     = component "NameSyntax" "The one grammar: the bound of 64 characters, isValid, the constant phrase, requireValid for the constructors and parse for the companions. Holds no state, and no message holds the text." "internal object" "Internal"
             }
             failure       = container "Failure model and Result helpers" "BotToolsException, the stackless base of every expected failure, and ValueFormatException; foldFailure, flatMap, recoverFailure and suspendCatching." "bottools-core · com.spartanlabs.bottools.failure, .result" "Public"
+            text          = container "Text parsing and codecs" "TextParser and TextCodec, the vocabulary that turns text into typed values and typed values into stored text, and the codecs TextCodecs supplies." "bottools-core · com.spartanlabs.bottools.text" "Public"
             // ---- planned, not built: the systems that will build on the ids and names ----
             storage       = container "Storage" "The snowflake-keyed storage ports with their failure kinds, the in-memory implementation and the port contract suite in core, and SqliteStorage with migrations, backups and atomic erasure in bottools-data-sqlite." "planned · bottools-core, bottools-data-sqlite" "Public,Planned"
-            text          = container "Text parsing and codecs" "TextParser and TextCodec, the vocabulary that turns text into typed values and typed values into stored text, and the codecs TextCodecs supplies." "planned · bottools-core" "Public,Planned"
             loggingEvents = container "Logging events" "EventName, a catalogue of event names per module, core's catalogue, and the emitter EventLog with typed EventFields, hiding the logging library." "planned · bottools-core" "Public,Planned"
         }
 
@@ -30,8 +30,8 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.ids.companions -> kbt.ids.syntax "Parses through the one grammar"
         kbt.ids.syntax -> kbt.ids.names "Builds a valid text's name"
         kbt.ids.syntax -> kbt.failure "Fails a parse with ValueFormatException"
-        // ---- planned: every relationship below has a planned end ----
         kbt.text -> kbt.ids.snowflakes "Builds and prints the ids in their stored form"
+        // ---- planned: every relationship below has a planned end ----
         kbt.storage -> kbt.ids.snowflakes "Keys every stored row by ids and validated names"
         kbt.storage -> kbt.ids.names "Keys every stored row by ids and validated names"
         kbt.loggingEvents -> kbt.ids.syntax "Validates each event name with the names' grammar"
@@ -42,11 +42,11 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        container kbt "Containers" "The ids and names, the failure model they fail with, and the planned systems that will build on them, dashed." {
+        container kbt "Containers" "The ids and names, the failure model they fail with, the text codecs that read and print the ids, and the planned systems that will build on them, dashed." {
             include *
             autoLayout lr
         }
-        component kbt.ids "Components" "The ids and names as built at ef7c76d; the planned systems that will use them are drawn dashed." {
+        component kbt.ids "Components" "The ids and names as built at 1299c1c; the planned systems that will use them are drawn dashed." {
             include *
             autoLayout tb
         }

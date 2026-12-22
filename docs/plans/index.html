@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-22T17:52:40Z",
+  "generated": "2026-12-22T21:53:39Z",
   "asOf": "2026-12-22",
   "tree": {
     "ref": "main",
-    "sha": "ef7c76d"
+    "sha": "1299c1c"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -720,6 +720,14 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "top": "Ids and names",
       "status": "built",
       "board": "docs/dashboards/ids-and-names/index.html"
+    },
+    {
+      "slug": "text-codecs",
+      "name": "Text parsing and codecs",
+      "slot": 10,
+      "top": "Text parsing and codecs",
+      "status": "built",
+      "board": "docs/dashboards/text-codecs/index.html"
     },
     {
       "slug": "repository-swap",
@@ -2240,9 +2248,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "2 of 9 units landed; #66 complete, awaiting its landing; #67 up next.",
+      "detail": "3 of 9 units landed; #67 complete, awaiting its landing; #68 up next.",
       "since": "2026-12-07T00:33:53Z",
-      "updated": "2026-12-22T17:01:07Z",
+      "updated": "2026-12-22T20:45:41Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -2250,13 +2258,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 2,
+        "landed": 3,
         "total": 9
       },
       "active": false,
       "chain": {
         "total": 9,
-        "landed": 2,
+        "landed": 3,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -2264,19 +2272,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "done": false,
         "current": [
           {
-            "issue": 66,
-            "slug": "ids-and-names",
+            "issue": 67,
+            "slug": "text-codecs",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 67,
-          "slug": "text-codecs",
-          "blockedBy": [
-            {
-              "issue": 66
-            }
-          ]
+          "issue": 68,
+          "slug": "logging-events",
+          "blockedBy": []
         },
         "units": [
           {
@@ -2295,13 +2299,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 3,
             "issue": 66,
             "name": "Ids and names",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 4,
             "issue": 67,
             "name": "Text codecs",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 5,
@@ -3311,7 +3315,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 66,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T18:13:31Z",
           "hold": "enables"
         }
       ],
@@ -3895,7 +3901,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 66,
       "title": "Phase 2 · 3 — Ids and validated names",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 4,
       "waitsOn": [
@@ -3912,27 +3919,27 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 69,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 68,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 67,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/dashboard.html",
       "folder": "1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/",
-      "branch": "feat/issue-66-ids-and-validated-names",
+      "branch": null,
       "system": "ids-and-names",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-22T17:01:07Z",
-      "updated": "2026-12-22T17:52:06Z",
+      "step": "landed",
+      "detail": "Landed in PR #77.",
+      "since": "2026-12-22T18:17:50Z",
+      "updated": "2026-12-22T18:17:50Z",
       "qa": [
         {
           "pass": 1,
@@ -3952,15 +3959,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "complete",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 77,
+        "merge": "3a97b4a2a8de988f454c49c4bd7a98a143038309",
+        "version": null,
+        "date": "2026-12-22"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Ids and names",
       "run": {
         "visits": [
@@ -4026,14 +4038,40 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-22T16:57:47Z",
             "to": "2026-12-22T17:01:07Z",
             "ms": 200000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T17:01:07Z",
+            "to": "2026-12-22T18:00:15Z",
+            "ms": 3548000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-22T18:00:15Z",
+            "to": "2026-12-22T18:01:05Z",
+            "ms": 50000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-22T18:01:05Z",
+            "to": "2026-12-22T18:13:30Z",
+            "ms": 745000
           }
         ],
-        "activeMs": 3715000,
+        "activeMs": 8058000,
         "untimed": 1,
         "rows": 10,
         "asBuilt": {
-          "as-planned": 7,
-          "pending": 3
+          "as-planned": 10
         },
         "qa": [
           {
@@ -4048,7 +4086,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-22T15:20:20Z",
-        "merged": null
+        "merged": "2026-12-22T18:13:30Z"
       },
       "group": "4",
       "order": 3
@@ -4062,8 +4100,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "waitsOn": [
         {
           "issue": 66,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T18:13:31Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -4079,26 +4119,205 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
-      "system": "kotlinbottools",
-      "step": null,
-      "detail": "Filed as #67; its run has not started. It starts once #66 has landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/",
+      "branch": "feat/issue-67-text-codecs",
+      "system": "text-codecs",
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; README and CHANGELOG, Document commit in parallel.",
+      "since": "2026-12-22T20:45:41Z",
+      "updated": "2026-12-22T21:52:52Z",
+      "qa": [
         {
-          "issue": 66
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T20:29:18Z",
+          "findings": {
+            "test": 5,
+            "code": 2
+          },
+          "severity": {
+            "minor": 5,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/ca070e8d/tests/index.html",
+          "note": "The tests this review ran passed: 293 tests, none failed or skipped. Asked for: a parser sample in the documentation corrected, because it throws where the contract says a parser never does; one assertion on a JDA mention; and four gaps in the tests closed. The findings touch the parse-only interface, the id codecs, the list codec and the round-trip tests."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T20:37:38Z",
+          "findings": {
+            "test": 6,
+            "code": 0
+          },
+          "severity": {
+            "minor": 5,
+            "other": 1
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/949b5d33/tests/index.html",
+          "note": "The tests this review ran passed: 295 tests, none failed or skipped, and no code defect was found. Asked for: six gaps in the tests closed. They are the gating set's refusals for the duration, enumeration and list codecs; a wire name function that throws; mentions with an empty body; a list and an enumeration checked across the module boundary; literal rows for the shared failure helpers; and the cost the list codec's documentation claims, for one huge item. The findings touch the scalar codecs, the id codecs, the list codec, the round-trip tests and the cross-module check."
+        },
+        {
+          "pass": 3,
+          "verdict": "approved",
+          "date": "2026-12-22",
+          "at": "2026-12-22T20:45:41Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dda89436/tests/index.html"
         }
       ],
-      "systemName": "KotlinBottools",
-      "run": null,
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Text parsing and codecs",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-22T18:41:21Z",
+            "to": "2026-12-22T19:08:56Z",
+            "ms": 1655000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-22T19:16:44Z",
+            "to": "2026-12-22T19:54:49Z",
+            "ms": 2285000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-22T19:54:49Z",
+            "to": "2026-12-22T19:55:46Z",
+            "ms": 57000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-22T19:55:46Z",
+            "to": "2026-12-22T20:22:28Z",
+            "ms": 1602000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T20:22:28Z",
+            "to": "2026-12-22T20:29:18Z",
+            "ms": 410000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T20:29:18Z",
+            "to": "2026-12-22T20:32:10Z",
+            "ms": 172000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T20:32:10Z",
+            "to": "2026-12-22T20:37:38Z",
+            "ms": 328000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T20:37:38Z",
+            "to": "2026-12-22T20:41:02Z",
+            "ms": 204000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T20:41:02Z",
+            "to": "2026-12-22T20:45:41Z",
+            "ms": 279000
+          }
+        ],
+        "activeMs": 6992000,
+        "untimed": 2,
+        "rows": 11,
+        "asBuilt": {
+          "as-planned": 9,
+          "amended": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T20:29:18Z",
+            "findings": {
+              "test": 5,
+              "code": 2
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T20:37:38Z",
+            "findings": {
+              "test": 6,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "approved",
+            "at": "2026-12-22T20:45:41Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-22T18:41:21Z",
+        "merged": null
+      },
       "group": "4",
       "order": 4
     },
@@ -4111,8 +4330,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "waitsOn": [
         {
           "issue": 66,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T18:13:31Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -4141,10 +4362,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "detail": "Filed as #68; its run has not started. It starts once #66 has landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "KotlinBottools",
       "run": null,
       "group": "4",
@@ -4159,8 +4382,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "waitsOn": [
         {
           "issue": 66,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T18:13:31Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -7219,7 +7444,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 66,
           "title": "Phase 2 · 3 — Ids and validated names",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 67,

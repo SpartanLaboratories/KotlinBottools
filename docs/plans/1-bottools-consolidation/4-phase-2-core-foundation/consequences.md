@@ -178,6 +178,10 @@ gaps, the outcome of its plan's assumptions, and its follow-ups in §5 and §6 t
 [its consequences, §4](66-ids-and-names/consequences.md#4-sibling-units-and-neighbouring-issues), with its known gaps, the
 outcome of its plan's assumptions and of the design's assumption that concerns it, and its follow-ups in §5 and §6 there.
 
+`text-codecs` (#67) has landed; what it leaves for the units after it is in
+[its consequences, §4](67-text-codecs/consequences.md#4-sibling-units-and-neighbouring-issues), with its known gaps, the
+outcome of its plan's assumptions and of the design's assumption that concerns it, and its follow-ups in §5 and §6 there.
+
 **What the later phases take from this phase** ([architecture §13.2](architecture.md#132-what-the-later-phases-need)):
 
 - **The command model (#5),** blocked by `typed-settings` and `logging-events`:

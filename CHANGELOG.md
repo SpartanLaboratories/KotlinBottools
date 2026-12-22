@@ -56,6 +56,13 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   dot-separated lowercase segments of at most 64 characters in all: the constructor builds one from a literal and
   throws for text outside the grammar, and `parse` reads stored or typed text into a `Result` holding a
   `ValueFormatException`, and never throws. The grammar can loosen in a later release and never tighten.
+- The text vocabulary of `bottools-core`, in `com.spartanlabs.bottools.text`. `TextParser`, a parse-only
+  `fun interface`, so a lambda is a parser, and `TextCodec`, which adds the stored form (`encode`, `decode`), the typed
+  form (`parse`) and the shown form (`format`), are both Supported Extensions. `TextCodecs` supplies codecs for
+  booleans, bounded text, whole numbers, the five ids with their mentions, durations, enums by name or by wire name, and
+  lists with `\,` and `\\` escapes. Their `decode` reads only the canonical stored form and their `parse` reads wider
+  spellings; neither throws on a bad input, and a failure reports what was expected without the input. `encode` refuses
+  a value the codec cannot hold with `IllegalArgumentException`.
 
 ### Changed
 

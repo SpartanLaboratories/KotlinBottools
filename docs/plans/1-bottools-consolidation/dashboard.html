@@ -5166,8 +5166,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "live": {
           "step": "implementation",
           "since": "2026-12-07T00:33:53Z",
-          "updated": "2026-12-22T17:01:07Z",
-          "detail": "2 of 9 units landed; #66 complete, awaiting its landing; #67 up next.",
+          "updated": "2026-12-22T20:45:41Z",
+          "detail": "3 of 9 units landed; #67 complete, awaiting its landing; #68 up next.",
           "steps": [
             "sizing",
             "interview",
@@ -6192,14 +6192,40 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                   "from": "2026-12-22T16:57:47Z",
                   "to": "2026-12-22T17:01:07Z",
                   "ms": 200000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-22T17:01:07Z",
+                  "to": "2026-12-22T18:00:15Z",
+                  "ms": 3548000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-22T18:00:15Z",
+                  "to": "2026-12-22T18:01:05Z",
+                  "ms": 50000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-22T18:01:05Z",
+                  "to": "2026-12-22T18:13:30Z",
+                  "ms": 745000
                 }
               ],
-              "activeMs": 3715000,
+              "activeMs": 8058000,
               "untimed": 1,
               "rows": 10,
               "asBuilt": {
-                "as-planned": 7,
-                "pending": 3
+                "as-planned": 10
               },
               "qa": [
                 {
@@ -6214,6 +6240,135 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                 }
               ],
               "sized": "2026-12-22T15:20:20Z",
+              "merged": "2026-12-22T18:13:30Z"
+            }
+          },
+          {
+            "issue": 67,
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 1",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-22T18:41:21Z",
+                  "to": "2026-12-22T19:08:56Z",
+                  "ms": 1655000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 2",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-22T19:16:44Z",
+                  "to": "2026-12-22T19:54:49Z",
+                  "ms": 2285000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-22T19:54:49Z",
+                  "to": "2026-12-22T19:55:46Z",
+                  "ms": 57000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-22T19:55:46Z",
+                  "to": "2026-12-22T20:22:28Z",
+                  "ms": 1602000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-22T20:22:28Z",
+                  "to": "2026-12-22T20:29:18Z",
+                  "ms": 410000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-22T20:29:18Z",
+                  "to": "2026-12-22T20:32:10Z",
+                  "ms": 172000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-22T20:32:10Z",
+                  "to": "2026-12-22T20:37:38Z",
+                  "ms": 328000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-22T20:37:38Z",
+                  "to": "2026-12-22T20:41:02Z",
+                  "ms": 204000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-22T20:41:02Z",
+                  "to": "2026-12-22T20:45:41Z",
+                  "ms": 279000
+                }
+              ],
+              "activeMs": 6992000,
+              "untimed": 2,
+              "rows": 11,
+              "asBuilt": {
+                "as-planned": 9,
+                "amended": 2
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-22T20:29:18Z",
+                  "findings": {
+                    "test": 5,
+                    "code": 2
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-22T20:37:38Z",
+                  "findings": {
+                    "test": 6,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "approved",
+                  "at": "2026-12-22T20:45:41Z",
+                  "findings": {
+                    "test": 0,
+                    "code": 0
+                  },
+                  "route": null
+                }
+              ],
+              "sized": "2026-12-22T18:41:21Z",
               "merged": null
             }
           }
@@ -7753,7 +7908,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   },
   "issueBoards": {
     "64": "4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
-    "66": "4-phase-2-core-foundation/66-ids-and-names/dashboard.html"
+    "67": "4-phase-2-core-foundation/67-text-codecs/dashboard.html"
   }
 }
 </script>
@@ -8668,8 +8823,9 @@ function ownRun(){ const S=["halted","escalated"].includes(STEP)?WIP.resume:STEP
   if(["implementation","remediation"].includes(S)&&ROWS.length) R.deviations=ROWS.reduce((n,r)=>n+((r.asBuilt||{}).changes||[]).length,0);
   return R; }
 const planDocOf=()=>{ const d=(PLAN.documents||[]).find(x=>x&&typeof x.path==="string"&&/(^|\/)plan(-[\w-]+)?\.md(#.*)?$/.test(x.path)); return d?d.path:null; };
-/* A reference written on another board (a unit's mirror, plan/RULES.md §3): a relative path is read from that board's folder, base. */
-const refAt=(ref,label,base)=>base&&typeof ref==="string"&&/^[\w.-][\w./-]*\.(?:md|html|json|kt|kts|dsl|txt)(#[\w-]+)?/.test(ref)&&!/^[a-z][a-z0-9+.-]*:/i.test(ref)?refHtml(base+ref,label||ref.replace(/#.*$/,"")):refHtml(ref,label);
+/* A reference written on another board (a unit's mirror, plan/RULES.md §3): a relative path is read from that board's folder, base;
+   a place in the file ("plan.md:12") stays after the link, as refHtml() draws it. */
+const refAt=(ref,label,base)=>base&&typeof ref==="string"&&/^[\w.-][\w./-]*\.(?:md|html|json|kt|kts|dsl|txt)(#[\w-]+)?/.test(ref)&&!/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(ref)?refHtml(base+ref,label||ref.replace(/[:#].*$/,"")):refHtml(ref,label);
 const unitBase=r=>r&&r.unit&&relLink(r.unit.board)&&r.unit.board.includes("/")?r.unit.board.replace(/[^/]*$/,""):"";
 
 /* ---------- Finished steps (plan/RULES.md §3, "Finished steps") ----------
@@ -9553,7 +9709,11 @@ const resWord=e=>{ const k=resOf(e), r=(e&&e.result)||{}, n=[["passed",r.passed]
 let TESTS_SUB="added";
 /* the classes of a sub-Tab: the board's own, or on a tracking board every unit's, each with its unit */
 const testsOf=()=>PLAN.tests&&typeof PLAN.tests==="object"&&!Array.isArray(PLAN.tests)?PLAN.tests:null;
-const testKey=x=>`${x.u?x.u.id+"/":""}${x.sub}:${x.e.module||""}::${x.e.class}`;
+/* a class named as a source file ("build.test.js", "gating/elements/build.test.js"): several files of a module may share the name, so its path,
+   else its test set, is part of what tells it apart (testslib.js testFile() and testKey() are the same rules) */
+const testFile=c=>{ const s=String(c||""); return !/\s/.test(s)&&/\.(?:[cm]?[jt]sx?|kts?|java|py|sh|ps1|rb|go|rs)$/.test(s); };
+const testId=e=>`${e.module||""}::${e.class}${testFile(e.class)&&(e.path||e.testSet)?"::"+(e.path||e.testSet):""}`;
+const testKey=x=>`${x.u?x.u.id+"/":""}${x.sub}:${testId(x.e)}`;
 function testItems(sub){ const own=(T,u)=>(T&&Array.isArray(T[sub])?T[sub]:[]).filter(e=>e&&typeof e==="object"&&typeof e.class==="string"&&e.class).map(e=>({e,sub,u}));
   return TRACKING?ROWS.filter(r=>r.unit&&r.unit.tests&&typeof r.unit.tests==="object").flatMap(r=>own(r.unit.tests,r)):own(testsOf(),null); }
 /* the other tests' counts, each module's keyed as tlOf() keys a class: a set's name (an older closed board's old number read alike) */
@@ -9562,9 +9722,11 @@ const otherOf=T=>{ const m=T&&T.other&&T.other.byModule&&typeof T.other.byModule
 const cnt=v=>Number.isInteger(v)?{classes:v,tests:null}:v&&typeof v==="object"?{classes:Number.isInteger(v.classes)?v.classes:0,tests:Number.isInteger(v.tests)?v.tests:null}:{classes:0,tests:null};
 function otherTotal(T){ const m=otherOf(T); if(!m) return null; let c=0; Object.values(m).forEach(lv=>Object.values(lv&&typeof lv==="object"?lv:{}).forEach(v=>{ c+=cnt(v).classes; })); return c; }
 /* a class's simple name and its package, from a fully qualified name (a package starts lower case; a name with a space in it is a run's,
-   "gselftest.sh gating", and unqualified: KotlinBottools #39) */
-const simpleName=c=>{ const s=String(c||""), i=s.lastIndexOf("."); return i>0&&/^[a-z]/.test(s)&&!/\s/.test(s)?s.slice(i+1):s; };
-const pkgOf=c=>{ const s=String(c||""), i=s.lastIndexOf("."); return i>0&&/^[a-z]/.test(s)&&!/\s/.test(s)?s.slice(0,i):""; };
+   "gselftest.sh gating", and unqualified: KotlinBottools #39); a class named as a source file is shown by the file's whole name, "build.test.js",
+   its package the folder it stands in (testFolder()) */
+const simpleName=c=>{ const s=String(c||""), i=s.lastIndexOf("."); if(testFile(s)) return s.slice(s.lastIndexOf("/")+1); return i>0&&/^[a-z]/.test(s)&&!/\s/.test(s)?s.slice(i+1):s; };
+const pkgOf=c=>{ const s=String(c||""), i=s.lastIndexOf("."); if(testFile(s)) return s.slice(0,Math.max(0,s.lastIndexOf("/"))); return i>0&&/^[a-z]/.test(s)&&!/\s/.test(s)?s.slice(0,i):""; };
+const testFolder=e=>pkgOf(testFile(e.class)&&testFile(e.path)?e.path:e.class);
 const unitTestsBoard=r=>unitHref(r);
 /* the board rows a class verifies: on an issue board each opens its row on the Timeline; on a tracking board, on the unit's own board */
 function testRows(x){ const ids=Array.isArray(x.e.rows)?x.e.rows.filter(v=>typeof v==="string"):[]; if(!ids.length) return "";
@@ -9573,7 +9735,7 @@ function testRows(x){ const ids=Array.isArray(x.e.rows)?x.e.rows.filter(v=>typeo
 /* a unit's number and title, the pair of plan/RULES.md §1: the number opens GitHub, the title its board's Tests tab */
 const unitPairTests=(r,sub)=>{ const b=unitTestsBoard(r), n=r.unit.issue; return `${r.unit.n!=null?esc(r.unit.n)+". ":""}${n?ext(ghUrl(n),"#"+esc(n))+" ":""}${b?`<a href="${esc(b)}#tests.${esc(sub)}" title="${n?"#"+esc(n)+": ":""}its board's Tests tab">${codeOnly(r.name)}</a>`:codeOnly(r.name)}`; };
 function testCard(x,used){ const e=x.e, lv=tlOf(e), rk=resOf(e), rows=testRows(x); used.levels.add(lv); used.res.add(rk);
-  return `<div class="tcard tl-${lv}" role="button" tabindex="0" data-tk="${esc(testKey(x))}" aria-label="${esc(e.class)}: ${esc(TLV[lv])}, ${esc(TRES[rk].label)}"><div class="th"><code class="cn" title="${esc(e.class)}">${esc(simpleName(e.class))}</code>${pill(TRES[rk],"",resWord(e))}</div>${pkgOf(e.class)?`<div class="pk">${esc(pkgOf(e.class))}</div>`:""}<div class="tm">${[e.module?esc(e.module):"",Number.isInteger(e.tests)?`${e.tests} test${e.tests===1?"":"s"}`:"tests not counted",e.stage?`stage ${esc(e.stage)}`:"",e.result&&e.result.pass?esc(passName(e.result.pass)):""].filter(Boolean).join(" · ")}</div>${resNote(e)?`<div class="tn">${rich(resNote(e))}</div>`:""}${rows?`<div class="tr">${rows}</div>`:""}${x.u?`<div class="tu">unit ${unitPairTests(x.u,x.sub)}</div>`:""}</div>`; }
+  return `<div class="tcard tl-${lv}" role="button" tabindex="0" data-tk="${esc(testKey(x))}" aria-label="${esc(e.class)}: ${esc(TLV[lv])}, ${esc(TRES[rk].label)}"><div class="th"><code class="cn" title="${esc(e.class)}">${esc(simpleName(e.class))}</code>${pill(TRES[rk],"",resWord(e))}</div>${testFolder(e)?`<div class="pk">${esc(testFolder(e))}</div>`:""}<div class="tm">${[e.module?esc(e.module):"",Number.isInteger(e.tests)?`${e.tests} test${e.tests===1?"":"s"}`:"tests not counted",e.stage?`stage ${esc(e.stage)}`:"",e.result&&e.result.pass?esc(passName(e.result.pass)):""].filter(Boolean).join(" · ")}</div>${resNote(e)?`<div class="tn">${rich(resNote(e))}</div>`:""}${rows?`<div class="tr">${rows}</div>`:""}${x.u?`<div class="tu">unit ${unitPairTests(x.u,x.sub)}</div>`:""}</div>`; }
 function testGroups(items,used){ return TLV_ORDER.map(lv=>{ const g=items.filter(x=>tlOf(x.e)===lv); if(!g.length) return ""; const n=g.reduce((s,x)=>s+(Number.isInteger(x.e.tests)?x.e.tests:0),0);
   return `<div class="tgroup"><h3 class="tlh"><i class="tlk tl-${lv}" aria-hidden="true"></i>${esc(TLV[lv])} <small>${g.length} class${g.length===1?"":"es"}${n?` · ${n} test${n===1?"":"s"}`:""}</small></h3><div class="tcards">${g.map(x=>testCard(x,used)).join("")}</div></div>`; }).join(""); }
 /* a tracking board's units, each with what the sub-Tab holds of it and its title opening its own board's Tests tab */
@@ -10686,7 +10848,7 @@ addDisplay({id:FLOW_ID,host:"slot-s17",
   const pickLink=(kind,attrs,label)=>`<button type="button" class="rows-by-stage-button" data-rows-by-stage-pick="${kind}" ${attrs}>${label}</button>`;
   const stageLink=(x,i)=>pickLink("stage",`data-stage="${esc(sid(x,i))}"`,esc(sid(x,i)));
   const rowLink=row=>pickLink("row",`data-row="${esc(row.id)}"`,codeOnly(row.name));
-  const classesOf=id=>{ const seen=new Set(); return ["added","amended","relevant"].flatMap(k=>testItems(k)).filter(x=>Array.isArray(x.e.rows)&&x.e.rows.includes(id)&&!seen.has(x.e.class)&&seen.add(x.e.class)); };
+  const classesOf=id=>{ const seen=new Set(); return ["added","amended","relevant"].flatMap(k=>testItems(k)).filter(x=>Array.isArray(x.e.rows)&&x.e.rows.includes(id)&&!seen.has(testId(x.e))&&seen.add(testId(x.e))); };
   const timesOf=x=>[okStamp(x.started)?`started ${when(x.started)}`:"",x.state==="done"&&x.late===true?"finished: time not recorded":okStamp(x.finished)&&x.state==="done"?`finished ${when(x.finished)}`:""].filter(Boolean).join(" · ");
   const stageFacts=(x,i)=>`${x.brief?`<dt>What it establishes</dt><dd>${rich(x.brief)}</dd>`:""}${x.state==="done"&&typeof x.report==="string"&&x.report.trim()?`<dt>At its end</dt><dd>${rich(x.report)}</dd>`:""}${timesOf(x)?`<dt>When</dt><dd>${timesOf(x)}</dd>`:""}${typeof x.ref==="string"&&x.ref.trim()?`<dt>In the plan</dt><dd>${refAt(x.ref,"plan.md · "+sid(x,i))}</dd>`:""}`;
   function rowEntry(id){ const row=ROWS.find(x=>x.id===id); if(!row) return ""; const st=stateOf(row), b=row.asBuilt||{}, S=sgOf(), mine=S.map((x,i)=>({x,i})).filter(o=>touches(o.x,id)), cls=classesOf(id);
@@ -10894,7 +11056,7 @@ addDisplay({id:FP_ID,host:FP_HOST,
   const rsPlain=r=>esc(String(r&&r.name!=null?r.name:r&&r.id||"").replace(/`/g,""));
   const rsMods=e=>e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey;
   /* the classes the board records, each once (a class stands in one list: the first kept), with its unit on a tracking board */
-  function rsClasses(){ const seen=new Set(), out=[]; ["added","amended","relevant"].forEach(k=>testItems(k).forEach(x=>{ const id=(x.u?x.u.id+"/":"")+(x.e.module||"")+"::"+x.e.class; if(!seen.has(id)){ seen.add(id); out.push(x); } })); return out; }
+  function rsClasses(){ const seen=new Set(), out=[]; ["added","amended","relevant"].forEach(k=>testItems(k).forEach(x=>{ const id=(x.u?x.u.id+"/":"")+testId(x.e); if(!seen.has(id)){ seen.add(id); out.push(x); } })); return out; }
   /* what the display draws: on an issue board a class is linked to the board's Rows its rows name; on a tracking board to its unit, where its rows
      name any Row of the unit's board */
   function rsModel(){ const X=rsClasses(), ids=new Set(ROWS.map(r=>r.id));
