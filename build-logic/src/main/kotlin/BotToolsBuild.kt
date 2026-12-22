@@ -96,6 +96,12 @@ object BotToolsBuild {
      */
     const val VERIFY_RELEASABLE_METADATA_TASK: String = "verifyReleasableMetadata"
 
+    /**
+     * The task name `verifyNoPublishedTestFixtures`: the check that no generated Gradle Module Metadata file carries a
+     * test-fixtures variant or capability.
+     */
+    const val VERIFY_NO_PUBLISHED_TEST_FIXTURES_TASK: String = "verifyNoPublishedTestFixtures"
+
     /** The five feature modules, by project directory name, in this order, as a read-only list. */
     val FEATURE_MODULES: List<String> = listOf(
         "bottools-core",
@@ -130,6 +136,7 @@ object BotToolsBuild {
      */
     fun classFileMajor(javaRelease: Int): Int {
         require(javaRelease >= 5) { "A Java release is 5 or newer, but was $javaRelease" }
+        // Java 5's class files are major version 49, and each release since has added one.
         return javaRelease + 44
     }
     //endregion
@@ -240,9 +247,9 @@ object BotToolsBuild {
      * Registers the [VerifyReleasableMetadata] task `verifyReleasableMetadata` on [project], checking
      * every Gradle Module Metadata file the project generates against the project's version. The
      * task starts with no pin; a module that pins its dependencies adds them to the task's
-     * `strictEdges`. The release tag is the Gradle property `bottools.releaseTag`, absent when the
-     * property is. The caller wires the task into `check` and before every publication. On success
-     * the task writes its one-line summary to
+     * `strictEdges`. The task's `releaseTag` is the Gradle property `bottools.releaseTag`; when that
+     * property is not set, `releaseTag` has no value and the tag is not checked. The caller wires the
+     * task into `check` and before every publication. On success the task writes its one-line summary to
      * `build/reports/releasable-metadata/verifyReleasableMetadata.txt`; on failure it writes nothing.
      *
      * [project]'s version is read here, once: it must be set before this function is called.
@@ -266,5 +273,25 @@ object BotToolsBuild {
             report.set(project.layout.buildDirectory.file("reports/releasable-metadata/$VERIFY_RELEASABLE_METADATA_TASK.txt"))
         }.also { project.logger.info("bottools: registered {} in {}", VERIFY_RELEASABLE_METADATA_TASK, project.path) }
     }
+
+    /**
+     * Registers the [VerifyNoPublishedTestFixtures] task `verifyNoPublishedTestFixtures` on [project], checking every Gradle Module
+     * Metadata file the project generates. The caller wires it into `check` and before every publication. On success the task
+     * writes its one-line summary to `build/reports/published-test-fixtures/verifyNoPublishedTestFixtures.txt`; on failure it
+     * writes nothing.
+     *
+     * @param project the module the task is registered on.
+     * @return the task provider.
+     * @throws org.gradle.api.InvalidUserDataException if a task named `verifyNoPublishedTestFixtures` already exists on [project].
+     */
+    fun registerVerifyNoPublishedTestFixtures(project: Project): TaskProvider<VerifyNoPublishedTestFixtures> =
+        project.tasks.register<VerifyNoPublishedTestFixtures>(VERIFY_NO_PUBLISHED_TEST_FIXTURES_TASK) {
+            group = "verification"
+            description = "Verifies that no test-fixtures variant or capability is published in the Gradle Module Metadata."
+            // Every publication's metadata, whichever task generates it and whenever the publication is created: the collection
+            // is read when the task graph is built.
+            moduleMetadata.from(project.tasks.withType(GenerateModuleMetadata::class.java))
+            report.set(project.layout.buildDirectory.file("reports/published-test-fixtures/$VERIFY_NO_PUBLISHED_TEST_FIXTURES_TASK.txt"))
+        }.also { project.logger.info("bottools: registered {} in {}", VERIFY_NO_PUBLISHED_TEST_FIXTURES_TASK, project.path) }
     //endregion
 }

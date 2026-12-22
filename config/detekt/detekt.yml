@@ -1,17 +1,49 @@
 # Only the overrides live here: buildUponDefaultConfig keeps the rest of detekt's default rule set.
 # Three rules are switched on, each inactive by default:
-# - SuspendFunSwallowedCancellation needs type resolution, which only detektMain and detektTest have; the
-#   convention plugin puts both on `check`.
+# - SuspendFunSwallowedCancellation needs type resolution, which the per-compilation tasks have (detektMain,
+#   detektTest and, in a module with test fixtures, detektTestFixtures); the convention plugin puts each on `check`.
 # - ForbiddenMethodCall is a source guard and needs type resolution as well; the plain `detekt` task drops it.
 # - ForbiddenImport is a source guard that reads import lines only, so every detekt task runs it.
-# Two default rules are loosened:
-# - InjectDispatcher leaves test sources alone: a test may name the real dispatcher it runs on.
+# Eleven default rules are loosened. Two of them:
+# - InjectDispatcher leaves test sources and test fixtures alone: a test may name the real dispatcher it runs on.
 # - MaxLineLength leaves comment lines alone: a KDoc table row cannot wrap.
+# The other nine, which test code trips, leave test fixtures (src/testFixtures) alone, as detekt's defaults leave
+# test sources alone: FunctionNaming, TooManyFunctions, MagicNumber, UnsafeCallOnNullableType,
+# ThrowingExceptionsWithoutMessageOrCause, TooGenericExceptionCaught, InstanceOfCheckForException, ForEachOnRange and
+# SpreadOperator. detekt's test paths stop at `**/test/**` and its siblings, and a list set here replaces the default
+# list, so each of the nine restates detekt's eight paths, keeps any other default entry and ends with
+# `**/testFixtures/**`. Neither source guard has an `excludes`: fixtures are held to both.
 coroutines:
   SuspendFunSwallowedCancellation:
     active: true
   InjectDispatcher:
-    excludes: ['**/src/test/**']
+    excludes: ['**/src/test/**', '**/src/testFixtures/**']
+
+complexity:
+  TooManyFunctions:
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+
+exceptions:
+  InstanceOfCheckForException:
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+  ThrowingExceptionsWithoutMessageOrCause:
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+  TooGenericExceptionCaught:
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+
+naming:
+  FunctionNaming:
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+
+performance:
+  ForEachOnRange:
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+  SpreadOperator:
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+
+potential-bugs:
+  UnsafeCallOnNullableType:
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
 
 style:
   ForbiddenMethodCall:
@@ -38,5 +70,7 @@ style:
         reason: 'bottools-core uses kotlin.time.Clock.'
       - value: 'java.time.Duration'
         reason: 'bottools-core uses kotlin.time.Duration.'
+  MagicNumber:
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/*.kts', '**/testFixtures/**']
   MaxLineLength:
     excludeCommentStatements: true

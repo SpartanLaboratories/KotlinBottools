@@ -16,15 +16,24 @@ adds what is specific to this repository.
 - Every public declaration has KDoc. Dokka fails the build on a missing one.
 - A library module declares no logging backend; `verifyNoLoggingBackend` fails the build if one reaches its runtime
   classpath.
+- Test fixtures stay out of every publication. A module may apply `java-test-fixtures`: `bottools.published-library`
+  skips the two variants that plugin adds and the fixtures' sources variant the publishing plugin adds, and
+  `verifyNoPublishedTestFixtures` fails the build on a variant named `testFixtures…` or a capability named
+  `…-test-fixtures` in any generated `.module` file. There is no per-module opt-out; publishing the fixtures is a later
+  change to the convention.
 - A suspend call is wrapped with `suspendCatching`, never `runCatching`, `mapCatching` or `recoverCatching`. detekt's
   `ForbiddenMethodCall` fails the build on a call of `mapCatching` or `recoverCatching` in any library module.
 - `bottools-core` uses the `kotlin.time` types `Instant`, `Clock` and `Duration` (other `java.time` types stay allowed
   at calendar and JDA edges). detekt's `ForbiddenImport` fails the build on an import of `java.time.Instant`, `Clock`
   or `Duration` in `bottools-core`.
 - `config/detekt/detekt.yml` holds the call ban and the import ban beside `SuspendFunSwallowedCancellation`, and
-  loosens two of detekt's default rules: `InjectDispatcher` leaves test sources alone, and `MaxLineLength` leaves
-  comment lines alone, since a KDoc table row cannot wrap. `SampleProject`, in the build-logic tests' support, keeps a
-  copy of the file that a gating test keeps equal.
+  loosens eleven of detekt's default rules. `InjectDispatcher` leaves test sources and test fixtures alone, and
+  `MaxLineLength` leaves comment lines alone, since a KDoc table row cannot wrap. The other nine, which test code trips
+  (`FunctionNaming`, `TooManyFunctions`, `MagicNumber`, `UnsafeCallOnNullableType`,
+  `ThrowingExceptionsWithoutMessageOrCause`, `TooGenericExceptionCaught`, `InstanceOfCheckForException`, `ForEachOnRange`
+  and `SpreadOperator`), leave `src/testFixtures` alone, each restating detekt's list of test paths, which stops at
+  `**/test/**`. Neither source guard has an exemption, so fixtures are held to both. `SampleProject`, in the build-logic
+  tests' support, keeps a copy of the file that a gating test keeps equal.
 
 ## Module layout
 
@@ -60,13 +69,14 @@ network on their first run.
 
 | Command | What it does |
 |---|---|
-| `./gradlew build` | compiles, runs `test` (every set) and every check on every module: the API dump check, detekt, Dokka, the Java floor, logging-backend and metadata checks, and the umbrella's jar checks; at the root, the aggregated API reference and its check |
+| `./gradlew build` | compiles, runs `test` (every set) and every check on every module: the API dump check, detekt, Dokka, the Java floor, logging-backend, metadata and test-fixtures checks, and the umbrella's jar checks; at the root, the aggregated API reference and its check |
 | `./gradlew gatingTest componentTest deterministicTest` | the fast sets; run them before every push |
 | `./gradlew integrationTest e2eTest nonfunctionalTest uatTest` | the slower sets |
 | `./gradlew test` | every set |
 | `./gradlew dokkaGeneratePublicationHtml` | the API reference; fails on an undocumented declaration or a broken KDoc link |
 | `./gradlew apiDump` | rewrites the ABI dumps after an intended API change; review the diff |
 | `./gradlew verifyReleasableMetadata` | checks the published module metadata a release would carry |
+| `./gradlew verifyNoPublishedTestFixtures` | checks that no generated module metadata file carries a test-fixtures variant or capability; every publication runs it first |
 | `./gradlew publishToMavenLocal -Dmaven.repo.local=<folder>` | publishes into a folder of your choice; no signing key is needed at a snapshot version |
 | `./gradlew -p build-logic test integrationTest e2eTest nonfunctionalTest` | the included build's own tests, which `build` does not run |
 

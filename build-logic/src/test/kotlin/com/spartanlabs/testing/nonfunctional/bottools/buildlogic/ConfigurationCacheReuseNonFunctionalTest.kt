@@ -9,9 +9,12 @@ import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
 
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import org.gradle.testkit.runner.BuildResult
+import org.gradle.testkit.runner.TaskOutcome
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
@@ -24,7 +27,8 @@ import org.junit.jupiter.api.TestInstance
  * configuration-cache entry on their first run and reuse it on their second, and no run reports a cache
  * problem.
  *
- * The build holds `lib-a` (with source), `lib-b` (without) and an umbrella shaped like the repository's:
+ * The build holds `lib-a` (with source and test fixtures, so the skip of the fixtures' variants and
+ * `detektTestFixtures` are in the graph), `lib-b` (without) and an umbrella shaped like the repository's:
  * `api` edges with `strictly` pins handed to the metadata check, the modules' sources folded into its
  * sources jar, the Dokka aggregate as its javadoc jar, and the two umbrella jar guards in `check`. So the
  * runs cover detekt, Dokka, the API validator, the Maven publishing plugin and every check task the plugins
@@ -36,6 +40,7 @@ import org.junit.jupiter.api.TestInstance
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class ConfigurationCacheReuseNonFunctionalTest {
 
+    //region setup
     private lateinit var workspace: ProjectWorkspace
     private lateinit var firstCheck: BuildResult
     private lateinit var secondCheck: BuildResult
@@ -61,7 +66,9 @@ class ConfigurationCacheReuseNonFunctionalTest {
     fun closeWorkspace() {
         workspace.close()
     }
+    //endregion
 
+    //region cases
     private fun assertCleanRun(result: BuildResult, entry: String) {
         assertTrue("BUILD SUCCESSFUL" in result.output, result.output)
         assertTrue(entry in result.output, result.output)
@@ -88,6 +95,21 @@ class ConfigurationCacheReuseNonFunctionalTest {
         assertCleanRun(secondPublish, REUSED)
     }
 
+    @Test
+    fun `the fixtures module's check and detekt task pass in the first check, and the check runs in the first publication`() {
+        assertEquals(TaskOutcome.SUCCESS, firstCheck.task(":$FIXTURES_MODULE:verifyNoPublishedTestFixtures")?.outcome, firstCheck.output)
+        assertEquals(TaskOutcome.SUCCESS, firstCheck.task(":$FIXTURES_MODULE:detektTestFixtures")?.outcome, firstCheck.output)
+        assertNotNull(firstPublish.task(":$FIXTURES_MODULE:verifyNoPublishedTestFixtures")?.outcome, firstPublish.output)
+    }
+
+    @Test
+    fun `the fixtures check is up to date in the second check and the second publication`() {
+        assertEquals(TaskOutcome.UP_TO_DATE, secondCheck.task(":$FIXTURES_MODULE:verifyNoPublishedTestFixtures")?.outcome, secondCheck.output)
+        assertEquals(TaskOutcome.UP_TO_DATE, secondPublish.task(":$FIXTURES_MODULE:verifyNoPublishedTestFixtures")?.outcome, secondPublish.output)
+    }
+    //endregion
+
+    //region fixtures
     private companion object {
         const val STORED: String = "Configuration cache entry stored."
         const val REUSED: String = "Configuration cache entry reused."
@@ -96,12 +118,16 @@ class ConfigurationCacheReuseNonFunctionalTest {
         const val PROBLEMS: String = "problems were found"
 
         const val UMBRELLA: String = "umbrella"
+
+        // The module that also applies java-test-fixtures.
+        const val FIXTURES_MODULE: String = "lib-a"
         val MODULES: List<String> = listOf("lib-a", "lib-b")
 
         fun library(): SampleProject =
             SampleProject.publishedLibraryModules("sample", *MODULES.toTypedArray(), UMBRELLA)
                 .withFile("lib-a/src/main/kotlin/sample/a/Greeter.kt", GREETER)
                 .withFile("$UMBRELLA/build.gradle.kts", UMBRELLA_SCRIPT)
+                .withTestFixtures(FIXTURES_MODULE)
 
         // The repository's umbrella: the pins, handed to the metadata check, and its two jars with their guards.
         //language=kotlin
@@ -167,4 +193,5 @@ class ConfigurationCacheReuseNonFunctionalTest {
             }
             """.trimIndent() + "\n"
     }
+    //endregion
 }

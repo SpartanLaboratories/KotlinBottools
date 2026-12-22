@@ -4,8 +4,8 @@ package com.spartanlabs.testing.support.bottools.buildlogic
  * A read-only description of a generated Gradle project for a TestKit check: every file it holds,
  * keyed by its path relative to the project directory (forward slashes), with its full text.
  *
- * Rendering is pure: the factories, [withFile] and [withoutFile] build new values and touch no
- * file system; [ProjectWorkspace.write] puts a sample on disk.
+ * Rendering is pure: the factories, [withFile], [withoutFile] and [withTestFixtures] build new values
+ * and touch no file system; [ProjectWorkspace.write] puts a sample on disk.
  *
  * @property files the project's files, relative path to content; a read-only map.
  */
@@ -52,6 +52,53 @@ class SampleProject private constructor(val files: Map<String, String>) {
         return SampleProject(files.mapKeys { (relativePath, _) -> "$directory/$relativePath" })
     }
 
+    /**
+     * Returns a copy of this project in which [module], or the single-module project's root, also applies `java-test-fixtures`.
+     * This project is unchanged. The copy holds:
+     * - `id("java-test-fixtures")` in the module's `plugins {}` block, on the line before or after the convention plugin's, as
+     *   [order] says;
+     * - `"testFixturesApi"("org.junit.jupiter:junit-jupiter-api:5.11.4")`, a dependency only the fixtures bring, so a POM that
+     *   lists it published them;
+     * - `src/testFixtures/kotlin/sample/FixtureGreeter.kt`, a class with no KDoc and no explicit visibility, which explicit API
+     *   mode and Dokka's undocumented-declaration report do not reach.
+     *
+     * @param module the module directory, which is also its project name; `null` for a single-module project.
+     * @param order where the plugin stands; after the convention plugin by default.
+     * @return the new project description.
+     * @throws NoSuchElementException if the project holds no build script for [module].
+     * @throws IllegalArgumentException if the script has no plain `id("bottools.kotlin-library")` or
+     *   `id("bottools.published-library")` line to anchor on, as the root script of a multi-module sample, which says
+     *   `apply false`, has not.
+     */
+    fun withTestFixtures(module: String? = null, order: FixturesOrder = FixturesOrder.AFTER_CONVENTION): SampleProject {
+        val prefix = module?.let { "$it/" }.orEmpty()
+        val scriptPath = "${prefix}build.gradle.kts"
+        val script = files[scriptPath] ?: throw NoSuchElementException("The sample holds no file '$scriptPath': ${files.keys}")
+        val anchor = requireNotNull(CONVENTION_PLUGIN_LINE.find(script)) {
+            "The script '$scriptPath' has no plain bottools.kotlin-library or bottools.published-library line to anchor on"
+        }
+        val pluginLine = "    id(\"java-test-fixtures\")"
+        val withPlugin = when (order) {
+            FixturesOrder.BEFORE_CONVENTION -> script.replaceRange(anchor.range, "$pluginLine\n${anchor.value}")
+            FixturesOrder.AFTER_CONVENTION -> script.replaceRange(anchor.range, "${anchor.value}\n$pluginLine")
+        }
+        return SampleProject(
+            files + mapOf(
+                scriptPath to withPlugin + FIXTURES_DEPENDENCY,
+                "${prefix}src/testFixtures/kotlin/sample/FixtureGreeter.kt" to FIXTURE_GREETER,
+            ),
+        )
+    }
+
+    /** Where `java-test-fixtures` stands in a module's `plugins {}` block, relative to its convention plugin. */
+    enum class FixturesOrder {
+        /** On the line before the convention plugin's. */
+        BEFORE_CONVENTION,
+
+        /** On the line after the convention plugin's. */
+        AFTER_CONVENTION,
+    }
+
     /** The starting point of every project description, the factories and the paths of their files. */
     companion object {
         /** A project that holds no file yet. */
@@ -85,6 +132,8 @@ class SampleProject private constructor(val files: Map<String, String>) {
          * - the documented public class `sample.Greeter` at [GREETER_PATH];
          * - [COMPONENT_TEST_CLASS] at [COMPONENT_TEST_PATH], with one test of `Greeter` and the test
          *   [METADATA_VERSION_TEST].
+         *
+         * [withTestFixtures] gives it test fixtures.
          *
          * @param rootProjectName the root project's name, which also names the jar.
          * @return the project description.
@@ -160,7 +209,8 @@ class SampleProject private constructor(val files: Map<String, String>) {
          *
          * It holds the files of [kotlinLibraryModules] with that plugin in place of `bottools.kotlin-library`,
          * no group or version in the module scripts, `gradle.properties` that also switches Dokka to its V2
-         * plugin mode, and the two Dokka theme placeholders at the root.
+         * plugin mode, and the two Dokka theme placeholders at the root. [withTestFixtures] gives a module test
+         * fixtures.
          *
          * @param rootProjectName the root project's name.
          * @param modules the module directory names, which are also the project names and the artifact ids;
@@ -260,6 +310,17 @@ class SampleProject private constructor(val files: Map<String, String>) {
             org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=1g
             """.trimIndent() + "\n"
 
+        // The line withTestFixtures anchors on: a module's own convention plugin, never the root's `apply false`.
+        //language=RegExp
+        private val CONVENTION_PLUGIN_LINE: Regex = Regex("""(?m)^    id\("bottools\.(?:kotlin|published)-library"\)$""")
+
+        //language=kotlin
+        private val FIXTURES_DEPENDENCY: String = "\n" + """
+            dependencies {
+                "testFixturesApi"("org.junit.jupiter:junit-jupiter-api:5.11.4")
+            }
+            """.trimIndent() + "\n"
+
         //language=Properties
         private val DOKKA_V2_PROPERTIES: String = """
             org.jetbrains.dokka.experimental.gradle.pluginMode=V2Enabled
@@ -271,18 +332,50 @@ class SampleProject private constructor(val files: Map<String, String>) {
         internal val DETEKT_CONFIG: String = """
             # Only the overrides live here: buildUponDefaultConfig keeps the rest of detekt's default rule set.
             # Three rules are switched on, each inactive by default:
-            # - SuspendFunSwallowedCancellation needs type resolution, which only detektMain and detektTest have; the
-            #   convention plugin puts both on `check`.
+            # - SuspendFunSwallowedCancellation needs type resolution, which the per-compilation tasks have (detektMain,
+            #   detektTest and, in a module with test fixtures, detektTestFixtures); the convention plugin puts each on `check`.
             # - ForbiddenMethodCall is a source guard and needs type resolution as well; the plain `detekt` task drops it.
             # - ForbiddenImport is a source guard that reads import lines only, so every detekt task runs it.
-            # Two default rules are loosened:
-            # - InjectDispatcher leaves test sources alone: a test may name the real dispatcher it runs on.
+            # Eleven default rules are loosened. Two of them:
+            # - InjectDispatcher leaves test sources and test fixtures alone: a test may name the real dispatcher it runs on.
             # - MaxLineLength leaves comment lines alone: a KDoc table row cannot wrap.
+            # The other nine, which test code trips, leave test fixtures (src/testFixtures) alone, as detekt's defaults leave
+            # test sources alone: FunctionNaming, TooManyFunctions, MagicNumber, UnsafeCallOnNullableType,
+            # ThrowingExceptionsWithoutMessageOrCause, TooGenericExceptionCaught, InstanceOfCheckForException, ForEachOnRange and
+            # SpreadOperator. detekt's test paths stop at `**/test/**` and its siblings, and a list set here replaces the default
+            # list, so each of the nine restates detekt's eight paths, keeps any other default entry and ends with
+            # `**/testFixtures/**`. Neither source guard has an `excludes`: fixtures are held to both.
             coroutines:
               SuspendFunSwallowedCancellation:
                 active: true
               InjectDispatcher:
-                excludes: ['**/src/test/**']
+                excludes: ['**/src/test/**', '**/src/testFixtures/**']
+
+            complexity:
+              TooManyFunctions:
+                excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+
+            exceptions:
+              InstanceOfCheckForException:
+                excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+              ThrowingExceptionsWithoutMessageOrCause:
+                excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+              TooGenericExceptionCaught:
+                excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+
+            naming:
+              FunctionNaming:
+                excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+
+            performance:
+              ForEachOnRange:
+                excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+              SpreadOperator:
+                excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+
+            potential-bugs:
+              UnsafeCallOnNullableType:
+                excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
 
             style:
               ForbiddenMethodCall:
@@ -309,12 +402,24 @@ class SampleProject private constructor(val files: Map<String, String>) {
                     reason: 'bottools-core uses kotlin.time.Clock.'
                   - value: 'java.time.Duration'
                     reason: 'bottools-core uses kotlin.time.Duration.'
+              MagicNumber:
+                excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/*.kts', '**/testFixtures/**']
               MaxLineLength:
                 excludeCommentStatements: true
             """.trimIndent() + "\n"
         //endregion
 
         //region source templates
+        //language=kotlin
+        private val FIXTURE_GREETER: String = """
+            package sample
+
+            // No KDoc and no explicit visibility, on purpose: explicit API mode and Dokka's undocumented-declaration report do not reach test fixtures.
+            class FixtureGreeter {
+                fun greet(name: String): String = "Hello, " + name
+            }
+            """.trimIndent() + "\n"
+
         //language=kotlin
         private val GREETER: String = """
             package sample

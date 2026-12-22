@@ -42,6 +42,13 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   `mapCatching` and `recoverCatching` in every library module and a ban on importing `java.time.Instant`, `Clock` and
   `Duration` in `bottools-core`. The detekt configuration also loosens two default rules: `InjectDispatcher` leaves
   test sources alone, and `MaxLineLength` leaves comment lines alone.
+- The conventions for unpublished test fixtures: `bottools.published-library` skips the three test-fixtures variants
+  (`testFixturesApiElements`, `testFixturesRuntimeElements` and `testFixturesSourcesElements`) of every module that
+  applies `java-test-fixtures`, with no per-module opt-out; `verifyNoPublishedTestFixtures`, a fourth check of what is
+  published, fails on a test-fixtures variant or capability in a generated `.module` file, joins `check` and runs before
+  every publication; and `config/detekt/detekt.yml` leaves `src/testFixtures` alone in `InjectDispatcher` and in nine
+  rules that test code trips, while the two source guards and `SuspendFunSwallowedCancellation` still read it. No module
+  applies the plugin yet.
 
 ### Changed
 

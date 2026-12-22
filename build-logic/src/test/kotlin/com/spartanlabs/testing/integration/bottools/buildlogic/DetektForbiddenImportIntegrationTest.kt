@@ -25,8 +25,8 @@ import org.junit.jupiter.api.TestInstance
  * on for the sources of `bottools-core` with a ban on `java.time.Instant`, `java.time.Clock` and `java.time.Duration`,
  * runs in `check` through `bottools.kotlin-library`. The rule reads import lines only, so every detekt task runs it:
  * - an import of each banned type in `bottools-core`'s main sources fails `check` at `detektMain` and at the plain
- *   `detekt` task, and one in its test sources fails it at `detektTest`, each finding naming the rule, the file and
- *   the banned type;
+ *   `detekt` task, one in its test sources fails it at `detektTest`, and one in its test fixtures fails it at
+ *   `detektTestFixtures`, each finding naming the rule, the file and the banned type;
  * - an import under another name is reported by the type's own name;
  * - another `java.time` type is not reported;
  * - a star import of `java.time` is failed by detekt's `WildcardImport`;
@@ -38,8 +38,8 @@ import org.junit.jupiter.api.TestInstance
  * holds the line detekt prints when its analysis met compiler errors.
  *
  * `apiDump` runs in a build of its own before `check`, which also runs `apiCheck`, and `check` runs with
- * `--continue`, since three detekt tasks fail and any may run first. Every build runs with [NestedBuild.run], so
- * that each test fails on its own assertion.
+ * `--continue`, since all four detekt tasks of `bottools-core` fail and any may run first. Every build runs with
+ * [NestedBuild.run], so that each test fails on its own assertion.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class DetektForbiddenImportIntegrationTest {
@@ -59,6 +59,7 @@ class DetektForbiddenImportIntegrationTest {
     @BeforeAll
     fun runBuilds() {
         val modules = SampleProject.kotlinLibraryModules("sample", CORE, SIBLING)
+            .withTestFixtures(CORE)
             .appendedTo("$CORE/build.gradle.kts", DEBUG)
             .appendedTo("$SIBLING/build.gradle.kts", DEBUG)
             .withFile("$CORE_MAIN/$ALLOWED_FILE", coreSource(ALLOWED_FILE, "java.time.OffsetDateTime", "OffsetDateTime"))
@@ -87,11 +88,12 @@ class DetektForbiddenImportIntegrationTest {
         assertEquals(TaskOutcome.SUCCESS, dump.task(":$CORE:compileKotlin")?.outcome, dump.output)
         assertEquals(TaskOutcome.SUCCESS, dump.task(":$SIBLING:compileKotlin")?.outcome, dump.output)
         assertEquals(TaskOutcome.SUCCESS, check.task(":$CORE:compileTestKotlin")?.outcome, check.output)
+        assertEquals(TaskOutcome.SUCCESS, check.task(":$CORE:compileTestFixturesKotlin")?.outcome, check.output)
     }
 
     @Test
     fun `a banned import fails check at every detekt task of the guarded module`() {
-        listOf("detektMain", "detektTest", "detekt").forEach { task ->
+        listOf("detektMain", "detektTest", "detektTestFixtures", "detekt").forEach { task ->
             assertEquals(TaskOutcome.FAILED, check.task(":$CORE:$task")?.outcome, "$task: ${check.output}")
         }
     }
@@ -150,6 +152,7 @@ class DetektForbiddenImportIntegrationTest {
 
         const val CORE_MAIN: String = "$CORE/src/main/kotlin/sample/core"
         const val CORE_TEST: String = "$CORE/src/test/kotlin/sample/core"
+        const val CORE_FIXTURES: String = "$CORE/src/testFixtures/kotlin/sample/core"
 
         // No file name is part of another.
         const val ALLOWED_FILE: String = "ImportsOffsetDateTime.kt"
@@ -173,6 +176,7 @@ class DetektForbiddenImportIntegrationTest {
             seed(CORE_MAIN, "ImportsDuration.kt", "java.time.Duration", "Duration", "java.time.Duration"),
             seed(CORE_MAIN, "ImportsAliased.kt", "java.time.Instant as JavaInstant", "JavaInstant", "java.time.Instant"),
             seed(CORE_TEST, "ImportsInTest.kt", "java.time.Instant", "Instant", "java.time.Instant"),
+            seed(CORE_FIXTURES, "ImportsInFixtures.kt", "java.time.Instant", "Instant", "java.time.Instant"),
         )
 
         // detekt's debug output.

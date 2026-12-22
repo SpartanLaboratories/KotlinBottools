@@ -99,8 +99,8 @@
   "wip": {
     "step": "implementation",
     "since": "2026-12-07T00:33:53Z",
-    "updated": "2026-12-07T00:33:53Z",
-    "detail": "0 of 9 units landed; #64 in progress; #65 up next.",
+    "updated": "2026-12-21T22:10:35Z",
+    "detail": "1 of 9 units landed; #65 in progress; #66 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -114,7 +114,7 @@
       "landed"
     ],
     "current": [
-      "failure-foundations.built"
+      "test-fixtures-packaging.built"
     ],
     "questions": [],
     "research": null,
@@ -549,7 +549,7 @@
         }
       ]
     },
-    "next": "test-fixtures-packaging",
+    "next": "ids-and-names",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -928,6 +928,16 @@
       "date": "2026-12-07",
       "column": "built",
       "label": "#64 started"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "#64 landed"
+    },
+    {
+      "date": "2026-12-21",
+      "column": "built",
+      "label": "#65 started"
     }
   ],
   "rows": [
@@ -945,1607 +955,9 @@
         "issue": 64,
         "board": "64-failure-foundations/dashboard.html",
         "folder": "64-failure-foundations/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-13T08:24:21Z",
-          "updated": "2026-12-13T09:20:40Z",
-          "detail": "Document: 7 of 7 tasks done; every task done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "note": "No defect in the production code; every test passes and none is skipped. Asked for: a component test of `suspendCatching` in which a cancelled caller receives the value of a block that finishes; the first two work commits passing the static analysis on their own, since the two loosened rules (`MaxLineLength` for comment lines, `InjectDispatcher` for test sources) arrive only with the third; the consequences matching the built ABI dump; and recorded decisions on the test sets the plan left open and on pinning the two loosened rules.",
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-13",
-              "at": "2026-12-13T05:06:38Z",
-              "findings": {
-                "test": 7,
-                "code": 4
-              },
-              "severity": {
-                "minor": 2,
-                "other": 9
-              },
-              "route": "re-plan-then-remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/ca070e8d/tests/index.html"
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-13",
-              "at": "2026-12-13T07:53:14Z",
-              "findings": {
-                "test": 2,
-                "code": 2
-              },
-              "severity": {
-                "minor": 2,
-                "other": 2
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/949b5d33/tests/index.html",
-              "note": "No defect in the production code; all 231 tests pass, none is skipped, and each of the first two work commits now passes on its own. Asked for: a component test in which a cancellation captured as a failure passes through `recoverFailure` as a value, in `RecoverFailureTest`; two cancellation cases of the cross-module test, `ResultHelpersLinkageTest`, made independent of real elapsed time; and two corrections to the consequences document, which touch no Row."
-            },
-            {
-              "pass": 3,
-              "verdict": "changes-requested",
-              "date": "2026-12-13",
-              "at": "2026-12-13T08:11:06Z",
-              "findings": {
-                "test": 0,
-                "code": 2
-              },
-              "severity": {
-                "minor": 2,
-                "other": 0
-              },
-              "route": "on-the-spot",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dda89436/tests/index.html",
-              "note": "No defect in the code or the tests; all 120 tests of the modules the fixes touched pass, none is skipped, and every test set is compliant. Two sentences of the record documents were corrected on the spot: the consequences document now names one more build-logic call site left as it is, `PublishedJvmVersionAttributeIntegrationTest`, which touches no Row; and the as-built record's deviation 4.8 now names both tests `RecoverFailureTest` holds beyond the plan's row, under its new heading, which the Row for the `Result` helpers now refers to."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-64-failure-foundations",
-          "event": {
-            "name": "document",
-            "at": "2026-12-13T09:20:40Z",
-            "note": "7 of 7 tasks done"
-          },
-          "plan": {
-            "state": "re-pass",
-            "from": "qa",
-            "pass": 1,
-            "since": "2026-12-13T05:06:38Z"
-          },
-          "stages": [
-            {
-              "id": "s1",
-              "name": "Failure base and parse failure",
-              "state": "done",
-              "rows": [
-                "failure-base",
-                "abi-dump-and-version"
-              ],
-              "brief": "Adds the stackless failure base and the parse failure kind, with their tests and their entries in the ABI dump.",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "BotToolsException and its test"
-                },
-                {
-                  "id": "b",
-                  "name": "ValueFormatException and its test"
-                },
-                {
-                  "id": "c",
-                  "name": "The ABI dump"
-                }
-              ],
-              "started": "2026-12-07T01:49:59Z",
-              "report": "The failure base and the parse failure are built with their component tests and their entries in the ABI dump, and the core module's checks pass. Two points differ from the plan: the blank-check message reads \"The expected value must not be blank\", and the base class suppresses the detekt rule that reports an abstract class with no abstract member.",
-              "late": true
-            },
-            {
-              "id": "s2",
-              "name": "Result helpers and suspendCatching",
-              "state": "done",
-              "rows": [
-                "result-helpers",
-                "suspend-catching",
-                "coroutines-test-entry",
-                "abi-dump-and-version"
-              ],
-              "brief": "Adds the three Result helpers and suspendCatching, tested on the coroutines test library, with their entries in the ABI dump.",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "Catalog entry and core test dependency"
-                },
-                {
-                  "id": "b",
-                  "name": "Results.kt"
-                },
-                {
-                  "id": "c",
-                  "name": "Tests of the three helpers"
-                },
-                {
-                  "id": "d",
-                  "name": "Tests of suspendCatching"
-                },
-                {
-                  "id": "e",
-                  "name": "The ABI dump"
-                }
-              ],
-              "started": "2026-12-08T01:28:43Z",
-              "finished": "2026-12-08T05:19:56Z",
-              "report": "Stage s2 is built: the three Result helpers and suspendCatching, their component tests, the coroutines test library on the core module's test classpath, and the regenerated ABI dump. The core module's check passes. Comment lines are now exempt from the line-length limit, so the KDoc contract table can keep its long rows."
-            },
-            {
-              "id": "s3",
-              "name": "Inheritance marker",
-              "state": "done",
-              "rows": [
-                "inheritance-marker",
-                "abi-dump-and-version"
-              ],
-              "brief": "Adds the marker that gates implementing a seam, with its test and its entry in the ABI dump.",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "ExperimentalForInheritanceBotToolsApi"
-                },
-                {
-                  "id": "b",
-                  "name": "Its component test"
-                },
-                {
-                  "id": "c",
-                  "name": "The ABI dump"
-                }
-              ],
-              "started": "2026-12-08T05:19:56Z",
-              "finished": "2026-12-10T23:05:12Z",
-              "report": "Stages s3 to s5 are built. The inheritance marker has its component tests and its entry in the regenerated ABI dump, and the core module passes every check. The SQLite module has the coroutines test library on its test classpath and its first test source, the integration tests that call the three Result helpers and suspendCatching across modules with lambdas that really suspend, on a real dispatcher and on the test scheduler. Both modules pass their checks. Test sources are now exempt from the rule against naming a dispatcher directly. The source guards are next."
-            },
-            {
-              "id": "s4",
-              "name": "Core checks",
-              "state": "done",
-              "rows": [
-                "failure-base",
-                "result-helpers",
-                "suspend-catching",
-                "inheritance-marker",
-                "coroutines-test-entry",
-                "abi-dump-and-version"
-              ],
-              "brief": "The core module builds and passes every check with the new code.",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "Run the core module's checks"
-                }
-              ],
-              "finished": "2026-12-10T23:05:12Z",
-              "report": "Stages s3 to s5 are built. The inheritance marker has its component tests and its entry in the regenerated ABI dump, and the core module passes every check. The SQLite module has the coroutines test library on its test classpath and its first test source, the integration tests that call the three Result helpers and suspendCatching across modules with lambdas that really suspend, on a real dispatcher and on the test scheduler. Both modules pass their checks. Test sources are now exempt from the rule against naming a dispatcher directly. The source guards are next."
-            },
-            {
-              "id": "s5",
-              "name": "Cross-module guard",
-              "state": "done",
-              "rows": [
-                "cross-module-guard",
-                "coroutines-test-entry"
-              ],
-              "brief": "Calls the helpers and suspendCatching from a second module on real suspension.",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "Test dependency of bottools-data-sqlite"
-                },
-                {
-                  "id": "b",
-                  "name": "The linkage test"
-                }
-              ],
-              "finished": "2026-12-10T23:05:12Z",
-              "report": "Stages s3 to s5 are built. The inheritance marker has its component tests and its entry in the regenerated ABI dump, and the core module passes every check. The SQLite module has the coroutines test library on its test classpath and its first test source, the integration tests that call the three Result helpers and suspendCatching across modules with lambdas that really suspend, on a real dispatcher and on the test scheduler. Both modules pass their checks. Test sources are now exempt from the rule against naming a dispatcher directly. The source guards are next."
-            },
-            {
-              "id": "s6",
-              "name": "Source guards",
-              "state": "done",
-              "rows": [
-                "source-guards"
-              ],
-              "brief": "Switches on the call ban and the java.time import guard in the shared detekt configuration.",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "The two rules in detekt.yml"
-                },
-                {
-                  "id": "b",
-                  "name": "The sample projects' copy of the configuration"
-                },
-                {
-                  "id": "c",
-                  "name": "The gating tests"
-                }
-              ],
-              "started": "2026-12-10T23:05:12Z",
-              "finished": "2026-12-10T23:22:07Z",
-              "report": "Stage s6 is built: the detekt configuration holds the two source guards, the ban on mapCatching and recoverCatching and the ban on importing java.time.Instant, Clock and Duration in bottools-core; the sample projects write the repository's configuration in full; and the gating tests check both guards, the folder the import guard names, and that the copy equals the file. The gating tests pass and both library modules pass their checks. The nested-build proofs are next."
-            },
-            {
-              "id": "s7",
-              "name": "Nested-build proofs",
-              "state": "done",
-              "rows": [
-                "detekt-fixture",
-                "source-guards"
-              ],
-              "brief": "Proves the two guards and the shipped shape of suspendCatching on sample projects.",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "Shipped-shape fixtures"
-                },
-                {
-                  "id": "b",
-                  "name": "The call-ban proof"
-                },
-                {
-                  "id": "c",
-                  "name": "The import-guard proof"
-                }
-              ],
-              "started": "2026-12-10T23:22:07Z",
-              "finished": "2026-12-13T04:14:06Z",
-              "report": "Stage s7 is built: the nested-build proofs. The swallowed-cancellation integration tests now build with the repository's configuration and show that the body suspendCatching ships with is accepted while the same body with braces around its ensureActive call is reported. Two new integration test classes show that the call ban reports mapCatching and recoverCatching in main and test sources and leaves map and recover alone, and that the import guard reports the three banned java.time imports in a module named bottools-core and leaves a sibling module alone. All three classes pass. The documents are next."
-            },
-            {
-              "id": "s8",
-              "name": "Documents",
-              "state": "done",
-              "rows": [
-                "readme-changelog"
-              ],
-              "brief": "Brings the README, the CHANGELOG and CONTRIBUTING up to date.",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "README",
-                  "state": "done",
-                  "finished": "2026-12-13T04:25:06Z"
-                },
-                {
-                  "id": "b",
-                  "name": "CHANGELOG",
-                  "state": "done",
-                  "finished": "2026-12-13T04:25:24Z"
-                },
-                {
-                  "id": "c",
-                  "name": "CONTRIBUTING",
-                  "state": "done",
-                  "finished": "2026-12-13T04:25:57Z"
-                }
-              ],
-              "started": "2026-12-13T04:14:06Z",
-              "finished": "2026-12-13T04:26:11Z",
-              "report": "The README now says bottools-core holds the three stability markers and the failure model. The CHANGELOG has one entry under Unreleased, Added, for the failure base, the parse failure, the Result helpers, suspendCatching, the inheritance marker, the coroutines test library, the cross-module test and the two detekt guards. CONTRIBUTING names the three markers, updates the bottools-core row of the module table, and gains the rule on suspendCatching, the rule on the kotlin.time types and an item on what the detekt configuration holds. One deviation: the CHANGELOG entry and CONTRIBUTING also name the two default rules the detekt configuration loosens (InjectDispatcher for test sources, MaxLineLength for comment lines), which the plan's text for these documents does not list."
-            },
-            {
-              "id": "s9",
-              "name": "Verification",
-              "state": "done",
-              "rows": [
-                "failure-base",
-                "result-helpers",
-                "suspend-catching",
-                "inheritance-marker",
-                "coroutines-test-entry",
-                "cross-module-guard",
-                "detekt-fixture",
-                "source-guards",
-                "abi-dump-and-version"
-              ],
-              "brief": "Runs every check and test the change exercises.",
-              "steps": [
-                {
-                  "id": "a",
-                  "name": "Run the commands of section 8.3",
-                  "state": "done",
-                  "finished": "2026-12-13T04:33:16Z"
-                }
-              ],
-              "started": "2026-12-13T04:26:11Z",
-              "finished": "2026-12-13T04:33:21Z",
-              "report": "Every command of the plan's section 8.3 passed. The check of bottools-core and the check of bottools-data-sqlite pass, the API dump check, detekt, Dokka and the component and integration tests of the two modules included. The detekt, detektMain and detektTest tasks of every library module pass with the two new rules. The umbrella's sources and javadoc jar checks and the aggregated API reference check pass. In build-logic, the gating tests pass, the seven nested-build integration classes that run a detekt task pass, and the configuration-cache reuse test passes. The contract table of suspendCatching renders in the generated API reference as one table with its six rows. Two points differ from the plan and are recorded as deviations: the generated API dump holds flatMap, foldFailure and suspendCatching under their own names and no line for recoverFailure, where the plan expects four mangled names; and Results.kt holds no note that the ensureActive line must not be reformatted, which the plan's risks section mentions and its file-by-file section does not."
-            }
-          ],
-          "remediation": {
-            "pass": 3,
-            "route": "on-the-spot"
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-13T08:12:41Z",
-                "finished": "2026-12-13T08:24:21Z",
-                "report": "The review found seventeen documentation points, none in the API reference's build: six KDoc sentences that overstate or omit part of a contract, and line comments missing on the cancellation mechanics of the tests. They are being applied to the comments and KDoc only."
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-13T08:24:21Z",
-                "finished": "2026-12-13T08:48:12Z",
-                "report": "The review's findings are applied to KDoc and line comments in nine files, with no change to behaviour or the ABI dump, and the Dokka build completes with no warning. The plan, the as-built record and the consequences are now being brought in line with what is built."
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "finished": "2026-12-13T08:48:12Z",
-                "report": "The review's findings are applied to KDoc and line comments in nine files, with no change to behaviour or the ABI dump, and the Dokka build completes with no warning. The plan, the as-built record and the consequences are now being brought in line with what is built."
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-13T08:48:12Z",
-                "finished": "2026-12-13T09:07:41Z",
-                "report": "The as-built record now describes what is built, with eighteen deviations from the plan; the consequences name the known gaps and follow-ups; the phase and roadmap architecture each carry a dated note on foldFailure's wrap of a captured cancellation. The README and CHANGELOG already describe the change under Unreleased and no version moved, so neither changes. Headings of final-implementation.md changed: section 3.5 is now \"The nonfunctional bound\", section 3.6 is removed, sections 4.12 and 4.13 are replaced (their old anchors no longer exist; the import-group label is described in section 1 and the ABI dump in section 3.4, \"The compiled facade\"), and sections 4.16 to 4.18 are added, so board references to the removed anchors need repointing."
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "finished": "2026-12-13T09:07:41Z",
-                "report": "The as-built record now describes what is built, with eighteen deviations from the plan; the consequences name the known gaps and follow-ups; the phase and roadmap architecture each carry a dated note on foldFailure's wrap of a captured cancellation. The README and CHANGELOG already describe the change under Unreleased and no version moved, so neither changes. Headings of final-implementation.md changed: section 3.5 is now \"The nonfunctional bound\", section 3.6 is removed, sections 4.12 and 4.13 are replaced (their old anchors no longer exist; the import-group label is described in section 1 and the ABI dump in section 3.4, \"The compiled facade\"), and sections 4.16 to 4.18 are added, so board references to the removed anchors need repointing."
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-13T09:07:41Z",
-                "finished": "2026-12-13T09:18:08Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-13T09:18:08Z",
-                "finished": "2026-12-13T09:20:40Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-07T00:33:53Z",
-                "endedBy": "sized",
-                "to": "plan"
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-07T00:33:53Z",
-                "ended": "2026-12-07T00:55:19Z",
-                "endedBy": "research-planning",
-                "to": "research",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-07T00:33:53Z"
-                },
-                "detail": "Unit 1 of the core foundation: the failure base, the Result helpers, suspendCatching, the inheritance marker and their guards; the unit's slice of the design is re-checked against the code before it is built.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-07T00:33:53Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "current",
-                      "started": "2026-12-07T00:33:53Z"
-                    },
-                    {
-                      "id": "write",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                }
-              },
-              {
-                "since": "2026-12-07T01:13:11Z",
-                "ended": "2026-12-07T01:48:35Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-07T01:47:32Z"
-                },
-                "detail": "consequences.md records the new public API of bottools-core and its ABI dump, the reach of the shared detekt configuration over every library module and every sample build, the contracts with the sibling units, eight known gaps and six follow-ups.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-07T00:33:53Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-07T00:33:53Z",
-                      "finished": "2026-12-07T01:16:12Z",
-                      "report": "The unit's slice still fits the code at 84ed6ea: every place it cites holds, no sibling unit has landed, and detekt 2.0.0-alpha.6 carries both source guards."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-07T01:16:12Z",
-                      "finished": "2026-12-07T01:31:05Z",
-                      "report": "The draft holds the failure base, the parse failure, the Result helpers, suspendCatching and the inheritance marker with their component tests, the cross-module guard, the two detekt guards with their gating and nested-build proofs, and the document updates, in ten stages."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-07T01:31:05Z",
-                      "finished": "2026-12-07T01:42:50Z",
-                      "report": "The check found that the stages adding public API left the ABI dump to a later stage, that the rule-off detekt configuration would also switch the two new guards off, and that the seam with the test-fixtures unit's detekt edits was not pinned; each was fixed in the plan, which is accepted.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-07T01:42:50Z",
-                      "finished": "2026-12-07T01:47:32Z",
-                      "report": "consequences.md records the new public API of bottools-core and its ABI dump, the reach of the shared detekt configuration over every library module and every sample build, the contracts with the sibling units, eight known gaps and six follow-ups."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-07T01:47:32Z",
-                      "finished": "2026-12-07T01:48:35Z",
-                      "report": "The plan is accepted with nothing left open: nine stages build the failure base, the Result helpers, suspendCatching, the inheritance marker and their guards, and the consequences record what the later units must honour."
-                    }
-                  ]
-                }
-              }
-            ],
-            "research": [
-              {
-                "since": "2026-12-07T00:55:19Z",
-                "ended": "2026-12-07T01:13:11Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "verification-started",
-                  "at": "2026-12-07T01:07:31Z"
-                },
-                "detail": "Research: verifying 1 finding.",
-                "research": {
-                  "phase": "complete",
-                  "drafted": 0,
-                  "since": {
-                    "planning": "2026-12-07T00:55:19Z",
-                    "research": "2026-12-07T00:56:50Z",
-                    "verification": "2026-12-07T01:07:31Z",
-                    "complete": "2026-12-07T01:13:11Z"
-                  }
-                },
-                "questions": [
-                  {
-                    "question": "detekt-forbidden-rules",
-                    "rows": [
-                      "source-guards"
-                    ],
-                    "findings": "research/detekt-forbidden-rules.md",
-                    "state": "complete",
-                    "started": "2026-12-07T00:56:50Z",
-                    "returned": "2026-12-07T01:06:48Z"
-                  }
-                ]
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-07T01:48:35Z",
-                "ended": "2026-12-07T01:49:59Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-07T01:48:35Z"
-                },
-                "detail": "The plan is accepted with nothing left open: nine stages build the failure base, the Result helpers, suspendCatching, the inheritance marker and their guards, and the consequences record what the later units must honour.",
-                "branch": "feat/issue-64-failure-foundations"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-07T01:49:59Z",
-                "ended": "2026-12-07T01:50:18Z",
-                "endedBy": "halted",
-                "to": "implementation",
-                "event": {
-                  "name": "branch-cut",
-                  "at": "2026-12-07T01:49:59Z"
-                },
-                "detail": "Branch `feat/issue-64-failure-foundations` cut; implementation starts at s1: Failure base and parse failure.",
-                "stages": [
-                  {
-                    "id": "s1",
-                    "name": "Failure base and parse failure",
-                    "state": "current",
-                    "rows": [
-                      "failure-base",
-                      "abi-dump-and-version"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "BotToolsException and its test"
-                      },
-                      {
-                        "id": "b",
-                        "name": "ValueFormatException and its test"
-                      },
-                      {
-                        "id": "c",
-                        "name": "The ABI dump"
-                      }
-                    ],
-                    "brief": "Adds the stackless failure base and the parse failure kind, with their tests and their entries in the ABI dump.",
-                    "started": "2026-12-07T01:49:59Z"
-                  },
-                  {
-                    "id": "s2",
-                    "name": "Result helpers and suspendCatching",
-                    "state": "todo",
-                    "rows": [
-                      "result-helpers",
-                      "suspend-catching",
-                      "coroutines-test-entry",
-                      "abi-dump-and-version"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Catalog entry and core test dependency"
-                      },
-                      {
-                        "id": "b",
-                        "name": "Results.kt"
-                      },
-                      {
-                        "id": "c",
-                        "name": "Tests of the three helpers"
-                      },
-                      {
-                        "id": "d",
-                        "name": "Tests of suspendCatching"
-                      },
-                      {
-                        "id": "e",
-                        "name": "The ABI dump"
-                      }
-                    ],
-                    "brief": "Adds the three Result helpers and suspendCatching, tested on the coroutines test library, with their entries in the ABI dump."
-                  },
-                  {
-                    "id": "s3",
-                    "name": "Inheritance marker",
-                    "state": "todo",
-                    "rows": [
-                      "inheritance-marker",
-                      "abi-dump-and-version"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "ExperimentalForInheritanceBotToolsApi"
-                      },
-                      {
-                        "id": "b",
-                        "name": "Its component test"
-                      },
-                      {
-                        "id": "c",
-                        "name": "The ABI dump"
-                      }
-                    ],
-                    "brief": "Adds the marker that gates implementing a seam, with its test and its entry in the ABI dump."
-                  },
-                  {
-                    "id": "s4",
-                    "name": "Core checks",
-                    "state": "todo",
-                    "rows": [
-                      "failure-base",
-                      "result-helpers",
-                      "suspend-catching",
-                      "inheritance-marker",
-                      "coroutines-test-entry",
-                      "abi-dump-and-version"
-                    ],
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Run the core module's checks"
-                      }
-                    ],
-                    "brief": "The core module builds and passes every check with the new code."
-                  },
-                  {
-                    "id": "s5",
-                    "name": "Cross-module guard",
-                    "state": "todo",
-                    "rows": [
-                      "cross-module-guard",
-                      "coroutines-test-entry"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Test dependency of bottools-data-sqlite"
-                      },
-                      {
-                        "id": "b",
-                        "name": "The linkage test"
-                      }
-                    ],
-                    "brief": "Calls the helpers and suspendCatching from a second module on real suspension."
-                  },
-                  {
-                    "id": "s6",
-                    "name": "Source guards",
-                    "state": "todo",
-                    "rows": [
-                      "source-guards"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "The two rules in detekt.yml"
-                      },
-                      {
-                        "id": "b",
-                        "name": "The sample projects' copy of the configuration"
-                      },
-                      {
-                        "id": "c",
-                        "name": "The gating tests"
-                      }
-                    ],
-                    "brief": "Switches on the call ban and the java.time import guard in the shared detekt configuration."
-                  },
-                  {
-                    "id": "s7",
-                    "name": "Nested-build proofs",
-                    "state": "todo",
-                    "rows": [
-                      "detekt-fixture",
-                      "source-guards"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Shipped-shape fixtures"
-                      },
-                      {
-                        "id": "b",
-                        "name": "The call-ban proof"
-                      },
-                      {
-                        "id": "c",
-                        "name": "The import-guard proof"
-                      }
-                    ],
-                    "brief": "Proves the two guards and the shipped shape of suspendCatching on sample projects."
-                  },
-                  {
-                    "id": "s8",
-                    "name": "Documents",
-                    "state": "todo",
-                    "rows": [
-                      "readme-changelog"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "README"
-                      },
-                      {
-                        "id": "b",
-                        "name": "CHANGELOG"
-                      },
-                      {
-                        "id": "c",
-                        "name": "CONTRIBUTING"
-                      }
-                    ],
-                    "brief": "Brings the README, the CHANGELOG and CONTRIBUTING up to date."
-                  },
-                  {
-                    "id": "s9",
-                    "name": "Verification",
-                    "state": "todo",
-                    "rows": [
-                      "failure-base",
-                      "result-helpers",
-                      "suspend-catching",
-                      "inheritance-marker",
-                      "coroutines-test-entry",
-                      "cross-module-guard",
-                      "detekt-fixture",
-                      "source-guards",
-                      "abi-dump-and-version"
-                    ],
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Run the commands of section 8.3"
-                      }
-                    ],
-                    "brief": "Runs every check and test the change exercises."
-                  }
-                ],
-                "held": true
-              },
-              {
-                "since": "2026-12-07T04:45:50Z",
-                "ended": "2026-12-07T05:12:26Z",
-                "endedBy": "run-restarted",
-                "to": "implementation",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-07T04:45:50Z"
-                },
-                "detail": "The user has built stage s1, the failure base and parse failure, and asked for it to be checked against the plan before the rest is built.",
-                "stages": [
-                  {
-                    "id": "s1",
-                    "name": "Failure base and parse failure",
-                    "state": "current",
-                    "rows": [
-                      "failure-base",
-                      "abi-dump-and-version"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "BotToolsException and its test"
-                      },
-                      {
-                        "id": "b",
-                        "name": "ValueFormatException and its test"
-                      },
-                      {
-                        "id": "c",
-                        "name": "The ABI dump"
-                      }
-                    ],
-                    "brief": "Adds the stackless failure base and the parse failure kind, with their tests and their entries in the ABI dump.",
-                    "started": "2026-12-07T01:49:59Z"
-                  },
-                  {
-                    "id": "s2",
-                    "name": "Result helpers and suspendCatching",
-                    "state": "todo",
-                    "rows": [
-                      "result-helpers",
-                      "suspend-catching",
-                      "coroutines-test-entry",
-                      "abi-dump-and-version"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Catalog entry and core test dependency"
-                      },
-                      {
-                        "id": "b",
-                        "name": "Results.kt"
-                      },
-                      {
-                        "id": "c",
-                        "name": "Tests of the three helpers"
-                      },
-                      {
-                        "id": "d",
-                        "name": "Tests of suspendCatching"
-                      },
-                      {
-                        "id": "e",
-                        "name": "The ABI dump"
-                      }
-                    ],
-                    "brief": "Adds the three Result helpers and suspendCatching, tested on the coroutines test library, with their entries in the ABI dump."
-                  },
-                  {
-                    "id": "s3",
-                    "name": "Inheritance marker",
-                    "state": "todo",
-                    "rows": [
-                      "inheritance-marker",
-                      "abi-dump-and-version"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "ExperimentalForInheritanceBotToolsApi"
-                      },
-                      {
-                        "id": "b",
-                        "name": "Its component test"
-                      },
-                      {
-                        "id": "c",
-                        "name": "The ABI dump"
-                      }
-                    ],
-                    "brief": "Adds the marker that gates implementing a seam, with its test and its entry in the ABI dump."
-                  },
-                  {
-                    "id": "s4",
-                    "name": "Core checks",
-                    "state": "todo",
-                    "rows": [
-                      "failure-base",
-                      "result-helpers",
-                      "suspend-catching",
-                      "inheritance-marker",
-                      "coroutines-test-entry",
-                      "abi-dump-and-version"
-                    ],
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Run the core module's checks"
-                      }
-                    ],
-                    "brief": "The core module builds and passes every check with the new code."
-                  },
-                  {
-                    "id": "s5",
-                    "name": "Cross-module guard",
-                    "state": "todo",
-                    "rows": [
-                      "cross-module-guard",
-                      "coroutines-test-entry"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Test dependency of bottools-data-sqlite"
-                      },
-                      {
-                        "id": "b",
-                        "name": "The linkage test"
-                      }
-                    ],
-                    "brief": "Calls the helpers and suspendCatching from a second module on real suspension."
-                  },
-                  {
-                    "id": "s6",
-                    "name": "Source guards",
-                    "state": "todo",
-                    "rows": [
-                      "source-guards"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "The two rules in detekt.yml"
-                      },
-                      {
-                        "id": "b",
-                        "name": "The sample projects' copy of the configuration"
-                      },
-                      {
-                        "id": "c",
-                        "name": "The gating tests"
-                      }
-                    ],
-                    "brief": "Switches on the call ban and the java.time import guard in the shared detekt configuration."
-                  },
-                  {
-                    "id": "s7",
-                    "name": "Nested-build proofs",
-                    "state": "todo",
-                    "rows": [
-                      "detekt-fixture",
-                      "source-guards"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Shipped-shape fixtures"
-                      },
-                      {
-                        "id": "b",
-                        "name": "The call-ban proof"
-                      },
-                      {
-                        "id": "c",
-                        "name": "The import-guard proof"
-                      }
-                    ],
-                    "brief": "Proves the two guards and the shipped shape of suspendCatching on sample projects."
-                  },
-                  {
-                    "id": "s8",
-                    "name": "Documents",
-                    "state": "todo",
-                    "rows": [
-                      "readme-changelog"
-                    ],
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "README"
-                      },
-                      {
-                        "id": "b",
-                        "name": "CHANGELOG"
-                      },
-                      {
-                        "id": "c",
-                        "name": "CONTRIBUTING"
-                      }
-                    ],
-                    "brief": "Brings the README, the CHANGELOG and CONTRIBUTING up to date."
-                  },
-                  {
-                    "id": "s9",
-                    "name": "Verification",
-                    "state": "todo",
-                    "rows": [
-                      "failure-base",
-                      "result-helpers",
-                      "suspend-catching",
-                      "inheritance-marker",
-                      "coroutines-test-entry",
-                      "cross-module-guard",
-                      "detekt-fixture",
-                      "source-guards",
-                      "abi-dump-and-version"
-                    ],
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Run the commands of section 8.3"
-                      }
-                    ],
-                    "brief": "Runs every check and test the change exercises."
-                  }
-                ],
-                "outage": "The computer was shut down; the run is taken up again from its handoff."
-              },
-              {
-                "since": "2026-12-07T18:13:01Z",
-                "ended": "2026-12-13T04:44:38Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-13T04:33:21Z",
-                  "note": "s9 reported done; Quality Review next"
-                },
-                "detail": "Every command of the plan's section 8.3 passed. The check of bottools-core and the check of bottools-data-sqlite pass, the API dump check, detekt, Dokka and the component and integration tests of the two modules included. The detekt, detektMain and detektTest tasks of every library module pass with the two new rules. The umbrella's sources and javadoc jar checks and the aggregated API reference check pass. In build-logic, the gating tests pass, the seven nested-build integration classes that run a detekt task pass, and the configuration-cache reuse test passes. The contract table of suspendCatching renders in the generated API reference as one table with its six rows. Two points differ from the plan and are recorded as deviations: the generated API dump holds flatMap, foldFailure and suspendCatching under their own names and no line for recoverFailure, where the plan expects four mangled names; and Results.kt holds no note that the ensureActive line must not be reformatted, which the plan's risks section mentions and its file-by-file section does not.",
-                "stages": [
-                  {
-                    "id": "s1",
-                    "name": "Failure base and parse failure",
-                    "state": "done",
-                    "rows": [
-                      "failure-base",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "Adds the stackless failure base and the parse failure kind, with their tests and their entries in the ABI dump.",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "BotToolsException and its test"
-                      },
-                      {
-                        "id": "b",
-                        "name": "ValueFormatException and its test"
-                      },
-                      {
-                        "id": "c",
-                        "name": "The ABI dump"
-                      }
-                    ],
-                    "started": "2026-12-07T01:49:59Z",
-                    "report": "The failure base and the parse failure are built with their component tests and their entries in the ABI dump, and the core module's checks pass. Two points differ from the plan: the blank-check message reads \"The expected value must not be blank\", and the base class suppresses the detekt rule that reports an abstract class with no abstract member.",
-                    "late": true
-                  },
-                  {
-                    "id": "s2",
-                    "name": "Result helpers and suspendCatching",
-                    "state": "done",
-                    "rows": [
-                      "result-helpers",
-                      "suspend-catching",
-                      "coroutines-test-entry",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "Adds the three Result helpers and suspendCatching, tested on the coroutines test library, with their entries in the ABI dump.",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Catalog entry and core test dependency"
-                      },
-                      {
-                        "id": "b",
-                        "name": "Results.kt"
-                      },
-                      {
-                        "id": "c",
-                        "name": "Tests of the three helpers"
-                      },
-                      {
-                        "id": "d",
-                        "name": "Tests of suspendCatching"
-                      },
-                      {
-                        "id": "e",
-                        "name": "The ABI dump"
-                      }
-                    ],
-                    "started": "2026-12-08T01:28:43Z",
-                    "finished": "2026-12-08T05:19:56Z",
-                    "report": "Stage s2 is built: the three Result helpers and suspendCatching, their component tests, the coroutines test library on the core module's test classpath, and the regenerated ABI dump. The core module's check passes. Comment lines are now exempt from the line-length limit, so the KDoc contract table can keep its long rows."
-                  },
-                  {
-                    "id": "s3",
-                    "name": "Inheritance marker",
-                    "state": "done",
-                    "rows": [
-                      "inheritance-marker",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "Adds the marker that gates implementing a seam, with its test and its entry in the ABI dump.",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "ExperimentalForInheritanceBotToolsApi"
-                      },
-                      {
-                        "id": "b",
-                        "name": "Its component test"
-                      },
-                      {
-                        "id": "c",
-                        "name": "The ABI dump"
-                      }
-                    ],
-                    "started": "2026-12-08T05:19:56Z",
-                    "finished": "2026-12-10T23:05:12Z",
-                    "report": "Stages s3 to s5 are built. The inheritance marker has its component tests and its entry in the regenerated ABI dump, and the core module passes every check. The SQLite module has the coroutines test library on its test classpath and its first test source, the integration tests that call the three Result helpers and suspendCatching across modules with lambdas that really suspend, on a real dispatcher and on the test scheduler. Both modules pass their checks. Test sources are now exempt from the rule against naming a dispatcher directly. The source guards are next."
-                  },
-                  {
-                    "id": "s4",
-                    "name": "Core checks",
-                    "state": "done",
-                    "rows": [
-                      "failure-base",
-                      "result-helpers",
-                      "suspend-catching",
-                      "inheritance-marker",
-                      "coroutines-test-entry",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "The core module builds and passes every check with the new code.",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Run the core module's checks"
-                      }
-                    ],
-                    "finished": "2026-12-10T23:05:12Z",
-                    "report": "Stages s3 to s5 are built. The inheritance marker has its component tests and its entry in the regenerated ABI dump, and the core module passes every check. The SQLite module has the coroutines test library on its test classpath and its first test source, the integration tests that call the three Result helpers and suspendCatching across modules with lambdas that really suspend, on a real dispatcher and on the test scheduler. Both modules pass their checks. Test sources are now exempt from the rule against naming a dispatcher directly. The source guards are next."
-                  },
-                  {
-                    "id": "s5",
-                    "name": "Cross-module guard",
-                    "state": "done",
-                    "rows": [
-                      "cross-module-guard",
-                      "coroutines-test-entry"
-                    ],
-                    "brief": "Calls the helpers and suspendCatching from a second module on real suspension.",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Test dependency of bottools-data-sqlite"
-                      },
-                      {
-                        "id": "b",
-                        "name": "The linkage test"
-                      }
-                    ],
-                    "finished": "2026-12-10T23:05:12Z",
-                    "report": "Stages s3 to s5 are built. The inheritance marker has its component tests and its entry in the regenerated ABI dump, and the core module passes every check. The SQLite module has the coroutines test library on its test classpath and its first test source, the integration tests that call the three Result helpers and suspendCatching across modules with lambdas that really suspend, on a real dispatcher and on the test scheduler. Both modules pass their checks. Test sources are now exempt from the rule against naming a dispatcher directly. The source guards are next."
-                  },
-                  {
-                    "id": "s6",
-                    "name": "Source guards",
-                    "state": "done",
-                    "rows": [
-                      "source-guards"
-                    ],
-                    "brief": "Switches on the call ban and the java.time import guard in the shared detekt configuration.",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "The two rules in detekt.yml"
-                      },
-                      {
-                        "id": "b",
-                        "name": "The sample projects' copy of the configuration"
-                      },
-                      {
-                        "id": "c",
-                        "name": "The gating tests"
-                      }
-                    ],
-                    "started": "2026-12-10T23:05:12Z",
-                    "finished": "2026-12-10T23:22:07Z",
-                    "report": "Stage s6 is built: the detekt configuration holds the two source guards, the ban on mapCatching and recoverCatching and the ban on importing java.time.Instant, Clock and Duration in bottools-core; the sample projects write the repository's configuration in full; and the gating tests check both guards, the folder the import guard names, and that the copy equals the file. The gating tests pass and both library modules pass their checks. The nested-build proofs are next."
-                  },
-                  {
-                    "id": "s7",
-                    "name": "Nested-build proofs",
-                    "state": "done",
-                    "rows": [
-                      "detekt-fixture",
-                      "source-guards"
-                    ],
-                    "brief": "Proves the two guards and the shipped shape of suspendCatching on sample projects.",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Shipped-shape fixtures"
-                      },
-                      {
-                        "id": "b",
-                        "name": "The call-ban proof"
-                      },
-                      {
-                        "id": "c",
-                        "name": "The import-guard proof"
-                      }
-                    ],
-                    "started": "2026-12-10T23:22:07Z",
-                    "finished": "2026-12-13T04:14:06Z",
-                    "report": "Stage s7 is built: the nested-build proofs. The swallowed-cancellation integration tests now build with the repository's configuration and show that the body suspendCatching ships with is accepted while the same body with braces around its ensureActive call is reported. Two new integration test classes show that the call ban reports mapCatching and recoverCatching in main and test sources and leaves map and recover alone, and that the import guard reports the three banned java.time imports in a module named bottools-core and leaves a sibling module alone. All three classes pass. The documents are next."
-                  },
-                  {
-                    "id": "s8",
-                    "name": "Documents",
-                    "state": "done",
-                    "rows": [
-                      "readme-changelog"
-                    ],
-                    "brief": "Brings the README, the CHANGELOG and CONTRIBUTING up to date.",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "README",
-                        "state": "done",
-                        "finished": "2026-12-13T04:25:06Z"
-                      },
-                      {
-                        "id": "b",
-                        "name": "CHANGELOG",
-                        "state": "done",
-                        "finished": "2026-12-13T04:25:24Z"
-                      },
-                      {
-                        "id": "c",
-                        "name": "CONTRIBUTING",
-                        "state": "done",
-                        "finished": "2026-12-13T04:25:57Z"
-                      }
-                    ],
-                    "started": "2026-12-13T04:14:06Z",
-                    "finished": "2026-12-13T04:26:11Z",
-                    "report": "The README now says bottools-core holds the three stability markers and the failure model. The CHANGELOG has one entry under Unreleased, Added, for the failure base, the parse failure, the Result helpers, suspendCatching, the inheritance marker, the coroutines test library, the cross-module test and the two detekt guards. CONTRIBUTING names the three markers, updates the bottools-core row of the module table, and gains the rule on suspendCatching, the rule on the kotlin.time types and an item on what the detekt configuration holds. One deviation: the CHANGELOG entry and CONTRIBUTING also name the two default rules the detekt configuration loosens (InjectDispatcher for test sources, MaxLineLength for comment lines), which the plan's text for these documents does not list."
-                  },
-                  {
-                    "id": "s9",
-                    "name": "Verification",
-                    "state": "done",
-                    "rows": [
-                      "failure-base",
-                      "result-helpers",
-                      "suspend-catching",
-                      "inheritance-marker",
-                      "coroutines-test-entry",
-                      "cross-module-guard",
-                      "detekt-fixture",
-                      "source-guards",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "Runs every check and test the change exercises.",
-                    "steps": [
-                      {
-                        "id": "a",
-                        "name": "Run the commands of section 8.3",
-                        "state": "done",
-                        "finished": "2026-12-13T04:33:16Z"
-                      }
-                    ],
-                    "started": "2026-12-13T04:26:11Z",
-                    "finished": "2026-12-13T04:33:21Z",
-                    "report": "Every command of the plan's section 8.3 passed. The check of bottools-core and the check of bottools-data-sqlite pass, the API dump check, detekt, Dokka and the component and integration tests of the two modules included. The detekt, detektMain and detektTest tasks of every library module pass with the two new rules. The umbrella's sources and javadoc jar checks and the aggregated API reference check pass. In build-logic, the gating tests pass, the seven nested-build integration classes that run a detekt task pass, and the configuration-cache reuse test passes. The contract table of suspendCatching renders in the generated API reference as one table with its six rows. Two points differ from the plan and are recorded as deviations: the generated API dump holds flatMap, foldFailure and suspendCatching under their own names and no line for recoverFailure, where the plan expects four mangled names; and Results.kt holds no note that the ensureActive line must not be reformatted, which the plan's risks section mentions and its file-by-file section does not."
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-13T04:44:38Z",
-                "ended": "2026-12-13T05:06:38Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-13T04:44:38Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T05:06:38Z",
-                    "findings": {
-                      "test": 7,
-                      "code": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/ca070e8d/tests/index.html",
-                    "note": "No defect in the production code; every test passes and none is skipped. Asked for: a component test of `suspendCatching` in which a cancelled caller receives the value of a block that finishes; the first two work commits passing the static analysis on their own, since the two loosened rules (`MaxLineLength` for comment lines, `InjectDispatcher` for test sources) arrive only with the third; the consequences matching the built ABI dump; and recorded decisions on the test sets the plan left open and on pinning the two loosened rules."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-13T07:35:14Z",
-                "ended": "2026-12-13T07:53:14Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-13T07:35:14Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "The fixes the first review asked for are built and committed on the branch feat/issue-64-failure-foundations-2: foldFailure now throws a captured cancellation wrapped in an IllegalStateException, the core units have gating, deterministic and nonfunctional tests, the two loosened static-analysis rules are pinned and proved, and each of the first two commits passes on its own.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T07:53:14Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 2
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/949b5d33/tests/index.html",
-                    "note": "No defect in the production code; all 231 tests pass, none is skipped, and each of the first two work commits now passes on its own. Asked for: a component test in which a cancellation captured as a failure passes through `recoverFailure` as a value, in `RecoverFailureTest`; two cancellation cases of the cross-module test, `ResultHelpersLinkageTest`, made independent of real elapsed time; and two corrections to the consequences document, which touch no Row."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-13T07:59:01Z",
-                "ended": "2026-12-13T08:11:06Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-13T07:59:01Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "The four changes the second review asked for are committed: a component test of recoverFailure with a captured cancellation, the cross-module cancellation cases made independent of elapsed time, and two corrections to the consequences document.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "running",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T07:59:01Z",
-                    "findings": {}
-                  }
-                ]
-              },
-              {
-                "since": null,
-                "ended": "2026-12-13T08:11:06Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "document",
-                  "at": "2026-12-13T08:12:41Z",
-                  "note": "0 of 7 tasks done"
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T08:11:06Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dda89436/tests/index.html",
-                    "note": "No defect in the code or the tests; all 120 tests of the modules the fixes touched pass, none is skipped, and every test set is compliant. Two sentences of the record documents were corrected on the spot: the consequences document now names one more build-logic call site left as it is, `PublishedJvmVersionAttributeIntegrationTest`, which touches no Row; and the as-built record's deviation 4.8 now names both tests `RecoverFailureTest` holds beyond the plan's row, under its new heading, which the Row for the `Result` helpers now refers to."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-13T05:06:38Z",
-                "ended": "2026-12-13T07:35:14Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-13T05:06:38Z",
-                  "note": "Quality Review 1: changes-requested"
-                },
-                "detail": "Every test passes and no declared test is skipped, and the review found no defect in the production code. It asks for one more component test of suspendCatching (a cancelled caller receives the value of a block that finishes), for the first two work commits to pass the static analysis on their own, for the consequences document to match the built ABI dump, and for recorded decisions on the test sets the plan did not settle and on pinning the two loosened static-analysis rules.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "re-plan-then-remediation"
-                },
-                "qa": [
-                  {
-                    "note": "No defect in the production code; every test passes and none is skipped. Asked for: a component test of `suspendCatching` in which a cancelled caller receives the value of a block that finishes; the first two work commits passing the static analysis on their own, since the two loosened rules (`MaxLineLength` for comment lines, `InjectDispatcher` for test sources) arrive only with the third; the consequences matching the built ABI dump; and recorded decisions on the test sets the plan left open and on pinning the two loosened rules.",
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T05:06:38Z",
-                    "findings": {
-                      "test": 7,
-                      "code": 4
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 9
-                    },
-                    "route": "re-plan-then-remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/ca070e8d/tests/index.html"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-13T07:53:14Z",
-                "ended": "2026-12-13T07:59:01Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-13T07:53:14Z",
-                  "note": "Quality Review 2: changes-requested"
-                },
-                "detail": "All 231 tests pass with none skipped, each of the first two commits passes on its own, and the review found no defect in the production code. It asks for a component test that a captured cancellation passes through recoverFailure as a value, for two cross-module cancellation cases to stop depending on real elapsed time, and for two corrections to the consequences document.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "remediation"
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T07:53:14Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 2
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/949b5d33/tests/index.html",
-                    "note": "No defect in the production code; all 231 tests pass, none is skipped, and each of the first two work commits now passes on its own. Asked for: a component test in which a cancellation captured as a failure passes through `recoverFailure` as a value, in `RecoverFailureTest`; two cancellation cases of the cross-module test, `ResultHelpersLinkageTest`, made independent of real elapsed time; and two corrections to the consequences document, which touch no Row."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-13T08:11:06Z",
-                "ended": "2026-12-13T08:24:21Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-13T08:11:06Z",
-                  "note": "Quality Review 3: changes-requested"
-                },
-                "detail": "Every test set is compliant and the code and tests are correct. Two sentences in the record documents were corrected on the spot: the consequences document now names one more build-logic call site, and deviation 4.8 of the as-built record now names both extra tests of RecoverFailureTest. Its heading changed with it, to \"4.8 RecoverFailureTest has two tests more than the plan's row\", so board references to the old heading's anchor need the new one.",
-                "remediation": {
-                  "pass": 3,
-                  "route": "on-the-spot"
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-13",
-                    "at": "2026-12-13T08:11:06Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dda89436/tests/index.html",
-                    "note": "No defect in the code or the tests; all 120 tests of the modules the fixes touched pass, none is skipped, and every test set is compliant. Two sentences of the record documents were corrected on the spot: the consequences document now names one more build-logic call site left as it is, `PublishedJvmVersionAttributeIntegrationTest`, which touches no Row; and the as-built record's deviation 4.8 now names both tests `RecoverFailureTest` holds beyond the plan's row, under its new heading, which the Row for the `Result` helpers now refers to."
-                  }
-                ]
-              }
-            ],
-            "document": [
-              {
-                "since": "2026-12-13T08:11:06Z",
-                "ended": "2026-12-13T08:11:06Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "document",
-                  "at": "2026-12-13T08:12:41Z",
-                  "note": "0 of 7 tasks done"
-                },
-                "detail": "main has not moved and no version moves. The inline documentation and the generated API reference of the change are being reviewed.",
-                "document": {
-                  "tasks": [
-                    {
-                      "id": "documentation-review",
-                      "name": "Documentation review",
-                      "state": "current",
-                      "started": "2026-12-13T08:12:41Z"
-                    },
-                    {
-                      "id": "reconcile-documentation",
-                      "name": "Reconcile documentation",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "dokka-check",
-                      "name": "Dokka check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "reconcile-plan",
-                      "name": "Reconcile plan",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "readme-changelog",
-                      "name": "README and CHANGELOG",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "state-boards",
-                      "name": "State boards",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "document-landing",
-                      "name": "Document commit",
-                      "state": "todo"
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          "rowNames": {
-            "failure-base": "The failure base and the parse failure",
-            "result-helpers": "The `Result` helpers",
-            "suspend-catching": "`suspendCatching`",
-            "inheritance-marker": "The inheritance marker",
-            "coroutines-test-entry": "The coroutines test library",
-            "cross-module-guard": "The cross-module guard",
-            "detekt-fixture": "The detekt fixture of the shipped shape",
-            "source-guards": "The two source guards",
-            "readme-changelog": "`README.md` and `CHANGELOG.md`",
-            "abi-dump-and-version": "The ABI dump and the version"
-          },
-          "recon": {
-            "interview": {
-              "reconstructed": true,
-              "ended": null,
-              "trail": [],
-              "milestones": []
-            }
-          }
-        },
         "dates": {
           "created": "2026-12-06",
-          "landed": null
+          "landed": "2026-12-13"
         },
         "tests": {
           "base": "main",
@@ -3193,6 +1605,35 @@
             "source-guards": "The two source guards"
           }
         },
+        "landing": {
+          "pr": 73,
+          "merge": "d08368e1ea900371c2d33e8df98bc4c5a1ee988e"
+        },
+        "dump": {
+          "merge": "d08368e",
+          "dumps": 6,
+          "changed": true,
+          "lines": [
+            6,
+            25
+          ],
+          "classes": [
+            2,
+            6
+          ],
+          "members": [
+            0,
+            7
+          ],
+          "added": {
+            "classes": 4,
+            "members": 7
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
         "run": {
           "visits": [
             {
@@ -3316,7 +1757,7 @@
               "step": "document",
               "label": "Document · visit 1",
               "family": "landing",
-              "shade": 50,
+              "shade": 0,
               "from": "2026-12-13T08:11:06Z",
               "to": "2026-12-13T08:11:06Z",
               "ms": 0
@@ -3329,9 +1770,36 @@
               "from": "2026-12-13T08:11:06Z",
               "to": "2026-12-13T08:24:21Z",
               "ms": 795000
+            },
+            {
+              "step": "document",
+              "label": "Document · visit 2",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-13T08:24:21Z",
+              "to": "2026-12-13T09:22:52Z",
+              "ms": 3511000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-13T09:22:52Z",
+              "to": "2026-12-13T09:23:34Z",
+              "ms": 42000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-13T09:23:34Z",
+              "to": "2026-12-13T09:31:45Z",
+              "ms": 491000
             }
           ],
-          "activeMs": 489261000,
+          "activeMs": 493305000,
           "untimed": 1,
           "rows": 12,
           "asBuilt": {
@@ -3372,7 +1840,7 @@
             }
           ],
           "sized": "2026-12-07T00:33:53Z",
-          "merged": null
+          "merged": "2026-12-13T09:31:45Z"
         }
       },
       "gap": {
@@ -3547,8 +2015,8 @@
         "link": "architecture.md#72-failure-model-and-result-helpers"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#64's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #73 as d08368e. `bottools-core` holds, at Stable Core, the failure base and the parse failure, the `Result` helpers and `suspendCatching`, and the inheritance marker; `foldFailure` throws a captured cancellation wrapped in an `IllegalStateException`. The shared detekt configuration holds the two source guards and loosens `InjectDispatcher` for test sources and `MaxLineLength` for comment lines."
       }
     },
     {
@@ -3566,6 +2034,1794 @@
         "dates": {
           "created": "2026-12-06",
           "landed": null
+        },
+        "board": "65-test-fixtures-packaging/dashboard.html",
+        "folder": "65-test-fixtures-packaging/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-22T03:00:08Z",
+          "updated": "2026-12-22T04:20:49Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-22",
+              "at": "2026-12-22T01:49:41Z",
+              "findings": {
+                "test": 4,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 4
+              },
+              "route": "remediation",
+              "startUnrecorded": true,
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/ca070e8d/tests/index.html",
+              "note": "The tests this review ran passed: 161 tests in 21 build-logic classes, none failed or skipped. 4 findings (4 other; 4 test), none in the code. They touch the check of the `.module` file for test fixtures and the proofs on sample projects."
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-22",
+              "at": "2026-12-22T02:15:04Z",
+              "findings": {
+                "test": 1,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 1
+              },
+              "route": "re-plan-then-remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/949b5d33/tests/index.html",
+              "note": "The tests this review ran passed: 168 tests in 21 build-logic classes, none failed or skipped. 1 finding (1 other; 1 test), none in the code. It touches the skip of the three test-fixtures variants and the proofs on sample projects; the plan is revised before the fixes."
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "date": "2026-12-22",
+              "at": "2026-12-22T02:51:22Z",
+              "findings": {
+                "test": 6,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 6
+              },
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/dda89436/tests/index.html",
+              "note": "The tests this review ran passed: 168 tests in 21 build-logic classes, none failed or skipped. 6 findings (6 other; 6 test), none in the code. They touch the skip of the three test-fixtures variants, the check of the `.module` file for test fixtures, the `testFixtures` excludes in detekt's configuration and the proofs on sample projects. This was the last review pass allowed, so how the findings are settled waits on you.",
+              "route": "on-the-spot"
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-65-unpublished-test-fixtures",
+          "event": {
+            "name": "document",
+            "at": "2026-12-22T04:20:49Z",
+            "note": "7 of 7 stages done"
+          },
+          "interview": [
+            {
+              "text": "Which detekt rules gain the fixtures exemption?",
+              "options": [
+                "a. The three a sample contract suite tripped: FunctionNaming, TooManyFunctions, MagicNumber",
+                "b. Those three plus UnsafeCallOnNullableType, ThrowingExceptionsWithoutMessageOrCause, TooGenericExceptionCaught",
+                "c. Every rule on by default whose default excludes exempt test sources: the six of b plus InstanceOfCheckForException, ForEachOnRange, SpreadOperator",
+                "d. All fifteen rules whose default excludes exempt test sources, the six off by default included"
+              ],
+              "answer": "Every rule on by default whose default excludes exempt test sources: the six of the second option plus InstanceOfCheckForException, ForEachOnRange and SpreadOperator",
+              "asked": "2026-12-21T22:32:58Z",
+              "answered": "2026-12-21T23:36:23Z"
+            },
+            {
+              "text": "Does the dispatcher rule's test exemption extend to the fixtures?",
+              "options": [
+                "a. No; the entry stays as it is",
+                "b. Yes: excludes gains '**/src/testFixtures/**'"
+              ],
+              "answer": "Yes: its excludes gain '**/src/testFixtures/**'",
+              "asked": "2026-12-21T22:32:58Z",
+              "answered": "2026-12-21T23:36:23Z"
+            },
+            {
+              "text": "Does the new check also run before every publication?",
+              "options": [
+                "a. check only",
+                "b. check, and before every publish task, as the metadata check does"
+              ],
+              "answer": "It runs in check and before every publish task, as the metadata check does",
+              "asked": "2026-12-21T22:32:58Z",
+              "answered": "2026-12-21T23:36:23Z"
+            },
+            {
+              "text": "What is the new check called?",
+              "options": [
+                "a. verifyNoTestFixtures",
+                "b. verifyUnpublishedTestFixtures",
+                "c. verifyNoPublishedTestFixtures"
+              ],
+              "answer": "verifyNoPublishedTestFixtures",
+              "asked": "2026-12-21T22:32:58Z",
+              "answered": "2026-12-21T23:36:23Z"
+            },
+            {
+              "text": "Does README.md change?",
+              "options": [
+                "a. No; CHANGELOG.md carries the entry and CONTRIBUTING.md the description",
+                "b. One sentence in README.md's Build section"
+              ],
+              "answer": "No: CHANGELOG.md carries the entry and CONTRIBUTING.md the description",
+              "asked": "2026-12-21T22:32:58Z",
+              "answered": "2026-12-21T23:36:23Z"
+            }
+          ],
+          "asked": [
+            {
+              "step": "remediation",
+              "text": "How are the third review pass's six findings settled?",
+              "options": [
+                "a. Fix five of them and the three weak assertions, rerun the changed tests and go on to the documents without a fourth review; accept the optional one on src/test",
+                "b. The same fixes, then a fourth review pass",
+                "c. Correct only the false statement in the plan and consequences, and accept the other five"
+              ],
+              "answer": null,
+              "asked": "2026-12-22T02:51:22Z",
+              "answered": "2026-12-22T02:54:29Z"
+            }
+          ],
+          "plan": {
+            "state": "re-pass",
+            "from": "qa",
+            "pass": 2,
+            "since": "2026-12-22T02:15:04Z"
+          },
+          "stages": [
+            {
+              "id": "s1",
+              "name": "The scan and the check task",
+              "state": "done",
+              "rows": [
+                "module-metadata-check"
+              ],
+              "brief": "Adds the scan of module metadata for test-fixtures variants and capabilities and the task that fails the build on one, with their tests.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "FixturesScan and TestFixturesScan",
+                  "state": "done",
+                  "finished": "2026-12-22T00:35:17Z"
+                },
+                {
+                  "id": "b",
+                  "name": "VerifyNoPublishedTestFixtures",
+                  "state": "done",
+                  "finished": "2026-12-22T00:35:36Z"
+                },
+                {
+                  "id": "c",
+                  "name": "Registration function and constant in BotToolsBuild",
+                  "state": "done",
+                  "finished": "2026-12-22T00:36:50Z"
+                },
+                {
+                  "id": "d",
+                  "name": "Component and deterministic tests",
+                  "state": "done",
+                  "finished": "2026-12-22T00:38:58Z"
+                }
+              ],
+              "started": "2026-12-22T00:33:23Z",
+              "finished": "2026-12-22T00:39:09Z",
+              "report": "The scan of module metadata (FixturesScan, TestFixturesScan), the VerifyNoPublishedTestFixtures task and BotToolsBuild's registration function and task-name constant are in place; their component and deterministic tests pass."
+            },
+            {
+              "id": "s2",
+              "name": "The convention",
+              "state": "done",
+              "rows": [
+                "variant-skip",
+                "module-metadata-check"
+              ],
+              "brief": "Skips the three test-fixtures variants in the published-library convention and joins the new check to check and to every publication.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "The skip",
+                  "state": "done",
+                  "finished": "2026-12-22T00:40:02Z"
+                },
+                {
+                  "id": "b",
+                  "name": "Registration, hook and check wiring",
+                  "state": "done",
+                  "finished": "2026-12-22T00:40:07Z"
+                },
+                {
+                  "id": "c",
+                  "name": "Header and region comments",
+                  "state": "done",
+                  "finished": "2026-12-22T00:40:18Z"
+                },
+                {
+                  "id": "d",
+                  "name": "The convention's gating pins",
+                  "state": "done",
+                  "finished": "2026-12-22T00:41:03Z"
+                }
+              ],
+              "started": "2026-12-22T00:39:09Z",
+              "finished": "2026-12-22T00:41:09Z",
+              "report": "bottools.published-library skips the three test-fixtures variants by name once java-test-fixtures is applied, registers verifyNoPublishedTestFixtures, joins it to check and runs it before every publication; its header and region comments say so, and two gating cases pin the skip and the wiring."
+            },
+            {
+              "id": "s3",
+              "name": "Sample project support",
+              "state": "done",
+              "rows": [
+                "sample-project-proofs"
+              ],
+              "brief": "Lets a sample project apply java-test-fixtures, before or after the convention plugin.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "SampleProject.withTestFixtures and FixturesOrder",
+                  "state": "done",
+                  "finished": "2026-12-22T00:41:48Z"
+                }
+              ],
+              "started": "2026-12-22T00:41:09Z",
+              "finished": "2026-12-22T00:41:55Z",
+              "report": "SampleProject.withTestFixtures and FixturesOrder let a sample module apply java-test-fixtures before or after its convention plugin, with a dependency only the fixtures bring and an undocumented fixture class; the factories' output is unchanged."
+            },
+            {
+              "id": "s4",
+              "name": "Skip and check proofs",
+              "state": "done",
+              "rows": [
+                "sample-project-proofs"
+              ],
+              "brief": "Proves on sample projects that the skip keeps the fixtures out of a publication and that the check fails on a variant the skip does not reach.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "The skip proof",
+                  "state": "done",
+                  "finished": "2026-12-22T00:43:41Z"
+                },
+                {
+                  "id": "b",
+                  "name": "The check proof",
+                  "state": "done",
+                  "finished": "2026-12-22T00:46:13Z"
+                },
+                {
+                  "id": "c",
+                  "name": "Publication to a scratch repository",
+                  "state": "done",
+                  "finished": "2026-12-22T00:48:25Z"
+                },
+                {
+                  "id": "d",
+                  "name": "Configuration-cache reuse",
+                  "state": "done",
+                  "finished": "2026-12-22T00:49:57Z"
+                }
+              ],
+              "started": "2026-12-22T00:41:55Z",
+              "finished": "2026-12-22T00:50:04Z",
+              "report": "On sample projects, a published module with test fixtures, in either plugin order, generates metadata and a POM free of them and passes check with detektTestFixtures; a feature named like the fixtures and one carrying their capability each fail verifyNoPublishedTestFixtures and are not published; the Maven Local and configuration-cache tests pass with a fixtures module. In the publish build the metadata check is up to date rather than run again, and the case accepts either outcome."
+            },
+            {
+              "id": "s5",
+              "name": "Convention checks",
+              "state": "done",
+              "rows": [
+                "variant-skip",
+                "module-metadata-check",
+                "sample-project-proofs"
+              ],
+              "brief": "The convention's tests pass and every module of the repository passes the new check.",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "Run the commands of section 8.7 for s1 to s4",
+                  "state": "done",
+                  "finished": "2026-12-22T01:03:18Z"
+                }
+              ],
+              "started": "2026-12-22T00:50:04Z",
+              "finished": "2026-12-22T01:03:25Z",
+              "report": "The convention's tests pass: the new component, deterministic, gating, integration, end-to-end and configuration-cache classes, and the existing nested builds that run check or publish. verifyNoPublishedTestFixtures passes in all six modules of the repository, joins every module's check, and runs before each publication to a scratch Maven Local.",
+              "result": "passed"
+            },
+            {
+              "id": "s6",
+              "name": "detekt exemptions",
+              "state": "done",
+              "rows": [
+                "detekt-fixtures-excludes"
+              ],
+              "brief": "Leaves test fixtures alone in the nine rules that test code trips and in the dispatcher rule, and keeps the sample projects' copy equal.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "The detekt file",
+                  "state": "done",
+                  "finished": "2026-12-22T01:03:36Z"
+                },
+                {
+                  "id": "b",
+                  "name": "The sample projects' copy",
+                  "state": "done",
+                  "finished": "2026-12-22T01:03:46Z"
+                },
+                {
+                  "id": "c",
+                  "name": "The gating pins",
+                  "state": "done",
+                  "finished": "2026-12-22T01:04:12Z"
+                }
+              ],
+              "started": "2026-12-22T01:03:25Z",
+              "finished": "2026-12-22T01:04:19Z",
+              "report": "config/detekt/detekt.yml leaves src/testFixtures alone in InjectDispatcher and in nine rules that test code trips, each restating detekt's eight test paths, keeps one style block and gives neither source guard an excludes; the sample projects' copy equals the file, and the gating pins of the ten entries and the single style key pass."
+            },
+            {
+              "id": "s7",
+              "name": "detekt proofs",
+              "state": "done",
+              "rows": [
+                "sample-project-proofs",
+                "detekt-fixtures-excludes"
+              ],
+              "brief": "Proves the exemptions on sample projects and that the two source guards and the swallowed-cancellation rule still read test fixtures.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "The nine rules",
+                  "state": "done",
+                  "finished": "2026-12-22T01:06:12Z"
+                },
+                {
+                  "id": "b",
+                  "name": "The dispatcher rule",
+                  "state": "done",
+                  "finished": "2026-12-22T01:09:01Z"
+                },
+                {
+                  "id": "c",
+                  "name": "The call ban",
+                  "state": "done",
+                  "finished": "2026-12-22T01:09:07Z"
+                },
+                {
+                  "id": "d",
+                  "name": "The import guard",
+                  "state": "done",
+                  "finished": "2026-12-22T01:12:14Z"
+                },
+                {
+                  "id": "e",
+                  "name": "The swallowed-cancellation rule",
+                  "state": "done",
+                  "finished": "2026-12-22T01:12:21Z"
+                }
+              ],
+              "started": "2026-12-22T01:04:19Z",
+              "finished": "2026-12-22T01:12:27Z",
+              "report": "On sample projects, each of the nine seeds is reported by its rule in main sources and passes detektTestFixtures in test fixtures; a dispatcher named in test fixtures is not reported; mapCatching and recoverCatching, a java.time.Instant import in bottools-core and a swallowed cancellation in test fixtures each fail detektTestFixtures, and the rule's compliant shape passes there."
+            },
+            {
+              "id": "s8",
+              "name": "Documents",
+              "state": "done",
+              "rows": [
+                "readme-changelog"
+              ],
+              "brief": "Brings CONTRIBUTING and the CHANGELOG up to date with the change.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "CONTRIBUTING",
+                  "state": "done",
+                  "finished": "2026-12-22T01:12:39Z"
+                },
+                {
+                  "id": "b",
+                  "name": "CHANGELOG",
+                  "state": "done",
+                  "finished": "2026-12-22T01:12:45Z"
+                }
+              ],
+              "started": "2026-12-22T01:12:27Z",
+              "finished": "2026-12-22T01:12:51Z",
+              "report": "CONTRIBUTING.md gains the test-fixtures coding rule and a row for verifyNoPublishedTestFixtures, names the check in the build row and extends the detekt rule; CHANGELOG.md records the change under Unreleased, Added. README.md is unchanged: it names no build check, version or detekt rule."
+            },
+            {
+              "id": "s9",
+              "name": "Verification",
+              "state": "done",
+              "rows": [
+                "variant-skip",
+                "module-metadata-check",
+                "detekt-fixtures-excludes",
+                "sample-project-proofs",
+                "readme-changelog"
+              ],
+              "brief": "Runs every check and test the change exercises.",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "a",
+                  "name": "Run the commands of section 8.7",
+                  "state": "done",
+                  "finished": "2026-12-22T01:29:31Z"
+                }
+              ],
+              "started": "2026-12-22T01:12:51Z",
+              "finished": "2026-12-22T01:29:37Z",
+              "report": "Every verification command of the plan passes: the new and extended build-logic tests in the component, deterministic, gating, integration, end-to-end and nonfunctional sets, and the existing nested builds that run check, a publish task or a detekt task. At the root, verifyNoPublishedTestFixtures passes in all six modules, is in every module's check, runs before each publication to a scratch Maven Local, and detekt, detektMain and detektTest pass with the changed configuration.",
+              "result": "passed"
+            }
+          ],
+          "remediation": {
+            "pass": 3,
+            "route": "on-the-spot"
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-22T03:00:08Z",
+                "finished": "2026-12-22T03:17:16Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-22T03:17:16Z",
+                "finished": "2026-12-22T03:34:50Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-22T03:34:50Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-22T03:34:50Z",
+                "finished": "2026-12-22T04:03:01Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-22T04:03:01Z",
+                "finished": "2026-12-22T04:03:41Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T04:04:38Z",
+                "finished": "2026-12-22T04:17:08Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-22T04:17:08Z",
+                "finished": "2026-12-22T04:20:49Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-21T22:10:35Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-21T22:10:35Z",
+                "ended": "2026-12-21T22:32:58Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-21T22:10:35Z"
+                },
+                "detail": "Sized as a change to the build conventions alone, planned from the phase design's unit for unpublished test fixtures.",
+                "interview": [
+                  {
+                    "text": "Which detekt rules gain the fixtures exemption?",
+                    "options": [
+                      "a. The three a sample contract suite tripped: FunctionNaming, TooManyFunctions, MagicNumber",
+                      "b. Those three plus UnsafeCallOnNullableType, ThrowingExceptionsWithoutMessageOrCause, TooGenericExceptionCaught",
+                      "c. Every rule on by default whose default excludes exempt test sources: the six of b plus InstanceOfCheckForException, ForEachOnRange, SpreadOperator",
+                      "d. All fifteen rules whose default excludes exempt test sources, the six off by default included"
+                    ],
+                    "answer": "Every rule on by default whose default excludes exempt test sources: the six of the second option plus InstanceOfCheckForException, ForEachOnRange and SpreadOperator",
+                    "asked": "2026-12-21T22:32:58Z",
+                    "answered": "2026-12-21T23:36:23Z"
+                  },
+                  {
+                    "text": "Does the dispatcher rule's test exemption extend to the fixtures?",
+                    "options": [
+                      "a. No; the entry stays as it is",
+                      "b. Yes: excludes gains '**/src/testFixtures/**'"
+                    ],
+                    "answer": "Yes: its excludes gain '**/src/testFixtures/**'",
+                    "asked": "2026-12-21T22:32:58Z",
+                    "answered": "2026-12-21T23:36:23Z"
+                  },
+                  {
+                    "text": "Does the new check also run before every publication?",
+                    "options": [
+                      "a. check only",
+                      "b. check, and before every publish task, as the metadata check does"
+                    ],
+                    "answer": "It runs in check and before every publish task, as the metadata check does",
+                    "asked": "2026-12-21T22:32:58Z",
+                    "answered": "2026-12-21T23:36:23Z"
+                  },
+                  {
+                    "text": "What is the new check called?",
+                    "options": [
+                      "a. verifyNoTestFixtures",
+                      "b. verifyUnpublishedTestFixtures",
+                      "c. verifyNoPublishedTestFixtures"
+                    ],
+                    "answer": "verifyNoPublishedTestFixtures",
+                    "asked": "2026-12-21T22:32:58Z",
+                    "answered": "2026-12-21T23:36:23Z"
+                  },
+                  {
+                    "text": "Does README.md change?",
+                    "options": [
+                      "a. No; CHANGELOG.md carries the entry and CONTRIBUTING.md the description",
+                      "b. One sentence in README.md's Build section"
+                    ],
+                    "answer": "No: CHANGELOG.md carries the entry and CONTRIBUTING.md the description",
+                    "asked": "2026-12-21T22:32:58Z",
+                    "answered": "2026-12-21T23:36:23Z"
+                  }
+                ],
+                "held": true
+              },
+              {
+                "since": "2026-12-21T23:36:23Z",
+                "ended": "2026-12-21T23:40:50Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-21T23:36:23Z"
+                },
+                "detail": "Resumed at the interview.",
+                "interview": [
+                  {
+                    "text": "Which detekt rules gain the fixtures exemption?",
+                    "options": [
+                      "a. The three a sample contract suite tripped: FunctionNaming, TooManyFunctions, MagicNumber",
+                      "b. Those three plus UnsafeCallOnNullableType, ThrowingExceptionsWithoutMessageOrCause, TooGenericExceptionCaught",
+                      "c. Every rule on by default whose default excludes exempt test sources: the six of b plus InstanceOfCheckForException, ForEachOnRange, SpreadOperator",
+                      "d. All fifteen rules whose default excludes exempt test sources, the six off by default included"
+                    ],
+                    "answer": "Every rule on by default whose default excludes exempt test sources: the six of the second option plus InstanceOfCheckForException, ForEachOnRange and SpreadOperator",
+                    "asked": "2026-12-21T22:32:58Z",
+                    "answered": "2026-12-21T23:36:23Z"
+                  },
+                  {
+                    "text": "Does the dispatcher rule's test exemption extend to the fixtures?",
+                    "options": [
+                      "a. No; the entry stays as it is",
+                      "b. Yes: excludes gains '**/src/testFixtures/**'"
+                    ],
+                    "answer": "Yes: its excludes gain '**/src/testFixtures/**'",
+                    "asked": "2026-12-21T22:32:58Z",
+                    "answered": "2026-12-21T23:36:23Z"
+                  },
+                  {
+                    "text": "Does the new check also run before every publication?",
+                    "options": [
+                      "a. check only",
+                      "b. check, and before every publish task, as the metadata check does"
+                    ],
+                    "answer": "It runs in check and before every publish task, as the metadata check does",
+                    "asked": "2026-12-21T22:32:58Z",
+                    "answered": "2026-12-21T23:36:23Z"
+                  },
+                  {
+                    "text": "What is the new check called?",
+                    "options": [
+                      "a. verifyNoTestFixtures",
+                      "b. verifyUnpublishedTestFixtures",
+                      "c. verifyNoPublishedTestFixtures"
+                    ],
+                    "answer": "verifyNoPublishedTestFixtures",
+                    "asked": "2026-12-21T22:32:58Z",
+                    "answered": "2026-12-21T23:36:23Z"
+                  },
+                  {
+                    "text": "Does README.md change?",
+                    "options": [
+                      "a. No; CHANGELOG.md carries the entry and CONTRIBUTING.md the description",
+                      "b. One sentence in README.md's Build section"
+                    ],
+                    "answer": "No: CHANGELOG.md carries the entry and CONTRIBUTING.md the description",
+                    "asked": "2026-12-21T22:32:58Z",
+                    "answered": "2026-12-21T23:36:23Z"
+                  }
+                ]
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-21T23:40:50Z",
+                "ended": "2026-12-22T00:31:49Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-22T00:30:11Z"
+                },
+                "detail": "The consequences record that no published artifact changes, that every published module gains the new check and every detekt run the fixtures exemptions, which units and issues rely on them, seven known gaps and the follow-ups with their owners.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-21T23:40:50Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-21T23:40:50Z",
+                      "finished": "2026-12-21T23:43:09Z",
+                      "report": "The slice holds against the code as it stands: no module applies java-test-fixtures, the three checks and their hooks sit where the design cites them, and the detekt file and its gated copy are equal as the failure foundations left them."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-21T23:43:09Z",
+                      "finished": "2026-12-22T00:01:56Z",
+                      "report": "The draft holds the by-name skip, the fourth check in check and before every publication, the nine restated detekt exemptions with the dispatcher rule's, the copy and its pins, and a proof of each on sample projects."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-22T00:01:56Z",
+                      "finished": "2026-12-22T00:18:15Z",
+                      "report": "The check found the plan true to the code and to the landed failure foundations, corrected its module counts, one workspace label and three proof assertions in place, and accepted it.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-22T00:18:15Z",
+                      "finished": "2026-12-22T00:30:11Z",
+                      "report": "The consequences record that no published artifact changes, that every published module gains the new check and every detekt run the fixtures exemptions, which units and issues rely on them, seven known gaps and the follow-ups with their owners."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-22T00:30:11Z",
+                      "finished": "2026-12-22T00:31:49Z",
+                      "report": "The plan is accepted: the publication skips the test-fixtures variants, a new check fails on any that reaches module metadata, and nine detekt rules and the dispatcher rule leave test fixtures alone, each proved on sample projects in nine stages."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-22T00:31:49Z",
+                "ended": "2026-12-22T00:33:23Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-22T00:31:49Z"
+                },
+                "detail": "The plan is accepted: the publication skips the test-fixtures variants, a new check fails on any that reaches module metadata, and nine detekt rules and the dispatcher rule leave test fixtures alone, each proved on sample projects in nine stages.",
+                "branch": "feat/issue-65-unpublished-test-fixtures"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-22T00:33:23Z",
+                "ended": "2026-12-22T01:49:41Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T01:29:37Z",
+                  "note": "s9 reported done; Quality Review next"
+                },
+                "detail": "Every verification command of the plan passes: the new and extended build-logic tests in the component, deterministic, gating, integration, end-to-end and nonfunctional sets, and the existing nested builds that run check, a publish task or a detekt task. At the root, verifyNoPublishedTestFixtures passes in all six modules, is in every module's check, runs before each publication to a scratch Maven Local, and detekt, detektMain and detektTest pass with the changed configuration.",
+                "stages": [
+                  {
+                    "id": "s1",
+                    "name": "The scan and the check task",
+                    "state": "done",
+                    "rows": [
+                      "module-metadata-check"
+                    ],
+                    "brief": "Adds the scan of module metadata for test-fixtures variants and capabilities and the task that fails the build on one, with their tests.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "FixturesScan and TestFixturesScan",
+                        "state": "done",
+                        "finished": "2026-12-22T00:35:17Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "VerifyNoPublishedTestFixtures",
+                        "state": "done",
+                        "finished": "2026-12-22T00:35:36Z"
+                      },
+                      {
+                        "id": "c",
+                        "name": "Registration function and constant in BotToolsBuild",
+                        "state": "done",
+                        "finished": "2026-12-22T00:36:50Z"
+                      },
+                      {
+                        "id": "d",
+                        "name": "Component and deterministic tests",
+                        "state": "done",
+                        "finished": "2026-12-22T00:38:58Z"
+                      }
+                    ],
+                    "started": "2026-12-22T00:33:23Z",
+                    "finished": "2026-12-22T00:39:09Z",
+                    "report": "The scan of module metadata (FixturesScan, TestFixturesScan), the VerifyNoPublishedTestFixtures task and BotToolsBuild's registration function and task-name constant are in place; their component and deterministic tests pass."
+                  },
+                  {
+                    "id": "s2",
+                    "name": "The convention",
+                    "state": "done",
+                    "rows": [
+                      "variant-skip",
+                      "module-metadata-check"
+                    ],
+                    "brief": "Skips the three test-fixtures variants in the published-library convention and joins the new check to check and to every publication.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "The skip",
+                        "state": "done",
+                        "finished": "2026-12-22T00:40:02Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "Registration, hook and check wiring",
+                        "state": "done",
+                        "finished": "2026-12-22T00:40:07Z"
+                      },
+                      {
+                        "id": "c",
+                        "name": "Header and region comments",
+                        "state": "done",
+                        "finished": "2026-12-22T00:40:18Z"
+                      },
+                      {
+                        "id": "d",
+                        "name": "The convention's gating pins",
+                        "state": "done",
+                        "finished": "2026-12-22T00:41:03Z"
+                      }
+                    ],
+                    "started": "2026-12-22T00:39:09Z",
+                    "finished": "2026-12-22T00:41:09Z",
+                    "report": "bottools.published-library skips the three test-fixtures variants by name once java-test-fixtures is applied, registers verifyNoPublishedTestFixtures, joins it to check and runs it before every publication; its header and region comments say so, and two gating cases pin the skip and the wiring."
+                  },
+                  {
+                    "id": "s3",
+                    "name": "Sample project support",
+                    "state": "done",
+                    "rows": [
+                      "sample-project-proofs"
+                    ],
+                    "brief": "Lets a sample project apply java-test-fixtures, before or after the convention plugin.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "SampleProject.withTestFixtures and FixturesOrder",
+                        "state": "done",
+                        "finished": "2026-12-22T00:41:48Z"
+                      }
+                    ],
+                    "started": "2026-12-22T00:41:09Z",
+                    "finished": "2026-12-22T00:41:55Z",
+                    "report": "SampleProject.withTestFixtures and FixturesOrder let a sample module apply java-test-fixtures before or after its convention plugin, with a dependency only the fixtures bring and an undocumented fixture class; the factories' output is unchanged."
+                  },
+                  {
+                    "id": "s4",
+                    "name": "Skip and check proofs",
+                    "state": "done",
+                    "rows": [
+                      "sample-project-proofs"
+                    ],
+                    "brief": "Proves on sample projects that the skip keeps the fixtures out of a publication and that the check fails on a variant the skip does not reach.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "The skip proof",
+                        "state": "done",
+                        "finished": "2026-12-22T00:43:41Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "The check proof",
+                        "state": "done",
+                        "finished": "2026-12-22T00:46:13Z"
+                      },
+                      {
+                        "id": "c",
+                        "name": "Publication to a scratch repository",
+                        "state": "done",
+                        "finished": "2026-12-22T00:48:25Z"
+                      },
+                      {
+                        "id": "d",
+                        "name": "Configuration-cache reuse",
+                        "state": "done",
+                        "finished": "2026-12-22T00:49:57Z"
+                      }
+                    ],
+                    "started": "2026-12-22T00:41:55Z",
+                    "finished": "2026-12-22T00:50:04Z",
+                    "report": "On sample projects, a published module with test fixtures, in either plugin order, generates metadata and a POM free of them and passes check with detektTestFixtures; a feature named like the fixtures and one carrying their capability each fail verifyNoPublishedTestFixtures and are not published; the Maven Local and configuration-cache tests pass with a fixtures module. In the publish build the metadata check is up to date rather than run again, and the case accepts either outcome."
+                  },
+                  {
+                    "id": "s5",
+                    "name": "Convention checks",
+                    "state": "done",
+                    "rows": [
+                      "variant-skip",
+                      "module-metadata-check",
+                      "sample-project-proofs"
+                    ],
+                    "brief": "The convention's tests pass and every module of the repository passes the new check.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "Run the commands of section 8.7 for s1 to s4",
+                        "state": "done",
+                        "finished": "2026-12-22T01:03:18Z"
+                      }
+                    ],
+                    "started": "2026-12-22T00:50:04Z",
+                    "finished": "2026-12-22T01:03:25Z",
+                    "report": "The convention's tests pass: the new component, deterministic, gating, integration, end-to-end and configuration-cache classes, and the existing nested builds that run check or publish. verifyNoPublishedTestFixtures passes in all six modules of the repository, joins every module's check, and runs before each publication to a scratch Maven Local.",
+                    "result": "passed"
+                  },
+                  {
+                    "id": "s6",
+                    "name": "detekt exemptions",
+                    "state": "done",
+                    "rows": [
+                      "detekt-fixtures-excludes"
+                    ],
+                    "brief": "Leaves test fixtures alone in the nine rules that test code trips and in the dispatcher rule, and keeps the sample projects' copy equal.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "The detekt file",
+                        "state": "done",
+                        "finished": "2026-12-22T01:03:36Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "The sample projects' copy",
+                        "state": "done",
+                        "finished": "2026-12-22T01:03:46Z"
+                      },
+                      {
+                        "id": "c",
+                        "name": "The gating pins",
+                        "state": "done",
+                        "finished": "2026-12-22T01:04:12Z"
+                      }
+                    ],
+                    "started": "2026-12-22T01:03:25Z",
+                    "finished": "2026-12-22T01:04:19Z",
+                    "report": "config/detekt/detekt.yml leaves src/testFixtures alone in InjectDispatcher and in nine rules that test code trips, each restating detekt's eight test paths, keeps one style block and gives neither source guard an excludes; the sample projects' copy equals the file, and the gating pins of the ten entries and the single style key pass."
+                  },
+                  {
+                    "id": "s7",
+                    "name": "detekt proofs",
+                    "state": "done",
+                    "rows": [
+                      "sample-project-proofs",
+                      "detekt-fixtures-excludes"
+                    ],
+                    "brief": "Proves the exemptions on sample projects and that the two source guards and the swallowed-cancellation rule still read test fixtures.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "The nine rules",
+                        "state": "done",
+                        "finished": "2026-12-22T01:06:12Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "The dispatcher rule",
+                        "state": "done",
+                        "finished": "2026-12-22T01:09:01Z"
+                      },
+                      {
+                        "id": "c",
+                        "name": "The call ban",
+                        "state": "done",
+                        "finished": "2026-12-22T01:09:07Z"
+                      },
+                      {
+                        "id": "d",
+                        "name": "The import guard",
+                        "state": "done",
+                        "finished": "2026-12-22T01:12:14Z"
+                      },
+                      {
+                        "id": "e",
+                        "name": "The swallowed-cancellation rule",
+                        "state": "done",
+                        "finished": "2026-12-22T01:12:21Z"
+                      }
+                    ],
+                    "started": "2026-12-22T01:04:19Z",
+                    "finished": "2026-12-22T01:12:27Z",
+                    "report": "On sample projects, each of the nine seeds is reported by its rule in main sources and passes detektTestFixtures in test fixtures; a dispatcher named in test fixtures is not reported; mapCatching and recoverCatching, a java.time.Instant import in bottools-core and a swallowed cancellation in test fixtures each fail detektTestFixtures, and the rule's compliant shape passes there."
+                  },
+                  {
+                    "id": "s8",
+                    "name": "Documents",
+                    "state": "done",
+                    "rows": [
+                      "readme-changelog"
+                    ],
+                    "brief": "Brings CONTRIBUTING and the CHANGELOG up to date with the change.",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "CONTRIBUTING",
+                        "state": "done",
+                        "finished": "2026-12-22T01:12:39Z"
+                      },
+                      {
+                        "id": "b",
+                        "name": "CHANGELOG",
+                        "state": "done",
+                        "finished": "2026-12-22T01:12:45Z"
+                      }
+                    ],
+                    "started": "2026-12-22T01:12:27Z",
+                    "finished": "2026-12-22T01:12:51Z",
+                    "report": "CONTRIBUTING.md gains the test-fixtures coding rule and a row for verifyNoPublishedTestFixtures, names the check in the build row and extends the detekt rule; CHANGELOG.md records the change under Unreleased, Added. README.md is unchanged: it names no build check, version or detekt rule."
+                  },
+                  {
+                    "id": "s9",
+                    "name": "Verification",
+                    "state": "done",
+                    "rows": [
+                      "variant-skip",
+                      "module-metadata-check",
+                      "detekt-fixtures-excludes",
+                      "sample-project-proofs",
+                      "readme-changelog"
+                    ],
+                    "brief": "Runs every check and test the change exercises.",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "a",
+                        "name": "Run the commands of section 8.7",
+                        "state": "done",
+                        "finished": "2026-12-22T01:29:31Z"
+                      }
+                    ],
+                    "started": "2026-12-22T01:12:51Z",
+                    "finished": "2026-12-22T01:29:37Z",
+                    "report": "Every verification command of the plan passes: the new and extended build-logic tests in the component, deterministic, gating, integration, end-to-end and nonfunctional sets, and the existing nested builds that run check, a publish task or a detekt task. At the root, verifyNoPublishedTestFixtures passes in all six modules, is in every module's check, runs before each publication to a scratch Maven Local, and detekt, detektMain and detektTest pass with the changed configuration.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": null,
+                "ended": "2026-12-22T01:49:41Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T01:29:37Z",
+                  "note": "s9 reported done; Quality Review next"
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T01:49:41Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 4
+                    },
+                    "route": "remediation",
+                    "startUnrecorded": true,
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/ca070e8d/tests/index.html",
+                    "note": "The tests this review ran passed: 161 tests in 21 build-logic classes, none failed or skipped. 4 findings (4 other; 4 test), none in the code. They touch the check of the `.module` file for test fixtures and the proofs on sample projects."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T01:54:25Z",
+                "ended": "2026-12-22T02:15:04Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-22T01:54:25Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T02:15:04Z",
+                    "findings": {
+                      "test": 1,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 1
+                    },
+                    "route": "re-plan-then-remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/949b5d33/tests/index.html",
+                    "note": "The tests this review ran passed: 168 tests in 21 build-logic classes, none failed or skipped. 1 finding (1 other; 1 test), none in the code. It touches the skip of the three test-fixtures variants and the proofs on sample projects; the plan is revised before the fixes."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T02:33:20Z",
+                "ended": "2026-12-22T02:51:22Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T02:33:20Z",
+                  "note": "s9 reported done"
+                },
+                "detail": "Quality Review 3 running.",
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T02:51:22Z",
+                    "findings": {
+                      "test": 6,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 6
+                    },
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/dda89436/tests/index.html",
+                    "note": "The tests this review ran passed: 168 tests in 21 build-logic classes, none failed or skipped. 6 findings (6 other; 6 test), none in the code. They touch the skip of the three test-fixtures variants, the check of the `.module` file for test fixtures, the `testFixtures` excludes in detekt's configuration and the proofs on sample projects. This was the last review pass allowed, so how the findings are settled waits on you."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-22T01:49:41Z",
+                "ended": "2026-12-22T01:54:25Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T01:54:25Z",
+                  "note": "fixes"
+                },
+                "detail": "The component tests now check the not-JSON message, the dropped non-object variants, a scan failure's own cause, the 20-finding boundary and the order across two files. The deterministic tests pin how a nameless variant and a capability with no group or version are reported. The nonfunctional tests check that the new check and the fixtures' detekt task are in the build's task graph and that the check is up to date on reuse. The gating set keeps its scope of root scripts, convention files and workflows.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "remediation"
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T01:49:41Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 4
+                    },
+                    "route": "remediation",
+                    "startUnrecorded": true,
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/ca070e8d/tests/index.html",
+                    "note": "The tests this review ran passed: 161 tests in 21 build-logic classes, none failed or skipped. 4 findings (4 other; 4 test), none in the code. They touch the check of the `.module` file for test fixtures and the proofs on sample projects."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-22T02:15:04Z",
+                "ended": "2026-12-22T02:32:42Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-22T02:15:04Z",
+                  "note": "Quality Review 2: changes-requested"
+                },
+                "detail": "Quality Review 2: changes requested, 1 finding (1 other; 1 test); a Resolution: a plan re-pass, then the fixes, then the next review.",
+                "remediation": {
+                  "pass": 2,
+                  "route": "re-plan-then-remediation"
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T02:15:04Z",
+                    "findings": {
+                      "test": 1,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 1
+                    },
+                    "route": "re-plan-then-remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/949b5d33/tests/index.html",
+                    "note": "The tests this review ran passed: 168 tests in 21 build-logic classes, none failed or skipped. 1 finding (1 other; 1 test), none in the code. It touches the skip of the three test-fixtures variants and the proofs on sample projects; the plan is revised before the fixes."
+                  }
+                ],
+                "outage": "The process exited while the fixes for review pass 2 were being made."
+              },
+              {
+                "since": "2026-12-22T02:54:29Z",
+                "ended": "2026-12-22T03:00:08Z",
+                "endedBy": "document",
+                "to": "document",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-22T03:00:08Z",
+                  "note": "fixes"
+                },
+                "detail": "The helper that adds test fixtures to a sample project has its own tests, the two sample modules are shown to apply the plugins in opposite orders, three unusual metadata inputs are covered, and the published jars are opened and hold no fixture class. The plan now says that only an edit of the convention reaches the path for a missing sources variant, and the untested src/test exemption is recorded as a known gap.",
+                "remediation": {
+                  "pass": 3,
+                  "route": "on-the-spot"
+                },
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-22",
+                    "at": "2026-12-22T02:51:22Z",
+                    "findings": {
+                      "test": 6,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 6
+                    },
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/dda89436/tests/index.html",
+                    "note": "The tests this review ran passed: 168 tests in 21 build-logic classes, none failed or skipped. 6 findings (6 other; 6 test), none in the code. They touch the skip of the three test-fixtures variants, the check of the `.module` file for test fixtures, the `testFixtures` excludes in detekt's configuration and the proofs on sample projects. This was the last review pass allowed, so how the findings are settled waits on you.",
+                    "route": "on-the-spot"
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "variant-skip": "The skip of the three test-fixtures variants",
+            "module-metadata-check": "The check of the `.module` file for test fixtures",
+            "detekt-fixtures-excludes": "The `testFixtures` excludes in detekt's configuration",
+            "sample-project-proofs": "The proofs on sample projects",
+            "readme-changelog": "`README.md` and `CHANGELOG.md`"
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-21",
+              "trail": [
+                {
+                  "date": "2026-12-21",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-06",
+                  "label": "Research verified, in #4's run",
+                  "ref": "../research/README.md",
+                  "note": "written on this board at sized from #4's research on packaging the port contract suite (question 7, its findings file and the summary's contract-suite section) and architecture §2, with this unit's row in §13.1"
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "updated": "2026-12-22T03:00:08Z",
+          "added": [
+            {
+              "class": "TestFixturesScanComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/TestFixturesScanComponentTest.kt",
+              "tests": 11,
+              "stage": "s1",
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "VerifyNoPublishedTestFixturesComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/VerifyNoPublishedTestFixturesComponentTest.kt",
+              "tests": 15,
+              "stage": "s1",
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "TestFixturesScanDeterministicTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/buildlogic/TestFixturesScanDeterministicTest.kt",
+              "tests": 13,
+              "stage": "s1",
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "TestFixturesSkipIntegrationTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/TestFixturesSkipIntegrationTest.kt",
+              "tests": 7,
+              "stage": "s4",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "VerifyNoPublishedTestFixturesIntegrationTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/VerifyNoPublishedTestFixturesIntegrationTest.kt",
+              "tests": 6,
+              "stage": "s4",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "DetektTestFixturesExemptionsIntegrationTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektTestFixturesExemptionsIntegrationTest.kt",
+              "tests": 5,
+              "stage": "s7",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "SampleProjectComponentTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/SampleProjectComponentTest.kt",
+              "tests": 4,
+              "rows": [
+                "sample-project-proofs"
+              ],
+              "stage": "Quality Review 3 fixes"
+            }
+          ],
+          "amended": [
+            {
+              "class": "BuildLogicPluginsGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/BuildLogicPluginsGatingTest.kt",
+              "tests": 5,
+              "stage": "s2",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "PublishToMavenLocalEndToEndTest",
+              "module": "build-logic",
+              "testSet": "e2e",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/bottools/buildlogic/PublishToMavenLocalEndToEndTest.kt",
+              "tests": 5,
+              "stage": "s4",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "ConfigurationCacheReuseNonFunctionalTest",
+              "module": "build-logic",
+              "testSet": "nonfunctional",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/buildlogic/ConfigurationCacheReuseNonFunctionalTest.kt",
+              "tests": 6,
+              "stage": "s4",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "RootScriptsAgreementGatingTest",
+              "module": "build-logic",
+              "testSet": "gating",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/RootScriptsAgreementGatingTest.kt",
+              "tests": 17,
+              "stage": "s6",
+              "result": {
+                "state": "passed",
+                "passed": 17,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "DetektLoosenedRulesIntegrationTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektLoosenedRulesIntegrationTest.kt",
+              "tests": 8,
+              "stage": "s7",
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "DetektForbiddenMethodCallIntegrationTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektForbiddenMethodCallIntegrationTest.kt",
+              "tests": 7,
+              "stage": "s7",
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "DetektForbiddenImportIntegrationTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektForbiddenImportIntegrationTest.kt",
+              "tests": 7,
+              "stage": "s7",
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "DetektSuspendFunSwallowedCancellationIntegrationTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektSuspendFunSwallowedCancellationIntegrationTest.kt",
+              "tests": 12,
+              "stage": "s7",
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            }
+          ],
+          "relevant": [
+            {
+              "class": "WorkflowsAgreementGatingTest",
+              "module": "build-logic",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "DokkaConventionIntegrationTest",
+              "module": "build-logic",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "JavaFloorCheckIntegrationTest",
+              "module": "build-logic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "LoggingBackendCheckIntegrationTest",
+              "module": "build-logic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "ReleasableMetadataIntegrationTest",
+              "module": "build-logic",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "KotlinLibraryConventionIntegrationTest",
+              "module": "build-logic",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            },
+            {
+              "class": "StrictPinConsumerEndToEndTest",
+              "module": "build-logic",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-22T02:51:22Z"
+              }
+            }
+          ],
+          "other": {
+            "byModule": {
+              "bottools-core": {
+                "gating": 4,
+                "component": 9,
+                "integration": 1,
+                "deterministic": 2,
+                "nonfunctional": 1
+              },
+              "bottools-data-sqlite": {
+                "integration": 1
+              },
+              "bottools-stats": {
+                "integration": 1
+              }
+            }
+          },
+          "rowNames": {
+            "sample-project-proofs": "The proofs on sample projects"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview · visit 1",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-21T22:10:35Z",
+              "to": "2026-12-21T22:32:58Z",
+              "ms": 1343000
+            },
+            {
+              "step": "interview",
+              "label": "Interview · visit 2",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-21T23:36:23Z",
+              "to": "2026-12-21T23:40:50Z",
+              "ms": 267000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-21T23:40:50Z",
+              "to": "2026-12-21T23:40:50Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-21T23:40:50Z",
+              "to": "2026-12-22T00:31:49Z",
+              "ms": 3059000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-22T00:31:49Z",
+              "to": "2026-12-22T00:33:23Z",
+              "ms": 94000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-22T00:33:23Z",
+              "to": "2026-12-22T01:49:41Z",
+              "ms": 4578000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-22T01:49:41Z",
+              "to": "2026-12-22T01:49:41Z",
+              "ms": 0
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-22T01:49:41Z",
+              "to": "2026-12-22T01:54:25Z",
+              "ms": 284000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-22T01:54:25Z",
+              "to": "2026-12-22T02:15:04Z",
+              "ms": 1239000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution of Quality Review 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-22T02:15:04Z",
+              "to": "2026-12-22T02:32:42Z",
+              "ms": 1058000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 3",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-22T02:33:20Z",
+              "to": "2026-12-22T02:51:22Z",
+              "ms": 1082000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 3",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-22T02:54:29Z",
+              "to": "2026-12-22T03:00:08Z",
+              "ms": 339000
+            }
+          ],
+          "activeMs": 13343000,
+          "untimed": 1,
+          "rows": 7,
+          "asBuilt": {
+            "as-planned": 3,
+            "amended": 2,
+            "pending": 2
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-22T01:49:41Z",
+              "findings": {
+                "test": 4,
+                "code": 0
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-22T02:15:04Z",
+              "findings": {
+                "test": 1,
+                "code": 0
+              },
+              "route": "re-plan-then-remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "at": "2026-12-22T02:51:22Z",
+              "findings": {
+                "test": 6,
+                "code": 0
+              },
+              "route": "on-the-spot"
+            }
+          ],
+          "sized": "2026-12-21T22:10:35Z",
+          "merged": null
         }
       },
       "gap": {
@@ -3664,7 +3920,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #65; its run has not started. No other unit blocks it."
+        "summary": "#65's run has started; it is not merged yet."
       }
     },
     {
@@ -4834,7 +5090,7 @@
         "kind": "system",
         "system": "build-and-ci-skeleton",
         "effect": "behaviour",
-        "summary": "The published-library convention skips the test-fixtures variants and fails on one in a generated `.module` file; the library convention declares logback as `testImplementation`; detekt excludes `testFixtures` sources from the rules test code trips. Every later change meets the new guards.",
+        "summary": "The published-library convention skips the test-fixtures variants and fails on one in a generated `.module` file; the library convention declares logback as `testImplementation`; detekt excludes `testFixtures` sources from the rules test code trips, and leaves test sources alone in `InjectDispatcher` and comment lines in `MaxLineLength`. Every later change meets the new guards.",
         "link": "consequences.md#21-this-repository"
       },
       {
@@ -4910,7 +5166,7 @@
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "kotlinbottools",
-        "summary": "Three public non-suspend `inline` helpers over `Result`, and the non-inline `suspendCatching`, which lets a cancellation propagate only when the calling coroutine is no longer active.",
+        "summary": "Three public non-suspend `inline` helpers over `Result`, and the non-inline `suspendCatching`, which lets a cancellation propagate only when the calling coroutine is no longer active. `foldFailure` throws a captured `CancellationException` wrapped in an `IllegalStateException`, so the coroutine that folds it fails.",
         "link": "architecture.md#72-failure-model-and-result-helpers"
       },
       {
@@ -5028,8 +5284,8 @@
     "units": [
       {
         "unit": "failure-foundations",
-        "basis": "plan",
-        "summary": "`bottools-core` gains, at Stable Core, the failure model every later unit fails with: the stackless `BotToolsException` and `ValueFormatException`, the `Result` helpers `foldFailure`, `flatMap` and `recoverFailure`, `suspendCatching`, and `ExperimentalForInheritanceBotToolsApi`, the marker that gates implementing a seam. The shared detekt configuration gains two source guards that hold every library module and every sample build. Nothing is published.",
+        "basis": "as-built",
+        "summary": "`bottools-core` gains, at Stable Core, the failure model every later unit fails with: the stackless `BotToolsException` and `ValueFormatException`, the `Result` helpers `foldFailure`, `flatMap` and `recoverFailure`, `suspendCatching`, and `ExperimentalForInheritanceBotToolsApi`, the marker that gates implementing a seam; `foldFailure` throws a captured cancellation wrapped in an `IllegalStateException`. The shared detekt configuration gains two source guards that hold every library module and every sample build, and loosens two default rules for test sources and comment lines. Nothing is published.",
         "release": {
           "bump": "none",
           "version": "1.0.0-SNAPSHOT",
@@ -5037,7 +5293,66 @@
           "note": "`bottools-core` has never been released: its new API reaches consumers with its first release, and this unit publishes nothing"
         },
         "source": "64-failure-foundations/consequences.md §1 to §4",
-        "link": "64-failure-foundations/consequences.md#1-published-artifacts"
+        "link": "64-failure-foundations/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "`foldFailure` throws a captured `CancellationException` wrapped in an `IllegalStateException`, and later code maps a captured cancellation to a failure kind of its own before a chain ends in it.",
+            "why": "Rethrown at the end of a chain, a captured cancellation ended the coroutine as if it had been cancelled and hid the failure.",
+            "when": "#64 landing",
+            "ref": "64-failure-foundations/plan.md#143-foldfailure-and-a-captured-cancellation"
+          },
+          {
+            "what": "The shared detekt configuration loosens `InjectDispatcher` for test sources and `MaxLineLength` for comment lines in every library module, and a third new nested-build class proves it.",
+            "why": "A test names the real dispatcher it runs on, and a row of a KDoc table cannot wrap.",
+            "when": "#64 landing",
+            "ref": "64-failure-foundations/final-implementation.md#43-maxlinelength-leaves-comment-lines-alone"
+          },
+          {
+            "what": "The ABI dump records `flatMap`, `foldFailure` and `suspendCatching` under their own names and no line for `recoverFailure`, which the compiler marks synthetic.",
+            "why": "The plan expected the four functions under mangled JVM names; a top-level function over `kotlin.Result` keeps its name here, and the validator leaves a synthetic member out.",
+            "when": "#64 landing",
+            "ref": "64-failure-foundations/final-implementation.md#34-the-compiled-facade"
+          },
+          {
+            "what": "`bottools-core` gains gating, deterministic and nonfunctional tests for its four units, which every `check` runs.",
+            "why": "Each unit is tested in every set that applies to it.",
+            "when": "#64 landing",
+            "ref": "64-failure-foundations/plan.md#145-the-gating-deterministic-and-nonfunctional-sets"
+          }
+        ]
+      },
+      {
+        "unit": "test-fixtures-packaging",
+        "basis": "plan",
+        "summary": "The build alone changes: `bottools.published-library` skips the three test-fixtures variants of any module that applies `java-test-fixtures`, `verifyNoPublishedTestFixtures`, a fourth check of what is published, runs in `check` and before every publication of the six published modules, and the shared detekt configuration leaves `src/testFixtures` alone in `InjectDispatcher` and nine rules that test code trips. No module applies the plugin yet, so every publication holds the five files it held before. Nothing is published.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "nothingPublished": true,
+          "note": "no published artifact, ABI dump or version changes: the change is to the build alone"
+        },
+        "source": "65-test-fixtures-packaging/consequences.md §1 to §5",
+        "link": "65-test-fixtures-packaging/consequences.md#1-published-artifacts"
+      }
+    ],
+    "changes": [
+      {
+        "unit": "failure-foundations",
+        "when": "#64 landing",
+        "entry": "api.2",
+        "system": "kotlinbottools",
+        "what": "`foldFailure` throws a captured `CancellationException` as the cause of an `IllegalStateException`, so the coroutine that folds it fails instead of ending as if it had been cancelled; it rethrows every other failure that is not a `BotToolsException`. A chain's code maps a captured cancellation, an inner timeout's above all, to a failure kind of its own before it ends in `foldFailure`.",
+        "why": "The design had `foldFailure` narrow a failure to the base and rethrow the rest, which ended a coroutine that folded a captured cancellation as if it had been cancelled; the design and the roadmap carry a dated note of 2026-12-13 on it.",
+        "ref": "architecture.md#72-failure-model-and-result-helpers"
+      },
+      {
+        "unit": "failure-foundations",
+        "when": "#64 landing",
+        "entry": "downstream.2",
+        "system": "build-and-ci-skeleton",
+        "what": "The shared detekt configuration also loosens two default rules in every library module and every sample build: `InjectDispatcher` leaves test sources alone, and `MaxLineLength` leaves comment lines alone.",
+        "why": "A test names the real dispatcher it runs on, and a row of a KDoc table cannot wrap.",
+        "ref": "64-failure-foundations/final-implementation.md#43-maxlinelength-leaves-comment-lines-alone"
       }
     ]
   },

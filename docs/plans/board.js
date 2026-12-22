@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-13T09:17:50Z",
-  "asOf": "2026-12-13",
+  "generated": "2026-12-22T04:16:19Z",
+  "asOf": "2026-12-22",
   "tree": {
-    "ref": "feat/issue-64-failure-foundations-2",
-    "sha": "489ae43"
+    "ref": "feat/issue-65-unpublished-test-fixtures",
+    "sha": "96f7abd"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -176,7 +176,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "step": "implementation",
       "detail": "2 of 18 units landed; #4 in progress; #5 up next.",
       "since": "2026-11-07T07:05:00Z",
-      "updated": "2026-12-06T16:13:43Z",
+      "updated": "2026-12-21T22:10:35Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -1604,23 +1604,23 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "0 of 9 units landed; #64 in progress; #65 up next.",
+      "detail": "1 of 9 units landed; #65 in progress; #66 up next.",
       "since": "2026-12-07T00:33:53Z",
-      "updated": "2026-12-07T00:33:53Z",
+      "updated": "2026-12-21T22:10:35Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
-        "state": "planned",
-        "landed": 0,
+        "state": "partial",
+        "landed": 1,
         "total": 9
       },
       "active": false,
       "chain": {
         "total": 9,
-        "landed": 0,
+        "landed": 1,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -1628,14 +1628,14 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 64,
-            "slug": "failure-foundations",
+            "issue": 65,
+            "slug": "test-fixtures-packaging",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 65,
-          "slug": "test-fixtures-packaging",
+          "issue": 66,
+          "slug": "ids-and-names",
           "blockedBy": []
         },
         "units": [
@@ -1643,13 +1643,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 1,
             "issue": 64,
             "name": "Failure foundations",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 2,
             "issue": 65,
             "name": "Unpublished test fixtures",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 3,
@@ -1959,8 +1959,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 64,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T09:31:46Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -2654,7 +2656,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 64,
       "title": "Phase 2 · 1 — Failure base, Result helpers, suspendCatching and the inheritance marker",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 4,
       "waitsOn": [],
@@ -2662,22 +2665,22 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 8,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 66,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
       "folder": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/",
-      "branch": "feat/issue-64-failure-foundations",
+      "branch": null,
       "system": "failure-and-result",
-      "step": "document",
-      "detail": "Document: 5 of 7 tasks done; State boards current.",
-      "since": "2026-12-13T08:24:21Z",
-      "updated": "2026-12-13T09:08:42Z",
+      "step": "landed",
+      "detail": "Landed in PR #73.",
+      "since": "2026-12-13T09:38:44Z",
+      "updated": "2026-12-13T09:38:44Z",
       "qa": [
         {
           "note": "No defect in the production code; every test passes and none is skipped. Asked for: a component test of `suspendCatching` in which a cancelled caller receives the value of a block that finishes; the first two work commits passing the static analysis on their own, since the two loosened rules (`MaxLineLength` for comment lines, `InjectDispatcher` for test sources) arrive only with the third; the consequences matching the built ABI dump; and recorded decisions on the test sets the plan left open and on pinning the two loosened rules.",
@@ -2736,15 +2739,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 73,
+        "merge": "d08368e1ea900371c2d33e8df98bc4c5a1ee988e",
+        "version": null,
+        "date": "2026-12-13"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Failure model and Result helpers",
       "run": {
         "visits": [
@@ -2869,7 +2877,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "step": "document",
             "label": "Document · visit 1",
             "family": "landing",
-            "shade": 50,
+            "shade": 0,
             "from": "2026-12-13T08:11:06Z",
             "to": "2026-12-13T08:11:06Z",
             "ms": 0
@@ -2882,9 +2890,36 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-13T08:11:06Z",
             "to": "2026-12-13T08:24:21Z",
             "ms": 795000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-13T08:24:21Z",
+            "to": "2026-12-13T09:22:52Z",
+            "ms": 3511000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-13T09:22:52Z",
+            "to": "2026-12-13T09:23:34Z",
+            "ms": 42000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-13T09:23:34Z",
+            "to": "2026-12-13T09:31:45Z",
+            "ms": 491000
           }
         ],
-        "activeMs": 489261000,
+        "activeMs": 493305000,
         "untimed": 1,
         "rows": 12,
         "asBuilt": {
@@ -2925,7 +2960,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-07T00:33:53Z",
-        "merged": null
+        "merged": "2026-12-13T09:31:45Z"
       },
       "group": "4",
       "order": 1
@@ -2949,22 +2984,237 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/",
+      "branch": "feat/issue-65-unpublished-test-fixtures",
       "system": "build-and-ci-skeleton",
-      "step": null,
-      "detail": "Filed as #65; its run has not started. No other unit blocks it.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "since": "2026-12-22T03:00:08Z",
+      "updated": "2026-12-22T04:04:56Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T01:49:41Z",
+          "findings": {
+            "test": 4,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 4
+          },
+          "route": "remediation",
+          "startUnrecorded": true,
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/ca070e8d/tests/index.html",
+          "note": "The tests this review ran passed: 161 tests in 21 build-logic classes, none failed or skipped. 4 findings (4 other; 4 test), none in the code. They touch the check of the `.module` file for test fixtures and the proofs on sample projects."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T02:15:04Z",
+          "findings": {
+            "test": 1,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 1
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/949b5d33/tests/index.html",
+          "note": "The tests this review ran passed: 168 tests in 21 build-logic classes, none failed or skipped. 1 finding (1 other; 1 test), none in the code. It touches the skip of the three test-fixtures variants and the proofs on sample projects; the plan is revised before the fixes."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T02:51:22Z",
+          "findings": {
+            "test": 6,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 6
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/dda89436/tests/index.html",
+          "note": "The tests this review ran passed: 168 tests in 21 build-logic classes, none failed or skipped. 6 findings (6 other; 6 test), none in the code. They touch the skip of the three test-fixtures variants, the check of the `.module` file for test fixtures, the `testFixtures` excludes in detekt's configuration and the proofs on sample projects. This was the last review pass allowed, so how the findings are settled waits on you.",
+          "route": "on-the-spot",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Build and CI skeleton",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-21T22:10:35Z",
+            "to": "2026-12-21T22:32:58Z",
+            "ms": 1343000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-21T23:36:23Z",
+            "to": "2026-12-21T23:40:50Z",
+            "ms": 267000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-21T23:40:50Z",
+            "to": "2026-12-21T23:40:50Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-21T23:40:50Z",
+            "to": "2026-12-22T00:31:49Z",
+            "ms": 3059000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-22T00:31:49Z",
+            "to": "2026-12-22T00:33:23Z",
+            "ms": 94000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-22T00:33:23Z",
+            "to": "2026-12-22T01:49:41Z",
+            "ms": 4578000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T01:49:41Z",
+            "to": "2026-12-22T01:49:41Z",
+            "ms": 0
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T01:49:41Z",
+            "to": "2026-12-22T01:54:25Z",
+            "ms": 284000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T01:54:25Z",
+            "to": "2026-12-22T02:15:04Z",
+            "ms": 1239000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T02:15:04Z",
+            "to": "2026-12-22T02:32:42Z",
+            "ms": 1058000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T02:33:20Z",
+            "to": "2026-12-22T02:51:22Z",
+            "ms": 1082000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T02:54:29Z",
+            "to": "2026-12-22T03:00:08Z",
+            "ms": 339000
+          }
+        ],
+        "activeMs": 13343000,
+        "untimed": 1,
+        "rows": 7,
+        "asBuilt": {
+          "as-planned": 3,
+          "amended": 2,
+          "pending": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T01:49:41Z",
+            "findings": {
+              "test": 4,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T02:15:04Z",
+            "findings": {
+              "test": 1,
+              "code": 0
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T02:51:22Z",
+            "findings": {
+              "test": 6,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-21T22:10:35Z",
+        "merged": null
+      },
       "group": "4",
       "order": 2
     },
@@ -2977,8 +3227,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 64,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T09:31:46Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -3007,10 +3259,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #66; its run has not started. It starts once #64 has landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "KotlinBottools",
       "run": null,
       "group": "4",
@@ -6162,7 +6416,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 64,
           "title": "Phase 2 · 1 — Failure base, Result helpers, suspendCatching and the inheritance marker",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 65,
@@ -6208,6 +6463,13 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 74,
+      "title": "Record the system type and adoption state of each system",
+      "labels": [],
+      "created": "2026-12-13",
+      "system": null
+    },
     {
       "issue": 60,
       "title": "Planning documents name commits from before the history rewrite",

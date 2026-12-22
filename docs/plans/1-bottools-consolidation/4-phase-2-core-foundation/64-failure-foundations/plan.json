@@ -8,7 +8,7 @@
   "title": "Failure foundations",
   "issueTitle": "Phase 2 · 1 — Failure base, Result helpers, suspendCatching and the inheritance marker",
   "function": "Nothing in `bottools-core` gives an expected failure a base or wraps a suspend call in a `Result` without swallowing the caller's cancellation, and no marker gates implementing an interface. This run adds the foundation the core's later units compile against: the stackless `BotToolsException` base and `ValueFormatException`; the `inline` helpers `foldFailure`, `flatMap` and `recoverFailure`; the non-inline `suspendCatching`, which lets a cancellation propagate only when the calling coroutine is no longer active; and the `ExperimentalForInheritanceBotToolsApi` marker, each public at Stable Core, with the guards that keep them true across modules, in detekt and in the sources. Unit 1 of #4, with the version kept at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-07T00:33:53Z",
   "parent": {
     "issue": 4,
@@ -21,7 +21,754 @@
     "sha": "84ed6ea",
     "date": "2026-12-06"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "d08368e1ea900371c2d33e8df98bc4c5a1ee988e",
+    "merge": "d08368e1ea900371c2d33e8df98bc4c5a1ee988e",
+    "pr": 73,
+    "date": "2026-12-13",
+    "at": "2026-12-13T09:31:45Z",
+    "commits": [
+      {
+        "sha": "4cbed39",
+        "at": "2026-12-07T00:57:27Z",
+        "step": "research"
+      },
+      {
+        "sha": "4aeaddc",
+        "at": "2026-12-07T01:07:51Z",
+        "step": "research"
+      },
+      {
+        "sha": "1350293",
+        "at": "2026-12-07T01:13:56Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "84ed6ea",
+        "merge": "d08368e",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 58,
+        "add": 41663,
+        "del": 4312,
+        "byKind": {
+          "code": {
+            "files": 5,
+            "add": 256,
+            "del": 3
+          },
+          "tests": {
+            "files": 21,
+            "add": 2297,
+            "del": 21
+          },
+          "dump": {
+            "files": 1,
+            "add": 19,
+            "del": 0
+          },
+          "build": {
+            "files": 3,
+            "add": 3,
+            "del": 0
+          },
+          "documents": {
+            "files": 12,
+            "add": 3927,
+            "del": 3
+          },
+          "boards": {
+            "files": 16,
+            "add": 35161,
+            "del": 4285
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 25,
+          "add": 39064,
+          "del": 4285,
+          "kinds": {
+            "documents": 3903,
+            "boards": 39446
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 21,
+              "add": 35677,
+              "del": 918,
+              "kinds": {
+                "documents": 3903,
+                "boards": 32692
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 18,
+                  "add": 33010,
+                  "del": 552,
+                  "kinds": {
+                    "documents": 3903,
+                    "boards": 29659
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/",
+                      "files": 14,
+                      "add": 31986,
+                      "del": 393,
+                      "kinds": {
+                        "documents": 3896,
+                        "boards": 28483
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 3387,
+              "del": 3367,
+              "kinds": {
+                "boards": 6754
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 20,
+          "add": 1376,
+          "del": 0,
+          "kinds": {
+            "code": 217,
+            "tests": 1139,
+            "dump": 19,
+            "build": 1
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 18,
+              "add": 1356,
+              "del": 0,
+              "kinds": {
+                "code": 217,
+                "tests": 1139
+              },
+              "system": null,
+              "systems": 1,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 14,
+                  "add": 1139,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 1139
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 14,
+                      "add": 1139,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 1139
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 4,
+                  "add": 217,
+                  "del": 0,
+                  "kinds": {
+                    "code": 217
+                  },
+                  "system": null,
+                  "systems": 1,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 4,
+                      "add": 217,
+                      "del": 0,
+                      "kinds": {
+                        "code": 217
+                      },
+                      "system": null,
+                      "systems": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "bottools-core/api/",
+              "files": 1,
+              "add": 19,
+              "del": 0,
+              "kinds": {
+                "dump": 19
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 6,
+          "add": 805,
+          "del": 21,
+          "kinds": {
+            "tests": 826
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 6,
+              "add": 805,
+              "del": 21,
+              "kinds": {
+                "tests": 826
+              },
+              "system": "build-and-ci-skeleton",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 6,
+                  "add": 805,
+                  "del": 21,
+                  "kinds": {
+                    "tests": 826
+                  },
+                  "system": "build-and-ci-skeleton",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 6,
+                      "add": 805,
+                      "del": 21,
+                      "kinds": {
+                        "tests": 826
+                      },
+                      "system": "build-and-ci-skeleton"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-data-sqlite/",
+          "files": 2,
+          "add": 354,
+          "del": 0,
+          "kinds": {
+            "tests": 353,
+            "build": 1
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "bottools-data-sqlite/src/",
+              "files": 1,
+              "add": 353,
+              "del": 0,
+              "kinds": {
+                "tests": 353
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "bottools-data-sqlite/src/test/",
+                  "files": 1,
+                  "add": 353,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 353
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-data-sqlite/src/test/kotlin/",
+                      "files": 1,
+                      "add": 353,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 353
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "config/",
+          "files": 1,
+          "add": 39,
+          "del": 3,
+          "kinds": {
+            "code": 42
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "config/detekt/",
+              "files": 1,
+              "add": 39,
+              "del": 3,
+              "kinds": {
+                "code": 42
+              },
+              "system": "build-and-ci-skeleton"
+            }
+          ]
+        },
+        {
+          "path": "gradle/",
+          "files": 1,
+          "add": 1,
+          "del": 0,
+          "kinds": {
+            "build": 1
+          },
+          "system": "build-and-ci-skeleton"
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
+          "add": 10239,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 3362,
+          "del": 3344,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/plan.js",
+          "add": 4624,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/plan.json",
+          "add": 4621,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+          "add": 3166,
+          "del": 203,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.js",
+          "add": 2720,
+          "del": 95,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.json",
+          "add": 2720,
+          "del": 95,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/plan.md",
+          "add": 1531,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 889,
+          "del": 122,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 889,
+          "del": 122,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 889,
+          "del": 122,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/superseded/plan-2026-12-13.md",
+          "add": 922,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 419,
+          "del": 109,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/final-implementation.md",
+          "add": 522,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/research/detekt-forbidden-rules.md",
+          "add": 491,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-data-sqlite/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/ResultHelpersLinkageTest.kt",
+          "add": 353,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 299,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 299,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/consequences.md",
+          "add": 242,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/SuspendCatchingTest.kt",
+          "add": 214,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektLoosenedRulesIntegrationTest.kt",
+          "add": 202,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektForbiddenImportIntegrationTest.kt",
+          "add": 199,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektForbiddenMethodCallIntegrationTest.kt",
+          "add": 180,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/research/README.md",
+          "add": 175,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/result/Results.kt",
+          "add": 141,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "failure-and-result"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FoldFailureTest.kt",
+          "add": 135,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalForInheritanceBotToolsApiTest.kt",
+          "add": 107,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/failure/BotToolsExceptionNonFunctionalTest.kt",
+          "add": 105,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/RecoverFailureTest.kt",
+          "add": 104,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektSuspendFunSwallowedCancellationIntegrationTest.kt",
+          "add": 89,
+          "del": 13,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/RootScriptsAgreementGatingTest.kt",
+          "add": 90,
+          "del": 4,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/BotToolsExceptionTest.kt",
+          "add": 85,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/ValueFormatExceptionTest.kt",
+          "add": 80,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FlatMapTest.kt",
+          "add": 73,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/result/ResultsDeterministicTest.kt",
+          "add": 63,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/bottools/buildlogic/SampleProject.kt",
+          "add": 45,
+          "del": 4,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "config/detekt/detekt.yml",
+          "add": 39,
+          "del": 3,
+          "bin": false,
+          "kind": "code",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/failure/ValueFormatExceptionDeterministicTest.kt",
+          "add": 40,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/annotation/ExperimentalForInheritanceBotToolsApiGatingTest.kt",
+          "add": 37,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/result/ResultsGatingTest.kt",
+          "add": 36,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/BotToolsExceptionGatingTest.kt",
+          "add": 31,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 16,
+          "del": 15,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/ValueFormatExceptionGatingTest.kt",
+          "add": 29,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/annotation/ExperimentalForInheritanceBotToolsApi.kt",
+          "add": 27,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/failure/BotToolsException.kt",
+          "add": 26,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "failure-and-result"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/failure/ValueFormatException.kt",
+          "add": 23,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "failure-and-result"
+        },
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "add": 19,
+          "del": 0,
+          "bin": false,
+          "kind": "dump",
+          "system": null
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 13,
+          "del": 2,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 5,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md",
+          "add": 9,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 8,
+        "add": 29,
+        "del": 5
+      }
+    }
+  },
   "systems": [
     {
       "slug": "failure-and-result",
@@ -41,10 +788,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-13T08:24:21Z",
-    "updated": "2026-12-13T09:20:40Z",
-    "detail": "Document: 7 of 7 tasks done; every task done.",
+    "step": "landed",
+    "since": "2026-12-13T09:38:44Z",
+    "updated": "2026-12-13T09:38:44Z",
+    "detail": "Landed in PR #73.",
     "steps": [
       "sizing",
       "interview",
@@ -59,9 +806,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -328,9 +1073,8 @@
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-13T09:20:40Z",
-      "note": "7 of 7 tasks done"
+      "name": "landed",
+      "at": "2026-12-13T09:38:44Z"
     },
     "history": {
       "sizing": [
@@ -1504,6 +2248,102 @@
               }
             ]
           }
+        },
+        {
+          "since": "2026-12-13T08:24:21Z",
+          "ended": "2026-12-13T09:22:52Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-13T09:20:40Z",
+            "note": "7 of 7 tasks done"
+          },
+          "detail": "Document: 7 of 7 tasks done; every task done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-13T08:12:41Z",
+                "finished": "2026-12-13T08:24:21Z",
+                "report": "The review found seventeen documentation points, none in the API reference's build: six KDoc sentences that overstate or omit part of a contract, and line comments missing on the cancellation mechanics of the tests. They are being applied to the comments and KDoc only."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-13T08:24:21Z",
+                "finished": "2026-12-13T08:48:12Z",
+                "report": "The review's findings are applied to KDoc and line comments in nine files, with no change to behaviour or the ABI dump, and the Dokka build completes with no warning. The plan, the as-built record and the consequences are now being brought in line with what is built."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-13T08:48:12Z",
+                "report": "The review's findings are applied to KDoc and line comments in nine files, with no change to behaviour or the ABI dump, and the Dokka build completes with no warning. The plan, the as-built record and the consequences are now being brought in line with what is built."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-13T08:48:12Z",
+                "finished": "2026-12-13T09:07:41Z",
+                "report": "The as-built record now describes what is built, with eighteen deviations from the plan; the consequences name the known gaps and follow-ups; the phase and roadmap architecture each carry a dated note on foldFailure's wrap of a captured cancellation. The README and CHANGELOG already describe the change under Unreleased and no version moved, so neither changes. Headings of final-implementation.md changed: section 3.5 is now \"The nonfunctional bound\", section 3.6 is removed, sections 4.12 and 4.13 are replaced (their old anchors no longer exist; the import-group label is described in section 1 and the ABI dump in section 3.4, \"The compiled facade\"), and sections 4.16 to 4.18 are added, so board references to the removed anchors need repointing."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-13T09:07:41Z",
+                "report": "The as-built record now describes what is built, with eighteen deviations from the plan; the consequences name the known gaps and follow-ups; the phase and roadmap architecture each carry a dated note on foldFailure's wrap of a captured cancellation. The README and CHANGELOG already describe the change under Unreleased and no version moved, so neither changes. Headings of final-implementation.md changed: section 3.5 is now \"The nonfunctional bound\", section 3.6 is removed, sections 4.12 and 4.13 are replaced (their old anchors no longer exist; the import-group label is described in section 1 and the ABI dump in section 3.4, \"The compiled facade\"), and sections 4.16 to 4.18 are added, so board references to the removed anchors need repointing."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-13T09:07:41Z",
+                "finished": "2026-12-13T09:18:08Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-13T09:18:08Z",
+                "finished": "2026-12-13T09:20:40Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-13T09:22:52Z",
+          "ended": "2026-12-13T09:23:34Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-13T09:22:52Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-13T09:23:34Z",
+          "ended": "2026-12-13T09:38:44Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-13T09:23:34Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
         }
       ]
     },
@@ -1673,6 +2513,13 @@
       "date": "2026-12-07",
       "ref": "plan.md",
       "note": "nine stages, from the failure base to the verification, with the consequences; the plan adds the options it weighed on the parse failure's cause, the helpers' contracts, the receiver form of `suspendCatching`, a module-wide opt-in, the KT-92303 control, the rule-off configuration, and the guards' entries, copy and proofs"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-13",
+      "ref": "PR #73",
+      "note": "merged as d08368e"
     }
   ],
   "trail": [
@@ -1848,6 +2695,22 @@
       "date": "2026-12-13",
       "column": "built",
       "label": "Document: every task done"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Landed in PR #73, merge d08368e",
+      "ref": "PR #73"
     }
   ],
   "rows": [
@@ -1902,83 +2765,6 @@
           "link": "plan.md#61-the-failure-base-and-parse-failure"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "changes": [
-          {
-            "what": "The blank-check message reads \"The expected value must not be blank\" in place of the planned \"expected must not be blank\"; the check and its `IllegalArgumentException` are as planned.",
-            "why": "The message is written as a sentence in words, the form of the repository's other precondition messages, such as those in `build-logic`.",
-            "when": "s1",
-            "ref": "final-implementation.md#41-the-blank-checks-message-is-a-full-sentence"
-          },
-          {
-            "what": "`BotToolsException` suppresses detekt's `AbstractClassCanBeConcreteClass`, the rule that reports an abstract class with no abstract member.",
-            "why": "The class is abstract with no abstract member by design, as planned: a bare instance has no meaning, only a kind does, and the rule would otherwise fail the module's checks.",
-            "when": "s1",
-            "ref": "final-implementation.md#42-bottoolsexception-suppresses-detekts-abstractclasscanbeconcreteclass"
-          },
-          {
-            "what": "`BotToolsExceptionTest` builds its instances as anonymous subclasses, `object : BotToolsException(\"probe\", cause) {}`, where the plan's row for the test reads \"a subclass declared in the test\".",
-            "why": "One test can then build a kind that passes no cause and check the default of the base's own constructor, with no second named class; every behaviour of the row is tested.",
-            "when": "s1",
-            "ref": "final-implementation.md#47-bottoolsexceptiontest-builds-its-kinds-as-anonymous-subclasses"
-          },
-          {
-            "what": "The failure base and the parse failure gained tests in three more sets: a gating test of each, a deterministic test of `ValueFormatException` over six phrases, and a nonfunctional test that a stackless failure built deep in a call stack costs a small fraction of a traced exception.",
-            "why": "Quality Review 1 asked for decisions on the test sets the plan left open; the plan's remediation tests each unit in every set that applies to it.",
-            "when": "r4",
-            "ref": "29718b2"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/failure/BotToolsException.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/failure/ValueFormatException.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/BotToolsExceptionTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/ValueFormatExceptionTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/BotToolsExceptionGatingTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/ValueFormatExceptionGatingTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/failure/ValueFormatExceptionDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/failure/BotToolsExceptionNonFunctionalTest.kt"
-        ],
-        "tests": "gating — `BotToolsExceptionGatingTest` and `ValueFormatExceptionGatingTest` (1 test each); component — `BotToolsExceptionTest` (9 tests) and `ValueFormatExceptionTest` (11 tests); deterministic — `ValueFormatExceptionDeterministicTest` (1 test, over six phrases); nonfunctional — `BotToolsExceptionNonFunctionalTest` (1 test, a stackless failure against a traced one); integration — `ResultHelpersLinkageTest`, whose failure kind reaches the protected constructor from `bottools-data-sqlite`; all passing in Quality Review 3",
-        "statements": [
-          {
-            "text": "`BotToolsException` was built abstract, with one protected constructor `(message: String?, cause: Throwable? = null)`; it declares no member and carries `@Suppress(\"AbstractClassCanBeConcreteClass\")` under a one-line reason, as detekt's default rule reports an abstract class with no abstract member.",
-            "state": "amended",
-            "ref": "final-implementation.md#42-bottoolsexception-suppresses-detekts-abstractclasscanbeconcreteclass",
-            "excerpt": {
-              "ref": "final-implementation.md#42-bottoolsexception-suppresses-detekts-abstractclasscanbeconcreteclass",
-              "heading": "4.2 `BotToolsException` suppresses detekt's `AbstractClassCanBeConcreteClass`",
-              "paragraph": "Departs from: `plan.md` §6.1, whose code for `BotToolsException` carries no annotation. · As built: the class carries `@Suppress(\"AbstractClassCanBeConcreteClass\")`, under the one-line reason \"Abstract with no abstract member by design: a bare instance has no meaning, only a kind does.\" · Reasoning: detekt's default rule fires on an abstract class that declares no abstract member, and that is this class's design: it declares no member, and a feature release never adds an abstract one. Suppressing the rule on the class, with its reason beside it, was chosen during the build; the rule stays on …",
-              "hash": "af82e671f546"
-            }
-          },
-          {
-            "text": "Its constructor calls `Exception(message, cause, true, false)`, so every instance is stackless and keeps suppression on.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`ValueFormatException` was built as an open class whose one public property is `expected`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "It has no cause, and its message is `The text is not valid: expected ` followed by `expected`, never the input.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A blank `expected` throws `IllegalArgumentException`, with the message `The expected value must not be blank` in place of the planned `expected must not be blank`.",
-            "state": "amended",
-            "ref": "final-implementation.md#41-the-blank-checks-message-is-a-full-sentence",
-            "excerpt": {
-              "ref": "final-implementation.md#41-the-blank-checks-message-is-a-full-sentence",
-              "heading": "4.1 The blank check's message is a full sentence",
-              "paragraph": "Departs from: `plan.md` §6.1, whose code for `ValueFormatException` gives the `require` message `expected must not be blank`. · As built: the message is `The expected value must not be blank`. · Reasoning: the fuller wording was chosen during the build. Nothing reads the text: `ValueFormatExceptionTest` asserts the exception's type for each blank phrase, and the units that build on the class depend on the type alone (plan §11). · What that part of the plan was based on: the failure model of architecture §7.2, which sets that a precondition violation throws `IllegalArgumentException` and gives …",
-              "hash": "9b44a134bdb0"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2068,6 +2854,83 @@
         ],
         "source": "plan.md §6.1",
         "link": "plan.md#61-the-failure-base-and-parse-failure"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "The blank-check message reads \"The expected value must not be blank\" in place of the planned \"expected must not be blank\"; the check and its `IllegalArgumentException` are as planned.",
+            "why": "The message is written as a sentence in words, the form of the repository's other precondition messages, such as those in `build-logic`.",
+            "when": "s1",
+            "ref": "final-implementation.md#41-the-blank-checks-message-is-a-full-sentence"
+          },
+          {
+            "what": "`BotToolsException` suppresses detekt's `AbstractClassCanBeConcreteClass`, the rule that reports an abstract class with no abstract member.",
+            "why": "The class is abstract with no abstract member by design, as planned: a bare instance has no meaning, only a kind does, and the rule would otherwise fail the module's checks.",
+            "when": "s1",
+            "ref": "final-implementation.md#42-bottoolsexception-suppresses-detekts-abstractclasscanbeconcreteclass"
+          },
+          {
+            "what": "`BotToolsExceptionTest` builds its instances as anonymous subclasses, `object : BotToolsException(\"probe\", cause) {}`, where the plan's row for the test reads \"a subclass declared in the test\".",
+            "why": "One test can then build a kind that passes no cause and check the default of the base's own constructor, with no second named class; every behaviour of the row is tested.",
+            "when": "s1",
+            "ref": "final-implementation.md#47-bottoolsexceptiontest-builds-its-kinds-as-anonymous-subclasses"
+          },
+          {
+            "what": "The failure base and the parse failure gained tests in three more sets: a gating test of each, a deterministic test of `ValueFormatException` over six phrases, and a nonfunctional test that a stackless failure built deep in a call stack costs a small fraction of a traced exception.",
+            "why": "Quality Review 1 asked for decisions on the test sets the plan left open; the plan's remediation tests each unit in every set that applies to it.",
+            "when": "r4",
+            "ref": "29718b2"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/failure/BotToolsException.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/failure/ValueFormatException.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/BotToolsExceptionTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/ValueFormatExceptionTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/BotToolsExceptionGatingTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/ValueFormatExceptionGatingTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/failure/ValueFormatExceptionDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/failure/BotToolsExceptionNonFunctionalTest.kt"
+        ],
+        "tests": "gating — `BotToolsExceptionGatingTest` and `ValueFormatExceptionGatingTest` (1 test each); component — `BotToolsExceptionTest` (9 tests) and `ValueFormatExceptionTest` (11 tests); deterministic — `ValueFormatExceptionDeterministicTest` (1 test, over six phrases); nonfunctional — `BotToolsExceptionNonFunctionalTest` (1 test, a stackless failure against a traced one); integration — `ResultHelpersLinkageTest`, whose failure kind reaches the protected constructor from `bottools-data-sqlite`; all passing in Quality Review 3",
+        "statements": [
+          {
+            "text": "`BotToolsException` was built abstract, with one protected constructor `(message: String?, cause: Throwable? = null)`; it declares no member and carries `@Suppress(\"AbstractClassCanBeConcreteClass\")` under a one-line reason, as detekt's default rule reports an abstract class with no abstract member.",
+            "state": "amended",
+            "ref": "final-implementation.md#42-bottoolsexception-suppresses-detekts-abstractclasscanbeconcreteclass",
+            "excerpt": {
+              "ref": "final-implementation.md#42-bottoolsexception-suppresses-detekts-abstractclasscanbeconcreteclass",
+              "heading": "4.2 `BotToolsException` suppresses detekt's `AbstractClassCanBeConcreteClass`",
+              "paragraph": "Departs from: `plan.md` §6.1, whose code for `BotToolsException` carries no annotation. · As built: the class carries `@Suppress(\"AbstractClassCanBeConcreteClass\")`, under the one-line reason \"Abstract with no abstract member by design: a bare instance has no meaning, only a kind does.\" · Reasoning: detekt's default rule fires on an abstract class that declares no abstract member, and that is this class's design: it declares no member, and a feature release never adds an abstract one. Suppressing the rule on the class, with its reason beside it, was chosen during the build; the rule stays on …",
+              "hash": "af82e671f546"
+            }
+          },
+          {
+            "text": "Its constructor calls `Exception(message, cause, true, false)`, so every instance is stackless and keeps suppression on.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`ValueFormatException` was built as an open class whose one public property is `expected`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It has no cause, and its message is `The text is not valid: expected ` followed by `expected`, never the input.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A blank `expected` throws `IllegalArgumentException`, with the message `The expected value must not be blank` in place of the planned `expected must not be blank`.",
+            "state": "amended",
+            "ref": "final-implementation.md#41-the-blank-checks-message-is-a-full-sentence",
+            "excerpt": {
+              "ref": "final-implementation.md#41-the-blank-checks-message-is-a-full-sentence",
+              "heading": "4.1 The blank check's message is a full sentence",
+              "paragraph": "Departs from: `plan.md` §6.1, whose code for `ValueFormatException` gives the `require` message `expected must not be blank`. · As built: the message is `The expected value must not be blank`. · Reasoning: the fuller wording was chosen during the build. Nothing reads the text: `ValueFormatExceptionTest` asserts the exception's type for each blank phrase, and the units that build on the class depend on the type alone (plan §11). · What that part of the plan was based on: the failure model of architecture §7.2, which sets that a precondition violation throws `IllegalArgumentException` and gives …",
+              "hash": "9b44a134bdb0"
+            }
+          }
+        ]
       }
     },
     {
@@ -2121,70 +2984,6 @@
           "link": "plan.md#no-contract-blocks-on-the-helpers"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/result/Results.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FoldFailureTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FlatMapTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/RecoverFailureTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/result/ResultsGatingTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/result/ResultsDeterministicTest.kt"
-        ],
-        "tests": "gating — `ResultsGatingTest` (1 test, the four functions chained); component — `FoldFailureTest` (8 tests), `FlatMapTest` (6 tests) and `RecoverFailureTest` (9 tests); deterministic — `ResultsDeterministicTest` (3 tests, one for each helper); integration — `ResultHelpersLinkageTest` (19 of its 29 tests: 7 of `flatMap`, 6 of `recoverFailure`, 6 of `foldFailure`); all passing in Quality Review 3",
-        "statements": [
-          {
-            "text": "`foldFailure`, `flatMap` and `recoverFailure` were built in `Results.kt`, on the facade `ResultsKt`, as public, non-suspend `inline` functions with no `contract`, with the bodies the plan gives.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`foldFailure` rethrows a failure that is no `BotToolsException`, the same instance, but for a captured `CancellationException`, which it throws as the cause of a new `IllegalStateException`, so the coroutine that folds it fails instead of ending as if it had been cancelled.",
-            "state": "amended"
-          },
-          {
-            "text": "`recoverFailure` passes every failure that is not its kind through as a value; its test holds two cases beyond the plan's row: `transform` receives the same failure instance, and a captured cancellation comes back as the same instance and is not thrown.",
-            "state": "amended",
-            "ref": "final-implementation.md#48-recoverfailuretest-has-two-tests-more-than-the-plans-row",
-            "excerpt": {
-              "ref": "final-implementation.md#48-recoverfailuretest-has-two-tests-more-than-the-plans-row",
-              "heading": "4.8 `RecoverFailureTest` has two tests more than the plan's row",
-              "paragraph": "Departs from: `plan.md` §8.1, the row for `RecoverFailureTest`. · As built: beside the row's behaviours, the test `the transform receives the same failure instance` asserts that `transform` is handed the failure the result holds, and the test `a captured cancellation passes through as a value` asserts that a captured `CancellationException` comes back as the same instance and is not thrown. · Reasoning: the first pins for `recoverFailure` what the row for `FoldFailureTest` pins for `onFailure`: the callback receives the same instance, not a copy. The second pins the sentence of …",
-              "hash": "ba8338a020dd"
-            }
-          },
-          {
-            "text": "An exception thrown by a helper's lambda propagates, and `ResultHelpersLinkageTest` called each helper from `bottools-data-sqlite` with lambdas that really suspend.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`RecoverFailureTest` holds one test beyond the plan's row, `the transform receives the same failure instance`.",
-            "why": "It pins for `recoverFailure` what `FoldFailureTest` pins for `onFailure`: the callback receives the same instance, not a copy.",
-            "when": "s2",
-            "ref": "final-implementation.md#48-recoverfailuretest-has-two-tests-more-than-the-plans-row"
-          },
-          {
-            "what": "`foldFailure` throws a captured `CancellationException` as the cause of a new `IllegalStateException`, with the message \"A captured CancellationException reached foldFailure as a failure; map it to a failure kind instead.\"; its KDoc gains a `@throws IllegalStateException`, and the KDocs of `recoverFailure` and `suspendCatching` name the wrap. The signature and the ABI dump are unchanged.",
-            "why": "Quality Review 1: a captured cancellation that reached the end of a chain ended the coroutine as if it had been cancelled; the plan's remediation makes that coroutine fail instead.",
-            "when": "r1",
-            "ref": "54039b6"
-          },
-          {
-            "what": "`FoldFailureTest` gained two cases: a captured cancellation is thrown wrapped, its cause the same instance, and neither callback runs; and a timeout captured by `suspendCatching` fails the coroutine that folds it. `ResultsGatingTest` chains the four functions, and `ResultsDeterministicTest` holds one case for each helper.",
-            "why": "They pin the wrap, and test the helpers in the gating and deterministic sets the plan left open.",
-            "when": "r1, r4",
-            "ref": "29718b2"
-          },
-          {
-            "what": "`RecoverFailureTest` gained `a captured cancellation passes through as a value`.",
-            "why": "Quality Review 2 asked for it: it pins the sentence of `recoverFailure`'s KDoc that sets it against the wrap in `foldFailure`.",
-            "when": "Quality Review 2",
-            "ref": "26e0473"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2265,6 +3064,70 @@
         ],
         "source": "plan.md §6.2",
         "link": "plan.md#62-the-result-helpers"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/result/Results.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FoldFailureTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FlatMapTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/RecoverFailureTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/result/ResultsGatingTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/result/ResultsDeterministicTest.kt"
+        ],
+        "tests": "gating — `ResultsGatingTest` (1 test, the four functions chained); component — `FoldFailureTest` (8 tests), `FlatMapTest` (6 tests) and `RecoverFailureTest` (9 tests); deterministic — `ResultsDeterministicTest` (3 tests, one for each helper); integration — `ResultHelpersLinkageTest` (19 of its 29 tests: 7 of `flatMap`, 6 of `recoverFailure`, 6 of `foldFailure`); all passing in Quality Review 3",
+        "statements": [
+          {
+            "text": "`foldFailure`, `flatMap` and `recoverFailure` were built in `Results.kt`, on the facade `ResultsKt`, as public, non-suspend `inline` functions with no `contract`, with the bodies the plan gives.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`foldFailure` rethrows a failure that is no `BotToolsException`, the same instance, but for a captured `CancellationException`, which it throws as the cause of a new `IllegalStateException`, so the coroutine that folds it fails instead of ending as if it had been cancelled.",
+            "state": "amended"
+          },
+          {
+            "text": "`recoverFailure` passes every failure that is not its kind through as a value; its test holds two cases beyond the plan's row: `transform` receives the same failure instance, and a captured cancellation comes back as the same instance and is not thrown.",
+            "state": "amended",
+            "ref": "final-implementation.md#48-recoverfailuretest-has-two-tests-more-than-the-plans-row",
+            "excerpt": {
+              "ref": "final-implementation.md#48-recoverfailuretest-has-two-tests-more-than-the-plans-row",
+              "heading": "4.8 `RecoverFailureTest` has two tests more than the plan's row",
+              "paragraph": "Departs from: `plan.md` §8.1, the row for `RecoverFailureTest`. · As built: beside the row's behaviours, the test `the transform receives the same failure instance` asserts that `transform` is handed the failure the result holds, and the test `a captured cancellation passes through as a value` asserts that a captured `CancellationException` comes back as the same instance and is not thrown. · Reasoning: the first pins for `recoverFailure` what the row for `FoldFailureTest` pins for `onFailure`: the callback receives the same instance, not a copy. The second pins the sentence of …",
+              "hash": "ba8338a020dd"
+            }
+          },
+          {
+            "text": "An exception thrown by a helper's lambda propagates, and `ResultHelpersLinkageTest` called each helper from `bottools-data-sqlite` with lambdas that really suspend.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`RecoverFailureTest` holds one test beyond the plan's row, `the transform receives the same failure instance`.",
+            "why": "It pins for `recoverFailure` what `FoldFailureTest` pins for `onFailure`: the callback receives the same instance, not a copy.",
+            "when": "s2",
+            "ref": "final-implementation.md#48-recoverfailuretest-has-two-tests-more-than-the-plans-row"
+          },
+          {
+            "what": "`foldFailure` throws a captured `CancellationException` as the cause of a new `IllegalStateException`, with the message \"A captured CancellationException reached foldFailure as a failure; map it to a failure kind instead.\"; its KDoc gains a `@throws IllegalStateException`, and the KDocs of `recoverFailure` and `suspendCatching` name the wrap. The signature and the ABI dump are unchanged.",
+            "why": "Quality Review 1: a captured cancellation that reached the end of a chain ended the coroutine as if it had been cancelled; the plan's remediation makes that coroutine fail instead.",
+            "when": "r1",
+            "ref": "54039b6"
+          },
+          {
+            "what": "`FoldFailureTest` gained two cases: a captured cancellation is thrown wrapped, its cause the same instance, and neither callback runs; and a timeout captured by `suspendCatching` fails the coroutine that folds it. `ResultsGatingTest` chains the four functions, and `ResultsDeterministicTest` holds one case for each helper.",
+            "why": "They pin the wrap, and test the helpers in the gating and deterministic sets the plan left open.",
+            "when": "r1, r4",
+            "ref": "29718b2"
+          },
+          {
+            "what": "`RecoverFailureTest` gained `a captured cancellation passes through as a value`.",
+            "why": "Quality Review 2 asked for it: it pins the sentence of `recoverFailure`'s KDoc that sets it against the wrap in `foldFailure`.",
+            "when": "Quality Review 2",
+            "ref": "26e0473"
+          }
+        ]
       }
     },
     {
@@ -2343,78 +3206,6 @@
           "link": "plan.md#63-suspendcatching"
         }
       ],
-      "asBuilt": {
-        "state": "deviated",
-        "summary": null,
-        "changes": [
-          {
-            "what": "The shared detekt configuration exempts comment lines from `MaxLineLength` (`excludeCommentStatements: true` under a new `style:` key), and its header comment now reads \"Only overrides live here\".",
-            "why": "The KDoc's contract table has rows longer than the line-length limit, and a table row cannot wrap.",
-            "when": "s2",
-            "ref": "final-implementation.md#43-maxlinelength-leaves-comment-lines-alone"
-          },
-          {
-            "what": "The note that the first statement of its `catch` must not be reformatted is the second sentence of the line comment above `suspendCatching`; the KDoc carries none, and no comment sits inside the `catch`, where the plan's risks section asks for the note in the KDoc and in a comment above the line.",
-            "why": "The note is for whoever maintains the function, not for its callers, so it belongs in a comment and not in the KDoc; and nothing sits beside the statement the rule reads, so the `catch` stays the plan's code to the character.",
-            "when": "s2",
-            "ref": "final-implementation.md#415-the-note-that-the-ensureactive-line-must-not-be-reformatted-is-in-the-comment-above-suspendcatching"
-          },
-          {
-            "what": "The `kotlinx.coroutines` imports of `Results.kt`, `FoldFailureTest`, `SuspendCatchingTest` and `ResultHelpersLinkageTest` sit under the group `// 3.2.2 Kotlinx extensions`, after the standard library's; `runTest` sits with the test libraries, under `// 4.3 Testing`.",
-            "why": "The repository had no label for these imports, and the plan cites its import grouping without extending it.",
-            "when": "s2",
-            "ref": "final-implementation.md#1-what-was-built"
-          },
-          {
-            "what": "`SuspendCatchingTest` gained two cases: a cancelled caller receives the value of a block that finishes and is cancelled at its next `yield()`, and a cancelled caller whose block throws a cancellation of its own ends with its own. Every row of the contract table now has its component case.",
-            "why": "Quality Review 1 asked for a component test in which a cancelled caller receives the value of a block that finishes.",
-            "when": "r2",
-            "ref": "aba3d38"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/result/Results.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/SuspendCatchingTest.kt",
-          "config/detekt/detekt.yml"
-        ],
-        "tests": "gating — `ResultsGatingTest` (1 test, which chains it with the helpers); component — `SuspendCatchingTest` (13 tests); integration — `ResultHelpersLinkageTest` (10 of its 29 tests, the cancellation cases among them) and `DetektSuspendFunSwallowedCancellationIntegrationTest`, which accepts the body as it ships; all passing in the last review that ran them (Quality Review 3; the detekt proof in Quality Review 2)",
-        "statements": [
-          {
-            "text": "`suspendCatching` was built in `Results.kt` as a public, non-inline suspend function that returns a `Result`; its KDoc holds the contract table, which renders as one table of six rows in the API reference, and the shared configuration admits its rows past the line-length limit by exempting comment lines from `MaxLineLength`.",
-            "state": "amended",
-            "ref": "final-implementation.md#43-maxlinelength-leaves-comment-lines-alone",
-            "excerpt": {
-              "ref": "final-implementation.md#43-maxlinelength-leaves-comment-lines-alone",
-              "heading": "4.3 `MaxLineLength` leaves comment lines alone",
-              "paragraph": "Departs from: `plan.md` §6.8, The configuration, which gives the whole text of `config/detekt/detekt.yml` and whose `style:` block holds the two guards only. · As built: the `style:` block also holds `MaxLineLength: excludeCommentStatements: true`. It applies wherever the file is read: every library module's detekt tasks, and the sample projects. · Reasoning: four rows of the contract table in `suspendCatching`'s KDoc (plan §6.3) pass 120 characters, and a row of a Markdown table cannot wrap. Exempting comment lines in the configuration was chosen during the build over suppressing the rule on …",
-              "hash": "7dca3663c795"
-            }
-          },
-          {
-            "text": "The first statement of its `catch` is `if (e is CancellationException) currentCoroutineContext().ensureActive()`, so the caller's own cancellation is thrown; the note that this line must not be reformatted is the second sentence of the line comment above the function, where the plan's risks call for it in the KDoc and in a comment above the line: `detektMain` on `Results.kt` and the nested proof's two fixtures hold the shape.",
-            "state": "deviated",
-            "ref": "final-implementation.md#415-the-note-that-the-ensureactive-line-must-not-be-reformatted-is-in-the-comment-above-suspendcatching",
-            "excerpt": {
-              "ref": "final-implementation.md#415-the-note-that-the-ensureactive-line-must-not-be-reformatted-is-in-the-comment-above-suspendcatching",
-              "heading": "4.15 The note that the `ensureActive` line must not be reformatted is in the comment above `suspendCatching`",
-              "paragraph": "Departs from: `plan.md` §9, \"The accepted shape is textual\": \"KDoc and a comment above the line say it must not be reformatted\"; and `plan.md` §6.3, whose code gives the function a one-line reason above `@Suppress`. · As built: the note is the second sentence of the line comment above the function, which reads, over two lines: \"Catching every Exception is this function's contract. The catch's first statement stays exactly as written: detekt's SuspendFunSwallowedCancellation rule compares its text.\" The accepted and the reported fixture of `DetektSuspendFunSwallowedCancellationIntegrationTest` …",
-              "hash": "a0d35995f589"
-            }
-          },
-          {
-            "text": "A `CancellationException` thrown while the caller is still active comes back as a failure, as `SuspendCatchingTest` and the cross-module guard pin.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Its `catch` takes `Exception` only, so an `Error` propagates.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`TooGenericExceptionCaught` is suppressed on the function, under a one-line reason above it.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2502,6 +3293,78 @@
         ],
         "source": "plan.md §6.3",
         "link": "plan.md#63-suspendcatching"
+      },
+      "asBuilt": {
+        "state": "deviated",
+        "summary": null,
+        "changes": [
+          {
+            "what": "The shared detekt configuration exempts comment lines from `MaxLineLength` (`excludeCommentStatements: true` under a new `style:` key), and its header comment now reads \"Only overrides live here\".",
+            "why": "The KDoc's contract table has rows longer than the line-length limit, and a table row cannot wrap.",
+            "when": "s2",
+            "ref": "final-implementation.md#43-maxlinelength-leaves-comment-lines-alone"
+          },
+          {
+            "what": "The note that the first statement of its `catch` must not be reformatted is the second sentence of the line comment above `suspendCatching`; the KDoc carries none, and no comment sits inside the `catch`, where the plan's risks section asks for the note in the KDoc and in a comment above the line.",
+            "why": "The note is for whoever maintains the function, not for its callers, so it belongs in a comment and not in the KDoc; and nothing sits beside the statement the rule reads, so the `catch` stays the plan's code to the character.",
+            "when": "s2",
+            "ref": "final-implementation.md#415-the-note-that-the-ensureactive-line-must-not-be-reformatted-is-in-the-comment-above-suspendcatching"
+          },
+          {
+            "what": "The `kotlinx.coroutines` imports of `Results.kt`, `FoldFailureTest`, `SuspendCatchingTest` and `ResultHelpersLinkageTest` sit under the group `// 3.2.2 Kotlinx extensions`, after the standard library's; `runTest` sits with the test libraries, under `// 4.3 Testing`.",
+            "why": "The repository had no label for these imports, and the plan cites its import grouping without extending it.",
+            "when": "s2",
+            "ref": "final-implementation.md#1-what-was-built"
+          },
+          {
+            "what": "`SuspendCatchingTest` gained two cases: a cancelled caller receives the value of a block that finishes and is cancelled at its next `yield()`, and a cancelled caller whose block throws a cancellation of its own ends with its own. Every row of the contract table now has its component case.",
+            "why": "Quality Review 1 asked for a component test in which a cancelled caller receives the value of a block that finishes.",
+            "when": "r2",
+            "ref": "aba3d38"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/result/Results.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/SuspendCatchingTest.kt",
+          "config/detekt/detekt.yml"
+        ],
+        "tests": "gating — `ResultsGatingTest` (1 test, which chains it with the helpers); component — `SuspendCatchingTest` (13 tests); integration — `ResultHelpersLinkageTest` (10 of its 29 tests, the cancellation cases among them) and `DetektSuspendFunSwallowedCancellationIntegrationTest`, which accepts the body as it ships; all passing in the last review that ran them (Quality Review 3; the detekt proof in Quality Review 2)",
+        "statements": [
+          {
+            "text": "`suspendCatching` was built in `Results.kt` as a public, non-inline suspend function that returns a `Result`; its KDoc holds the contract table, which renders as one table of six rows in the API reference, and the shared configuration admits its rows past the line-length limit by exempting comment lines from `MaxLineLength`.",
+            "state": "amended",
+            "ref": "final-implementation.md#43-maxlinelength-leaves-comment-lines-alone",
+            "excerpt": {
+              "ref": "final-implementation.md#43-maxlinelength-leaves-comment-lines-alone",
+              "heading": "4.3 `MaxLineLength` leaves comment lines alone",
+              "paragraph": "Departs from: `plan.md` §6.8, The configuration, which gives the whole text of `config/detekt/detekt.yml` and whose `style:` block holds the two guards only. · As built: the `style:` block also holds `MaxLineLength: excludeCommentStatements: true`. It applies wherever the file is read: every library module's detekt tasks, and the sample projects. · Reasoning: four rows of the contract table in `suspendCatching`'s KDoc (plan §6.3) pass 120 characters, and a row of a Markdown table cannot wrap. Exempting comment lines in the configuration was chosen during the build over suppressing the rule on …",
+              "hash": "7dca3663c795"
+            }
+          },
+          {
+            "text": "The first statement of its `catch` is `if (e is CancellationException) currentCoroutineContext().ensureActive()`, so the caller's own cancellation is thrown; the note that this line must not be reformatted is the second sentence of the line comment above the function, where the plan's risks call for it in the KDoc and in a comment above the line: `detektMain` on `Results.kt` and the nested proof's two fixtures hold the shape.",
+            "state": "deviated",
+            "ref": "final-implementation.md#415-the-note-that-the-ensureactive-line-must-not-be-reformatted-is-in-the-comment-above-suspendcatching",
+            "excerpt": {
+              "ref": "final-implementation.md#415-the-note-that-the-ensureactive-line-must-not-be-reformatted-is-in-the-comment-above-suspendcatching",
+              "heading": "4.15 The note that the `ensureActive` line must not be reformatted is in the comment above `suspendCatching`",
+              "paragraph": "Departs from: `plan.md` §9, \"The accepted shape is textual\": \"KDoc and a comment above the line say it must not be reformatted\"; and `plan.md` §6.3, whose code gives the function a one-line reason above `@Suppress`. · As built: the note is the second sentence of the line comment above the function, which reads, over two lines: \"Catching every Exception is this function's contract. The catch's first statement stays exactly as written: detekt's SuspendFunSwallowedCancellation rule compares its text.\" The accepted and the reported fixture of `DetektSuspendFunSwallowedCancellationIntegrationTest` …",
+              "hash": "a0d35995f589"
+            }
+          },
+          {
+            "text": "A `CancellationException` thrown while the caller is still active comes back as a failure, as `SuspendCatchingTest` and the cross-module guard pin.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Its `catch` takes `Exception` only, so an `Error` propagates.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`TooGenericExceptionCaught` is suppressed on the function, under a one-line reason above it.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2555,56 +3418,6 @@
           "link": "plan.md#no-module-wide-opt-in-to-the-inheritance-marker"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/annotation/ExperimentalForInheritanceBotToolsApi.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalForInheritanceBotToolsApiTest.kt",
-          "bottools-core/api/bottools-core.api",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/annotation/ExperimentalForInheritanceBotToolsApiGatingTest.kt"
-        ],
-        "tests": "gating — `ExperimentalForInheritanceBotToolsApiGatingTest` (1 test); component — `ExperimentalForInheritanceBotToolsApiTest` (8 tests); all passing in Quality Review 3",
-        "statements": [
-          {
-            "text": "`ExperimentalForInheritanceBotToolsApi` was built as an error-level `@RequiresOptIn` with an empty `@Target()`, binary retention and `@MustBeDocumented`; its message is the plan's text, written as three concatenated strings.",
-            "state": "amended",
-            "ref": "final-implementation.md#46-the-markers-opt-in-message-is-three-strings",
-            "excerpt": {
-              "ref": "final-implementation.md#46-the-markers-opt-in-message-is-three-strings",
-              "heading": "4.6 The marker's opt-in message is three strings",
-              "paragraph": "Departs from: `plan.md` §6.4, whose declaration writes the message as two concatenated strings. · As built: `ExperimentalForInheritanceBotToolsApi`'s message is three concatenated strings. The text is the plan's, character for character. · Reasoning: the plan's second string is 128 characters on one line, which `MaxLineLength` reports in code. The component test reads the message from the class file, where it is one constant. · What that part of the plan was based on: the declaration in `implementation-opt-in-and-binary-surface.md` §6.",
-              "hash": "bf2b5fd526ba"
-            }
-          },
-          {
-            "text": "Its KDoc says it is applied only as the argument of `@SubclassOptInRequired` and of `@OptIn`, and its test gates a test-source interface with it and implements that interface under `@OptIn`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "It is not in `nonPublicMarkers`, and the ABI dump holds it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No interface of the library is gated.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The marker's opt-in message is written as three concatenated strings where the plan writes two; the text is the plan's, character for character.",
-            "why": "The plan's second string is 128 characters on one line, which `MaxLineLength` reports in code; the class file holds the message as one constant.",
-            "when": "s3",
-            "ref": "final-implementation.md#46-the-markers-opt-in-message-is-three-strings"
-          },
-          {
-            "what": "A gating test, `ExperimentalForInheritanceBotToolsApiGatingTest`, gates a private interface with the marker and implements it under an opt-in: the file compiles only if the marker serves as the gate's argument.",
-            "why": "Quality Review 1 asked for decisions on the test sets the plan left open; the plan's remediation gives the marker its gating test.",
-            "when": "r4",
-            "ref": "29718b2"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2679,6 +3492,56 @@
         ],
         "source": "plan.md §6.4",
         "link": "plan.md#64-the-inheritance-marker"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/annotation/ExperimentalForInheritanceBotToolsApi.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalForInheritanceBotToolsApiTest.kt",
+          "bottools-core/api/bottools-core.api",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/annotation/ExperimentalForInheritanceBotToolsApiGatingTest.kt"
+        ],
+        "tests": "gating — `ExperimentalForInheritanceBotToolsApiGatingTest` (1 test); component — `ExperimentalForInheritanceBotToolsApiTest` (8 tests); all passing in Quality Review 3",
+        "statements": [
+          {
+            "text": "`ExperimentalForInheritanceBotToolsApi` was built as an error-level `@RequiresOptIn` with an empty `@Target()`, binary retention and `@MustBeDocumented`; its message is the plan's text, written as three concatenated strings.",
+            "state": "amended",
+            "ref": "final-implementation.md#46-the-markers-opt-in-message-is-three-strings",
+            "excerpt": {
+              "ref": "final-implementation.md#46-the-markers-opt-in-message-is-three-strings",
+              "heading": "4.6 The marker's opt-in message is three strings",
+              "paragraph": "Departs from: `plan.md` §6.4, whose declaration writes the message as two concatenated strings. · As built: `ExperimentalForInheritanceBotToolsApi`'s message is three concatenated strings. The text is the plan's, character for character. · Reasoning: the plan's second string is 128 characters on one line, which `MaxLineLength` reports in code. The component test reads the message from the class file, where it is one constant. · What that part of the plan was based on: the declaration in `implementation-opt-in-and-binary-surface.md` §6.",
+              "hash": "bf2b5fd526ba"
+            }
+          },
+          {
+            "text": "Its KDoc says it is applied only as the argument of `@SubclassOptInRequired` and of `@OptIn`, and its test gates a test-source interface with it and implements that interface under `@OptIn`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It is not in `nonPublicMarkers`, and the ABI dump holds it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No interface of the library is gated.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The marker's opt-in message is written as three concatenated strings where the plan writes two; the text is the plan's, character for character.",
+            "why": "The plan's second string is 128 characters on one line, which `MaxLineLength` reports in code; the class file holds the message as one constant.",
+            "when": "s3",
+            "ref": "final-implementation.md#46-the-markers-opt-in-message-is-three-strings"
+          },
+          {
+            "what": "A gating test, `ExperimentalForInheritanceBotToolsApiGatingTest`, gates a private interface with the marker and implements it under an opt-in: the file compiles only if the marker serves as the gate's argument.",
+            "why": "Quality Review 1 asked for decisions on the test sets the plan left open; the plan's remediation gives the marker its gating test.",
+            "when": "r4",
+            "ref": "29718b2"
+          }
+        ]
       }
     },
     {
@@ -2707,26 +3570,6 @@
           "link": "../architecture.md#54-third-party-libraries"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "gradle/libs.versions.toml",
-          "bottools-core/build.gradle.kts",
-          "bottools-data-sqlite/build.gradle.kts"
-        ],
-        "statements": [
-          {
-            "text": "`kotlinx-coroutines-test` joined the catalog's `[libraries]` on the `kotlinx-coroutines` version; `[versions]` is unchanged.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`bottools-core` and `bottools-data-sqlite` take it as `testImplementation`, and `SuspendCatchingTest` and `ResultHelpersLinkageTest` run on it.",
-            "state": "as-planned"
-          }
-        ],
-        "tests": "none of its own: `SuspendCatchingTest` and `ResultHelpersLinkageTest` run on it, passing in the verification (s9)"
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2779,6 +3622,26 @@
         "risks": [],
         "source": "plan.md §6.5",
         "link": "plan.md#65-the-coroutines-test-library"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "gradle/libs.versions.toml",
+          "bottools-core/build.gradle.kts",
+          "bottools-data-sqlite/build.gradle.kts"
+        ],
+        "statements": [
+          {
+            "text": "`kotlinx-coroutines-test` joined the catalog's `[libraries]` on the `kotlinx-coroutines` version; `[versions]` is unchanged.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`bottools-core` and `bottools-data-sqlite` take it as `testImplementation`, and `SuspendCatchingTest` and `ResultHelpersLinkageTest` run on it.",
+            "state": "as-planned"
+          }
+        ],
+        "tests": "none of its own: `SuspendCatchingTest` and `ResultHelpersLinkageTest` run on it, passing in the verification (s9)"
       }
     },
     {
@@ -2823,56 +3686,6 @@
           "link": "plan.md#66-the-cross-module-guard"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "files": [
-          "bottools-data-sqlite/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/ResultHelpersLinkageTest.kt",
-          "config/detekt/detekt.yml"
-        ],
-        "tests": "integration — `ResultHelpersLinkageTest` (29 tests), passing in Quality Review 3 and in six further forced runs of the module's tests",
-        "changes": [
-          {
-            "what": "The shared detekt configuration exempts test sources from `InjectDispatcher` (`excludes: ['**/src/test/**']` under `coroutines:`), with a one-line comment saying a test may name the real dispatcher it runs on.",
-            "why": "The test runs every case on `Dispatchers.Default`, as planned, and `InjectDispatcher` reports a dispatcher named directly, which would fail the module's checks.",
-            "when": "s5",
-            "ref": "final-implementation.md#44-injectdispatcher-leaves-test-sources-alone"
-          },
-          {
-            "what": "`ResultHelpersLinkageTest` gained one case in its `foldFailure` region, on both contexts: a timeout captured by `suspendCatching` and folded with a lambda that suspends is thrown as an `IllegalStateException` that is not a cancellation, and the calling coroutine is still active.",
-            "why": "It checks the wrap of a captured cancellation in `foldFailure` across modules.",
-            "when": "r3",
-            "ref": "c8d6b3e"
-          },
-          {
-            "what": "The two cancelled-caller cases of `ResultHelpersLinkageTest` no longer depend on real elapsed time.",
-            "why": "Quality Review 2 asked for them to be made independent of timing.",
-            "when": "Quality Review 2",
-            "ref": "d06c636"
-          }
-        ],
-        "statements": [
-          {
-            "text": "`ResultHelpersLinkageTest`, the first test source of `bottools-data-sqlite`, in its integration set, calls `flatMap`, `recoverFailure`, `foldFailure` and `suspendCatching` with lambdas that really suspend, in 29 tests, and holds no `try`/`catch`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Every case runs on `runBlocking(Dispatchers.Default)` and on `runTest`; the shared configuration exempts test sources from `InjectDispatcher`, so a test may name the dispatcher it runs on.",
-            "state": "amended",
-            "ref": "final-implementation.md#44-injectdispatcher-leaves-test-sources-alone",
-            "excerpt": {
-              "ref": "final-implementation.md#44-injectdispatcher-leaves-test-sources-alone",
-              "heading": "4.4 `InjectDispatcher` leaves test sources alone",
-              "paragraph": "Departs from: `plan.md` §6.8, The configuration, where the `coroutines:` block \"stays contiguous and unchanged\". · As built: the `coroutines:` block gains `InjectDispatcher: excludes: ['/src/test/']` after the `SuspendFunSwallowedCancellation` entry. The lines of that entry are unchanged, and the gating test that matches them passes. · Reasoning: the cross-module test runs each case on `runBlocking(Dispatchers.Default)`, as plan §6.6 requires, and detekt's default `InjectDispatcher` reports a dispatcher named in code. Exempting test sources in the configuration was chosen during the build …",
-              "hash": "c22cfe465acf"
-            }
-          },
-          {
-            "text": "The six cancellation cases of `suspendCatching`'s contract are among its tests, pinned from another module on both contexts.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2927,6 +3740,56 @@
         ],
         "source": "plan.md §6.6",
         "link": "plan.md#66-the-cross-module-guard"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "files": [
+          "bottools-data-sqlite/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/ResultHelpersLinkageTest.kt",
+          "config/detekt/detekt.yml"
+        ],
+        "tests": "integration — `ResultHelpersLinkageTest` (29 tests), passing in Quality Review 3 and in six further forced runs of the module's tests",
+        "changes": [
+          {
+            "what": "The shared detekt configuration exempts test sources from `InjectDispatcher` (`excludes: ['**/src/test/**']` under `coroutines:`), with a one-line comment saying a test may name the real dispatcher it runs on.",
+            "why": "The test runs every case on `Dispatchers.Default`, as planned, and `InjectDispatcher` reports a dispatcher named directly, which would fail the module's checks.",
+            "when": "s5",
+            "ref": "final-implementation.md#44-injectdispatcher-leaves-test-sources-alone"
+          },
+          {
+            "what": "`ResultHelpersLinkageTest` gained one case in its `foldFailure` region, on both contexts: a timeout captured by `suspendCatching` and folded with a lambda that suspends is thrown as an `IllegalStateException` that is not a cancellation, and the calling coroutine is still active.",
+            "why": "It checks the wrap of a captured cancellation in `foldFailure` across modules.",
+            "when": "r3",
+            "ref": "c8d6b3e"
+          },
+          {
+            "what": "The two cancelled-caller cases of `ResultHelpersLinkageTest` no longer depend on real elapsed time.",
+            "why": "Quality Review 2 asked for them to be made independent of timing.",
+            "when": "Quality Review 2",
+            "ref": "d06c636"
+          }
+        ],
+        "statements": [
+          {
+            "text": "`ResultHelpersLinkageTest`, the first test source of `bottools-data-sqlite`, in its integration set, calls `flatMap`, `recoverFailure`, `foldFailure` and `suspendCatching` with lambdas that really suspend, in 29 tests, and holds no `try`/`catch`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Every case runs on `runBlocking(Dispatchers.Default)` and on `runTest`; the shared configuration exempts test sources from `InjectDispatcher`, so a test may name the dispatcher it runs on.",
+            "state": "amended",
+            "ref": "final-implementation.md#44-injectdispatcher-leaves-test-sources-alone",
+            "excerpt": {
+              "ref": "final-implementation.md#44-injectdispatcher-leaves-test-sources-alone",
+              "heading": "4.4 `InjectDispatcher` leaves test sources alone",
+              "paragraph": "Departs from: `plan.md` §6.8, The configuration, where the `coroutines:` block \"stays contiguous and unchanged\". · As built: the `coroutines:` block gains `InjectDispatcher: excludes: ['/src/test/']` after the `SuspendFunSwallowedCancellation` entry. The lines of that entry are unchanged, and the gating test that matches them passes. · Reasoning: the cross-module test runs each case on `runBlocking(Dispatchers.Default)`, as plan §6.6 requires, and detekt's default `InjectDispatcher` reports a dispatcher named in code. Exempting test sources in the configuration was chosen during the build …",
+              "hash": "c22cfe465acf"
+            }
+          },
+          {
+            "text": "The six cancellation cases of `suspendCatching`'s contract are among its tests, pinned from another module on both contexts.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2963,28 +3826,6 @@
           "link": "plan.md#67-the-detekt-fixture-of-the-shipped-shape"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektSuspendFunSwallowedCancellationIntegrationTest.kt"
-        ],
-        "tests": "integration — `DetektSuspendFunSwallowedCancellationIntegrationTest` (10 tests, 2 of them new), passing in the verification (s9)",
-        "statements": [
-          {
-            "text": "`DetektSuspendFunSwallowedCancellationIntegrationTest`'s compliant project gained `Catching.kt`, `suspendCatching` as it ships made `internal`, which passes `check` with no finding of the rule.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Its seeded project gained `BracesCatching.kt`, the same body with braces around its `ensureActive` call, which fails `detektMain`, the rule naming the file.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The rule-off configuration is derived from `SampleProject.DETEKT_CONFIG`, the repository's own, by switching only the swallowed-cancellation rule off.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3039,6 +3880,28 @@
         ],
         "source": "plan.md §6.7",
         "link": "plan.md#67-the-detekt-fixture-of-the-shipped-shape"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektSuspendFunSwallowedCancellationIntegrationTest.kt"
+        ],
+        "tests": "integration — `DetektSuspendFunSwallowedCancellationIntegrationTest` (10 tests, 2 of them new), passing in the verification (s9)",
+        "statements": [
+          {
+            "text": "`DetektSuspendFunSwallowedCancellationIntegrationTest`'s compliant project gained `Catching.kt`, `suspendCatching` as it ships made `internal`, which passes `check` with no finding of the rule.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Its seeded project gained `BracesCatching.kt`, the same body with braces around its `ensureActive` call, which fails `detektMain`, the rule naming the file.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The rule-off configuration is derived from `SampleProject.DETEKT_CONFIG`, the repository's own, by switching only the swallowed-cancellation rule off.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3111,94 +3974,6 @@
           "link": "plan.md#the-proofs"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "files": [
-          "config/detekt/detekt.yml",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/support/bottools/buildlogic/SampleProject.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/RootScriptsAgreementGatingTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektForbiddenMethodCallIntegrationTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektForbiddenImportIntegrationTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektLoosenedRulesIntegrationTest.kt"
-        ],
-        "tests": "gating — `RootScriptsAgreementGatingTest` (14 tests, 6 of them new); integration — `DetektForbiddenMethodCallIntegrationTest`, `DetektForbiddenImportIntegrationTest` and `DetektLoosenedRulesIntegrationTest` (7 tests each), new; all passing in Quality Review 2",
-        "changes": [
-          {
-            "what": "The rewritten configuration keeps the two loosenings earlier stages made, `MaxLineLength`'s `excludeCommentStatements: true` (s2) and `InjectDispatcher`'s test-source `excludes` (s5), and its header comment gains two lines naming them; the sample projects' copy holds them too.",
-            "why": "The plan's text for the file predates both loosenings, and the copy must equal the file.",
-            "when": "s6",
-            "ref": "final-implementation.md#45-the-configurations-header-names-the-two-loosened-rules-and-the-sample-projects-copy-follows-the-file"
-          },
-          {
-            "what": "The gating test of the import guard is named `the detekt configuration holds the java time import guard`, with no dot.",
-            "why": "A dot is not allowed in a backticked function name on the JVM, so the plan's name does not compile.",
-            "when": "s6",
-            "ref": "final-implementation.md#49-the-gating-test-of-the-import-guard-has-no-dot-in-its-name"
-          },
-          {
-            "what": "The two new proofs read only detekt's finding lines, the output lines that start with `e: `, for every assertion about a finding, where the plan's assertions read every output line.",
-            "why": "The detekt debug output the plan turns on names every input file and names `ForbiddenMethodCall` in its notice on type resolution, so an assertion that no line names them fails on a project with no such finding.",
-            "when": "s7",
-            "ref": "final-implementation.md#410-the-two-new-proofs-read-detekts-finding-lines-only"
-          },
-          {
-            "what": "The two new proofs build their seeded files from a list, each file's text from one function, and name every seeded function after its file; the files, their paths, their calls or imports and the two hand-written controls are the plan's.",
-            "why": "The seeded files differ only by name and by the call or import they hold, and two functions of one name in one package do not compile.",
-            "when": "s7",
-            "ref": "final-implementation.md#411-the-seeded-files-of-the-two-new-proofs-are-generated-from-a-list"
-          },
-          {
-            "what": "The two loosened default rules are pinned and proved: two gating cases of `RootScriptsAgreementGatingTest` assert the whole of `MaxLineLength`'s and of `InjectDispatcher`'s entry, and `DetektLoosenedRulesIntegrationTest` shows a dispatcher named in main sources reported and one in test sources not, and an over-long code line reported and over-long comment lines not.",
-            "why": "Quality Review 1 asked for the two loosened rules to be pinned; the plan's remediation pins and proves them. The configuration itself is as stage s6 left it.",
-            "when": "r5",
-            "ref": "d327985"
-          }
-        ],
-        "statements": [
-          {
-            "text": "`ForbiddenMethodCall` bans `kotlin.mapCatching` and `kotlin.recoverCatching`, each with a reason naming `suspendCatching` and with no `includes` or `excludes`, so it reads every source set of every library module.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`ForbiddenImport` bans importing `java.time.Instant`, `java.time.Clock` and `java.time.Duration` under `includes: ['**/bottools-core/**']`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`SampleProject.DETEKT_CONFIG` is `internal` and holds the file as it now stands, whose header also names the two default rules the file loosens, `InjectDispatcher` and `MaxLineLength`.",
-            "state": "amended",
-            "ref": "final-implementation.md#45-the-configurations-header-names-the-two-loosened-rules-and-the-sample-projects-copy-follows-the-file",
-            "excerpt": {
-              "ref": "final-implementation.md#45-the-configurations-header-names-the-two-loosened-rules-and-the-sample-projects-copy-follows-the-file",
-              "heading": "4.5 The configuration's header names the two loosened rules, and the sample projects' copy follows the file",
-              "paragraph": "Departs from: `plan.md` §6.8, The configuration, which gives a six-line header, and The sample projects' copy, where `SampleProject.DETEKT_CONFIG` holds \"the file above verbatim\". · As built: the header gains three lines: \"Two default rules are loosened:\", and one line for each of `InjectDispatcher` and `MaxLineLength` with its reason. `SampleProject.DETEKT_CONFIG` holds the file as it stands, with those lines and the two entries of §4.3 and §4.4. · Reasoning: the header says what the file overrides, so it names every override; and the copy is the file, which the gating test `the sample …",
-              "hash": "4d9788eeb1b8"
-            }
-          },
-          {
-            "text": "`RootScriptsAgreementGatingTest` gained four tests: the call ban, the import guard, its folder as a feature module, and the copy equal to the file; the import guard's test is named `the detekt configuration holds the java time import guard`, with no dot.",
-            "state": "amended",
-            "ref": "final-implementation.md#49-the-gating-test-of-the-import-guard-has-no-dot-in-its-name",
-            "excerpt": {
-              "ref": "final-implementation.md#49-the-gating-test-of-the-import-guard-has-no-dot-in-its-name",
-              "heading": "4.9 The gating test of the import guard has no dot in its name",
-              "paragraph": "Departs from: `plan.md` §6.8, The gating tests, which names the test `the detekt configuration holds the java.time import guard`. · As built: the test is `the detekt configuration holds the java time import guard`. · Reasoning: a dot is not allowed in a backticked function name on the JVM, so the plan's name does not compile. · What that part of the plan was based on: nothing outside the plan; the name is the plan's own.",
-              "hash": "3d1089f9d481"
-            }
-          },
-          {
-            "text": "`DetektForbiddenMethodCallIntegrationTest` and `DetektForbiddenImportIntegrationTest` prove each guard on seeded sources, reading detekt's finding lines alone, and build their seeded files from a list, each function named after its file.",
-            "state": "amended",
-            "ref": "final-implementation.md#410-the-two-new-proofs-read-detekts-finding-lines-only",
-            "excerpt": {
-              "ref": "final-implementation.md#410-the-two-new-proofs-read-detekts-finding-lines-only",
-              "heading": "4.10 The two new proofs read detekt's finding lines only",
-              "paragraph": "Departs from: `plan.md` §6.8, The proofs, whose assertions say \"no line names `ForbiddenMethodCall`\", \"no line names `AllowedCalls.kt`\" and \"no line names `SiblingImports.kt`\", and which ask for \"a console line\" or \"a line\" for each finding. · As built: in `DetektForbiddenMethodCallIntegrationTest` and `DetektForbiddenImportIntegrationTest`, a private `findings()` helper keeps the output lines that start with `e: `, and every assertion about a finding, present or absent, reads those lines. The assertions on task outcomes and on the compiler-errors line read what they read in the plan. · …",
-              "hash": "95688cedb6d2"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3314,6 +4089,94 @@
         ],
         "source": "plan.md §6.8",
         "link": "plan.md#68-the-two-source-guards"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "files": [
+          "config/detekt/detekt.yml",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/support/bottools/buildlogic/SampleProject.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/RootScriptsAgreementGatingTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektForbiddenMethodCallIntegrationTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektForbiddenImportIntegrationTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektLoosenedRulesIntegrationTest.kt"
+        ],
+        "tests": "gating — `RootScriptsAgreementGatingTest` (14 tests, 6 of them new); integration — `DetektForbiddenMethodCallIntegrationTest`, `DetektForbiddenImportIntegrationTest` and `DetektLoosenedRulesIntegrationTest` (7 tests each), new; all passing in Quality Review 2",
+        "changes": [
+          {
+            "what": "The rewritten configuration keeps the two loosenings earlier stages made, `MaxLineLength`'s `excludeCommentStatements: true` (s2) and `InjectDispatcher`'s test-source `excludes` (s5), and its header comment gains two lines naming them; the sample projects' copy holds them too.",
+            "why": "The plan's text for the file predates both loosenings, and the copy must equal the file.",
+            "when": "s6",
+            "ref": "final-implementation.md#45-the-configurations-header-names-the-two-loosened-rules-and-the-sample-projects-copy-follows-the-file"
+          },
+          {
+            "what": "The gating test of the import guard is named `the detekt configuration holds the java time import guard`, with no dot.",
+            "why": "A dot is not allowed in a backticked function name on the JVM, so the plan's name does not compile.",
+            "when": "s6",
+            "ref": "final-implementation.md#49-the-gating-test-of-the-import-guard-has-no-dot-in-its-name"
+          },
+          {
+            "what": "The two new proofs read only detekt's finding lines, the output lines that start with `e: `, for every assertion about a finding, where the plan's assertions read every output line.",
+            "why": "The detekt debug output the plan turns on names every input file and names `ForbiddenMethodCall` in its notice on type resolution, so an assertion that no line names them fails on a project with no such finding.",
+            "when": "s7",
+            "ref": "final-implementation.md#410-the-two-new-proofs-read-detekts-finding-lines-only"
+          },
+          {
+            "what": "The two new proofs build their seeded files from a list, each file's text from one function, and name every seeded function after its file; the files, their paths, their calls or imports and the two hand-written controls are the plan's.",
+            "why": "The seeded files differ only by name and by the call or import they hold, and two functions of one name in one package do not compile.",
+            "when": "s7",
+            "ref": "final-implementation.md#411-the-seeded-files-of-the-two-new-proofs-are-generated-from-a-list"
+          },
+          {
+            "what": "The two loosened default rules are pinned and proved: two gating cases of `RootScriptsAgreementGatingTest` assert the whole of `MaxLineLength`'s and of `InjectDispatcher`'s entry, and `DetektLoosenedRulesIntegrationTest` shows a dispatcher named in main sources reported and one in test sources not, and an over-long code line reported and over-long comment lines not.",
+            "why": "Quality Review 1 asked for the two loosened rules to be pinned; the plan's remediation pins and proves them. The configuration itself is as stage s6 left it.",
+            "when": "r5",
+            "ref": "d327985"
+          }
+        ],
+        "statements": [
+          {
+            "text": "`ForbiddenMethodCall` bans `kotlin.mapCatching` and `kotlin.recoverCatching`, each with a reason naming `suspendCatching` and with no `includes` or `excludes`, so it reads every source set of every library module.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`ForbiddenImport` bans importing `java.time.Instant`, `java.time.Clock` and `java.time.Duration` under `includes: ['**/bottools-core/**']`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`SampleProject.DETEKT_CONFIG` is `internal` and holds the file as it now stands, whose header also names the two default rules the file loosens, `InjectDispatcher` and `MaxLineLength`.",
+            "state": "amended",
+            "ref": "final-implementation.md#45-the-configurations-header-names-the-two-loosened-rules-and-the-sample-projects-copy-follows-the-file",
+            "excerpt": {
+              "ref": "final-implementation.md#45-the-configurations-header-names-the-two-loosened-rules-and-the-sample-projects-copy-follows-the-file",
+              "heading": "4.5 The configuration's header names the two loosened rules, and the sample projects' copy follows the file",
+              "paragraph": "Departs from: `plan.md` §6.8, The configuration, which gives a six-line header, and The sample projects' copy, where `SampleProject.DETEKT_CONFIG` holds \"the file above verbatim\". · As built: the header gains three lines: \"Two default rules are loosened:\", and one line for each of `InjectDispatcher` and `MaxLineLength` with its reason. `SampleProject.DETEKT_CONFIG` holds the file as it stands, with those lines and the two entries of §4.3 and §4.4. · Reasoning: the header says what the file overrides, so it names every override; and the copy is the file, which the gating test `the sample …",
+              "hash": "4d9788eeb1b8"
+            }
+          },
+          {
+            "text": "`RootScriptsAgreementGatingTest` gained four tests: the call ban, the import guard, its folder as a feature module, and the copy equal to the file; the import guard's test is named `the detekt configuration holds the java time import guard`, with no dot.",
+            "state": "amended",
+            "ref": "final-implementation.md#49-the-gating-test-of-the-import-guard-has-no-dot-in-its-name",
+            "excerpt": {
+              "ref": "final-implementation.md#49-the-gating-test-of-the-import-guard-has-no-dot-in-its-name",
+              "heading": "4.9 The gating test of the import guard has no dot in its name",
+              "paragraph": "Departs from: `plan.md` §6.8, The gating tests, which names the test `the detekt configuration holds the java.time import guard`. · As built: the test is `the detekt configuration holds the java time import guard`. · Reasoning: a dot is not allowed in a backticked function name on the JVM, so the plan's name does not compile. · What that part of the plan was based on: nothing outside the plan; the name is the plan's own.",
+              "hash": "3d1089f9d481"
+            }
+          },
+          {
+            "text": "`DetektForbiddenMethodCallIntegrationTest` and `DetektForbiddenImportIntegrationTest` prove each guard on seeded sources, reading detekt's finding lines alone, and build their seeded files from a list, each function named after its file.",
+            "state": "amended",
+            "ref": "final-implementation.md#410-the-two-new-proofs-read-detekts-finding-lines-only",
+            "excerpt": {
+              "ref": "final-implementation.md#410-the-two-new-proofs-read-detekts-finding-lines-only",
+              "heading": "4.10 The two new proofs read detekt's finding lines only",
+              "paragraph": "Departs from: `plan.md` §6.8, The proofs, whose assertions say \"no line names `ForbiddenMethodCall`\", \"no line names `AllowedCalls.kt`\" and \"no line names `SiblingImports.kt`\", and which ask for \"a console line\" or \"a line\" for each finding. · As built: in `DetektForbiddenMethodCallIntegrationTest` and `DetektForbiddenImportIntegrationTest`, a private `findings()` helper keeps the output lines that start with `e: `, and every assertion about a finding, present or absent, reads those lines. The assertions on task outcomes and on the compiler-errors line read what they read in the plan. · …",
+              "hash": "95688cedb6d2"
+            }
+          }
+        ]
       }
     },
     {
@@ -3341,50 +4204,6 @@
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "The README's lines on `bottools-core` were rewritten: it holds the three stability markers, `@SupportedExtension`, `@ExperimentalBotToolsApi` and `ExperimentalForInheritanceBotToolsApi`, and the failure model, `BotToolsException`, `ValueFormatException`, `foldFailure`, `flatMap`, `recoverFailure` and `suspendCatching`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "One entry was added under `[Unreleased]`, `Added`, naming the failure base and the parse failure, the three `Result` helpers, `suspendCatching`, the inheritance marker, the `kotlinx-coroutines-test` catalog entry, the cross-module test and the two detekt guards; it ends with a sentence on the two default rules the detekt configuration loosens, `InjectDispatcher` for test sources and `MaxLineLength` for comment lines.",
-            "state": "amended",
-            "ref": "final-implementation.md#414-the-documents-name-the-two-default-rules-the-detekt-configuration-loosens",
-            "excerpt": {
-              "ref": "final-implementation.md#414-the-documents-name-the-two-default-rules-the-detekt-configuration-loosens",
-              "heading": "4.14 The documents name the two default rules the detekt configuration loosens",
-              "paragraph": "Departs from: `plan.md` §6.9, whose `CHANGELOG.md` entry and `CONTRIBUTING.md` rules name the call ban and the import ban only, and whose \"Coding rules\" list gains two rules. · As built: the `CHANGELOG.md` entry ends with a sentence on the two default rules the configuration loosens (`InjectDispatcher` for test sources, `MaxLineLength` for comment lines). The \"Coding rules\" list of `CONTRIBUTING.md` gains the plan's two rules, each with the detekt rule that enforces it, and a third item on what `config/detekt/detekt.yml` holds, which names the same two loosened rules and the copy …",
-              "hash": "babb1f2549ac"
-            }
-          },
-          {
-            "text": "The markers bullet names `ExperimentalForInheritanceBotToolsApi` beside the two earlier markers, and the `bottools-core` row of the module table adds the failure base and the `Result` helpers. The coding rules gained the rule on `suspendCatching`, which `ForbiddenMethodCall` enforces, and the rule on the `kotlin.time` types, which `ForbiddenImport` enforces, and a third item on what `config/detekt/detekt.yml` holds: the two guards, the two loosened default rules, and the copy `SampleProject` keeps equal to it.",
-            "state": "amended",
-            "ref": "final-implementation.md#414-the-documents-name-the-two-default-rules-the-detekt-configuration-loosens",
-            "excerpt": {
-              "ref": "final-implementation.md#414-the-documents-name-the-two-default-rules-the-detekt-configuration-loosens",
-              "heading": "4.14 The documents name the two default rules the detekt configuration loosens",
-              "paragraph": "Departs from: `plan.md` §6.9, whose `CHANGELOG.md` entry and `CONTRIBUTING.md` rules name the call ban and the import ban only, and whose \"Coding rules\" list gains two rules. · As built: the `CHANGELOG.md` entry ends with a sentence on the two default rules the configuration loosens (`InjectDispatcher` for test sources, `MaxLineLength` for comment lines). The \"Coding rules\" list of `CONTRIBUTING.md` gains the plan's two rules, each with the detekt rule that enforces it, and a third item on what `config/detekt/detekt.yml` holds, which names the same two loosened rules and the copy …",
-              "hash": "babb1f2549ac"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The `CHANGELOG.md` entry and the coding rules of `CONTRIBUTING.md` also name the two default rules the detekt configuration loosens, `InjectDispatcher` for test sources and `MaxLineLength` for comment lines; the plan's text for these documents names the call ban and the import ban only.",
-            "why": "The configuration holds both loosened rules, so a description of the file that named the two guards alone would be incomplete.",
-            "when": "s8",
-            "ref": "final-implementation.md#414-the-documents-name-the-two-default-rules-the-detekt-configuration-loosens"
-          }
-        ],
-        "files": [
-          "README.md",
-          "CHANGELOG.md",
-          "CONTRIBUTING.md"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3453,6 +4272,50 @@
         "risks": [],
         "source": "plan.md §6.9",
         "link": "plan.md#69-readme-and-changelog"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "The README's lines on `bottools-core` were rewritten: it holds the three stability markers, `@SupportedExtension`, `@ExperimentalBotToolsApi` and `ExperimentalForInheritanceBotToolsApi`, and the failure model, `BotToolsException`, `ValueFormatException`, `foldFailure`, `flatMap`, `recoverFailure` and `suspendCatching`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "One entry was added under `[Unreleased]`, `Added`, naming the failure base and the parse failure, the three `Result` helpers, `suspendCatching`, the inheritance marker, the `kotlinx-coroutines-test` catalog entry, the cross-module test and the two detekt guards; it ends with a sentence on the two default rules the detekt configuration loosens, `InjectDispatcher` for test sources and `MaxLineLength` for comment lines.",
+            "state": "amended",
+            "ref": "final-implementation.md#414-the-documents-name-the-two-default-rules-the-detekt-configuration-loosens",
+            "excerpt": {
+              "ref": "final-implementation.md#414-the-documents-name-the-two-default-rules-the-detekt-configuration-loosens",
+              "heading": "4.14 The documents name the two default rules the detekt configuration loosens",
+              "paragraph": "Departs from: `plan.md` §6.9, whose `CHANGELOG.md` entry and `CONTRIBUTING.md` rules name the call ban and the import ban only, and whose \"Coding rules\" list gains two rules. · As built: the `CHANGELOG.md` entry ends with a sentence on the two default rules the configuration loosens (`InjectDispatcher` for test sources, `MaxLineLength` for comment lines). The \"Coding rules\" list of `CONTRIBUTING.md` gains the plan's two rules, each with the detekt rule that enforces it, and a third item on what `config/detekt/detekt.yml` holds, which names the same two loosened rules and the copy …",
+              "hash": "babb1f2549ac"
+            }
+          },
+          {
+            "text": "The markers bullet names `ExperimentalForInheritanceBotToolsApi` beside the two earlier markers, and the `bottools-core` row of the module table adds the failure base and the `Result` helpers. The coding rules gained the rule on `suspendCatching`, which `ForbiddenMethodCall` enforces, and the rule on the `kotlin.time` types, which `ForbiddenImport` enforces, and a third item on what `config/detekt/detekt.yml` holds: the two guards, the two loosened default rules, and the copy `SampleProject` keeps equal to it.",
+            "state": "amended",
+            "ref": "final-implementation.md#414-the-documents-name-the-two-default-rules-the-detekt-configuration-loosens",
+            "excerpt": {
+              "ref": "final-implementation.md#414-the-documents-name-the-two-default-rules-the-detekt-configuration-loosens",
+              "heading": "4.14 The documents name the two default rules the detekt configuration loosens",
+              "paragraph": "Departs from: `plan.md` §6.9, whose `CHANGELOG.md` entry and `CONTRIBUTING.md` rules name the call ban and the import ban only, and whose \"Coding rules\" list gains two rules. · As built: the `CHANGELOG.md` entry ends with a sentence on the two default rules the configuration loosens (`InjectDispatcher` for test sources, `MaxLineLength` for comment lines). The \"Coding rules\" list of `CONTRIBUTING.md` gains the plan's two rules, each with the detekt rule that enforces it, and a third item on what `config/detekt/detekt.yml` holds, which names the same two loosened rules and the copy …",
+              "hash": "babb1f2549ac"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The `CHANGELOG.md` entry and the coding rules of `CONTRIBUTING.md` also name the two default rules the detekt configuration loosens, `InjectDispatcher` for test sources and `MaxLineLength` for comment lines; the plan's text for these documents names the call ban and the import ban only.",
+            "why": "The configuration holds both loosened rules, so a description of the file that named the two guards alone would be incomplete.",
+            "when": "s8",
+            "ref": "final-implementation.md#414-the-documents-name-the-two-default-rules-the-detekt-configuration-loosens"
+          }
+        ],
+        "files": [
+          "README.md",
+          "CHANGELOG.md",
+          "CONTRIBUTING.md"
+        ]
       }
     },
     {
@@ -3480,39 +4343,6 @@
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "deviated",
-        "summary": null,
-        "files": [
-          "bottools-core/api/bottools-core.api"
-        ],
-        "changes": [
-          {
-            "what": "The dump's `ResultsKt` facade holds three functions under their plain JVM names, `flatMap`, `foldFailure` and `suspendCatching`, where the plan expected four under mangled names: `recoverFailure`, inline with a reified type parameter, is compiled as a synthetic method, which the dump leaves out.",
-            "why": "The dump is regenerated, never edited by hand, so it records what the compiler emits for the functions as written.",
-            "when": "s2",
-            "ref": "final-implementation.md#34-the-compiled-facade"
-          }
-        ],
-        "statements": [
-          {
-            "text": "`bottools-core`'s dump was regenerated with `apiDump` at the end of s1, s2 and s3; its `ResultsKt` facade holds `flatMap`, `foldFailure` and `suspendCatching` under their own names and no line for `recoverFailure`, which the compiler marks synthetic, in place of the four mangled names the plan expected, and `apiCheck` passes against it.",
-            "state": "deviated",
-            "ref": "final-implementation.md#34-the-compiled-facade",
-            "excerpt": {
-              "ref": "final-implementation.md#34-the-compiled-facade",
-              "heading": "3.4 The compiled facade",
-              "paragraph": "`javap` on `com.spartanlabs.bottools.result.ResultsKt` lists `foldFailure`, `flatMap`, `recoverFailure` and `suspendCatching`, each under its own name, and gives `recoverFailure` the flags `ACC_PUBLIC, ACC_STATIC, ACC_FINAL, ACC_SYNTHETIC`. The dump the validator generates has no line for it (§1).",
-              "hash": "755e693d57ca"
-            }
-          },
-          {
-            "text": "The version stays `1.0.0-SNAPSHOT`, and nothing was published, tagged or released.",
-            "state": "as-planned"
-          }
-        ],
-        "tests": "none of its own: `apiCheck` passes against the regenerated dump in the verification (s9)"
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3574,6 +4404,39 @@
         ],
         "source": "plan.md §6.10",
         "link": "plan.md#610-the-abi-dump-and-the-version"
+      },
+      "asBuilt": {
+        "state": "deviated",
+        "summary": null,
+        "files": [
+          "bottools-core/api/bottools-core.api"
+        ],
+        "changes": [
+          {
+            "what": "The dump's `ResultsKt` facade holds three functions under their plain JVM names, `flatMap`, `foldFailure` and `suspendCatching`, where the plan expected four under mangled names: `recoverFailure`, inline with a reified type parameter, is compiled as a synthetic method, which the dump leaves out.",
+            "why": "The dump is regenerated, never edited by hand, so it records what the compiler emits for the functions as written.",
+            "when": "s2",
+            "ref": "final-implementation.md#34-the-compiled-facade"
+          }
+        ],
+        "statements": [
+          {
+            "text": "`bottools-core`'s dump was regenerated with `apiDump` at the end of s1, s2 and s3; its `ResultsKt` facade holds `flatMap`, `foldFailure` and `suspendCatching` under their own names and no line for `recoverFailure`, which the compiler marks synthetic, in place of the four mangled names the plan expected, and `apiCheck` passes against it.",
+            "state": "deviated",
+            "ref": "final-implementation.md#34-the-compiled-facade",
+            "excerpt": {
+              "ref": "final-implementation.md#34-the-compiled-facade",
+              "heading": "3.4 The compiled facade",
+              "paragraph": "`javap` on `com.spartanlabs.bottools.result.ResultsKt` lists `foldFailure`, `flatMap`, `recoverFailure` and `suspendCatching`, each under its own name, and gives `recoverFailure` the flags `ACC_PUBLIC, ACC_STATIC, ACC_FINAL, ACC_SYNTHETIC`. The dump the validator generates has no line for it (§1).",
+              "hash": "755e693d57ca"
+            }
+          },
+          {
+            "text": "The version stays `1.0.0-SNAPSHOT`, and nothing was published, tagged or released.",
+            "state": "as-planned"
+          }
+        ],
+        "tests": "none of its own: `apiCheck` passes against the regenerated dump in the verification (s9)"
       }
     },
     {
@@ -3609,15 +4472,6 @@
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "No `mapFailure` helper was added: `Results.kt` holds `foldFailure`, `flatMap`, `recoverFailure` and `suspendCatching` only.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3638,6 +4492,15 @@
         "risks": [],
         "source": "plan.md §4",
         "link": "plan.md#no-mapfailure-helper"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No `mapFailure` helper was added: `Results.kt` holds `foldFailure`, `flatMap`, `recoverFailure` and `suspendCatching` only.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3665,15 +4528,6 @@
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "No test reads `@SubclassOptInRequired` from a port's class bytes, as no port is gated yet; the marker's own test reads only the marker's class file. The test stays with #69.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3694,12 +4548,21 @@
         "risks": [],
         "source": "plan.md §4",
         "link": "plan.md#no-test-that-reads-the-gate-from-class-bytes"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No test reads `@SubclassOptInRequired` from a port's class bytes, as no port is gated yet; the marker's own test reads only the marker's class file. The test stays with #69.",
+            "state": "as-planned"
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "`bottools-core` gains, at Stable Core, the failure model every later unit fails with: the stackless `BotToolsException` and `ValueFormatException`, the `Result` helpers, `suspendCatching` and the marker that gates implementing a seam. The shared detekt configuration gains two guards that hold every library module and every sample build. Nothing is published and the version stays at `1.0.0-SNAPSHOT`.",
+    "basis": "as-built",
+    "summary": "`bottools-core` gains, at Stable Core, the failure model every later unit fails with: the stackless `BotToolsException` and `ValueFormatException`, the `Result` helpers, `suspendCatching` and the marker that gates implementing a seam; `foldFailure` throws a captured cancellation wrapped in an `IllegalStateException`. The shared detekt configuration gains two guards that hold every library module and every sample build, and loosens two default rules for test sources and comment lines. Nothing is published and the version stays at `1.0.0-SNAPSHOT`.",
     "release": {
       "bump": "none",
       "version": "1.0.0-SNAPSHOT",
@@ -3713,7 +4576,7 @@
         "kind": "artifact",
         "system": "failure-and-result",
         "effect": "additive",
-        "summary": "Its public API gains the failure base and the parse failure, the three `Result` helpers and `suspendCatching` on the facade `ResultsKt`, and the inheritance marker, all at Stable Core and recorded in its ABI dump. It asks nothing new of a consumer at runtime: kotlinx-coroutines is already an `api` dependency.",
+        "summary": "Its public API gains the failure base and the parse failure, the three `Result` helpers and `suspendCatching` on the facade `ResultsKt`, and the inheritance marker, all at Stable Core. Its ABI dump records them but for `recoverFailure`, which the compiler marks synthetic, and records no inline body. It asks nothing new of a consumer at runtime: kotlinx-coroutines is already an `api` dependency.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -3721,7 +4584,7 @@
         "kind": "operator",
         "system": "build-and-ci-skeleton",
         "effect": "behaviour",
-        "summary": "A call of `mapCatching` or `recoverCatching` in any source set of a library module, or an import of `java.time.Instant`, `Clock` or `Duration` in `bottools-core`, now fails `check`. No source trips either today.",
+        "summary": "A call of `mapCatching` or `recoverCatching` in any source set of a library module, or an import of `java.time.Instant`, `Clock` or `Duration` in `bottools-core`, now fails `check`; no source trips either today. The same configuration loosens two default rules in every library module: `InjectDispatcher` leaves test sources alone, and `MaxLineLength` leaves comment lines alone.",
         "link": "consequences.md#21-this-repository"
       },
       {
@@ -3729,7 +4592,7 @@
         "kind": "system",
         "system": "build-and-ci-skeleton",
         "effect": "behaviour",
-        "summary": "Every sample project writes the repository's own detekt configuration, so every nested build that runs a detekt task runs the two guards as well; none of their samples trips them.",
+        "summary": "Every sample project writes the repository's own detekt configuration, so every nested build that runs a detekt task runs the two guards and the two loosened rules as well; none of their samples trips the guards.",
         "link": "consequences.md#21-this-repository"
       },
       {
@@ -3737,7 +4600,7 @@
         "kind": "system",
         "system": "build-and-ci-skeleton",
         "effect": "additive",
-        "summary": "The build job runs the new component and integration tests and both guards; the build-logic job runs the extended gating test and the guards' proofs, each new class adding a nested build of some minutes.",
+        "summary": "The build job runs the new tests of every set, since `test` runs every set in a library module, and the two guards and the two loosened rules in every module's detekt tasks. The build-logic job runs the extended gating test and the four nested-build classes of the detekt configuration, each of the three new ones adding a nested build of some minutes.",
         "link": "consequences.md#22-github"
       },
       {
@@ -3754,7 +4617,7 @@
         "who": "Code of the later units and phases",
         "need": "required",
         "system": "failure-and-result",
-        "summary": "Wrap every suspend call with `suspendCatching`, never `runCatching`, `mapCatching` or `recoverCatching`; use the `kotlin.time` types in `bottools-core`; extend `BotToolsException` through its protected constructor, passing the cause where a kind wraps lower-level behaviour; give `ValueFormatException` a constant phrase, never the input.",
+        "summary": "Wrap every suspend call with `suspendCatching`, never `runCatching`, `mapCatching` or `recoverCatching`; map a captured `CancellationException`, an inner timeout's above all, to a failure kind of its own before a chain ends in `foldFailure`; use the `kotlin.time` types in `bottools-core`; extend `BotToolsException` through its protected constructor, passing the cause where a kind wraps lower-level behaviour; give `ValueFormatException` a constant phrase, never the input.",
         "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
       },
       {
@@ -3797,8 +4660,8 @@
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "failure-and-result",
-        "summary": "Public, non-suspend `inline` helpers on `Result`, in `com.spartanlabs.bottools.result` on the facade `ResultsKt`, with no `contract`.",
-        "link": "plan.md#62-the-result-helpers"
+        "summary": "Public, non-suspend `inline` helpers on `Result`, in `com.spartanlabs.bottools.result` on the facade `ResultsKt`, with no `contract`. `foldFailure` hands a `BotToolsException` to `onFailure`, throws a captured `CancellationException` as the cause of an `IllegalStateException`, and rethrows any other failure, the same instance.",
+        "link": "plan.md#143-foldfailure-and-a-captured-cancellation"
       },
       {
         "surface": "`suspendCatching`",
@@ -3846,8 +4709,224 @@
         "ref": "final-implementation.md#34-the-compiled-facade",
         "entry": "downstream.0",
         "system": "failure-and-result"
+      },
+      {
+        "what": "`foldFailure` throws a captured `CancellationException` as the cause of an `IllegalStateException`, so a coroutine that folds one fails instead of ending as if it had been cancelled; the plan had it rethrow every failure that is not a `BotToolsException`.",
+        "why": "A captured cancellation, an inner timeout's above all, rethrown at the end of a chain ended the coroutine as if it had been cancelled and hid the failure; the plan's section 14 makes `foldFailure` throw it wrapped (goal 7).",
+        "when": "r1",
+        "entry": "api.2",
+        "system": "failure-and-result",
+        "ref": "plan.md#143-foldfailure-and-a-captured-cancellation"
+      },
+      {
+        "what": "The code of the later units maps a captured `CancellationException` to a failure kind of its own before a chain ends in `foldFailure`.",
+        "why": "`foldFailure` throws a captured cancellation wrapped in an `IllegalStateException`, which fails the calling coroutine.",
+        "when": "r1",
+        "entry": "adaptation.0",
+        "system": "failure-and-result",
+        "ref": "consequences.md#4-sibling-units-and-neighbouring-issues"
+      },
+      {
+        "what": "The build job runs `bottools-core`'s new gating, deterministic and nonfunctional tests, since `test` runs every set in a library module.",
+        "why": "The four units of `bottools-core` are tested in every set that applies to them (the plan's goal 8).",
+        "when": "r4",
+        "entry": "downstream.3",
+        "system": "failure-and-result",
+        "ref": "plan.md#145-the-gating-deterministic-and-nonfunctional-sets"
+      },
+      {
+        "what": "The build-logic job runs a third new nested-build class, the proof of the two loosened detekt rules, and the gating test pins their entries.",
+        "why": "The two default rules the configuration loosens are held to exactly what it says (the plan's goal 9).",
+        "when": "r5",
+        "entry": "downstream.3",
+        "system": "build-and-ci-skeleton",
+        "ref": "plan.md#146-the-two-loosened-detekt-rules"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "84ed6ea",
+        "merge": "d08368e",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": true,
+          "before": {
+            "lines": 6,
+            "classes": 2,
+            "members": 0
+          },
+          "after": {
+            "lines": 25,
+            "classes": 6,
+            "members": 7
+          },
+          "classes": {
+            "added": [
+              "ExperimentalForInheritanceBotToolsApi",
+              "BotToolsException",
+              "ValueFormatException",
+              "ResultsKt"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 7,
+            "removed": []
+          },
+          "addedKinds": {
+            "annotation": 1,
+            "abstract": 1,
+            "open": 1,
+            "final": 1
+          },
+          "seams": [
+            {
+              "name": "BotToolsException",
+              "kind": "abstract",
+              "members": 2,
+              "implementations": [
+                {
+                  "name": "ValueFormatException",
+                  "nested": false,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": []
+            }
+          ]
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "base": "main",
