@@ -23,8 +23,8 @@
    Ring and an UP NEXT tag), and nothing else. --wk-<family>-a / -b are the kinds of work of a landed board's Timeline tile (planning, build,
    checking, landing: each a hue family, clear of the status colours and the accent; a step's shade is a mix of its family's two ends).
    Dashed = planned or pending, and nothing else.
-   The look (plan/RULES.md §2, "The look"): a printed station timetable. Each part reads across four
-   stations on a ruled sheet: heavy ink rules under the station heads, the header's facts and the WIP Panel; hairline rules between the
+   The look (plan/RULES.md §2, "The look"). Each part reads across four
+   columns on a ruled sheet: heavy ink rules under the column heads, the header's facts and the WIP Panel; hairline rules between the
    parts; no cards round the cells, no shadows, square corners (2 px on a mark or a chip, none on a sheet); a state is a full tint or a
    mark, never a one-sided bar (a system's colour keeps its swatch, and its bar on a card, where the Legend names it). The Tabs sit on the
    page's one ink band. Barlow Condensed sets the frame (headings, labels, figures, Tabs), Barlow the reading text, a monospace only code.
@@ -100,6 +100,7 @@ a{text-underline-offset:3px}
 .switch-knob{position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:1px;background:var(--ink-2);transition:transform .18s ease}
 .switch[aria-checked="true"] .switch-track{background:color-mix(in srgb,var(--ink-2) 35%,var(--surface))}
 .switch[aria-checked="true"] .switch-knob{transform:translateX(12px);background:var(--ink)}
+.switch.waiting .switch-knob{opacity:.4}
 .switch-end{font-size:12px;color:var(--muted)}
 .switch[aria-checked="false"] .switch-end.off,.switch[aria-checked="true"] .switch-end.on{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.switch-track,.switch-knob{transition:none}}
@@ -277,13 +278,16 @@ h1 a.ghn:hover{border-bottom-color:var(--ink)}
 .sp-asked{margin:6px 0 8px}
 /* the stage list of the WIP Panel, the Disclosures of the step Panel (plan/RULES.md §3, "The stage list", "Disclosures"), the Now Chip */
 .stg-strip{margin-top:10px;padding-top:2px;border-top:1px solid var(--hair)}
-.stg-rows{list-style:none;margin:5px 0 0;padding:0;display:grid;gap:0}
-.stg-row{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:1px 8px;align-items:baseline;padding:5px 8px;border-top:1px solid var(--hair);border-radius:0;min-width:0;cursor:pointer}
+/* the id column (a stage's number in the WIP Panel's lists, a visit's or an item's id elsewhere) as wide as the list's longest, at least 2.2em
+   and at most 40% of the list (a longer one wraps inside it), shared by every row through a subgrid so the names line up; an id never runs
+   over its name, whatever its length. In a Disclosure (.stg-s) the id keeps its width, at most 40% of the line, and the name takes the rest */
+.stg-rows{list-style:none;margin:5px 0 0;padding:0;display:grid;grid-template-columns:fit-content(40%) minmax(0,1fr) auto;gap:0 8px}
+.stg-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(2.2em,max-content) minmax(0,1fr) auto;grid-template-columns:subgrid;gap:1px 8px;align-items:baseline;padding:5px 8px;border-top:1px solid var(--hair);border-radius:0;min-width:0;cursor:pointer}
 .stg-row:first-child{border-top:0}
 .stg-row:not(.fullpulse):hover{background:var(--surface-2)}
 .stg-row.cur{border-top-color:transparent;border-radius:2px}
 .stg-row.cur+.stg-row{border-top-color:transparent}
-.stg-row .id{font:700 14px var(--display);color:var(--ink)}
+.stg-row .id{font:700 14px var(--display);color:var(--ink);min-width:2.2em;overflow-wrap:anywhere}
 .stg-open{appearance:none;background:none;border:0;padding:0;margin:0;font:700 14px/1.35 var(--sans);text-align:left;color:var(--ink);cursor:pointer;min-width:0;overflow-wrap:anywhere}
 .stg-open:focus-visible{outline:2px solid var(--focus);outline-offset:1px;border-radius:2px}
 .stg-row .br{grid-column:2/-1;font-size:13px;line-height:1.4;color:var(--ink-2);overflow-wrap:anywhere;min-width:0}
@@ -297,7 +301,7 @@ summary.stg-s{list-style:none;cursor:pointer}
 summary.stg-s::-webkit-details-marker{display:none}
 summary.stg-s:hover{background:var(--surface-2)}
 summary.stg-s:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
-.stg-s .id{font:700 14px var(--display);color:var(--ink)}
+.stg-s .id{flex:none;max-width:40%;font:700 14px var(--display);color:var(--ink);overflow-wrap:anywhere}
 .stg-s .nm{flex:1 1 auto;color:var(--ink);min-width:0;overflow-wrap:anywhere}
 .stg-list li.todo>details>.stg-s .nm,.stg-list li.todo>details>.stg-s .id,.stg-list li.todo>.stg-s .nm,.stg-list li.todo>.stg-s .id{color:var(--ink-2)}
 .stg-list li.cur>details>.stg-s .nm,.stg-list li.cur>.stg-s .nm{font-weight:600}
@@ -313,7 +317,7 @@ summary.stg-s:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 .stg-rl>li{min-width:0}
 .stg-rl .rn{color:var(--ink);overflow-wrap:anywhere}
 .sp .stg-rl small{display:block;font:11.5px/1.35 var(--sans);color:var(--ink-2);margin-top:1px;overflow-wrap:anywhere}
-/* a stage's steps, nested to any depth (plan/RULES.md §3, "The stage list", "Disclosures"): each its number, its name and its mark; a step with steps of its own a Disclosure */
+/* a stage's substages, nested to any depth (plan/RULES.md §3, "The stage list", "Disclosures"): each its number, its name and its mark; a substage with substages of its own a Disclosure */
 .stg-steps{list-style:none;margin:2px 0 6px;padding:0;display:grid;gap:3px}
 .stg-steps .stg-steps{margin:1px 0 4px 4px;padding-left:13px;border-left:1px solid var(--hair)}
 .stg-steps li{display:block;min-width:0;font-size:13.5px;color:var(--ink-2)}
@@ -329,6 +333,7 @@ summary.stg-s:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 .stg-steps .sdot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ink-2);border:2px solid var(--ink-2)}
 .stg-steps li.todo>.stp .sdot,.stg-steps li.todo>details>.stp .sdot{background:none;border:2px dashed var(--muted)}
 .stg-steps li.unk>.stp .sdot,.stg-steps li.unk>details>.stp .sdot{background:none;border:1px solid var(--line)}
+.stg-steps li.behind>.stp .sdot,.stg-steps li.behind>details>.stp .sdot{background:none;border:2px solid var(--ink-2)}
 .stg-steps li.cur>.stp,.stg-steps li.cur>details>.stp{color:var(--ink);font-weight:600}
 .stg-steps li.cur>.stp .id,.stg-steps li.cur>details>.stp .id{color:var(--ink)}
 .stg-steps li.cur>.stp .sdot,.stg-steps li.cur>details>.stp .sdot{background:var(--accent);border-color:var(--accent);animation:dot-fullpulse 2s ease-in-out infinite}
@@ -338,6 +343,7 @@ summary.stg-s:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 .legend i.sdot{width:9px;height:9px;border-radius:50%;background:var(--ink-2);border:2px solid var(--ink-2)}
 .legend i.sdot.todo{background:none;border:2px dashed var(--muted)}
 .legend i.sdot.unk{background:none;border:1px solid var(--line)}
+.legend i.sdot.behind{background:none;border:2px solid var(--ink-2)}
 .legend i.sdot.cur{background:var(--accent);border-color:var(--accent)}
 .legend i.sdot.held{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
 .sp-now{margin:6px 0 8px}
@@ -775,6 +781,127 @@ blockquote.excerpt p{margin:4px 0 0;color:var(--ink-2);font-size:12.5px}
 .bcard .meta a{text-decoration:none;border-bottom:1px solid var(--line)}
 pre.src{margin:0;background:var(--surface-2);border:1px solid var(--line);border-radius:0;padding:14px;font:12px/1.5 var(--mono);overflow:auto;color:var(--ink);max-height:70vh}
 pre.src .k{color:var(--link);font-weight:600} pre.src .s{color:var(--ink-2)}
+/* The Source Tab (plan/RULES.md §1, "The Source Tab"): its sub-Tabs, the plan's forms (the plandoc block, plan/scripts/sourceviews.js) at the
+   board's whole width, the inspector out of the way, and the data view. The forms' own styles are plandoc.js's, verbatim between the markers
+   below (verify/cases-source-tab.js holds them to it); the document's styles after them are the rendered copy's (mdcopy.js page()), scoped
+   to the forms, so the board's own headings, tables and code never reach the plan and the plan's never reach the board. */
+#source-tabs{margin:0 0 14px}
+.source-forms>.lede{margin:0 0 12px}
+.source-note{margin:0 0 10px;padding:7px 10px;border:1px dashed var(--line);font-size:13.5px;color:var(--ink-2)}
+#source-forms-body .pdv-plain .paper{max-width:1960px}
+/* [plandoc-css] */
+/* The plan document views (plan/scripts/plandoc.js): the annotated plan and the redline, every rule under .pdv */
+.pdv{--pdv-ins:#1546c4;--pdv-ins-bg:#e8eefc;--pdv-del:#5f6670;--pdv-del-bg:#eceef1;--pdv-good:#0ca30c;--pdv-warning:#fab219;--pdv-serious:#ec835a;--pdv-on-mark:#111110;--pdv-shadow:rgba(14,20,32,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pdv{--pdv-ins:#8fb0ff;--pdv-ins-bg:#1a2540;--pdv-del:#a3aab5;--pdv-del-bg:#22262d;--pdv-shadow:rgba(0,0,0,.4)}}
+:root[data-theme="dark"] .pdv{--pdv-ins:#8fb0ff;--pdv-ins-bg:#1a2540;--pdv-del:#a3aab5;--pdv-del-bg:#22262d;--pdv-shadow:rgba(0,0,0,.4)}
+.pdv.pdv-tabs{display:flex;flex-wrap:wrap;gap:2px;max-width:1960px;margin:0 auto 12px;border-bottom:1px solid var(--line)}
+.pdv .tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 12px;font:600 13px/1.2 var(--sans);color:var(--ink-2);cursor:pointer;border-radius:4px 4px 0 0}
+.pdv .tab:hover{color:var(--ink);background:var(--surface-2)}
+.pdv .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.pdv.pdv-form{max-width:2720px;margin:0 auto}
+.pdv .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.pdv .form-head{max-width:1960px;margin:0 0 14px;font-size:13.5px;color:var(--ink-2)}
+.pdv .lede{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.pdv .summary{margin:0 0 8px}
+.pdv .summary b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pdv .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--ink-2);padding:8px 0;border-top:1px solid var(--line)}
+.pdv .legend .legend-entry{display:inline-flex;align-items:baseline;gap:6px}
+.pdv .legend .sw{display:inline-block;min-width:1.5em;text-align:center;font-style:normal;font-weight:700;border-radius:3px;background:var(--sc,var(--surface-2));color:var(--pdv-on-mark)}
+.pdv .legend .sw.num,.pdv .legend .sw.fold{background:var(--surface-2);color:var(--ink-2)}
+.pdv .legend .rule{display:inline-block;width:3px;height:1em;background:var(--sc,var(--pdv-ins));align-self:center}
+.pdv .good{--sc:var(--pdv-good)}.pdv .warning{--sc:var(--pdv-warning)}.pdv .serious{--sc:var(--pdv-serious)}.pdv .changed{--sc:var(--pdv-ins)}
+.pdv .desk{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.pdv .contents-panel{position:sticky;top:max(12px,env(safe-area-inset-top,0px));max-height:calc(100vh - 24px);overflow:auto;font-size:13px;line-height:1.35}
+.pdv .contents-panel h2{font:600 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;border:0;padding:0}
+.pdv .contents-panel ol{list-style:none;margin:0;padding:0}
+.pdv .entries>.contents-item{border-bottom:1px solid var(--line)}
+.pdv .entries>.contents-item:first-child{border-top:1px solid var(--line)}
+.pdv .contents-disclosure,.pdv .contents-link{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:6px;align-items:baseline;width:100%;padding:7px 6px 7px 2px;font:500 13px/1.35 var(--sans);color:var(--ink);background:none;border:0;border-radius:3px;text-align:left;cursor:pointer;text-decoration:none}
+.pdv .contents-disclosure:hover,.pdv .contents-link:hover{background:var(--surface-2)}
+.pdv .chev{width:0;height:0;border:4.5px solid transparent;border-left:6px solid var(--muted);border-right:0;align-self:center;transition:transform .15s ease}
+.pdv .chev.none{border-left-color:transparent}
+.pdv .contents-disclosure[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.pdv .contents-item.cur>.contents-disclosure,.pdv .contents-item.cur>.contents-link{background:var(--surface);box-shadow:0 1px 2px var(--pdv-shadow);font-weight:600}
+.pdv .subcontents{margin:0 0 8px 20px}
+.pdv .subcontents a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:4px 6px;color:var(--ink-2);text-decoration:none;border-radius:3px}
+.pdv .subcontents a:hover{color:var(--ink);background:var(--surface-2)}
+.pdv .subcontents a[aria-current="location"]{color:var(--ink);background:var(--surface);font-weight:600}
+.pdv .subcontents li:first-child a{color:var(--muted)}
+.pdv .subcontents li.d2 a{padding-left:20px;font-size:12.5px}
+.pdv .badge{font:600 11px var(--sans);color:var(--ink);background:var(--surface-2);border-radius:8px;padding:0 6px;align-self:center;font-variant-numeric:tabular-nums}
+.pdv .paper{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 28px 24px;min-width:0}
+.pdv .blk{display:grid;grid-template-columns:minmax(0,132ch) minmax(200px,1fr);column-gap:28px;position:relative}
+.pdv .txt{min-width:0;overflow-wrap:anywhere}
+.pdv .txt table code{overflow-wrap:normal}
+.pdv .blk.flag>.txt,.pdv .blk.changed>.txt{box-shadow:-14px 0 0 -11px var(--sc)}
+.pdv .blk.changed.heavy>.txt{box-shadow:-14px 0 0 -11px var(--sc),-20px 0 0 -17px var(--sc)}
+.pdv .side{grid-column:2;font-size:13px;line-height:1.45;color:var(--ink-2);border-left:1px solid var(--line);padding:6px 0 6px 14px;min-width:0;overflow-wrap:anywhere}
+.pdv .margin-card{border-left:3px solid var(--sc);padding:3px 0 3px 10px;margin:0 0 10px}
+.pdv .margin-card>summary{cursor:pointer;color:var(--ink-2)}
+.pdv .margin-card .card-head{margin:0;color:var(--ink)}
+.pdv .margin-card .glyph{display:inline-block;min-width:1.4em;text-align:center;font-weight:700;border-radius:3px;background:var(--sc);color:var(--pdv-on-mark)}
+.pdv .margin-card .kind{font-weight:600;color:var(--ink)}
+.pdv .margin-card p{margin:4px 0 0}
+.pdv .margin-card .decided,.pdv .margin-card .loose,.pdv .departures .why{color:var(--muted);font-size:12.5px}
+.pdv .lab{display:block;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pdv .margin-card .decided .lab{display:inline;margin-right:4px}
+.pdv .departures{margin-top:6px;background:var(--surface-2);border-radius:4px;padding:6px 9px}
+.pdv .departures ul{margin:2px 0 0;padding-left:16px}
+.pdv .departures .why{display:block}
+.pdv .unplaced{margin:0 0 10px;max-width:132ch}
+.pdv .chg{font:600 12px var(--sans);color:var(--pdv-ins)}
+.pdv ins{color:var(--pdv-ins);background:var(--pdv-ins-bg);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.pdv del{color:var(--pdv-del);background:var(--pdv-del-bg);text-decoration:line-through;text-decoration-thickness:1.5px}
+.pdv ins::before,.pdv ins::after,.pdv del::before,.pdv del::after{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.pdv ins::before{content:" [inserted text: "}.pdv ins::after{content:" end of inserted text] "}
+.pdv del::before{content:" [struck text: "}.pdv del::after{content:" end of struck text] "}
+.pdv .legend ins::before,.pdv .legend ins::after,.pdv .legend del::before,.pdv .legend del::after{content:none}
+.pdv ins.block,.pdv del.block{display:block;border-radius:2px;margin:10px 0;padding:0 6px}
+.pdv ins.block{text-decoration:none;box-shadow:inset 3px 0 0 var(--pdv-ins)}
+.pdv ins.block *{color:inherit}
+.pdv del.block *{color:inherit;text-decoration:inherit}
+.pdv .list-diff{list-style:none;padding-left:0}
+.pdv .list-diff li{display:flex;gap:8px;margin:2px 0}
+.pdv .list-diff li.d1{padding-left:22px}.pdv .list-diff li.d2{padding-left:44px}.pdv .list-diff li.d3{padding-left:66px}
+.pdv .list-diff .mk{flex:none;min-width:1.2em;color:var(--muted)}
+.pdv .code-diff .line{display:block}
+.pdv .code-diff ins.line,.pdv .code-diff del.line{text-decoration:none}
+.pdv .code-diff del.line{text-decoration:line-through}
+.pdv .code-diff .mk{display:inline-block;width:1.4em;color:var(--muted);user-select:none}
+.pdv tr.row-edited td{background:color-mix(in srgb,var(--pdv-ins-bg) 45%,transparent)}
+.pdv tr.row-inserted td{background:var(--pdv-ins-bg)}
+.pdv tr.row-struck td{background:var(--pdv-del-bg)}
+.pdv .unchanged-disclosure{margin:6px 0;font-size:13px;color:var(--muted)}
+.pdv .unchanged-disclosure>summary{cursor:pointer;padding:6px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.pdv .unchanged-disclosure[open]>summary{margin-bottom:8px}
+.pdv .unchanged-disclosure .txt{font-size:15px;color:var(--ink)}
+.pdv :target{scroll-margin-top:12px}
+@media (max-width:1180px){.pdv .blk{grid-template-columns:minmax(0,1fr)}.pdv .side{grid-column:1;border-left:0;border-top:1px dashed var(--line);padding:8px 0 10px;margin:-2px 0 8px}}
+@media (max-width:900px){.pdv .desk{grid-template-columns:minmax(0,1fr)}.pdv .contents-panel{position:static;max-height:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px}.pdv .paper{padding:8px 16px 20px}.pdv .blk.flag>.txt,.pdv .blk.changed>.txt{box-shadow:-10px 0 0 -7px var(--sc)}}
+@media (prefers-reduced-motion:reduce){.pdv .chev{transition:none}}
+/* [/plandoc-css] */
+#p-source :is(.pdv-doc,.pdv .txt){font:15px/1.6 var(--sans);color:var(--ink);overflow-wrap:anywhere}
+#p-source :is(.pdv-doc,.pdv .txt) a{color:var(--link)}
+#p-source :is(.pdv-doc,.pdv .txt) :is(h1,h2,h3,h4,h5,h6){font-family:var(--sans);font-weight:700;letter-spacing:normal;text-transform:none;line-height:1.3;margin:1.4em 0 .5em;text-wrap:balance;color:var(--ink)}
+#p-source :is(.pdv-doc,.pdv .txt) h1{font-size:26px}
+#p-source :is(.pdv-doc,.pdv .txt) h2{font-size:21px;border-bottom:1px solid var(--line);padding-bottom:4px}
+#p-source :is(.pdv-doc,.pdv .txt) h3{font-size:17px}
+#p-source :is(.pdv-doc,.pdv .txt) :is(h4,h5,h6){font-size:15px}
+#p-source :is(.pdv-doc,.pdv .txt) .anchor{float:left;margin-left:-20px;width:20px;color:var(--muted);text-decoration:none;opacity:0}
+#p-source :is(.pdv-doc,.pdv .txt) :is(h1,h2,h3,h4,h5,h6):hover .anchor,#p-source .pdv .anchor:focus{opacity:1}
+#p-source :is(.pdv-doc,.pdv .txt) code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);border:0;border-radius:3px;padding:1px 4px;overflow-wrap:anywhere}
+#p-source :is(.pdv-doc,.pdv .txt) pre{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;font:13px/1.5 var(--mono);max-height:none}
+#p-source :is(.pdv-doc,.pdv .txt) pre code{background:none;padding:0;overflow-wrap:normal}
+#p-source :is(.pdv-doc,.pdv .txt) blockquote{margin:0 0 1em;padding:2px 14px;border-left:3px solid var(--line);color:var(--ink-2)}
+#p-source :is(.pdv-doc,.pdv .txt) .tbl{overflow-x:auto;margin:0 0 1em}
+#p-source :is(.pdv-doc,.pdv .txt) table{border-collapse:collapse;font-size:14px;width:auto}
+#p-source :is(.pdv-doc,.pdv .txt) :is(th,td){border:1px solid var(--line);padding:5px 9px;vertical-align:top;text-align:left}
+#p-source :is(.pdv-doc,.pdv .txt) th{background:var(--surface-2);font:600 14px/1.4 var(--sans);text-transform:none;letter-spacing:normal;color:var(--ink)}
+#p-source :is(.pdv-doc,.pdv .txt) hr{border:0;border-top:1px solid var(--line);margin:1.5em 0}
+#p-source :is(.pdv-doc,.pdv .txt) li.task{list-style:none}
+#p-source :is(.pdv-doc,.pdv .txt) li.task input{margin:0 6px 0 -18px}
+#p-source .pdv-doc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 28px 24px;margin:0}
+@media (max-width:900px){#p-source .pdv-doc{padding:8px 16px 20px}}
 
 /* chain (tracking boards): the units as a dependency graph in landing order */
 .chainsvg{display:block;max-width:none}
@@ -988,9 +1115,6 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
 .legend i.progk.stale{opacity:.55}
 /* the Context's legend (GUIDANCE.md §2): the encodings its cards draw */
 .context>.legend{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0;margin-top:0}
-/* the Context's Ideas Card (plan/RULES.md §2): an idea's kind as a Tag; an idea has no state, so the Tag holds no colour */
-.tag-kind{display:inline-block;font:700 11px/1 var(--display);letter-spacing:.06em;padding:3px 5px;border-radius:2px;border:1px solid var(--ink-2);color:var(--ink-2);background:var(--surface);white-space:nowrap;vertical-align:1px;text-transform:uppercase}
-.idea-card .nm{overflow-wrap:anywhere}
 /* an archived system holds no colour (GUIDANCE.md §1): neutral through --muted, solid, faded */
 .sys-archived{opacity:.6;filter:saturate(.35)}
 /* phone width: the facts one to a line, the sheet's padding and the Tabs tighter */
@@ -1592,11 +1716,23 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     <div class="legend" id="chain-key"></div>
   </section>
 
+  <!-- The Source Tab (plan/RULES.md §1, "The Source Tab"): what the board is made from, read-only. On an issue board first its plan, in up to
+       three forms (Plan, Annotated plan, Redline: the plandoc block, plan/scripts/sourceviews.js), then its data view (Data); on a tracking
+       board, or an issue board whose plan is not carried, its data view alone. -->
   <section class="view" role="tabpanel" id="p-source" aria-labelledby="t-source" hidden>
+    <div class="seg stabs" role="tablist" aria-label="Source" id="source-tabs" hidden></div>
+    <div class="source-forms" id="source-forms" hidden>
+      <p class="lede" id="source-forms-lede"></p>
+      <div id="source-forms-body"></div>
+      <div class="legend" id="source-forms-key"></div>
+    </div>
+    <div class="ssub" role="tabpanel" id="p-source-data" aria-labelledby="t-source">
     <h2>plan.json <small id="source-small">the committed file, embedded verbatim</small></h2>
     <p class="lede">Written at each event of the run; the few fields kept as data only are left out of this view.</p>
+    <p class="source-note" id="source-note" hidden></p>
     <pre class="src" id="source-view" tabindex="0"></pre>
     <div class="legend" id="source-key"></div>
+    </div>
   </section>
 </div>
 
@@ -1645,7 +1781,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "wip": {
     "step": "implementation",
     "since": "2026-11-07T07:05:00Z",
-    "updated": "2026-12-06T16:13:43Z",
+    "updated": "2026-12-21T22:10:35Z",
     "detail": "2 of 18 units landed; #4 in progress; #5 up next.",
     "steps": [
       "sizing",
@@ -1730,6 +1866,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-06",
       "column": "built",
       "label": "#4 started"
+    },
+    {
+      "date": "2026-12-21",
+      "column": "built",
+      "label": "#4's first unit, #64, started"
     }
   ],
   "rows": [
@@ -5021,8 +5162,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "live": {
           "step": "implementation",
           "since": "2026-12-07T00:33:53Z",
-          "updated": "2026-12-07T00:33:53Z",
-          "detail": "0 of 9 units landed; #64 in progress; #65 up next.",
+          "updated": "2026-12-21T22:10:35Z",
+          "detail": "1 of 9 units landed; #65 in progress; #66 up next.",
           "steps": [
             "sizing",
             "interview",
@@ -5712,7 +5853,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                   "step": "document",
                   "label": "Document · visit 1",
                   "family": "landing",
-                  "shade": 50,
+                  "shade": 0,
                   "from": "2026-12-13T08:11:06Z",
                   "to": "2026-12-13T08:11:06Z",
                   "ms": 0
@@ -5725,9 +5866,36 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                   "from": "2026-12-13T08:11:06Z",
                   "to": "2026-12-13T08:24:21Z",
                   "ms": 795000
+                },
+                {
+                  "step": "document",
+                  "label": "Document · visit 2",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-13T08:24:21Z",
+                  "to": "2026-12-13T09:22:52Z",
+                  "ms": 3511000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-13T09:22:52Z",
+                  "to": "2026-12-13T09:23:34Z",
+                  "ms": 42000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-13T09:23:34Z",
+                  "to": "2026-12-13T09:31:45Z",
+                  "ms": 491000
                 }
               ],
-              "activeMs": 489261000,
+              "activeMs": 493305000,
               "untimed": 1,
               "rows": 12,
               "asBuilt": {
@@ -5768,6 +5936,163 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                 }
               ],
               "sized": "2026-12-07T00:33:53Z",
+              "merged": "2026-12-13T09:31:45Z"
+            }
+          },
+          {
+            "issue": 65,
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 1",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-21T22:10:35Z",
+                  "to": "2026-12-21T22:32:58Z",
+                  "ms": 1343000
+                },
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 2",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-21T23:36:23Z",
+                  "to": "2026-12-21T23:40:50Z",
+                  "ms": 267000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-21T23:40:50Z",
+                  "to": "2026-12-21T23:40:50Z",
+                  "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-21T23:40:50Z",
+                  "to": "2026-12-22T00:31:49Z",
+                  "ms": 3059000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-22T00:31:49Z",
+                  "to": "2026-12-22T00:33:23Z",
+                  "ms": 94000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-22T00:33:23Z",
+                  "to": "2026-12-22T01:49:41Z",
+                  "ms": 4578000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-22T01:49:41Z",
+                  "to": "2026-12-22T01:49:41Z",
+                  "ms": 0
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-22T01:49:41Z",
+                  "to": "2026-12-22T01:54:25Z",
+                  "ms": 284000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-22T01:54:25Z",
+                  "to": "2026-12-22T02:15:04Z",
+                  "ms": 1239000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-22T02:15:04Z",
+                  "to": "2026-12-22T02:32:42Z",
+                  "ms": 1058000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-22T02:33:20Z",
+                  "to": "2026-12-22T02:51:22Z",
+                  "ms": 1082000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-22T02:54:29Z",
+                  "to": "2026-12-22T03:00:08Z",
+                  "ms": 339000
+                }
+              ],
+              "activeMs": 13343000,
+              "untimed": 1,
+              "rows": 7,
+              "asBuilt": {
+                "as-planned": 3,
+                "amended": 2,
+                "pending": 2
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-22T01:49:41Z",
+                  "findings": {
+                    "test": 4,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-22T02:15:04Z",
+                  "findings": {
+                    "test": 1,
+                    "code": 0
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-22T02:51:22Z",
+                  "findings": {
+                    "test": 6,
+                    "code": 0
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
+              "sized": "2026-12-21T22:10:35Z",
               "merged": null
             }
           }
@@ -5840,7 +6165,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #4; its run started on 2026-12-06 and is under way. Its plan, which splits the phase into nine units, landed through PR #63 as 84ed6ea on 2026-12-06; the nine units are filed as sub-issues of #4 next, and nothing of the phase is built yet."
+        "summary": "#4's first unit, #64, has started; #4 lands with its last unit."
       }
     },
     {
@@ -7306,9 +7631,14 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "repoBoard": "../../dashboards/index.html"
   },
   "issueBoards": {
-    "64": "4-phase-2-core-foundation/64-failure-foundations/dashboard.html"
+    "64": "4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
+    "65": "4-phase-2-core-foundation/65-test-fixtures-packaging/dashboard.html"
   }
 }
+</script>
+<!-- The plan's forms of the Source Tab, rendered from plan.md at every embed (plan/scripts/sourceviews.js). Do not edit here: re-embed. -->
+<script type="application/json" id="plandoc">
+{}
 </script>
 
 <script>
@@ -7423,6 +7753,10 @@ const STAMP_RE=/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?
 const utcIso=s=>{ const d=new Date(String(s).replace(" ","T")); return isNaN(d)?null:d.toISOString().replace(/\.000Z$/,"Z"); };
 const LOCAL_FMT={day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"};
 const when=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s); return u?`<time datetime="${u}" title="${u} (UTC)">${esc(new Date(u).toLocaleString(undefined,LOCAL_FMT))}</time>`:esc(s); };
+/* A text that quotes its times, as an event writes a correction under the notes (plan/RULES.md §2): rich(), each zoned ISO stamp
+   outside a code span drawn as when() draws it, so no stamp is left as plain text. */
+const STAMP_IN=/(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2}))/;
+const richTimes=s=>String(s==null?"":s).split("`").map((part,i)=>i%2?`<code>${esc(part)}</code>`:part.split(STAMP_IN).map((x,j)=>j%2?when(x):linkRefs(x)).join("")).join("");
 /* the local date of a stamp (a roadmap's "as of"), a date as written */
 const day=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s); return u?`<time datetime="${u}" title="${u} (UTC)">${esc(new Date(u).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}))}</time>`:esc(s); };
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
@@ -7512,10 +7846,10 @@ const remediationName=(r,p)=>{ const n=parseInt(p,10); return Number.isInteger(n
 const stepLabel=(s,c)=>!s?"":s==="remediation"?(c&&c.pass!=null?remediationName(c.route,c.pass):routeName(c&&c.route)):STEP_NAME[s]||String(s);
 /* the step a halt names (GUIDANCE.md §11, "A halt during a fix step names it by its route alone"):a fix step by its route alone, "Correction" or "Resolution", never its pass; every other step by its name (passnames.js haltName()) */
 const haltLabel=(s,c)=>s==="remediation"?routeName(c&&c.route):stepLabel(s,c);
-const REMEDIATION_NOTE="Correction or Resolution after a Quality Review; each step is recorded as it runs";
+const REMEDIATION_NOTE="Correction or Resolution after a Quality Review; each stage is recorded as it runs";
 const PROGRESS_NOTE="a progress note: a report of the work as it happens";
 /* a progress note by the work it reports, [the stem its file name begins with, the label]: stems, so the board carries no file's name (noteLabel()). A Quality Review's checks by the check, "documentation check", "code check", "test check" (GUIDANCE.md §11, "A Quality Review's checks by the check"; passnames.js NOTE_WORK, verify/cases-check-labels.js holds noteLabel() to it) */
-const NOTE_WORK=[["plann","planning"],["interview","interview"],["research","research"],["verif","verification"],["archit","architecture"],["plan-wr","plan writing"],["rookie-d","implementation"],["test-insp","test check"],["qa",PASS_NAME],["code-rev","code check"],["documentation-rev","documentation check"]];
+const NOTE_WORK=[["plann","planning"],["interview","interview"],["research","research"],["verif","verification"],["archit","architecture"],["plan-wr","plan writing"],["implementer","implementation"],["rookie-d","implementation"],["test-insp","test check"],["qa",PASS_NAME],["code-rev","code check"],["documentation-rev","documentation check"]];
 const EVENT_STEP={sized:"sizing","research-planning":"research","research-started":"research","research-returned":"research","research-verifying":"research","research-complete":"research",interview:"interview","architecture-signed-off":"architecture","sub-issues-filed":"sub-issues","boards-created":"boards","plan-accepted":"plan","branch-cut":"branch","implementation-stage":"implementation","qa-pass":"qa",document:"document",landing:"landing","state-boards":"state-boards",merge:"merge",landed:"landed"};
 function raisedWords(raised){ const s=String(raised==null?"":raised).trim(); if(!s) return ""; let m=/^implementation-stage(?:\s+(\S+))?$/i.exec(s);
   if(m) return `raised during ${STEP_NAME.implementation}${m[1]?`, stage ${/^S\d+$/i.test(m[1])?m[1].slice(1):m[1]}`:""}`;
@@ -7553,9 +7887,9 @@ function routesOf(R){ R=R||{}; const by={}, M=R.remediation&&typeof R.remediatio
   H.forEach(v=>{ const X=v&&v.remediation; if(X&&X.route&&Number.isInteger(X.pass)&&!by[X.pass]) by[X.pass]=X.route; }); if(M&&M.route&&Number.isInteger(M.pass)) by[M.pass]=M.route;
   const last=Object.keys(by).map(Number).sort((a,b)=>b-a)[0]; return {routeOf:n=>by[n]||null,route:(M&&M.route)||(last!=null?by[last]:null)}; }
 /* The qa passes a run shows (GUIDANCE.md §11, "Every qa pass is shown, the pass running included"; plan/scripts/lib.js qaShown(), the same rule): every pass wip.qa records and the one
-   running, which wip.qa records only once its verdict arrives: at qa, the pass the remediation's current sub-step names ("Quality Review 2",
+   running, which wip.qa records only once its verdict arrives: at qa, the pass the remediation's current stage names ("Quality Review 2",
    or "qa pass 2" on a board written before), else
-   the one after the last recorded; at remediation, the pass its current sub-step names. None after an approving pass or past qaMax. W is
+   the one after the last recorded; at remediation, the pass its current stage names. None after an approving pass or past qaMax. W is
    the board's wip or a unit's run mirror (unit.live). A pass reads by its name and number: "Quality Review 2". */
 function qaShown(W){ W=W||{}; const qa=(Array.isArray(W.qa)?W.qa:[]).filter(p=>p&&typeof p==="object").slice().sort((a,b)=>(a.pass||0)-(b.pass||0));
   if(qa.some(p=>p.verdict==="running")) return qa; const last=qa[qa.length-1]; if(last&&last.verdict==="approved") return qa;
@@ -7735,17 +8069,16 @@ let ownStep="", PLAN_LANDED=false, SHOW_BRANCH=false;
    it, ownRun()); the branch is wip.line.into, else the board's own. */
 let ONE_BRANCH=false;
 const oneBranchOf=R=>!!R&&!!R.line&&typeof R.line==="object"&&R.line.name==="one-branch";
+/* the branch a board shows: on the route line the one its units land into (a branch cut after the plan's own landed, after a break
+   found mid-run), else its own (lib.js shownBranch()) */
+const shownBranch=()=>(ONE_BRANCH&&lineIntoOf(WIP))||PLAN.branch;
 const lineIntoOf=R=>{ if(!oneBranchOf(R)) return ""; const v=typeof R.line.into==="string"&&R.line.into.trim()?R.line.into:PLAN.branch; return typeof v==="string"?v.trim():""; };
 /* the branch a landed issue board merged into when it is not the default branch (asBuilt.into): "Landed into <name>" in its strip's head */
 const asBuiltInto=P=>{ const v=P&&P.asBuilt&&P.asBuilt.into; return typeof v==="string"&&v.trim()?v.trim():""; };
-/* the Document step of a board on the route line that records no task of its own: the last unit's own Document step does that step's work, so
-   its tasks are on that unit's board, linked while it is the one unit not landed; past: a finished visit's words, for a visit begun after the
-   units' runs began (the Sub-issues visit ended), never the plan's own Document visit of a board moved onto the line */
-const lineFinalVisit=V=>{ const H=WIP.history&&Array.isArray(WIP.history["sub-issues"])?WIP.history["sub-issues"]:[], e=H.map(x=>x&&typeof x.ended==="string"?x.ended:"").filter(Boolean).sort().pop();
-  return !!e&&!!V&&typeof V.since==="string"&&V.since>=e; };
-const lineDocNote=(R,past)=>{ const open=ROWS.filter(r=>r&&r.unit&&!LANDED_STATES.includes(stateOf(r))), u=open.length===1&&Number.isInteger(open[0].unit.issue)?ilink(open[0].unit.issue):"", b=lineIntoOf(R), at=b?`the branch <code>${esc(b)}</code>`:"its branch";
-  return past?`<p>No task was recorded on this board: the last unit's own Document step did this step's work, its tasks on that unit's board.</p>`
-    :`<p>This step's tasks are on the last unit's board${u?`, ${u}`:""}: its own Document step brings the documents up to the build on ${at}, and its landing then merges the branch into the default branch.</p>`; };
+/* the Document step of a board on the route line that records no stage yet: the tracking issue's own landing, a run of its own after its last
+   unit, does that step's work and reports its stages on this board */
+const lineDocNote=R=>{ const b=lineIntoOf(R), at=b?`the branch <code>${esc(b)}</code>`:"its branch";
+  return `<p>No stage recorded yet: the tracking issue's own landing, after its last unit, brings the documents up to the build on ${at}, and then merges the branch into the default branch.</p>`; };
 /* [/route-line] */
 const TAG_NEXT=`<span class="tag-next">UP NEXT</span>`;
 /* The blocked-by mark is a Pill (policy/nomenclature/boards.md in .github, Pill: the blocked Pill), as docs/nomenclature/ui.md in
@@ -7820,7 +8153,7 @@ function researchFact(w){ const qs=questionsOf(w), R=w&&w.research;
    Beside the WIP strip, the current step broken down from the facts the board records (the events, the documents, the trail): the
    interview's questions, answered or waiting; the research StepBar (planning, research, verification) with each question's state and
    the count returned; the plan's writing or re-pass and its verdicts written; the implementation stages, done, current and to come;
-   each Quality Review apart, with its verdict and its findings; the Correction's or Resolution's sub-steps; and while the run waits on you, what
+   each Quality Review apart, with its verdict and its findings; the Correction's or Resolution's stages; and while the run waits on you, what
    it waits on, the panel held still. R is a run: an issue board's own wip (with its verdicts and deviations counted from its rows), or
    a tracking board's unit mirror (unit.live), which carries the same facts (plan/scripts/lib.js panelFacts()). keys collects the legend
    entries the panel drew. */
@@ -7849,7 +8182,7 @@ function unitProgress(R,o,what){ const units=ROWS.filter(r=>r.unit), done=r=>wha
 const ROUTE0={"on-the-spot":{label:`fixed on the spot, no additional ${REVIEW}`,next:`${STEP_NAME.document} (no additional ${REVIEW})`},"remediation":{label:`a Correction, then the next ${REVIEW}`,next:`${PASS_NAME}: the next ${REVIEW}`},"re-plan-then-remediation":{label:`a Resolution: a plan re-pass, then the fixes, then the next ${REVIEW}`,next:`${PASS_NAME}: the next ${REVIEW}`}};
 const ROUTE=new Proxy(ROUTE0,{get:(t,k)=>t[routeKey(k)]});
 const stepName=x=>x&&(x.name||x.what)||"";
-function nextStepOf(R,S){ const ln=Array.isArray(R.steps)?R.steps:[]; if(S==="document"&&oneBranchOf(R)) return `${STEP_NAME.landing}: the last unit's land, which merges ${lineIntoOf(R)?`the branch ${lineIntoOf(R)}`:"the branch"} into the default branch`; /* the route line's final landing is its last unit's (plan/RULES.md §3, "The units' own runs") */ if(S==="merge"&&ln.includes("sub-issues")&&ln.indexOf("sub-issues")>ln.indexOf("merge")) return `${STEP_NAME["sub-issues"]}: each unit filed`; /* a tracking plan lands, then files */ if(S==="sub-issues") return ln.includes("boards")&&ln.indexOf("boards")>ln.indexOf("sub-issues")?`${STEP_NAME.boards}: creating each unit's board`:`${STEP_NAME.implementation}: the first unit's run, its board laid when it starts`; if(S==="remediation"&&R.remediation&&ROUTE[R.remediation.route]) return ROUTE[R.remediation.route].next; if(S==="qa"&&Array.isArray(R.steps)&&R.steps.length&&!R.steps.includes("document")) return `${STEP_NAME.landing}, or a Correction or Resolution if the ${REVIEW} requests changes`; /* an older line */ if(S==="landing"&&Array.isArray(R.steps)&&R.steps.includes("state-boards")) return `${STEP_NAME["state-boards"]}: the pre-merge refresh on the branch`; /* the three landing steps (plan/RULES.md §4) */ if(S==="landing"&&!(Array.isArray(R.steps)&&R.steps.includes("merge"))) return STEP_NAME.landed; /* a steps line written before the landing's steps */ if(NEXT_STEP[S]) return NEXT_STEP[S]; const st=R.steps&&R.steps.length?R.steps:STEP_ORDER, i=st.indexOf(S); return i>=0&&i<st.length-1?stepLabel(st[i+1],{route:runCtx(R).route}):""; }
+function nextStepOf(R,S){ const ln=Array.isArray(R.steps)?R.steps:[]; if(S==="document"&&oneBranchOf(R)) return `${STEP_NAME.landing}: the tracking issue's own land, which merges ${lineIntoOf(R)?`the branch ${lineIntoOf(R)}`:"the branch"} into the default branch`; /* the route line's final landing is the tracking issue's own (plan/RULES.md §3, "The units' own runs") */ if(S==="merge"&&ln.includes("sub-issues")&&ln.indexOf("sub-issues")>ln.indexOf("merge")) return `${STEP_NAME["sub-issues"]}: each unit filed`; /* a tracking plan lands, then files */ if(S==="sub-issues") return ln.includes("boards")&&ln.indexOf("boards")>ln.indexOf("sub-issues")?`${STEP_NAME.boards}: creating each unit's board`:`${STEP_NAME.implementation}: the first unit's run, its board laid when it starts`; if(S==="remediation"&&R.remediation&&ROUTE[R.remediation.route]) return ROUTE[R.remediation.route].next; if(S==="qa"&&Array.isArray(R.steps)&&R.steps.length&&!R.steps.includes("document")) return `${STEP_NAME.landing}, or a Correction or Resolution if the ${REVIEW} requests changes`; /* an older line */ if(S==="landing"&&Array.isArray(R.steps)&&R.steps.includes("state-boards")) return `${STEP_NAME["state-boards"]}: the pre-merge refresh on the branch`; /* the three landing steps (plan/RULES.md §4) */ if(S==="landing"&&!(Array.isArray(R.steps)&&R.steps.includes("merge"))) return STEP_NAME.landed; /* a steps line written before the landing's steps */ if(NEXT_STEP[S]) return NEXT_STEP[S]; const st=R.steps&&R.steps.length?R.steps:STEP_ORDER, i=st.indexOf(S); return i>=0&&i<st.length-1?stepLabel(st[i+1],{route:runCtx(R).route}):""; }
 /* a step's title, as the step panel's heading shows it: its name (names:begin), a remediation visit by its route and the pass it answers */
 const stepTitle=(s,c)=>!s?"—":stepLabel(s,c);
 function spList(items){ return items.length?`<ol class="sp-list">${items.join("")}</ol>`:""; }
@@ -7932,7 +8265,7 @@ const PANEL={
     if(!running){ h+=qaBlock({pass:qa.length+1,verdict:"running"},keys); }
     return h; },
   remediation:(R,o,keys)=>{ const qa=Array.isArray(R.qa)?R.qa:[], M=R.remediation||{}, last=qa.length?qa[qa.length-1]:null, n=M.pass||(last&&last.pass)||null, route=routeKey(M.route||(last&&last.route)||null), nx=`${passName(n?n+1:"n+1")}${R.qaMax?`, of at most ${R.qaMax}`:""}`;
-    /* while no sub-step is recorded, the steps the route takes (the default, when no route is recorded either) */
+    /* while no stage is recorded, the stages the route takes (the default, when no route is recorded either) */
     const dflt=route==="on-the-spot"?[{what:`Minor fixes for ${passName(n||"n")}, made on the spot`,state:"current"},{what:`The Document step, with no additional ${REVIEW}`,state:"todo"}]
       :route==="re-plan-then-remediation"?[{what:`Plan re-pass for ${passName(n||"n")}'s findings`,state:"current"},{what:"Fixes",state:"todo"},{what:nx,state:"todo"}]
       :route==="remediation"?[{what:`Fixes for ${passName(n||"n")}'s findings`,state:"current"},{what:nx,state:"todo"}]
@@ -7941,7 +8274,7 @@ const PANEL={
     let h=`<p class="sp-sum">Answering ${esc(passName(n||"?"))}${last?` · ${(QA[last.verdict]||QA.running).label}`:""}</p>`;
     if(ROUTE[route]) h+=`<p>Route: ${esc(ROUTE[route].label)}.</p>`;
     if(last) h+=qaBlock(last,keys);
-    h+=subItems(steps,o,keys,"remediation","sub-step");
+    h+=subItems(steps,o,keys,"remediation","stage");
     if(!(Array.isArray(M.steps)&&M.steps.length)) h+=`<p>${esc(REMEDIATION_NOTE)}.</p>`;
     /* the Corrections and Resolutions before this one, each frozen when it ended (wip.history.remediation, plan/RULES.md §3, "Finished steps") */
     const prev=visitsOf(R,"remediation").filter(V=>V.remediation&&V.remediation.pass!==n);
@@ -7951,35 +8284,35 @@ const PANEL={
      bump and the reconciled documents committed on the branch; "state-boards", the pre-merge refresh of the state boards on the branch and
      its board commit; "merge", the pull request merged; "landed" follows the merge. A board whose steps line has "landing" alone (written
      before them) reads its landing as all three. */
-  /* the Document step (plan/RULES.md §3, §4), between qa and the land: its tasks (wip.document.tasks), done, current
+  /* the Document step (plan/RULES.md §3, §4), between qa and the land: its stages (wip.document.tasks), done, current
      (several may run in parallel) and to come, the state boards among them */
   document:(R,o,keys)=>{ const ts=R.document&&Array.isArray(R.document.tasks)?R.document.tasks.filter(x=>x&&typeof x==="object"):[];
     let h=`<p>The documents are brought up to the build on the branch: the documentation reviewed and reconciled, the Dokka check, the plan and its consequences reconciled, the README and the CHANGELOG, and the state boards as built, then the Document commit that carries them.</p>`;
     /* the last qa pass's test report, a build output: plain text, its copy linked on this machine (GUIDANCE.md §11, "The test report's neutral path") */
     const lq=(Array.isArray(R.qa)?R.qa:[]).filter(p=>p&&p.report).slice(-1)[0];
     if(lq) h+=`<p class="sp-when">The test report of ${esc(passName(lq.pass))}: <code>${esc(lq.report)}</code> (a build output, not committed)${liveCopyLink(lq.reportCopy,"its copy")}</p>`;
-    if(!ts.length) return h+(oneBranchOf(R)?lineDocNote(R):`<p>No task recorded yet.</p>`);
+    if(!ts.length) return h+(oneBranchOf(R)?lineDocNote(R):`<p>No stage recorded yet.</p>`);
     const done=ts.filter(x=>x.state==="done").length, cur=ts.filter(x=>x.state==="current").length;
-    h+=`<p class="sp-sum">${done} of ${ts.length} task${ts.length===1?"":"s"} done${cur>1?` · ${cur} in parallel`:""}</p>`;
-    return h+subItems(ts,o,keys,"document","task"); },
+    h+=`<p class="sp-sum">${done} of ${ts.length} stage${ts.length===1?"":"s"} done${cur>1?` · ${cur} in parallel`:""}</p>`;
+    return h+subItems(ts,o,keys,"document","stage"); },
   landing:R=>{ const qa=Array.isArray(R.qa)?R.qa:[], last=qa.length?qa[qa.length-1]:null, acc=!!(R.event&&R.event.name==="landing"), pr=acc&&/PR #(\d+)/.exec(String(R.event.note||"")), split=(R.steps||[]).includes("merge"), doc=(R.steps||[]).includes("document");
     if(doc) return `<p>The documents and the state boards are on the branch; ${acc?`the land is accepted${pr?` (${prlink(pr[1])})`:""}: the branch carries the code, the version bump, the reconciled documents and the state boards`:"the land follows"}; the merge is next.</p>`;
     return `<p>${last?`${esc(passName(last.pass))} approved`:`The ${REVIEW} approved`}; ${split?(acc?`the land is accepted${pr?` (${prlink(pr[1])})`:""}: the branch brought up to date, the code, the version bump and the reconciled documents committed on it`:"the land follows: the branch brought up to date, the code, the version bump and the reconciled documents committed on it"):(acc?`the land is accepted and being merged${pr?` in ${prlink(pr[1])}`:""}, its state boards refreshed on the branch before the merge`:"the land follows: its state boards refreshed on the branch, then the merge")}.</p>`; },
   "state-boards":R=>`<p>The pre-merge refresh: the state boards brought up on the branch as built, stamped at its head, and committed there in one board commit; the merge follows.</p>`,
   merge:R=>{ const pr=R.event&&R.event.name==="merge"&&/PR #(\d+)/.exec(String(R.event.note||"")); return `<p>The pull request${pr?` ${prlink(pr[1])}`:""} is being merged; landed follows the merge.</p>`; },
   /* on the route line (oneBranchOf(); plan/RULES.md §3, "The units' own runs"): no plan lands first; the plan's documents are on the branch,
-     each unit but the last lands into it, and the last unit's landing merges it into the default branch. The plan's Document tasks, recorded
+     each unit lands into it, and the tracking issue's own landing, after the last of them, merges it into the default branch. The plan's Document stages, recorded
      at this step on that line (wip.document), are listed, their Legend entries in the Panel's set (o.keys) */
   "sub-issues":(R,o)=>{ if(!oneBranchOf(R)) return `<p>The plan has landed: each unit of its architecture is filed as a sub-issue of this one. A unit's board appears when its run starts.</p>`+unitProgress(R,o,"filed");
     const b=lineIntoOf(R), at=b?`the branch <code>${esc(b)}</code>`:"its branch", ts=R.document&&Array.isArray(R.document.tasks)?R.document.tasks.filter(x=>x&&typeof x==="object"):[];
-    return `<p>The plan's documents are on ${at}: each unit of its architecture is filed as a sub-issue of this one; each unit but the last lands into that branch, and the last unit's landing merges the branch into the default branch. A unit's board appears when its run starts.</p>`
-      +(ts.length?`<p class="sp-sum">The plan's Document tasks: ${ts.filter(x=>x.state==="done").length} of ${ts.length} done</p>`+subItems(ts,o,o.keys||new Set(),"document","task"):"")+unitProgress(R,o,"filed"); },
+    return `<p>The plan's documents are on ${at}: each unit of its architecture is filed as a sub-issue of this one; each unit lands into that branch, and the tracking issue's own landing, after the last of them, merges the branch into the default branch. A unit's board appears when its run starts.</p>`
+      +(ts.length?`<p class="sp-sum">The plan's Document stages: ${ts.filter(x=>x.state==="done").length} of ${ts.length} done</p>`+subItems(ts,o,o.keys||new Set(),"document","stage"):"")+unitProgress(R,o,"filed"); },
   boards:(R,o)=>`<p>Each unit's board was created ahead of its run, from this issue's documents: its Gap and Considered columns, not started.</p>`+unitProgress(R,o,"boards"),
   _:R=>R.detail?"":`<p>Nothing recorded for this step.</p>`};
 /* ---------- The stage list and the Disclosures (plan/RULES.md §3, "The stage list", "Disclosures") ----------
    The WIP Panel lists each stage of the run at the implementation step: its number, name and status, and its brief, the plan's stage table's
    wording copied verbatim at branch-cut (a plan with no table gives no brief); a tracking board's unit Card lists the number, the name and the
-   status alone. A click on a stage opens it in the step Panel. The step Panel's stages, a remediation's sub-steps, the Document step's tasks and
+   status alone. A click on a stage opens it in the step Panel. The step Panel's stages, a remediation's stages, the Document step's stages and
    a finished Implementation view are Disclosures: number, name, status; the active ones open, the others closed, a reader's choice kept
    across the live redraw (DISC_OPEN, by key). A finished stage's status Pill: kind "work" neutral, "done"; kind "check" the result its closing
    event reported, green or red; no result recorded reads as a work stage does. */
@@ -7993,17 +8326,21 @@ const stgCls=x=>x.state==="done"?"done":x.state==="current"?"cur":"todo";
 function stgPill(x,keys,noun){ const c=stgState(x), late=x.state==="done"&&x.late===true, lbl=late?`${STG_PILL[c].label} · time not recorded`:null;
   if(keys) keys.add(late?`<span>${pill(STG_PILL[c],"",lbl)} a ${noun} recorded late, with no time</span>`:`<span>${pill(STG_PILL[c])} ${STG_WORD[c](noun)}</span>`); return late?pill(STG_PILL[c],"",lbl):pill(STG_PILL[c]); }
 const stgList=R=>Array.isArray(R&&R.stages)?R.stages.filter(x=>x&&typeof x==="object"):[];
+/* a stage's name as the WIP Panel's stage list draws it after its number (plan/RULES.md §3, "The stage list"): the name the run sent with it,
+   else its id tidied: hyphens and underscores read as spaces, the first letter a capital */
+const tidyId=id=>{ const s=String(id==null?"":id).replace(/[-_]+/g," ").replace(/\s+/g," ").trim(); return s?s.charAt(0).toUpperCase()+s.slice(1):""; };
+const stgName=x=>String(x&&x.name||"").trim()?String(x.name).trim():tidyId(x&&x.id);
 const KEY_DISC=`<span><span class="mono" aria-hidden="true">▸</span> click a row to open or close its detail</span>`;
 const KEY_STG_OPEN=`<span><span class="mono" aria-hidden="true">▸</span> click a stage to open it in the step Panel</span>`;
 const KEY_STG_RUN=`<span><i class="gl"></i>a stage in a FullPulse: at work now</span>`;
 const KEY_STG_HELD=`<span><i class="hold"></i>a stage, the Ring alone: paused while the run waits on you</span>`;
-const KEY_STEP={done:`<span><i class="sdot"></i>a step done</span>`,cur:`<span><i class="sdot cur"></i>a step at work now: the one a progress note names, else the first not done, and every step it lies under</span>`,held:`<span><i class="sdot held"></i>a step at work, the Ring alone: paused while the run waits on you</span>`,todo:`<span><i class="sdot todo"></i>dashed: a step to come</span>`,unk:`<span><i class="sdot unk"></i>a step of a stage not started, unmarked</span>`};
+const KEY_STEP={done:`<span><i class="sdot"></i>a substage done</span>`,cur:`<span><i class="sdot cur"></i>a substage at work now: the one a progress note names, else the first not done, and every substage it lies under</span>`,held:`<span><i class="sdot held"></i>a substage at work, the Ring alone: paused while the run waits on you</span>`,behind:`<span><i class="sdot behind"></i>a substage before the one at work, not recorded done yet</span>`,todo:`<span><i class="sdot todo"></i>dashed: a substage to come</span>`,unk:`<span><i class="sdot unk"></i>a substage of a stage not started, unmarked</span>`};
 /* the stages at a glance, in the WIP Panel. o: run, the key of the run ("own" or a unit's issue); compact, on a tracking board's unit Card */
 function stageStrip(R,step,keys,held,o){ const sg=stgList(R); if(step!=="implementation"||!sg.length) return "";
   const cur=sg.find(x=>x.state==="current"), done=sg.filter(x=>x.state==="done").length;
   if(cur) keys.add(held?KEY_STG_HELD:KEY_STG_RUN); keys.add(KEY_STG_OPEN);
-  return `<div class="stg-strip" role="group" aria-label="The plan's stages at a glance"><div class="wip-sub">Stages · ${done} of ${sg.length} done${cur?` · ${esc(cur.id)} ${held?"paused":"in progress"}`:""}</div><ol class="stg-rows">${sg.map(x=>{ const c=stgCls(x), nm=codeOnly(x.name||""), plain=String(x.name||"").replace(/`/g,"");
-    return `<li class="stg-row ${c}${x.state==="current"?(held?" held":" fullpulse"):""}" data-run="${esc(o.run)}" data-stage="${esc(x.id)}"><b class="id">${esc(x.id)}</b><button type="button" class="stg-open" aria-label="${esc(x.id)} ${esc(plain)}: open it in the step Panel">${nm}</button>${stgPill(x,keys,"stage")}${!o.compact&&x.brief?`<span class="br">${rich(x.brief)}</span>`:""}</li>`; }).join("")}</ol></div>`; }
+  return `<div class="stg-strip" role="group" aria-label="The plan's stages at a glance"><div class="wip-sub">Stages · ${done} of ${sg.length} done${cur?` · ${esc(stgName(cur).replace(/`/g,""))} ${held?"paused":"in progress"}`:""}</div><ol class="stg-rows">${sg.map((x,i)=>{ const c=stgCls(x), raw=stgName(x), nm=codeOnly(raw), plain=raw.replace(/`/g,"");
+    return `<li class="stg-row ${c}${x.state==="current"?(held?" held":" fullpulse"):""}" data-run="${esc(o.run)}" data-stage="${esc(x.id)}"><b class="id">${i+1}</b><button type="button" class="stg-open" aria-label="${i+1} ${esc(plain)}: open it in the step Panel">${nm}</button>${stgPill(x,keys,"stage")}${!o.compact&&x.brief?`<span class="br">${rich(x.brief)}</span>`:""}</li>`; }).join("")}</ol></div>`; }
 /* the item state a reader chose, by key; the active ones open by default */
 const DISC_OPEN=new Map();
 document.addEventListener("click",e=>{ const s=e.target.closest&&e.target.closest("summary.stg-s"); if(s&&s.parentElement.dataset.key) DISC_OPEN.set(s.parentElement.dataset.key,!s.parentElement.open); },true);
@@ -8013,47 +8350,50 @@ const discList=items=>items.length?`<ol class="sp-list stg-list">${items.join(""
 const stgChip=(l,v)=>`<span><span class="l">${l}</span>${v}</span>`;
 const stampChips=x=>[okStamp(x.started)?stgChip("started",`<span class="nw">${when(x.started)}</span>`):"",x.state==="done"&&x.late===true?stgChip("finished",`<span class="nw">not recorded</span>`):okStamp(x.finished)&&x.state==="done"?stgChip("finished",`<span class="nw">${when(x.finished)}</span>`):""].filter(Boolean);
 const reportHtml=x=>x.state==="done"&&typeof x.report==="string"&&x.report.trim()?`<div class="stg-h">At its end</div><p>${rich(x.report)}</p>`:"";
-/* ---------- A stage's steps, nested (plan/RULES.md §3, "The record of a step", "The stage list", "Disclosures") [steps-block] ----------
-   Each step by its number (the stage's place in wip.stages, then the step's place among the steps beside it at each depth, joined by "-": 2-3-19) and its
-   name, never its id. Done: a stored record (a step-complete), or any step of a done stage. In the current stage the steps the live progress notes name
-   ("step") and every step they lie under are at work; with no note naming one, the first step not done, at its innermost depth, and every step it lies
-   under; the rest to come. A stage still to come lists its steps unmarked (plan/RULES.md §3, dated 61), but for a step already recorded done (a step-complete may come before
-   the run reports the stage before it closed), drawn done. A step with steps of its own is a
-   Disclosure: its number, name, mark and a count Label of the steps directly under it ("19 steps"; "11 of 19 done" once one is done or at work; "· at
-   2-3-12", the innermost step at work, while the step at work is under it), open only while the step at work is under it, the reader's choice kept
+/* ---------- A stage's substages, nested (plan/RULES.md §3, "The record of a substage", "The stage list", "Disclosures") [steps-block] ----------
+   Each substage by its number (the stage's place in wip.stages, then the substage's place among the substages beside it at each depth, joined by "-": 2-3-19) and its
+   name, never its id. Done: a stored record (a step-complete), or any substage of a done stage. In the current stage the substages the live progress notes name
+   ("step") and every substage they lie under are at work; with no note naming one, the first substage not done, at its innermost depth, and every substage it lies
+   under; the rest to come. A stage still to come lists its substages unmarked (plan/RULES.md §3, dated 61), but for a substage already recorded done (a step-complete may come before
+   the run reports the stage before it closed), drawn done. A substage with substages of its own is a
+   Disclosure: its number, name, mark and a count Label of the substages directly under it ("19 substages"; "11 of 19 done" once one is done or at work; "· at
+   2-3-12", the innermost substage at work, while the substage at work is under it), open only while the substage at work is under it, the reader's choice kept
    (DISC_OPEN, by its key); a leaf a plain row. */
 const stepKids=s=>Array.isArray(s&&s.steps)?s.steps.filter(y=>y&&typeof y==="object"&&!Array.isArray(y)&&typeof y.id==="string"):[];
 const stepKey=id=>String(id==null?"":id).replace(/`/g,"").trim().toLowerCase();
-const STEP_SR={done:"done",cur:"at work",todo:"to come",unk:"not started"};
-/* the marks of a stage's steps, a Map of each step to done, cur, todo or unk: mode "cur" (the current stage, said the ids the live notes name), "done", "todo" (not started: unmarked, a recorded step done) */
+const STEP_SR={done:"done",cur:"at work",behind:"before the substage at work, not recorded done yet",todo:"to come",unk:"not started"};
+/* the marks of a stage's substages, a Map of each substage to done, cur, behind, todo or unk: mode "cur" (the current stage, said the ids the live notes name), "done", "todo" (not started: unmarked, a recorded substage done).
+   In the current stage a substage not done that lies before a substage at work, in the stage's order, is behind it, never to come: a note may name a later substage before the step-complete of an earlier one is applied */
 function stepMarks(x,said,mode){ const M=new Map(), walk=(L,f,up)=>L.forEach(s=>{ f(s,up); walk(stepKids(s),f,[...up,s]); }), top=stepKids(x), dn=s=>s.state==="done";
   if(mode!=="cur"){ walk(top,s=>M.set(s,mode==="done"||dn(s)?"done":"unk"),[]); return M; }
   walk(top,s=>M.set(s,dn(s)?"done":"todo"),[]);
   const want=new Set((said||[]).map(stepKey)), hits=[]; walk(top,(s,up)=>{ if(!dn(s)&&want.has(stepKey(s.id))) hits.push([...up,s]); },[]);
   if(!hits.length){ const first=(L,up)=>{ for(const s of L){ if(dn(s)) continue; const k=stepKids(s); if(!k.length) return [...up,s]; return first(k,[...up,s])||[...up,s]; } return null; }, f=first(top,[]); if(f) hits.push(f); }
   hits.forEach(p=>p.forEach(y=>{ if(M.get(y)!=="done") M.set(y,"cur"); }));
+  const order=[]; walk(top,s=>order.push(s),[]); const last=Math.max(-1,...hits.map(p=>order.indexOf(p[p.length-1])));
+  order.forEach((s,i)=>{ if(i<last&&M.get(s)==="todo") M.set(s,"behind"); });
   return M; }
-/* the number of the innermost step at work under s, or null */
+/* the number of the innermost substage at work under s, or null */
 function stepInner(s,M,num){ let c=s,n=num; for(;;){ const K=stepKids(c), i=K.findIndex(k=>M.get(k)==="cur"); if(i<0) return c===s?null:n; c=K[i]; n=`${n}-${i+1}`; } }
 function stepsList(L,ctx,pre){ return `<ol class="stg-steps">${L.map((s,i)=>stepLi(s,ctx,`${pre}-${i+1}`)).join("")}</ol>`; }
 function stepLi(s,ctx,num){ const m=ctx.M.get(s)||"unk", K=stepKids(s), aria=m==="cur"?' aria-current="step"':"", sr=`<span class="stp-st">, ${STEP_SR[m]}</span>`;
   ctx.used.add(m); const head=`<i class="sdot" aria-hidden="true"></i><b class="id">${esc(num)}</b><span class="q">${codeOnly(s.name||s.id)}</span>`;
   if(!K.length) return `<li class="${m}"${aria}><div class="stp">${head}${sr}</div></li>`;
   ctx.disc=true; const d=K.filter(k=>ctx.M.get(k)==="done").length, wk=K.some(k=>ctx.M.get(k)==="cur"), at=m==="cur"?stepInner(s,ctx.M,num):null;
-  const ct=`<span class="count-label${!d&&wk?" zero":""}">${!d&&!wk?`<b>${K.length}</b> step${K.length===1?"":"s"}`:`<b>${d}</b> of ${K.length} done`}${at?` · at ${esc(at)}`:""}</span>`;
+  const ct=`<span class="count-label${!d&&wk?" zero":""}">${!d&&!wk?`<b>${K.length}</b> substage${K.length===1?"":"s"}`:`<b>${d}</b> of ${K.length} done`}${at?` · at ${esc(at)}`:""}</span>`;
   const key=`${ctx.key}:step:${ctx.stage}/${s.id}`, open=DISC_OPEN.has(key)?DISC_OPEN.get(key):m==="cur";
   return `<li class="${m}"${aria}><details class="stg-d stp-d" data-key="${esc(key)}"${open?" open":""}><summary class="stg-s stp">${head}${ct}${sr}<span class="chev" aria-hidden="true">▸</span></summary>${stepsList(K,ctx,num)}</details></li>`; }
-/* a stage's steps in the step Panel: the current stage's under "Inside the stage", a done one's and one not started under "Its steps"; no, the stage's number */
+/* a stage's substages in the step Panel: the current stage's under "Inside the stage", a done one's and one not started under "Its substages"; no, the stage's number */
 function stageStepsHtml(x,o,keys,no,mode){ const st=stepKids(x); if(!st.length) return "";
   const said=mode==="cur"?Object.values(PROG[o.issue]||{}).map(p=>p&&p.step).filter(v=>typeof v==="string"):[], M=stepMarks(x,said,mode), ctx={M,key:discKey(o,"stage",x.id||x.name),stage:x.id||x.name,used:new Set(),disc:false};
-  const h=`<div class="stg-h">${mode==="cur"?"Inside the stage":"Its steps"}</div>${stepsList(st,ctx,String(no))}`;
-  ["done","cur","todo","unk"].forEach(m=>{ if(ctx.used.has(m)) keys.add(m==="cur"&&o.held?KEY_STEP.held:KEY_STEP[m]); });
+  const h=`<div class="stg-h">${mode==="cur"?"Inside the stage":"Its substages"}</div>${stepsList(st,ctx,String(no))}`;
+  ["done","cur","behind","todo","unk"].forEach(m=>{ if(ctx.used.has(m)) keys.add(m==="cur"&&o.held?KEY_STEP.held:KEY_STEP[m]); });
   if(ctx.disc) keys.add(KEY_DISC);
   return h; }
 /* [/steps-block] */
 /* a stage's detail, opened in the step Panel: at its end its report; while it runs where it stands; the Rows it touches, as they stand on this board; when it started and finished; its section of the plan */
 function stageBody(R,x,o,keys){ const local=o.own||o.issue===PLAN.issue, rows=Array.isArray(x.rows)?x.rows:[]; let h=reportHtml(x);
-  /* its steps: the current stage's at work, a done one's all done, one still to come unmarked; a finished view lists only a done stage's */
+  /* its substages: the current stage's at work, a done one's all done, one still to come unmarked; a finished view lists only a done stage's */
   { const mode=x.state==="done"?"done":o.past?null:x.state==="current"?"cur":"todo"; if(mode) h+=stageStepsHtml(x,o,keys,o.no||1,mode); }
   if(rows.length){ const rs=rows.map(id=>{ const r=local?ROWS.find(y=>y.id===id):null; return {id,r,s:r?stateOf(r):null,sum:r&&r.asBuilt&&r.asBuilt.summary}; }), states=[...new Set(rs.map(y=>y.s).filter(Boolean))], one=states.length===1?states[0]:null;
     states.forEach(s=>keys.add(`<span>${badge(s)} ${esc(STATES[s].desc)}</span>`));
@@ -8061,17 +8401,22 @@ function stageBody(R,x,o,keys){ const local=o.own||o.issue===PLAN.issue, rows=Ar
   const fx=stampChips(x); if(typeof x.ref==="string"&&x.ref.trim()) fx.push(stgChip("in the plan",refAt(x.ref,"plan.md · "+x.id,o.base)));
   if(fx.length) h+=`<div class="wip-facts">${fx.join("")}</div>`;
   return h; }
-/* a sub-step's or a task's detail: its report and its times, where they were recorded */
-function itemBody(x){ const fx=stampChips(x); return reportHtml(x)+(fx.length?`<div class="wip-facts">${fx.join("")}</div>`:""); }
+/* a remediation's or a Document step's stage's detail: its report and its times, where they were recorded */
+/* a stage reopened (plan/RULES.md §3, "Going back"): the reason its round was opened for (reopenHtml(), in the [plan-stages] block), and each
+   earlier round with its times and report */
+const roundsHtml=x=>(Array.isArray(x.rounds)?x.rounds.filter(r=>r&&typeof r==="object"):[]).map((r,j)=>{ const fx=[okStamp(r.started)?stgChip("started",`<span class="nw">${when(r.started)}</span>`):"",okStamp(r.finished)?stgChip("ended",`<span class="nw">${when(r.finished)}</span>`):""].filter(Boolean);
+  return `<div class="stg-h">Round ${j+1}</div>${typeof r.reopened==="string"&&r.reopened.trim()?`<p>Reopened: ${rich(r.reopened)}</p>`:""}${typeof r.report==="string"&&r.report.trim()?`<p>${rich(r.report)}</p>`:""}${fx.length?`<div class="wip-facts">${fx.join("")}</div>`:""}`; }).join("");
+const itemRound=x=>Array.isArray(x.rounds)&&x.rounds.length&&x.state!=="todo"?`, round ${x.rounds.length+1}`:"";
+function itemBody(x){ const fx=stampChips(x); return reopenHtml(x)+reportHtml(x)+(fx.length?`<div class="wip-facts">${fx.join("")}</div>`:"")+roundsHtml(x); }
 const discKey=(o,what,id)=>`${o.past?`past:${o.key||"own"}:${o.visit==null?"r":o.visit}`:`live:${o.issue}`}:${what}:${id}`;
 /* the stages of a run, as Disclosures: the live step Panel (o.past unset: the current stage open) and a finished Implementation view (o.past: every one closed) */
 function stageItems(R,sg,o,keys){ if(sg.length) keys.add(KEY_DISC);
   return discList(sg.map((x,i)=>{ const n=Array.isArray(x.rows)?x.rows.length:0, kx=o.past&&x.state!=="done"; if(kx) keys.add(KEY_PAST_TODO);
     return discItem({key:discKey(o,"stage",x.id||x.name),cls:o.past?(x.state==="done"?"done":"todo"):stgCls(x),id:x.id,stage:x.id,name:rich(x.name||""),meta:n?`${n} Row${n===1?"":"s"}`:"",pill:kx?pill(STG_PILL.todo,"",pastPill(x.state)):stgPill(x,keys,"stage"),cur:!o.past&&x.state==="current",body:stageBody(R,x,{...o,no:i+1},keys)}); })); }
-/* a remediation's sub-steps or the Document step's tasks, as Disclosures */
+/* a remediation's stages or the Document step's stages, as Disclosures */
 function subItems(list,o,keys,what,noun){ if(list.length) keys.add(KEY_DISC);
   return discList(list.map((x,i)=>{ const kx=o.past&&x.state!=="done"; if(kx) keys.add(KEY_PAST_TODO);
-    return discItem({key:discKey(o,what,x.id||stepName(x)||i),cls:o.past?(x.state==="done"?"done":"todo"):stgCls(x),name:rich(stepName(x)||x.id||""),pill:kx?pill(STG_PILL.todo,"",pastPill(x.state)):stgPill(x,keys,noun),cur:!o.past&&x.state==="current",body:itemBody(x)}); })); }
+    return discItem({key:discKey(o,what,x.id||stepName(x)||i),cls:o.past?(x.state==="done"?"done":"todo"):stgCls(x),name:rich((stepName(x)||x.id||"")+itemRound(x)),pill:kx?pill(STG_PILL.todo,"",pastPill(x.state)):stgPill(x,keys,noun),cur:!o.past&&x.state==="current",body:itemBody(x)}); })); }
 const pastPill=st=>st==="current"?"in progress when the step ended":"not started";
 /* [plan-stages] ---------- The plan stages and the architecture stages (plan/RULES.md §3, "The plan stages", "Where it shows", "A multi-system run's architecture step") ----------
    At the plan step of a pass with stages (a sub-issue's re-pass from its parent, a writing pass), a halt or an escalation there included, the WIP
@@ -8085,6 +8430,9 @@ const pastPill=st=>st==="current"?"in progress when the step ended":"not started
    A tracking board's architecture stages (wip.architecture: write, check/accept, report, write consequences) are drawn the same way at its
    architecture step, with their own briefs: in the WIP strip, or in the tracking issue's own phase Card once it has units, and in its own step
    Panel; the kind "arch" below (SKIND). lib.js ARCH_STAGE_BRIEFS and archStagesFromTrail() are the same table and rule. */
+/* a stage reopened (plan/RULES.md §3, "Going back"): the reason a reopen gave for its latest round, first in its body; the plan and architecture
+   stages, the Document stages and a remediation's stages alike (itemBody()) */
+const reopenHtml=x=>typeof x.reopened==="string"&&x.reopened.trim()?`<div class="stg-h">Reopened</div><p>${rich(x.reopened)}</p>`:"";
 const PSTAGE_NAME={"re-pass":"re-pass",write:"write",check:"check/accept",consequences:"write consequences",report:"report"};
 const PSTAGE_BRIEF={"re-pass":"The parent's design re-validated against the code as it is now",write:"The plan drafted in full",
   check:"The plan checked, then accepted or sent back",consequences:"What the change does to its surroundings, written down",
@@ -8101,7 +8449,7 @@ const pstgWord=(s,K)=>({done:`${K.a} finished`,accepted:`green: a check/accept r
 const keyPstgLate=K=>`<span>${pill(STG_PILL.done,"","done · time not recorded")} ${K.a} recorded late, with no time</span>`;
 const keyPstgSkip=K=>`<span>${pill(STG_PILL.todo,"","not recorded")} dashed: ${K.a} passed over, its report not recorded</span>`;
 const pstagesOf=P=>P&&Array.isArray(P.stages)?P.stages.filter(x=>x&&typeof x==="object"&&PSTAGE_NAME[x.id]):[];
-const pstageName=x=>`${PSTAGE_NAME[x.id]||x.id}${Array.isArray(x.rounds)&&x.rounds.length&&x.state!=="todo"?`, round ${x.rounds.length+1}`:""}`;
+const pstageName=x=>`${PSTAGE_NAME[x.id]||tidyId(x.id)}${Array.isArray(x.rounds)&&x.rounds.length&&x.state!=="todo"?`, round ${x.rounds.length+1}`:""}`;
 /* a stage's status: its latest round's state, a done check by its result */
 const pstageState=x=>x.state==="done"?(x.id==="check"&&PSTG_PILL[x.result]?x.result:"done"):x.state==="current"?"current":"todo";
 /* a stage to come that a later stage ran past: passed over, "not recorded" */
@@ -8123,11 +8471,11 @@ function pstageStrip(R,step,keys,held,o,kind){ const K=skind(kind), sg=pstagesOf
     return `<li class="stg-row ${c}${x.state==="current"?(held?" held":" fullpulse"):""}" data-run="${esc(o.run)}" data-stage="${K.pre}${esc(x.id)}"><b class="id">${i+1}</b><button type="button" class="stg-open" aria-label="${i+1} ${esc(nm)}: open it in the step Panel">${esc(nm)}</button><span class="pst">${pstagePill(sg,i,keys,K)}${er?`<span class="ern">${esc(er)}</span>`:""}</span>${!o.compact&&K.brief[x.id]?`<span class="br">${esc(K.brief[x.id])}</span>`:""}</li>`; }).join("")}</ol></div>`; }
 /* a stage's detail, opened in the step Panel: its report, when it started and ended, and each earlier round */
 function pstageBody(x,keys,K){ K=K||SKIND.plan; const nr=`<span class="nw">not recorded</span>`, t=v=>okStamp(v)?`<span class="nw">${when(v)}</span>`:nr;
-  let h=x.state==="done"&&typeof x.report==="string"&&x.report.trim()?`<div class="stg-h">At its end</div><p>${rich(x.report)}</p>`:"";
+  let h=reopenHtml(x)+(x.state==="done"&&typeof x.report==="string"&&x.report.trim()?`<div class="stg-h">At its end</div><p>${rich(x.report)}</p>`:"");
   const fx=[x.state!=="todo"?stgChip("started",x.late?nr:t(x.started)):"",x.state==="done"?stgChip("ended",x.late?nr:t(x.finished)):""].filter(Boolean);
   if(fx.length) h+=`<div class="wip-facts">${fx.join("")}</div>`;
   (Array.isArray(x.rounds)?x.rounds.filter(r=>r&&typeof r==="object"):[]).forEach((r,j)=>{ const res=x.id==="check"&&PSTG_PILL[r.result]; if(res) keys.add(`<span>${pill(res)} ${pstgWord(r.result,K)}</span>`);
-    h+=`<div class="stg-h">Round ${j+1}${res?` ${pill(res)}`:""}</div>${typeof r.report==="string"&&r.report.trim()?`<p>${rich(r.report)}</p>`:""}<div class="wip-facts">${stgChip("started",r.late?nr:t(r.started))}${stgChip("ended",r.late?nr:t(r.finished))}</div>`; });
+    h+=`<div class="stg-h">Round ${j+1}${res?` ${pill(res)}`:""}</div>${typeof r.reopened==="string"&&r.reopened.trim()?`<p>Reopened: ${rich(r.reopened)}</p>`:""}${typeof r.report==="string"&&r.report.trim()?`<p>${rich(r.report)}</p>`:""}<div class="wip-facts">${stgChip("started",r.late?nr:t(r.started))}${stgChip("ended",r.late?nr:t(r.finished))}</div>`; });
   return h; }
 /* the stages in the step Panel, as Disclosures: the live Panel (the current one open) and a finished visit (o.past: none open, a stage not done dashed) */
 function pstageItems(P,o,keys,kind){ const K=skind(kind), sg=pstagesOf(P); if(!sg.length) return ""; keys.add(KEY_DISC);
@@ -8138,11 +8486,11 @@ const pstageGist=(P,kind)=>{ const sg=pstagesOf(P); return sg.length?`${sg.filte
 /* the stages read back from the trail lines that name them, with no time (lib.js planStagesFromTrail() and archStagesFromTrail(), the same rule):
    each line moves them as its event did; on a tracking board the sign-off's line closes report and opens write consequences; the step's last line
    ("Plan accepted", "Architecture final") closes them */
-const PSTAGE_LINE=/^plan stage: (re-pass|write consequences|write|check\/accept|report)(?:, round \d+)?(?: · (?:re-pass|write consequences|write|check\/accept|report): (?:done|accepted|sent back)(?: — (.*))?)?$/i;
-const ASTAGE_LINE=/^architecture stage: (write consequences|write|check\/accept|report)(?:, round \d+)?(?: · (?:write consequences|write|check\/accept|report): (?:done|accepted|sent back)(?: — (.*))?)?$/i;
+const PSTAGE_LINE=/^plan stage(?: reopened)?: (re-pass|write consequences|write|check\/accept|report)(?:, round \d+)?(?: · (?:re-pass|write consequences|write|check\/accept|report): (?:done|accepted|sent back)(?: — (.*))?)?$/i;
+const ASTAGE_LINE=/^architecture stage(?: reopened)?: (write consequences|write|check\/accept|report)(?:, round \d+)?(?: · (?:write consequences|write|check\/accept|report): (?:done|accepted|sent back)(?: — (.*))?)?$/i;
 const stageLabels=labels=>(Array.isArray(labels)?labels:[]).map(l=>String(l==null?"":l).replace(/`/g,"").replace(/\s+/g," ").trim());
 function reconStages(L,LINE,ids,closeRe,signRe){ if(!L.some(l=>LINE.test(l))) return null;
-  const ROUND=["started","finished","report","result","late"], ran=x=>x.state!=="todo"||ROUND.some(k=>x[k]!=null);
+  const ROUND=["started","finished","report","result","late","reopened"], ran=x=>x.state!=="todo"||ROUND.some(k=>x[k]!=null);
   const next=x=>{ if(ran(x)){ const r={}; ROUND.forEach(k=>{ if(x[k]!=null) r[k]=x[k]; }); x.rounds=[...(Array.isArray(x.rounds)?x.rounds:[]),r]; } ROUND.forEach(k=>delete x[k]); x.state="todo"; };
   const S=ids.map((id,i)=>i?{id,state:"todo"}:{id,state:"current"}), names=Object.keys(PSTAGE_NAME);
   const idOf=n=>names.find(id=>PSTAGE_NAME[id]===n.toLowerCase())||n.toLowerCase(), result=n=>["consequences","report"].includes(n)?"accepted":["write","re-pass"].includes(n)?"sent back":null;
@@ -8156,7 +8504,7 @@ function reconStages(L,LINE,ids,closeRe,signRe){ if(!L.some(l=>LINE.test(l))) re
     else if(closeRe.test(l)&&ci>=0){ const C=S[ci]; C.state="done"; delete C.late; delete C.finished; delete C.report; if(C.id==="check") C.result="accepted"; } });
   return S; }
 function reconPlanStages(labels,sub){ const L=stageLabels(labels), ids=Object.keys(PSTAGE_NAME);
-  return reconStages(L,PSTAGE_LINE,sub||L.some(l=>/^plan stage: re-pass\b/i.test(l))?ids:ids.slice(1),/^plan accepted\b/i,null); }
+  return reconStages(L,PSTAGE_LINE,sub||L.some(l=>/^plan stage(?: reopened)?: re-pass\b/i.test(l))?ids:ids.slice(1),/^plan accepted\b/i,null); }
 function reconArchStages(labels){ return reconStages(stageLabels(labels),ASTAGE_LINE,Object.keys(ASTAGE_BRIEF),/^architecture final\b/i,/^architecture signed off\b/i); }
 /* [/plan-stages] */
 /* a click on a stage of the WIP Panel opens it in the step Panel, back from a finished step where one was shown */
@@ -8291,17 +8639,17 @@ const PAST={
   qa:(V,o,keys)=>{ const qa=Array.isArray(V.qa)?V.qa.filter(p=>p&&typeof p==="object"):[]; return qa.length?qa.map(p=>qaBlock(p,keys)).join(""):`<p>No ${REVIEW} verdict was recorded in this visit.</p>`; },
   remediation:(V,o,keys)=>{ const M=V.remediation||{}, p=(Array.isArray(V.qa)?V.qa:[])[0], steps=Array.isArray(M.steps)?M.steps.filter(x=>x&&typeof x==="object"):[];
     let h=`<p class="sp-sum">Answering ${esc(passName(M.pass||"?"))}</p>`; if(ROUTE[M.route]) h+=`<p>Route: ${esc(ROUTE[M.route].label)}.</p>`; if(p) h+=qaBlock(p,keys);
-    return h+(steps.length?subItems(steps,{...o,past:true},keys,"remediation","sub-step"):`<p>No sub-step was recorded.</p>`); },
-  document:(V,o,keys)=>{ const ts=V.document&&Array.isArray(V.document.tasks)?V.document.tasks.filter(x=>x&&typeof x==="object"):[]; if(!ts.length) return oneBranchOf(WIP)&&lineFinalVisit(V)?lineDocNote(WIP,true):`<p>No task was recorded.</p>`;
-    return `<p class="sp-sum">${ts.filter(x=>x.state==="done").length} of ${ts.length} task${ts.length===1?"":"s"} done</p>`+subItems(ts,{...o,past:true},keys,"document","task"); },
+    return h+(steps.length?subItems(steps,{...o,past:true},keys,"remediation","stage"):`<p>No stage was recorded.</p>`); },
+  document:(V,o,keys)=>{ const ts=V.document&&Array.isArray(V.document.tasks)?V.document.tasks.filter(x=>x&&typeof x==="object"):[]; if(!ts.length) return `<p>No stage was recorded.</p>`;
+    return `<p class="sp-sum">${ts.filter(x=>x.state==="done").length} of ${ts.length} stage${ts.length===1?"":"s"} done</p>`+subItems(ts,{...o,past:true},keys,"document","stage"); },
   landing:V=>{ const pr=V.event&&V.event.name==="landing"&&/PR #(\d+)/.exec(String(V.event.note||"")), steps=PLAN.wip&&Array.isArray(PLAN.wip.steps)?PLAN.wip.steps:[], split=steps.includes("merge");
     if(steps.includes("document")) return `<p>The land was accepted${pr?` (${prlink(pr[1])})`:""}: the branch carried the code, the version bump, the reconciled documents and the state boards.</p>`;
     return split?`<p>The ${REVIEW} had approved; the land was accepted${pr?` (${prlink(pr[1])})`:""}: the branch brought up to date, the code, the version bump and the reconciled documents committed on it.</p>`:`<p>The ${REVIEW} had approved; ${V.event&&V.event.name==="landing"?`the land was accepted${pr?` and merged in ${prlink(pr[1])}`:" and merged"}`:"the merge followed"}.</p>`; },
   "state-boards":V=>`<p>The state boards were brought up on the branch as built, stamped at its head, and committed there before the merge.</p>`,
   merge:V=>{ const pr=V.event&&V.event.name==="merge"&&/PR #(\d+)/.exec(String(V.event.note||"")); return `<p>The pull request${pr?` ${prlink(pr[1])}`:""} was merged.</p>`; },
-  /* on the route line the visit also froze the plan's Document tasks (V.document; plan/RULES.md §3, "Finished steps"), listed as they stood */
+  /* on the route line the visit also froze the plan's Document stages (V.document; plan/RULES.md §3, "Finished steps"), listed as they stood */
   "sub-issues":(V,o,keys)=>(V.units?`<p class="sp-sum">${V.units.done} of ${V.units.total} unit${V.units.total===1?"":"s"} filed as sub-issues</p>`:"")
-    +(V.document&&Array.isArray(V.document.tasks)&&V.document.tasks.some(x=>x&&typeof x==="object")?(ts=>`<p class="sp-sum">The plan's Document tasks: ${ts.filter(x=>x.state==="done").length} of ${ts.length} done</p>`+subItems(ts,{...(o||{}),past:true},keys||new Set(),"document","task"))(V.document.tasks.filter(x=>x&&typeof x==="object")):""),
+    +(V.document&&Array.isArray(V.document.tasks)&&V.document.tasks.some(x=>x&&typeof x==="object")?(ts=>`<p class="sp-sum">The plan's Document stages: ${ts.filter(x=>x.state==="done").length} of ${ts.length} done</p>`+subItems(ts,{...(o||{}),past:true},keys||new Set(),"document","stage"))(V.document.tasks.filter(x=>x&&typeof x==="object")):""),
   boards:V=>V.units?`<p class="sp-sum">${V.units.done} of ${V.units.total} unit${V.units.total===1?"":"s"} with a board</p>`:"",
   _:V=>V.detail?`<p>${rich(V.detail)}</p>`:""};
 const VISIT_WORD={qa:`${REVIEW}s`,remediation:"visits"};
@@ -8334,8 +8682,8 @@ const visitName=(S,V,i,n,vs)=>{ const name=S==="remediation"&&V.remediation?reme
   const k=visitPassKey(S,V), same=k&&Array.isArray(vs)?vs.filter(x=>visitPassKey(S,x)===k):[]; return same.length>1?`${name} · visit ${same.indexOf(V)+1}`:name; };
 function visitGist(S,V){ const of=a=>Array.isArray(a)?a.filter(x=>x&&typeof x==="object"):[], done=x=>x.state==="done", cnt=(a,word,verb,f)=>a.length?`${a.filter(f||done).length} of ${plural(a.length,word)} ${verb}`:"";
   if(S==="implementation") return cnt(of(V.stages),"stage","done");
-  if(S==="remediation") return cnt(of((V.remediation||{}).steps),"sub-step","done");
-  if(S==="document") return cnt(of((V.document||{}).tasks),"task","done");
+  if(S==="remediation") return cnt(of((V.remediation||{}).steps),"stage","done");
+  if(S==="document") return cnt(of((V.document||{}).tasks),"stage","done");
   if(S==="research") return V.research&&V.research.nothing===true&&!questionsOf(V).length?"nothing to research":cnt(questionsOf(V),"question","returned",q=>q.findings!=null);
   if(S==="interview") return cnt(of(V.interview),"question","answered",qAnsweredOf);
   if(S==="qa"){ const p=of(V.qa)[0]; return p?findingsWords(p.findings,p.severity,true)||"":""; }
@@ -8457,7 +8805,7 @@ function renderHeader(){
     PLAN.parent&&PLAN.parent.issue?tag("part of",`${ilink(PLAN.parent.issue)}${boardOf(PLAN.parent.issue)?` ${ghlink(PLAN.parent.issue)}`:""}`):"",
     /* a fix to an earlier plan's work (plan/RULES.md §1): the landed issue it fixes, its board first */
     PLAN.fixOf&&PLAN.fixOf.issue?tag("fix to",`${ilink(PLAN.fixOf.issue)}${boardOf(PLAN.fixOf.issue)?` ${ghlink(PLAN.fixOf.issue)}`:""}`):"",
-    SHOW_BRANCH?tag("branch",`<b>${esc(PLAN.branch)}</b>`):"",
+    SHOW_BRANCH?tag("branch",`<b>${esc(shownBranch())}</b>`):"",
     tag("baseline",`<b>${esc(b.ref||"")} ${esc(b.sha||"")}</b>${b.date?` · ${when(b.date)}`:""}`),
     a?tag("as built",`<b>${esc(asBuiltInto(PLAN)||a.ref||"")} ${esc(a.sha||"")}</b>${a.date?` · ${when(a.date)}`:""}${a.pr?` · ${prlink(a.pr)}`:""}`):tag("as built","<b>—</b> · not landed","status planned"),
     a&&a.version?tag("ships as",`<b>${esc(a.version)}</b>`):"",
@@ -8629,7 +8977,7 @@ function renderWip(){
     if(!LANDED&&!STOPPED&&!NOT_STARTED){ w.classList.add("split");
       const unwritten=ROWS.filter(r=>!verdictOf(r)).map(r=>r.name);
       if(pv) h=`<div class="wiprow"><div class="wipmain${special?" "+special.cls:""}">${h}</div>${pastPanel(WIP,pv,pastOpts)}</div>`;
-      else h=`<div class="wiprow"><div class="wipmain${special?" "+special.cls:""}">${h}</div>${stepPanel(ownRun(),{issue:PLAN.issue,keys:pkeys,rowName:id=>(ROWS.find(r=>r.id===id)||{}).name||id,options:OPTS.length,planDoc:planDocOf(),branch:SHOW_BRANCH?PLAN.branch:null,parent:PLAN.parent&&PLAN.parent.issue,unwritten,charging:CHARGING()&&unwritten.length>0})}</div>`; }
+      else h=`<div class="wiprow"><div class="wipmain${special?" "+special.cls:""}">${h}</div>${stepPanel(ownRun(),{issue:PLAN.issue,keys:pkeys,rowName:id=>(ROWS.find(r=>r.id===id)||{}).name||id,options:OPTS.length,planDoc:planDocOf(),branch:SHOW_BRANCH?shownBranch():null,parent:PLAN.parent&&PLAN.parent.issue,unwritten,charging:CHARGING()&&unwritten.length>0})}</div>`; }
   }
   legend.push(...pkeys);
   /* the strip's legend: exactly what it drew */
@@ -9260,10 +9608,13 @@ const IMP_TIER={"stable-core":"Stable Core","supported-extension":"Supported Ext
 const UNRELEASED="new, unreleased: its first release is its own";
 /* release.nothingPublished: the change touches no published artifact, as consequences.md's published-artifacts section records, so no version moves */
 const NOTHING_PUBLISHED="nothing published";
+/* release.rides: the change lands into a version already set and not yet released on the branch it lands into, and is released with it, so no
+   version moves; the mark is that version, standing in place of release.version, and reads "rides <version>, unreleased" */
+const ridesOf=rel=>!!rel&&typeof rel.rides==="string"&&rel.rides.trim()!=="";
 const IMP_BUMP={none:"no version moves",fix:"fix · a bugfix release",feat:"feat · a feature release",major:"major · a breaking release"};
-/* the version Badge's words: the bump, then the mark (release.unreleased, release.nothingPublished; a mark that is not true is not drawn), then the
-   version; short, a unit Card's, "new, unreleased" alone */
-const releaseWords=(rel,short)=>[IMP_BUMP[rel.bump],rel.unreleased===true?(short?"new, unreleased":UNRELEASED):"",rel.nothingPublished===true?NOTHING_PUBLISHED:"",rel.version||""].filter(Boolean).join(" · ");
+/* the version Badge's words: the bump, then the mark (release.unreleased, release.nothingPublished; a mark that is not true is not drawn;
+   release.rides, its version, in place of release.version), then the version; short, a unit Card's, "new, unreleased" alone */
+const releaseWords=(rel,short)=>[IMP_BUMP[rel.bump],rel.unreleased===true?(short?"new, unreleased":UNRELEASED):"",rel.nothingPublished===true?NOTHING_PUBLISHED:"",ridesOf(rel)?`rides ${rel.rides.trim()}, unreleased`:"",ridesOf(rel)?"":rel.version||""].filter(Boolean).join(" · ");
 const ibadge=(d,word,cls)=>{ const c=cls!==undefined?cls:d.cls||""; return `<span class="badge${c?" "+c:""}"><b aria-hidden="true">${esc(d.g)}</b>${esc(word||d.label)}</span>`; };
 /* a required adaptation's badge takes its entry's colour: red where not adapting breaks, yellow otherwise */
 const needCls=x=>x.need==="required"?COMPAT[compatOf("adaptation",x)].cls:"";
@@ -9313,6 +9664,7 @@ function renderImpact(){
   const used=(k,f)=>[...new Set(impItems(k).map(f).filter(Boolean))];
   /* a release mark drawn on the version Badge or on a unit Card's */
   const relMark=k=>(rel&&rel[k]===true)||units.some(r=>{ const e=uEntries.get(r.id); return !!(e&&e.release&&IMP_BUMP[e.release.bump]&&e.release[k]===true); });
+  const relRides=ridesOf(rel)||units.some(r=>{ const e=uEntries.get(r.id); return !!(e&&e.release&&IMP_BUMP[e.release.bump]&&ridesOf(e.release)); });
   /* compatibility first: the red and yellow cards drawn, and the pill where a card carries one */
   const cards=[...document.querySelectorAll("#impact-body .icard")], cmpUsed=k=>cards.filter(c=>c.dataset.compat===k);
   const cmpKey=k=>{ const cs=cmpUsed(k); if(!cs.length) return ""; const C=COMPAT[k];
@@ -9323,7 +9675,7 @@ function renderImpact(){
     +used("downstream",x=>IMP_EFFECT[x.effect]?x.effect:null).map(k=>`<span>${ibadge(IMP_EFFECT[k])} effect downstream</span>`).join("")
     +used("adaptation",x=>IMP_NEED[x.need]?x.need+"|"+needCls(x):null).map(kc=>{ const [k,c]=kc.split("|"); return `<span>${ibadge(IMP_NEED[k],k==="none"?"":`${IMP_NEED[k].label} change`,c)} what a consumer must change${c==="critical"?": not adapting breaks it":c==="warning"?": it does not break":""}</span>`; }).join("")
     +used("api",x=>IMP_CHANGE[x.change]?x.change:null).map(k=>`<span>${ibadge(IMP_CHANGE[k])} API change</span>`).join("")
-    +(rel?`<span><span class="badge">version · …</span> the release this change takes${relMark("unreleased")?"; new, unreleased: the artifact has no release yet, so no existing version moves":""}${relMark("nothingPublished")?"; nothing published: the change touches no published artifact, so no version moves":""}</span>`:"");
+    +(rel?`<span><span class="badge">version · …</span> the release this change takes${relMark("unreleased")?"; new, unreleased: the artifact has no release yet, so no existing version moves":""}${relMark("nothingPublished")?"; nothing published: the change touches no published artifact, so no version moves":""}${relRides?"; rides …, unreleased: the change lands into the version named, already set and not yet released, and is released with it, so no version moves":""}</span>`:"");
   if(noneBox) key+=`<span><i class="inb"></i>box: no downstream impact recorded${I?"":" yet"}</span>`;
   key+=(typeof hook==="function"?hook("impact-legend"):"");
   $("#impact-key").innerHTML=key; paint($("#impact-key"));
@@ -9417,8 +9769,61 @@ function renderChain(){
 }
 
 /* ---------- Source ---------- */
+/* The Source Tab (plan/RULES.md §1, "The Source Tab"). What the board is made from, read-only: on an issue board its plan's forms, Plan, Annotated plan and Redline, each a sub-Tab, from the
+   plandoc block (plan/scripts/sourceviews.js, rendered from plan.md at every embed; a form with nothing to show is not carried), then its data
+   view, Data. The forms are drawn once, at the Tab's first opening; the reader's last chosen sub-Tab is remembered in the browser. A link
+   to plan.md anywhere on the board (a statement's "(§n)" reference among them) opens the Tab at that section, in the form last chosen. */
+let PLANDOC={}; try{ PLANDOC=JSON.parse(document.getElementById("plandoc").textContent||"{}")||{}; }catch(e){ PLANDOC={}; }
+const SRC_KEY="dashboards-source-form", SRC_PRE={plain:"pdv-p-",annotated:"pdv-a-",redline:"pdv-r-"};
+const SRC_WORD={plain:"plan.md as it stands, rendered",annotated:"each decided statement's answer in the margin beside the paragraph it points at",redline:"the plan marked against the version it replaced"};
+const srcForms=()=>Array.isArray(PLANDOC&&PLANDOC.forms)?PLANDOC.forms.filter(f=>f&&SRC_PRE[f.form]!=null&&typeof f.html==="string"&&typeof f.label==="string"):[];
+let SRC_FORM=null, SRC_BUILT=false;
+function srcRemembered(){ try{ const f=localStorage.getItem(SRC_KEY); return f==="data"||srcForms().some(x=>x.form===f)?f:null; }catch(e){ return null; } }
+function srcRemember(f){ try{ localStorage.setItem(SRC_KEY,f); }catch(e){} }
+/* a place inside a form: its folds opened first, then scrolled to; the address is left alone (the board's own deep links live there) */
+function srcGo(id){ const el=document.getElementById(id); if(!el||!el.closest("#p-source")) return false; let d=el.closest("details"); while(d){ d.open=true; d=d.parentElement&&d.parentElement.closest("details"); } el.scrollIntoView({block:"start"}); return true; }
+/* the sub-Tab shown: a plan form or the data view; slug, a section of plan.md (its GitHub anchor) to open the form at */
+function srcShow(form,slug){ const F=srcForms(); if(form!=="data"&&!F.some(f=>f.form===form)) form=F.length?F[0].form:"data"; SRC_FORM=form;
+  [...document.querySelectorAll("#source-tabs .stab")].forEach(t=>{ const on=t.dataset.form===form; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; });
+  F.forEach(f=>{ const p=document.getElementById("pdv-"+f.form); if(p) p.hidden=f.form!==form; });
+  $("#source-forms").hidden=form==="data"; $("#p-source-data").hidden=form!=="data";
+  if(form!=="data"){ $("#source-forms-lede").innerHTML=`${esc(SRC_WORD[form]||"")}. Read-only: <a href="plan.md" data-plan-file="1">plan.md</a> is authoritative on any conflict.`;
+    $("#source-forms-key").innerHTML=F.map(f=>`<span><b>${esc(f.label)}</b> ${esc(SRC_WORD[f.form]||"")}</span>`).join("")+`<span><b>Data</b> the board's data view, plan.json</span>`; }
+  if(slug){ if(!srcGo(SRC_PRE[form]+slug)&&form!=="plain"&&F.some(f=>f.form==="plain")){ srcShow("plain",slug); return; } }
+  srcSpy(); }
+/* the forms drawn once, their sub-Tabs with them; a tracking board, or an issue board whose plan is not carried, shows its data view alone */
+function srcBuild(){ if(SRC_BUILT) return; SRC_BUILT=true; const F=srcForms(), row=$("#source-tabs");
+  const note=$("#source-note"); if(!F.length&&PLANDOC&&typeof PLANDOC.note==="string"){ note.innerHTML=`${esc(PLANDOC.note)} <a href="plan.md" data-plan-file="1">plan.md</a>`; note.hidden=false; }
+  if(!F.length){ row.hidden=true; $("#source-forms").hidden=true; $("#p-source-data").hidden=false; SRC_FORM="data"; return; }
+  $("#source-forms-body").innerHTML=F.map(f=>f.html).join("");
+  row.innerHTML=F.map(f=>`<button class="stab" role="tab" id="pdv-tab-${esc(f.form)}" data-form="${esc(f.form)}" aria-controls="pdv-${esc(f.form)}" aria-selected="false" tabindex="-1">${esc(f.label)}</button>`).join("")+`<button class="stab" role="tab" id="t-source-data" data-form="data" aria-controls="p-source-data" aria-selected="false" tabindex="-1">Data</button>`;
+  $("#p-source-data").setAttribute("aria-labelledby","t-source-data"); row.hidden=false;
+  const tabsEls=[...row.querySelectorAll(".stab")];
+  tabsEls.forEach((t,i)=>{ t.addEventListener("click",()=>{ srcShow(t.dataset.form,""); srcRemember(t.dataset.form); });
+    t.addEventListener("keydown",e=>{ const k=e.key, j=k==="ArrowRight"?i+1:k==="ArrowLeft"?i-1:k==="Home"?0:k==="End"?tabsEls.length-1:null; if(j==null) return; e.preventDefault(); const n=tabsEls[(j+tabsEls.length)%tabsEls.length]; n.focus(); n.click(); }); });
+  /* a link to a place in a form opens its fold first; the contents Panels' Disclosures open their subcontents in place */
+  const body=$("#source-forms-body");
+  body.addEventListener("click",e=>{ const b=e.target.closest("button.contents-disclosure");
+    if(b){ const open=b.getAttribute("aria-expanded")==="true", sub=document.getElementById(b.getAttribute("aria-controls")); b.setAttribute("aria-expanded",String(!open)); if(sub) sub.hidden=open; if(!open) srcGo(b.dataset.target); return; }
+    const a=e.target.closest("a[data-id]"); if(a&&a.closest(".contents-panel")){ e.preventDefault(); srcGo(a.dataset.id); return; }
+    const h=e.target.closest("a[href^='#']"); if(h){ const id=decodeURIComponent(h.getAttribute("href").slice(1)); if(document.getElementById(id)&&document.getElementById(id).closest("#p-source")){ e.preventDefault(); srcGo(id); } } });
+  body.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; const sub=e.target.closest(".subcontents"); if(!sub) return; const b=body.querySelector(`[aria-controls='${sub.id}']`); if(b){ b.setAttribute("aria-expanded","false"); sub.hidden=true; b.focus(); } });
+  let ticking=false; addEventListener("scroll",()=>{ if(!ticking){ ticking=true; setTimeout(()=>{ ticking=false; srcSpy(); },60); } },{passive:true}); }
+/* where the reader is in the annotated plan or the redline: the entry, and the sub-entry, of the last place above the top of the view */
+function srcSpy(){ if(!SRC_FORM||SRC_FORM==="data"||SRC_FORM==="plain"||CUR_TAB!=="source") return; const p=document.getElementById("pdv-"+SRC_FORM), nav=p&&p.querySelector(".contents-panel"); if(!nav) return;
+  let best=null, bestId=null; [...nav.querySelectorAll("[data-id],[data-target]")].forEach(m=>{ const id=m.dataset.id||m.dataset.target, el=document.getElementById(id); if(!el||!el.getClientRects().length) return; if(el.getBoundingClientRect().top<=120&&(!best||(best.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING))){ best=el; bestId=id; } });
+  nav.querySelectorAll("[aria-current]").forEach(x=>x.removeAttribute("aria-current")); nav.querySelectorAll(".contents-item.cur").forEach(x=>x.classList.remove("cur"));
+  if(!bestId) return; const link=nav.querySelector(`.subcontents a[data-id='${CSS.escape(bestId)}']`), owner=link||nav.querySelector(`[data-target='${CSS.escape(bestId)}'],.contents-link[data-id='${CSS.escape(bestId)}']`); if(!owner) return;
+  const li=owner.closest(".contents-item"); if(li) li.classList.add("cur"); if(link&&link.closest("li:not(:first-child)")) link.setAttribute("aria-current","location"); }
+/* the Source Tab opened at a section of plan.md, in the form last chosen (the data view never: a reference reads the plan) */
+function openPlanAt(slug){ show("t-source"); const r=srcRemembered(), F=srcForms(); srcShow(r&&r!=="data"&&F.some(f=>f.form===r)?r:"plain",slug||""); if(!slug) $("#p-source").scrollIntoView({block:"start"}); }
+/* a link to this board's plan.md (a "(§n)" reference, a roadmap's section, the Source Tab's own) opens the Tab when the board carries its plan;
+   a modified click, a board with no plan carried, or the Source Tab's link to the file itself keeps the link's own target */
+document.addEventListener("click",e=>{ if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!srcForms().length) return; const a=e.target.closest&&e.target.closest("a[href]"); if(!a||a.dataset.planFile) return;
+  const m=/^(?:\.\/)?plan\.md(?:#(.*))?$/i.exec(a.dataset.md||a.getAttribute("href")||""); if(!m) return; e.preventDefault(); let s=""; try{ s=decodeURIComponent(m[1]||""); }catch(x){ s=m[1]||""; } openPlanAt(s); });
 const DATA_ONLY=["level","proposedLevel"];
 function renderSource(){
+  srcBuild(); if(!SRC_FORM){ const r=srcRemembered(); srcShow(r||(srcForms().length?srcForms()[0].form:"data"),""); }
   /* the sizing an older landed board still holds (level, unit.level, proposedLevel) is never shown (GUIDANCE.md §4; plan/scripts/levels.js) */
   const j=esc(JSON.stringify(PLAN,(k,v)=>DATA_ONLY.includes(k)?undefined:v,2));
   $("#source-view").innerHTML=j.replace(/^(\s*)(&quot;[^&]*?&quot;)(:)/gm,'$1<span class="k">$2</span>$3').replace(/(:\s)(&quot;.*&quot;)(,?)$/gm,'$1<span class="s">$2</span>$3');
@@ -9448,10 +9853,6 @@ function renderContext(){
   else cards.push(`<div class="card"><h3>Roadmap</h3><p class="lede">No roadmap item claims #${esc(PLAN.issue)}: it has no tracking parent. The ${wbLink("repository work board")} and the ${linkOr(sharedLink("repoBoard"),"repository state board")} show the roadmap.</p></div>`);
   const fu=PLAN.followUps||[];
   cards.push(`<div class="card"><h3>Follow-ups and related issues <small>${fu.length}</small></h3>${fu.length?`<ul class="issues">${fu.map(f=>(f.issue?`<li><span class="nm">${f.title?`${pair(f.issue,f.title,f.repo,1)}${f.note?` — ${rich(f.note)}`:""}`:`${ilink(f.issue,f.repo)}${boardOf(f.issue,f.repo)?` ${ghlink(f.issue,f.repo)}`:""}${f.note?` — ${rich(f.note)}`:""}`}</span></li>`:`<li><span class="nm"><code>${esc(f.name||"")}</code> <small>not filed</small> — ${rich(f.note||"")}</span></li>`)).join("")}</ul>`:`<p class="lede">None recorded.</p>`}</div>`);
-  /* the Ideas Card (plan/RULES.md §2): the repository's ideas that name this issue, each with its kind as a Tag, its text in its sender's
-     words and the parts it concerns; no state, owner, date or priority; no Card where none names it */
-  const ideas=Array.isArray(PLAN.ideas)?PLAN.ideas:[];
-  if(ideas.length) cards.push(`<div class="card idea-card"><h3>Ideas <small>${plural(ideas.length,"idea")} naming #${esc(PLAN.issue)}</small></h3><ul class="issues">${ideas.map(i=>`<li><span class="nm"><span class="tag-kind">${esc(i.kind)}</span> ${esc(i.text)}${(i.concerns||[]).length?` <small>concerns ${(i.concerns||[]).map(c=>`<code>${esc(c)}</code>`).join(", ")}</small>`:""}</span></li>`).join("")}</ul></div>`);
   /* a stretch when the run was not running is mentioned nowhere: the trail entry an older run-restarted wrote ("Run not
      running for …, not counted") stays in the data and is not drawn */
   const events=[...(PLAN.milestones||[]).map(m=>({date:m.date,phase:m.column,text:`<b>${esc(m.label)}</b>${m.note?` — ${rich(m.note)}`:""}${m.ref?` · ${refHtml(m.ref)}`:""}`})),...(PLAN.trail||[]).filter(t=>!(t&&/^Run not running for /.test(String(t.label||"")))).map(t=>({date:t.date,phase:t.column||"",text:`${rich(t.label||"")}${t.ref?` · ${refHtml(t.ref)}`:""}`}))].map((e,i)=>({...e,i})).sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))||a.i-b.i);
@@ -9461,13 +9862,12 @@ function renderContext(){
   const shared=[`<li>${wbLink("Repository work board")} — every run in the repository</li>`,`<li>${linkOr(sharedLink("repoBoard"),"Repository state board")} — the repository as built</li>`,...SYSTEMS.filter(s=>boardHref(s)).map(s=>`<li><span class="sw" data-sys="${esc(s.slug)}"></span><a href="${esc(boardHref(s))}">${esc(s.name)}</a> — its system board</li>`)];
   cards.push(`<div class="card"><h3>Plans and documents</h3><ul class="docs">${docs.map(d=>`<li>${d.path?refHtml(d.path,d.label||d.path):`<b>${esc(d.label||"")}</b>`}${d.note?` — ${rich(d.note)}`:""}</li>`).join("")}${shared.join("")}</ul></div>`);
   const notes=PLAN.notes||{}; const nk=Object.keys(notes).filter(k=>notes[k]&&(!Array.isArray(notes[k])||notes[k].length));
-  if(nk.length) cards.push(`<div class="card notes"><h3>Notes</h3>${nk.map(k=>Array.isArray(notes[k])?`<p><b>${esc(k)}.</b></p><ul>${notes[k].map(x=>`<li>${typeof x==="string"?rich(x):`${rich(x.what||"")}${x.when?` <small>(${esc(x.when)})</small>`:""}`}</li>`).join("")}</ul>`:`<p><b>${esc(k)}.</b> ${rich(notes[k])}</p>`).join("")}</div>`);
+  if(nk.length) cards.push(`<div class="card notes"><h3>Notes</h3>${nk.map(k=>Array.isArray(notes[k])?`<p><b>${esc(k)}.</b></p><ul>${notes[k].map(x=>`<li>${typeof x==="string"?richTimes(x):`${richTimes(x.what||"")}${x.when?` <small>(${when(x.when)})</small>`:""}`}</li>`).join("")}</ul>`:`<p><b>${esc(k)}.</b> ${richTimes(notes[k])}</p>`).join("")}</div>`);
   $("#context").innerHTML=cards.join(""); paint($("#context"));
   /* the Context's legend (GUIDANCE.md §2): exactly what its cards drew */
   const cx=$("#context"), ck=[];
   const sws=[...new Set([...cx.querySelectorAll(".sw[data-sys]")].map(e=>e.dataset.sys))]; if(sws.length) ck.push(sysKey(sws));
   if(TRACKING){ const units=ROWS.filter(r=>r.unit); [...new Set(units.map(stateOf))].forEach(k=>ck.push(`<span>${badge(k)} ${esc(stateDescOf(k,units))}</span>`)); ck.push(runKeys(units)); if(NEXT_ROW&&units.includes(NEXT_ROW)) ck.push(`<span>${TAG_NEXT} the next unit, not started</span>`); }
-  { const KIND={fix:"a proposed fix",improvement:"an improvement",feature:"a feature",exploration:"something to explore",future:"for the future"}; [...new Set(ideas.map(i=>i.kind))].filter(k=>KIND[k]).forEach(k=>ck.push(`<span><span class="tag-kind">${esc(k)}</span> an idea's kind: ${esc(KIND[k])}</span>`)); }
   let kk=document.getElementById("context-key"); const kh=ck.filter(Boolean).join(""); if(!kh){ if(kk) kk.remove(); } else { if(!kk){ kk=document.createElement("div"); kk.className="legend"; kk.id="context-key"; cx.parentElement.appendChild(kk); } kk.innerHTML=kh; paint(kk); }
   /* the footer (GUIDANCE.md §3): what the board corresponds to, what is authoritative, and the columns' rule; nothing more */
   $("#footer").innerHTML=`Corresponds to <code>${esc(FOLDER)}/plan.json</code>. Code and the Markdown beside this board are authoritative on any conflict. Columns 1 to 3 are written once; column 4 records every difference.`;
@@ -9573,9 +9973,12 @@ function displayTabWired(T,btn){ if(T.sub!=="tests") return; const k=T.id; if(!T
    block is the same text in the issue board's, the repository work board's and the org work board's slot (verify/cases-prp-a3-findings.js).
    passFindingCounts(p): a pass's findings as recorded, "counted" (its total: the kinds' counts, else the severities'; its kinds in order, each
    zero left out; its severities in order, minor then other, each zero left out), "uncounted" (no count recorded) or "running" (no verdict yet). slotBarFindings(qa, slots, o): the row under a SlotBar of
-   `slots` slots drawn from the passes `qa` in the SlotBar's order: under each slot its count and its kinds ("test 2 · code 1"), "not used"
-   under an empty one, "in progress" under the pass running, "?" over "not recorded" under a pass that counts nothing, then "findings, pass by
-   pass: 3 → 5". A pass with no verdict on a closed board reads as its SlotBar reads it: o.none(p) true (the template's own reading:
+   `slots` slots drawn from the passes `qa` in the SlotBar's order: under each slot its count, then its severities ("minor 1 · other 2"),
+   then its kinds ("test 2 · code 1"), each zero left out, in the order of a Quality Review's findings line (GUIDANCE.md §4, "A qa pass is
+   named "Quality Review N""); a pass counted by kind only its count and its kinds, one counted by severity only its severities over "by
+   kind not recorded"; "not used" under an empty slot, "in progress" under the pass running, "?" over "not recorded" under a pass that
+   counts nothing, then "findings, pass by pass: 3 → 5", or under one pass counted what stands under each slot. A screen reader is given
+   each pass's findings line (findingsLineText()). A pass with no verdict on a closed board reads as its SlotBar reads it: o.none(p) true (the template's own reading:
    qaResult() on an issue board, qaKey() on a work board), else o.closed and the pass recorded running; it is drawn with the template's glyph
    for it alone, the words "no verdict recorded" left to the template, which says them once. o.running(p), where given, is the template's
    reading of a pass running; o.line false, no line. The Quality Reviews Tile calls it, and any other SlotBar of passes calls it the same way.
@@ -9590,12 +9993,13 @@ function passFindingCounts(p){ const none={state:"uncounted",total:null,kinds:[]
   const sum=a=>a.reduce((t,[,n])=>t+n,0), rank=(o,k)=>{ const i=o.indexOf(k); return i<0?o.length:i; }, inOrder=(a,o)=>a.filter(([,n])=>n>0).sort((x,y)=>rank(o,x[0])-rank(o,y[0])), kinds=inOrder(f,ORDER);
   return {state:"counted",total:sum(f)||sum(s),kinds,byKind:kinds.length>0,severities:inOrder(s,SEVERITY)}; }
 function findingKindsText(F){ return F.kinds.map(([k,n])=>`${k} ${n}`).join(" · "); }
+function findingSeveritiesText(F){ return F.severities.map(([k,n])=>`${k} ${n}`).join(" · "); }
 function findingsCount(n){ return `${n} finding${n===1?"":"s"}`; }
 /* the glyph the template draws for a pass with no verdict on a closed board (QA_RES.none on an issue board, QA.none on a work board) */
 function noVerdictGlyph(){ try{ if(typeof QA_RES!=="undefined"&&QA_RES&&QA_RES.none) return QA_RES.none.g; }catch(e){} try{ if(typeof QA!=="undefined"&&QA&&QA.none) return QA.none.g; }catch(e){} return "–"; }
 function slotBarFindings(qa,slots,o){ o=o||{}; const ps=Array.isArray(qa)?qa:[], n=Math.max(ps.length,Number.isInteger(slots)&&slots>0?slots:0); if(!n) return "";
   const ask=(f,p)=>{ try{ return typeof f==="function"&&!!f(p); }catch(e){ return false; } };
-  const cells=[], said=[], seq=[]; let counted=0;
+  const cells=[], said=[], seq=[]; let counted=0, bySeverity=false;
   for(let i=0;i<n;i++){ const p=ps[i];
     if(!p||typeof p!=="object"){ cells.push(`<span class="slotbar-finding unused"><small>not used</small></span>`); said.push(`a ${REVIEW} not used`); continue; }
     const F=passFindingCounts(p), name=passName(p.pass!=null?p.pass:i+1);
@@ -9603,9 +10007,9 @@ function slotBarFindings(qa,slots,o){ o=o||{}; const ps=Array.isArray(qa)?qa:[],
     if(noVerdict){ cells.push(`<span class="slotbar-finding none"><b>${dEsc(noVerdictGlyph())}</b></span>`); said.push(`${name}: no verdict recorded`); continue; }
     if(typeof o.running==="function"?ask(o.running,p):F.state==="running"){ cells.push(`<span class="slotbar-finding"><small>in progress</small></span>`); said.push(`${name}: in progress`); continue; }
     if(F.state!=="counted"){ seq.push("?"); cells.push(`<span class="slotbar-finding"><b>?</b><small>not recorded</small></span>`); said.push(`${name}: findings not recorded`); continue; }
-    counted++; seq.push(String(F.total)); const k=F.total===0?"no findings":F.byKind?findingKindsText(F):"by kind not recorded";
-    cells.push(`<span class="slotbar-finding"><b>${F.total}</b><small>${dEsc(k)}</small></span>`); said.push(`${name}: ${findingsCount(F.total)}${F.byKind?` (${F.kinds.map(([x,m])=>`${x} ${m}`).join(", ")})`:""}`); }
-  const line=o.line===false||!counted?"":counted>1?`findings, pass by pass: ${seq.join(" → ")}`:`under each slot: its ${REVIEW}'s findings, by kind`;
+    counted++; seq.push(String(F.total)); const v=F.total>0?findingSeveritiesText(F):"", k=F.total===0?"no findings":F.byKind?findingKindsText(F):"by kind not recorded"; if(v) bySeverity=true;
+    cells.push(`<span class="slotbar-finding"><b>${F.total}</b>${v?`<small>${dEsc(v)}</small>`:""}<small>${dEsc(k)}</small></span>`); said.push(`${name}: ${findingsLineText(F)}`); }
+  const line=o.line===false||!counted?"":counted>1?`findings, pass by pass: ${seq.join(" → ")}`:`under each slot: its ${REVIEW}'s findings, ${bySeverity?"by severity, then by kind":"by kind"}`;
   return `<div class="slotbar-findings" role="img" aria-label="${dEsc(`findings under each slot: ${said.join("; ")}`)}">${cells.join("")}</div>${line?`<div class="slotbar-findings-line">${dEsc(line)}</div>`:""}`; }
 function findingsLineText(F){ const parts=[F.severities,F.kinds].map(a=>a.map(([k,n])=>`${n} ${k}`).join(", ")).filter(Boolean); return findingsCount(F.total)+(parts.length?` (${parts.join("; ")})`:""); }
 function passFindingsLabel(p){ const F=passFindingCounts(p);
@@ -10476,7 +10880,11 @@ function rrSlots(run,slots,o){ const ps=rrPasses(run); if(!ps.length) return `<s
     const d=o.result(p), nm=passName(p.pass!=null?p.pass:i+1); said.push(`${nm}: ${d.l}`); return `<i class="runrows-slot ${dEsc(d.c)}" title="${dEsc(`${nm}: ${d.l}`)}"><b aria-hidden="true">${dEsc(d.g)}</b></i>`; }).join("");
   let counts=""; try{ if(typeof slotBarFindings==="function") counts=slotBarFindings(ps,n,{none:p=>!!o.none(p),running:()=>false}); }catch(e){ counts=""; }
   return `<div class="runrows-slots"><div class="runrows-slotbar" role="img" aria-label="${dEsc(`${PASS_NAME}s: ${said.join("; ")}`)}">${cells}</div>${counts}</div>`; }
-function rrFindings(p){ const f=rrRun(p.findings)?Object.entries(p.findings).filter(([,n])=>rrInt(n)):[]; if(!f.length) return p.verdict==="running"?"":"findings not recorded";
+/* a pass's findings in the inspector: its findings line (GUIDANCE.md §4, "A qa pass is named "Quality Review N""), the count, then the
+   severities, then the kinds, in the words the findings' own slot gives (passFindingCounts(), findingsLineText()); in a tree without that
+   slot, the count and the kinds */
+function rrFindings(p){ if(typeof passFindingCounts==="function"&&typeof findingsLineText==="function"){ const F=passFindingCounts(p); return F.state==="running"?"":F.state==="uncounted"?"findings not recorded":findingsLineText(F); }
+  const f=rrRun(p.findings)?Object.entries(p.findings).filter(([,n])=>rrInt(n)):[]; if(!f.length) return p.verdict==="running"?"":"findings not recorded";
   const ORDER=["documentation","test","code"], r=k=>{ const i=ORDER.indexOf(k); return i<0?ORDER.length:i; }, t=f.reduce((s,[,n])=>s+n,0), kinds=f.filter(([,n])=>n>0).sort((a,b)=>r(a[0])-r(b[0]));
   return `${t} finding${t===1?"":"s"}${kinds.length?` (${kinds.map(([k,n])=>`${k} ${n}`).join(", ")})`:""}`; }
 /* the groups in the order of their first landing, each group's runs in the order they landed (a run with no landing time recorded after
@@ -10784,7 +11192,7 @@ function show(id,keep){
   const inBuilt=BUILT_SUBS.includes(name0); if(inBuilt) BUILT_SUB=name0;
   const top=inBuilt?"t-built":id;
   /* the Landing Order tab gives its graph the whole width and puts the inspector under it, as cards */
-  const stage=document.querySelector(".stage"); if(stage){ stage.classList.toggle("below",name0==="landing-order"); stage.classList.toggle("solo",name0==="steps"&&!DISPLAY_IN_STEPS); }
+  const stage=document.querySelector(".stage"); if(stage){ stage.classList.toggle("below",name0==="landing-order"); stage.classList.toggle("solo",name0==="steps"&&!DISPLAY_IN_STEPS||name0==="source"); }
   tabs.forEach(t=>{ const on=t.id===top; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });
   bstabs.forEach(t=>{ const on=bsubOf(t)===BUILT_SUB; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; const p=document.getElementById(t.getAttribute("aria-controls")); if(p) p.hidden=!on; });
   const name=name0;
@@ -10876,6 +11284,105 @@ tabKeys(stabs,id=>{ showTestsSub(id.replace("t-tests-","")); try{ history.replac
   if(window.MutationObserver) new MutationObserver(()=>{ const g=gesture; if(!g||shown()||!g.closest||g.closest('[role="tab"],[role="switch"],.hide-button')) return; set(true); }).observe(ins,{childList:true,subtree:true,characterData:true});
   label(); })();
 
+/* ---------- Sound (GUIDANCE.md §6, "Sound"; plan/RULES.md §3, "Sound") ----------
+   This module has one source, the dashboards skill's templates/sounds/board-sound.js: plan/scripts/sounds.js --templates writes it into
+   the three work-board templates word for word, and verify/cases-sound.js fails a template whose copy differs from it.
+   A work board that follows a live run on this machine announces each step and each stage the run completes: a chime the board makes itself
+   (Web Audio, no sound file), then the spoken clips for it, read from docs/plans/.live/sounds/ of the checkout the board is opened from (copied
+   there by plan/scripts/sounds.js; git-ignored, never committed; with no clip there, the chime alone). A step completed speaks three clips
+   in turn: the repository's name clip (repo-<name>), "has completed <step>." (done-<step>) and "Now starting <step>." (next-<step>) for the
+   step the run moved to, this last left out as the run lands. A stage completed speaks its one clip. A clip that is missing or fails to
+   load is skipped and the next one plays. SOUND_SAY holds the words of each step and stage clip; a name clip's words are the repository's
+   name, so a repository's clip is added with no change to the boards. The sound switch in the topbar, shown only while the board follows a live run, is on until it is turned off; the choice is remembered
+   across boards and reloads (localStorage "dashboards-sound", shared by every dashboard of the same origin). A browser plays nothing before
+   the first click or key press on the page: until then the board stays silent, its switch's knob faded and its title saying so.
+   A completion is announced once across the boards open on this machine: the first board able to play it claims it (localStorage
+   "dashboards-sound-said", by repository, issue, and step or stage, for SOUND_ONCE_MS), and every other board leaves it. A run's step
+   completed outranks its stages completed in the same update, and one update speaks once per run. What a board reads in its first
+   SOUND_SETTLE_MS is the state it opened on, never announced, and a step left for a halt, an escalation or a cancellation completed nothing. */
+const SOUND_ONCE_MS=3*60000, SOUND_SETTLE_MS=12000;
+const SOUND_SAY={"done-sizing":"has completed Sizing.","done-interview":"has completed Interview.","done-research":"has completed Research.",
+  "done-architecture":"has completed Architecture.","done-sub-issues":"has completed Sub-issues.","done-boards":"has completed Boards.","done-plan":"has completed Plan.",
+  "done-branch":"has completed Branch.","done-implementation":"has completed Implementation.","done-qa":"has completed Quality Review.",
+  "done-remediation":"has completed Correction.","done-re-plan-then-remediation":"has completed Resolution.","done-document":"has completed Document.",
+  "done-landing":"has completed Landing.","done-state-boards":"has completed State boards.","done-merge":"has completed Merge.",
+  "next-interview":"Now starting Interview.","next-research":"Now starting Research.","next-architecture":"Now starting Architecture.",
+  "next-sub-issues":"Now starting Sub-issues.","next-boards":"Now starting Boards.","next-plan":"Now starting Plan.","next-branch":"Now starting Branch.",
+  "next-implementation":"Now starting Implementation.","next-qa":"Now starting Quality Review.","next-remediation":"Now starting Correction.",
+  "next-re-plan-then-remediation":"Now starting Resolution.","next-document":"Now starting Document.","next-landing":"Now starting Landing.",
+  "next-state-boards":"Now starting State boards.","next-merge":"Now starting Merge.",
+  "stage-re-pass":"Re-pass complete.","stage-write":"Write complete.","stage-check":"Check and accept complete.","stage-consequences":"Write consequences complete.",
+  "stage-report":"Report complete.","stage-generic":"Stage complete."};
+const SOUND=(()=>{ const KEY="dashboards-sound", SAID="dashboards-sound-said", T0=Date.now();
+  const STEPS=["sizing","interview","research","architecture","sub-issues","boards","plan","branch","implementation","qa","remediation","document","landing","state-boards","merge"];
+  const NOT_DONE=["halted","escalated","cancelled"];
+  let ctx=null, sw=null, last="", busy=false; const Q=[];
+  const on=()=>{ try{ return localStorage.getItem(KEY)!=="off"; }catch(e){ return true; } };
+  const allowed=()=>navigator.userActivation&&typeof navigator.userActivation.hasBeenActive==="boolean"?navigator.userActivation.hasBeenActive:!!(ctx&&ctx.state==="running");
+  /* the clips of the checkout this board is opened from: <root>/docs/plans/.live/sounds/ (a view copy under .live/view/ reads the same folder) */
+  const BASE=(()=>{ try{ const m=/^(.*?\/docs\/plans\/)/i.exec(String(location.href).split(/[?#]/)[0]); return m?m[1]+".live/sounds/":null; }catch(e){ return null; } })();
+  function audio(gesture){ if(!ctx&&(gesture||allowed())){ const A=window.AudioContext||window.webkitAudioContext; if(A) try{ ctx=new A(); }catch(e){ ctx=null; } }
+    if(ctx&&ctx.state==="suspended") ctx.resume().catch(()=>{}); return ctx; }
+  function tone(c,f,t,d,g){ const o=c.createOscillator(), v=c.createGain(); o.type="sine"; o.frequency.setValueAtTime(f,t);
+    v.gain.setValueAtTime(0.0001,t); v.gain.exponentialRampToValueAtTime(g,t+0.015); v.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(v); v.connect(c.destination); o.start(t); o.stop(t+d+0.05); }
+  /* a step: two rising notes, a fifth apart, with a faint octave above the second; a stage: one short soft note. Returns its length in ms. */
+  function chime(kind){ const c=audio(); if(!c) return 0; const t=c.currentTime+0.03;
+    try{ if(kind==="step"){ tone(c,587.33,t,0.45,0.14); tone(c,880,t+0.13,0.6,0.12); tone(c,1760,t+0.13,0.35,0.025); return 700; }
+      tone(c,1174.66,t,0.22,0.07); return 300; }catch(e){ return 0; } }
+  /* the completion claimed for this board, unless another board on this machine announced it within SOUND_ONCE_MS */
+  function claim(k){ try{ const now=Date.now(), m=JSON.parse(localStorage.getItem(SAID)||"{}")||{}, n={};
+      Object.keys(m).forEach(x=>{ if(now-Number(m[x])<SOUND_ONCE_MS) n[x]=m[x]; }); if(n[k]) return false;
+      n[k]=now; localStorage.setItem(SAID,JSON.stringify(n)); return true; }catch(e){ return true; } }
+  function label(){ if(!sw) return; const o=on(), ok=allowed(); sw.setAttribute("aria-checked",String(o)); sw.classList.toggle("waiting",o&&!ok);
+    sw.title=!o?"Sound off. Click to announce each step and stage the run completes."
+      :ok?`Sound on: each step and stage the run completes is announced${last?` (last: "${last}")`:""}. Click to turn it off.`
+      :"Sound on, silent until your first click or key press on this page, as the browser requires. Click here to turn it off."; }
+  function next(){ if(busy) return; const it=Q.shift(); if(!it) return;
+    if(!on()||!allowed()){ Q.length=0; label(); return; }
+    if(!claim(it.key)){ next(); return; }
+    const list=Array.isArray(it.clips)&&it.clips.length?it.clips:[it.clip];
+    busy=true; last=list.map(c=>/^repo-/.test(c)?it.name||"":SOUND_SAY[c]||"").filter(Boolean).join(" "); label();
+    let ended=false; const done=()=>{ if(ended) return; ended=true; busy=false; setTimeout(next,300); };
+    /* the clips one after the other: each that ends, fails to load or plays past six seconds gives way to the next */
+    const play=i=>{ if(i>=list.length||!BASE||!window.Audio){ done(); return; } let gone=false; const go=()=>{ if(gone) return; gone=true; play(i+1); };
+      try{ const a=new Audio(BASE+list[i]+".mp3"); a.onended=go; a.onerror=go; const p=a.play(); if(p&&p.catch) p.catch(go); }catch(e){ go(); return; }
+      setTimeout(go,6000); };
+    setTimeout(()=>play(0),chime(it.kind)); }
+  /* each completion of one update, [{key, kind, clip}], queued once its board has settled and while the sound is on */
+  function announce(list){ if(!Array.isArray(list)||!list.length||Date.now()-T0<SOUND_SETTLE_MS||!on()) return;
+    list.forEach(x=>{ if(x&&x.key&&SOUND_SAY[x.clip]&&!Q.some(y=>y.key===x.key)) Q.push(x); });
+    setTimeout(next,150+Math.floor(Math.random()*700)); }
+  const stepDone=(a,b)=>a&&b&&a!==b&&STEPS.includes(String(a))&&!NOT_DONE.includes(String(b))?String(a):null;
+  const rounds=x=>(x&&x.state==="done"?1:0)+(x&&Array.isArray(x.rounds)?x.rounds.length:0);
+  function stagesDone(A,B){ const was=new Map((Array.isArray(A)?A:[]).filter(x=>x&&x.id!=null).map(x=>[String(x.id),x]));
+    return (Array.isArray(B)?B:[]).filter(x=>x&&x.id!=null&&x.state==="done"&&!x.late&&rounds(x)>rounds(was.get(String(x.id)))); }
+  /* the remediation step on the route that re-plans first, which the board names Resolution; on any other route, Correction */
+  const resolution=w=>/^(re-)?plan/.test(String(((w.remediation&&typeof w.remediation==="object"?w.remediation:{}).route)||""));
+  /* a repository's name clip, repo-<its name in lower case>; its words are the name */
+  const nameOf=repo=>String(repo||"").split("/").pop().trim(), nameClip=repo=>{ const n=nameOf(repo).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); return n?"repo-"+n:null; };
+  /* what one run completed between two of its states (wip, or a tracking board's unit.live, or a work board's row): its step, else its last stage */
+  function said(repo,issue,a,b){ a=a&&typeof a==="object"?a:{}; b=b&&typeof b==="object"?b:{}; if(issue==null) return [];
+    const k=`${String(repo||"").toLowerCase()}#${issue}`, s=stepDone(a.step,b.step);
+    if(s){ const to=String(b.step), done=s==="remediation"&&resolution(a)?"done-re-plan-then-remediation":"done-"+s,
+        nx=to==="remediation"&&resolution(b)?"next-re-plan-then-remediation":"next-"+to, nm=nameClip(repo);
+      return [{key:`${k}|step|${s}`,kind:"step",clip:done,clips:[...(nm?[nm]:[]),done,...(SOUND_SAY[nx]?[nx]:[])],name:nameOf(repo)}]; }
+    const of=(w,f)=>w[f]&&typeof w[f]==="object"?w[f].stages:null;
+    const st=[...stagesDone(of(a,"plan"),of(b,"plan")).map(x=>["plan",x]),...stagesDone(of(a,"architecture"),of(b,"architecture")).map(x=>["arch",x]),...stagesDone(a.stages,b.stages).map(x=>["impl",x])];
+    if(!st.length) return [];
+    const [kd,x]=st[st.length-1], clip=kd!=="impl"&&SOUND_SAY["stage-"+x.id]?"stage-"+x.id:"stage-generic";
+    return [{key:`${k}|stage|${kd}:${x.id}:${rounds(x)}`,kind:"stage",clip}]; }
+  /* the switch, put in the topbar left of the inspector switch (or the theme switch) once the board follows a live run */
+  function mount(){ if(sw) return; const th=document.getElementById("inspector-switch")||document.getElementById("theme"), tools=th&&th.parentElement; if(!tools) return;
+    sw=document.getElementById("sound-switch"); if(!sw){ sw=document.createElement("button"); sw.id="sound-switch"; tools.insertBefore(sw,th); }
+    sw.className="switch"; sw.type="button"; sw.setAttribute("role","switch"); sw.setAttribute("aria-label","Sound: announce each step and stage the run completes");
+    if(!sw.querySelector(".switch-track")) sw.innerHTML='<span class="switch-word">sound</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>';
+    sw.addEventListener("click",()=>{ const o=!on(); try{ localStorage.setItem(KEY,o?"on":"off"); }catch(e){} if(o) chime("stage"); else Q.length=0; label(); });
+    label(); }
+  /* the page's first click or key press lets the browser play: the audio is opened inside that gesture */
+  if(document.addEventListener) ["pointerdown","keydown"].forEach(t=>document.addEventListener(t,()=>{ if(on()) audio(true); setTimeout(label,0); },{capture:true,passive:true}));
+  if(window.addEventListener) window.addEventListener("storage",e=>{ if(e.key===KEY) label(); });
+  return {mount,announce,said,on}; })();
 /* ---------- Live updates (plan/RULES.md §1, "plan.js"; §3, "Live updates") ----------
    embed.js writes plan.js beside the board: plan.json as a script that hands the data to dashboardLive(). While the run is live (not
    landed, not cancelled) and the board is a local copy (opened from disk, or served from this machine; a copy published elsewhere is
@@ -10912,15 +11419,22 @@ function dashboardRedraw(data){
   if(!data||typeof data!=="object") return false;
   const j=JSON.stringify(data); if(j===LIVE.json){ liveChip(); return false; }
   const keep={x:window.scrollX,y:window.scrollY,tab:CUR_TAB,insp:INSPECTED,is:($("#inspector")||{}).scrollTop||0,cf:($("#chain-frame")||{}).scrollLeft||0};
+  const heard=soundSaid(PLAN,data);
   LIVE.json=j; PLAN=data; derive(); renderAll();
   show("t-"+(document.getElementById("t-"+keep.tab)?keep.tab:"design"),true); replayInspect(keep.insp);
   const ins=$("#inspector"); if(ins) ins.scrollTop=keep.is; const cf=$("#chain-frame"); if(cf) cf.scrollLeft=keep.cf;
   window.scrollTo(keep.x,keep.y);
-  LIVE.last=Date.now(); liveChip(); if(!runLive()) stopLive();
+  LIVE.last=Date.now(); liveChip(); SOUND.announce(heard); if(!runLive()) stopLive();
   return true; }
 window.dashboardRedraw=dashboardRedraw;
 /* a sidecar older than the data shown never replaces it: a live update moves the board forward only */
 const stampOf=P=>{ const W=(P&&P.wip)||{}, st=[W.updated,W.since,...((P&&P.rows)||[]).map(r=>r&&r.unit&&r.unit.live&&r.unit.live.updated)].map(v=>Date.parse(String(v||""))).filter(n=>!isNaN(n)); return st.length?Math.max(...st):null; };
+/* what the update completed (SOUND, above): the run's own steps and stages, and on a tracking board each unit's run it mirrors (unit.live); an
+   update older than the data shown, such as the tracked file shown again in place of a fresher view copy, completed nothing */
+function soundSaid(A,B){ const a=stampOf(A), b=stampOf(B); if(!A||!B||(a!=null&&b!=null&&b<a)) return [];
+  const repo=B.repo||A.repo, out=SOUND.said(repo,B.issue,A.wip,B.wip), was=new Map((A.rows||[]).filter(r=>r&&r.unit&&r.unit.issue).map(r=>[r.unit.issue,r.unit.live]));
+  (B.rows||[]).forEach(r=>{ const u=r&&r.unit; if(u&&u.issue&&u.live&&was.has(u.issue)) out.push(...SOUND.said(repo,u.issue,was.get(u.issue),u.live)); });
+  return out; }
 window.dashboardLive=(id,data)=>{ if(id!=="plan") return; if(followData(data)) return; LIVE.got=true; const a=stampOf(data), b=dataStamp(); if(a!=null&&b!=null&&a<b){ liveChip(); return; } dashboardRedraw(data); };
 /* The view copy, followed (plan/RULES.md §1, "The tracked board follows its view copy"; §4, "The live view of a landing"). The land's own steps go only
    into the git-ignored view copy (docs/plans/.live/view/<folder>/), so the tracked board, committed at the Document step, would read that step
@@ -10966,6 +11480,7 @@ function stopLive(){ if(LIVE.timer) clearInterval(LIVE.timer); LIVE.timer=null; 
 function startLive(){ LIVE.last=dataStamp()!=null?Math.min(Date.now(),dataStamp()):Date.now(); liveChip();
   if(LIVE.tick==null) LIVE.tick=setInterval(liveChip,1000);
   if(runLive()&&LIVE_LOCAL&&!LIVE.timer) LIVE.timer=setInterval(()=>{ poll(); pollProgress(); },LIVE_POLL_MS);
+  if(runLive()&&LIVE_LOCAL) SOUND.mount();
   pollProgress();
   /* the live views on this machine: the live repository work board, and the rendered Markdown copies */
   liveMark(`${UP}docs/plans/.live/index.js`,"board",b=>{ if(b){ LIVE_WB=relTo(`${UP}docs/plans/.live/index.js`,String(b)); renderHeader(); renderContext(); } });
@@ -10993,10 +11508,13 @@ const hash=decodeURIComponent(location.hash.replace("#",""));
 let start="t-design"; if(hash&&document.getElementById("t-"+hash)) start="t-"+hash; else if(hash==="timeline"||hash==="p-timeline") start="t-design"; else if(hash==="chain"&&document.getElementById("t-landing-order")) start="t-landing-order"; /* the tab's old name */
 else if(/^impact\./.test(hash)&&document.getElementById("t-impact")) start="t-impact"; /* an Impact card, "#impact.<entry>" */
 else if(/^tests\.(added|amended|relevant|other)$/.test(hash)&&document.getElementById("t-tests")){ start="t-tests"; TESTS_SUB=hash.slice(6); } /* a sub-Tab of Tests, "#tests.<sub>" */
+/* a sub-Tab of Source, "#source.plan", "#source.annotated", "#source.redline", "#source.data" (plan/RULES.md §1, "The Source Tab") */
+const SRC_START=/^source\.(plan|annotated|redline|data)$/.exec(hash); if(SRC_START) start="t-source";
 if(/^tests\.[\w-]+$/.test(hash)&&TESTS_EXTRA.includes(hash.slice(6))){ start="t-tests"; TESTS_SUB=hash.slice(6); } /* a sub-Tab of Tests a display adds */
 show(start);
+if(SRC_START) srcShow(SRC_START[1]==="plan"?"plain":SRC_START[1],"");
 if(/^impact\./.test(hash)) goImpact(hash.slice("impact.".length));
-else if(hash&&hash!=="chain"&&!/^tests\./.test(hash)&&!document.getElementById("t-"+hash)){ const [rowId,col,optId]=hash.split("."); if(ROWS.some(r=>r.id===rowId)){
+else if(hash&&hash!=="chain"&&!/^tests\./.test(hash)&&!SRC_START&&!document.getElementById("t-"+hash)){ const [rowId,col,optId]=hash.split("."); if(ROWS.some(r=>r.id===rowId)){
   /* "#<row>.<verdict|built>.s<n>" opens statement n's reference, its excerpt in the inspector */
   if(/^s\d+$/.test(optId||"")&&["verdict","built"].includes(col)){ select(rowId,col); inspectRef(rowId,col,+optId.slice(1)); }
   else select(rowId,COLS.some(c=>c.key===col)?col:"gap",optId); const el=document.getElementById("row-"+rowId); if(el) el.scrollIntoView({block:"center"}); } }
