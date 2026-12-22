@@ -11,9 +11,8 @@ package com.spartanlabs.bottools.id
  * Converting from and to JDA is one call each way: `RoleId(role.idLong)` and `roleId.value`. JDA reports an absent id
  * as `0`, so a caller that may meet one tests for it first and decides what the absence means.
  *
- * This class reads no text and has no `parse`: code that turns text into an id checks for `0` before it constructs one.
- * A value class's check runs only through its constructor, so an id read from stored data is built after the stored `0`
- * has been mapped to the absence it stands for.
+ * This class reads no text and has no `parse`: code that turns text or stored data into an id maps a `0` to the
+ * absence it stands for before it constructs one.
  *
  * @property value the snowflake, as a signed `Long`; never `0`.
  * @throws IllegalArgumentException if [value] is `0`.
@@ -25,6 +24,10 @@ public value class RoleId(public val value: Long) {
         require(value != 0L) { "A RoleId is never 0" }
     }
 
-    /** The unsigned decimal form of [value], as JDA's `getId()` prints it: `-1` prints `18446744073709551615`. */
+    /**
+     * The unsigned decimal form of [value], as JDA's `getId()` prints it: `-1` prints `18446744073709551615`.
+     *
+     * @return [value] read as unsigned, in decimal digits with no sign.
+     */
     override fun toString(): String = value.toULong().toString()
 }

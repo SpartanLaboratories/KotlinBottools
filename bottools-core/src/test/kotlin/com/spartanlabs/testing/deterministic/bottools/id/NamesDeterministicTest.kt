@@ -48,6 +48,7 @@ class NamesDeterministicTest {
         NameKind.ALL.forEach { kind ->
             assertEquals(Result.success(kind.create("dota2")), kind.parse("dota2"), kind.typeName)
             assertEquals(Result.success(kind.create("dota2.matches")), kind.parse("dota2.matches"), kind.typeName)
+            // "\uFF41" is U+FF41, the fullwidth a.
             listOf("Dota2", "", "a__b", "\uFF41").forEach { text ->
                 assertEquals(
                     "The text is not valid: expected $phrase",

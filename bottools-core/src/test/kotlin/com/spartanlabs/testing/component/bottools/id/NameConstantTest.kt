@@ -19,7 +19,7 @@ import kotlin.test.assertEquals
 /**
  * Component tests - the documented form of an owner's constant, written outside the names' package: an extension
  * property with a getter on each of the six companions reads as `X.Example` and equals what `parse` gives for its text,
- * so each companion is public and extensible from another module's package.
+ * so each companion is public and extensible from another package.
  */
 class NameConstantTest {
 

@@ -27,8 +27,10 @@ class NameParseTest {
 
     private val valid = listOf("a", "dota2", "dota2.matches", "reactionroles.default_role", "a".repeat(64))
 
+    // "\uFF41" is U+FF41, the fullwidth a.
     private val invalid = listOf("", "Zq9xW", "a..b", "a__b", "2fast", "a-b", " a", "\uFF41", "a".repeat(65))
 
+    // Each must fail without a throw: empty, a lone surrogate, NUL, past the bound and oversized.
     private val hostile = listOf("", "\uD835", "\u0000", "a".repeat(70), "a".repeat(1_000_000))
 
     private fun failureOf(kind: NameKind, text: String): ValueFormatException {
@@ -60,6 +62,8 @@ class NameParseTest {
 
     @Test
     fun `every invalid text fails with the one phrase, the constructor's own`() {
+        // The phrase is taken from the constructor's own message, so the failures of parse are checked against its
+        // wording.
         val constructorPhrase = assertFailsWith<IllegalArgumentException> { NameKind.ALL.first().create("A") }
             .message.orEmpty().removePrefix("The name is not valid: expected ")
         val phrases = NameKind.ALL.flatMap { kind -> invalid.map { text -> failureOf(kind, text).expected } }.toSet()

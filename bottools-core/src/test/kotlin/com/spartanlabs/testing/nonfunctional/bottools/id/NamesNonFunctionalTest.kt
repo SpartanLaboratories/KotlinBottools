@@ -34,6 +34,7 @@ import kotlin.test.assertTrue
  */
 class NamesNonFunctionalTest {
 
+    //region Inputs
     private val oversized = listOf(
         "a".repeat(HUGE),
         "a.".repeat(HUGE / 2),
@@ -46,8 +47,11 @@ class NamesNonFunctionalTest {
     // The parts of the sentinels, any of which in a message would show the input leaked.
     private val sentinelParts = listOf("secret", "token", "zx9")
 
+    // "\uFF41" is U+FF41, the fullwidth a.
     private val mixed = listOf("dota2", "dota2.matches", "Dota2", "", "a__b", "a".repeat(BOUNDARY), "\uFF41", "a_b.c")
+    //endregion
 
+    //region Robustness and security
     @Test
     fun `an input far past the bound fails cleanly`() {
         NameKind.ALL.forEach { kind ->
@@ -75,7 +79,9 @@ class NamesNonFunctionalTest {
             assertEquals("secret_token", kind.parse("secret_token").getOrThrow().toString(), kind.typeName)
         }
     }
+    //endregion
 
+    //region Concurrency
     @Test
     fun `parse is safe from many threads`() {
         NameKind.ALL.forEach { kind ->
@@ -93,7 +99,9 @@ class NamesNonFunctionalTest {
             }
         }
     }
+    //endregion
 
+    //region Cost
     @Test
     fun `an oversized input costs the same as one just past the bound`() {
         val boundary = "a".repeat(BOUNDARY)
@@ -111,7 +119,9 @@ class NamesNonFunctionalTest {
             )
         }
     }
+    //endregion
 
+    //region Helpers
     private fun assertHoldsNoSentinel(shown: String, context: String) {
         sentinelParts.forEach { part -> assertFalse(shown.contains(part, ignoreCase = true), "$context: $shown") }
     }
@@ -143,7 +153,9 @@ class NamesNonFunctionalTest {
 
     // The nanoseconds one round took for a batch of each input.
     private class Round(val boundary: Long, val huge: Long)
+    //endregion
 
+    //region Constants
     private companion object {
         // The parse calls one measurement makes.
         const val BATCH: Int = 10_000
@@ -172,4 +184,5 @@ class NamesNonFunctionalTest {
         // The parse calls each thread makes.
         const val CALLS_PER_THREAD: Int = 10_000
     }
+    //endregion
 }

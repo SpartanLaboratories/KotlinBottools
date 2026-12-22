@@ -30,6 +30,7 @@ class NameConstructorTest {
         "The name is not valid: expected one or more dot-separated segments of lowercase letters and digits, " +
             "each starting with a letter, with single underscores allowed inside a segment, at most 64 characters in all"
 
+    // "\uFF41" is U+FF41, the fullwidth a.
     private val invalid = listOf("Zq9xW", "", " a", "A", "a..b", "a__b", "2fast", "a-b", "\uFF41", "a".repeat(65))
 
     @Test
@@ -82,10 +83,12 @@ class NameConstructorTest {
 
             assertTrue(Modifier.isFinal(type.modifiers), "$kind is final")
             assertTrue(Comparable::class.java.isAssignableFrom(type), "$kind is Comparable")
+            // box-impl is the static boxing method the compiler generates for a value class.
             assertTrue(
                 type.declaredMethods.any { it.name == "box-impl" && Modifier.isStatic(it.modifiers) },
                 "$kind is a value class",
             )
+            // Companion is the static field a companion object compiles to.
             assertTrue(
                 type.declaredFields.any { it.name == "Companion" && Modifier.isStatic(it.modifiers) },
                 "$kind has a Companion",

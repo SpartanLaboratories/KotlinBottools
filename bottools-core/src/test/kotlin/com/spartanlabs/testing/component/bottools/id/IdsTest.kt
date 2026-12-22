@@ -80,10 +80,12 @@ class IdsTest {
             val type = kind.type
 
             assertTrue(Modifier.isFinal(type.modifiers), "$kind is final")
+            // box-impl is the static boxing method the compiler generates for a value class.
             assertTrue(
                 type.declaredMethods.any { it.name == "box-impl" && Modifier.isStatic(it.modifiers) },
                 "$kind is a value class",
             )
+            // A companion object compiles to a static field and a nested class, both named Companion.
             assertTrue(type.declaredFields.none { it.name == "Companion" }, "$kind has no Companion field")
             assertTrue(type.declaredClasses.none { it.simpleName == "Companion" }, "$kind has no Companion class")
             assertTrue(type.methods.none { it.name.startsWith("parse") }, "$kind has no parse")

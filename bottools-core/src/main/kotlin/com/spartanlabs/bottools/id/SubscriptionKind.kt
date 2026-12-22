@@ -11,16 +11,17 @@ import com.spartanlabs.bottools.failure.ValueFormatException
  * The grammar: one or more segments joined by `.`, each a lowercase letter followed by lowercase letters and digits,
  * with single underscores allowed inside a segment, and the whole text at most 64 characters, dots included. `dota2`,
  * `dota2.matches` and `default_role` are names; `Dota2`, `2fast`, `a..b`, `a_` and `a__b` are not. The grammar may
- * loosen in a later release and never tighten, because a stored name that no longer parses is unreadable.
+ * loosen in a later release and never tighten.
  *
  * The constructor serves literals in code and throws [IllegalArgumentException] for a text outside the grammar. Data,
- * such as a stored row, a typed command or an import, enters through [parse], never through the constructor: a value
- * class's check runs only through its constructor, and reflection, a mock or generated code can skip it.
+ * such as a stored row, a typed command or an import, enters only through [parse], never through the constructor.
+ * The grammar is guaranteed for values made by those two; one made around them, by reflection, a mock or generated
+ * code, is unchecked.
  *
  * Core defines no subscription kind. The module that polls a kind defines its constant, see [Companion].
  *
  * @property value the text, in the grammar. By convention its first segment is the owner's (`dota2.matches`,
- *   `reactionroles.default_role`), a convention the runtime's registry can check and the grammar does not.
+ *   `reactionroles.default_role`), a convention of the owning modules that the grammar does not check.
  * @throws IllegalArgumentException if [value] is outside the grammar; the message holds the grammar's phrase, never
  *   [value].
  */
@@ -31,10 +32,20 @@ public value class SubscriptionKind(public val value: String) : Comparable<Subsc
         NameSyntax.requireValid(value, NameSyntax.NAME_MAX_LENGTH)
     }
 
-    /** Orders by [value]; for the grammar's ASCII-only text that is the UTF-8 byte order the storage ports pin. */
+    /**
+     * Orders by [value]; for the grammar's ASCII-only text that is also the order of the text's UTF-8 bytes, so a store
+     * that sorts names by their bytes sorts them the same way.
+     *
+     * @param other the name to compare with.
+     * @return a negative number, zero or a positive number as this name sorts before, with or after [other].
+     */
     override fun compareTo(other: SubscriptionKind): Int = value.compareTo(other.value)
 
-    /** The text alone. */
+    /**
+     * The text alone.
+     *
+     * @return [value], with nothing added.
+     */
     override fun toString(): String = value
 
     /**
@@ -63,7 +74,7 @@ public value class SubscriptionKind(public val value: String) : Comparable<Subsc
          * `"Dota2"` fail. A text outside the grammar is a [Result.failure] holding a [ValueFormatException] whose
          * `expected` is the grammar's phrase, the same one the constructor's message carries and never the text.
          *
-         * Unlike the `parse` of the standard library, which throws, this returns a [Result].
+         * The call is pure: it holds no state and may be called from any thread concurrently.
          *
          * @param text the text to read, as stored or typed.
          * @return `Result.success` of the name, or `Result.failure` of a [ValueFormatException].

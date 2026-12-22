@@ -22,16 +22,20 @@ import kotlin.test.assertIs
  */
 class NameSyntaxDeterministicTest {
 
+    //region Fixtures
     private val phrase64 =
         "one or more dot-separated segments of lowercase letters and digits, each starting with a letter, " +
             "with single underscores allowed inside a segment, at most 64 characters in all"
 
+    // 67 differs from the names' 64 on purpose, so the rows show that the bound parameter is honored.
     private val phrase67 =
         "one or more dot-separated segments of lowercase letters and digits, each starting with a letter, " +
             "with single underscores allowed inside a segment, at most 67 characters in all"
 
     private fun valid(text: String, maxLength: Int = 64): Boolean = NameSyntax.isValid(text, maxLength)
+    //endregion
 
+    //region Accepted names
     @Test
     fun `valid names`() {
         assertEquals(true, valid("a"))
@@ -48,11 +52,14 @@ class NameSyntaxDeterministicTest {
         assertEquals(true, valid("a_b.c_d"))
         assertEquals(true, valid("kv.core"))
     }
+    //endregion
 
+    //region The bound
     @Test
     fun `the bound, dots counted`() {
         assertEquals(true, valid("a".repeat(64)))
         assertEquals(false, valid("a".repeat(65)))
+        // A dot counts toward the 64: each row below lands on the bound or one past it.
         assertEquals(true, valid("a".repeat(31) + "." + "a".repeat(32)))
         assertEquals(false, valid("a".repeat(32) + "." + "a".repeat(32)))
         assertEquals(false, valid("a".repeat(63) + "."))
@@ -67,7 +74,9 @@ class NameSyntaxDeterministicTest {
         assertEquals(false, valid("ab", maxLength = 1))
         listOf(0, 1, 64, 67, Int.MAX_VALUE).forEach { bound -> assertEquals(false, valid("", maxLength = bound)) }
     }
+    //endregion
 
+    //region Refused text
     @Test
     fun `empty text and empty segments`() {
         assertEquals(false, valid(""))
@@ -131,6 +140,7 @@ class NameSyntaxDeterministicTest {
         assertEquals(false, valid("\uFF41"))
         // U+0131, the dotless i.
         assertEquals(false, valid("\u0131"))
+        // U+00E9, e with an acute accent, alone and after a letter; U+00DF, the sharp s.
         assertEquals(false, valid("\u00E9"))
         assertEquals(false, valid("a\u00E9"))
         assertEquals(false, valid("\u00DF"))
@@ -143,7 +153,9 @@ class NameSyntaxDeterministicTest {
         // A lone surrogate.
         assertEquals(false, valid("a\uD835"))
     }
+    //endregion
 
+    //region The phrase, the message and the failure
     @Test
     fun `expected is constant per bound`() {
         assertEquals(phrase64, NameSyntax.expected(64))
@@ -181,4 +193,5 @@ class NameSyntaxDeterministicTest {
         assertEquals(phrase67, at67.expected)
         assertEquals("The text is not valid: expected $phrase67", at67.message)
     }
+    //endregion
 }

@@ -26,6 +26,7 @@ class IdsDeterministicTest {
             // A real snowflake.
             assertEquals("175928847299117063", kind.printed(175928847299117063L), kind.typeName)
             assertEquals("9223372036854775807", kind.printed(Long.MAX_VALUE), kind.typeName)
+            // A negative Long prints unsigned: the sign bit alone is 2^63, and -1 and -2 are 2^64 - 1 and 2^64 - 2.
             assertEquals("9223372036854775808", kind.printed(Long.MIN_VALUE), kind.typeName)
             assertEquals("18446744073709551615", kind.printed(-1L), kind.typeName)
             assertEquals("18446744073709551614", kind.printed(-2L), kind.typeName)
