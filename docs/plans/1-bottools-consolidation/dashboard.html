@@ -128,15 +128,17 @@ h1 a.ghn:hover{border-bottom-color:var(--ink)}
 .chip .stepbar{margin:6px 0 1px}
 .chip .stepbar>li{min-height:20px;padding:2px 14px 2px 18px;font-size:12.5px}
 /* The header's two halves (GUIDANCE.md §6, "The header"): from 940 px the intro (the title, the issue line, the function) fills the
-   left half and the tags stand in the right half beside it, each a small card with its label over its value, growing to fill its line, a
-   long one across the half (.wide); under 940 px the two stack and the tags wrap as chips, the label before the value. The topbar (the breadcrumb, the
-   live indicator, the theme switch) runs across the top. The same rules on every dashboard type. */
+   left half and the tags stand in the right half beside it, each its label over its value, in two columns (.hcol): the first the status
+   and then one tag per system, the second the other facts; a tracking board's chain across both (.wide) above them. Under 940 px the two
+   halves stack, the columns dissolve and the tags wrap as chips, the label before the value. The topbar (the breadcrumb, the live
+   indicator, the theme switch) runs across the top. The two halves are the same on every dashboard type. */
 .issueline{font:500 20px/1.25 var(--display);letter-spacing:.01em;color:var(--ink);margin:0 0 10px;max-width:40ch;overflow-wrap:anywhere}
 .issueline a{text-decoration:none;border-bottom:1px solid var(--line)}
 .issueline a:hover{border-bottom-color:var(--ink)}
 .chip .ck{font:600 12px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .chip .sysl{display:inline-flex;align-items:center;margin-right:10px;white-space:nowrap}
 .chip .sysl:last-child{margin-right:0}
+.chips>.hcol{display:contents}
 @media (min-width:940px){
   header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:40px}
   header>.topbar{grid-column:1/-1;grid-row:1}
@@ -146,10 +148,12 @@ h1 a.ghn:hover{border-bottom-color:var(--ink)}
   header>.issueline{grid-column:1;grid-row:3}
   header>.function{grid-column:1;grid-row:4;max-width:none}
   header>.chips{grid-column:2;grid-row:2/-1;align-self:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin:6px 0 6px;border-top:3px solid var(--rule)}
-  header>.chips>.chip{display:block;padding:9px 12px 10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font:500 15px/1.3 var(--sans);color:var(--ink)}
-  header>.chips>.chip .ck{display:block;margin:0 0 3px}
-  header>.chips>.chip b{font:700 18px/1.2 var(--display);letter-spacing:.02em}
-  header>.chips>.chip.status.planned{border-bottom-style:dashed;border-bottom-color:var(--muted)}
+  header>.chips>.hcol{display:flex;flex-direction:column;min-width:0}
+  header>.chips .chip{display:block;padding:9px 12px 10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font:500 15px/1.3 var(--sans);color:var(--ink)}
+  header>.chips .chip .ck{display:block;margin:0 0 3px}
+  header>.chips .chip b{font:700 18px/1.2 var(--display);letter-spacing:.02em}
+  header>.chips .sysl{white-space:normal;margin-right:0}
+  header>.chips .chip.status.planned{border-bottom-style:dashed;border-bottom-color:var(--muted)}
   header>.chips>.chip.wide{grid-column:1/-1}
 }
 
@@ -5162,8 +5166,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "live": {
           "step": "implementation",
           "since": "2026-12-07T00:33:53Z",
-          "updated": "2026-12-21T22:10:35Z",
-          "detail": "1 of 9 units landed; #65 in progress; #66 up next.",
+          "updated": "2026-12-22T17:01:07Z",
+          "detail": "2 of 9 units landed; #66 complete, awaiting its landing; #67 up next.",
           "steps": [
             "sizing",
             "interview",
@@ -6050,15 +6054,41 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                   "from": "2026-12-22T02:54:29Z",
                   "to": "2026-12-22T03:00:08Z",
                   "ms": 339000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-22T03:00:08Z",
+                  "to": "2026-12-22T04:23:35Z",
+                  "ms": 5007000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-22T14:38:42Z",
+                  "to": "2026-12-22T14:39:33Z",
+                  "ms": 51000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-22T14:39:33Z",
+                  "to": "2026-12-22T14:50:36Z",
+                  "ms": 663000
                 }
               ],
-              "activeMs": 13343000,
+              "activeMs": 19064000,
               "untimed": 1,
               "rows": 7,
               "asBuilt": {
-                "as-planned": 3,
-                "amended": 2,
-                "pending": 2
+                "as-planned": 5,
+                "amended": 2
               },
               "qa": [
                 {
@@ -6093,6 +6123,97 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                 }
               ],
               "sized": "2026-12-21T22:10:35Z",
+              "merged": "2026-12-22T14:50:36Z"
+            }
+          },
+          {
+            "issue": 66,
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 1",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-22T15:20:20Z",
+                  "to": "2026-12-22T15:33:09Z",
+                  "ms": 769000
+                },
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 2",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-22T16:12:01Z",
+                  "to": "2026-12-22T16:14:53Z",
+                  "ms": 172000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-22T16:14:53Z",
+                  "to": "2026-12-22T16:14:53Z",
+                  "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-22T16:14:53Z",
+                  "to": "2026-12-22T16:45:23Z",
+                  "ms": 1830000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-22T16:45:23Z",
+                  "to": "2026-12-22T16:46:22Z",
+                  "ms": 59000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-22T16:46:22Z",
+                  "to": "2026-12-22T16:57:47Z",
+                  "ms": 685000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 50,
+                  "from": "2026-12-22T16:57:47Z",
+                  "to": "2026-12-22T17:01:07Z",
+                  "ms": 200000
+                }
+              ],
+              "activeMs": 3715000,
+              "untimed": 1,
+              "rows": 10,
+              "asBuilt": {
+                "as-planned": 7,
+                "pending": 3
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "approved",
+                  "at": "2026-12-22T17:01:07Z",
+                  "findings": {
+                    "test": 0,
+                    "code": 0
+                  },
+                  "route": null
+                }
+              ],
+              "sized": "2026-12-22T15:20:20Z",
               "merged": null
             }
           }
@@ -7632,7 +7753,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   },
   "issueBoards": {
     "64": "4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
-    "65": "4-phase-2-core-foundation/65-test-fixtures-packaging/dashboard.html"
+    "66": "4-phase-2-core-foundation/66-ids-and-names/dashboard.html"
   }
 }
 </script>
@@ -8797,22 +8918,22 @@ function renderHeader(){
   $("#issueline").innerHTML=PLAN.issueTitle?`<span data-issue-title="${esc(PLAN.issue)}">${rich(PLAN.issueTitle)}</span>`:"";
   const b=PLAN.baseline||{}, a=PLAN.asBuilt;
   const statusText={planned:"planned · nothing built",building:"building",built:"built",abandoned:"abandoned"}[PLAN.status]||PLAN.status;
-  /* the tags (GUIDANCE.md §6, "The header"): each its label (.ck) and its value; one tag for the systems, each with its swatch */
+  /* the tags (GUIDANCE.md §6, "The header"): each its label (.ck) and its value, in two columns (.hcol): the first the status, then one
+     tag per system the issue touches, its swatch and its name, the name the link to its system board where it has one; the second the
+     other facts in their order. A tracking board's status, its chain, stands across both columns above them. Under 940 px the columns
+     dissolve and the tags wrap as chips in the same order. */
   const tag=(ck,v,cls)=>`<span class="chip${cls?" "+cls:""}"><span class="ck">${ck}</span> ${v}</span>`;
-  const sysGroups=[...SYSTEMS.reduce((m,s)=>{ const k=s.top||s.name; if(!m.has(k)) m.set(k,[]); m.get(k).push(s); return m; },new Map())];
-  const chips=[
-    TRACKING?chainChip():tag("status",`<b>${esc(statusText)}</b>`,`status ${esc(PLAN.status)}`),
+  const sysTags=SYSTEMS.map(s=>tag("system",`<span class="sysl"><span class="sw" data-sys="${esc(s.slug)}"></span>${boardHref(s)?`<a href="${esc(boardHref(s))}">${esc(s.name)}</a>`:esc(s.name)}${s.status==="planned"?" · planned":s.status==="archived"?" · ⊟ archived":""}</span>`));
+  const first=[TRACKING?"":tag("status",`<b>${esc(statusText)}</b>`,`status ${esc(PLAN.status)}`),...sysTags].filter(Boolean);
+  const second=[
     PLAN.parent&&PLAN.parent.issue?tag("part of",`${ilink(PLAN.parent.issue)}${boardOf(PLAN.parent.issue)?` ${ghlink(PLAN.parent.issue)}`:""}`):"",
     /* a fix to an earlier plan's work (plan/RULES.md §1): the landed issue it fixes, its board first */
     PLAN.fixOf&&PLAN.fixOf.issue?tag("fix to",`${ilink(PLAN.fixOf.issue)}${boardOf(PLAN.fixOf.issue)?` ${ghlink(PLAN.fixOf.issue)}`:""}`):"",
     SHOW_BRANCH?tag("branch",`<b>${esc(shownBranch())}</b>`):"",
     tag("baseline",`<b>${esc(b.ref||"")} ${esc(b.sha||"")}</b>${b.date?` · ${when(b.date)}`:""}`),
     a?tag("as built",`<b>${esc(asBuiltInto(PLAN)||a.ref||"")} ${esc(a.sha||"")}</b>${a.date?` · ${when(a.date)}`:""}${a.pr?` · ${prlink(a.pr)}`:""}`):tag("as built","<b>—</b> · not landed","status planned"),
-    a&&a.version?tag("ships as",`<b>${esc(a.version)}</b>`):"",
-    /* one entry per system, or per top-level system when several of its parts are on the board */
-    sysGroups.length?tag(sysGroups.length===1?"system":"systems",sysGroups.map(([top,ps])=>{ const s=ps[0], one=ps.length===1, nm=one?s.name:top;
-      return `<span class="sysl"><span class="sw" data-sys="${esc(s.slug)}"></span>${one&&boardHref(s)?`<a href="${esc(boardHref(s))}">${esc(nm)}</a>`:esc(nm)}${one?"":` · ${plural(ps.length,"part")}`}${ps.every(x=>x.status==="planned")?" · planned":ps.every(x=>x.status==="archived")?" · ⊟ archived":""}</span>`; }).join(""),sysGroups.length>2?"wide":""):""].filter(Boolean);
-  $("#chips").innerHTML=chips.join(""); paint($("#chips"));
+    a&&a.version?tag("ships as",`<b>${esc(a.version)}</b>`):""].filter(Boolean);
+  $("#chips").innerHTML=(TRACKING?chainChip():"")+`<div class="hcol">${first.join("")}</div><div class="hcol">${second.join("")}</div>`; paint($("#chips"));
 }
 
 /* ---------- The WIP strip (plan/RULES.md §3) ---------- */

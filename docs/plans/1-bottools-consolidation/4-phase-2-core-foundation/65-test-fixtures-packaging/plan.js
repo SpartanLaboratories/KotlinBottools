@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Unpublished test fixtures",
   "issueTitle": "Phase 2 · 2 — Unpublished test fixtures in the build conventions",
   "function": "Applying `java-test-fixtures` to a module today would publish its test fixtures, and no check would fail: the publishing plugin adds three test-fixtures variants that reach the `.module` file and the POM while every existing check still passes. This run puts the conventions for unpublished test fixtures in place before any module applies the plugin: `bottools.published-library` skips the three variants wherever the plugin is applied, a new check fails on any test-fixtures variant or capability in a generated `.module` file, and `config/detekt/detekt.yml` excludes `testFixtures` sources from the rules that test code trips, each proved on sample projects as the existing gates are. Build configuration alone: it applies the plugin to no module and adds no library code. Unit 2 of #4, with the version kept at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-21T22:10:35Z",
   "parent": {
     "issue": 4,
@@ -23,7 +23,605 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "d08368e1ea900371c2d33e8df98bc4c5a1ee988e",
     "date": "2026-12-13"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "d2ad6104362d5219aa2f84bb39476ecb723f4aa1",
+    "merge": "d2ad6104362d5219aa2f84bb39476ecb723f4aa1",
+    "pr": 75,
+    "date": "2026-12-22",
+    "at": "2026-12-22T14:50:36Z",
+    "footprint": {
+      "computed": {
+        "base": "d08368e",
+        "merge": "d2ad610",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 49,
+        "add": 35255,
+        "del": 9097,
+        "byKind": {
+          "code": {
+            "files": 1,
+            "add": 39,
+            "del": 5
+          },
+          "tests": {
+            "files": 16,
+            "add": 1603,
+            "del": 47
+          },
+          "build": {
+            "files": 4,
+            "add": 248,
+            "del": 12
+          },
+          "documents": {
+            "files": 9,
+            "add": 3161,
+            "del": 4
+          },
+          "boards": {
+            "files": 19,
+            "add": 30204,
+            "del": 9029
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 26,
+          "add": 33344,
+          "del": 9029,
+          "kinds": {
+            "documents": 3140,
+            "boards": 39233
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 22,
+              "add": 33161,
+              "del": 8980,
+              "kinds": {
+                "documents": 3140,
+                "boards": 39001
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 19,
+                  "add": 32071,
+                  "del": 8797,
+                  "kinds": {
+                    "documents": 3140,
+                    "boards": 37728
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/",
+                      "files": 16,
+                      "add": 31058,
+                      "del": 8682,
+                      "kinds": {
+                        "documents": 3140,
+                        "boards": 36600
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 183,
+              "del": 49,
+              "kinds": {
+                "boards": 232
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 20,
+          "add": 1851,
+          "del": 59,
+          "kinds": {
+            "tests": 1650,
+            "build": 260
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 20,
+              "add": 1851,
+              "del": 59,
+              "kinds": {
+                "tests": 1650,
+                "build": 260
+              },
+              "system": "build-and-ci-skeleton",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 16,
+                  "add": 1603,
+                  "del": 47,
+                  "kinds": {
+                    "tests": 1650
+                  },
+                  "system": "build-and-ci-skeleton",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 16,
+                      "add": 1603,
+                      "del": 47,
+                      "kinds": {
+                        "tests": 1650
+                      },
+                      "system": "build-and-ci-skeleton"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 4,
+                  "add": 248,
+                  "del": 12,
+                  "kinds": {
+                    "build": 260
+                  },
+                  "system": "build-and-ci-skeleton",
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 4,
+                      "add": 248,
+                      "del": 12,
+                      "kinds": {
+                        "build": 260
+                      },
+                      "system": "build-and-ci-skeleton"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "config/",
+          "files": 1,
+          "add": 39,
+          "del": 5,
+          "kinds": {
+            "code": 44
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "config/detekt/",
+              "files": 1,
+              "add": 39,
+              "del": 5,
+              "kinds": {
+                "code": 44
+              },
+              "system": "build-and-ci-skeleton"
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/dashboard.html",
+          "add": 8771,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+          "add": 2696,
+          "del": 2355,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.js",
+          "add": 2586,
+          "del": 2271,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.json",
+          "add": 2586,
+          "del": 2271,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/plan.js",
+          "add": 3130,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/plan.json",
+          "add": 3127,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
+          "add": 1674,
+          "del": 595,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/plan.js",
+          "add": 1674,
+          "del": 595,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/plan.json",
+          "add": 1674,
+          "del": 595,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/plan.md",
+          "add": 1309,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/superseded/plan-2026-12-22.md",
+          "add": 1301,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 619,
+          "del": 101,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 466,
+          "del": 83,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 312,
+          "del": 50,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 312,
+          "del": 50,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/final-implementation.md",
+          "add": 257,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/consequences.md",
+          "add": 246,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/VerifyNoPublishedTestFixturesComponentTest.kt",
+          "add": 242,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 171,
+          "del": 37,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektTestFixturesExemptionsIntegrationTest.kt",
+          "add": 204,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 197,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 197,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/TestFixturesScanComponentTest.kt",
+          "add": 185,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/VerifyNoPublishedTestFixturesIntegrationTest.kt",
+          "add": 174,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/buildlogic/TestFixturesScanDeterministicTest.kt",
+          "add": 157,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/TestFixturesSkipIntegrationTest.kt",
+          "add": 154,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/bottools/buildlogic/SampleProject.kt",
+          "add": 113,
+          "del": 8,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/TestFixturesScan.kt",
+          "add": 100,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektSuspendFunSwallowedCancellationIntegrationTest.kt",
+          "add": 90,
+          "del": 8,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/VerifyNoPublishedTestFixtures.kt",
+          "add": 81,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/SampleProjectComponentTest.kt",
+          "add": 65,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/RootScriptsAgreementGatingTest.kt",
+          "add": 59,
+          "del": 4,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/bottools.published-library.gradle.kts",
+          "add": 37,
+          "del": 9,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/bottools/buildlogic/PublishToMavenLocalEndToEndTest.kt",
+          "add": 42,
+          "del": 4,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/BuildLogicPluginsGatingTest.kt",
+          "add": 44,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "config/detekt/detekt.yml",
+          "add": 39,
+          "del": 5,
+          "bin": false,
+          "kind": "code",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/BotToolsBuild.kt",
+          "add": 30,
+          "del": 3,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektLoosenedRulesIntegrationTest.kt",
+          "add": 22,
+          "del": 9,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/buildlogic/ConfigurationCacheReuseNonFunctionalTest.kt",
+          "add": 28,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektForbiddenMethodCallIntegrationTest.kt",
+          "add": 15,
+          "del": 7,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 14,
+          "del": 4,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektForbiddenImportIntegrationTest.kt",
+          "add": 9,
+          "del": 5,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/research/README.md",
+          "add": 14,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 5,
+          "del": 5,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 5,
+          "del": 5,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/consequences.md",
+          "add": 9,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 7,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/consequences.md",
+          "add": 4,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "build-and-ci-skeleton",
@@ -35,10 +633,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-22T03:00:08Z",
-    "updated": "2026-12-22T04:20:49Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-22T15:03:04Z",
+    "updated": "2026-12-22T15:03:04Z",
+    "detail": "Landed in PR #75.",
     "steps": [
       "sizing",
       "interview",
@@ -53,9 +651,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -422,9 +1018,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-22T04:20:49Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-22T15:03:04Z"
     },
     "history": {
       "sizing": [
@@ -1159,6 +1754,112 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-22T03:00:08Z",
+          "ended": "2026-12-22T04:23:35Z",
+          "endedBy": "halted",
+          "to": "document",
+          "event": {
+            "name": "document",
+            "at": "2026-12-22T04:20:49Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-22T03:00:08Z",
+                "finished": "2026-12-22T03:17:16Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-22T03:17:16Z",
+                "finished": "2026-12-22T03:34:50Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-22T03:34:50Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-22T03:34:50Z",
+                "finished": "2026-12-22T04:03:01Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-22T04:03:01Z",
+                "finished": "2026-12-22T04:03:41Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T04:04:38Z",
+                "finished": "2026-12-22T04:17:08Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-22T04:17:08Z",
+                "finished": "2026-12-22T04:20:49Z"
+              }
+            ]
+          },
+          "held": true,
+          "asked": [
+            {
+              "text": "Merge with one low test finding, the unproven src/test exemption, accepted as a known gap?",
+              "options": [
+                "Merge",
+                "Do not merge yet"
+              ],
+              "answer": null,
+              "asked": "2026-12-22T04:23:35Z",
+              "answered": "2026-12-22T14:38:42Z"
+            }
+          ]
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-22T14:38:42Z",
+          "ended": "2026-12-22T14:39:33Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-22T14:38:42Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-22T14:39:33Z",
+          "ended": "2026-12-22T15:03:04Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-22T14:51:41Z"
+          },
+          "detail": "Landed in PR #75."
+        }
       ]
     },
     "next": null,
@@ -1239,6 +1940,12 @@ window.dashboardLive&&window.dashboardLive("plan",
         "since": "2026-12-22T02:51:22Z",
         "ended": "2026-12-22T02:54:29Z",
         "by": "halted"
+      },
+      {
+        "step": "document",
+        "since": "2026-12-22T04:23:35Z",
+        "ended": "2026-12-22T14:38:42Z",
+        "by": "halted"
       }
     ],
     "outages": [
@@ -1261,6 +1968,17 @@ window.dashboardLive&&window.dashboardLive("plan",
         "answer": null,
         "asked": "2026-12-22T02:51:22Z",
         "answered": "2026-12-22T02:54:29Z"
+      },
+      {
+        "step": "document",
+        "text": "Merge with one low test finding, the unproven src/test exemption, accepted as a known gap?",
+        "options": [
+          "Merge",
+          "Do not merge yet"
+        ],
+        "answer": null,
+        "asked": "2026-12-22T04:23:35Z",
+        "answered": "2026-12-22T14:38:42Z"
       }
     ],
     "document": {
@@ -1337,6 +2055,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-22",
       "ref": "plan.md",
       "note": "nine stages, from the scan and the check task to the verification, with the consequences; the plan adds the options it weighed on a per-module opt-out, the variants the check reads, the rules to restate and the rules still held"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-22",
+      "ref": "PR #75",
+      "note": "merged as d2ad610"
     }
   ],
   "trail": [
@@ -1525,6 +2250,27 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-22",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Halted at the Document step: waiting on you (Whether to merge with one low test finding accepted as a known gap instead of fixed.)"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Landed in PR #75, merge d2ad610",
+      "ref": "PR #75"
     }
   ],
   "rows": [
@@ -1587,28 +2333,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#no-per-module-opt-out-of-the-skip-or-the-check"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`bottools.published-library` skips `testFixturesApiElements`, `testFixturesRuntimeElements` and `testFixturesSourcesElements` of the `java` component in every module that applies `java-test-fixtures`, and `BuildLogicPluginsGatingTest` pins the skip.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each variant is looked up by name with `findByName`, so one that is absent is passed over.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The skip's callback is registered after the publication is configured, so it runs after the publishing plugin's own; the skip proof passes in either order of the two plugins.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The convention has no opt-out: no property or extension lets a module keep its fixtures variants.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1685,7 +2409,29 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "plan.md §5.2, §6.4",
         "link": "plan.md#64-the-convention"
       },
-      "considered": null
+      "considered": null,
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`bottools.published-library` skips `testFixturesApiElements`, `testFixturesRuntimeElements` and `testFixturesSourcesElements` of the `java` component in every module that applies `java-test-fixtures`, and `BuildLogicPluginsGatingTest` pins the skip.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each variant is looked up by name with `findByName`, so one that is absent is passed over.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The skip's callback is registered after the publication is configured, so it runs after the publishing plugin's own; the skip proof passes in either order of the two plugins.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The convention has no opt-out: no property or extension lets a module keep its fixtures variants.",
+            "state": "as-planned"
+          }
+        ]
+      }
     },
     {
       "id": "module-metadata-check",
@@ -1729,61 +2475,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#1-requirements"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`TestFixturesScan` reports a variant whose name starts with `testFixtures` in a generated `.module` file, and `verifyNoPublishedTestFixtures` fails on it; further tests pin how its findings are listed: a variant with no name, exactly 20 findings with no count line, and several files in the order of their paths.",
-            "state": "amended",
-            "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
-            "excerpt": {
-              "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
-              "heading": "4.2 The tests pin cases beyond the tables of plan §8",
-              "paragraph": "Departs from: the tables of `plan.md` §8.1, §8.2, §8.3, §8.4 and §8.5, which list the behaviours each class locks down, and §8.1, which names no test class for `SampleProject`. · As built: the classes also pin: · `TestFixturesScanComponentTest`: entries of a `variants` list that are not objects are dropped and not counted, and the failure for a file that is not JSON carries the parser's own words for the problem (`not parse properly`); · `TestFixturesScanDeterministicTest`: `findingsOf` renders a variant with no name as `'null'`, and a capability with no group or version as …",
-              "hash": "ca9f8061e0f9"
-            }
-          },
-          {
-            "text": "It reports a variant carrying a capability whose name ends with `-test-fixtures` as well, and the task fails on it; a further test pins how a capability with no group or version is reported.",
-            "state": "amended",
-            "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
-            "excerpt": {
-              "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
-              "heading": "4.2 The tests pin cases beyond the tables of plan §8",
-              "paragraph": "Departs from: the tables of `plan.md` §8.1, §8.2, §8.3, §8.4 and §8.5, which list the behaviours each class locks down, and §8.1, which names no test class for `SampleProject`. · As built: the classes also pin: · `TestFixturesScanComponentTest`: entries of a `variants` list that are not objects are dropped and not counted, and the failure for a file that is not JSON carries the parser's own words for the problem (`not parse properly`); · `TestFixturesScanDeterministicTest`: `findingsOf` renders a variant with no name as `'null'`, and a capability with no group or version as …",
-              "hash": "ca9f8061e0f9"
-            }
-          },
-          {
-            "text": "The convention registers the task in every published module and joins it to `check`; it passes in all six modules of the repository.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Every `AbstractPublishToMaven` task depends on it beside `verifyReleasableMetadata`, so it runs before each publication.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A metadata file with no `variants` list, or a module whose files hold no variant, fails the task instead of passing; further tests pin that entries of `variants` that are not objects are dropped and not counted, that a file that is not JSON fails with the parser's own words, and that a file that cannot be read fails with the scan's own failure as its cause.",
-            "state": "amended",
-            "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
-            "excerpt": {
-              "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
-              "heading": "4.2 The tests pin cases beyond the tables of plan §8",
-              "paragraph": "Departs from: the tables of `plan.md` §8.1, §8.2, §8.3, §8.4 and §8.5, which list the behaviours each class locks down, and §8.1, which names no test class for `SampleProject`. · As built: the classes also pin: · `TestFixturesScanComponentTest`: entries of a `variants` list that are not objects are dropped and not counted, and the failure for a file that is not JSON carries the parser's own words for the problem (`not parse properly`); · `TestFixturesScanDeterministicTest`: `findingsOf` renders a variant with no name as `'null'`, and a capability with no group or version as …",
-              "hash": "ca9f8061e0f9"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The tests of the scan and the task pin cases the plan's test tables do not list: how findings are listed and reported, entries of `variants` that are not objects, a file that is not JSON, and the cause of a \"cannot read\" failure.",
-            "why": "Quality Review 1 asked for these cases in its test findings, and the remediation's test fixes added them to the component and deterministic sets.",
-            "when": "Quality Review 1",
-            "ref": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1895,7 +2586,62 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "plan.md §6.1 to §6.4",
         "link": "plan.md#61-the-scan"
       },
-      "considered": null
+      "considered": null,
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`TestFixturesScan` reports a variant whose name starts with `testFixtures` in a generated `.module` file, and `verifyNoPublishedTestFixtures` fails on it; further tests pin how its findings are listed: a variant with no name, exactly 20 findings with no count line, and several files in the order of their paths.",
+            "state": "amended",
+            "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
+            "excerpt": {
+              "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
+              "heading": "4.2 The tests pin cases beyond the tables of plan §8",
+              "paragraph": "Departs from: the tables of `plan.md` §8.1, §8.2, §8.3, §8.4 and §8.5, which list the behaviours each class locks down, and §8.1, which names no test class for `SampleProject`. · As built: the classes also pin: · `TestFixturesScanComponentTest`: entries of a `variants` list that are not objects are dropped and not counted, and the failure for a file that is not JSON carries the parser's own words for the problem (`not parse properly`); · `TestFixturesScanDeterministicTest`: `findingsOf` renders a variant with no name as `'null'`, and a capability with no group or version as …",
+              "hash": "ca9f8061e0f9"
+            }
+          },
+          {
+            "text": "It reports a variant carrying a capability whose name ends with `-test-fixtures` as well, and the task fails on it; a further test pins how a capability with no group or version is reported.",
+            "state": "amended",
+            "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
+            "excerpt": {
+              "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
+              "heading": "4.2 The tests pin cases beyond the tables of plan §8",
+              "paragraph": "Departs from: the tables of `plan.md` §8.1, §8.2, §8.3, §8.4 and §8.5, which list the behaviours each class locks down, and §8.1, which names no test class for `SampleProject`. · As built: the classes also pin: · `TestFixturesScanComponentTest`: entries of a `variants` list that are not objects are dropped and not counted, and the failure for a file that is not JSON carries the parser's own words for the problem (`not parse properly`); · `TestFixturesScanDeterministicTest`: `findingsOf` renders a variant with no name as `'null'`, and a capability with no group or version as …",
+              "hash": "ca9f8061e0f9"
+            }
+          },
+          {
+            "text": "The convention registers the task in every published module and joins it to `check`; it passes in all six modules of the repository.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Every `AbstractPublishToMaven` task depends on it beside `verifyReleasableMetadata`, so it runs before each publication.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A metadata file with no `variants` list, or a module whose files hold no variant, fails the task instead of passing; further tests pin that entries of `variants` that are not objects are dropped and not counted, that a file that is not JSON fails with the parser's own words, and that a file that cannot be read fails with the scan's own failure as its cause.",
+            "state": "amended",
+            "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
+            "excerpt": {
+              "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
+              "heading": "4.2 The tests pin cases beyond the tables of plan §8",
+              "paragraph": "Departs from: the tables of `plan.md` §8.1, §8.2, §8.3, §8.4 and §8.5, which list the behaviours each class locks down, and §8.1, which names no test class for `SampleProject`. · As built: the classes also pin: · `TestFixturesScanComponentTest`: entries of a `variants` list that are not objects are dropped and not counted, and the failure for a file that is not JSON carries the parser's own words for the problem (`not parse properly`); · `TestFixturesScanDeterministicTest`: `findingsOf` renders a variant with no name as `'null'`, and a capability with no group or version as …",
+              "hash": "ca9f8061e0f9"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The tests of the scan and the task pin cases the plan's test tables do not list: how findings are listed and reported, entries of `variants` that are not objects, a file that is not JSON, and the cause of a \"cannot read\" failure.",
+            "why": "Quality Review 1 asked for these cases in its test findings, and the remediation's test fixes added them to the component and deterministic sets.",
+            "when": "Quality Review 1",
+            "ref": "final-implementation.md#deviations"
+          }
+        ]
+      }
     },
     {
       "id": "detekt-fixtures-excludes",
@@ -1947,40 +2693,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#no-exemption-of-the-six-inactive-rules"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`config/detekt/detekt.yml` leaves `src/testFixtures` alone in the nine rules: `FunctionNaming`, `TooManyFunctions`, `MagicNumber`, `UnsafeCallOnNullableType`, `ThrowingExceptionsWithoutMessageOrCause`, `TooGenericExceptionCaught`, `InstanceOfCheckForException`, `ForEachOnRange` and `SpreadOperator`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each of the nine restates detekt's eight test paths, keeps any other default entry (`MagicNumber`'s `**/*.kts`) and ends with `**/testFixtures/**`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`InjectDispatcher` excludes `**/src/testFixtures/**` beside `**/src/test/**`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Neither source guard has an `excludes`, and seeds in test fixtures still fail `detektTestFixtures` on both.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`SuspendFunSwallowedCancellation` stays active, and a swallowed cancellation in test fixtures still fails `detektTestFixtures`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The six inactive rules that carry detekt's test paths are left as they were, with no exemption.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The sample projects' copy of the configuration equals the file, and `RootScriptsAgreementGatingTest` pins the ten entries and the single `style` key.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2097,7 +2809,41 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "plan.md §5.3, §6.6",
         "link": "plan.md#53-what-the-detekt-exemption-is"
       },
-      "considered": null
+      "considered": null,
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`config/detekt/detekt.yml` leaves `src/testFixtures` alone in the nine rules: `FunctionNaming`, `TooManyFunctions`, `MagicNumber`, `UnsafeCallOnNullableType`, `ThrowingExceptionsWithoutMessageOrCause`, `TooGenericExceptionCaught`, `InstanceOfCheckForException`, `ForEachOnRange` and `SpreadOperator`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each of the nine restates detekt's eight test paths, keeps any other default entry (`MagicNumber`'s `**/*.kts`) and ends with `**/testFixtures/**`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`InjectDispatcher` excludes `**/src/testFixtures/**` beside `**/src/test/**`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Neither source guard has an `excludes`, and seeds in test fixtures still fail `detektTestFixtures` on both.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`SuspendFunSwallowedCancellation` stays active, and a swallowed cancellation in test fixtures still fails `detektTestFixtures`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The six inactive rules that carry detekt's test paths are left as they were, with no exemption.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The sample projects' copy of the configuration equals the file, and `RootScriptsAgreementGatingTest` pins the ten entries and the single `style` key.",
+            "state": "as-planned"
+          }
+        ]
+      }
     },
     {
       "id": "sample-project-proofs",
@@ -2124,90 +2870,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "changes": [
-          {
-            "what": "In the check proof's publish build, the metadata check of the two seeded modules is up to date rather than run again, and the case accepts either outcome.",
-            "why": "The `check` build before it already ran and passed `verifyReleasableMetadata` on the same metadata. Both outcomes mean the metadata check passed, so the fixtures check alone still holds the two publications back.",
-            "when": "stage s4",
-            "ref": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The configuration-cache reuse test pins that the new check and the fixtures' detekt task are in the build's task graph, and that the check is up to date on reuse; the publication's graph holds no detekt task, so none is asserted there.",
-            "why": "Quality Review 1 asked for this case in its test findings; it goes beyond the plan's tables of the nonfunctional set.",
-            "when": "Quality Review 1",
-            "ref": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The skip proof's case for the fixtures jar is named `the fixtures exist - their jar builds` rather than with a colon.",
-            "why": "Kotlin does not allow `:` in a backticked JVM name.",
-            "when": "stage s4",
-            "ref": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The case for the rule's compliant shape in test fixtures asserts that no finding line names `CompliantInFixtures.kt`, rather than that no line does.",
-            "why": "The sample turns detekt's debug output on, and detekt then prints its own command line, which lists every file it reads, that file among them.",
-            "when": "stage s7",
-            "ref": "final-implementation.md#deviations"
-          }
-        ],
-        "statements": [
-          {
-            "text": "`TestFixturesSkipIntegrationTest`, on a sample module given `java-test-fixtures` before or after its convention plugin (`SampleProject.withTestFixtures`, `FixturesOrder`), shows a `.module` file and a POM free of the fixtures, the fixtures compiled and packaged, and `check` passing with `detektTestFixtures`; its case for the fixtures jar is named `the fixtures exist - their jar builds`, since Kotlin allows no `:` in a backticked name.",
-            "state": "amended",
-            "ref": "final-implementation.md#44-a-case-name-has-a-dash-for-the-plans-colon",
-            "excerpt": {
-              "ref": "final-implementation.md#44-a-case-name-has-a-dash-for-the-plans-colon",
-              "heading": "4.4 A case name has a dash for the plan's colon",
-              "paragraph": "Departs from: `plan.md` §6.7, `TestFixturesSkipIntegrationTest`, case `the fixtures exist: their jar builds`. · As built: the case is named `the fixtures exist - their jar builds`. · Reasoning: a colon is not allowed in a backticked function name on the JVM, so the plan's name does not compile. · What that part of the plan was based on: nothing outside the plan; the name is the plan's own.",
-              "hash": "96c344f0973d"
-            }
-          },
-          {
-            "text": "`VerifyNoPublishedTestFixturesIntegrationTest` shows a feature named like the fixtures and one carrying their capability each failing `verifyNoPublishedTestFixtures` and kept from publication; in its publish build the metadata check of the two seeded modules is up to date after the `check` build, and the case accepts either outcome.",
-            "state": "amended",
-            "ref": "final-implementation.md#41-the-metadata-check-is-up-to-date-in-the-publish-build-of-the-check-proof",
-            "excerpt": {
-              "ref": "final-implementation.md#41-the-metadata-check-is-up-to-date-in-the-publish-build-of-the-check-proof",
-              "heading": "4.1 The metadata check is up to date in the publish build of the check proof",
-              "paragraph": "Departs from: `plan.md` §6.7, `VerifyNoPublishedTestFixturesIntegrationTest`, case `check fails and no seeded module is published`, which has the publish build's `:named:verifyReleasableMetadata` and `:capable:verifyReleasableMetadata` SUCCESS. · As built: the two tasks are `UP_TO_DATE` in the publish build, and the case accepts SUCCESS or `UP_TO_DATE`. · Reasoning: the `check` build before it ran and passed them on the same metadata, so Gradle does not run them again. Either outcome means the metadata check passed, so the fixtures check alone still holds the two publications back. · What …",
-              "hash": "73c552bc1a1e"
-            }
-          },
-          {
-            "text": "`DetektTestFixturesExemptionsIntegrationTest` shows each of the nine seeds reported by its rule in main sources and passing `detektTestFixtures` in test fixtures.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The extended `DetektForbiddenMethodCallIntegrationTest`, `DetektForbiddenImportIntegrationTest` and `DetektSuspendFunSwallowedCancellationIntegrationTest` show `mapCatching` and `recoverCatching`, a `java.time.Instant` import in `bottools-core` and a swallowed cancellation in test fixtures each failing `detektTestFixtures`; the rule's compliant shape in test fixtures passes, no finding line naming its file.",
-            "state": "amended",
-            "ref": "final-implementation.md#43-the-compliant-shape-in-test-fixtures-is-checked-against-the-finding-lines",
-            "excerpt": {
-              "ref": "final-implementation.md#43-the-compliant-shape-in-test-fixtures-is-checked-against-the-finding-lines",
-              "heading": "4.3 The compliant shape in test fixtures is checked against the finding lines",
-              "paragraph": "Departs from: `plan.md` §6.8, `DetektSuspendFunSwallowedCancellationIntegrationTest`, case `the rule's compliant shape passes in test fixtures`, which asserts that no line names `CompliantInFixtures.kt`. · As built: the case asserts that no finding line, one starting `e: `, names it, whatever the rule. · Reasoning: the sample turns detekt's debug output on, and detekt then prints its own command line, `java -jar detekt-cli-2.0.0-alpha.6-all.jar --input …`, which lists every file it reads, `CompliantInFixtures.kt` among them. · What that part of the plan was based on: the rule's compliant …",
-              "hash": "dce2050fd19e"
-            }
-          },
-          {
-            "text": "The extended `DetektLoosenedRulesIntegrationTest` shows a dispatcher named in test fixtures not reported.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`PublishToMavenLocalEndToEndTest` and `ConfigurationCacheReuseNonFunctionalTest` pass with a module that applies `java-test-fixtures`; the reuse test also shows `verifyNoPublishedTestFixtures` run in the first `check` and publication and up to date in the second of each, and `detektTestFixtures` run in the first `check`.",
-            "state": "amended",
-            "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
-            "excerpt": {
-              "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
-              "heading": "4.2 The tests pin cases beyond the tables of plan §8",
-              "paragraph": "Departs from: the tables of `plan.md` §8.1, §8.2, §8.3, §8.4 and §8.5, which list the behaviours each class locks down, and §8.1, which names no test class for `SampleProject`. · As built: the classes also pin: · `TestFixturesScanComponentTest`: entries of a `variants` list that are not objects are dropped and not counted, and the failure for a file that is not JSON carries the parser's own words for the problem (`not parse properly`); · `TestFixturesScanDeterministicTest`: `findingsOf` renders a variant with no name as `'null'`, and a capability with no group or version as …",
-              "hash": "ca9f8061e0f9"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2325,6 +2987,90 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.5, §6.7, §6.8, §8",
         "link": "plan.md#67-the-proofs-of-the-skip-and-the-check"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "In the check proof's publish build, the metadata check of the two seeded modules is up to date rather than run again, and the case accepts either outcome.",
+            "why": "The `check` build before it already ran and passed `verifyReleasableMetadata` on the same metadata. Both outcomes mean the metadata check passed, so the fixtures check alone still holds the two publications back.",
+            "when": "stage s4",
+            "ref": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The configuration-cache reuse test pins that the new check and the fixtures' detekt task are in the build's task graph, and that the check is up to date on reuse; the publication's graph holds no detekt task, so none is asserted there.",
+            "why": "Quality Review 1 asked for this case in its test findings; it goes beyond the plan's tables of the nonfunctional set.",
+            "when": "Quality Review 1",
+            "ref": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The skip proof's case for the fixtures jar is named `the fixtures exist - their jar builds` rather than with a colon.",
+            "why": "Kotlin does not allow `:` in a backticked JVM name.",
+            "when": "stage s4",
+            "ref": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The case for the rule's compliant shape in test fixtures asserts that no finding line names `CompliantInFixtures.kt`, rather than that no line does.",
+            "why": "The sample turns detekt's debug output on, and detekt then prints its own command line, which lists every file it reads, that file among them.",
+            "when": "stage s7",
+            "ref": "final-implementation.md#deviations"
+          }
+        ],
+        "statements": [
+          {
+            "text": "`TestFixturesSkipIntegrationTest`, on a sample module given `java-test-fixtures` before or after its convention plugin (`SampleProject.withTestFixtures`, `FixturesOrder`), shows a `.module` file and a POM free of the fixtures, the fixtures compiled and packaged, and `check` passing with `detektTestFixtures`; its case for the fixtures jar is named `the fixtures exist - their jar builds`, since Kotlin allows no `:` in a backticked name.",
+            "state": "amended",
+            "ref": "final-implementation.md#44-a-case-name-has-a-dash-for-the-plans-colon",
+            "excerpt": {
+              "ref": "final-implementation.md#44-a-case-name-has-a-dash-for-the-plans-colon",
+              "heading": "4.4 A case name has a dash for the plan's colon",
+              "paragraph": "Departs from: `plan.md` §6.7, `TestFixturesSkipIntegrationTest`, case `the fixtures exist: their jar builds`. · As built: the case is named `the fixtures exist - their jar builds`. · Reasoning: a colon is not allowed in a backticked function name on the JVM, so the plan's name does not compile. · What that part of the plan was based on: nothing outside the plan; the name is the plan's own.",
+              "hash": "96c344f0973d"
+            }
+          },
+          {
+            "text": "`VerifyNoPublishedTestFixturesIntegrationTest` shows a feature named like the fixtures and one carrying their capability each failing `verifyNoPublishedTestFixtures` and kept from publication; in its publish build the metadata check of the two seeded modules is up to date after the `check` build, and the case accepts either outcome.",
+            "state": "amended",
+            "ref": "final-implementation.md#41-the-metadata-check-is-up-to-date-in-the-publish-build-of-the-check-proof",
+            "excerpt": {
+              "ref": "final-implementation.md#41-the-metadata-check-is-up-to-date-in-the-publish-build-of-the-check-proof",
+              "heading": "4.1 The metadata check is up to date in the publish build of the check proof",
+              "paragraph": "Departs from: `plan.md` §6.7, `VerifyNoPublishedTestFixturesIntegrationTest`, case `check fails and no seeded module is published`, which has the publish build's `:named:verifyReleasableMetadata` and `:capable:verifyReleasableMetadata` SUCCESS. · As built: the two tasks are `UP_TO_DATE` in the publish build, and the case accepts SUCCESS or `UP_TO_DATE`. · Reasoning: the `check` build before it ran and passed them on the same metadata, so Gradle does not run them again. Either outcome means the metadata check passed, so the fixtures check alone still holds the two publications back. · What …",
+              "hash": "73c552bc1a1e"
+            }
+          },
+          {
+            "text": "`DetektTestFixturesExemptionsIntegrationTest` shows each of the nine seeds reported by its rule in main sources and passing `detektTestFixtures` in test fixtures.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The extended `DetektForbiddenMethodCallIntegrationTest`, `DetektForbiddenImportIntegrationTest` and `DetektSuspendFunSwallowedCancellationIntegrationTest` show `mapCatching` and `recoverCatching`, a `java.time.Instant` import in `bottools-core` and a swallowed cancellation in test fixtures each failing `detektTestFixtures`; the rule's compliant shape in test fixtures passes, no finding line naming its file.",
+            "state": "amended",
+            "ref": "final-implementation.md#43-the-compliant-shape-in-test-fixtures-is-checked-against-the-finding-lines",
+            "excerpt": {
+              "ref": "final-implementation.md#43-the-compliant-shape-in-test-fixtures-is-checked-against-the-finding-lines",
+              "heading": "4.3 The compliant shape in test fixtures is checked against the finding lines",
+              "paragraph": "Departs from: `plan.md` §6.8, `DetektSuspendFunSwallowedCancellationIntegrationTest`, case `the rule's compliant shape passes in test fixtures`, which asserts that no line names `CompliantInFixtures.kt`. · As built: the case asserts that no finding line, one starting `e: `, names it, whatever the rule. · Reasoning: the sample turns detekt's debug output on, and detekt then prints its own command line, `java -jar detekt-cli-2.0.0-alpha.6-all.jar --input …`, which lists every file it reads, `CompliantInFixtures.kt` among them. · What that part of the plan was based on: the rule's compliant …",
+              "hash": "dce2050fd19e"
+            }
+          },
+          {
+            "text": "The extended `DetektLoosenedRulesIntegrationTest` shows a dispatcher named in test fixtures not reported.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`PublishToMavenLocalEndToEndTest` and `ConfigurationCacheReuseNonFunctionalTest` pass with a module that applies `java-test-fixtures`; the reuse test also shows `verifyNoPublishedTestFixtures` run in the first `check` and publication and up to date in the second of each, and `detektTestFixtures` run in the first `check`.",
+            "state": "amended",
+            "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
+            "excerpt": {
+              "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8",
+              "heading": "4.2 The tests pin cases beyond the tables of plan §8",
+              "paragraph": "Departs from: the tables of `plan.md` §8.1, §8.2, §8.3, §8.4 and §8.5, which list the behaviours each class locks down, and §8.1, which names no test class for `SampleProject`. · As built: the classes also pin: · `TestFixturesScanComponentTest`: entries of a `variants` list that are not objects are dropped and not counted, and the failure for a file that is not JSON carries the parser's own words for the problem (`not parse properly`); · `TestFixturesScanDeterministicTest`: `findingsOf` renders a variant with no name as `'null'`, and a capability with no group or version as …",
+              "hash": "ca9f8061e0f9"
+            }
+          }
+        ]
       }
     },
     {
@@ -2352,32 +3098,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`CHANGELOG.md` records the conventions for unpublished test fixtures under `[Unreleased]`, Added.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`CONTRIBUTING.md` gains a row for `verifyNoPublishedTestFixtures` in its table of commands, and its `build` row names the test-fixtures check.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`CONTRIBUTING.md` gains the coding rule that test fixtures stay out of every publication, with no per-module opt-out.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`CONTRIBUTING.md`'s detekt rule names the exemptions for test fixtures in `InjectDispatcher` and the nine rules, with neither source guard exempted.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`README.md` is unchanged.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2459,6 +3179,32 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.9, §7",
         "link": "plan.md#69-readmemd-changelogmd-and-contributingmd"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`CHANGELOG.md` records the conventions for unpublished test fixtures under `[Unreleased]`, Added.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`CONTRIBUTING.md` gains a row for `verifyNoPublishedTestFixtures` in its table of commands, and its `build` row names the test-fixtures check.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`CONTRIBUTING.md` gains the coding rule that test fixtures stay out of every publication, with no per-module opt-out.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`CONTRIBUTING.md`'s detekt rule names the exemptions for test fixtures in `InjectDispatcher` and the nine rules, with neither source guard exempted.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`README.md` is unchanged.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2487,9 +3233,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2530,6 +3273,30 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §4, §11",
         "link": "plan.md#no-module-applies-java-test-fixtures"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No module applies `java-test-fixtures`: the plugin is named only in `bottools.published-library`'s skip, and no module holds a `src/testFixtures` source set.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#1-what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#1-what-was-built",
+              "heading": "1. What was built",
+              "paragraph": "Everything below is at version `1.0.0-SNAPSHOT`. Nothing is published, tagged or released, and no module applies `java-test-fixtures` (plan §4).",
+              "hash": "682a0b248be1"
+            }
+          },
+          {
+            "text": "`bottools-core` does not apply it; it stays with #69, with the port contract suite.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`bottools-http` does not apply it; it stays with #8, with `FakeApiClient`.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2556,9 +3323,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2589,11 +3353,38 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §4, §11",
         "link": "plan.md#no-published-test-fixtures"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No test fixtures are published: nothing is published, tagged or released, and every publication still holds the five files it held before.",
+            "state": "as-planned",
+            "ref": "consequences.md#1-published-artifacts",
+            "excerpt": {
+              "ref": "consequences.md#1-published-artifacts",
+              "heading": "1. Published artifacts",
+              "paragraph": "None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAPSHOT`, and no ABI dump changes.",
+              "hash": "6d4bd0422fd0"
+            }
+          },
+          {
+            "text": "Publishing them stays a later edit of the one convention and of the check, with the proofs that assert the opposite, in Phase 18 (#17).",
+            "state": "as-planned",
+            "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+              "heading": "4. Sibling units and neighbouring issues",
+              "paragraph": "The units of this phase that this change meets (architecture §13.1):",
+              "hash": "db8f8274a2cd"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "Build configuration alone: `bottools.published-library` skips the three test-fixtures variants wherever `java-test-fixtures` is applied, `verifyNoPublishedTestFixtures` runs in `check` and before every publication of the six published modules, and the shared detekt configuration leaves `src/testFixtures` alone in nine rules that test code trips and in `InjectDispatcher`. No module applies the plugin yet, so every publication holds the five files it held before; nothing is published and the modules stay at `1.0.0-SNAPSHOT`.",
     "release": {
       "bump": "none",
@@ -2624,7 +3415,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "system": "build-and-ci-skeleton",
         "effect": "additive",
-        "summary": "`SampleProject` gains a factory for test fixtures and its copy of the detekt configuration follows the file; two component classes, one deterministic class and three integration classes are new, and the gating classes, the four detekt classes, the Maven Local publication and the configuration-cache test are extended.",
+        "summary": "`SampleProject` gains a factory for test fixtures and its copy of the detekt configuration follows the file; three component classes, one of them for the factory, one deterministic class and three integration classes are new, and the gating classes, the four detekt classes, the Maven Local publication and the configuration-cache test are extended.",
         "link": "consequences.md#21-this-repository"
       },
       {
@@ -2669,9 +3460,177 @@ window.dashboardLive&&window.dashboardLive("plan",
     ],
     "api": [],
     "conversion": [],
-    "changes": [],
+    "changes": [
+      {
+        "what": "Three component classes are new rather than two: `SampleProjectComponentTest` pins where `SampleProject.withTestFixtures` puts the plugin, after the convention plugin by default, and when it fails.",
+        "why": "The plan named no test class for the sample projects' new factory; its behaviour is pinned beside the scan's and the check's.",
+        "when": "s3",
+        "entry": "downstream.2",
+        "system": "build-and-ci-skeleton",
+        "ref": "final-implementation.md#42-the-tests-pin-cases-beyond-the-tables-of-plan-8"
+      }
+    ],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "d08368e",
+        "merge": "d2ad610",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": false,
+          "before": {
+            "lines": 25,
+            "classes": 6,
+            "members": 7
+          },
+          "after": {
+            "lines": 25,
+            "classes": 6,
+            "members": 7
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-22T03:00:08Z",
@@ -3078,7 +4037,44 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ]
   },
-  "followUps": [],
+  "followUps": [
+    {
+      "issue": 69,
+      "note": "`java-test-fixtures` on `bottools-core`, with the contract suite"
+    },
+    {
+      "issue": 8,
+      "note": "`java-test-fixtures` on `bottools-http`, with `FakeApiClient`"
+    },
+    {
+      "issue": 6,
+      "note": "The first build here to consume another module's test fixtures under the skip: `bottools-data-sqlite`, with the SQLite storage"
+    },
+    {
+      "issue": 17,
+      "note": "Publishing the test fixtures, in Phase 18: the skip removed or conditioned and the check relaxed, each in one place, and the proofs that assert the opposite changed with them; at the latest, the failure message's last sentence reworded"
+    },
+    {
+      "name": "An exemption for any of the six inactive rules that carry detekt's test paths",
+      "note": "The change that activates it"
+    },
+    {
+      "name": "A detekt bump",
+      "note": "Also re-runs the exemptions class and checks the rule-set keys of the nine rules, since 2.0.0-alpha.7 moves rules between rule sets"
+    },
+    {
+      "name": "A Gradle or vanniktech maven-publish bump",
+      "note": "Re-runs the proofs of the skip and the check"
+    },
+    {
+      "name": "A proof of the skip with the sources variant missing",
+      "note": "The change that moves the convention off `SourcesJar.Sources()`"
+    },
+    {
+      "name": "The failure message's last sentence",
+      "note": "Says that the convention skips the variants `java-test-fixtures` and vanniktech add: the next change to the check, or #17 at the latest"
+    }
+  ],
   "documents": [],
   "notes": {
     "corrections": [

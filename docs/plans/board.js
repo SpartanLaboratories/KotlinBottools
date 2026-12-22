@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-22T04:16:19Z",
+  "generated": "2026-12-22T17:52:40Z",
   "asOf": "2026-12-22",
   "tree": {
-    "ref": "feat/issue-65-unpublished-test-fixtures",
-    "sha": "96f7abd"
+    "ref": "main",
+    "sha": "ef7c76d"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -84,6 +84,14 @@ window.dashboardLive&&window.dashboardLive("board",
       "top": "Failure model and Result helpers",
       "status": "built",
       "board": null
+    },
+    {
+      "slug": "ids-and-names",
+      "name": "Ids and names",
+      "slot": 9,
+      "top": "Ids and names",
+      "status": "built",
+      "board": "docs/dashboards/ids-and-names/index.html"
     },
     {
       "slug": "repository-swap",
@@ -1604,9 +1612,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "1 of 9 units landed; #65 in progress; #66 up next.",
+      "detail": "2 of 9 units landed; #66 complete, awaiting its landing; #67 up next.",
       "since": "2026-12-07T00:33:53Z",
-      "updated": "2026-12-21T22:10:35Z",
+      "updated": "2026-12-22T17:01:07Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -1614,13 +1622,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 1,
+        "landed": 2,
         "total": 9
       },
       "active": false,
       "chain": {
         "total": 9,
-        "landed": 1,
+        "landed": 2,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -1628,15 +1636,19 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 65,
-            "slug": "test-fixtures-packaging",
+            "issue": 66,
+            "slug": "ids-and-names",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 66,
-          "slug": "ids-and-names",
-          "blockedBy": []
+          "issue": 67,
+          "slug": "text-codecs",
+          "blockedBy": [
+            {
+              "issue": 66
+            }
+          ]
         },
         "units": [
           {
@@ -1649,13 +1661,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 2,
             "issue": 65,
             "name": "Unpublished test fixtures",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 3,
             "issue": 66,
             "name": "Ids and names",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 4,
@@ -1953,8 +1965,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 65,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T14:50:39Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -2968,7 +2982,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 65,
       "title": "Phase 2 · 2 — Unpublished test fixtures in the build conventions",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 4,
       "waitsOn": [],
@@ -2976,22 +2991,22 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 8,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 69,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/dashboard.html",
       "folder": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/",
-      "branch": "feat/issue-65-unpublished-test-fixtures",
+      "branch": null,
       "system": "build-and-ci-skeleton",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
-      "since": "2026-12-22T03:00:08Z",
-      "updated": "2026-12-22T04:04:56Z",
+      "step": "landed",
+      "detail": "Landed in PR #75.",
+      "since": "2026-12-22T15:03:04Z",
+      "updated": "2026-12-22T15:03:04Z",
       "qa": [
         {
           "pass": 1,
@@ -3051,15 +3066,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 75,
+        "merge": "d2ad6104362d5219aa2f84bb39476ecb723f4aa1",
+        "version": null,
+        "date": "2026-12-22"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Build and CI skeleton",
       "run": {
         "visits": [
@@ -3170,15 +3190,41 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-22T02:54:29Z",
             "to": "2026-12-22T03:00:08Z",
             "ms": 339000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T03:00:08Z",
+            "to": "2026-12-22T04:23:35Z",
+            "ms": 5007000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-22T14:38:42Z",
+            "to": "2026-12-22T14:39:33Z",
+            "ms": 51000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-22T14:39:33Z",
+            "to": "2026-12-22T14:50:36Z",
+            "ms": 663000
           }
         ],
-        "activeMs": 13343000,
+        "activeMs": 19064000,
         "untimed": 1,
         "rows": 7,
         "asBuilt": {
-          "as-planned": 3,
-          "amended": 2,
-          "pending": 2
+          "as-planned": 5,
+          "amended": 2
         },
         "qa": [
           {
@@ -3213,7 +3259,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-21T22:10:35Z",
-        "merged": null
+        "merged": "2026-12-22T14:50:36Z"
       },
       "group": "4",
       "order": 2
@@ -3251,22 +3297,131 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
-      "system": "kotlinbottools",
-      "step": null,
-      "detail": "Filed as #66; its run has not started. It starts once #64 has landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/",
+      "branch": "feat/issue-66-ids-and-validated-names",
+      "system": "ids-and-names",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-22T17:01:07Z",
+      "updated": "2026-12-22T17:52:06Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "approved",
+          "date": "2026-12-22",
+          "at": "2026-12-22T17:01:07Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/ca070e8d/tests/index.html"
+        }
+      ],
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
-      "systemName": "KotlinBottools",
-      "run": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Ids and names",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-22T15:20:20Z",
+            "to": "2026-12-22T15:33:09Z",
+            "ms": 769000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-22T16:12:01Z",
+            "to": "2026-12-22T16:14:53Z",
+            "ms": 172000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-22T16:14:53Z",
+            "to": "2026-12-22T16:14:53Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-22T16:14:53Z",
+            "to": "2026-12-22T16:45:23Z",
+            "ms": 1830000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-22T16:45:23Z",
+            "to": "2026-12-22T16:46:22Z",
+            "ms": 59000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-22T16:46:22Z",
+            "to": "2026-12-22T16:57:47Z",
+            "ms": 685000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 50,
+            "from": "2026-12-22T16:57:47Z",
+            "to": "2026-12-22T17:01:07Z",
+            "ms": 200000
+          }
+        ],
+        "activeMs": 3715000,
+        "untimed": 1,
+        "rows": 10,
+        "asBuilt": {
+          "as-planned": 7,
+          "pending": 3
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "approved",
+            "at": "2026-12-22T17:01:07Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-22T15:20:20Z",
+        "merged": null
+      },
       "group": "4",
       "order": 3
     },
@@ -3304,10 +3459,16 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #67; its run has not started. It starts once #66 has landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 66
+        }
+      ],
       "systemName": "KotlinBottools",
       "run": null,
       "group": "4",
@@ -3376,8 +3537,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 65,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T14:50:39Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -6422,7 +6585,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 65,
           "title": "Phase 2 · 2 — Unpublished test fixtures in the build conventions",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 66,
@@ -6464,11 +6628,18 @@ window.dashboardLive&&window.dashboardLive("board",
   ],
   "unscheduled": [
     {
+      "issue": 76,
+      "title": "The failure message of verifyNoPublishedTestFixtures credits java-test-fixtures with all three variants",
+      "labels": [],
+      "created": "2026-12-22",
+      "system": "build-and-ci-skeleton"
+    },
+    {
       "issue": 74,
       "title": "Record the system type and adoption state of each system",
       "labels": [],
       "created": "2026-12-13",
-      "system": null
+      "system": "kotlinbottools"
     },
     {
       "issue": 60,

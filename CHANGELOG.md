@@ -49,6 +49,13 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   every publication; and `config/detekt/detekt.yml` leaves `src/testFixtures` alone in `InjectDispatcher` and in nine
   rules that test code trips, while the two source guards and `SuspendFunSwallowedCancellation` still read it. No module
   applies the plugin yet.
+- The ids and the names of `bottools-core`, in `com.spartanlabs.bottools.id`. The five ids `GuildId`, `UserId`,
+  `ChannelId`, `RoleId` and `MessageId` are value classes over a Discord snowflake that refuse `0`, JDA's and the stored
+  data's mark of an absent id, and print the unsigned decimal JDA's `getId()` prints. The six names `SubscriptionKind`,
+  `GameId`, `AccountKind`, `PluginId`, `JobId` and `SettingKey` are value classes over text in one grammar,
+  dot-separated lowercase segments of at most 64 characters in all: the constructor builds one from a literal and
+  throws for text outside the grammar, and `parse` reads stored or typed text into a `Result` holding a
+  `ValueFormatException`, and never throws. The grammar can loosen in a later release and never tighten.
 
 ### Changed
 

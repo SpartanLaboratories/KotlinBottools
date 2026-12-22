@@ -17,6 +17,208 @@ public class com/spartanlabs/bottools/failure/ValueFormatException : com/spartan
 	public final fun getExpected ()Ljava/lang/String;
 }
 
+public final class com/spartanlabs/bottools/id/AccountKind : java/lang/Comparable {
+	public static final field Companion Lcom/spartanlabs/bottools/id/AccountKind$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/spartanlabs/bottools/id/AccountKind;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-dZz2_k4 (Ljava/lang/String;)I
+	public static fun compareTo-dZz2_k4 (Ljava/lang/String;Ljava/lang/String;)I
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/id/AccountKind$Companion {
+	public final fun parse-IoAF18A (Ljava/lang/String;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/id/ChannelId {
+	public static final synthetic fun box-impl (J)Lcom/spartanlabs/bottools/id/ChannelId;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class com/spartanlabs/bottools/id/GameId : java/lang/Comparable {
+	public static final field Companion Lcom/spartanlabs/bottools/id/GameId$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/spartanlabs/bottools/id/GameId;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-VPrk5Yo (Ljava/lang/String;)I
+	public static fun compareTo-VPrk5Yo (Ljava/lang/String;Ljava/lang/String;)I
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/id/GameId$Companion {
+	public final fun parse-IoAF18A (Ljava/lang/String;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/id/GuildId {
+	public static final synthetic fun box-impl (J)Lcom/spartanlabs/bottools/id/GuildId;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class com/spartanlabs/bottools/id/JobId : java/lang/Comparable {
+	public static final field Companion Lcom/spartanlabs/bottools/id/JobId$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/spartanlabs/bottools/id/JobId;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-807dyWc (Ljava/lang/String;)I
+	public static fun compareTo-807dyWc (Ljava/lang/String;Ljava/lang/String;)I
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/id/JobId$Companion {
+	public final fun parse-IoAF18A (Ljava/lang/String;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/id/MessageId {
+	public static final synthetic fun box-impl (J)Lcom/spartanlabs/bottools/id/MessageId;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class com/spartanlabs/bottools/id/PluginId : java/lang/Comparable {
+	public static final field Companion Lcom/spartanlabs/bottools/id/PluginId$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/spartanlabs/bottools/id/PluginId;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-Em86Sdk (Ljava/lang/String;)I
+	public static fun compareTo-Em86Sdk (Ljava/lang/String;Ljava/lang/String;)I
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/id/PluginId$Companion {
+	public final fun parse-IoAF18A (Ljava/lang/String;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/id/RoleId {
+	public static final synthetic fun box-impl (J)Lcom/spartanlabs/bottools/id/RoleId;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class com/spartanlabs/bottools/id/SettingKey : java/lang/Comparable {
+	public static final field Companion Lcom/spartanlabs/bottools/id/SettingKey$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/spartanlabs/bottools/id/SettingKey;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-d6OLHLw (Ljava/lang/String;)I
+	public static fun compareTo-d6OLHLw (Ljava/lang/String;Ljava/lang/String;)I
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/id/SettingKey$Companion {
+	public final fun parse-IoAF18A (Ljava/lang/String;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/id/SubscriptionKind : java/lang/Comparable {
+	public static final field Companion Lcom/spartanlabs/bottools/id/SubscriptionKind$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/spartanlabs/bottools/id/SubscriptionKind;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-7lBtH_Y (Ljava/lang/String;)I
+	public static fun compareTo-7lBtH_Y (Ljava/lang/String;Ljava/lang/String;)I
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/id/SubscriptionKind$Companion {
+	public final fun parse-IoAF18A (Ljava/lang/String;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/id/UserId {
+	public static final synthetic fun box-impl (J)Lcom/spartanlabs/bottools/id/UserId;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
 public final class com/spartanlabs/bottools/result/ResultsKt {
 	public static final fun flatMap (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
 	public static final fun foldFailure (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;

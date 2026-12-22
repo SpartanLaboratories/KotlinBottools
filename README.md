@@ -18,8 +18,9 @@ Six artifacts under `io.github.spartanlaboratories`, one version:
 
 This describes the planned shape; each module's code arrives phase by phase ([roadmap](docs/plans/1-bottools-consolidation/roadmap.md)). Today
 `bottools-core` holds the three stability markers, `@SupportedExtension`, `@ExperimentalBotToolsApi` and
-`ExperimentalForInheritanceBotToolsApi`, and the failure model: `BotToolsException`, `ValueFormatException`, `foldFailure`, `flatMap`,
-`recoverFailure` and `suspendCatching`.
+`ExperimentalForInheritanceBotToolsApi`, the failure model: `BotToolsException`, `ValueFormatException`, `foldFailure`, `flatMap`,
+`recoverFailure` and `suspendCatching`; the five snowflake ids `GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId`, and the
+six validated names `SubscriptionKind`, `GameId`, `AccountKind`, `PluginId`, `JobId` and `SettingKey`.
 
 ## What a consumer needs
 
