@@ -69,6 +69,8 @@ class TextCodecTest {
     @Test
     fun `encode, decode and expects are abstract and parse and format are not`() {
         val methods = TextCodec::class.java.declaredMethods
+        // The JVM name of a method with an inline-class signature carries a '-' suffix, and expects is the getter
+        // getExpects.
         val abstract = methods.filter { Modifier.isAbstract(it.modifiers) }.map { it.name.substringBefore('-') }.toSet()
         val withBody = methods.filterNot { Modifier.isAbstract(it.modifiers) }.map { it.name.substringBefore('-') }
 

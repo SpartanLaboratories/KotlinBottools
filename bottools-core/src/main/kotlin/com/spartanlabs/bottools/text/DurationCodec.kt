@@ -46,6 +46,7 @@ internal class DurationCodec(private val range: ClosedRange<Duration>) : TextCod
      * @return the duration, or a failure of [expects] for any other text.
      */
     override fun decode(text: String): Result<Duration> =
+        // Printing back as the text read rejects the forms parseOrNull accepts but toIsoString never writes.
         Duration.parseOrNull(text)?.takeIf { it in range && it.toIsoString() == text }?.let { Result.success(it) }
             ?: CodecSupport.failure(expects)
 

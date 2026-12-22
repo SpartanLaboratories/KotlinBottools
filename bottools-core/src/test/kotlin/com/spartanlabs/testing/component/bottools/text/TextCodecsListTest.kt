@@ -105,6 +105,7 @@ class TextCodecsListTest {
     fun `the result is an immutable copy`() {
         listOf("1", "1,2", "1,2,3").forEach { text ->
             listOf(ints.decode(text), ints.parse(text)).forEach { result ->
+                // Cast only so that add can be tried.
                 @Suppress("UNCHECKED_CAST")
                 val list = result.getOrThrow() as MutableList<Int>
                 assertFailsWith<UnsupportedOperationException>(text) { list.add(4) }
@@ -133,6 +134,7 @@ class TextCodecsListTest {
         val list = TextCodecs.list(counting, 0..3)
 
         assertFailure(list, list.decode("1,".repeat(MILLION).dropLast(1)), "a million items")
+        // The size check fails before any item is read.
         assertTrue(reads == 0, "items read: $reads")
     }
 

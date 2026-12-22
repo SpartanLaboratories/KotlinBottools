@@ -16,6 +16,7 @@
   It is written with the plan and brought up to date once the change is built.
 - **Related:**
   - [`plan.md`](plan.md): the change, file by file;
+  - [`final-implementation.md`](final-implementation.md): the change as built, and what it measured;
   - the phase design, [`../architecture.md`](../architecture.md#131-the-units), unit `text-codecs` (§13.1, row 4), with the
     system it implements in [§7.4](../architecture.md#74-text-parsing-and-codecs);
   - the phase's findings on settings and their codecs, [`../research/settings-and-names.md`](../research/settings-and-names.md),
@@ -40,7 +41,8 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   The seven codec classes and their shared helpers are internal. The ABI dump, `bottools-core/api/bottools-core.api`, gains
   the `text` package and nothing else: the two interfaces, with their `Result`-returning members under mangled names, what
   the compiler generates for the interface's bodies, and the object. The reviewed output is the record
-  ([plan §6.7](plan.md#67-the-abi-dump-and-the-version)).
+  ([plan §6.7](plan.md#67-the-abi-dump-and-the-version)), and
+  [`final-implementation.md` §1](final-implementation.md#1-what-was-built) lists it.
 - **What the artifact asks of a consumer.** No new dependency. A consumer reads stored text through `decode` and a person's
   text through `parse`, which return a `Result` and never throw, stores through `encode` and shows through `format`. A
   supplied codec's `encode` and `format` throw `IllegalArgumentException` for a value the codec cannot hold, which only a
@@ -74,8 +76,10 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   and their dumps stay as they are; `bottools-stats`' tests compile against the larger core
   ([plan §8.7](plan.md#87-what-to-run-r-1025)). The umbrella's sources and javadoc jars, which re-export core, gain the `text`
   package, and the root Dokka aggregate gains its page ([plan §7](plan.md#7-documentation-impact)).
-- **The build is unchanged:** no build script, convention, catalog entry or detekt configuration moves, so `build-logic` and
-  its tests are untouched.
+- **The build is unchanged:** no build script, convention, catalog entry, detekt configuration or Dokka configuration moves,
+  so `build-logic` and its tests are untouched. The module's own reference, the umbrella's javadoc jar and the root
+  aggregate document the `text` package as their configuration stands, which names no package
+  ([`final-implementation.md` §3.4](final-implementation.md#34-the-api-reference)).
 - **Documentation:** `README.md` (the sentence on what `bottools-core` holds today), `CHANGELOG.md` (`[Unreleased]`, one
   bullet under Added) and `CONTRIBUTING.md` (the `bottools-core` row of the module table), as
   [plan §6.6](plan.md#66-readme-changelog-and-contributing) sets out.
@@ -90,11 +94,11 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 ### 2.3 Documents and boards
 
-- **The phase design's [§7.4](../architecture.md#74-text-parsing-and-codecs) gets a dated note when the change lands,**
-  recording what the plan adds to it: a supplied codec's `encode` and `format` refuse a value outside its domain with
-  `IllegalArgumentException`, so a typed write needs no check of its own for the supplied codecs; the exact surface of
-  `TextCodecs`; the checks each factory makes; and the text rule, at least one non-whitespace character and a maximum
-  counted in code points ([plan §7](plan.md#7-documentation-impact)).
+- **The phase design's [§7.4](../architecture.md#74-text-parsing-and-codecs) carries a dated note of 2026-12-22,** at the
+  end of the section, recording what the plan adds to it: a supplied codec's `encode` and `format` refuse a value outside
+  its domain with `IllegalArgumentException`, so a typed write needs no check of its own for the supplied codecs; the
+  exact surface of `TextCodecs`; the checks each factory makes; and the text rule, at least one non-whitespace character
+  and a maximum counted in code points ([plan §7](plan.md#7-documentation-impact)).
 - **The phase research's pitfall on writing text the codec cannot read**
   ([`settings-and-names.md` §5](../research/settings-and-names.md#5-pitfalls-and-regrets)) has the typed write check that
   `decode(encode(value))` succeeds before it stores. A supplied codec refuses such a value in `encode` itself, so that check
@@ -193,17 +197,48 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   held ([plan §9](plan.md#9-risks-and-edge-cases)).
 - **A list's element with an empty stored form is refused,** so a list of lists whose inner list may be empty cannot be
   stored, and an inner codec's `size` starts at `1` ([plan §9](plan.md#9-risks-and-edge-cases)).
+- **A wire name is taken to answer the same for a constant on every call.** The wire-name factory calls `wireName` once per
+  entry, so a constant listed twice is spelled twice, and it refuses the two spellings only when they are equal ignoring
+  ASCII case. When they differ, the codec builds: `decode` and `parse` read both spellings as that constant, `encode` and
+  `expects` give only the later one, and `encode(decode(t)) == t` does not hold for the earlier one
+  ([plan §1](plan.md#1-requirements), goal 6). A wire name that is a function of its constant never meets this: the
+  constant's `name`, which the other factory reads, is one, and so is every wire name the tests pass. The factory does not
+  check that a wire name is one ([plan §5.2](plan.md#52-what-each-codec-reads-and-writes)).
+- **An oversized input costs what is read of it.** A text that opens with a long run of whitespace, and a list text with
+  one long item, are read through that run or that item before they are refused, so their cost grows with its length;
+  the number of items read stays bounded by the list's largest size, however many the text holds
+  ([`final-implementation.md` §4.3](final-implementation.md#43-the-cost-of-an-oversized-input-is-bounded-by-what-the-codecs-read)).
 - **The codecs are stricter than JDA's patterns.** JDA's mention patterns accept `<@0>`, leading zeros and any length, and
   `MiscUtil.parseSnowflake` a `-` sign; the codecs reject them on purpose, and the integration test names each difference
   ([plan §8.4](plan.md#84-integration-set)).
 - **The round trips are example-based.** They run on chosen values: the bounds, text beyond the Basic Multilingual Plane,
   the escapes, the mentions and ids above `Long.MAX_VALUE`. A value no table lists is not exercised, and no property-testing
   library is added ([plan §4](plan.md#no-property-testing-library)).
-- **Two things are read, not tested:** the Dokka rendering of the worked example in `TextCodec`'s KDoc, on the generated
-  page, and the dump's mangled names and generated classes, in its review ([plan §8.7](plan.md#87-what-to-run-r-1025)).
+- **Two things are read, not tested:** the Dokka rendering of the worked example in `TextCodec`'s KDoc, which the pages
+  generated from the final tree hold as a Kotlin code block
+  ([`final-implementation.md` §3.4](final-implementation.md#34-the-api-reference)), so a later Dokka that renders it
+  otherwise fails no build; and the dump's mangled names and generated classes, in its review
+  ([plan §8.7](plan.md#87-what-to-run-r-1025)).
 
-**The plan's assumptions** ([plan §3](plan.md#3-assumptions)) stay open until the change is built; their outcome is recorded
-here then.
+**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them
+([`final-implementation.md` §3](final-implementation.md#3-measurements)):
+
+| Assumption | Outcome |
+|---|---|
+| `Duration.toIsoString()` writes the same text for the same value on every Kotlin version the library builds on | Held on 2.5.0-RC, the build's Kotlin: the deterministic test `TextCodecsDurationDeterministicTest` passes its literals, such as `PT1M30S` for 90 seconds, `PT1.500S` for 1.5 seconds and `PT168H` for 7 days. The build has not moved to 2.5.0; the move runs the table again ([§6](#6-follow-ups)) |
+| `Duration.parseOrNull` returns `null` and never throws for any `String` | Held for every input tested: the nonfunctional hostile inputs, `PT` followed by a million `1`s among them, and the component set's finite-looking overflows `99999999999999999999d` and `PT99999999999999999999H` are failures, and no call throws, so the duration codec calls it unwrapped |
+| A non-suspend interface method returning `Result<T>`, with `T` a value class of another module, returns its value with no second wrapping through the interface, on 2.5.0-RC and 2.5.0 | Held on 2.5.0-RC: the integration test `TextParserLinkageTest` passes its ten cases in both contexts, a lambda over that module's value class and that module's own codec among them. The move to 2.5.0 runs it again ([§6](#6-follow-ups)) |
+| The build's Kotlin generates `TextCodec$DefaultImpls` and JVM default methods for the interface bodies | Held: the dump has `TextCodec$DefaultImpls` with the static `format` and `parse-IoAF18A`, and `TextCodec`'s own `format` and `parse-IoAF18A` are not abstract ([`final-implementation.md` §1](final-implementation.md#1-what-was-built)) |
+| The test source set sees the `internal` declarations of the main source set of the same module | Held: the deterministic test `CodecSupportDeterministicTest` calls the internal helpers directly |
+| detekt 2.0.0-alpha.6's default rules accept the shapes of plan §6 once the functions are as small as shown | Held for the main sources, with the list codec's scan in more functions than the plan's three: no main file holds a `@Suppress`, and `detektMain` and `detektTest` pass ([`final-implementation.md` §4.2](final-implementation.md#42-the-list-codecs-scan-has-helpers-of-its-own-and-its-result-is-an-unmodifiable-list)). In test sources, `LongParameterList` reports the seven-parameter id table, which carries a suppression with a one-line reason, the remedy the assumption names ([§4.4](final-implementation.md#44-the-id-table-suppresses-longparameterlist)) |
+| `Char.isWhitespace` is the whitespace of both `trim()` and `isBlank()` in every Kotlin version the library builds on | Held for every character tested: the component test `TextCodecsTextTest` finds `\u00A0` and `\u2003` whitespace for both the blank rule and `parse`, and `\u200B` whitespace for neither, and the deterministic test `TextCodecsTextDeterministicTest` reads `\u00A0a\u00A0` as `a` |
+
+**The phase design's assumptions** ([architecture §3](../architecture.md#3-assumptions)): one bears on this unit, that
+KT-92303's trigger is limited to `suspend inline` functions that return `Result` and that the library publishes none. The
+change publishes none: its `Result`-returning members, `parse` and `decode`, are neither `suspend` nor `inline`, and no
+factory is `inline`. The cross-module check calls them through the interface from another module, directly, after a
+suspension and inside the lambda of `flatMap`, in both contexts, and passes
+([`final-implementation.md` §3.1](final-implementation.md#31-the-verification-runs)).
 
 ---
 
@@ -220,8 +255,6 @@ Each with its owner:
   support file of its tests: the unit that adds a third guard there.
 - **A `format(value, locale)` overload, a JSON codec in another artifact, a `map` combinator:** each an additive change, by
   the unit that needs it.
-- **A dated note on the phase design's [§7.4](../architecture.md#74-text-parsing-and-codecs):** this issue, when the change
-  lands ([§2.3](#23-documents-and-boards)).
 - **The Kotlin pin to 2.5.0** runs again the deterministic duration table and the cross-module guard, which hold the plan's
-  first and third assumptions on the release candidate only: the build skeleton's follow-up that moves the pin
-  ([its consequences, §6](../../3-phase-1-build-skeleton/consequences.md#6-follow-ups)).
+  first and third assumptions on the release candidate only ([§5](#5-known-gaps)): the build skeleton's follow-up that
+  moves the pin ([its consequences, §6](../../3-phase-1-build-skeleton/consequences.md#6-follow-ups)).

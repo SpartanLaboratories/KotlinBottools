@@ -183,7 +183,7 @@ private suspend fun <T : Any> parseAfterSuspension(parser: TextParser<T>, input:
     return parser.parse(input)
 }
 
-// A generic function of this module that holds a parser, as a configuration key will.
+// A generic function of this module that takes a parser and reads each input with it.
 private fun <T : Any> readAll(parser: TextParser<T>, inputs: List<String>): List<Result<T>> =
     inputs.map { parser.parse(it) }
 

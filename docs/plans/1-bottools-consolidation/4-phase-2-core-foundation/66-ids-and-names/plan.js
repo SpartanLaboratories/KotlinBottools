@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Ids and names",
   "issueTitle": "Phase 2 · 3 — Ids and validated names",
   "function": "No type in `bottools-core` names a Discord snowflake or a stored name. Its public surface is the stability markers, the failure base and the `Result` helpers, so the ports to come would key their data by a bare `Long` or an open string. This run adds the `com.spartanlabs.bottools.id` package: the five ids, `GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId`, as value classes over `Long`, printed unsigned; and the six stored names, `SubscriptionKind`, `GameId`, `AccountKind`, `PluginId`, `JobId` and `SettingKey`, as value classes over text that one internal grammar checks, read from data only through `parse`, which fails with `ValueFormatException`. All of them are public at Stable Core, and the grammar gets its tests. Unit 3 of #4, with the version kept at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-22T15:20:20Z",
   "parent": {
     "issue": 4,
@@ -23,7 +23,616 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "d2ad6104362d5219aa2f84bb39476ecb723f4aa1",
     "date": "2026-12-22"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "3a97b4a2a8de988f454c49c4bd7a98a143038309",
+    "merge": "3a97b4a2a8de988f454c49c4bd7a98a143038309",
+    "pr": 77,
+    "date": "2026-12-22",
+    "at": "2026-12-22T18:13:30Z",
+    "footprint": {
+      "computed": {
+        "base": "d2ad610",
+        "merge": "3a97b4a",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 57,
+        "add": 28757,
+        "del": 5249,
+        "byKind": {
+          "code": {
+            "files": 12,
+            "add": 780,
+            "del": 0
+          },
+          "tests": {
+            "files": 14,
+            "add": 1157,
+            "del": 0
+          },
+          "dump": {
+            "files": 1,
+            "add": 202,
+            "del": 0
+          },
+          "documents": {
+            "files": 8,
+            "add": 1445,
+            "del": 3
+          },
+          "boards": {
+            "files": 22,
+            "add": 25173,
+            "del": 5246
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 27,
+          "add": 26607,
+          "del": 5246,
+          "kinds": {
+            "documents": 1434,
+            "boards": 30419
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 20,
+              "add": 24007,
+              "del": 5184,
+              "kinds": {
+                "documents": 1434,
+                "boards": 27757
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 17,
+                  "add": 23335,
+                  "del": 5025,
+                  "kinds": {
+                    "documents": 1434,
+                    "boards": 26926
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/",
+                      "files": 14,
+                      "add": 22943,
+                      "del": 4988,
+                      "kinds": {
+                        "documents": 1434,
+                        "boards": 26497
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 7,
+              "add": 2600,
+              "del": 62,
+              "kinds": {
+                "boards": 2662
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/ids-and-names/",
+                  "files": 3,
+                  "add": 2533,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2533
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 27,
+          "add": 2139,
+          "del": 0,
+          "kinds": {
+            "code": 780,
+            "tests": 1157,
+            "dump": 202
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 26,
+              "add": 1937,
+              "del": 0,
+              "kinds": {
+                "code": 780,
+                "tests": 1157
+              },
+              "system": null,
+              "systems": 1,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 14,
+                  "add": 1157,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 1157
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 14,
+                      "add": 1157,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 1157
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 12,
+                  "add": 780,
+                  "del": 0,
+                  "kinds": {
+                    "code": 780
+                  },
+                  "system": "ids-and-names",
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 12,
+                      "add": 780,
+                      "del": 0,
+                      "kinds": {
+                        "code": 780
+                      },
+                      "system": "ids-and-names"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "bottools-core/api/",
+              "files": 1,
+              "add": 202,
+              "del": 0,
+              "kinds": {
+                "dump": 202
+              },
+              "system": null
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/dashboard.html",
+          "add": 8324,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+          "add": 1355,
+          "del": 1401,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.js",
+          "add": 1335,
+          "del": 1385,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.json",
+          "add": 1335,
+          "del": 1385,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/plan.js",
+          "add": 2679,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/plan.json",
+          "add": 2676,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/ids-and-names/index.html",
+          "add": 2450,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/dashboard.html",
+          "add": 1269,
+          "del": 273,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/plan.js",
+          "add": 1268,
+          "del": 272,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/plan.json",
+          "add": 1268,
+          "del": 272,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/plan.md",
+          "add": 952,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 224,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 224,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 224,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/consequences.md",
+          "add": 237,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/final-implementation.md",
+          "add": 226,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "add": 202,
+          "del": 0,
+          "bin": false,
+          "kind": "dump",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/NameSyntaxDeterministicTest.kt",
+          "add": 197,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/id/NamesNonFunctionalTest.kt",
+          "add": 188,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 144,
+          "del": 23,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 124,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 124,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameParseTest.kt",
+          "add": 109,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/NameSyntax.kt",
+          "add": 104,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "ids-and-names"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameConstructorTest.kt",
+          "add": 98,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 50,
+          "del": 47,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/IdsTest.kt",
+          "add": 95,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/JobId.kt",
+          "add": 86,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "ids-and-names"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/AccountKind.kt",
+          "add": 85,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "ids-and-names"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/GameId.kt",
+          "add": 85,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "ids-and-names"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/PluginId.kt",
+          "add": 85,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "ids-and-names"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/SettingKey.kt",
+          "add": 85,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "ids-and-names"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/SubscriptionKind.kt",
+          "add": 85,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "ids-and-names"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameComparisonTest.kt",
+          "add": 76,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/ids-and-names/workspace.dsl",
+          "add": 72,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/NamesDeterministicTest.kt",
+          "add": 70,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/id/NameKind.kt",
+          "add": 62,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/IdsDeterministicTest.kt",
+          "add": 56,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/id/IdKind.kt",
+          "add": 55,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameConstantTest.kt",
+          "add": 47,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/id/IdsJdaIntegrationTest.kt",
+          "add": 39,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/id/NamesGatingTest.kt",
+          "add": 36,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/ChannelId.kt",
+          "add": 33,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "ids-and-names"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/GuildId.kt",
+          "add": 33,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "ids-and-names"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/MessageId.kt",
+          "add": 33,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "ids-and-names"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/RoleId.kt",
+          "add": 33,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "ids-and-names"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/UserId.kt",
+          "add": 33,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "ids-and-names"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/id/IdsGatingTest.kt",
+          "add": 29,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md",
+          "add": 15,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/ids-and-names/state.json",
+          "add": 11,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 7,
+        "add": 32,
+        "del": 18
+      }
+    }
+  },
   "systems": [
     {
       "slug": "ids-and-names",
@@ -35,10 +644,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-22T17:01:07Z",
-    "updated": "2026-12-22T17:56:01Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-22T18:17:50Z",
+    "updated": "2026-12-22T18:17:50Z",
+    "detail": "Landed in PR #77.",
     "steps": [
       "sizing",
       "interview",
@@ -53,9 +662,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -295,9 +902,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-22T17:56:01Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-22T18:17:50Z"
     },
     "history": {
       "sizing": [
@@ -704,6 +1310,100 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-22T17:01:07Z",
+          "ended": "2026-12-22T18:00:15Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-22T17:56:01Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Review the documentation",
+                "state": "done",
+                "started": "2026-12-22T17:01:07Z",
+                "finished": "2026-12-22T17:10:27Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile the documentation",
+                "state": "done",
+                "started": "2026-12-22T17:10:27Z",
+                "finished": "2026-12-22T17:21:03Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Check Dokka",
+                "state": "done",
+                "started": "2026-12-22T17:21:03Z",
+                "finished": "2026-12-22T17:21:32Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile the plan",
+                "state": "done",
+                "started": "2026-12-22T17:21:32Z",
+                "finished": "2026-12-22T17:42:12Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-22T17:42:12Z",
+                "finished": "2026-12-22T17:42:53Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T17:42:53Z",
+                "finished": "2026-12-22T17:52:06Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-22T17:52:06Z",
+                "finished": "2026-12-22T17:56:01Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-22T18:00:15Z",
+          "ended": "2026-12-22T18:01:05Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-22T18:00:15Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-22T18:01:05Z",
+          "ended": "2026-12-22T18:17:50Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-22T18:15:03Z"
+          },
+          "detail": "Landed in PR #77."
+        }
       ]
     },
     "next": null,
@@ -816,6 +1516,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-22",
       "ref": "plan.md",
       "note": "six stages, from the grammar to the verification, with the consequences; the plan adds the options it weighed on accepting `0` and ordering the ids, serializers in core, a regular expression for the grammar, factories for Java callers, a test class per type and a cross-module test of `parse`"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-22",
+      "ref": "PR #77",
+      "note": "merged as 3a97b4a"
     }
   ],
   "trail": [
@@ -949,6 +1656,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-22",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Landed in PR #77, merge 3a97b4a",
+      "ref": "PR #77"
     }
   ],
   "rows": [
@@ -1019,51 +1742,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#no-natural-order-of-ids"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId` are value classes over `Long` in `com.spartanlabs.bottools.id`, each in its own file.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each constructor throws `IllegalArgumentException` for `0`, with a constant message naming its type, such as `A GuildId is never 0`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Every other `Long` is accepted, `-1` and `Long.MIN_VALUE` included, as the component and deterministic tests pin.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`toString()` is `value.toULong().toString()`, and the integration test finds it equal to `getId()` of JDA's own `ISnowflake`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No id has a companion or a `parse`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No id implements `Comparable`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The five files name no JDA type and add no conversion: the constructor and `value` are the one call each way.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`IdsJdaIntegrationTest` builds JDA's `ISnowflake` as the lambda `ISnowflake { idLong }`, not the object literal overriding `getIdLong()` that plan §8.4 gives.",
-            "why": "detekt's `ObjectLiteralToLambda` rule rejects an object literal with one method of a Java functional interface in test sources; the lambda is the same single implementation of `getIdLong()`, with `getId()` and `getTimeCreated()` left as JDA's defaults.",
-            "when": "recorded at stage s6, Verification"
-          },
-          {
-            "what": "The shared test table `IdKind` overrides `toString()` to return its `typeName`, which plan §8's shared support does not give it.",
-            "why": "The assertion messages of the tests that iterate `IdKind.ALL` then name the type a failing row belongs to; the constructor parameters and `ALL` are as the plan gives them.",
-            "when": "recorded at stage s6, Verification"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1175,6 +1853,51 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.1, §6.4, §8",
         "link": "plan.md#61-the-five-ids"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId` are value classes over `Long` in `com.spartanlabs.bottools.id`, each in its own file.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each constructor throws `IllegalArgumentException` for `0`, with a constant message naming its type, such as `A GuildId is never 0`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Every other `Long` is accepted, `-1` and `Long.MIN_VALUE` included, as the component and deterministic tests pin.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`toString()` is `value.toULong().toString()`, and the integration test finds it equal to `getId()` of JDA's own `ISnowflake`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No id has a companion or a `parse`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No id implements `Comparable`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The five files name no JDA type and add no conversion: the constructor and `value` are the one call each way.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`IdsJdaIntegrationTest` builds JDA's `ISnowflake` as the lambda `ISnowflake { idLong }`, not the object literal overriding `getIdLong()` that plan §8.4 gives.",
+            "why": "detekt's `ObjectLiteralToLambda` rule rejects an object literal with one method of a Java functional interface in test sources; the lambda is the same single implementation of `getIdLong()`, with `getId()` and `getTimeCreated()` left as JDA's defaults.",
+            "when": "recorded at stage s6, Verification"
+          },
+          {
+            "what": "The shared test table `IdKind` overrides `toString()` to return its `typeName`, which plan §8's shared support does not give it.",
+            "why": "The assertion messages of the tests that iterate `IdKind.ALL` then name the type a failing row belongs to; the constructor parameters and `ALL` are as the plan gives them.",
+            "when": "recorded at stage s6, Verification"
+          }
+        ]
       }
     },
     {
@@ -1228,32 +1951,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#no-serialization-of-ids-or-names"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`SubscriptionKind`, `GameId`, `AccountKind`, `PluginId`, `JobId` and `SettingKey` were built as `@JvmInline` value classes over `String` in `com.spartanlabs.bottools.id`, each in its own file.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each implements `Comparable` of its own type, its `compareTo` the texts' own comparison, which `NamesDeterministicTest` finds equal to the unsigned UTF-8 byte order for the grammar's text.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A name's `toString()` returns its text alone, as `NameComparisonTest` checks.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each name has a public companion holding `parse`, and the ABI dump lists the six `Companion` classes.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Core defines no constant: each companion's KDoc shows the owner's extension property, such as `GameId.Dota2`, and `NameConstantTest` reads a constant defined so on each companion as the parsed name.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1345,6 +2042,32 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.2, §8",
         "link": "plan.md#62-the-six-names"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`SubscriptionKind`, `GameId`, `AccountKind`, `PluginId`, `JobId` and `SettingKey` were built as `@JvmInline` value classes over `String` in `com.spartanlabs.bottools.id`, each in its own file.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each implements `Comparable` of its own type, its `compareTo` the texts' own comparison, which `NamesDeterministicTest` finds equal to the unsigned UTF-8 byte order for the grammar's text.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A name's `toString()` returns its text alone, as `NameComparisonTest` checks.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each name has a public companion holding `parse`, and the ABI dump lists the six `Companion` classes.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Core defines no constant: each companion's KDoc shows the owner's extension property, such as `GameId.Dota2`, and `NameConstantTest` reads a constant defined so on each companion as the parsed name.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1406,35 +2129,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#63-the-grammar"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`NameSyntax`, an internal object in `com.spartanlabs.bottools.id`, checks a name as one or more segments joined by `.`, each `[a-z][a-z0-9]*(_[a-z0-9]+)*`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`NAME_MAX_LENGTH` is 64, and the length checked is the whole text's, the dots counted.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`isValid` compares the length with the bound before it scans the text, so an oversized input costs one comparison.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The scan is a four-state machine over ASCII lowercase letters, digits, `_` and `.`, with no regular expression and no `Char.isLetter()` or `Char.isDigit()`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`isValid`, `expected`, `requireValid` and the inline `parse` each take the bound as `maxLength`, and the phrase is built from it, so it is constant for each bound.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The object's KDoc states that the grammar may loosen in a later release and never tighten.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1521,6 +2215,35 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.3, §9",
         "link": "plan.md#63-the-grammar"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`NameSyntax`, an internal object in `com.spartanlabs.bottools.id`, checks a name as one or more segments joined by `.`, each `[a-z][a-z0-9]*(_[a-z0-9]+)*`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`NAME_MAX_LENGTH` is 64, and the length checked is the whole text's, the dots counted.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`isValid` compares the length with the bound before it scans the text, so an oversized input costs one comparison.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The scan is a four-state machine over ASCII lowercase letters, digits, `_` and `.`, with no regular expression and no `Char.isLetter()` or `Char.isDigit()`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`isValid`, `expected`, `requireValid` and the inline `parse` each take the bound as `maxLength`, and the phrase is built from it, so it is constant for each bound.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The object's KDoc states that the grammar may loosen in a later release and never tighten.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1573,32 +2296,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#no-java-friendly-factories"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Each constructor runs the internal validator and throws `IllegalArgumentException` for text outside the grammar, its message the constant `The name is not valid: expected` followed by the grammar's phrase.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`parse(text): Result<X>` on each companion returns a success or a failure and never throws, `NameParseTest` holding it to hostile input.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A failed `parse` holds a stackless `ValueFormatException` whose `expected` is the phrase for the 64-character bound, the one the constructor's message carries.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The phrase is built from the bound alone, and `NameConstructorTest` and `NameParseTest` find no distinctive input in either message.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`parse` neither trims nor folds case: padded text and `Dota2` fail, as `NameParseTest` checks.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1681,6 +2378,32 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.5, §6.4",
         "link": "plan.md#64-the-constructor-and-parse"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Each constructor runs the internal validator and throws `IllegalArgumentException` for text outside the grammar, its message the constant `The name is not valid: expected` followed by the grammar's phrase.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`parse(text): Result<X>` on each companion returns a success or a failure and never throws, `NameParseTest` holding it to hostile input.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A failed `parse` holds a stackless `ValueFormatException` whose `expected` is the phrase for the 64-character bound, the one the constructor's message carries.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The phrase is built from the bound alone, and `NameConstructorTest` and `NameParseTest` find no distinctive input in either message.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`parse` neither trims nor folds case: padded text and `Dota2` fail, as `NameParseTest` checks.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1724,39 +2447,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#84-integration-set"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`NameSyntaxDeterministicTest` pins the grammar through the internal validator in 12 tests: the 64-character bound with the dots counted, the bound as a parameter, empty text and empty segments, a leading digit or underscore, upper case, other ASCII and non-ASCII look-alikes.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The same class pins the phrase as constant for each bound, and `NamesDeterministicTest` pins the constructor's message and the failed `parse`'s message built on it for each of the six names.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`NamesDeterministicTest` sorts a literal list of texts by each name's order and finds the unsigned UTF-8 byte order.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`NameParseTest`, in the component set, reads each name's `toString()` back through `parse` to the same name, for each of the six names.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`NamesNonFunctionalTest` holds the six names' `parse` to inputs of a million characters, which fail with a short message, finds no failure or exception showing its input, gets the single-thread results from eight threads, and keeps an oversized input within 20 times the cost of one just past the bound, in 4 tests.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The shared test table `NameKind` overrides `toString()` to return its `typeName`, which plan §8's shared support does not give it.",
-            "why": "The assertion messages of the tests that iterate `NameKind.ALL` then name the type a failing row belongs to; the constructor parameters and `ALL` are as the plan gives them.",
-            "when": "recorded at stage s6, Verification"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1853,6 +2543,39 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §8",
         "link": "plan.md#82-deterministic-set"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`NameSyntaxDeterministicTest` pins the grammar through the internal validator in 12 tests: the 64-character bound with the dots counted, the bound as a parameter, empty text and empty segments, a leading digit or underscore, upper case, other ASCII and non-ASCII look-alikes.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The same class pins the phrase as constant for each bound, and `NamesDeterministicTest` pins the constructor's message and the failed `parse`'s message built on it for each of the six names.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`NamesDeterministicTest` sorts a literal list of texts by each name's order and finds the unsigned UTF-8 byte order.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`NameParseTest`, in the component set, reads each name's `toString()` back through `parse` to the same name, for each of the six names.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`NamesNonFunctionalTest` holds the six names' `parse` to inputs of a million characters, which fail with a short message, finds no failure or exception showing its input, gets the single-thread results from eight threads, and keeps an oversized input within 20 times the cost of one just past the bound, in 4 tests.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The shared test table `NameKind` overrides `toString()` to return its `typeName`, which plan §8's shared support does not give it.",
+            "why": "The assertion messages of the tests that iterate `NameKind.ALL` then name the type a failing row belongs to; the constructor parameters and `ALL` are as the plan gives them.",
+            "when": "recorded at stage s6, Verification"
+          }
+        ]
       }
     },
     {
@@ -1880,24 +2603,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The README's sentence on what `bottools-core` holds now names the five snowflake ids and the six validated names.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`CHANGELOG.md` gains one bullet under Added in `[Unreleased]` for the ids, the names and their grammar, which can loosen in a later release and never tighten.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The `bottools-core` row of the module table in `CONTRIBUTING.md` adds the snowflake ids and the validated names to its contents.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1963,6 +2668,24 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §6.5",
         "link": "plan.md#65-readme-changelog-and-contributing"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The README's sentence on what `bottools-core` holds now names the five snowflake ids and the six validated names.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`CHANGELOG.md` gains one bullet under Added in `[Unreleased]` for the ids, the names and their grammar, which can loosen in a later release and never tighten.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The `bottools-core` row of the module table in `CONTRIBUTING.md` adds the snowflake ids and the validated names to its contents.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1990,24 +2713,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`bottools-core/api/bottools-core.api` gains the eleven final classes of `com.spartanlabs.bottools.id` and the six names' `Companion` classes with `parse`, nothing for the internal validator, and bottools-core's check is green with it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The version stays `1.0.0-SNAPSHOT`, as `BotToolsBuild.VERSION` holds it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The package and the eleven class names are the ones the plan fixed: `com.spartanlabs.bottools.id`, the five ids and the six names.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2070,6 +2775,24 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.6, §9",
         "link": "plan.md#66-the-abi-dump-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`bottools-core/api/bottools-core.api` gains the eleven final classes of `com.spartanlabs.bottools.id` and the six names' `Companion` classes with `parse`, nothing for the internal validator, and bottools-core's check is green with it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The version stays `1.0.0-SNAPSHOT`, as `BotToolsBuild.VERSION` holds it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The package and the eleven class names are the ones the plan fixed: `com.spartanlabs.bottools.id`, the five ids and the six names.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2113,9 +2836,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../research/settings-and-names.md#f5-how-a-name-owned-by-a-later-module-gets-its-constant"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2138,6 +2858,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §4",
         "link": "plan.md#no-constants-for-names-other-modules-own"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "Core defines no constant: each of the six companions holds `parse` alone, its KDoc shows the owner's extension property with a getter, and the constants stay with the modules that own the values.",
+            "state": "as-planned",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Each with its owner:",
+              "hash": "e5fdf0f96754"
+            }
+          }
+        ]
       }
     },
     {
@@ -2165,9 +2901,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2188,6 +2921,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §4, §11",
         "link": "plan.md#no-id-codecs"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No id codec was built: the five ids have no companion and no `parse`, and nothing in `bottools-core` reads an id from text or a mention. The codecs stay with #67, on the constructor and `value`.",
+            "state": "as-planned",
+            "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+              "heading": "4. Sibling units and neighbouring issues",
+              "paragraph": "The units of this phase that this change meets (architecture §13.1):",
+              "hash": "d5846c2df164"
+            }
+          }
+        ]
       }
     },
     {
@@ -2215,9 +2964,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2238,12 +2984,28 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §4, §11",
         "link": "plan.md#no-eventname"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No `EventName`, catalogue or event was built: `NameSyntax` is in place for it, with the 64-character bound, `requireValid` and `parse`. The type stays with #68.",
+            "state": "as-planned",
+            "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+              "heading": "4. Sibling units and neighbouring issues",
+              "paragraph": "The units of this phase that this change meets (architecture §13.1):",
+              "hash": "d5846c2df164"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "`bottools-core` gains, at Stable Core, the package `com.spartanlabs.bottools.id`: the five snowflake ids, value classes over a `Long` that is never `0`, printed unsigned, and the six names, value classes over text in one grammar, each `Comparable` and with a public companion that holds `parse`; the grammar's validator is internal. The ABI dump gains eleven classes and six companions. No other module, build file or dependency changes, nothing is published and the version stays at `1.0.0-SNAPSHOT`.",
+    "basis": "as-built",
+    "summary": "`bottools-core` gains, at Stable Core, the package `com.spartanlabs.bottools.id`: the five snowflake ids, value classes over a `Long` that is never `0`, printed unsigned, and the six names, value classes over text in one grammar, each `Comparable` and with a public companion that holds `parse`; the grammar's validator is internal. The ABI dump gains the eleven classes and the six companions, 202 lines, and loses none. No other module, build file or dependency changes, nothing is published and the version stays at `1.0.0-SNAPSHOT`.",
     "release": {
       "bump": "none",
       "version": "1.0.0-SNAPSHOT",
@@ -2347,7 +3109,188 @@ window.dashboardLive&&window.dashboardLive("plan",
     ],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "d2ad610",
+        "merge": "3a97b4a",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": true,
+          "before": {
+            "lines": 25,
+            "classes": 6,
+            "members": 7
+          },
+          "after": {
+            "lines": 227,
+            "classes": 23,
+            "members": 158
+          },
+          "classes": {
+            "added": [
+              "AccountKind",
+              "AccountKind$Companion",
+              "ChannelId",
+              "GameId",
+              "GameId$Companion",
+              "GuildId",
+              "JobId",
+              "JobId$Companion",
+              "MessageId",
+              "PluginId",
+              "PluginId$Companion",
+              "RoleId",
+              "SettingKey",
+              "SettingKey$Companion",
+              "SubscriptionKind",
+              "SubscriptionKind$Companion",
+              "UserId"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 151,
+            "removed": []
+          },
+          "addedKinds": {
+            "final": 11,
+            "nested": 6
+          },
+          "seams": []
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    },
+    "changes": []
   },
   "tests": {
     "updated": "2026-12-22T17:01:07Z",
@@ -2666,7 +3609,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "issueBoards": {
     "1": "../../dashboard.html",
     "64": "../64-failure-foundations/dashboard.html",
-    "65": "../65-test-fixtures-packaging/dashboard.html"
+    "65": "../65-test-fixtures-packaging/dashboard.html",
+    "67": "../67-text-codecs/dashboard.html"
   },
   "links": {
     "workBoard": "../../../index.html",

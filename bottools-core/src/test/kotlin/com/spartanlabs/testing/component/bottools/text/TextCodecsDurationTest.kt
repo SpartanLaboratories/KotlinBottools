@@ -90,7 +90,6 @@ class TextCodecsDurationTest {
 
     @Test
     fun `the codec's type is kotlin time Duration`() {
-        // The declared type is checked by the compiler: the codec reads and writes kotlin.time.Duration.
         val read: Duration = codec.parse("1s").getOrThrow()
 
         assertEquals(1.seconds, read)

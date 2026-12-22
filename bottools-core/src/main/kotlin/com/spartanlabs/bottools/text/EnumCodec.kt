@@ -4,9 +4,8 @@ package com.spartanlabs.bottools.text
  * The codec of both [TextCodecs.enumeration] factories: a constant of the entries it was built over, stored as its
  * spelling exactly and read by [parse] in any ASCII case.
  *
- * The entries are snapshotted, and each spelling is computed and checked once, here: it must be non-blank and free of
- * surrounding whitespace, and no two spellings may be equal ignoring ASCII case, a constant listed twice included. The
- * spelling function is not retained.
+ * The codec does not change when the list passed in changes. Construction refuses a spelling that is blank or has
+ * surrounding whitespace, and two spellings equal ignoring ASCII case, a constant listed twice included.
  *
  * @param E the enum type.
  * @param entries the constants held, in the order [expects] names them.
@@ -41,6 +40,7 @@ internal class EnumCodec<E : Enum<E>>(
         for (entry in entries) {
             val text = spelling(entry)
             require(text.isNotBlank() && text == text.trim()) { "A spelling must not be blank or padded" }
+            // A non-null return from put means an earlier spelling folds equal to this one.
             require(folded.put(CodecSupport.asciiLowercase(text), entry) == null) {
                 "Two spellings must not be equal ignoring ASCII case"
             }

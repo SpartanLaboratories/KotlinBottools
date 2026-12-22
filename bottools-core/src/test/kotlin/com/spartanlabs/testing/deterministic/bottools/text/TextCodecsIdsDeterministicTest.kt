@@ -37,6 +37,7 @@ class TextCodecsIdsDeterministicTest {
                 kind.typeName,
             )
             assertEquals(Result.success(kind.create(Long.MAX_VALUE)), kind.decode("9223372036854775807"), kind.typeName)
+            // An id above Long.MAX_VALUE is the negative Long of the same bits, so the unsigned maximum is -1L.
             assertEquals(Result.success(kind.create(Long.MIN_VALUE)), kind.decode("9223372036854775808"), kind.typeName)
             assertEquals(Result.success(kind.create(-1L)), kind.decode("18446744073709551615"), kind.typeName)
             // U+0663 is the Arabic-Indic digit three.

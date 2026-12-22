@@ -501,6 +501,36 @@ types (the shard range, the registration scope) are parsers in `config` built on
 configuration reader turns it into a problem for that key, and the typed settings access reports stored text that does
 not decode as `Corrupt`.
 
+> **Dated note, 2026-12-22 — a supplied codec refuses a value it cannot hold, and the surface of `TextCodecs` is fixed**
+> ([`67-text-codecs/plan.md`](67-text-codecs/plan.md#1-requirements),
+> [§5.2](67-text-codecs/plan.md#52-what-each-codec-reads-and-writes),
+> [§5.6](67-text-codecs/plan.md#56-error-handling-signature-by-signature); as built,
+> [`67-text-codecs/final-implementation.md`](67-text-codecs/final-implementation.md)).
+>
+> A supplied codec's `encode` and `format` throw `IllegalArgumentException`, with a message that never holds the value,
+> for a value the codec cannot hold: a text that is blank or over its maximum; a number or duration outside its range; an
+> enum constant outside the entries the codec was built over; a list whose size is outside its range, or one holding an
+> element the element codec refuses or whose stored form is empty. A value read through `decode` or `parse` is always
+> held, so a typed write through a supplied codec fails before anything is stored and needs no check of its own. A codec
+> a consumer writes may refuse in the same way, and nothing requires it to.
+>
+> `TextCodecs` is exactly six properties, `boolean`, `guildId`, `userId`, `channelId`, `roleId` and `messageId`, and seven
+> functions, `text(maxLength: Int)`, `int(range: IntRange)`, `long(range: LongRange)`,
+> `duration(range: ClosedRange<Duration>)`, `enumeration(entries: List<E>)`,
+> `enumeration(entries: List<E>, wireName: (E) -> String)` and `list(element: TextCodec<T>, size: IntRange)`, each
+> returning a `TextCodec`, with every parameter required. The empty list is the empty text, held only when `size`
+> includes `0`.
+>
+> Each factory throws `IllegalArgumentException` when it is called, never later, for an argument it cannot use: a
+> `maxLength` below `1`; an empty range of whole numbers; a range of durations that is empty, whose lower bound is not
+> above zero or whose upper bound is infinite; empty entries, a spelling that is blank or has surrounding whitespace, or
+> two spellings equal ignoring ASCII case, a constant listed twice under one spelling included
+> ([its consequences, §5](67-text-codecs/consequences.md#5-known-gaps)); an empty `size` or one starting below `0`. An
+> exception that `wireName` throws propagates.
+>
+> A text is held when it has at least one character that is not whitespace and at most `maxLength` Unicode code points,
+> as JDA counts Discord's limits, and it is stored as it is, its whitespace kept.
+
 ### 7.5 Settings
 
 **Owns.** `Setting<T>`, and typed access to the settings port.

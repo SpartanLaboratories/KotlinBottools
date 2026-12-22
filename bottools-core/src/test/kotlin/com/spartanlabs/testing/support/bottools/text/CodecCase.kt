@@ -75,8 +75,8 @@ internal class CodecCase<T : Any>(
 
     /**
      * Every invalid text is a failure of `decode` and of `parse`, never a throw: a new, stackless
-     * [ValueFormatException] with no cause, whose `expected` is the codec's phrase and whose message and phrase hold
-     * no part of the sentinel.
+     * [ValueFormatException] with no cause, whose `expected` is the codec's phrase, whose message is
+     * `The text is not valid: expected <phrase>`, and whose message and phrase hold no part of the sentinel.
      */
     fun assertRejectsInvalid() {
         invalid.forEach { text ->
@@ -106,6 +106,7 @@ internal class CodecCase<T : Any>(
 
             listOf(encoded.message.orEmpty(), formatted.message.orEmpty()).forEach { message ->
                 val shown = value.toString()
+                // A blank text is contained in every message, so only a value shown as a non-blank text is looked for.
                 if (shown.isNotBlank()) assertFalse(message.contains(shown), "$context: $message")
             }
         }
@@ -131,7 +132,12 @@ internal class CodecCase<T : Any>(
 
         private val idInvalid = listOf("", SENTINEL, "0", "00", "+1", "-1", "18446744073709551616", "<@0>")
 
-        /** Asserts that [shown] holds no part of the sentinel, in either case. */
+        /**
+         * Asserts that [shown] holds no part of the sentinel, in either case.
+         *
+         * @param shown the text to search; the assertion fails when it holds any part of [SENTINEL] in either case.
+         * @param context the failure message's prefix, naming the row and the input.
+         */
         fun assertHoldsNoSentinel(shown: String, context: String) {
             sentinelParts.forEach { part -> assertFalse(shown.contains(part, ignoreCase = true), "$context: $shown") }
         }

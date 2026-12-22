@@ -30,8 +30,8 @@ import kotlin.test.assertTrue
  * [CodecCase.ALL]: an input far past any bound fails cleanly, save the blank one, which a list codec holding the empty
  * list parses as that list; no failure or refusal carries any part of its input; the codecs give the same results from
  * many threads started together; and a text far past the length bound, or a list of far more short items than its
- * size, costs no more than one just past the bound, because the text codec checks the length first and the list codec
- * stops at the first item beyond its size, so it reads a bounded number of items.
+ * size, costs no more than one just past the bound, because the text codec refuses such a text on its length once it
+ * has read its first character that is not whitespace, and the list codec stops at the first item beyond its size.
  *
  * The cost case compares two figures measured in the same rounds, never a time against a fixed limit, so a slower or
  * busier machine slows both. Each figure is the minimum over the measured rounds, which a pause that falls on one batch
@@ -47,6 +47,7 @@ class TextCodecsNonFunctionalTest {
         "\\".repeat(HUGE),
         " ".repeat(HUGE),
         "<".repeat(HUGE),
+        // A surrogate pair: one code point of two UTF-16 units.
         "\uD83D\uDE00".repeat(HUGE),
         "1,".repeat(HUGE / 2),
         "PT" + "1".repeat(HUGE),
@@ -98,6 +99,7 @@ class TextCodecsNonFunctionalTest {
         val threads = List(THREADS) { index ->
             thread(start = false) {
                 start.await()
+                // The rotation by index gives each thread a different order of calls.
                 results[index] = List(CALLS_PER_THREAD) { call -> calls[(call + index) % calls.size]() }
             }
         }
@@ -211,7 +213,7 @@ class TextCodecsNonFunctionalTest {
         // The rounds whose minimum is each input's figure.
         const val MEASURED_ROUNDS: Int = 30
 
-        // The most number of times the huge input's minimum may hold the small input's.
+        // The largest ratio of the huge input's minimum to the small input's.
         const val MAX_RATIO: Int = 20
 
         // The length of the text just past twice the text codec's maximum of 100, so it fails on its length alone.

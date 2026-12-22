@@ -30,6 +30,7 @@ class TextCodecsSurfaceTest {
 
     @Test
     fun `the public methods are exactly the six getters and the seven factories`() {
+        // Each entry is the method's name followed by the simple names of its erased parameter types.
         val methods = type.declaredMethods.filter { Modifier.isPublic(it.modifiers) }
             .map { method -> method.name + method.parameterTypes.joinToString(", ", "(", ")") { it.simpleName } }
             .toSet()

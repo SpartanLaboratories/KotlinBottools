@@ -55,6 +55,7 @@ public object TextCodecs {
      * `<@!id>`. [TextCodec.expects] is `a user id or mention`.
      */
     public val userId: TextCodec<UserId> =
+        // The longer opener is listed first, since `<@` also starts `<@!`.
         IdCodec("a user id or mention", listOf("<@!", "<@"), { UserId(it) }, { it.value })
 
     /**
@@ -163,7 +164,8 @@ public object TextCodecs {
      *
      * @param E the enum type.
      * @param entries the constants held.
-     * @param wireName the stored spelling of each constant; non-blank and free of surrounding whitespace.
+     * @param wireName the stored spelling of each constant; non-blank, free of surrounding whitespace, and the same for a
+     *   constant on every call.
      * @return the codec.
      * @throws IllegalArgumentException if [entries] is empty, a wire name is blank or has surrounding whitespace, or two
      *   wire names are equal ignoring ASCII case, a constant listed twice included; an exception from [wireName]

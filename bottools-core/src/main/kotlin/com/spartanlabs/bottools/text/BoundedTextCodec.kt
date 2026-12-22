@@ -1,12 +1,8 @@
 package com.spartanlabs.bottools.text
 
 /**
- * The codec of [TextCodecs.text]: a text that is not blank and at most [maxLength] Unicode code points long, stored as
- * it is.
- *
- * The length is counted in code points, as JDA counts Discord's limits. A text of at most [maxLength] UTF-16 units is
- * within the maximum without counting, and one of more than twice [maxLength] units is over it without counting, since
- * a code point is at most two units; only the texts between are counted.
+ * The codec of [TextCodecs.text]: a text that is not blank and at most [maxLength] Unicode code points long, the length
+ * counted as JDA counts Discord's limits, stored as it is.
  *
  * @property maxLength the longest text held, in code points.
  * @throws IllegalArgumentException if [maxLength] is below `1`.
@@ -44,8 +40,9 @@ internal class BoundedTextCodec(private val maxLength: Int) : TextCodec<String> 
     /** Whether [text] is not blank and within [maxLength] code points. */
     private fun holds(text: String): Boolean = text.isNotBlank() && withinMaximum(text)
 
-    /** Whether [text] is at most [maxLength] code points long, counted only when its length in units cannot tell. */
+    /** Whether [text] is at most [maxLength] code points long. */
     private fun withinMaximum(text: String): Boolean =
+        // A code point is at most two UTF-16 units; widening to Long keeps twice maxLength from overflowing.
         text.length <= maxLength ||
             (text.length.toLong() <= maxLength.toLong() * 2 && text.codePointCount(0, text.length) <= maxLength)
 }

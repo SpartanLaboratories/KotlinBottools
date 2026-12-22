@@ -3,13 +3,12 @@ package com.spartanlabs.bottools.text
 /**
  * The codec of [TextCodecs.int] and [TextCodecs.long]: a whole number in [range], stored as its canonical decimal.
  *
- * The canonical decimal is ASCII digits with `-` for a negative, no `+`, no leading zero and no `-0`. [read] is the
- * standard library's lenient reader, and a value it reads counts only when it prints back as the text read, which
- * rejects every other spelling in one place.
+ * The canonical decimal is ASCII digits with `-` for a negative, no `+`, no leading zero and no `-0`. A text is held
+ * only when it is the canonical decimal of a number in [range].
  *
  * @param T `Int` or `Long`.
  * @property range the numbers held.
- * @property read the lenient reader of the type, such as `String.toIntOrNull`.
+ * @property read the standard library's lenient reader of the type, such as `String.toIntOrNull`.
  * @throws IllegalArgumentException if [range] is empty.
  */
 internal class WholeNumberCodec<T>(
@@ -43,6 +42,7 @@ internal class WholeNumberCodec<T>(
      * @return the number, or a failure of [expects] for a text that is not the canonical decimal of a number in [range].
      */
     override fun decode(text: String): Result<T> =
+        // Printing back as the text read rejects the lenient reader's other spellings, such as "+7", "07" and "-0".
         read(text)?.takeIf { it.toString() == text && it in range }?.let { Result.success(it) }
             ?: CodecSupport.failure(expects)
 

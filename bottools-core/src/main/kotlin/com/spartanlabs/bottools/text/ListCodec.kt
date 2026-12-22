@@ -10,9 +10,9 @@ import java.util.Collections
  * joined by `,`, with `\` written `\\` and `,` written `\,` inside an item.
  *
  * The empty list is the empty text. An item whose stored form is empty is not held, since `[""]` and `[]` would share
- * that text. A text is read left to right in one pass, which stops at the first empty item, bad escape or item beyond
- * the largest size, so the number of items read is bounded however many the text holds; the cost of one item grows
- * with its length. Every failure carries the list's [expects] alone, whichever item failed.
+ * that text. A list text with more items than the largest size is refused, and the number of items read is bounded
+ * however many the text holds; the cost of one item grows with its length. Every failure carries the list's [expects]
+ * alone, whichever item failed.
  *
  * @param T the type of an item.
  * @property element the codec of each item.
@@ -63,7 +63,8 @@ internal class ListCodec<T : Any>(
      *
      * @param value the list to show.
      * @return its shown text.
-     * @throws IllegalArgumentException as [encode] throws it.
+     * @throws IllegalArgumentException if the list's size is outside [size], or an item is refused by [element]'s
+     *   `encode` or `format` or has an empty stored form; a refusal of the list's own never holds the value.
      */
     override fun format(value: List<T>): String = join(value, ", ", shown = true)
 
@@ -100,7 +101,7 @@ internal class ListCodec<T : Any>(
 
     /**
      * The unescaped items of [text], none for the empty text, or `null` at the first empty item, bad escape or item
-     * beyond [maxItems]: one pass, which stops there.
+     * beyond [maxItems]: [text] is read left to right in one pass, which stops there.
      */
     private fun split(text: String, maxItems: Int): List<String>? {
         val parts = ArrayList<String>()
@@ -113,6 +114,7 @@ internal class ListCodec<T : Any>(
                     val escaped = escapedAt(text, index)
                     valid = escaped != null
                     escaped?.let { current.append(it) }
+                    // The backslash and the character it escapes are consumed together.
                     index += 2
                 }
                 ',' -> {
@@ -125,6 +127,7 @@ internal class ListCodec<T : Any>(
                 }
             }
         }
+        // The empty text is the empty list; any other text must end its last item.
         return if (valid && (text.isEmpty() || endItem(parts, current, maxItems))) parts else null
     }
 

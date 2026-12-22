@@ -9,13 +9,12 @@ import com.spartanlabs.bottools.failure.ValueFormatException
  * The helpers every supplied codec shares: the one place a failure is built, the message an unheld value is refused
  * with, the ASCII case fold and the canonical unsigned read.
  *
- * Nothing here catches an exception, and [failure] is the only place a [ValueFormatException] is built, so the rule
- * that a failure never carries the input has one place to hold.
+ * Every failure the supplied codecs return is built here, by [failure], and never carries the input.
  */
 internal object CodecSupport {
 
     /**
-     * A failure whose `expected` is [expects]: a new stackless instance per call.
+     * A failure whose `expected` is [expects]: each call returns a new failure with that phrase and no input.
      *
      * @param T the type of the value the failed read would have produced.
      * @param expects the codec's phrase; never the input.
@@ -32,9 +31,8 @@ internal object CodecSupport {
     fun refusal(expects: String): String = "The value cannot be held by this codec: expected $expects"
 
     /**
-     * [text] with `A`-`Z` lowered and every other character unchanged: an ASCII fold, not a Unicode one.
-     *
-     * A text with no character to lower is returned as it is, with nothing allocated.
+     * [text] with the ASCII capitals `A`-`Z` lowered and every other character unchanged: an ASCII fold, not a Unicode
+     * one.
      *
      * @param text the text to fold.
      * @return [text] with each ASCII capital replaced by its lowercase letter.
@@ -45,6 +43,7 @@ internal object CodecSupport {
         val folded = text.toCharArray()
         for (index in first until folded.size) {
             val char = folded[index]
+            // 'a' - 'A' is the distance from each ASCII capital to its lowercase letter.
             if (char in 'A'..'Z') folded[index] = char + ('a' - 'A')
         }
         return String(folded)
@@ -67,5 +66,7 @@ internal object CodecSupport {
      * @param text the text to read.
      * @return the value, or `null` for a text that is not the canonical decimal of a `ULong`.
      */
-    fun canonicalUnsigned(text: String): ULong? = text.toULongOrNull()?.takeIf { it.toString() == text }
+    fun canonicalUnsigned(text: String): ULong? =
+        // Printing back as the text read rejects a leading "+" and leading zeros.
+        text.toULongOrNull()?.takeIf { it.toString() == text }
 }
