@@ -3,6 +3,8 @@ package com.spartanlabs.testing.e2e.bottools.buildlogic
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.bottools.buildlogic.BuildLogicSource
+import com.spartanlabs.testing.support.bottools.buildlogic.JarClasses
+import com.spartanlabs.testing.support.bottools.buildlogic.ModuleMetadata
 import com.spartanlabs.testing.support.bottools.buildlogic.NestedBuild
 import com.spartanlabs.testing.support.bottools.buildlogic.ProjectWorkspace
 import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
@@ -20,6 +22,7 @@ import kotlin.streams.asSequence
 // 4.3 Testing
 import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.gradle.testkit.runner.BuildResult
 import org.junit.jupiter.api.AfterAll
@@ -33,8 +36,11 @@ import org.w3c.dom.Element
  * End-to-end tests - a generated multi-module library, built like the repository with the convention
  * plugins from an included copy of build-logic's sources, publishes every module to a scratch Maven Local
  * (`-Dmaven.repo.local` inside the workspace) with no signing key:
- * - each of `lib-a` (with source), `lib-b` (without) and the umbrella has its `.jar`, `-sources.jar`,
- *   `-javadoc.jar`, `.pom` and `.module`;
+ * - each of `lib-a` (with source and test fixtures), `lib-b` (without) and the umbrella has its `.jar`,
+ *   `-sources.jar`, `-javadoc.jar`, `.pom` and `.module`;
+ * - the fixtures of `lib-a` are published in no file: no file name holds `test-fixtures`, no entry of its three jars
+ *   names the fixture class, its `.module` holds no test-fixtures variant or capability, and its POM lists no
+ *   dependency only the fixtures bring;
  * - nothing is signed: no `.asc` file is written;
  * - `lib-a`'s POM carries what `bottools.published-library` sets for every module (the inception year, the
  *   project's URL, the Apache 2.0 license, the one developer and the SCM block) and the name and description
@@ -91,6 +97,34 @@ class PublishToMavenLocalEndToEndTest {
                 assertTrue("$module-$VERSION$suffix" in files, "$module has no $module-$VERSION$suffix: $files")
             }
         }
+    }
+
+    @Test
+    fun `the fixtures of lib-a are published in no file`() {
+        assertTrue("BUILD SUCCESSFUL" in publishRun.output, publishRun.output)
+        val files = publishedFiles(FIXTURES_MODULE)
+        listOf(".jar", "-sources.jar", "-javadoc.jar", ".pom", ".module").forEach { suffix ->
+            assertTrue("$FIXTURES_MODULE-$VERSION$suffix" in files, "$FIXTURES_MODULE has no $FIXTURES_MODULE-$VERSION$suffix: $files")
+        }
+        assertTrue(files.none { "test-fixtures" in it }, "$FIXTURES_MODULE: $files")
+
+        val folder = "$SCRATCH_MAVEN_LOCAL/io/github/spartanlaboratories/$FIXTURES_MODULE/$VERSION"
+        val entries = listOf(".jar", "-sources.jar", "-javadoc.jar").associateWith { suffix ->
+            JarClasses.entries(workspace.resolve("$folder/$FIXTURES_MODULE-$VERSION$suffix")).getOrThrow()
+        }
+        // The module's own class, so that a jar read as empty cannot pass for one without fixtures.
+        assertTrue("sample/a/Greeter.class" in entries.getValue(".jar"), "${entries.getValue(".jar")}")
+        entries.forEach { (suffix, names) ->
+            // Dokka writes a class's page folder in kebab case.
+            assertTrue(names.none { "FixtureGreeter" in it || "fixture-greeter" in it }, "$FIXTURES_MODULE$suffix: $names")
+        }
+
+        val metadata = ModuleMetadata.parse(workspace.resolve("$folder/$FIXTURES_MODULE-$VERSION.module")).getOrThrow()
+        assertTrue(metadata.variants.none { it.name.startsWith("testFixtures") }, "${metadata.variants.map { it.name }}")
+        val capabilities = metadata.variants.flatMap { it.capabilities }
+        assertTrue(capabilities.none { it.split(':')[1].endsWith("-test-fixtures") }, "$capabilities")
+        val pom = Files.readString(workspace.resolve("$folder/$FIXTURES_MODULE-$VERSION.pom"))
+        assertFalse("junit-jupiter-api" in pom, pom)
     }
 
     // The direct child element at [path] (tag names joined by '/') under [element], or null.
@@ -161,6 +195,9 @@ class PublishToMavenLocalEndToEndTest {
         const val POM_NAME: String = "Sample lib-a"
         const val POM_DESCRIPTION: String = "The sample library's module with source."
 
+        // The module that also applies java-test-fixtures.
+        const val FIXTURES_MODULE: String = "lib-a"
+
         //language=kotlin
         val POM_SCRIPT: String = "\n" + """
             mavenPublishing {
@@ -192,6 +229,7 @@ class PublishToMavenLocalEndToEndTest {
                     val script = "$module/build.gradle.kts"
                     project.withFile(script, project.files.getValue(script) + PRINT_REPOSITORIES)
                 }
+                .withTestFixtures(FIXTURES_MODULE)
                 .under(LIBRARY)
         }
 

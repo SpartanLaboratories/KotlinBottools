@@ -20,7 +20,8 @@ import org.junit.jupiter.api.Test
 
 /**
  * Gating tests - build-logic's own shape: both convention plugins exist as files, the published-library
- * plugin applies the Kotlin library plugin, and the build is named `bottools-build-logic`. It reads
+ * plugin applies the Kotlin library plugin, the build is named `bottools-build-logic`, and the
+ * published-library plugin skips the three test-fixtures variants and wires the fixtures check. It reads
  * build-logic's files and starts no build.
  */
 class BuildLogicPluginsGatingTest {
@@ -50,6 +51,43 @@ class BuildLogicPluginsGatingTest {
         val settings = Files.readString(buildLogicDir.resolve("settings.gradle.kts"))
 
         assertTrue(Regex(/*language=RegExp*/ """(?m)^rootProject\.name = "bottools-build-logic"""").containsMatchIn(settings), settings)
+    }
+
+    // The script with its `//` comment lines dropped, so a name in a comment does not count as code.
+    private fun publishedLibraryCode(): String =
+        Files.readString(pluginFile(PUBLISHED_LIBRARY)).replace("\r", "").lines().filterNot { it.trimStart().startsWith("//") }.joinToString("\n")
+
+    @Test
+    fun `the published-library plugin skips the three test-fixtures variants by name`() {
+        val code = publishedLibraryCode()
+
+        listOf(
+            "plugins.withId(\"java-test-fixtures\")",
+            "\"testFixturesApiElements\"",
+            "\"testFixturesRuntimeElements\"",
+            "\"testFixturesSourcesElements\"",
+            "configurations.findByName",
+            "withVariantsFromConfiguration",
+        ).forEach { expected -> assertTrue(expected in code, "the script does not hold $expected") }
+        val skip = Regex(/*language=RegExp*/ """configurations\.findByName\(\w+\)\s*}\s*\.onEach \{ (\w+) -> \w+\.withVariantsFromConfiguration\(\1\) \{\s*skip\(\)\s*}\s*}""")
+        assertTrue(skip.containsMatchIn(code), "skip() is not called on the variants looked up by name")
+        val configure = code.indexOf("configure(KotlinJvm(")
+        assertTrue(configure >= 0, "the script does not configure KotlinJvm")
+        assertTrue(code.indexOf("plugins.withId(\"java-test-fixtures\")") > configure, "the skip is registered before configure(KotlinJvm(...))")
+    }
+
+    @Test
+    fun `the published-library plugin registers the fixtures check, joins it to check and runs it before every publication`() {
+        val code = publishedLibraryCode()
+
+        assertTrue("BotToolsBuild.registerVerifyNoPublishedTestFixtures(project)" in code, "the script does not register the fixtures check")
+        val hook = assertNotNull(
+            Regex(/*language=RegExp*/ """tasks\.withType<AbstractPublishToMaven>\(\)\.configureEach \{[^}]*\}""").find(code),
+            "no publication hook",
+        ).value
+        assertTrue("verifyNoPublishedTestFixtures" in hook, hook)
+        val check = assertNotNull(Regex(/*language=RegExp*/ """(?s)tasks\.named\("check"\) \{.*?\n\}""").find(code), "no check wiring").value
+        assertTrue("verifyNoPublishedTestFixtures" in check, check)
     }
 
     private companion object {

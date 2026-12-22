@@ -24,7 +24,8 @@ import org.junit.jupiter.api.TestInstance
 /**
  * Integration tests - TestKit checks that detekt's `SuspendFunSwallowedCancellation` rule, which
  * `config/detekt/detekt.yml` switches on, runs in `check` through `bottools.kotlin-library`. The rule
- * needs type resolution, which only the per-compilation tasks (`detektMain`, `detektTest`) have, so:
+ * needs type resolution, which only the per-compilation tasks (`detektMain`, `detektTest` and, in a sample
+ * with test fixtures, `detektTestFixtures`) have, so:
  * - a `runCatching` around a suspend call fails `check` at `detektMain`, naming the rule, while the plain
  *   `detekt` task, which has no classpath, passes on the same project;
  * - a `runCatching` around a suspend function declared in another module of the build fails `check` at
@@ -37,7 +38,10 @@ import org.junit.jupiter.api.TestInstance
  *   rule: the rule compares the statement's text, so the library ships the form without braces;
  * - the configuration file is required: without it detekt fails, naming the missing file;
  * - with a configuration file that switches the rule off, `check` passes without the finding, so the
- *   file's override is what switches the rule on.
+ *   file's override is what switches the rule on;
+ * - in a sample with test fixtures, a `runCatching` around a suspend call in `src/testFixtures` fails
+ *   `check` at `detektTestFixtures`, naming the rule, and the rule's compliant shape there passes: the
+ *   fixtures are held to the rule.
  *
  * Every project is built with the repository's configuration, which the sample projects write unchanged,
  * except the two that test the file itself: one has no configuration file, and one has the file with the
@@ -66,6 +70,7 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
     private lateinit var compliantCheck: BuildResult
     private lateinit var noConfigCheck: BuildResult
     private lateinit var ruleOffCheck: BuildResult
+    private lateinit var fixturesCheck: BuildResult
 
     private fun workspace(label: String, sample: SampleProject): ProjectWorkspace =
         ProjectWorkspace.create(label).getOrThrow().also { workspaces += it }.also { it.write(sample).getOrThrow() }
@@ -112,6 +117,16 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
             build.run("apiDump")
             ruleOffCheck = build.run("check")
         }
+
+        // A workspace of its own, so the first one's check, which runs without --continue, still reaches its one failure.
+        val fixtures = SampleProject.kotlinLibrary("sample").withTestFixtures()
+            .appendedTo("build.gradle.kts", COROUTINES_FIXTURES_AND_DEBUG)
+            .withFile(FIXTURES_SEED_PATH, FIXTURES_SEED)
+            .withFile(FIXTURES_COMPLIANT_PATH, FIXTURES_COMPLIANT)
+        NestedBuild(workspace("dtf", fixtures)).also { build ->
+            build.run("apiDump")
+            fixturesCheck = build.run("check", "--continue")
+        }
     }
 
     @AfterAll
@@ -124,6 +139,9 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
     // A finding of the rule in a file: one output line naming both.
     private fun BuildResult.reportsRuleIn(fileName: String): Boolean =
         output.lineSequence().any { RULE in it && fileName in it }
+
+    // detekt's finding lines, of any rule. Its debug output names files too, on lines that do not start this way.
+    private fun BuildResult.findings(): Sequence<String> = output.lineSequence().filter { it.startsWith(FINDING) }
 
     @Test
     fun `every fixture compiles`() {
@@ -190,8 +208,20 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
     }
 
     @Test
+    fun `runCatching around a suspend call fails check at detektTestFixtures, naming the rule`() {
+        assertEquals(TaskOutcome.SUCCESS, fixturesCheck.task(":compileTestFixturesKotlin")?.outcome, fixturesCheck.output)
+        assertEquals(TaskOutcome.FAILED, fixturesCheck.task(":detektTestFixtures")?.outcome, fixturesCheck.output)
+        assertTrue(fixturesCheck.findings().any { RULE in it && FIXTURES_SEED_FILE in it }, fixturesCheck.output)
+    }
+
+    @Test
+    fun `the rule's compliant shape passes in test fixtures`() {
+        assertFalse(fixturesCheck.findings().any { FIXTURES_COMPLIANT_FILE in it }, fixturesCheck.output)
+    }
+
+    @Test
     fun `no detekt analysis meets compiler errors`() {
-        listOf(seededCheck, seededPlainDetekt, crossModuleCheck, compliantCheck, ruleOffCheck).forEach { result ->
+        listOf(seededCheck, seededPlainDetekt, crossModuleCheck, compliantCheck, ruleOffCheck, fixturesCheck).forEach { result ->
             assertFalse(COMPILER_ERRORS_LINE in result.output, result.output)
         }
     }
@@ -200,6 +230,9 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
     //region fixtures
     private companion object {
         const val RULE: String = "SuspendFunSwallowedCancellation"
+
+        // How detekt starts the line of a finding.
+        const val FINDING: String = "e: "
 
         // The line detekt prints when its analysis met compiler errors; the count before it varies.
         const val COMPILER_ERRORS_LINE: String = "compiler errors found during analysis"
@@ -226,6 +259,10 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
         const val SHIPPED_PATH: String = "src/main/kotlin/sample/$SHIPPED_FILE"
         const val BRACES_FILE: String = "BracesCatching.kt"
         const val BRACES_PATH: String = "src/main/kotlin/sample/$BRACES_FILE"
+        const val FIXTURES_SEED_FILE: String = "PauseInFixtures.kt"
+        const val FIXTURES_SEED_PATH: String = "src/testFixtures/kotlin/sample/$FIXTURES_SEED_FILE"
+        const val FIXTURES_COMPLIANT_FILE: String = "CompliantInFixtures.kt"
+        const val FIXTURES_COMPLIANT_PATH: String = "src/testFixtures/kotlin/sample/$FIXTURES_COMPLIANT_FILE"
 
         // The fixtures' one library, kotlinx-coroutines-core at the version catalog's 1.11.0, and detekt's debug output.
         //language=kotlin
@@ -237,6 +274,49 @@ class DetektSuspendFunSwallowedCancellationIntegrationTest {
             detekt {
                 debug = true
             }
+            """.trimIndent() + "\n"
+
+        // The same library for test fixtures as well, whose compile classpath does not hold main's implementation
+        // dependencies, and detekt's debug output.
+        //language=kotlin
+        val COROUTINES_FIXTURES_AND_DEBUG: String = "\n" + """
+            dependencies {
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
+                "testFixturesImplementation"("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
+            }
+
+            detekt {
+                debug = true
+            }
+            """.trimIndent() + "\n"
+
+        // The seeded shape, in test fixtures.
+        //language=kotlin
+        val FIXTURES_SEED: String = """
+            package sample
+
+            import kotlinx.coroutines.delay
+
+            internal suspend fun pauseInFixtures(): Result<Unit> = runCatching { delay(1) }
+            """.trimIndent() + "\n"
+
+        // The rule's compliant shape, in test fixtures, under a name of its own.
+        //language=kotlin
+        val FIXTURES_COMPLIANT: String = """
+            package sample
+
+            import kotlinx.coroutines.delay
+            import kotlin.coroutines.cancellation.CancellationException
+
+            internal suspend fun compliantInFixtures(): Result<Unit> =
+                try {
+                    delay(1)
+                    Result.success(Unit)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: IllegalStateException) {
+                    Result.failure(e)
+                }
             """.trimIndent() + "\n"
 
         //language=kotlin

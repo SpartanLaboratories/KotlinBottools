@@ -23,7 +23,7 @@ import org.junit.jupiter.api.TestInstance
 /**
  * Integration tests - TestKit checks that the two default rules `config/detekt/detekt.yml` loosens are loosened no
  * further than it says: `InjectDispatcher` reports a dispatcher named in main sources and leaves one in test sources
- * alone, and `MaxLineLength` reports an over-long code line and leaves over-long comment lines alone, a `//` line and a
+ * and one in test fixtures alone, and `MaxLineLength` reports an over-long code line and leaves over-long comment lines alone, a `//` line and a
  * KDoc table row.
  *
  * The project is built with the repository's configuration, which the sample projects write unchanged. Every seed is
@@ -53,7 +53,7 @@ class DetektLoosenedRulesIntegrationTest {
     @BeforeAll
     fun runBuilds() {
         val seeded = SEEDS.entries.fold(
-            SampleProject.kotlinLibrary("sample").appendedTo("build.gradle.kts", COROUTINES_AND_DEBUG),
+            SampleProject.kotlinLibrary("sample").withTestFixtures().appendedTo("build.gradle.kts", COROUTINES_AND_DEBUG),
         ) { project, (path, source) -> project.withFile(path, source) }
 
         NestedBuild(workspace("dlr", seeded)).also { build ->
@@ -76,6 +76,7 @@ class DetektLoosenedRulesIntegrationTest {
     fun `every fixture compiles`() {
         assertEquals(TaskOutcome.SUCCESS, dump.task(":compileKotlin")?.outcome, dump.output)
         assertEquals(TaskOutcome.SUCCESS, check.task(":compileTestKotlin")?.outcome, check.output)
+        assertEquals(TaskOutcome.SUCCESS, check.task(":compileTestFixturesKotlin")?.outcome, check.output)
     }
 
     @Test
@@ -88,6 +89,12 @@ class DetektLoosenedRulesIntegrationTest {
     fun `a dispatcher named in test sources is not reported`() {
         assertEquals(TaskOutcome.SUCCESS, check.task(":detektTest")?.outcome, check.output)
         assertFalse(check.findings().any { DISPATCHER_IN_TEST_FILE in it }, check.output)
+    }
+
+    @Test
+    fun `a dispatcher named in test fixtures is not reported`() {
+        assertEquals(TaskOutcome.SUCCESS, check.task(":detektTestFixtures")?.outcome, check.output)
+        assertFalse(check.findings().any { DISPATCHER_IN_FIXTURES_FILE in it }, check.output)
     }
 
     @Test
@@ -133,10 +140,12 @@ class DetektLoosenedRulesIntegrationTest {
 
         const val MAIN: String = "src/main/kotlin/sample"
         const val TEST: String = "src/test/kotlin/sample"
+        const val FIXTURES: String = "src/testFixtures/kotlin/sample"
 
         // No file name is part of another.
         const val DISPATCHER_IN_MAIN_FILE: String = "DispatcherInMain.kt"
         const val DISPATCHER_IN_TEST_FILE: String = "DispatcherInTest.kt"
+        const val DISPATCHER_IN_FIXTURES_FILE: String = "DispatcherInFixtures.kt"
         const val LONG_CODE_FILE: String = "LongCodeLine.kt"
         const val LONG_COMMENTS_FILE: String = "LongCommentLines.kt"
 
@@ -181,16 +190,19 @@ class DetektLoosenedRulesIntegrationTest {
         val SEEDS: Map<String, String> = mapOf(
             "$MAIN/$DISPATCHER_IN_MAIN_FILE" to dispatcherSource(DISPATCHER_IN_MAIN_FILE),
             "$TEST/$DISPATCHER_IN_TEST_FILE" to dispatcherSource(DISPATCHER_IN_TEST_FILE),
+            "$FIXTURES/$DISPATCHER_IN_FIXTURES_FILE" to dispatcherSource(DISPATCHER_IN_FIXTURES_FILE),
             "$MAIN/$LONG_CODE_FILE" to LONG_CODE_LINE,
             "$MAIN/$LONG_COMMENTS_FILE" to LONG_COMMENT_LINES,
         )
 
-        // The fixtures' one library, kotlinx-coroutines-core at the version catalog's 1.11.0, and detekt's debug
+        // The fixtures' one library, kotlinx-coroutines-core at the version catalog's 1.11.0, for main sources and for
+        // test fixtures, whose compile classpath does not hold main's implementation dependencies, and detekt's debug
         // output.
         //language=kotlin
         val COROUTINES_AND_DEBUG: String = "\n" + """
             dependencies {
                 implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
+                "testFixturesImplementation"("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
             }
 
             detekt {

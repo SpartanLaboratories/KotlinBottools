@@ -30,8 +30,9 @@ import org.junit.jupiter.api.Test
  * `BotToolsBuild.FEATURE_MODULES` and the umbrella, and the modules the root aggregates for Dokka are the feature
  * modules alone; every module applies the published-library plugin;
  * the version catalog pins the library versions written out here; the experimental marker the build names exists;
- * and the detekt configuration switches the swallowed-cancellation rule on, holds the two source guards and loosens
- * two default rules no further than comment lines and test sources, and the sample projects write it unchanged.
+ * and the detekt configuration switches the swallowed-cancellation rule on, holds the two source guards, loosens two
+ * default rules no further than comment lines and test sources and test fixtures, leaves test fixtures alone in nine
+ * rules that test code trips, and the sample projects write it unchanged.
  *
  * It reads the files themselves and starts no build. The Gradle scripts are read with their `//` line comments taken
  * out, and the rules of the detekt configuration with its `#` comment lines taken out. The version catalog and the
@@ -182,8 +183,37 @@ class RootScriptsAgreementGatingTest {
         assertEquals("    excludeCommentStatements: true", ruleOf(detektConfig, "style", "MaxLineLength"))
 
     @Test
-    fun `the detekt configuration exempts test sources alone from the dispatcher rule`() =
-        assertEquals("    excludes: ['**/src/test/**']", ruleOf(detektConfig, "coroutines", "InjectDispatcher"))
+    fun `the detekt configuration exempts test sources and test fixtures alone from the dispatcher rule`() =
+        assertEquals("    excludes: ['**/src/test/**', '**/src/testFixtures/**']", ruleOf(detektConfig, "coroutines", "InjectDispatcher"))
+
+    @Test
+    fun `the nine rules that test code trips restate detekt's test paths and add the test fixtures`() {
+        FIXTURES_EXEMPT_RULES.forEach { (ruleSet, rule) ->
+            val kts = if (rule == "MagicNumber") listOf("'**/*.kts'") else emptyList()
+            val expected = "    excludes: [" + (DETEKT_TEST_PATHS + kts + "'**/testFixtures/**'").joinToString(", ") + "]"
+
+            assertEquals(expected, ruleOf(detektConfig, ruleSet, rule), "$ruleSet>$rule")
+        }
+    }
+
+    @Test
+    fun `test fixtures are left alone in those ten rules and in no other`() {
+        val fixturesLines = detektConfig.lines().filter { "testFixtures" in it }
+        assertEquals(10, fixturesLines.size, fixturesLines.joinToString("\n"))
+
+        (FIXTURES_EXEMPT_RULES + ("coroutines" to "InjectDispatcher")).forEach { (ruleSet, rule) ->
+            assertEquals(1, ruleOf(detektConfig, ruleSet, rule).lines().count { "testFixtures" in it }, "$ruleSet>$rule")
+        }
+    }
+
+    @Test
+    fun `the detekt configuration holds one block per rule set`() {
+        // Any unindented key, whatever follows it on its line, so that a second block written `style: {}` is seen too.
+        val topLevelKeys = Regex(/*language=RegExp*/ """(?m)^([^\s#:][^:\n]*):""").findAll(detektConfig).map { it.groupValues[1] }.toList()
+
+        assertEquals(topLevelKeys.distinct(), topLevelKeys, detektConfig)
+        assertEquals(1, topLevelKeys.count { it == "style" }, detektConfig)
+    }
 
     @Test
     fun `the sample projects write the repository's detekt configuration`() =
@@ -212,6 +242,31 @@ class RootScriptsAgreementGatingTest {
 
         // The one module the import guard reads.
         const val GUARDED_MODULE: String = "bottools-core"
+
+        // detekt 2.0.0-alpha.6's eight default test paths, written out: an independent oracle of its default configuration.
+        val DETEKT_TEST_PATHS: List<String> = listOf(
+            "'**/test/**'",
+            "'**/androidTest/**'",
+            "'**/commonTest/**'",
+            "'**/jvmTest/**'",
+            "'**/androidUnitTest/**'",
+            "'**/androidInstrumentedTest/**'",
+            "'**/jsTest/**'",
+            "'**/iosTest/**'",
+        )
+
+        // The nine default rules that test code trips, by rule set, each of which also leaves test fixtures alone.
+        val FIXTURES_EXEMPT_RULES: List<Pair<String, String>> = listOf(
+            "naming" to "FunctionNaming",
+            "complexity" to "TooManyFunctions",
+            "style" to "MagicNumber",
+            "potential-bugs" to "UnsafeCallOnNullableType",
+            "exceptions" to "ThrowingExceptionsWithoutMessageOrCause",
+            "exceptions" to "TooGenericExceptionCaught",
+            "exceptions" to "InstanceOfCheckForException",
+            "performance" to "ForEachOnRange",
+            "performance" to "SpreadOperator",
+        )
 
         // The text with every `#` comment line taken out, so that a name in a comment cannot satisfy a check.
         fun withoutHashComments(text: String): String =

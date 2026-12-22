@@ -2,13 +2,15 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinJvm
 import com.vanniktech.maven.publish.SourcesJar
+import org.gradle.api.component.AdhocComponentWithVariants
 import org.gradle.api.publish.maven.tasks.AbstractPublishToMaven
 //endregion
 
 // The convention every published BotTools module applies on top of `bottools.kotlin-library`: the shared
 // group and version, the Maven Central publication with its sources jar and its Dokka javadoc jar, the
-// themed API reference, and the three checks of what is published, all joined to `check`. A module adds
-// only its own `mavenPublishing { pom { name; description } }`.
+// skip that keeps a module's test fixtures out of every publication, the themed API reference, and the
+// four checks of what is published, all joined to `check`. A module adds only its own
+// `mavenPublishing { pom { name; description } }`.
 // A release needs, never committed: the Central credentials mavenCentralUsername and
 // mavenCentralPassword, and a signing key - signingInMemoryKey with signingInMemoryKeyId and
 // signingInMemoryKeyPassword, or signing.keyId, signing.password and signing.secretKeyRingFile - as
@@ -59,6 +61,21 @@ mavenPublishing {
 }
 //endregion
 
+//region test fixtures
+// A module that applies java-test-fixtures publishes none of them. The Java plugin adds the fixtures' two variants to the
+// java component, vanniktech adds a third, the fixtures' sources, when the sources jar is on, and each is skipped here by name.
+// This callback is registered after configure(KotlinJvm(...)) above, so it runs after vanniktech's own callback on the same
+// plugin id, whichever order a module applies the two plugins in: Gradle fails a skip of a variant that is not yet in the
+// component. A module has no opt-out; verifyNoPublishedTestFixtures fails on any fixtures variant this skip does not reach.
+plugins.withId("java-test-fixtures") {
+    val javaComponent = components["java"] as AdhocComponentWithVariants
+    val skipped = listOf("testFixturesApiElements", "testFixturesRuntimeElements", "testFixturesSourcesElements")
+        .mapNotNull { variant -> configurations.findByName(variant) }
+        .onEach { configuration -> javaComponent.withVariantsFromConfiguration(configuration) { skip() } }
+    logger.info("bottools: skipped the test-fixtures variants {} in {}", skipped.map { it.name }, path)
+}
+//endregion
+
 //region API documentation
 // Each module renders its own pages with its own html plugin configuration, so the theme is applied
 // here. The paths resolve against the root project, where docs/ lives. A missing theme file fails the
@@ -98,10 +115,17 @@ val verifyJavaFloor = BotToolsBuild.registerVerifyJavaFloor(
 )
 val verifyNoLoggingBackend = BotToolsBuild.registerVerifyNoLoggingBackend(project, configurations.getByName("runtimeClasspath"))
 val verifyReleasableMetadata = BotToolsBuild.registerVerifyReleasableMetadata(project)
+val verifyNoPublishedTestFixtures = BotToolsBuild.registerVerifyNoPublishedTestFixtures(project)
 
-// No publication leaves the build, to any repository, before its metadata is verified.
-tasks.withType<AbstractPublishToMaven>().configureEach { dependsOn(verifyReleasableMetadata) }
+// No publication leaves the build, to any repository, before its metadata is verified and holds no test fixtures.
+tasks.withType<AbstractPublishToMaven>().configureEach { dependsOn(verifyReleasableMetadata, verifyNoPublishedTestFixtures) }
 tasks.named("check") {
-    dependsOn(BotToolsBuild.DOKKA_PUBLICATION_TASK, verifyJavaFloor, verifyNoLoggingBackend, verifyReleasableMetadata)
+    dependsOn(
+        BotToolsBuild.DOKKA_PUBLICATION_TASK,
+        verifyJavaFloor,
+        verifyNoLoggingBackend,
+        verifyReleasableMetadata,
+        verifyNoPublishedTestFixtures,
+    )
 }
 //endregion

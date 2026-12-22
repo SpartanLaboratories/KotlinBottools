@@ -23,9 +23,11 @@ import org.junit.jupiter.api.TestInstance
 /**
  * Integration tests - TestKit checks that detekt's `ForbiddenMethodCall` rule, which `config/detekt/detekt.yml`
  * switches on with a ban on `mapCatching` and `recoverCatching`, runs in `check` through `bottools.kotlin-library`.
- * The rule needs type resolution, which only the per-compilation tasks (`detektMain`, `detektTest`) have, so:
- * - a call of either function in main sources fails `check` at `detektMain`, and one in test sources fails it at
- *   `detektTest`, each finding naming the rule, the file and the banned function;
+ * The rule needs type resolution, which only the per-compilation tasks (`detektMain`, `detektTest` and, in a sample
+ * with test fixtures, `detektTestFixtures`) have, so:
+ * - a call of either function in main sources fails `check` at `detektMain`, one in test sources fails it at
+ *   `detektTest`, and one in test fixtures fails it at `detektTestFixtures`, each finding naming the rule, the file and
+ *   the banned function;
  * - the finding's reason names `suspendCatching`, the replacement;
  * - `map` and `recover`, which catch nothing, are not reported;
  * - the plain `detekt` task, which has no classpath, passes on the same project.
@@ -59,6 +61,7 @@ class DetektForbiddenMethodCallIntegrationTest {
     fun runBuilds() {
         val seeded = SEEDS.entries.fold(
             SampleProject.kotlinLibrary("sample")
+                .withTestFixtures()
                 .appendedTo("build.gradle.kts", DEBUG)
                 .withFile("$MAIN/$ALLOWED_FILE", ALLOWED_CALLS),
         ) { project, (path, _) -> project.withFile(path, seedSource(path)) }
@@ -89,12 +92,14 @@ class DetektForbiddenMethodCallIntegrationTest {
     fun `every fixture compiles`() {
         assertEquals(TaskOutcome.SUCCESS, dump.task(":compileKotlin")?.outcome, dump.output)
         assertEquals(TaskOutcome.SUCCESS, check.task(":compileTestKotlin")?.outcome, check.output)
+        assertEquals(TaskOutcome.SUCCESS, check.task(":compileTestFixturesKotlin")?.outcome, check.output)
     }
 
     @Test
-    fun `a banned call fails check at detektMain and at detektTest`() {
+    fun `a banned call fails check at detektMain, at detektTest and at detektTestFixtures`() {
         assertEquals(TaskOutcome.FAILED, check.task(":detektMain")?.outcome, check.output)
         assertEquals(TaskOutcome.FAILED, check.task(":detektTest")?.outcome, check.output)
+        assertEquals(TaskOutcome.FAILED, check.task(":detektTestFixtures")?.outcome, check.output)
     }
 
     @Test
@@ -140,6 +145,7 @@ class DetektForbiddenMethodCallIntegrationTest {
 
         const val MAIN: String = "src/main/kotlin/sample"
         const val TEST: String = "src/test/kotlin/sample"
+        const val FIXTURES: String = "src/testFixtures/kotlin/sample"
         const val ALLOWED_FILE: String = "AllowedCalls.kt"
 
         // Each seeded file with the function it calls, as the rule names it. No file name is part of another.
@@ -148,6 +154,8 @@ class DetektForbiddenMethodCallIntegrationTest {
             "$MAIN/RecoverCatchingMain.kt" to "kotlin.recoverCatching",
             "$TEST/MapCatchingInTest.kt" to "kotlin.mapCatching",
             "$TEST/RecoverCatchingInTest.kt" to "kotlin.recoverCatching",
+            "$FIXTURES/MapCatchingInFixtures.kt" to "kotlin.mapCatching",
+            "$FIXTURES/RecoverCatchingInFixtures.kt" to "kotlin.recoverCatching",
         )
 
         // One internal function, named after its file, that makes the file's banned call.

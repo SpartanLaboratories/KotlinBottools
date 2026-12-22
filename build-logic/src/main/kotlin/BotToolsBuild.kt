@@ -96,6 +96,12 @@ object BotToolsBuild {
      */
     const val VERIFY_RELEASABLE_METADATA_TASK: String = "verifyReleasableMetadata"
 
+    /**
+     * The task name `verifyNoPublishedTestFixtures`: the check that no generated Gradle Module Metadata file carries a
+     * test-fixtures variant or capability.
+     */
+    const val VERIFY_NO_PUBLISHED_TEST_FIXTURES_TASK: String = "verifyNoPublishedTestFixtures"
+
     /** The five feature modules, by project directory name, in this order, as a read-only list. */
     val FEATURE_MODULES: List<String> = listOf(
         "bottools-core",
@@ -266,5 +272,25 @@ object BotToolsBuild {
             report.set(project.layout.buildDirectory.file("reports/releasable-metadata/$VERIFY_RELEASABLE_METADATA_TASK.txt"))
         }.also { project.logger.info("bottools: registered {} in {}", VERIFY_RELEASABLE_METADATA_TASK, project.path) }
     }
+
+    /**
+     * Registers the [VerifyNoPublishedTestFixtures] task `verifyNoPublishedTestFixtures` on [project], checking every Gradle Module
+     * Metadata file the project generates. The caller wires it into `check` and before every publication. On success the task
+     * writes its one-line summary to `build/reports/published-test-fixtures/verifyNoPublishedTestFixtures.txt`; on failure it
+     * writes nothing.
+     *
+     * @param project the module the task is registered on.
+     * @return the task provider.
+     * @throws org.gradle.api.InvalidUserDataException if a task named `verifyNoPublishedTestFixtures` already exists on [project].
+     */
+    fun registerVerifyNoPublishedTestFixtures(project: Project): TaskProvider<VerifyNoPublishedTestFixtures> =
+        project.tasks.register<VerifyNoPublishedTestFixtures>(VERIFY_NO_PUBLISHED_TEST_FIXTURES_TASK) {
+            group = "verification"
+            description = "Verifies that no test-fixtures variant or capability is published in the Gradle Module Metadata."
+            // Every publication's metadata, whichever task generates it and whenever the publication is created: the collection
+            // is read when the task graph is built.
+            moduleMetadata.from(project.tasks.withType(GenerateModuleMetadata::class.java))
+            report.set(project.layout.buildDirectory.file("reports/published-test-fixtures/$VERIFY_NO_PUBLISHED_TEST_FIXTURES_TASK.txt"))
+        }.also { project.logger.info("bottools: registered {} in {}", VERIFY_NO_PUBLISHED_TEST_FIXTURES_TASK, project.path) }
     //endregion
 }
