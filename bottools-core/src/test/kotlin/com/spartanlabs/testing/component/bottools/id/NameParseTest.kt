@@ -18,9 +18,9 @@ import kotlin.test.assertTrue
 //endregion
 
 /**
- * Component tests - the `parse` of the six names, each through [NameKind.ALL]: it gives the value the constructor builds
- * for a text in the grammar and reads a name's `toString()` back to it; for any other text, padded or upper case
- * included, it returns a stackless [ValueFormatException] whose phrase is one string across the six and the
+ * Component tests - the `parse` of the seven names, each through [NameKind.ALL]: it gives the value the constructor
+ * builds for a text in the grammar and reads a name's `toString()` back to it; for any other text, padded or upper case
+ * included, it returns a stackless [ValueFormatException] whose phrase is one string across the seven and the
  * constructor's own, and it never throws, whatever the input.
  */
 class NameParseTest {

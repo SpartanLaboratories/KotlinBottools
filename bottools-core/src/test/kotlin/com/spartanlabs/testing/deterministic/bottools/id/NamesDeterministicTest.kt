@@ -18,8 +18,8 @@ import kotlin.test.assertFailsWith
 //endregion
 
 /**
- * Deterministic tests - the six names, each through [NameKind.ALL]: the order of a literal list of texts, which is the
- * unsigned UTF-8 byte order, the literal result of `parse` for each text of a table, and the constructor's literal
+ * Deterministic tests - the seven names, each through [NameKind.ALL]: the order of a literal list of texts, which is
+ * the unsigned UTF-8 byte order, the literal result of `parse` for each text of a table, and the constructor's literal
  * message.
  */
 class NamesDeterministicTest {

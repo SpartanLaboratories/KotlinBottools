@@ -8,7 +8,7 @@
   "title": "Text codecs",
   "issueTitle": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
   "function": "Nothing in `bottools-core` turns text into a typed value: the module holds the stability markers, the failure model, the ids and the names, and a parse failure, `ValueFormatException`, that only the names return. This run adds the `com.spartanlabs.bottools.text` package: `TextParser`, a parse-only `fun interface`, so a lambda is a parser; `TextCodec`, which adds a strict stored form beside the lenient form a person types; and `TextCodecs`, which supplies one codec per value type: text, whole numbers, booleans, durations, the five ids, enums and lists. Configuration keys will take a parser and settings a codec, so both read the same spellings. The two interfaces are Supported Extensions and `TextCodecs` is Stable Core. Round-trip tests cover every supplied codec, and a test in a second module covers a lambda parser. Unit 4 of #4, with the version kept at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-22T18:41:21Z",
   "parent": {
     "issue": 4,
@@ -21,7 +21,672 @@
     "sha": "3a97b4a2a8de988f454c49c4bd7a98a143038309",
     "date": "2026-12-22"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "a782cccedd6f705478107669cdbcb36bf5babee9",
+    "merge": "a782cccedd6f705478107669cdbcb36bf5babee9",
+    "pr": 78,
+    "date": "2026-12-22",
+    "at": "2026-12-22T22:07:41Z",
+    "footprint": {
+      "computed": {
+        "base": "3a97b4a",
+        "merge": "a782ccc",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 75,
+        "add": 42560,
+        "del": 4291,
+        "byKind": {
+          "code": {
+            "files": 11,
+            "add": 941,
+            "del": 0
+          },
+          "tests": {
+            "files": 30,
+            "add": 2947,
+            "del": 0
+          },
+          "dump": {
+            "files": 1,
+            "add": 34,
+            "del": 0
+          },
+          "documents": {
+            "files": 8,
+            "add": 1860,
+            "del": 3
+          },
+          "boards": {
+            "files": 25,
+            "add": 36778,
+            "del": 4288
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 30,
+          "add": 38626,
+          "del": 4288,
+          "kinds": {
+            "documents": 1848,
+            "boards": 41066
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 20,
+              "add": 35934,
+              "del": 4183,
+              "kinds": {
+                "documents": 1848,
+                "boards": 38269
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 17,
+                  "add": 35076,
+                  "del": 4003,
+                  "kinds": {
+                    "documents": 1848,
+                    "boards": 37231
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/",
+                      "files": 14,
+                      "add": 34577,
+                      "del": 3976,
+                      "kinds": {
+                        "documents": 1848,
+                        "boards": 36705
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 10,
+              "add": 2692,
+              "del": 105,
+              "kinds": {
+                "boards": 2797
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/text-codecs/",
+                  "files": 3,
+                  "add": 2580,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2580
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/ids-and-names/",
+                  "files": 3,
+                  "add": 31,
+                  "del": 30,
+                  "kinds": {
+                    "boards": 61
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 41,
+          "add": 3721,
+          "del": 0,
+          "kinds": {
+            "code": 941,
+            "tests": 2746,
+            "dump": 34
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 40,
+              "add": 3687,
+              "del": 0,
+              "kinds": {
+                "code": 941,
+                "tests": 2746
+              },
+              "system": null,
+              "systems": 1,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 29,
+                  "add": 2746,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 2746
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 29,
+                      "add": 2746,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 2746
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 11,
+                  "add": 941,
+                  "del": 0,
+                  "kinds": {
+                    "code": 941
+                  },
+                  "system": "text-codecs",
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 11,
+                      "add": 941,
+                      "del": 0,
+                      "kinds": {
+                        "code": 941
+                      },
+                      "system": "text-codecs"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "bottools-core/api/",
+              "files": 1,
+              "add": 34,
+              "del": 0,
+              "kinds": {
+                "dump": 34
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "bottools-data-sqlite/",
+          "files": 1,
+          "add": 201,
+          "del": 0,
+          "kinds": {
+            "tests": 201
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "bottools-data-sqlite/src/",
+              "files": 1,
+              "add": 201,
+              "del": 0,
+              "kinds": {
+                "tests": 201
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "bottools-data-sqlite/src/test/",
+                  "files": 1,
+                  "add": 201,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 201
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-data-sqlite/src/test/kotlin/",
+                      "files": 1,
+                      "add": 201,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 201
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html",
+          "add": 10425,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/plan.js",
+          "add": 4773,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/plan.json",
+          "add": 4770,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+          "add": 3081,
+          "del": 1092,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.js",
+          "add": 3065,
+          "del": 1083,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.json",
+          "add": 3065,
+          "del": 1083,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/text-codecs/index.html",
+          "add": 2495,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/plan.js",
+          "add": 1185,
+          "del": 241,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/plan.json",
+          "add": 1185,
+          "del": 241,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/dashboard.html",
+          "add": 1180,
+          "del": 236,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/plan.md",
+          "add": 1192,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/final-implementation.md",
+          "add": 362,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 286,
+          "del": 60,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 286,
+          "del": 60,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 286,
+          "del": 60,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/text/CodecCase.kt",
+          "add": 271,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/consequences.md",
+          "add": 260,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/text/TextCodecsNonFunctionalTest.kt",
+          "add": 244,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-data-sqlite/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/TextParserLinkageTest.kt",
+          "add": 201,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/TextCodecs.kt",
+          "add": 197,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "text-codecs"
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 177,
+          "del": 15,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 161,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 161,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsEnumerationTest.kt",
+          "add": 156,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/text/TextCodecsJdaIntegrationTest.kt",
+          "add": 154,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsListTest.kt",
+          "add": 152,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/ListCodec.kt",
+          "add": 150,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "text-codecs"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecTest.kt",
+          "add": 132,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsIdsTest.kt",
+          "add": 124,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 57,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsIdsDeterministicTest.kt",
+          "add": 108,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsDurationTest.kt",
+          "add": 105,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsListDeterministicTest.kt",
+          "add": 100,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsDurationDeterministicTest.kt",
+          "add": 99,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/TextCodec.kt",
+          "add": 97,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "text-codecs"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsTextTest.kt",
+          "add": 96,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/EnumCodec.kt",
+          "add": 91,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "text-codecs"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsWholeNumberTest.kt",
+          "add": 91,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/text/TextCodecsGatingTest.kt",
+          "add": 90,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/text/IdCodecKind.kt",
+          "add": 90,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsSurfaceTest.kt",
+          "add": 84,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsEnumerationDeterministicTest.kt",
+          "add": 84,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsBooleanTest.kt",
+          "add": 78,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextParserTest.kt",
+          "add": 76,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsWholeNumberDeterministicTest.kt",
+          "add": 75,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/DurationCodec.kt",
+          "add": 74,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "text-codecs"
+        },
+        {
+          "path": "docs/dashboards/text-codecs/workspace.dsl",
+          "add": 74,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/CodecSupportDeterministicTest.kt",
+          "add": 73,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/CodecSupport.kt",
+          "add": 72,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "text-codecs"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsTextDeterministicTest.kt",
+          "add": 63,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 25,
+        "add": 607,
+        "del": 55
+      }
+    }
+  },
   "systems": [
     {
       "slug": "text-codecs",
@@ -33,10 +698,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-22T20:45:41Z",
-    "updated": "2026-12-22T21:56:02Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-22T22:11:03Z",
+    "updated": "2026-12-22T22:11:03Z",
+    "detail": "Landed in PR #78.",
     "steps": [
       "sizing",
       "interview",
@@ -51,9 +716,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -513,9 +1176,8 @@
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-22T21:56:02Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-22T22:11:03Z"
     },
     "history": {
       "sizing": [
@@ -1347,6 +2009,100 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-22T20:45:41Z",
+          "ended": "2026-12-22T21:57:44Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-22T21:56:02Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-22T20:45:41Z",
+                "finished": "2026-12-22T21:01:11Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-22T21:01:11Z",
+                "finished": "2026-12-22T21:16:24Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-22T21:16:24Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-22T21:16:24Z",
+                "finished": "2026-12-22T21:41:45Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-22T21:41:45Z",
+                "finished": "2026-12-22T21:54:24Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T21:42:22Z",
+                "finished": "2026-12-22T21:52:52Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-22T21:52:52Z",
+                "finished": "2026-12-22T21:56:02Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-22T21:57:44Z",
+          "ended": "2026-12-22T21:58:16Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-22T21:57:44Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-22T21:58:16Z",
+          "ended": "2026-12-22T22:11:03Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-22T21:58:16Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        }
       ]
     },
     "next": null,
@@ -1560,6 +2316,13 @@
       "date": "2026-12-22",
       "ref": "plan.md",
       "note": "eleven stages, from the two interfaces to the verification, with the consequences; the plan adds the options it weighed on a `Result` from `encode`, a locale, combinators, default arguments, the case fold, factories for Java callers, JDA's wider patterns, a failure that names its item, a property-testing library and shared helpers for the cross-module checks"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-22",
+      "ref": "PR #78",
+      "note": "merged as a782ccc"
     }
   ],
   "trail": [
@@ -1760,6 +2523,22 @@
       "date": "2026-12-22",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Landed in PR #78, merge a782ccc",
+      "ref": "PR #78"
     }
   ],
   "rows": [
@@ -1799,31 +2578,6 @@
           "link": "../architecture.md#12-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`TextParser<out T : Any>` was added as a `fun interface` in `com.spartanlabs.bottools.text` whose one member is `parse(input: String): Result<T>`; the component test pinned that a lambda is a parser and that `parse` is the one abstract method."
-          },
-          {
-            "state": "as-planned",
-            "text": "It was marked `@SupportedExtension`, and its KDoc said the member set is final, so a lambda stays a parser."
-          },
-          {
-            "state": "as-planned",
-            "text": "Its KDoc stated the contract: `parse` never throws, and a text it cannot read is a failure of a `ValueFormatException` that never holds the input. The KDoc's sample parser kept to it, returning that failure for text that is not a number."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The sample in the `TextParser` KDoc returns a failure for text that is not a number, where the plan's sample, `TextParser { Result.success(it.toInt()) }`, throws on it.",
-            "why": "The interface's contract is that `parse` never throws, and the plan's sample broke it. Quality Review 1 asked for the correction.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1888,6 +2642,31 @@
         ],
         "source": "plan.md §6.1, §5.6, §8.1, §9",
         "link": "plan.md#61-the-two-interfaces"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`TextParser<out T : Any>` was added as a `fun interface` in `com.spartanlabs.bottools.text` whose one member is `parse(input: String): Result<T>`; the component test pinned that a lambda is a parser and that `parse` is the one abstract method."
+          },
+          {
+            "state": "as-planned",
+            "text": "It was marked `@SupportedExtension`, and its KDoc said the member set is final, so a lambda stays a parser."
+          },
+          {
+            "state": "as-planned",
+            "text": "Its KDoc stated the contract: `parse` never throws, and a text it cannot read is a failure of a `ValueFormatException` that never holds the input. The KDoc's sample parser kept to it, returning that failure for text that is not a number."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The sample in the `TextParser` KDoc returns a failure for text that is not a number, where the plan's sample, `TextParser { Result.success(it.toInt()) }`, throws on it.",
+            "why": "The interface's contract is that `parse` never throws, and the plan's sample broke it. Quality Review 1 asked for the correction.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -1949,35 +2728,6 @@
           "link": "plan.md#no-unbounded-text-and-no-locale"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`TextCodec<T : Any>` extends `TextParser<T>` with `encode`, `decode`, `format` and the phrase `expects`; `encode`, `decode` and `expects` are abstract.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`parse` is `decode(input.trim())` and `format` is `encode(value)` by default, and the component test pins that a codec's own versions replace them.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The KDoc makes `encode` canonical and `decode` strict, and says a store may rely on one stored text per value.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The KDoc of `encode` and `format` lets an implementation refuse a value with `IllegalArgumentException`, and a refusal in `encode` reached the default `format` in the component test.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The KDoc asks that a failure be a `ValueFormatException` of `expects` that never holds the text read, and the default `parse` returns the failure `decode` gives.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The KDoc says that new members arrive only with defaults, and `@SupportedExtension` marks the interface.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2072,6 +2822,35 @@
         ],
         "source": "plan.md §6.1, §5.2, §5.6, §8.1, §9",
         "link": "plan.md#61-the-two-interfaces"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`TextCodec<T : Any>` extends `TextParser<T>` with `encode`, `decode`, `format` and the phrase `expects`; `encode`, `decode` and `expects` are abstract.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`parse` is `decode(input.trim())` and `format` is `encode(value)` by default, and the component test pins that a codec's own versions replace them.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The KDoc makes `encode` canonical and `decode` strict, and says a store may rely on one stored text per value.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The KDoc of `encode` and `format` lets an implementation refuse a value with `IllegalArgumentException`, and a refusal in `encode` reached the default `format` in the component test.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The KDoc asks that a failure be a `ValueFormatException` of `expects` that never holds the text read, and the default `parse` returns the failure `decode` gives.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The KDoc says that new members arrive only with defaults, and `@SupportedExtension` marks the interface.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2149,58 +2928,6 @@
           "link": "plan.md#no-java-friendly-factories"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`TextCodecs.text(maxLength)`, over an internal `BoundedTextCodec`, held a text that is not blank and at most `maxLength` code points long, and stored it as it is, whitespace kept; `parse` trimmed it and `decode` did not.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`int(range)` and `long(range)` shared one internal `WholeNumberCodec` and stored the canonical decimal; `parse` also read one leading `+` directly before a digit, and `decode` refused a `+`, a leading zero and `-0`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`TextCodecs.boolean` stored `true` or `false`; its `parse` also read the ten other words in any ASCII case, after trimming, and applied no Unicode case fold.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`enumeration(entries)`, over an internal `EnumCodec`, stored the constant's `name` and showed it with its ASCII letters lowered, so `DarkBlue` was shown as `darkblue`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`enumeration(entries, wireName)` stored and showed the wire name exactly as given; `wireName` was called once for each entry, when the codec was built, and never again.",
-            "state": "as-planned"
-          },
-          {
-            "text": "An enum codec's `parse` read the stored spelling in any ASCII case, after trimming, with no Unicode case fold; with a wire name, the constant's own name was not read.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each factory threw `IllegalArgumentException` when it was called: `text` for a maximum below one, `int` and `long` for an empty range, and `enumeration` for no entries, for a blank or padded wire name and for two spellings equal ignoring ASCII case, a constant listed twice included.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The five factories took every parameter with no default argument, and none was `reified` or `inline`; `enumeration` by name and by wire name were two overloads.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`TextCodecsEnumerationTest` has a case beyond the plan's: an exception that `wireName` throws leaves the `enumeration` factory as the same instance, whichever entry it is thrown for.",
-            "why": "The KDoc and the plan's error-handling table state it, and no test held it. It closes a gap in the tests Quality Review 2 found.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`CodecSupportDeterministicTest` also pins the literal message of a failure and of a refusal, beyond the helpers the plan lists for it.",
-            "why": "Every supplied codec builds its failures and refusals through these two helpers. It closes a gap in the tests Quality Review 2 found.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2381,6 +3108,58 @@
         ],
         "source": "plan.md §6.2 to §6.4, §5.2, §8, §9",
         "link": "plan.md#64-the-seven-codecs"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`TextCodecs.text(maxLength)`, over an internal `BoundedTextCodec`, held a text that is not blank and at most `maxLength` code points long, and stored it as it is, whitespace kept; `parse` trimmed it and `decode` did not.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`int(range)` and `long(range)` shared one internal `WholeNumberCodec` and stored the canonical decimal; `parse` also read one leading `+` directly before a digit, and `decode` refused a `+`, a leading zero and `-0`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`TextCodecs.boolean` stored `true` or `false`; its `parse` also read the ten other words in any ASCII case, after trimming, and applied no Unicode case fold.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`enumeration(entries)`, over an internal `EnumCodec`, stored the constant's `name` and showed it with its ASCII letters lowered, so `DarkBlue` was shown as `darkblue`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`enumeration(entries, wireName)` stored and showed the wire name exactly as given; `wireName` was called once for each entry, when the codec was built, and never again.",
+            "state": "as-planned"
+          },
+          {
+            "text": "An enum codec's `parse` read the stored spelling in any ASCII case, after trimming, with no Unicode case fold; with a wire name, the constant's own name was not read.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each factory threw `IllegalArgumentException` when it was called: `text` for a maximum below one, `int` and `long` for an empty range, and `enumeration` for no entries, for a blank or padded wire name and for two spellings equal ignoring ASCII case, a constant listed twice included.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The five factories took every parameter with no default argument, and none was `reified` or `inline`; `enumeration` by name and by wire name were two overloads.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`TextCodecsEnumerationTest` has a case beyond the plan's: an exception that `wireName` throws leaves the `enumeration` factory as the same instance, whichever entry it is thrown for.",
+            "why": "The KDoc and the plan's error-handling table state it, and no test held it. It closes a gap in the tests Quality Review 2 found.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`CodecSupportDeterministicTest` also pins the literal message of a failure and of a refusal, beyond the helpers the plan lists for it.",
+            "why": "Every supplied codec builds its failures and refusals through these two helpers. It closes a gap in the tests Quality Review 2 found.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2426,45 +3205,6 @@
           "link": "plan.md#84-integration-set"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The five properties of `TextCodecs` each stored the id's unsigned 64-bit decimal, up to `18446744073709551615`, which is the id's `toString()`; one internal `IdCodec` served all five."
-          },
-          {
-            "state": "as-planned",
-            "text": "After trimming, `parse` read `<@id>` and `<@!id>` for a user, `<#id>` for a channel and `<@&id>` for a role; a codec refused a mention of another kind, and `decode` read no mention."
-          },
-          {
-            "state": "as-planned",
-            "text": "The guild and message codecs read the decimal alone, and the tests pinned that they refuse every mention."
-          },
-          {
-            "state": "as-planned",
-            "text": "`0`, bare or inside a mention, was a `ValueFormatException` returned before the id's constructor was called."
-          },
-          {
-            "state": "as-planned",
-            "text": "`TextCodecsJdaIntegrationTest` pinned that a codec reads a mention exactly when JDA's `Message.MentionType` pattern of its kind matches it, that the id read is stored and shown as the decimal the pattern captures, and that `MiscUtil.parseSnowflake` reads every stored decimal. It named where the codecs are stricter: a mention of `0`, a leading zero, an overflow and a `-` sign."
-          }
-        ],
-        "changes": [
-          {
-            "what": "`IdCodecKind`, the shared test table of the id codecs, carries a `@Suppress(\"LongParameterList\")` with a one-line reason, where the plan expected no suppression.",
-            "why": "detekt's `LongParameterList` refuses the seven-parameter constructor that plan §8 gives the table. The constructor is kept as planned, and plan §3 allows a suppression that states its reason.",
-            "when": "recorded at stage s3, The id codecs",
-            "ref": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`TextCodecsIdsTest` has a case beyond the plan's: a mention with an empty or blank body, such as `<@>` or `<@& >`, is a failure in `parse` and in `decode` of every id codec.",
-            "why": "It closes a gap in the tests Quality Review 2 found.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2578,6 +3318,45 @@
         ],
         "source": "plan.md §6.4, §5.2, §8.4, §4",
         "link": "plan.md#64-the-seven-codecs"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The five properties of `TextCodecs` each stored the id's unsigned 64-bit decimal, up to `18446744073709551615`, which is the id's `toString()`; one internal `IdCodec` served all five."
+          },
+          {
+            "state": "as-planned",
+            "text": "After trimming, `parse` read `<@id>` and `<@!id>` for a user, `<#id>` for a channel and `<@&id>` for a role; a codec refused a mention of another kind, and `decode` read no mention."
+          },
+          {
+            "state": "as-planned",
+            "text": "The guild and message codecs read the decimal alone, and the tests pinned that they refuse every mention."
+          },
+          {
+            "state": "as-planned",
+            "text": "`0`, bare or inside a mention, was a `ValueFormatException` returned before the id's constructor was called."
+          },
+          {
+            "state": "as-planned",
+            "text": "`TextCodecsJdaIntegrationTest` pinned that a codec reads a mention exactly when JDA's `Message.MentionType` pattern of its kind matches it, that the id read is stored and shown as the decimal the pattern captures, and that `MiscUtil.parseSnowflake` reads every stored decimal. It named where the codecs are stricter: a mention of `0`, a leading zero, an overflow and a `-` sign."
+          }
+        ],
+        "changes": [
+          {
+            "what": "`IdCodecKind`, the shared test table of the id codecs, carries a `@Suppress(\"LongParameterList\")` with a one-line reason, where the plan expected no suppression.",
+            "why": "detekt's `LongParameterList` refuses the seven-parameter constructor that plan §8 gives the table. The constructor is kept as planned, and plan §3 allows a suppression that states its reason.",
+            "when": "recorded at stage s3, The id codecs",
+            "ref": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`TextCodecsIdsTest` has a case beyond the plan's: a mention with an empty or blank body, such as `<@>` or `<@& >`, is a failure in `parse` and in `decode` of every id codec.",
+            "why": "It closes a gap in the tests Quality Review 2 found.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2615,27 +3394,6 @@
           "link": "../research/README.md#settings-codecs-and-one-parsing-vocabulary"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`TextCodecs.duration(range)`, over an internal `DurationCodec`, stores exactly the text of `Duration.toIsoString()`, such as `PT1H30M` and `PT24H`; `decode` reads that text alone, so `P1D` and `PT90S` are typed forms only.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`parse` trims the text and reads every form `Duration.parseOrNull` reads, such as `10s`, `1h 30m`, `PT1H30M` and `P1D`; an overflowing text is a failure, not an exception.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`format` is `Duration.toString()`, such as `1h 30m`; `format` and `encode` refuse a duration outside the range.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The factory refuses an empty range, a lower bound not above zero and an infinite upper bound, so zero, a negative and infinity are never held.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2720,6 +3478,27 @@
         ],
         "source": "plan.md §6.4, §5.2, §3, §9",
         "link": "plan.md#64-the-seven-codecs"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`TextCodecs.duration(range)`, over an internal `DurationCodec`, stores exactly the text of `Duration.toIsoString()`, such as `PT1H30M` and `PT24H`; `decode` reads that text alone, so `P1D` and `PT90S` are typed forms only.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`parse` trims the text and reads every form `Duration.parseOrNull` reads, such as `10s`, `1h 30m`, `PT1H30M` and `P1D`; an overflowing text is a failure, not an exception.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`format` is `Duration.toString()`, such as `1h 30m`; `format` and `encode` refuse a duration outside the range.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The factory refuses an empty range, a lower bound not above zero and an infinite upper bound, so zero, a negative and infinity are never held.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2764,54 +3543,6 @@
           "link": "plan.md#52-what-each-codec-reads-and-writes"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`TextCodecs.list(element, size)`, over an internal `ListCodec`, stored the elements' stored forms joined by `,`, with `\\,` and `\\\\` as the only escapes; any other `\\`, a trailing one included, was a failure."
-          },
-          {
-            "state": "as-planned",
-            "text": "The empty list was stored as the empty text and read back from it when `size` included `0`; otherwise `encode` refused it and `decode` failed."
-          },
-          {
-            "state": "as-planned",
-            "text": "An empty element was a failure in `decode` and in `parse`, one that was empty only after trimming included."
-          },
-          {
-            "state": "as-planned",
-            "text": "`encode` and `format` both refused a list whose size was outside `size`, an element the element codec refused, and an element stored as empty text."
-          },
-          {
-            "state": "as-planned",
-            "text": "`parse` trimmed the text and each element and read it through the element's `parse`, so a list of role ids read mentions; `decode` trimmed nothing and read no mention."
-          },
-          {
-            "state": "as-planned",
-            "text": "`format` joined each element's `format` with `, `, its commas and backslashes still escaped, and the tests read the shown text back through `parse`."
-          },
-          {
-            "state": "as-planned",
-            "text": "Every failure carried the list's own `expects`, whichever item failed, and the scan stopped at the first item past the maximum: a text of a million items failed with no element read."
-          }
-        ],
-        "changes": [
-          {
-            "what": "`ListCodec` has private helpers beyond the plan's `split`, `read` and escape helper: `readAll` reads the parts in order, `endItem` ends one item of the scan, and `join` is shared by `encode` and `format`.",
-            "why": "They keep each function within detekt's default limits, and `split` handles the empty text itself so the class stays within `TooManyFunctions`. The behaviour is the plan's.",
-            "when": "recorded at stage s6, The list codec",
-            "ref": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The documentation of `ListCodec`, and of the cost case in `TextCodecsNonFunctionalTest`, bounds the number of items read, where the plan says that a text of a million items costs a bounded amount.",
-            "why": "The scan stops at the first item past the maximum, but the cost of one item grows with its length: a single long item is read in full before it is refused. The scan is the plan's.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2936,6 +3667,54 @@
         ],
         "source": "plan.md §6.4, §5.2, §8, §9",
         "link": "plan.md#64-the-seven-codecs"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`TextCodecs.list(element, size)`, over an internal `ListCodec`, stored the elements' stored forms joined by `,`, with `\\,` and `\\\\` as the only escapes; any other `\\`, a trailing one included, was a failure."
+          },
+          {
+            "state": "as-planned",
+            "text": "The empty list was stored as the empty text and read back from it when `size` included `0`; otherwise `encode` refused it and `decode` failed."
+          },
+          {
+            "state": "as-planned",
+            "text": "An empty element was a failure in `decode` and in `parse`, one that was empty only after trimming included."
+          },
+          {
+            "state": "as-planned",
+            "text": "`encode` and `format` both refused a list whose size was outside `size`, an element the element codec refused, and an element stored as empty text."
+          },
+          {
+            "state": "as-planned",
+            "text": "`parse` trimmed the text and each element and read it through the element's `parse`, so a list of role ids read mentions; `decode` trimmed nothing and read no mention."
+          },
+          {
+            "state": "as-planned",
+            "text": "`format` joined each element's `format` with `, `, its commas and backslashes still escaped, and the tests read the shown text back through `parse`."
+          },
+          {
+            "state": "as-planned",
+            "text": "Every failure carried the list's own `expects`, whichever item failed, and the scan stopped at the first item past the maximum: a text of a million items failed with no element read."
+          }
+        ],
+        "changes": [
+          {
+            "what": "`ListCodec` has private helpers beyond the plan's `split`, `read` and escape helper: `readAll` reads the parts in order, `endItem` ends one item of the scan, and `join` is shared by `encode` and `format`.",
+            "why": "They keep each function within detekt's default limits, and `split` handles the empty text itself so the class stays within `TooManyFunctions`. The behaviour is the plan's.",
+            "when": "recorded at stage s6, The list codec",
+            "ref": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The documentation of `ListCodec`, and of the cost case in `TextCodecsNonFunctionalTest`, bounds the number of items read, where the plan says that a text of a million items costs a bounded amount.",
+            "why": "The scan stops at the first item past the maximum, but the cost of one item grows with its length: a single long item is read in full before it is refused. The scan is the plan's.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2971,60 +3750,6 @@
           "link": "plan.md#no-property-testing-library"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "changes": [
-          {
-            "what": "`CodecCase.ALL` has three more rows than the plan's table: `long` over `0..9`, and the enumeration by name and by wire name, each over two entries.",
-            "why": "A row holds one codec, so the values the plan has a second codec refuse have rows of their own. The full-range `long` row and the two three-entry enumeration rows list no refused value.",
-            "when": "recorded at stage s7, The round trip",
-            "ref": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The empty text is not listed as invalid for the `list of ints` and `list of enums` rows, where the plan lists it for every row.",
-            "why": "Their size ranges include `0`, so the empty text is the stored form of the empty list, and it decodes.",
-            "when": "recorded at stage s7, The round trip",
-            "ref": "final-implementation.md#deviations"
-          },
-          {
-            "what": "Each row's invalid texts hold only a few of the plan's near misses, those that fail both `decode` and `parse`.",
-            "why": "A near miss that `parse` reads, such as a leading `+`, a mention or a non-ISO duration, is not invalid in both. The full tables stay in the deterministic set.",
-            "when": "recorded at stage s7, The round trip",
-            "ref": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`TextCodecsGatingTest` has two cases beyond the plan's three: every supplied codec rejects its invalid texts with its phrase alone, and `parse` reads a mention, a yes-or-no word and a leading `+`.",
-            "why": "With them the smoke cases gate every codec family's rejection and the forms only `parse` reads. They close a gap in the tests Quality Review 1 found.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`TextCodecsGatingTest` has one more case, the third beyond the plan's three: every supplied codec refuses the values it cannot hold. Its factory case also refuses one unusable argument of the `long`, duration, enumeration and list factories.",
-            "why": "With them the smoke cases gate the refusals of the duration, enumeration and list codecs too, beside those of the whole-number and text codecs. They close a gap in the tests Quality Review 2 found.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#deviations"
-          }
-        ],
-        "statements": [
-          {
-            "state": "amended",
-            "text": "The round-trip, failure, gating and robustness tests ran over one shared table, `CodecCase.ALL`, which lists every supplied codec with its chosen values, the texts it rejects and the values it refuses. It has three more rows than planned, and two list rows accept the empty text; the gating set has three cases more than planned."
-          },
-          {
-            "state": "as-planned",
-            "text": "For every value in the table, `decode(encode(v))`, `parse(format(v))` and `parse(encode(v))` each gave the value back, and `encode` wrote the same text twice."
-          },
-          {
-            "state": "as-planned",
-            "text": "The tests were example-based, on the table's chosen values, and no property-testing library was added."
-          },
-          {
-            "state": "as-planned",
-            "text": "Deterministic tables pinned each codec's literal inputs and outputs, and one table, `TextCodecsPhrasesDeterministicTest`, pinned the literal phrase of every codec."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3134,6 +3859,60 @@
         ],
         "source": "plan.md §8, §4",
         "link": "plan.md#8-the-tests"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "`CodecCase.ALL` has three more rows than the plan's table: `long` over `0..9`, and the enumeration by name and by wire name, each over two entries.",
+            "why": "A row holds one codec, so the values the plan has a second codec refuse have rows of their own. The full-range `long` row and the two three-entry enumeration rows list no refused value.",
+            "when": "recorded at stage s7, The round trip",
+            "ref": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The empty text is not listed as invalid for the `list of ints` and `list of enums` rows, where the plan lists it for every row.",
+            "why": "Their size ranges include `0`, so the empty text is the stored form of the empty list, and it decodes.",
+            "when": "recorded at stage s7, The round trip",
+            "ref": "final-implementation.md#deviations"
+          },
+          {
+            "what": "Each row's invalid texts hold only a few of the plan's near misses, those that fail both `decode` and `parse`.",
+            "why": "A near miss that `parse` reads, such as a leading `+`, a mention or a non-ISO duration, is not invalid in both. The full tables stay in the deterministic set.",
+            "when": "recorded at stage s7, The round trip",
+            "ref": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`TextCodecsGatingTest` has two cases beyond the plan's three: every supplied codec rejects its invalid texts with its phrase alone, and `parse` reads a mention, a yes-or-no word and a leading `+`.",
+            "why": "With them the smoke cases gate every codec family's rejection and the forms only `parse` reads. They close a gap in the tests Quality Review 1 found.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`TextCodecsGatingTest` has one more case, the third beyond the plan's three: every supplied codec refuses the values it cannot hold. Its factory case also refuses one unusable argument of the `long`, duration, enumeration and list factories.",
+            "why": "With them the smoke cases gate the refusals of the duration, enumeration and list codecs too, beside those of the whole-number and text codecs. They close a gap in the tests Quality Review 2 found.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#deviations"
+          }
+        ],
+        "statements": [
+          {
+            "state": "amended",
+            "text": "The round-trip, failure, gating and robustness tests ran over one shared table, `CodecCase.ALL`, which lists every supplied codec with its chosen values, the texts it rejects and the values it refuses. It has three more rows than planned, and two list rows accept the empty text; the gating set has three cases more than planned."
+          },
+          {
+            "state": "as-planned",
+            "text": "For every value in the table, `decode(encode(v))`, `parse(format(v))` and `parse(encode(v))` each gave the value back, and `encode` wrote the same text twice."
+          },
+          {
+            "state": "as-planned",
+            "text": "The tests were example-based, on the table's chosen values, and no property-testing library was added."
+          },
+          {
+            "state": "as-planned",
+            "text": "Deterministic tables pinned each codec's literal inputs and outputs, and one table, `TextCodecsPhrasesDeterministicTest`, pinned the literal phrase of every codec."
+          }
+        ]
       }
     },
     {
@@ -3169,31 +3948,6 @@
           "link": "plan.md#65-the-cross-module-check"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`TextParserLinkageTest` was added beside `ResultHelpersLinkageTest` in the integration set of `bottools-data-sqlite`, with ten cases and no new dependency."
-          },
-          {
-            "state": "amended",
-            "text": "It called a lambda `TextParser`, a `TextCodec` over a value class of that module and the supplied id codecs through the interface: directly, after a suspension, through a generic function and into `flatMap`. Beyond the plan, it also passed that module's codec into a supplied list and an enum of that module into both supplied enumerations."
-          },
-          {
-            "state": "as-planned",
-            "text": "Each case ran on `Dispatchers.Default` through `runBlocking` and again on `runTest`."
-          }
-        ],
-        "changes": [
-          {
-            "what": "`TextParserLinkageTest` has two cases beyond the plan's: a codec of its own module as the item of a supplied list, and an enum of its own module held by both supplied enumerations.",
-            "why": "The supplied factories then take types compiled outside `bottools-core`, as a consumer's are. They close a gap in the tests Quality Review 2 found.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3248,6 +4002,31 @@
         ],
         "source": "plan.md §6.5, §3, §8.4",
         "link": "plan.md#65-the-cross-module-check"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`TextParserLinkageTest` was added beside `ResultHelpersLinkageTest` in the integration set of `bottools-data-sqlite`, with ten cases and no new dependency."
+          },
+          {
+            "state": "amended",
+            "text": "It called a lambda `TextParser`, a `TextCodec` over a value class of that module and the supplied id codecs through the interface: directly, after a suspension, through a generic function and into `flatMap`. Beyond the plan, it also passed that module's codec into a supplied list and an enum of that module into both supplied enumerations."
+          },
+          {
+            "state": "as-planned",
+            "text": "Each case ran on `Dispatchers.Default` through `runBlocking` and again on `runTest`."
+          }
+        ],
+        "changes": [
+          {
+            "what": "`TextParserLinkageTest` has two cases beyond the plan's: a codec of its own module as the item of a supplied list, and an enum of its own module held by both supplied enumerations.",
+            "why": "The supplied factories then take types compiled outside `bottools-core`, as a consumer's are. They close a gap in the tests Quality Review 2 found.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -3275,23 +4054,6 @@
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The README's account of what `bottools-core` holds today now ends with the text parsing vocabulary: `TextParser`, `TextCodec` and the supplied codecs of `TextCodecs`, named by kind."
-          },
-          {
-            "state": "as-planned",
-            "text": "`CHANGELOG.md` gained one bullet under `[Unreleased]`, Added, after the ids and names: the two interfaces, the supplied codecs, what `decode` and `parse` each read, and `encode` refusing a value the codec cannot hold."
-          },
-          {
-            "state": "as-planned",
-            "text": "The `bottools-core` row of the module table in `CONTRIBUTING.md` now names the text parsing vocabulary."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3357,6 +4119,23 @@
         "risks": [],
         "source": "plan.md §6.6",
         "link": "plan.md#66-readme-changelog-and-contributing"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The README's account of what `bottools-core` holds today now ends with the text parsing vocabulary: `TextParser`, `TextCodec` and the supplied codecs of `TextCodecs`, named by kind."
+          },
+          {
+            "state": "as-planned",
+            "text": "`CHANGELOG.md` gained one bullet under `[Unreleased]`, Added, after the ids and names: the two interfaces, the supplied codecs, what `decode` and `parse` each read, and `encode` refusing a value the codec cannot hold."
+          },
+          {
+            "state": "as-planned",
+            "text": "The `bottools-core` row of the module table in `CONTRIBUTING.md` now names the text parsing vocabulary."
+          }
+        ]
       }
     },
     {
@@ -3384,28 +4163,6 @@
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The dump was regenerated in each of the six stages that added public API, the list codec's last, and `bottools-core`'s `check`, which compares it with the code, passed after each."
-          },
-          {
-            "state": "as-planned",
-            "text": "The dump gained the `text` package alone: `TextParser`, `TextCodec` with its compiler-generated `TextCodec$DefaultImpls`, and `TextCodecs` with its six properties and seven functions. No line was removed, and no internal class and no synthetic `$default` method appears."
-          },
-          {
-            "state": "as-planned",
-            "text": "The module version stayed `1.0.0-SNAPSHOT`, as `BotToolsBuild.VERSION` holds it."
-          },
-          {
-            "state": "as-planned",
-            "text": "The dump was regenerated on top of the one the ids and names (#66) landed, which the branch was cut from."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3514,6 +4271,28 @@
         ],
         "source": "plan.md §6.7, §9",
         "link": "plan.md#67-the-abi-dump-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The dump was regenerated in each of the six stages that added public API, the list codec's last, and `bottools-core`'s `check`, which compares it with the code, passed after each."
+          },
+          {
+            "state": "as-planned",
+            "text": "The dump gained the `text` package alone: `TextParser`, `TextCodec` with its compiler-generated `TextCodec$DefaultImpls`, and `TextCodecs` with its six properties and seven functions. No line was removed, and no internal class and no synthetic `$default` method appears."
+          },
+          {
+            "state": "as-planned",
+            "text": "The module version stayed `1.0.0-SNAPSHOT`, as `BotToolsBuild.VERSION` holds it."
+          },
+          {
+            "state": "as-planned",
+            "text": "The dump was regenerated on top of the one the ids and names (#66) landed, which the branch was cut from."
+          }
+        ]
       }
     },
     {
@@ -3541,19 +4320,6 @@
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "Neither `Setting<T>` nor `ConfigKey<T>` was added: `bottools-core` gained no `setting` and no `config` package, and the two types stay with the typed settings (#70) and the configuration reader (#72)."
-          },
-          {
-            "state": "as-planned",
-            "text": "What they will hold is in place in `com.spartanlabs.bottools.text`: `TextCodec<T>` for a setting and `TextParser<T>` for a key, with the supplied codecs of `TextCodecs`, each of which is also a parser. The package makes no storage call and reads no configuration."
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3586,12 +4352,25 @@
         ],
         "source": "plan.md §4, §11",
         "link": "plan.md#11-interfaces-with-sibling-units"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "Neither `Setting<T>` nor `ConfigKey<T>` was added: `bottools-core` gained no `setting` and no `config` package, and the two types stay with the typed settings (#70) and the configuration reader (#72)."
+          },
+          {
+            "state": "as-planned",
+            "text": "What they will hold is in place in `com.spartanlabs.bottools.text`: `TextCodec<T>` for a setting and `TextParser<T>` for a key, with the supplied codecs of `TextCodecs`, each of which is also a parser. The package makes no storage call and reads no configuration."
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.text`: `TextParser`, a parse-only interface, and `TextCodec`, which adds a strict stored form, both Supported Extensions open for a consumer to implement, and `TextCodecs`, at Stable Core, which supplies a codec for booleans, bounded text, whole numbers, the five ids, durations, enums and lists. The codec classes are internal, and the ABI dump gains the `text` package and nothing else. No other module's API, build file or dependency changes, nothing is published and the version stays at `1.0.0-SNAPSHOT`.",
+    "basis": "as-built",
+    "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.text`: `TextParser`, a parse-only interface, and `TextCodec`, which adds a strict stored form, both Supported Extensions open for a consumer to implement, and `TextCodecs`, at Stable Core, which supplies a codec for booleans, bounded text, whole numbers, the five ids, durations, enums and lists. The codec classes are internal, and the ABI dump gains the `text` package's four classes, 34 lines, and loses none. No other module's API, build file or dependency changes, nothing is published and the version stays at `1.0.0-SNAPSHOT`.",
     "release": {
       "bump": "none",
       "version": "1.0.0-SNAPSHOT",
@@ -3605,7 +4384,7 @@
         "kind": "artifact",
         "system": "text-codecs",
         "effect": "additive",
-        "summary": "Its public API gains the package `text`: the two interfaces, their `Result`-returning members under mangled JVM names, and the object `TextCodecs`. It asks no new dependency of a consumer. Once a row holds a supplied codec's stored form, that form is fixed for good.",
+        "summary": "Its public API gains the package `text`: the two interfaces, their `Result`-returning members under mangled JVM names, and the object `TextCodecs`; the ABI dump gains four classes, 34 lines, and loses none. It asks no new dependency of a consumer. Once a row holds a supplied codec's stored form, that form is fixed for good.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -3696,14 +4475,229 @@
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "text-codecs",
-        "summary": "An object with six codecs as properties, `boolean` and the five ids, and seven factories: `text`, `int`, `long`, `duration`, two of `enumeration`, and `list`. Every parameter is required, and a factory throws `IllegalArgumentException` for an argument it cannot use.",
+        "summary": "An object with six codecs as properties, `boolean` and the five ids, and seven factories: `text`, `int`, `long`, `duration`, two of `enumeration`, and `list`. Every parameter is required, and a factory throws `IllegalArgumentException` for an argument it cannot use. A list codec reads no more items than its largest size allows and one more, but it reads each item to its end, and leading whitespace is read through before a text is refused.",
         "link": "plan.md#62-textcodecs"
       }
     ],
     "conversion": [],
     "source": "consequences.md",
     "link": "consequences.md#1-published-artifacts",
-    "changes": []
+    "changes": [
+      {
+        "what": "The cost of an oversized input is bounded in the number of list items read, not in the length of what is read: one long list item, or a long run of leading whitespace, is read through before the text is refused.",
+        "why": "The plan said an oversized text costs a length comparison and an oversized list a bounded prefix. That holds for a text that does not open with whitespace and for a list of short items; the code is the plan's, and its documentation states the bound it gives.",
+        "when": "#67 landing",
+        "entry": "api.2",
+        "system": "text-codecs",
+        "ref": "final-implementation.md#43-the-cost-of-an-oversized-input-is-bounded-by-what-the-codecs-read"
+      }
+    ],
+    "dump": {
+      "computed": {
+        "base": "3a97b4a",
+        "merge": "a782ccc",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": true,
+          "before": {
+            "lines": 227,
+            "classes": 23,
+            "members": 158
+          },
+          "after": {
+            "lines": 261,
+            "classes": 27,
+            "members": 180
+          },
+          "classes": {
+            "added": [
+              "TextCodec",
+              "TextCodec$DefaultImpls",
+              "TextCodecs",
+              "TextParser"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 22,
+            "removed": []
+          },
+          "addedKinds": {
+            "interface": 2,
+            "nested": 1,
+            "final": 1
+          },
+          "seams": [
+            {
+              "name": "TextCodec",
+              "kind": "interface",
+              "members": 5,
+              "implementations": [],
+              "takenBy": [
+                "TextCodecs.list"
+              ],
+              "returnedBy": [
+                "TextCodecs.duration",
+                "TextCodecs.enumeration",
+                "TextCodecs.getBoolean",
+                "TextCodecs.getChannelId",
+                "TextCodecs.getGuildId",
+                "TextCodecs.getMessageId",
+                "TextCodecs.getRoleId",
+                "TextCodecs.getUserId",
+                "TextCodecs.int",
+                "TextCodecs.list",
+                "TextCodecs.long",
+                "TextCodecs.text"
+              ]
+            },
+            {
+              "name": "TextParser",
+              "kind": "interface",
+              "members": 1,
+              "implementations": [
+                {
+                  "name": "TextCodec",
+                  "nested": false,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": []
+            }
+          ]
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-22T20:45:41Z",

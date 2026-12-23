@@ -16,7 +16,7 @@ import kotlin.test.assertTrue
 //endregion
 
 /**
- * Gating tests - the smoke case of the six names, each through [NameKind.ALL]: a name is built, read back by `parse`,
+ * Gating tests - the smoke case of the seven names, each through [NameKind.ALL]: a name is built, read back by `parse`,
  * ordered, and refused outside the grammar by both ways in. The component tests hold the rest of their behaviour.
  */
 class NamesGatingTest {

@@ -182,6 +182,10 @@ outcome of its plan's assumptions and of the design's assumption that concerns i
 [its consequences, §4](67-text-codecs/consequences.md#4-sibling-units-and-neighbouring-issues), with its known gaps, the
 outcome of its plan's assumptions and of the design's assumption that concerns it, and its follow-ups in §5 and §6 there.
 
+`logging-events` (#68) has landed; what it leaves for the units after it is in
+[its consequences, §4](68-logging-events/consequences.md#4-sibling-units-and-neighbouring-issues), with its known gaps, the
+outcome of its plan's assumptions and of the design's assumption that concerns it, and its follow-ups in §5 and §6 there.
+
 **What the later phases take from this phase** ([architecture §13.2](architecture.md#132-what-the-later-phases-need)):
 
 - **The command model (#5),** blocked by `typed-settings` and `logging-events`:

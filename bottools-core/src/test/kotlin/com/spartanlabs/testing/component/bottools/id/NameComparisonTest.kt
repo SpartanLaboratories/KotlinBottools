@@ -13,7 +13,7 @@ import kotlin.test.assertNotEquals
 //endregion
 
 /**
- * Component tests - the order, equality and print of the six names, each through [NameKind.ALL]: `compareTo` is the
+ * Component tests - the order, equality and print of the seven names, each through [NameKind.ALL]: `compareTo` is the
  * texts' own comparison, equality and the hash follow the text within one type only, a list sorts as its texts sort,
  * and `toString()` is the text alone.
  */

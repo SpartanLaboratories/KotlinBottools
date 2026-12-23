@@ -1099,6 +1099,15 @@ here, and none is rewritten in place:
 
 Each unit is a sub-issue of #4, planned and built on its own, and each leaves `main` green with a larger ABI dump.
 
+> **Dated note, 2026-12-23 — the ABI dump and each unit**
+> ([`68-logging-events/plan.md`](68-logging-events/plan.md#68-the-abi-dump-and-the-version)).
+>
+> Each unit leaves `main` green, and regenerates `bottools-core/api/bottools-core.api` when it adds a declaration the dump
+> records. Declarations behind `@ExperimentalBotToolsApi` are not recorded, so the dump does not grow with unit 2, which
+> adds no public declaration, or with unit 5, whose declarations are all Experimental. This holds for
+> [§9.1](#91-what-the-new-systems-attach-to)'s row on the dump too. A public companion or nested class of an Experimental
+> declaration carries the marker itself, because the build reads each class's own annotations.
+
 | Order | Slug | Title | Scope | Depends on |
 |---|---|---|---|---|
 | 1 | `failure-foundations` | Failure base, `Result` helpers, `suspendCatching` and the inheritance marker | `BotToolsException` and `ValueFormatException`; `foldFailure`, `flatMap`, `recoverFailure` and `suspendCatching` with their KDoc and component tests; `ExperimentalForInheritanceBotToolsApi` and its test; the `kotlinx-coroutines-test` catalog entry; the cross-module guard in `bottools-data-sqlite`'s integration set; the `ensureActive`-first fixture in the convention's detekt test; the two source guards, the ban on `mapCatching` and `recoverCatching` and the guard on `java.time` names | — |
