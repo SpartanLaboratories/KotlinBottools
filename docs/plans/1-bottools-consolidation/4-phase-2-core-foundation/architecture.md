@@ -866,6 +866,13 @@ that no captured record carries it, in a key, a value, a message or an exception
 **Failure model.** Emission never fails a caller. A name outside the grammar or a duplicate in a catalogue throws at
 class initialisation, which the catalogue's test meets first.
 
+> **Dated note, 2026-12-23 — an `Error` reaches the caller**
+> ([`68-logging-events/plan.md`, §5.2](68-logging-events/plan.md#52-how-an-event-is-logged)).
+>
+> "Emission never fails a caller" holds for an `Exception`: one thrown by the level check, the caller's block or the
+> backend is caught, reported at WARN where the backend still can, and never reaches the caller. An `Error` is not
+> caught. One thrown while an event is logged reaches the caller.
+
 ### 7.11 Build changes
 
 One unit is the build alone: the conventions for unpublished test fixtures. Two modules need them, core for its
