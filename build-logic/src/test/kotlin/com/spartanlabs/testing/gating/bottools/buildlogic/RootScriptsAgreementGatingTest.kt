@@ -109,6 +109,7 @@ class RootScriptsAgreementGatingTest {
             val buildFile = rootDir.resolve("$module/build.gradle.kts")
             assertTrue(Files.isRegularFile(buildFile), "no $module/build.gradle.kts")
             assertTrue(
+                // The plugin's id(...) request, at the start of a line or right after `plugins {`.
                 Regex(/*language=RegExp*/ """(?m)^\s*(?:plugins\s*\{\s*)?id\("bottools\.published-library"\)""")
                     .containsMatchIn(uncommented(Files.readString(buildFile))),
                 "$module does not apply bottools.published-library",
@@ -146,6 +147,7 @@ class RootScriptsAgreementGatingTest {
         val config = ModuleSource.rootFile("config/detekt/detekt.yml").getOrThrow().replace("\r", "")
 
         assertTrue(
+            // The `coroutines` block, whose first rule is this one, with `active: true` as that rule's first line.
             Regex(/*language=RegExp*/ """(?m)^coroutines:\n\s+SuspendFunSwallowedCancellation:\n\s+active: true$""").containsMatchIn(config),
             config,
         )
@@ -189,6 +191,8 @@ class RootScriptsAgreementGatingTest {
     @Test
     fun `the nine rules that test code trips restate detekt's test paths and add the test fixtures`() {
         FIXTURES_EXEMPT_RULES.forEach { (ruleSet, rule) ->
+            // detekt's default list for MagicNumber also holds `**/*.kts`, and a list set in the file replaces the
+            // default one.
             val kts = if (rule == "MagicNumber") listOf("'**/*.kts'") else emptyList()
             val expected = "    excludes: [" + (DETEKT_TEST_PATHS + kts + "'**/testFixtures/**'").joinToString(", ") + "]"
 
@@ -245,7 +249,8 @@ class RootScriptsAgreementGatingTest {
         // The one module the import guard reads.
         const val GUARDED_MODULE: String = "bottools-core"
 
-        // detekt 2.0.0-alpha.6's eight default test paths, written out: an independent oracle of its default configuration.
+        // detekt 2.0.0-alpha.6's eight default test paths, written out: an independent oracle of its default
+        // configuration.
         val DETEKT_TEST_PATHS: List<String> = listOf(
             "'**/test/**'",
             "'**/androidTest/**'",
@@ -276,6 +281,7 @@ class RootScriptsAgreementGatingTest {
 
         // The lines under one rule of a rule set's block: those indented deeper than the rule's own line.
         fun ruleOf(config: String, ruleSet: String, rule: String): String =
+            // The newline put before the text lets a rule set on its first line be found like any other.
             "\n$config".substringAfter("\n$ruleSet:\n", missingDelimiterValue = "")
                 .lineSequence()
                 .takeWhile { it.isBlank() || it.startsWith(" ") }

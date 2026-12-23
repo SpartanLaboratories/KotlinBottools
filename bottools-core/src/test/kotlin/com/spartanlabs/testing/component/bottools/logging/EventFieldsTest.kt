@@ -127,6 +127,7 @@ class EventFieldsTest {
     @Test
     fun `a text field holds the treated text within its limit`() {
         val fields = EventFields().apply {
+            // The line feed's escape is two characters and would leave no room for the mark, so the cut drops it whole.
             text("reason", "a\nb", 3)
             text("cut", "a".repeat(513))
             text("whole", "a".repeat(512))

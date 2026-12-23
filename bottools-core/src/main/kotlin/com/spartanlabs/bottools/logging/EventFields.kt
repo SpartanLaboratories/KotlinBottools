@@ -45,6 +45,11 @@ import kotlin.time.Duration
  * - Keep a key under 50 characters.
  * - Give a second id of one kind a key of its own: `user.target.id` for a second user.
  *
+ * **What a field may hold.** The functions admit the ids of guilds, users, channels, roles, messages, plugins and jobs,
+ * counts, flags, durations and texts, and no other kind of value. A user's id identifies a person and a message's id
+ * what a person wrote, so a record that has one is data about that person. No field may carry a secret. Only [text]
+ * takes a free text, and it has a stricter rule of its own.
+ *
  * A set of fields used more than once is an extension function of the module:
  *
  * ```kotlin
@@ -58,7 +63,7 @@ import kotlin.time.Duration
  *
  * It is Experimental: it may change incompatibly in a feature release until it graduates.
  */
-// One function per kind of value: the set of kinds is what keeps an entity, a secret or any other object out.
+// One function per kind of value, and none for any other object.
 @Suppress("TooManyFunctions")
 @ExperimentalBotToolsApi
 public class EventFields internal constructor() {
@@ -66,6 +71,7 @@ public class EventFields internal constructor() {
     private val accepted = LinkedHashMap<String, Any>()
     private val refused = mutableListOf<String>()
 
+    //region What the emitter reads
     /** The fields added so far, in the order they were added, without the ones left out: a live view, not a copy. */
     internal val entries: Map<String, Any>
         get() = accepted
@@ -76,7 +82,9 @@ public class EventFields internal constructor() {
      */
     internal val mistakes: List<String>
         get() = refused
+    //endregion
 
+    //region Ids
     /**
      * Adds a guild's id, as unsigned decimal text.
      *
@@ -120,8 +128,8 @@ public class EventFields internal constructor() {
     /**
      * Adds a message's id, as unsigned decimal text.
      *
-     * The default key is `message_id`, not `message.id`: several log stores read a dot as nesting, and lose a record
-     * whose `message` is both a text and an object.
+     * The default key is `message_id`: `message` is taken from the start, so no key can be `message` or begin with
+     * `message.`.
      *
      * @param id the message.
      * @param key the field's key, `message_id` unless the call says otherwise.
@@ -149,7 +157,9 @@ public class EventFields internal constructor() {
     public fun job(id: JobId, key: String = "job.id") {
         put(key, id.value)
     }
+    //endregion
 
+    //region Counts, flags, durations and texts
     /**
      * Adds a count, recorded as a [Long].
      *
@@ -184,7 +194,7 @@ public class EventFields internal constructor() {
      * Adds a duration, recorded as a [Long] of whole milliseconds under a key that ends in `_ms`.
      *
      * The suffix is added once: `elapsed` becomes `elapsed_ms`, and `wait_ms` stays. The fraction of a millisecond is
-     * dropped, and an infinite duration is recorded as [Long.MAX_VALUE].
+     * dropped. [Duration.INFINITE] is recorded as [Long.MAX_VALUE], and its negation as [Long.MIN_VALUE].
      *
      * @param key the field's key, with or without its `_ms`.
      * @param value the duration.
@@ -197,9 +207,9 @@ public class EventFields internal constructor() {
      * Adds a text, made safe to log on one line and cut at a limit.
      *
      * A line feed, a carriage return and a tab are recorded as `\n`, `\r` and `\t`; every other control character, the
-     * line and paragraph separators, the characters that reorder text and an unpaired surrogate as `\u` and four
-     * hexadecimal digits. Everything else stays, the backslash and the double quote included. A recorded text of more
-     * than [maxLength] code points is cut to end in the mark `\…`, which counts as two of them.
+     * line and paragraph separators, the bidirectional embeddings, overrides and isolates and an unpaired surrogate as
+     * `\u` and four hexadecimal digits. Everything else stays, the backslash and the double quote included. A recorded
+     * text of more than [maxLength] code points is cut to end in the mark `\…`, which counts as two of them.
      *
      * On a plain text layout a `"` inside a value can look like the start of a further field; a JSON encoder keeps the
      * value one string.
@@ -213,9 +223,11 @@ public class EventFields internal constructor() {
     public fun text(key: String, value: String, maxLength: Int = TEXT_MAX_LENGTH) {
         put(key, logText(value, maxLength))
     }
+    //endregion
 
     private fun put(key: String, value: Any) {
         val mistake = mistakeIn(key, RECORD_KEYS + accepted.keys)
+        // Every field before this one is either accepted or refused, so the two sizes count them all.
         val position = accepted.size + refused.size + 1
 
         if (mistake == null) accepted[key] = value else refused += "field $position, whose $mistake"

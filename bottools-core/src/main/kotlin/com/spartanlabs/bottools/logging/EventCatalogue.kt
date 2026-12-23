@@ -17,12 +17,15 @@ import com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi
  * ```
  *
  * Each event is one `SCREAMING_SNAKE_CASE` constant, set by its initialiser with `event("…")`, never by a getter and
- * never lazily: names are registered only while the object is initialised, and without a lock. The KDoc of each constant
- * states the event's level, when it fires and its fields.
+ * never lazily. The KDoc of each constant states the event's level, when it fires and its fields.
+ *
+ * Names are registered only while the `object` is initialised, which the JVM completes before any other thread can use
+ * it, so [events] may be read from any thread. A subclass that is not an `object` registers its names while an instance
+ * is constructed, and that instance may be read from another thread only once it is safely published to it.
  *
  * It is Experimental: it may change incompatibly in a feature release until it graduates.
  */
-// Abstract with no abstract member by design: a bare instance would be a list of nothing, only a module's own one is.
+// Abstract with no abstract member: only a module's own subclass has names to list.
 @Suppress("AbstractClassCanBeConcreteClass")
 @ExperimentalBotToolsApi
 public abstract class EventCatalogue protected constructor() {

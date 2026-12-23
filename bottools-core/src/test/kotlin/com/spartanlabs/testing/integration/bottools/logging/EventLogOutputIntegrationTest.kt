@@ -85,9 +85,9 @@ class EventLogOutputIntegrationTest {
 
         val line = oneLine(encoder.encode(record).toString(Charsets.UTF_8))
 
-        assertTrue("""{"attempts":"2"},{"dry_run":"false"}""" in line, line)
-        assertTrue("""{"reason":"x\" event.name=\"config.loaded\\nINFO forged"}""" in line, line)
-        assertTrue(""""message":"A panel failed"""" in line, line)
+        assertTrue(/*language=JSON*/ """{"attempts":"2"},{"dry_run":"false"}""" in line, line)
+        assertTrue(/*language=JSON*/ """{"reason":"x\" event.name=\"config.loaded\\nINFO forged"}""" in line, line)
+        assertTrue(/*language=JSON*/ """"message":"A panel failed"""" in line, line)
     }
 
     private fun patternLine(pattern: String): String {

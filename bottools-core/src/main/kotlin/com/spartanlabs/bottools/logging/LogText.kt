@@ -1,8 +1,8 @@
 package com.spartanlabs.bottools.logging
 
 /**
- * Returns [text] as one line that is safe to log: it starts no new line, drives no terminal and does not reorder the
- * rest of its line.
+ * Returns [text] as one line that is safe to log: it starts no new line, drives no terminal and opens no bidirectional
+ * embedding, override or isolate, which would reorder the rest of its line.
  *
  * - A line feed, a carriage return and a tab become `\n`, `\r` and `\t`.
  * - Every other control character, U+2028, U+2029, U+202A to U+202E, U+2066 to U+2069 and an unpaired surrogate become
@@ -53,12 +53,14 @@ private val REPLACED = listOf('\u2028'..'\u202E', '\u2066'..'\u2069', '\uD800'..
 
 // The visible escape [point] is logged as, or null for a code point that stays as it is.
 private fun replacementOf(point: Int): String? {
+    // Every character that is replaced is in the Basic Multilingual Plane, so a code point beyond it stays.
     val char = if (Character.isBmpCodePoint(point)) point.toChar() else return null
 
     return when {
         char == '\n' -> "\\n"
         char == '\r' -> "\\r"
         char == '\t' -> "\\t"
+        // A Short has 16 bits, so its hexadecimal form is exactly four digits, where an Int's is eight.
         char.isISOControl() || REPLACED.any { char in it } -> "\\u" + char.code.toShort().toHexString()
         else -> null
     }

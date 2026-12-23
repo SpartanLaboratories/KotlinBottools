@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-22T21:53:39Z",
-  "asOf": "2026-12-22",
+  "generated": "2026-12-23T21:05:23Z",
+  "asOf": "2026-12-23",
   "tree": {
     "ref": "main",
-    "sha": "1299c1c"
+    "sha": "3236932"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -98,6 +98,14 @@
       "top": "Text parsing and codecs",
       "status": "built",
       "board": "docs/dashboards/text-codecs/index.html"
+    },
+    {
+      "slug": "logging-events",
+      "name": "Logging events",
+      "slot": 12,
+      "top": "Logging events",
+      "status": "built",
+      "board": "docs/dashboards/logging-events/index.html"
     },
     {
       "slug": "repository-swap",
@@ -1618,9 +1626,9 @@
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "3 of 9 units landed; #67 complete, awaiting its landing; #68 up next.",
+      "detail": "4 of 9 units landed; #68 in progress; #69 up next.",
       "since": "2026-12-07T00:33:53Z",
-      "updated": "2026-12-22T20:45:41Z",
+      "updated": "2026-12-23T13:10:14Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -1628,13 +1636,13 @@
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 3,
+        "landed": 4,
         "total": 9
       },
       "active": false,
       "chain": {
         "total": 9,
-        "landed": 3,
+        "landed": 4,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -1642,14 +1650,14 @@
         "done": false,
         "current": [
           {
-            "issue": 67,
-            "slug": "text-codecs",
+            "issue": 68,
+            "slug": "logging-events",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 68,
-          "slug": "logging-events",
+          "issue": 69,
+          "slug": "storage-keyed-stores",
           "blockedBy": []
         },
         "units": [
@@ -1675,13 +1683,13 @@
             "n": 4,
             "issue": 67,
             "name": "Text codecs",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 5,
             "issue": 68,
             "name": "Logging events",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 6,
@@ -3298,7 +3306,9 @@
         },
         {
           "issue": 67,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T22:07:42Z",
           "hold": "enables"
         }
       ],
@@ -3464,7 +3474,8 @@
     {
       "issue": 67,
       "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 4,
       "waitsOn": [
@@ -3481,22 +3492,22 @@
         {
           "issue": 72,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 70,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html",
       "folder": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/",
-      "branch": "feat/issue-67-text-codecs",
+      "branch": null,
       "system": "text-codecs",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; README and CHANGELOG, Document commit in parallel.",
-      "since": "2026-12-22T20:45:41Z",
-      "updated": "2026-12-22T21:52:52Z",
+      "step": "landed",
+      "detail": "Landed in PR #78.",
+      "since": "2026-12-22T22:11:03Z",
+      "updated": "2026-12-22T22:11:03Z",
       "qa": [
         {
           "pass": 1,
@@ -3552,15 +3563,20 @@
         }
       ],
       "qaMax": 3,
-      "status": "complete",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 78,
+        "merge": "a782cccedd6f705478107669cdbcb36bf5babee9",
+        "version": null,
+        "date": "2026-12-22"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Text parsing and codecs",
       "run": {
         "visits": [
@@ -3644,9 +3660,36 @@
             "from": "2026-12-22T20:41:02Z",
             "to": "2026-12-22T20:45:41Z",
             "ms": 279000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T20:45:41Z",
+            "to": "2026-12-22T21:57:44Z",
+            "ms": 4323000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-22T21:57:44Z",
+            "to": "2026-12-22T21:58:16Z",
+            "ms": 32000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-22T21:58:16Z",
+            "to": "2026-12-22T22:07:41Z",
+            "ms": 565000
           }
         ],
-        "activeMs": 6992000,
+        "activeMs": 11912000,
         "untimed": 2,
         "rows": 11,
         "asBuilt": {
@@ -3686,7 +3729,7 @@
           }
         ],
         "sized": "2026-12-22T18:41:21Z",
-        "merged": null
+        "merged": "2026-12-22T22:07:41Z"
       },
       "group": "4",
       "order": 4
@@ -3724,22 +3767,253 @@
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
-      "system": "kotlinbottools",
-      "step": null,
-      "detail": "Filed as #68; its run has not started. It starts once #66 has landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/",
+      "branch": "feat/issue-68-logging-events",
+      "system": "logging-events",
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "since": "2026-12-23T20:27:12Z",
+      "updated": "2026-12-23T20:58:28Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-23",
+          "at": "2026-12-23T18:38:40Z",
+          "findings": {
+            "test": 4,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 4
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/ca070e8d/tests/index.html",
+          "note": "The code matches the plan, with no finding. The test results this review read are those of the build's closing check, on the same sources, and none failed. Asked for: four gaps in the tests closed. `debug`, `info`, `warn` and `error` are not each tested with a message, a cause and a field; no test covers failures that come together in one event; some of the characters `logText` replaces are never given to it; and the gating set covers only the plain case. The findings touch the emitter and the typed fields."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-23",
+          "at": "2026-12-23T18:47:29Z",
+          "findings": {
+            "test": 3,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/949b5d33/tests/index.html",
+          "note": "The code has no finding, and the four test gaps of Quality Review 1 are closed. All tests ran in this review and passed. Asked for: three small gaps in the tests closed. No test shows that a message longer than a text field's limit is logged whole; none shows that a level check that fails is reported; and the two characters beside the surrogate range are never given to `logText`. The first two touch the emitter, the third the typed fields."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-23",
+          "at": "2026-12-23T18:55:41Z",
+          "findings": {
+            "test": 1,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 1
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dda89436/tests/index.html",
+          "note": "The code has no finding, and the three test gaps of Quality Review 2 are closed. All tests ran in this review and passed. One finding is left: the gating set reaches only part of the logging package, through the two cases of `EventLogGatingTest`, and the component set covers the rest. It touches the emitter, the typed fields and the catalogue.",
+          "route": "on-the-spot",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
-      "systemName": "KotlinBottools",
-      "run": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Logging events",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-23T13:10:14Z",
+            "to": "2026-12-23T13:37:43Z",
+            "ms": 1649000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-23T16:49:39Z",
+            "to": "2026-12-23T16:51:30Z",
+            "ms": 111000
+          },
+          {
+            "step": "research",
+            "label": "Research · visit 1",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-12-23T16:51:30Z",
+            "to": "2026-12-23T17:24:32Z",
+            "ms": 1982000
+          },
+          {
+            "step": "research",
+            "label": "Research · visit 2",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-12-23T17:28:27Z",
+            "to": "2026-12-23T17:29:33Z",
+            "ms": 66000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-23T17:29:33Z",
+            "to": "2026-12-23T18:12:34Z",
+            "ms": 2581000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-23T18:12:34Z",
+            "to": "2026-12-23T18:14:02Z",
+            "ms": 88000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-23T18:14:02Z",
+            "to": "2026-12-23T18:31:18Z",
+            "ms": 1036000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-23T18:31:18Z",
+            "to": "2026-12-23T18:38:40Z",
+            "ms": 442000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-23T18:38:40Z",
+            "to": "2026-12-23T18:40:34Z",
+            "ms": 114000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-23T18:40:34Z",
+            "to": "2026-12-23T18:47:29Z",
+            "ms": 415000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-23T18:47:29Z",
+            "to": "2026-12-23T18:48:54Z",
+            "ms": 85000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-23T18:48:54Z",
+            "to": "2026-12-23T18:55:41Z",
+            "ms": 407000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-23T19:45:16Z",
+            "to": "2026-12-23T19:56:09Z",
+            "ms": 653000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-23T19:56:09Z",
+            "to": "2026-12-23T20:12:30Z",
+            "ms": 981000
+          }
+        ],
+        "activeMs": 10610000,
+        "untimed": 1,
+        "rows": 12,
+        "asBuilt": {
+          "as-planned": 10,
+          "pending": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-23T18:38:40Z",
+            "findings": {
+              "test": 4,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-23T18:47:29Z",
+            "findings": {
+              "test": 3,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-23T18:55:41Z",
+            "findings": {
+              "test": 1,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-23T13:10:14Z",
+        "merged": null
+      },
       "group": "4",
       "order": 5
     },
@@ -3787,10 +4061,12 @@
       "detail": "Filed as #69; its run has not started. It starts once #65 and #66 have landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "Storage",
       "run": null,
       "group": "4",
@@ -3811,8 +4087,10 @@
         },
         {
           "issue": 67,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T22:07:42Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -3903,8 +4181,10 @@
         },
         {
           "issue": 67,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T22:07:42Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -6820,7 +7100,8 @@
         {
           "issue": 67,
           "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 68,
@@ -6851,6 +7132,13 @@
     }
   ],
   "unscheduled": [
+    {
+      "issue": 79,
+      "title": "The published POM's SCM connection uses git://, which GitHub no longer serves",
+      "labels": [],
+      "created": "2026-12-23",
+      "system": "build-and-ci-skeleton"
+    },
     {
       "issue": 76,
       "title": "The failure message of verifyNoPublishedTestFixtures credits java-test-fixtures with all three variants",

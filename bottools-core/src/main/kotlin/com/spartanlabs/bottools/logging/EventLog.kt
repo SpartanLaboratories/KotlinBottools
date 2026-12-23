@@ -31,16 +31,22 @@ import io.github.oshai.kotlinlogging.Level
  * runs once, on the calling thread, and then the event is logged: its name first, then the fields in the order the
  * block added them. The message and every text field are kept to one line.
  *
- * **Failures.** Logging an event never fails its caller. An [Exception] of the block or of the logging backend is
- * caught, and an [Error] passes through; an [Error] thrown by the block leaves the event unlogged. What went wrong is
- * reported by plain lines at WARN on the same logger, which carry no field and whose own text holds no key and no
- * value:
+ * **Failures.** Logging an event never fails its caller with an [Exception]: one of the block or of the logging backend
+ * is caught. An [Error] passes through to the caller, and one thrown by the block leaves the event unlogged. What went
+ * wrong is reported by plain lines at WARN on the same logger, which carry no field. Their own text names the event and
+ * holds no key and no value of a field:
  *
  * - one line for each field left out because its key is wrong ([EventFields] has the rule), naming the field by its
  *   position in the block;
  * - one line for a block that threw, with its exception as the cause; the event is logged with the fields added so far;
- * - one line for an event that could not be logged, with the backend's exception as the cause. If that line fails too,
- *   nothing is reported.
+ * - one line for an event that could not be logged, with the backend's exception as the cause, in place of the lines
+ *   above. If that line fails too, nothing is reported.
+ *
+ * **Output.** An event goes through kotlin-logging and slf4j to the logging backend the application chooses; BotTools
+ * ships none. The event's name and its fields travel as slf4j key-value pairs, and the backend's layout or encoder
+ * decides how they are printed. A plain text layout may print a quote inside a value unescaped, and a JSON encoder
+ * keeps each value one string; see [EventFields.text]. The record is handed to the backend on the calling thread, so a
+ * backend that writes before it returns holds the caller for that long.
  *
  * An instance holds no state but its logger and may be used from any thread concurrently.
  *
@@ -54,7 +60,7 @@ public class EventLog(source: () -> Unit) {
     private val logger = KotlinLogging.logger(source)
 
     /**
-     * Logs [event] at DEBUG. It never fails its caller, as the class says.
+     * Logs [event] at DEBUG. It never fails its caller with an [Exception], as the class says.
      *
      * @param event the event's name, from the module's own [EventCatalogue].
      * @param message what happened, as constant text: values go into the fields, and the event's name is not repeated.
@@ -72,7 +78,7 @@ public class EventLog(source: () -> Unit) {
     }
 
     /**
-     * Logs [event] at INFO. It never fails its caller, as the class says.
+     * Logs [event] at INFO. It never fails its caller with an [Exception], as the class says.
      *
      * @param event the event's name, from the module's own [EventCatalogue].
      * @param message what happened, as constant text: values go into the fields, and the event's name is not repeated.
@@ -90,7 +96,7 @@ public class EventLog(source: () -> Unit) {
     }
 
     /**
-     * Logs [event] at WARN. It never fails its caller, as the class says.
+     * Logs [event] at WARN. It never fails its caller with an [Exception], as the class says.
      *
      * @param event the event's name, from the module's own [EventCatalogue].
      * @param message what happened, as constant text: values go into the fields, and the event's name is not repeated.
@@ -108,7 +114,7 @@ public class EventLog(source: () -> Unit) {
     }
 
     /**
-     * Logs [event] at ERROR. It never fails its caller, as the class says.
+     * Logs [event] at ERROR. It never fails its caller with an [Exception], as the class says.
      *
      * @param event the event's name, from the module's own [EventCatalogue].
      * @param message what happened, as constant text: values go into the fields, and the event's name is not repeated.
@@ -135,6 +141,8 @@ public class EventLog(source: () -> Unit) {
         val failure = failureOf {
             if (logger.isLoggingEnabledFor(level)) {
                 val given = EventFields()
+                // The exception of a block that fails is kept: the event is still logged, with the fields added so far,
+                // and the failure is reported after it.
                 val unfinished = failureOf { given.fields() }
 
                 logger.at(level) {
@@ -156,7 +164,7 @@ public class EventLog(source: () -> Unit) {
     }
 }
 
-// The exception [action] threw, or null. Catching every Exception is the emitter's contract, that no event fails its
+// The exception [action] threw, or null. Catching every Exception is the emitter's contract, that none reaches its
 // caller; an Error is no failure of an event and passes through.
 @Suppress("TooGenericExceptionCaught")
 private inline fun failureOf(action: () -> Unit): Exception? =

@@ -65,12 +65,12 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   a value the codec cannot hold with `IllegalArgumentException`.
 - The named logging events of `bottools-core`, in `com.spartanlabs.bottools.logging`, all Experimental. A module lists its
   event names in an `EventCatalogue`, each an `EventName` in the names' grammar, and logs them through an `EventLog`: a
-  constant message beside the key-value `event.name` and the typed fields its block adds through `EventFields`. Logging an
-  event never fails the caller. A field under a wrong key is left out and reported at WARN, and a text field is kept to one
-  line and cut at 512 code points unless the call says otherwise. The types graduate from Experimental once a consumer has
-  built against them. `bottools-core` logs through kotlin-logging and slf4j 2 and brings no logging backend; the convention
-  `bottools.kotlin-library` puts Logback on every module's test compile classpath, where it was on the test runtime classpath
-  only.
+  constant message beside the key-value `event.name` and the typed fields its block adds through `EventFields`. An exception
+  while an event is logged is reported at WARN and never reaches the caller. A field under a wrong key is left out and
+  reported at WARN, and a text field is kept to one line and cut at 512 code points unless the call says otherwise. The types
+  graduate from Experimental once a consumer has built against them. `bottools-core` logs through kotlin-logging and slf4j 2
+  and brings no logging backend; the convention `bottools.kotlin-library` puts Logback on every module's test compile
+  classpath, where it was on the test runtime classpath only.
 
 ### Changed
 

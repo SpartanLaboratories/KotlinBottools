@@ -35,9 +35,10 @@ private val events = EventLog {}
 private val PROBE = EventName("probe.happened")
 
 /**
- * Non-functional tests - the concurrency, security and cost of [EventLog]: events logged from many threads at once keep
- * their own fields, no hostile text breaks its line or drives a terminal, no report holds a refused key or value, and a
- * text far past its limit costs no more than one just past it, because the treatment stops at the limit.
+ * Non-functional tests - the concurrency and security of [EventLog] and the cost of [logText]: events logged from many
+ * threads at once keep their own fields, no hostile text breaks its line or drives a terminal, no report holds a
+ * refused key or value, and a text far past its limit costs no more than one just past it, because the treatment stops
+ * at the limit.
  *
  * The cost case compares two figures measured in the same rounds, never a time against a fixed limit, so a slower or
  * busier machine slows both. Each figure is the minimum over the measured rounds, which a pause that falls on one batch
@@ -166,7 +167,7 @@ class EventLogNonFunctionalTest {
     //region Constants
     private companion object {
         // The code points no line may hold: the control characters, the separators and the characters that reorder
-        // text, and the surrogates, which a code point is only when it is unpaired.
+        // text, and the surrogates: one is a code point of its own only when it is unpaired.
         val UNSAFE: List<IntRange> = listOf(0..31, 127..159, 0x2028..0x202E, 0x2066..0x2069, 0xD800..0xDFFF)
 
         // The threads that log at once.
@@ -184,7 +185,7 @@ class EventLogNonFunctionalTest {
         // The rounds whose minimum is each input's figure.
         const val MEASURED_ROUNDS: Int = 30
 
-        // The most number of times the huge input's minimum may hold the boundary input's.
+        // The highest ratio allowed of the huge input's minimum to the boundary input's.
         const val MAX_RATIO: Int = 20
 
         // The limit of a text field that sets none.

@@ -1,5 +1,5 @@
 // KotlinBottools — C4 model as code (Structurizr DSL): the repository's systems and how they interact. Source of truth for docs/dashboards/index.html.
-// As-is at KotlinBottools feat/issue-67-text-codecs 1299c1c (2026-12-22): the BotTools library's six-module build at 1.0.0-SNAPSHOT, the 7.x framework's sources kept unbuilt under legacy/, the ten systems of the Phase 0 history-rewrite architecture (Repository hygiene built, the other nine planned and drawn dashed), the seven systems of the BotTools library's architecture (Build and CI skeleton built, the other six planned and drawn dashed), and the five new systems of the core foundation's architecture (Failure model and Result helpers, Ids and names, and Text parsing and codecs built, the other two planned and drawn dashed). Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-68-logging-events 3236932 (2026-12-23): the BotTools library's six-module build at 1.0.0-SNAPSHOT, the 7.x framework's sources kept unbuilt under legacy/, the ten systems of the Phase 0 history-rewrite architecture (Repository hygiene built, the other nine planned and drawn dashed), the seven systems of the BotTools library's architecture (Build and CI skeleton built, the other six planned and drawn dashed), and the five new systems of the core foundation's architecture (Failure model and Result helpers, Ids and names, Text parsing and codecs, and Logging events built, Settings planned and drawn dashed). Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, with its build and CI skeleton built and its library systems planned, and the planned systems that purge the bot repositories' histories." {
 
     !identifiers hierarchical
@@ -33,7 +33,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             ids           = container "Ids and names" "GuildId, UserId, ChannelId, RoleId and MessageId over a snowflake; the six stored names SubscriptionKind, GameId, AccountKind, PluginId, JobId and SettingKey under one grammar." "bottools-core · com.spartanlabs.bottools.id" "Public"
             text          = container "Text parsing and codecs" "TextParser and TextCodec, the vocabulary that turns text into typed values and typed values into stored text, and the codecs TextCodecs supplies." "bottools-core · com.spartanlabs.bottools.text" "Public"
             settings      = container "Settings" "Setting<T>, a setting key with its codec and an optional default, and typed access to the settings port." "planned · bottools-core" "Public,Planned"
-            loggingEvents = container "Logging events" "EventName, a catalogue of event names per module, core's catalogue, and the emitter EventLog with typed EventFields, hiding the logging library." "planned · bottools-core" "Public,Planned"
+            loggingEvents = container "Logging events" "EventName, the catalogue a module lists its event names in, and the emitter EventLog with typed EventFields, hiding the logging library. All of it is Experimental." "bottools-core · com.spartanlabs.bottools.logging" "Public"
             // ---- the Phase 0 repository hygiene, built ----
             hygiene   = container "Repository hygiene" "The root-anchored .gitignore, .gitleaks.toml with one scoped allowlist table, the scan wrapper, the allowlist controls and the Secret scan workflow." ".gitleaks.toml, .github/ · in the repository" "Internal"
         }
@@ -65,14 +65,14 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.plugins -> kbt.runtime "Installs its plugins"
         kbt.plugins -> kbt.http "Weather through a Trusted ApiClient, feeds through an Untrusted one"
         kbt.buildCi -> github "Runs the CI, GitHub Pages and Release workflows: ci.yml, pages.yml and release.yml"
-        // ---- the core foundation's relationships (its architecture section 5.2, 8), every one planned but the ids' failure and the text codecs' ids and failure ----
+        // ---- the core foundation's relationships (its architecture section 5.2, 8), every one planned but the ids' failure, the text codecs' ids and failure and the logging events' ids ----
         kbt.ids -> kbt.failure "Fails a parse with ValueFormatException"
         kbt.text -> kbt.ids "Builds and prints the ids in their stored form"
         kbt.text -> kbt.failure "Fails a read with ValueFormatException"
         kbt.settings -> kbt.text "Decodes and encodes each setting with its TextCodec"
         kbt.settings -> kbt.storage "Reads and writes a setting's text through GuildSettingStore"
         kbt.storage -> kbt.ids "Keys every stored row by ids and validated names"
-        kbt.loggingEvents -> kbt.ids "Validates each event name with the names' grammar"
+        kbt.loggingEvents -> kbt.ids "Checks event names and field keys with the names' grammar"
         kbt.runtime -> kbt.text "Configuration parses each key with a TextParser"
         kbt.runtime -> kbt.loggingEvents "Configuration emits config.loaded and config.unknown_key"
     }

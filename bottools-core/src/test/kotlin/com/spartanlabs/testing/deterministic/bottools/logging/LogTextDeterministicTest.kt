@@ -103,10 +103,12 @@ class LogTextDeterministicTest {
     //region Generated texts
     @Test
     fun `generated texts keep the invariants`() {
+        // A fixed seed, so every run makes the same texts; any number serves.
         val random = Random(68)
 
         repeat(200_000) { round ->
             val text = List(random.nextInt(14)) { PIECES[random.nextInt(PIECES.size)] }.joinToString("")
+            // From -2 to 13: below 2, which counts as 2, and up to the most pieces a text has.
             val limit = random.nextInt(16) - 2
 
             assertKeepsInvariants(text, limit, "round $round, limit $limit, ${escaped(text)}")
@@ -168,7 +170,7 @@ class LogTextDeterministicTest {
         )
 
         // The code points no treated text holds: the control characters, the separators and the characters that reorder
-        // text, and the surrogates, which a code point is only when it is unpaired.
+        // text, and the surrogates: one is a code point of its own only when it is unpaired.
         val UNSAFE: List<IntRange> = listOf(0..31, 127..159, 0x2028..0x202E, 0x2066..0x2069, 0xD800..0xDFFF)
     }
     //endregion

@@ -42,8 +42,8 @@ class EventFieldKeysDeterministicTest {
         accepted(emptyList(), "events", "event.id", "message_id", "messages"),
         accepted(listOf("user.id"), "user.name", "user_id"),
         accepted(listOf("poll.id"), "poll.option.id"),
-        // "\u00E9" is an e with an acute accent.
         notValid("", "Poll", "poll votes", "poll-votes", "poll.", ".poll", "poll..id", "poll__id", "1poll"),
+        // "\u00E9" is an e with an acute accent.
         notValid("a".repeat(65), "poll.\u00E9"),
         clashing(emptyList(), "message", "event.name", "message.length", "event", "event.name.first"),
         clashing(listOf("poll.votes"), "poll.votes"),
@@ -89,6 +89,7 @@ class EventFieldKeysDeterministicTest {
 
         val clashing = EventFields().apply {
             count("wait_ms", 1)
+            // Its key becomes `wait_ms`, which the count has taken.
             duration("wait", 1.seconds)
         }
         assertEquals<Map<String, Any>>(mapOf("wait_ms" to 1L), clashing.entries)
@@ -114,7 +115,7 @@ class EventFieldKeysDeterministicTest {
             keys,
         )
         (keys + EventName.KEY).forEach { assertFalse(it in BARE_NAMES, it) }
-        // EventName.KEY is the record's own key, the reason no other key starts with `event`.
+        // EventName.KEY is left out here: it is the record's own key, and the only one that starts with `event`.
         keys.forEach { assertFalse(it.substringBefore('.') in FIRST_SEGMENTS, it) }
     }
 

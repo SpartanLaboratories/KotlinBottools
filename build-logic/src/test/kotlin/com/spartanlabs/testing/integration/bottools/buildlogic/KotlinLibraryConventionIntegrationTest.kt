@@ -152,7 +152,8 @@ class KotlinLibraryConventionIntegrationTest {
         assertEquals(TaskOutcome.SUCCESS, testRuntimeClasspath.task(":dependencies")?.outcome, testRuntimeClasspath.output)
         assertTrue("ch.qos.logback:logback-classic:${BotToolsBuild.LOGBACK_VERSION}" in testRuntimeClasspath.output, testRuntimeClasspath.output)
 
-        // The standard library shows that the report lists the runtime classpath, so the absence of logback means something.
+        // The standard library shows that the report lists the runtime classpath, so the absence of logback means
+        // something.
         assertEquals(TaskOutcome.SUCCESS, runtimeClasspath.task(":dependencies")?.outcome, runtimeClasspath.output)
         assertTrue("org.jetbrains.kotlin:kotlin-stdlib:$KOTLIN_VERSION" in runtimeClasspath.output, runtimeClasspath.output)
         assertFalse("logback" in runtimeClasspath.output, runtimeClasspath.output)
@@ -174,7 +175,7 @@ class KotlinLibraryConventionIntegrationTest {
 
         // The generated module's own test asserts the version; its name in the report shows that it ran.
         assertTrue(Files.isRegularFile(report), "no report $report")
-        assertTrue("""testcase name="${SampleProject.METADATA_VERSION_TEST}()"""" in Files.readString(report), Files.readString(report))
+        assertTrue(/*language=XML*/ """testcase name="${SampleProject.METADATA_VERSION_TEST}()"""" in Files.readString(report), Files.readString(report))
     }
 
     @Test

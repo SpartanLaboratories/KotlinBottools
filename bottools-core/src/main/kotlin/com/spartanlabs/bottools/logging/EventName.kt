@@ -49,7 +49,7 @@ public value class EventName(public val value: String) : Comparable<EventName> {
      */
     override fun toString(): String = value
 
-    /** The key an event's name is logged under, and [parse], the way in for data. */
+    /** Holds the key an event's name is logged under, and [parse], which makes a name from data. */
     @ExperimentalBotToolsApi
     public companion object {
 

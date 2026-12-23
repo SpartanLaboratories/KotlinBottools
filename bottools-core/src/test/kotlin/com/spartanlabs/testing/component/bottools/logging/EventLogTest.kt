@@ -58,7 +58,7 @@ private val PROBE = EventName("probe.happened")
 /**
  * Component tests - [EventLog]: the level, the logger, the message, the cause and the fields of each record, the block
  * that runs only for a level that is on, and what is reported when a field, the block or the logging backend fails,
- * with the call returning each time.
+ * with the call returning each time but for an [Error] of the block, which reaches the caller.
  */
 @OptIn(ExperimentalBotToolsApi::class)
 class EventLogTest {

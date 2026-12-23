@@ -10,12 +10,13 @@
   - the blast radius in this repository, on GitHub and in the documents;
   - adoption;
   - the sibling units and the neighbouring issues;
-  - the known gaps, with the state of the plan's assumptions;
+  - the known gaps, and the outcome of the plan's assumptions;
   - the follow-ups.
 
   It is written with the plan and brought up to date once the change is built.
 - **Related:**
   - [`plan.md`](plan.md): the change, file by file;
+  - [`final-implementation.md`](final-implementation.md): the change as built, and what it measured;
   - [`research/README.md`](research/README.md): the evidence for the field keys and the treatment of texts;
   - the phase design, [`../architecture.md`](../architecture.md#131-the-units), unit `logging-events` (§13.1, row 5), with the
     system it implements in [§7.10](../architecture.md#710-logging-events);
@@ -61,7 +62,8 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   `com.spartanlabs.testing.<set>.bottools.logging`; the capture helper, in
   `com.spartanlabs.testing.support.bottools.logging` ([plan §8](plan.md#8-the-tests)). The shared table of name types gains a
   row for `EventName`, so the names' own tests cover it. The module's `test` task runs every set, so 200,000 generated texts,
-  eight threads of 5,000 events each and a timing comparison run on every `check`.
+  eight threads of 5,000 events each and a timing comparison run on every `check`
+  ([`final-implementation.md` §3.3](final-implementation.md#33-what-the-heavier-cases-cost) has what they cost).
 - **The build:** the version catalog gains two versions and two libraries, and `bottools.kotlin-library` declares logback as
   `testImplementation`. Every Kotlin module's test sources can then name logback's and slf4j's types; no runtime classpath and
   no published metadata moves for it ([plan §6.1](plan.md#61-the-build)). Two build tests change with it: the one on the pinned
@@ -84,6 +86,8 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 - **The phase design's [§13.1](../architecture.md#131-the-units) carries a dated note of 2026-12-23** on which units regenerate
   the ABI dump. It holds for the dump's row in [§9.1](../architecture.md#91-what-the-new-systems-attach-to) too.
+- **The phase design's [§7.10](../architecture.md#710-logging-events)** says that emission never fails a caller. That holds for
+  an `Exception`; an `Error` reaches the caller ([plan §5.2](plan.md#52-how-an-event-is-logged)).
 - **The documents of #66 and #67** count this unit among those that regenerate the dump
   ([#66](../66-ids-and-names/consequences.md#4-sibling-units-and-neighbouring-issues),
   [#67](../67-text-codecs/consequences.md#4-sibling-units-and-neighbouring-issues)). They stay as written, and the dated note
@@ -100,7 +104,7 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 ## 3. Adoption
 
-- **In scope, with this change:** nothing. No main source of a built module creates a logger
+- **In scope, with this change:** nothing. No main source of a built module created a logger before it
   ([plan §2.1](plan.md#21-baseline)).
 - **No change:** the unbuilt `legacy/` folder, whose files log through slf4j directly, in places with a member in the text
   (`legacy/src/main/kotlin/bottools/dataprocessing/GuildDataParser.kt:70`,
@@ -111,6 +115,9 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 ---
 
 ## 4. Sibling units and neighbouring issues
+
+What the change provides to other units is built as [plan §11](plan.md#11-interfaces-with-sibling-units) gives it, signature by
+signature.
 
 **The units of this phase** that this change meets ([architecture §13.1](../architecture.md#131-the-units)):
 
@@ -160,6 +167,12 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   emitter ([plan §5.4](plan.md#54-the-treatment-of-a-text)).
 - **On a plain text layout a `"` inside a value can look like the start of a further field.** A JSON encoder keeps the value one
   string.
+- **A text can still move the punctuation beside it.** The direction marks U+200E, U+200F and U+061C stay in a text. In a
+  viewer that applies the Unicode bidirectional algorithm each acts like a letter of its direction, so the punctuation next to
+  it can be shown in another place. The record itself does not change. An ordinary letter of that direction does the same, so
+  replacing the three marks would protect from nothing more, and would damage ordinary Arabic and Hebrew text
+  ([`text-values.md` F6](research/text-values.md#f6-which-characters-break-a-line-drive-a-terminal-or-reorder-text)). Only a
+  viewer that isolates each value closes this.
 - **A pattern's `%C`, `%M` and `%L` name the emitter,** not the caller. The logger's name is the caller's file.
 - **The key rule sees one record.** Two events can give one key two types, and a key can meet a name the backend or its encoder
   writes itself. The KDoc's guidance on keys is all that stands against either.
@@ -170,17 +183,33 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 - **The capture helper changes logback's process-wide state,** so the tests that use it run one after another, as they do now.
 - **A value class's check can be bypassed,** for `EventName` as for the other names
   ([#66's known gaps](../66-ids-and-names/consequences.md#5-known-gaps)).
-- **Read or tried by hand, not tested:** that a second module logs an event with no logging library on its compile classpath,
-  and how the API reference and the README read ([plan §8.8](plan.md#88-what-to-run-r-1025)).
+- **The cost case on a text of a million code points ended once in an `InternalError` of the JDK,** whose cause is not
+  established ([`final-implementation.md` §3.3](final-implementation.md#33-what-the-heavier-cases-cost)). CI runs the case on
+  every change, and it is to be watched there. In an application such an error would reach the caller, as every `Error` does.
+- **Some behaviour was tried by hand and has no test**
+  ([`final-implementation.md` §3.4](final-implementation.md#34-what-was-tried-by-hand)): a second module that logs with no
+  logging library on its compile classpath, the README's Kotlin example, the KDoc's samples, and a negated infinite duration.
+  How the API reference and the README read is not tested either.
 
-**The plan's assumptions** ([plan §3](plan.md#3-assumptions)) are open. The first is settled when a record reaches such a store,
-the second when the build moves to Kotlin 2.5.0. The third holds as long as no parallel test run is turned on.
+**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them
+([`final-implementation.md` §3](final-implementation.md#3-measurements)):
+
+| Assumption | Outcome |
+|---|---|
+| Spring Boot's structured formats, Elasticsearch and OpenSearch treat keys as their source and documentation say | Open: none of them was run. Logback's default layout, its patterns and its `JsonEncoder` were, in the integration test `EventLogOutputIntegrationTest`, and print a record as [plan §8.5](plan.md#85-integration-set) says. It is settled when a record reaches such a store |
+| Kotlin 2.5.0 compiles the lambda of `EventLog {}` so that the logger keeps the file's name, as the 2.5.0-RC compiler does | Held on 2.5.0-RC, the build's Kotlin: in the component test `EventLogTest` the logger has the name of the test's own file. The build has not moved to 2.5.0; the move runs the case again ([§6](#6-follow-ups)) |
+| The sets' tasks run test classes one after another, as they do with no JUnit parallel setting in the repository | Held: the repository has no such setting, and the four classes that use the capture helper pass in the `test` task and in their sets' tasks. It holds as long as no parallel test run is turned on |
+
+**The phase design's assumptions** ([architecture §3](../architecture.md#3-assumptions)): one bears on this unit, that
+KT-92303's trigger is limited to `suspend inline` functions that return `Result` and that the library publishes none. The
+change publishes none: `EventName.parse` returns a `Result` and is neither `suspend` nor `inline`, and no public function of
+the package is `inline`. No test calls `parse` from another module, so the build does not exercise the trigger's limit.
 
 ---
 
 ## 6. Follow-ups
 
-**Left by this change,** each with its owner:
+**Left by this change** ([plan §4](plan.md#4-non-goals) and [§12](plan.md#12-sequencing-and-follow-ups)), each open, with its owner:
 
 - **The uniqueness test of event names** comes with the second catalogue, in the unit that adds it: the SQLite storage (#6) or
   the WebTools adapter (#9), whichever first declares names of its own.
