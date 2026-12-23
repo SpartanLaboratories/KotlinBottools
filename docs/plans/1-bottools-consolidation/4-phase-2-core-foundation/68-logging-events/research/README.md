@@ -180,12 +180,13 @@ documentation.
   dot as nesting would have to hold a text and an object at that one place: Elasticsearch and OpenSearch refuse the whole
   document, and Spring Boot's ECS format writes no record at all. `message_id` meets none of this. It reads as easily, and
   it is what Loki stores for a dotted key anyway. Its price is that one key of seven has no dot, which its documentation
-  explains in a sentence.
+  explains in a sentence. The default can be replaced in a call, as every id's can.
 - **A record can hold a key only where nothing else stands.** The same clash arises inside a record from other keys:
   `message.length`, `event` beside `event.name`, `user` beside `user.id`. One rule covers them all: a key is wrong when it
   equals another key of the record, or when one of the two is the start of the other up to a dot, with the record's own
   `message` and `event.name` counted as taken. That is exactly the condition under which a nesting store can hold the
-  record. An emitter that already refuses a key used twice can apply it with the same scan.
+  record. The emitter applies it beside its other checks on a key: the field that comes second is left out, the event is
+  still logged, and a warning reports it.
 - **What the rule cannot see belongs in the documentation**: first segments that one format or another uses for the record
   (`log`, `error`, `process`, `service`, `tags`, `ecs`), bare names that Datadog reads as the record's own (`msg`, `level`,
   `status`, `date`, `host`), two keys that differ only by `.` and `_`, one key with two types in two events, and a key
