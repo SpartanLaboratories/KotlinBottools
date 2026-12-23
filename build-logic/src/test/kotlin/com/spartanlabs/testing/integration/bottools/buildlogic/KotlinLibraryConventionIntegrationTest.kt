@@ -36,7 +36,7 @@ import org.junit.jupiter.api.TestInstance
  * - run the two detekt tasks that resolve types as part of `check`, and skip compilation and analysis
  *   of a module with no main source;
  * - run a JUnit 5 test through a test set's task;
- * - have logback on the test runtime classpath only.
+ * - have logback on the test compile and test runtime classpaths, and not on the runtime classpath.
  *
  * Three generated projects are built: the library, the library with a declaration that lacks a
  * visibility modifier, and the library with no main source. Nothing is published, and neither `check`
@@ -57,6 +57,7 @@ class KotlinLibraryConventionIntegrationTest {
     private lateinit var checkDryRun: BuildResult
     private lateinit var printResult: BuildResult
     private lateinit var runtimeClasspath: BuildResult
+    private lateinit var testCompileClasspath: BuildResult
     private lateinit var testRuntimeClasspath: BuildResult
     private lateinit var noVisibilityResult: BuildResult
     private lateinit var noSourceResult: BuildResult
@@ -76,6 +77,7 @@ class KotlinLibraryConventionIntegrationTest {
             // The printing task reads the compile task at execution, which the configuration cache does not allow.
             printResult = build.run("printKotlinBuild", "--no-configuration-cache")
             runtimeClasspath = build.run("dependencies", "--configuration", "runtimeClasspath")
+            testCompileClasspath = build.run("dependencies", "--configuration", "testCompileClasspath")
             testRuntimeClasspath = build.run("dependencies", "--configuration", "testRuntimeClasspath")
         }
 
@@ -143,7 +145,10 @@ class KotlinLibraryConventionIntegrationTest {
     }
 
     @Test
-    fun `logback is on the test runtime classpath and not on the runtime classpath`() {
+    fun `logback is on the test compile and test runtime classpaths and not on the runtime classpath`() {
+        assertEquals(TaskOutcome.SUCCESS, testCompileClasspath.task(":dependencies")?.outcome, testCompileClasspath.output)
+        assertTrue("ch.qos.logback:logback-classic:${BotToolsBuild.LOGBACK_VERSION}" in testCompileClasspath.output, testCompileClasspath.output)
+
         assertEquals(TaskOutcome.SUCCESS, testRuntimeClasspath.task(":dependencies")?.outcome, testRuntimeClasspath.output)
         assertTrue("ch.qos.logback:logback-classic:${BotToolsBuild.LOGBACK_VERSION}" in testRuntimeClasspath.output, testRuntimeClasspath.output)
 

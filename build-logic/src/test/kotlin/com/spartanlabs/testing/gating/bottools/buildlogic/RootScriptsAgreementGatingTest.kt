@@ -231,6 +231,8 @@ class RootScriptsAgreementGatingTest {
             "jda-ktx" to "0.15.0",
             "kotlinx-coroutines" to "1.11.0",
             "kotlinx-serialization" to "1.13.0",
+            "kotlin-logging" to "8.0.7",
+            "slf4j" to "2.0.19",
         )
 
         // The text with every line comment taken out, so that a version or a name in a comment cannot satisfy a check.

@@ -20,9 +20,9 @@ This describes the planned shape; each module's code arrives phase by phase ([ro
 `bottools-core` holds the three stability markers, `@SupportedExtension`, `@ExperimentalBotToolsApi` and
 `ExperimentalForInheritanceBotToolsApi`, the failure model: `BotToolsException`, `ValueFormatException`, `foldFailure`, `flatMap`,
 `recoverFailure` and `suspendCatching`; the five snowflake ids `GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId`; the
-six validated names `SubscriptionKind`, `GameId`, `AccountKind`, `PluginId`, `JobId` and `SettingKey`; and the text parsing
+six validated names `SubscriptionKind`, `GameId`, `AccountKind`, `PluginId`, `JobId` and `SettingKey`; the text parsing
 vocabulary: `TextParser`, `TextCodec` and the supplied codecs of `TextCodecs` (booleans, bounded text, whole numbers, the five ids,
-durations, enums and lists).
+durations, enums and lists); and the named logging events: `EventName`, `EventCatalogue`, `EventLog` and `EventFields`.
 
 ## What a consumer needs
 
@@ -32,6 +32,48 @@ build is on the Kotlin 2.5 release candidate (`kotlin-stdlib` 2.5.0-RC) until Ko
 first release. A compiler reads Kotlin metadata up to its own minor version plus one, so Kotlin 2.4 reads it, and Kotlin states that
 reading one version ahead is preferred, not guaranteed; Kotlin 2.3 and older stop with "compiled with an incompatible version of
 Kotlin".
+
+## Logging
+
+BotTools logs through slf4j 2 and brings no logging backend: the application chooses one and configures it.
+
+A named event carries its name under the key `event.name`, and its data as slf4j key-values beside a constant message.
+Logback's default output and its `JsonEncoder` print key-values. A pattern of your own prints them only where it holds
+`%kvp`, for example:
+
+```xml
+<pattern>%d{HH:mm:ss.SSS} %-5level %logger{36} -- %kvp %msg%n</pattern>
+```
+
+kotlin-logging, which BotTools logs with, prints one line to standard output at first use. The system property
+`kotlin-logging.logStartupMessage=false`, or the environment variable `KOTLIN_LOGGING_STARTUP_MESSAGE=false`, turns it off.
+
+The library logs no event of its own yet. A module or a bot logs its events with the API below. It is Experimental, behind the
+opt-in `@ExperimentalBotToolsApi`: it may change incompatibly in a feature release until it graduates.
+
+```kotlin
+@file:OptIn(ExperimentalBotToolsApi::class)
+
+import com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi
+import com.spartanlabs.bottools.id.GuildId
+import com.spartanlabs.bottools.logging.EventCatalogue
+import com.spartanlabs.bottools.logging.EventLog
+import com.spartanlabs.bottools.logging.EventName
+
+private val events = EventLog {}
+
+object PollEvents : EventCatalogue() {
+    /** INFO, once per closed poll. Fields: `guild.id`, `poll.votes`. */
+    val CLOSED: EventName = event("poll.closed")
+}
+
+fun close(guild: GuildId, votes: Int) {
+    events.info(PollEvents.CLOSED, "A poll closed") {
+        guild(guild)
+        count("poll.votes", votes)
+    }
+}
+```
 
 ## The old framework
 

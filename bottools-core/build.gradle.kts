@@ -7,6 +7,8 @@ dependencies {
     api(libs.jda)
     api(libs.kotlinx.coroutines.core)
     implementation(libs.jda.ktx)
+    implementation(libs.kotlin.logging)
+    implementation(libs.slf4j.api)
     testImplementation(libs.kotlinx.coroutines.test)
 }
 

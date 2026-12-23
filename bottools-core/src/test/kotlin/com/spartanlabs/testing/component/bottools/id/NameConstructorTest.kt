@@ -20,7 +20,7 @@ import kotlin.test.assertTrue
 //endregion
 
 /**
- * Component tests - the constructor of the six names, each through [NameKind.ALL]: it keeps a text in the grammar,
+ * Component tests - the constructor of the seven names, each through [NameKind.ALL]: it keeps a text in the grammar,
  * and for any other text, empty, padded or upper case included, it throws [IllegalArgumentException] with the grammar's
  * constant message, never the text; each name is a final, comparable value class with a companion.
  */

@@ -23,7 +23,7 @@ import kotlin.test.assertTrue
 //endregion
 
 /**
- * Non-functional tests - the robustness, security and cost of the six names' way in for data, each through
+ * Non-functional tests - the robustness, security and cost of the seven names' way in for data, each through
  * [NameKind.ALL]: an input far past the bound fails cleanly, no failure carries any part of its input, `parse` gives
  * the same results from many threads at once, and an oversized input costs no more than one just past the bound,
  * because the length is checked before the text is scanned.

@@ -64,7 +64,7 @@ dependencies {
     testImplementation(kotlin("test-junit5"))
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     // logback is the tests' backend only; it must never reach a module's runtime classpath.
-    testRuntimeOnly("ch.qos.logback:logback-classic:${BotToolsBuild.LOGBACK_VERSION}")
+    testImplementation("ch.qos.logback:logback-classic:${BotToolsBuild.LOGBACK_VERSION}")
 }
 
 // `test` runs every test set; the seven tasks registered below each run one.
