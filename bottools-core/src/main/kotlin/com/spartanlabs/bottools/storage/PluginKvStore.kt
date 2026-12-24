@@ -11,6 +11,9 @@ import com.spartanlabs.bottools.id.PluginId
  * Keeps the entries of plugins: one text for each [KvKey], which names the plugin, who the entry belongs to and the
  * plugin's own text.
  *
+ * It is one of the four stores of this package, beside [AccountLinkStore], [GuildSettingStore] and [JobStateStore]. A
+ * caller holds a store by its interface and an implementation keeps the data; [InMemoryStorage] implements all four.
+ *
  * **What a caller relies on.**
  * - Each call is one complete unit of work, applied whole or not at all, and calls may be made at the same time from
  *   any thread.
@@ -30,6 +33,24 @@ import com.spartanlabs.bottools.id.PluginId
  * - A page shorter than the limit is the last. A full page may be the last too, and an empty one then follows it.
  * - Within one scan an entry is returned at most once, and one that stays for the whole scan exactly once. An entry
  *   written during a scan is met when it comes after the position. Each page is one step; a scan is no snapshot.
+ *
+ * A scan of two pages, with an entry written between them:
+ *
+ * ```mermaid
+ * sequenceDiagram
+ *     participant S as Scanning caller
+ *     participant K as PluginKvStore
+ *     participant W as Another caller
+ *     Note over K: holds the keys a, b and d
+ *     S->>K: entriesOfPlugin(plugin, limit = 2)
+ *     K-->>S: a, b
+ *     Note over S: a full page, so go on after b
+ *     W->>K: put(c, value)
+ *     K-->>W: success
+ *     S->>K: entriesOfPlugin(plugin, after = b, limit = 3)
+ *     K-->>S: c, d
+ *     Note over S: shorter than the limit, so the last page
+ * ```
  *
  * **What an implementer keeps to.**
  * - All of the above, and the order of the scans: ids by their signed [Long], an id the owner lacks counting as 0,
@@ -94,6 +115,7 @@ public interface PluginKvStore {
      * @return `Result.success` of the value now stored, or `Result.failure` of a [StorageException].
      * @throws IllegalArgumentException if what [transform] returns holds U+0000 or an unpaired surrogate; nothing is
      *   written, and the message never holds the text.
+     * @throws Throwable whatever [transform] throws, not wrapped; nothing is written.
      */
     public suspend fun update(key: KvKey, transform: (String?) -> String): Result<String>
 

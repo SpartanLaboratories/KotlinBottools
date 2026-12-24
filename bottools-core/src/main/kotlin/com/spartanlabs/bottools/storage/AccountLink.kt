@@ -17,6 +17,9 @@ import java.util.Objects
  *
  * It is a record of what was linked and no proof that the user owns the account: two users can link one account.
  *
+ * The account identifies a person in the game's service, so a stored link is data about that person. Neither this type
+ * nor a store's contract encrypts it, and [InMemoryStorage] holds it as it was given.
+ *
  * @property user the user who linked the account.
  * @property game the game the account is for.
  * @property kind the kind of account, such as the provider it is with.

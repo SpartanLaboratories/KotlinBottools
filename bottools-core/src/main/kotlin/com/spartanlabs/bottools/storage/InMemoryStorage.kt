@@ -23,6 +23,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 //endregion
 
+// One function per operation of the ports.
 /**
  * The four keyed stores in memory: for tests, and for a bot that needs no durability. Nothing in it survives the
  * process.
@@ -35,8 +36,9 @@ import kotlinx.coroutines.ensureActive
  *
  * Using it needs no opt-in.
  */
-// One function per operation of the ports.
 @Suppress("TooManyFunctions")
+// Implementing the gated interfaces needs the opt-in. It covers this class alone, and the gate is on implementing them,
+// never on using them, so a caller of this class needs none.
 @OptIn(ExperimentalForInheritanceBotToolsApi::class)
 public class InMemoryStorage : AccountLinkStore, GuildSettingStore, JobStateStore, PluginKvStore {
 
@@ -176,6 +178,7 @@ public class InMemoryStorage : AccountLinkStore, GuildSettingStore, JobStateStor
         requirePageLimit(limit)
         require(after == null || after.plugin == plugin) { "The position is from the scan of another plugin" }
 
+        // Without a position, start below every entry: no id is less than Long.MIN_VALUE, and no key's text is empty.
         val start = after?.let { KvPosition(it) } ?: KvPosition(Long.MIN_VALUE, Long.MIN_VALUE, "")
         return atomically { Result.success(page(plugin, start, limit) { true }) }
     }
@@ -188,6 +191,7 @@ public class InMemoryStorage : AccountLinkStore, GuildSettingStore, JobStateStor
     ): Result<List<KvEntry>> {
         requirePageLimit(limit)
 
+        // Without a position, start below every entry of the guild: no user id is less, and no key's text is empty.
         val start = after?.let { KvPosition(it) } ?: KvPosition(guild.value, Long.MIN_VALUE, "")
         require(after == null || after.plugin == plugin && start.guild == guild.value) {
             "The position is from the scan of another plugin or guild"
@@ -243,6 +247,8 @@ private class KvPosition(val guild: Long, private val user: Long, text: String) 
     override fun compareTo(other: KvPosition): Int = ORDER.compare(this, other)
 
     private companion object {
+        // The texts are compared byte by byte, each byte as unsigned, which is the order of their UTF-8 bytes. A signed
+        // comparison would put every character outside ASCII before the ASCII ones.
         val ORDER: Comparator<KvPosition> = compareBy<KvPosition> { it.guild }
             .thenBy { it.user }
             .thenComparing({ it.text }, Arrays::compareUnsigned)

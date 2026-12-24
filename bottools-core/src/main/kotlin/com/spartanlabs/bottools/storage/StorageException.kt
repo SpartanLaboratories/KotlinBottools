@@ -11,6 +11,7 @@ import com.spartanlabs.bottools.failure.BotToolsException
 import kotlin.time.Duration
 //endregion
 
+// Abstract with no abstract member by design: a bare instance has no meaning, only a kind does.
 /**
  * The base of every failure a store returns in a [Result].
  *
@@ -27,7 +28,6 @@ import kotlin.time.Duration
  * @param message the failure's message, constant text and non-sensitive fields only.
  * @param cause the lower-level exception this failure wraps, or `null` when it wraps none.
  */
-// Abstract with no abstract member by design: a bare instance has no meaning, only a kind does.
 @Suppress("AbstractClassCanBeConcreteClass")
 public abstract class StorageException internal constructor(
     message: String,
@@ -68,6 +68,10 @@ public abstract class StorageException internal constructor(
      * The store was held by other work for longer than the call waits.
      *
      * It is the one kind that can pass on its own, so the same call can succeed later.
+     *
+     * How long a call may wait is the store's own bound, set by the store or by whoever configures it, and no store
+     * interface states one. A store without a bound waits for as long as it takes and never returns this kind;
+     * [InMemoryStorage] is one.
      *
      * @property waited how long the call waited before it gave up.
      * @param cause the lower-level exception this failure wraps, or `null` when it wraps none.

@@ -8,6 +8,9 @@ import java.util.Objects
 /**
  * One entry of a plugin, as a [PluginKvStore] keeps it: a key with its value.
  *
+ * What the value holds is the plugin's choice, and it can be a secret. Neither this type nor a store's contract
+ * encrypts it, and [InMemoryStorage] holds it as it was given.
+ *
  * @property key the entry's key.
  * @property value the stored text: of any length, the empty text included, with no U+0000 and no unpaired surrogate.
  * @throws IllegalArgumentException if [value] breaks that rule; the message never holds it.
