@@ -3,6 +3,7 @@ package com.spartanlabs.testing.component.bottools.annotation
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.bottools.annotation.SupportedExtension
+import com.spartanlabs.testing.support.bottools.annotation.classFileText
 //endregion
 
 //region 3. Utility / Catch-all
@@ -71,13 +72,6 @@ class SupportedExtensionTest {
         val expected = setOf(ElementType.TYPE, ElementType.METHOD, ElementType.CONSTRUCTOR)
 
         assertTrue(target.value.toSet().containsAll(expected), target.value.toList().toString())
-    }
-
-    private companion object {
-        // The class file's bytes as text, so its constant pool can be searched for names that reflection does not show.
-        fun classFileText(type: Class<*>): String =
-            assertNotNull(type.getResourceAsStream("${type.simpleName}.class"))
-                .use { String(it.readBytes(), Charsets.ISO_8859_1) }
     }
 }
 

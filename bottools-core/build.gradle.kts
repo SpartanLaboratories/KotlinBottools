@@ -1,5 +1,6 @@
 plugins {
     id("bottools.published-library")
+    `java-test-fixtures`
 }
 
 dependencies {
@@ -10,6 +11,11 @@ dependencies {
     implementation(libs.kotlin.logging)
     implementation(libs.slf4j.api)
     testImplementation(libs.kotlinx.coroutines.test)
+    // The suite of the stores' contract is in the test fixtures, which are never published.
+    testFixturesApi(platform("org.junit:junit-bom:${BotToolsBuild.JUNIT_BOM_VERSION}"))
+    testFixturesApi("org.junit.jupiter:junit-jupiter-api")
+    testFixturesApi(kotlin("test"))
+    testFixturesApi(libs.kotlinx.coroutines.test)
 }
 
 mavenPublishing {

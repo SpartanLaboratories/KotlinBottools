@@ -225,6 +225,244 @@ public final class com/spartanlabs/bottools/result/ResultsKt {
 	public static final fun suspendCatching (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
+public final class com/spartanlabs/bottools/storage/AccountLink {
+	public synthetic fun <init> (JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccount ()Ljava/lang/String;
+	public final fun getGame-FusskiE ()Ljava/lang/String;
+	public final fun getKind-12zTFsI ()Ljava/lang/String;
+	public final fun getUser-3dRE99s ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/spartanlabs/bottools/storage/AccountLinkStore {
+	public abstract fun link-gIAlu-s (Lcom/spartanlabs/bottools/storage/AccountLink;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun linksFor-d7WEIec (Ljava/util/Set;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun linksOf-Gp8rmOU (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun read-Ut1iOnw (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun unlink-Ut1iOnw (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/storage/DataSetName : java/lang/Comparable {
+	public static final field Companion Lcom/spartanlabs/bottools/storage/DataSetName$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/spartanlabs/bottools/storage/DataSetName;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-v1iUqZA (Ljava/lang/String;)I
+	public static fun compareTo-v1iUqZA (Ljava/lang/String;Ljava/lang/String;)I
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/storage/DataSetName$Companion {
+	public final fun getAccountLinks-YZ_rZEg ()Ljava/lang/String;
+	public final fun getGuildSettings-YZ_rZEg ()Ljava/lang/String;
+	public final fun getJobStates-YZ_rZEg ()Ljava/lang/String;
+	public final fun ofPlugin-TK5KtV4 (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parse-IoAF18A (Ljava/lang/String;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/storage/GuildSetting {
+	public synthetic fun <init> (JLjava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGuild-KM3gkBc ()J
+	public final fun getKey-K3aUTBQ ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/spartanlabs/bottools/storage/GuildSettingStore {
+	public abstract fun clear-WXP83FQ (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun read-WXP83FQ (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun set-SNFGRtQ (JLjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun settingsOf-V-0Ifa4 (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/storage/InMemoryStorage : com/spartanlabs/bottools/storage/AccountLinkStore, com/spartanlabs/bottools/storage/GuildSettingStore, com/spartanlabs/bottools/storage/JobStateStore, com/spartanlabs/bottools/storage/PluginKvStore {
+	public fun <init> ()V
+	public fun clear-WXP83FQ (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clear-t-sjhIk (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun entriesOfGuild-90nPUrA (Ljava/lang/String;JLcom/spartanlabs/bottools/storage/KvKey;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun entriesOfPlugin-c1gU29s (Ljava/lang/String;Lcom/spartanlabs/bottools/storage/KvKey;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun link-gIAlu-s (Lcom/spartanlabs/bottools/storage/AccountLink;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun linksFor-d7WEIec (Ljava/util/Set;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun linksOf-Gp8rmOU (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun put-0E7RQCE (Lcom/spartanlabs/bottools/storage/KvKey;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun read-Ut1iOnw (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun read-WXP83FQ (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun read-gIAlu-s (Lcom/spartanlabs/bottools/storage/KvKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun read-t-sjhIk (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun recordFailure-puKYAWI (Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun recordStart-puKYAWI (Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun recordSuccess-ml-sw4c (Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun remove-gIAlu-s (Lcom/spartanlabs/bottools/storage/KvKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun set-SNFGRtQ (JLjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun settingsOf-V-0Ifa4 (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun unlink-Ut1iOnw (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun update-0E7RQCE (Lcom/spartanlabs/bottools/storage/KvKey;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/storage/JobState {
+	public synthetic fun <init> (Ljava/lang/String;Lcom/spartanlabs/bottools/storage/RecordedTime;Lcom/spartanlabs/bottools/storage/RecordedTime;Lcom/spartanlabs/bottools/storage/RecordedTime;ILjava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConsecutiveFailures ()I
+	public final fun getCursor ()Ljava/lang/String;
+	public final fun getJob-OF5OLgo ()Ljava/lang/String;
+	public final fun getLastStartedAt ()Lcom/spartanlabs/bottools/storage/RecordedTime;
+	public final fun getLastSucceededAt ()Lcom/spartanlabs/bottools/storage/RecordedTime;
+	public final fun getNextDueAt ()Lcom/spartanlabs/bottools/storage/RecordedTime;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/spartanlabs/bottools/storage/JobStateStore {
+	public abstract fun clear-t-sjhIk (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun read-t-sjhIk (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun recordFailure-puKYAWI (Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun recordStart-puKYAWI (Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun recordSuccess-ml-sw4c (Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/storage/KvEntry {
+	public fun <init> (Lcom/spartanlabs/bottools/storage/KvKey;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Lcom/spartanlabs/bottools/storage/KvKey;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/storage/KvKey {
+	public synthetic fun <init> (Ljava/lang/String;Lcom/spartanlabs/bottools/storage/KvOwner;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOwner ()Lcom/spartanlabs/bottools/storage/KvOwner;
+	public final fun getPlugin-LuoP7Ww ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/spartanlabs/bottools/storage/KvOwner {
+}
+
+public final class com/spartanlabs/bottools/storage/KvOwner$Global : com/spartanlabs/bottools/storage/KvOwner {
+	public static final field INSTANCE Lcom/spartanlabs/bottools/storage/KvOwner$Global;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/storage/KvOwner$Guild : com/spartanlabs/bottools/storage/KvOwner {
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGuild-KM3gkBc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/storage/KvOwner$Member : com/spartanlabs/bottools/storage/KvOwner {
+	public synthetic fun <init> (JJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGuild-KM3gkBc ()J
+	public final fun getUser-3dRE99s ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/storage/KvOwner$User : com/spartanlabs/bottools/storage/KvOwner {
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUser-3dRE99s ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/storage/PagingKt {
+	public static final field MAX_PAGE_LIMIT I
+}
+
+public abstract interface class com/spartanlabs/bottools/storage/PluginKvStore {
+	public abstract fun entriesOfGuild-90nPUrA (Ljava/lang/String;JLcom/spartanlabs/bottools/storage/KvKey;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun entriesOfGuild-90nPUrA$default (Lcom/spartanlabs/bottools/storage/PluginKvStore;Ljava/lang/String;JLcom/spartanlabs/bottools/storage/KvKey;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun entriesOfPlugin-c1gU29s (Ljava/lang/String;Lcom/spartanlabs/bottools/storage/KvKey;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun entriesOfPlugin-c1gU29s$default (Lcom/spartanlabs/bottools/storage/PluginKvStore;Ljava/lang/String;Lcom/spartanlabs/bottools/storage/KvKey;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun put-0E7RQCE (Lcom/spartanlabs/bottools/storage/KvKey;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun read-gIAlu-s (Lcom/spartanlabs/bottools/storage/KvKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun remove-gIAlu-s (Lcom/spartanlabs/bottools/storage/KvKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun update-0E7RQCE (Lcom/spartanlabs/bottools/storage/KvKey;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/storage/PluginKvStore$DefaultImpls {
+	public static synthetic fun entriesOfGuild-90nPUrA$default (Lcom/spartanlabs/bottools/storage/PluginKvStore;Ljava/lang/String;JLcom/spartanlabs/bottools/storage/KvKey;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun entriesOfPlugin-c1gU29s$default (Lcom/spartanlabs/bottools/storage/PluginKvStore;Ljava/lang/String;Lcom/spartanlabs/bottools/storage/KvKey;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class com/spartanlabs/bottools/storage/RecordedTime {
+}
+
+public final class com/spartanlabs/bottools/storage/RecordedTime$At : com/spartanlabs/bottools/storage/RecordedTime {
+	public fun <init> (Lkotlin/time/Instant;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTime ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/storage/RecordedTime$NotYet : com/spartanlabs/bottools/storage/RecordedTime {
+	public static final field INSTANCE Lcom/spartanlabs/bottools/storage/RecordedTime$NotYet;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class com/spartanlabs/bottools/storage/StorageException : com/spartanlabs/bottools/failure/BotToolsException {
+}
+
+public class com/spartanlabs/bottools/storage/StorageException$Busy : com/spartanlabs/bottools/storage/StorageException {
+	public synthetic fun <init> (JLjava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JLjava/lang/Throwable;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getWaited-UwyO8pc ()J
+}
+
+public class com/spartanlabs/bottools/storage/StorageException$Conflict : com/spartanlabs/bottools/storage/StorageException {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDataSet-YZ_rZEg ()Ljava/lang/String;
+	public final fun getReason ()Ljava/lang/String;
+}
+
+public class com/spartanlabs/bottools/storage/StorageException$Corrupt : com/spartanlabs/bottools/storage/StorageException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDetail ()Ljava/lang/String;
+}
+
+public class com/spartanlabs/bottools/storage/StorageException$NotFound : com/spartanlabs/bottools/storage/StorageException {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDataSet-YZ_rZEg ()Ljava/lang/String;
+}
+
+public class com/spartanlabs/bottools/storage/StorageException$SchemaTooNew : com/spartanlabs/bottools/storage/StorageException {
+	public fun <init> (IILjava/lang/Throwable;)V
+	public synthetic fun <init> (IILjava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getFound ()I
+	public final fun getSupported ()I
+}
+
+public class com/spartanlabs/bottools/storage/StorageException$Unexpected : com/spartanlabs/bottools/storage/StorageException {
+	public fun <init> (Ljava/lang/Throwable;)V
+}
+
 public abstract interface class com/spartanlabs/bottools/text/TextCodec : com/spartanlabs/bottools/text/TextParser {
 	public abstract fun decode-IoAF18A (Ljava/lang/String;)Ljava/lang/Object;
 	public abstract fun encode (Ljava/lang/Object;)Ljava/lang/String;

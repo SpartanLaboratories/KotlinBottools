@@ -4,6 +4,7 @@ package com.spartanlabs.testing.component.bottools.text
 // 1.1 Spartan Laboratories
 import com.spartanlabs.bottools.failure.ValueFormatException
 import com.spartanlabs.bottools.text.TextParser
+import com.spartanlabs.testing.support.bottools.annotation.classFileText
 //endregion
 
 //region 3. Utility / Catch-all
@@ -15,7 +16,6 @@ import java.lang.reflect.Modifier
 // 4.3 Testing
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 //endregion
@@ -64,13 +64,5 @@ class TextParserTest {
             "Lcom/spartanlabs/bottools/annotation/SupportedExtension;" in classFileText(TextParser::class.java),
             "no SupportedExtension in the class file",
         )
-    }
-
-    private companion object {
-        // The class file's bytes as text, so its constant pool can be searched for names that reflection does not show.
-        // ISO-8859-1 maps each byte to one char, so a search of the text is an exact search of the bytes.
-        fun classFileText(type: Class<*>): String =
-            assertNotNull(type.getResourceAsStream("${type.simpleName}.class"))
-                .use { String(it.readBytes(), Charsets.ISO_8859_1) }
     }
 }

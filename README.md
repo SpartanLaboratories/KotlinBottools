@@ -22,7 +22,9 @@ This describes the planned shape; each module's code arrives phase by phase ([ro
 `recoverFailure` and `suspendCatching`; the five snowflake ids `GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId`; the
 six validated names `SubscriptionKind`, `GameId`, `AccountKind`, `PluginId`, `JobId` and `SettingKey`; the text parsing
 vocabulary: `TextParser`, `TextCodec` and the supplied codecs of `TextCodecs` (booleans, bounded text, whole numbers, the five ids,
-durations, enums and lists); and the named logging events: `EventName`, `EventCatalogue`, `EventLog` and `EventFields`.
+durations, enums and lists); the named logging events: `EventName`, `EventCatalogue`, `EventLog` and `EventFields`; and the keyed
+stores: `AccountLinkStore`, `GuildSettingStore`, `JobStateStore` and `PluginKvStore`, the failures they return (`StorageException`),
+the names of their data (`DataSetName`) and `InMemoryStorage`, which implements the four in memory.
 
 ## What a consumer needs
 

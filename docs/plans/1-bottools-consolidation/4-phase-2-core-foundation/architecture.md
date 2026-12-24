@@ -665,6 +665,25 @@ typed settings read; the others are the SQLite storage's to raise and test.
 | The importer | `subscribe` keeps a live row, so a rerun cannot reset a cursor; `link` and `set` are upserts |
 | A job iteration | `recordStart`, then `recordSuccess` or `recordFailure`, whose returned count decides the level of `job.degraded` |
 
+> **Dated note, 2026-12-23 — removals, stored texts, the due time after a failure, and job states**
+> ([`69-storage-keyed-stores/plan.md`](69-storage-keyed-stores/plan.md#1-requirements),
+> [§5.2](69-storage-keyed-stores/plan.md#52-rules-that-hold-for-every-store),
+> [§5.4](69-storage-keyed-stores/plan.md#54-names-keys-and-values),
+> [§5.5](69-storage-keyed-stores/plan.md#55-job-states),
+> [§5.6](69-storage-keyed-stores/plan.md#56-order-and-pages)).
+>
+> - **A removal returns `Result<Boolean>`.** It succeeds either way, `true` when something was removed and `false` when
+>   nothing was there. The removals are unlink, the clear of a setting and of a job, the key-value remove and
+>   `unsubscribe`.
+> - **Stored texts.** A key-value key's text and an account are 1 to 256 characters long, counted as Unicode code points.
+>   Setting values, key-value values and job cursors have no length limit and may be empty. Any of these texts is refused
+>   with `IllegalArgumentException` when it holds a broken surrogate pair or U+0000.
+> - **`JobStateStore`'s `recordFailure(job, nextDueAt)`** stores the next due time together with the failure, so a bot that
+>   restarts waits out the delay after a failure.
+> - **Job states are the dataset `core.job_states`,** the name a job's `NotFound` carries. The datasets of an erasure report
+>   stay as listed above.
+> - **A paging position from the scan of another plugin or guild** is refused with `IllegalArgumentException`.
+
 ### 7.7 `InMemoryStorage`
 
 **Owns.** One public final class that implements all six ports, for tests and for a bot that needs no durability.

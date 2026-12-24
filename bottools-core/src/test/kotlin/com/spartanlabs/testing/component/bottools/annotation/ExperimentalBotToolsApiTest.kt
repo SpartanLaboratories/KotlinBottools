@@ -3,6 +3,7 @@ package com.spartanlabs.testing.component.bottools.annotation
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi
+import com.spartanlabs.testing.support.bottools.annotation.classFileText
 //endregion
 
 //region 3. Utility / Catch-all
@@ -84,13 +85,6 @@ class ExperimentalBotToolsApiTest {
     @Test
     fun `its fully qualified name is the one the build names as the experimental marker`() {
         assertEquals("com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi", marker.name)
-    }
-
-    private companion object {
-        // The class file's bytes as text, so its constant pool can be searched for names that reflection does not show.
-        fun classFileText(type: Class<*>): String =
-            assertNotNull(type.getResourceAsStream("${type.simpleName}.class"))
-                .use { String(it.readBytes(), Charsets.ISO_8859_1) }
     }
 }
 
