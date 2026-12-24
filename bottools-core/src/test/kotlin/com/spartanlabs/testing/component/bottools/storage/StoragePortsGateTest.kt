@@ -7,6 +7,8 @@ import com.spartanlabs.bottools.storage.GuildSettingStore
 import com.spartanlabs.bottools.storage.InMemoryStorage
 import com.spartanlabs.bottools.storage.JobStateStore
 import com.spartanlabs.bottools.storage.PluginKvStore
+import com.spartanlabs.bottools.storage.SubscriptionStore
+import com.spartanlabs.bottools.storage.UserDataEraser
 import com.spartanlabs.testing.support.bottools.annotation.classFileText
 //endregion
 
@@ -18,7 +20,7 @@ import kotlin.test.assertTrue
 //endregion
 
 /**
- * Component tests - the gate on implementing a store: the class file of each of the four interfaces carries
+ * Component tests - the gate on implementing a port: the class file of each port's interface carries
  * `@SubclassOptInRequired` with the inheritance marker, and [InMemoryStorage] carries no gate. Neither the compiler nor
  * the API dump notices when the annotation goes, so it is read from the class files.
  */
@@ -31,6 +33,8 @@ class StoragePortsGateTest {
             GuildSettingStore::class.java,
             JobStateStore::class.java,
             PluginKvStore::class.java,
+            SubscriptionStore::class.java,
+            UserDataEraser::class.java,
         ).forEach { port ->
             val text = classFileText(port)
 

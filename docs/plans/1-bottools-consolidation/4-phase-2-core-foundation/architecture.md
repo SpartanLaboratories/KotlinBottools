@@ -684,6 +684,26 @@ typed settings read; the others are the SQLite storage's to raise and test.
 >   stay as listed above.
 > - **A paging position from the scan of another plugin or guild** is refused with `IllegalArgumentException`.
 
+> **Dated note, 2026-12-24 — subscriptions: rows met again in a scan, the changes to a row, and its texts**
+> ([`71-storage-subscriptions-and-erasure/plan.md`](71-storage-subscriptions-and-erasure/plan.md#53-the-values) §5.3,
+> [§5.4](71-storage-subscriptions-and-erasure/plan.md#54-transitions),
+> [§5.5](71-storage-subscriptions-and-erasure/plan.md#55-order-and-pages)).
+>
+> - **"At most once within a scan" does not hold for a row recorded during a due scan** with a next poll time that is
+>   already due. The next poll time is part of the order of a due scan, so such a row is met again when its new place is
+>   after the position. A row whose next poll time does not change, and that is neither paused nor removed, is returned
+>   exactly once.
+> - **`subscribe(key, subject, nextPollAt, cursor)`** takes the cursor a new row starts from, the empty text unless one is
+>   given. A row that is there keeps its own, so an import carries over a cursor and a rerun cannot reset one.
+> - **`resume(key, nextPollAt)`** takes the time of the next poll, as the two recordings do.
+> - **The last error** is cleared by a recorded success and by a resume. A pause keeps its reason there.
+> - **A change to a row that is not there** (`recordSuccess`, `recordFailure`, `pause` or `resume`) is `NotFound` of
+>   `core.subscriptions` and makes none.
+> - **Stored texts.** A target is 1 to 2048 characters long, counted as Unicode code points. A cursor, an error and the
+>   reason of a pause have no length limit and may be empty. Any of these texts is refused with
+>   `IllegalArgumentException` when it holds a broken surrogate pair or U+0000.
+> - **A paging position from the due scan of another kind** is refused with `IllegalArgumentException`.
+
 ### 7.7 `InMemoryStorage`
 
 **Owns.** One public final class that implements all six ports, for tests and for a bot that needs no durability.

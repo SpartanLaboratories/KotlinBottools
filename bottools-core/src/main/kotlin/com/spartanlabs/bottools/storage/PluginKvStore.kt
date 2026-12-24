@@ -11,8 +11,9 @@ import com.spartanlabs.bottools.id.PluginId
  * Keeps the entries of plugins: one text for each [KvKey], which names the plugin, who the entry belongs to and the
  * plugin's own text.
  *
- * It is one of the four stores of this package, beside [AccountLinkStore], [GuildSettingStore] and [JobStateStore]. A
- * caller holds a store by its interface and an implementation keeps the data; [InMemoryStorage] implements all four.
+ * It is one of the stores of this package, beside [AccountLinkStore], [GuildSettingStore], [JobStateStore] and
+ * [SubscriptionStore]. A caller holds a store by its interface and an implementation keeps the data; [InMemoryStorage]
+ * implements them all.
  *
  * **What a caller relies on.**
  * - Each call is one complete unit of work, applied whole or not at all, and calls may be made at the same time from

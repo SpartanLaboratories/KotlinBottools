@@ -11,7 +11,6 @@ import com.spartanlabs.bottools.failure.BotToolsException
 import kotlin.time.Duration
 //endregion
 
-// Abstract with no abstract member by design: a bare instance has no meaning, only a kind does.
 /**
  * The base of every failure a store returns in a [Result].
  *
@@ -19,8 +18,8 @@ import kotlin.time.Duration
  * them with an `else`, because a later release can add a kind. Only this library adds a kind directly under this type;
  * a store that has more to say refines one of the six by extending it, and its failure is then met as that kind.
  *
- * No message and no property holds a stored text: neither a key's text, nor a value, an account or a cursor. The
- * [cause] is the exception of the layer below, and its own message is that layer's.
+ * No message and no property holds a stored text: neither a key's text, nor a value, an account, a cursor, a target or
+ * an error. The [cause] is the exception of the layer below, and its own message is that layer's.
  *
  * An instance is stackless, as every [BotToolsException] is, so a log of a failure with no cause shows only its type
  * and message.
@@ -28,6 +27,7 @@ import kotlin.time.Duration
  * @param message the failure's message, constant text and non-sensitive fields only.
  * @param cause the lower-level exception this failure wraps, or `null` when it wraps none.
  */
+// Abstract with no abstract member by design: a bare instance has no meaning, only a kind does.
 @Suppress("AbstractClassCanBeConcreteClass")
 public abstract class StorageException internal constructor(
     message: String,
@@ -35,11 +35,12 @@ public abstract class StorageException internal constructor(
 ) : BotToolsException(message, cause) {
 
     /**
-     * Nothing is stored under the key a read asked for.
+     * Nothing is stored under the key a call asked for.
      *
-     * Only a read of one thing returns it. A list never does: a list with nothing in it is an empty list and a success.
+     * It is returned by a read of one thing, and by a change that needs a row to be there, as recording a poll of a
+     * [SubscriptionStore] does. A list never returns it: a list with nothing in it is an empty list and a success.
      *
-     * @property dataSet the set of data that was read; the key itself is not named.
+     * @property dataSet the set of data that was asked; the key itself is not named.
      * @param cause the lower-level exception this failure wraps, or `null` when it wraps none.
      */
     public open class NotFound(public val dataSet: DataSetName, cause: Throwable? = null) :
@@ -49,7 +50,7 @@ public abstract class StorageException internal constructor(
      * The call would break a constraint that the store enforces, so it was not applied.
      *
      * The stores of this library have no rule beyond their key, and a write to a key that is taken replaces what is
-     * there. The kind is for a store that enforces more.
+     * there, or keeps it for a subscription. The kind is for a store that enforces more.
      *
      * @property dataSet the set of data the call was about.
      * @property reason which constraint, in words that hold no stored text.

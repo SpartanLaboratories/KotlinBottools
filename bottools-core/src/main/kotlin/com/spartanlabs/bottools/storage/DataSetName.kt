@@ -12,8 +12,8 @@ import com.spartanlabs.bottools.id.PluginId
  * shares.
  *
  * It is never a table's name, so a name that a person sees stays the same when a table is renamed. The names of this
- * library's own data are [AccountLinks], [GuildSettings] and [JobStates], and [ofPlugin] gives the name of a plugin's
- * entries.
+ * library's own data are [AccountLinks], [GuildSettings], [JobStates] and [Subscriptions], and [ofPlugin] gives the
+ * name of a plugin's entries.
  *
  * The grammar: one or more segments joined by `.`, each a lowercase letter followed by lowercase letters and digits,
  * with single underscores allowed inside a segment, and the whole text at most 67 characters, dots included: the 64 of
@@ -67,6 +67,9 @@ public value class DataSetName(public val value: String) : Comparable<DataSetNam
 
         /** `core.job_states`: where each background job stands, kept by a [JobStateStore]. */
         public val JobStates: DataSetName = DataSetName("core.job_states")
+
+        /** `core.subscriptions`: what the channels of guilds follow, kept by a [SubscriptionStore]. */
+        public val Subscriptions: DataSetName = DataSetName("core.subscriptions")
 
         /**
          * The name of the entries that a [PluginKvStore] keeps for [plugin]: `kv.` followed by the plugin's id.

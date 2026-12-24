@@ -78,10 +78,22 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   `NotFound`, `Conflict`, `Busy`, `SchemaTooNew`, `Corrupt` and `Unexpected`, whose message never holds a stored text; a
   removal says whether there was something to remove. A key's text and an account have 1 to 256 characters, and a text
   that holds U+0000 or an unpaired surrogate is refused. `DataSetName` names a set of stored data, such as
-  `core.guild_settings`. `InMemoryStorage` implements the four stores for tests and for a bot that needs no durability.
+  `core.guild_settings`. `InMemoryStorage` implements the stores for tests and for a bot that needs no durability.
   Calling a store is Stable Core. Implementing one is Experimental, behind `ExperimentalForInheritanceBotToolsApi`,
   until the SQLite storage and an application have built against the stores. A contract suite in the module's test
   fixtures, which are not published, holds every implementation to the same behaviour.
+- Subscriptions and user-data erasure in `bottools-core`, in `com.spartanlabs.bottools.storage`: `SubscriptionStore`
+  keeps what the channels of guilds follow, one row for each guild, channel, kind and target, with the person it is
+  about, the poller's cursor and the row's health. Subscribing again changes nothing; a poll is recorded as a success or
+  a failure, and a failure pauses the row once the count of failures reaches the threshold it is given; the due
+  subscriptions of a kind are read in pages, the most overdue first, without the paused ones. A change to a row that is
+  not there is `NotFound` and makes none. A target has 1 to 2048 characters, counted as code points, and no `toString`
+  prints a target, a cursor or an error. `UserDataEraser` removes everything the stores hold of a person or a guild in
+  one step and returns an `ErasureReport`: how much went, for each dataset. A plugin's own report is added to it by
+  `plus`. `DataSetName` gains `core.subscriptions`. `InMemoryStorage` implements both interfaces. The extension
+  functions `dueSubscriptionPages`, `guildSubscriptionPages`, `pluginEntryPages` and `guildEntryPages` read the paged
+  lists as a `Flow` and are Experimental. Calling the two interfaces is Stable Core; implementing one is Experimental,
+  behind `ExperimentalForInheritanceBotToolsApi`. The contract suite covers both.
 
 ### Changed
 

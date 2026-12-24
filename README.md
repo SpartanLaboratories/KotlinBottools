@@ -23,8 +23,10 @@ This describes the planned shape; each module's code arrives phase by phase ([ro
 six validated names `SubscriptionKind`, `GameId`, `AccountKind`, `PluginId`, `JobId` and `SettingKey`; the text parsing
 vocabulary: `TextParser`, `TextCodec` and the supplied codecs of `TextCodecs` (booleans, bounded text, whole numbers, the five ids,
 durations, enums and lists); the named logging events: `EventName`, `EventCatalogue`, `EventLog` and `EventFields`; and the keyed
-stores: `AccountLinkStore`, `GuildSettingStore`, `JobStateStore` and `PluginKvStore`, the failures they return (`StorageException`),
-the names of their data (`DataSetName`) and `InMemoryStorage`, which implements the four in memory.
+stores: `AccountLinkStore`, `GuildSettingStore`, `JobStateStore`, `PluginKvStore` and `SubscriptionStore`, the failures they return
+(`StorageException`), the names of their data (`DataSetName`), `UserDataEraser`, which removes everything the stores hold of a person
+or a guild and reports what went (`ErasureReport`), and `InMemoryStorage`, which implements them all in memory. Extension functions
+read the paged lists as a `Flow` and are Experimental.
 
 ## What a consumer needs
 

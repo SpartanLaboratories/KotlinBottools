@@ -2,16 +2,21 @@ package com.spartanlabs.testing.gating.bottools.storage
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi
 import com.spartanlabs.bottools.failure.ValueFormatException
 import com.spartanlabs.bottools.id.AccountKind
+import com.spartanlabs.bottools.id.ChannelId
 import com.spartanlabs.bottools.id.GameId
 import com.spartanlabs.bottools.id.GuildId
 import com.spartanlabs.bottools.id.JobId
 import com.spartanlabs.bottools.id.PluginId
 import com.spartanlabs.bottools.id.SettingKey
+import com.spartanlabs.bottools.id.SubscriptionKind
 import com.spartanlabs.bottools.id.UserId
 import com.spartanlabs.bottools.storage.AccountLink
 import com.spartanlabs.bottools.storage.DataSetName
+import com.spartanlabs.bottools.storage.DuePosition
+import com.spartanlabs.bottools.storage.ErasureReport
 import com.spartanlabs.bottools.storage.GuildSetting
 import com.spartanlabs.bottools.storage.InMemoryStorage
 import com.spartanlabs.bottools.storage.JobState
@@ -21,13 +26,24 @@ import com.spartanlabs.bottools.storage.KvOwner
 import com.spartanlabs.bottools.storage.MAX_PAGE_LIMIT
 import com.spartanlabs.bottools.storage.RecordedTime
 import com.spartanlabs.bottools.storage.StorageException
+import com.spartanlabs.bottools.storage.Subscription
+import com.spartanlabs.bottools.storage.SubscriptionHealth
+import com.spartanlabs.bottools.storage.SubscriptionKey
+import com.spartanlabs.bottools.storage.SubscriptionSubject
+import com.spartanlabs.bottools.storage.dueSubscriptionPages
+import com.spartanlabs.bottools.storage.guildEntryPages
+import com.spartanlabs.bottools.storage.guildSubscriptionPages
+import com.spartanlabs.bottools.storage.pluginEntryPages
 //endregion
 
 //region 3. Utility / Catch-all
 // 3.2 Kotlin
 // 3.2.1 Standard library
+import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
+// 3.2.2 Kotlinx extensions
+import kotlinx.coroutines.flow.toList
 //endregion
 
 //region 4. Programming Infrastructure and Support
@@ -39,15 +55,17 @@ import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotEquals
 import kotlin.test.assertSame
+import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 //endregion
 
 /**
- * Gating tests - the smoke cases of the stores: in each of the four of [InMemoryStorage], what is stored is read back,
- * is listed where the store has a list, and is gone once it is removed; a text and a page limit outside their rules are
- * refused; a [DataSetName] is made, read, sorted and printed; each kind of [StorageException] carries what it says; and
- * the stored values are equal by what they hold and print no stored text. The component tests hold the rest of their
- * behaviour.
+ * Gating tests - the smoke cases of the stores and the erasure of [InMemoryStorage]: what is stored is read back, is
+ * listed or scanned where the store has a list, changes as each record says, and is gone once it is removed or erased;
+ * a text, a page limit, a threshold and a position outside their rules are refused; a [DataSetName] is made, read,
+ * sorted and printed; each kind of [StorageException] carries what it says; an [ErasureReport] adds up; the page helpers
+ * emit every page; and the stored values are equal by what they hold and print no stored text. The component tests hold
+ * the rest of their behaviour.
  */
 class InMemoryStorageGatingTest {
 
@@ -165,6 +183,27 @@ class InMemoryStorageGatingTest {
             storage.entriesOfGuild(TRIVIA, GuildId(1), after = entries[1].key, limit = 3),
         )
     }
+
+    @Test
+    fun `entries and subscriptions are listed by the UTF-8 bytes of their texts`() = runTest {
+        // In UTF-16 order the last two would change places.
+        val texts = listOf("a", "b", "\u00E9", "\uFF5E", "\uD83D\uDE00")
+        val guild = GuildId(1)
+        texts.reversed().forEach { text ->
+            val key = SubscriptionKey(guild, KEY.channel, NEWS, text)
+
+            storage.put(KvKey(TRIVIA, KvOwner.Guild(guild), text), "1").getOrThrow()
+            assertTrue(storage.subscribe(key, SubscriptionSubject.Nobody, millis(1)).isSuccess)
+        }
+
+        val ofPlugin = storage.entriesOfPlugin(TRIVIA, limit = 10).getOrThrow()
+        val ofGuild = storage.entriesOfGuild(TRIVIA, guild, limit = 10).getOrThrow()
+        val listed = storage.subscriptionsOf(guild, limit = 10).getOrThrow()
+        val due = storage.subscriptionsDue(NEWS, millis(1), limit = 10).getOrThrow()
+
+        listOf(ofPlugin, ofGuild).forEach { page -> assertEquals(texts, page.map { it.key.text }) }
+        listOf(listed, due).forEach { page -> assertEquals(texts, page.map { it.key.target }) }
+    }
     //endregion
 
     //region Job states
@@ -203,6 +242,214 @@ class InMemoryStorageGatingTest {
     }
     //endregion
 
+    //region Subscriptions
+    @Test
+    fun `a subscription is stored, read, kept when subscribed again and removed`() = runTest {
+        val row = Subscription(KEY, ALICE, "cursor", SubscriptionHealth(NEVER, NEVER, millis(1), 0, "", paused = false))
+        val fresh = SubscriptionHealth(NEVER, NEVER, millis(2), 0, "", paused = false)
+
+        assertEquals(Result.success(row), storage.subscribe(KEY, ALICE, millis(1), "cursor"))
+        assertEquals(Result.success(row), storage.read(KEY))
+        assertEquals(Result.success(row), storage.subscribe(KEY, SubscriptionSubject.Nobody, millis(2), "other"))
+        assertEquals(Result.success(true), storage.unsubscribe(KEY))
+        assertEquals(Result.success(false), storage.unsubscribe(KEY))
+        assertIs<StorageException.NotFound>(storage.read(KEY).exceptionOrNull())
+        assertEquals(
+            Result.success(Subscription(KEY, SubscriptionSubject.Nobody, "", fresh)),
+            storage.subscribe(KEY, SubscriptionSubject.Nobody, millis(2)),
+        )
+    }
+
+    @Test
+    fun `a success and failures up to the pause each change the whole of a subscription as they should`() = runTest {
+        val times = List(6) { RecordedTime.At(millis(it.toLong())) }
+        val first = SubscriptionHealth(times[2], NEVER, millis(3), 1, "first", paused = false)
+        val success = SubscriptionHealth(times[3], times[3], millis(4), 0, "", paused = false)
+        val second = SubscriptionHealth(times[4], times[3], millis(5), 1, "second", paused = false)
+        val third = Subscription(
+            KEY,
+            ALICE,
+            "cursor",
+            SubscriptionHealth(times[5], times[3], millis(6), 2, "third", paused = true),
+        )
+        assertTrue(storage.subscribe(KEY, ALICE, millis(1)).isSuccess)
+
+        assertEquals(
+            Result.success(Subscription(KEY, ALICE, "", first)),
+            storage.recordFailure(KEY, millis(2), millis(3), "first", pauseAfter = 2),
+        )
+        assertEquals(Result.success(Unit), storage.recordSuccess(KEY, millis(3), millis(4), "cursor"))
+        assertEquals(Result.success(Subscription(KEY, ALICE, "cursor", success)), storage.read(KEY))
+        assertEquals(
+            Result.success(Subscription(KEY, ALICE, "cursor", second)),
+            storage.recordFailure(KEY, millis(4), millis(5), "second", pauseAfter = 2),
+        )
+        assertEquals(
+            Result.success(third),
+            storage.recordFailure(KEY, millis(5), millis(6), "third", pauseAfter = 2),
+        )
+        assertEquals(Result.success(third), storage.read(KEY))
+        assertEquals(Result.success(emptyList()), storage.subscriptionsDue(NEWS, millis(9), limit = 10))
+    }
+
+    @Test
+    fun `a pause and a resume each change the whole of a subscription as they should`() = runTest {
+        val polled = RecordedTime.At(millis(2))
+        val paused = SubscriptionHealth(polled, NEVER, millis(3), 1, "reason", paused = true)
+        val resumed = SubscriptionHealth(polled, NEVER, millis(4), 0, "", paused = false)
+        val row = Subscription(KEY, ALICE, "cursor", resumed)
+        assertTrue(storage.subscribe(KEY, ALICE, millis(1), "cursor").isSuccess)
+        assertTrue(storage.recordFailure(KEY, millis(2), millis(3), "error", pauseAfter = 5).isSuccess)
+
+        assertEquals(Result.success(Unit), storage.pause(KEY, "reason"))
+        assertEquals(Result.success(Subscription(KEY, ALICE, "cursor", paused)), storage.read(KEY))
+        assertEquals(Result.success(Unit), storage.resume(KEY, millis(4)))
+        assertEquals(Result.success(row), storage.read(KEY))
+        assertEquals(Result.success(listOf(row)), storage.subscriptionsDue(NEWS, millis(4), limit = 1))
+    }
+
+    @Test
+    fun `a paused subscription stays paused and listed whatever is recorded for it`() = runTest {
+        val polled = RecordedTime.At(millis(2))
+        val succeeded = SubscriptionHealth(polled, polled, millis(3), 0, "", paused = true)
+        val failed = SubscriptionHealth(RecordedTime.At(millis(3)), polled, millis(4), 1, "error", paused = true)
+        val row = Subscription(KEY, ALICE, "cursor", failed)
+        assertTrue(storage.subscribe(KEY, ALICE, millis(1)).isSuccess)
+        storage.pause(KEY, "reason").getOrThrow()
+
+        assertEquals(Result.success(Unit), storage.recordSuccess(KEY, millis(2), millis(3), "cursor"))
+        assertEquals(Result.success(Subscription(KEY, ALICE, "cursor", succeeded)), storage.read(KEY))
+        assertEquals(
+            Result.success(row),
+            storage.recordFailure(KEY, millis(3), millis(4), "error", pauseAfter = 5),
+        )
+        assertEquals(Result.success(listOf(row)), storage.subscriptionsOf(KEY.guild, limit = 10))
+        assertEquals(Result.success(emptyList()), storage.subscriptionsDue(NEWS, millis(9), limit = 10))
+    }
+
+    @Test
+    fun `a guild's subscriptions are listed in pages`() = runTest {
+        val guild = GuildId(1)
+        assertTrue(storage.subscribe(keyIn(2, 1), SubscriptionSubject.Nobody, millis(1)).isSuccess)
+        ROWS.reversed().forEach { assertTrue(storage.subscribe(it.key, it.subject, millis(1)).isSuccess) }
+
+        assertEquals(Result.success(ROWS.take(2)), storage.subscriptionsOf(guild, limit = 2))
+        assertEquals(Result.success(ROWS.drop(2)), storage.subscriptionsOf(guild, ROWS[1].key, limit = 2))
+        assertEquals(Result.success(ROWS), storage.subscriptionsOf(guild, limit = MAX_PAGE_LIMIT))
+    }
+
+    @Test
+    fun `the due subscriptions of a kind are read in pages`() = runTest {
+        val (first, second) = listOf(1L, 2L).map { channel ->
+            val health = SubscriptionHealth(NEVER, NEVER, millis(channel), 0, "", paused = false)
+
+            Subscription(keyIn(1, channel), SubscriptionSubject.Nobody, "", health)
+        }
+        listOf(3L, 2L, 1L).forEach { channel ->
+            val added = storage.subscribe(keyIn(1, channel), SubscriptionSubject.Nobody, millis(channel))
+
+            assertTrue(added.isSuccess)
+        }
+        assertTrue(storage.subscribe(OTHER_KIND, SubscriptionSubject.Nobody, millis(1)).isSuccess)
+
+        assertEquals(DuePosition(millis(1), first.key), first.duePosition)
+        assertEquals(Result.success(listOf(first)), storage.subscriptionsDue(NEWS, millis(2), limit = 1))
+        assertEquals(
+            Result.success(listOf(second)),
+            storage.subscriptionsDue(NEWS, millis(2), first.duePosition, limit = 2),
+        )
+    }
+    //endregion
+
+    //region Erasure
+    @Test
+    fun `erasing a person removes what is theirs and reports each dataset`() = runTest {
+        val theirEntry = KvKey(TRIVIA, KvOwner.User(ALICE.user), "a")
+        val globalEntry = KvKey(TRIVIA, KvOwner.Global, "a")
+        val expected = ErasureReport(
+            mapOf(DataSetName.AccountLinks to 1, DataSetName.Subscriptions to 1, DataSetName.ofPlugin(TRIVIA) to 1),
+        )
+        storage.link(LINK).getOrThrow()
+        assertTrue(storage.subscribe(KEY, ALICE, millis(1)).isSuccess)
+        assertTrue(storage.subscribe(keyIn(1, 2), SubscriptionSubject.Nobody, millis(1)).isSuccess)
+        listOf(theirEntry, globalEntry).forEach { storage.put(it, "1").getOrThrow() }
+
+        assertEquals(Result.success(expected), storage.eraseUser(ALICE.user))
+        listOf(storage.read(LINK.user, LINK.game), storage.read(KEY), storage.read(theirEntry)).forEach {
+            assertIs<StorageException.NotFound>(it.exceptionOrNull())
+        }
+        assertTrue(storage.read(keyIn(1, 2)).isSuccess)
+        assertEquals(Result.success("1"), storage.read(globalEntry))
+    }
+
+    @Test
+    fun `erasing a guild removes what is its own and reports each dataset`() = runTest {
+        val guild = GuildId(1)
+        val expected = ErasureReport(
+            mapOf(DataSetName.GuildSettings to 1, DataSetName.Subscriptions to 1, DataSetName.ofPlugin(TRIVIA) to 2),
+        )
+        storage.set(guild, SettingKey("a"), "v").getOrThrow()
+        listOf(KEY, keyIn(2, 1)).forEach { key ->
+            assertTrue(storage.subscribe(key, SubscriptionSubject.Nobody, millis(1)).isSuccess)
+        }
+        listOf(KvOwner.Guild(guild), KvOwner.Member(guild, UserId(1))).forEach { owner ->
+            storage.put(KvKey(TRIVIA, owner, "a"), "1").getOrThrow()
+        }
+        storage.link(LINK).getOrThrow()
+
+        assertEquals(Result.success(expected), storage.eraseGuild(guild))
+        assertEquals(Result.success(emptyList()), storage.settingsOf(guild))
+        assertEquals(Result.success(emptyList()), storage.entriesOfGuild(TRIVIA, guild, limit = 1))
+        assertIs<StorageException.NotFound>(storage.read(KEY).exceptionOrNull())
+        assertTrue(storage.read(LINK.user, LINK.game).isSuccess)
+        assertTrue(storage.read(keyIn(2, 1)).isSuccess)
+    }
+
+    @Test
+    fun `an erasure of a store that holds nothing reports its fixed datasets with zeros`() = runTest {
+        val ofPerson = ErasureReport(mapOf(DataSetName.AccountLinks to 0, DataSetName.Subscriptions to 0))
+        val ofGuild = ErasureReport(mapOf(DataSetName.GuildSettings to 0, DataSetName.Subscriptions to 0))
+
+        assertEquals(Result.success(ofPerson), storage.eraseUser(UserId(1)))
+        assertEquals(Result.success(ofGuild), storage.eraseGuild(GuildId(1)))
+    }
+
+    @Test
+    fun `reports add up, and the empty one adds nothing`() {
+        val a = ErasureReport(mapOf(DataSetName.Subscriptions to 1))
+        val b = ErasureReport(mapOf(DataSetName.Subscriptions to 2, DataSetName.AccountLinks to 3))
+
+        assertEquals(ErasureReport(mapOf(DataSetName.AccountLinks to 3, DataSetName.Subscriptions to 3)), a + b)
+        assertEquals(a, a + ErasureReport.Empty)
+        assertEquals(emptyMap(), ErasureReport.Empty.counts)
+    }
+    //endregion
+
+    //region Page helpers
+    @OptIn(ExperimentalBotToolsApi::class)
+    @Test
+    fun `the page helpers emit the due and the listed subscriptions page by page`() = runTest {
+        val pages = listOf(Result.success(ROWS.take(2)), Result.success(ROWS.drop(2)))
+        ROWS.forEach { assertTrue(storage.subscribe(it.key, it.subject, millis(1)).isSuccess) }
+
+        assertEquals(pages, storage.dueSubscriptionPages(NEWS, millis(1), 2).toList())
+        assertEquals(pages, storage.guildSubscriptionPages(GuildId(1), 2).toList())
+        assertEquals(listOf(Result.success(ROWS)), storage.dueSubscriptionPages(NEWS, millis(1)).toList())
+    }
+
+    @OptIn(ExperimentalBotToolsApi::class)
+    @Test
+    fun `the page helpers emit a plugin's entries page by page`() = runTest {
+        val guild = GuildId(1)
+        val entries = listOf("a", "b", "c").map { KvEntry(KvKey(TRIVIA, KvOwner.Guild(guild), it), it) }
+        val pages = listOf(Result.success(entries.take(2)), Result.success(entries.drop(2)))
+        entries.forEach { storage.put(it.key, it.value).getOrThrow() }
+
+        assertEquals(pages, storage.pluginEntryPages(TRIVIA, 2).toList())
+        assertEquals(pages, storage.guildEntryPages(TRIVIA, guild, 2).toList())
+    }
+    //endregion
+
     //region Failures and refusals
     @Test
     fun `a miss names the data it was looked for in`() = runTest {
@@ -211,6 +458,11 @@ class InMemoryStorageGatingTest {
             storage.read(GuildId(1), SettingKey("tracker.channel")) to DataSetName.GuildSettings,
             storage.read(JobId("poll")) to DataSetName.JobStates,
             storage.read(KvKey(TRIVIA, KvOwner.Global, "score")) to DataSetName.ofPlugin(TRIVIA),
+            storage.read(KEY) to DataSetName.Subscriptions,
+            storage.recordSuccess(KEY, millis(1), millis(2), "") to DataSetName.Subscriptions,
+            storage.recordFailure(KEY, millis(1), millis(2), "", 1) to DataSetName.Subscriptions,
+            storage.pause(KEY, "") to DataSetName.Subscriptions,
+            storage.resume(KEY, millis(2)) to DataSetName.Subscriptions,
         )
 
         misses.forEach { (result, dataSet) ->
@@ -245,12 +497,35 @@ class InMemoryStorageGatingTest {
     }
 
     @Test
+    fun `a subscription's texts, a threshold and a position outside their rules are refused`() = runTest {
+        val (now, next) = listOf(millis(1), millis(2))
+        val guild = GuildId(1)
+        val elsewhere = DuePosition(now, OTHER_KIND)
+
+        listOf("", "a".repeat(2049)).forEach { target ->
+            assertFailsWith<IllegalArgumentException> { SubscriptionKey(KEY.guild, KEY.channel, KEY.kind, target) }
+        }
+        assertFailsWith<IllegalArgumentException> { storage.subscribe(KEY, ALICE, now, "\u0000") }
+        assertFailsWith<IllegalArgumentException> { storage.recordSuccess(KEY, now, next, "\u0000") }
+        assertFailsWith<IllegalArgumentException> { storage.recordFailure(KEY, now, next, "\u0000", 1) }
+        assertFailsWith<IllegalArgumentException> { storage.pause(KEY, "\u0000") }
+        assertFailsWith<IllegalArgumentException> { storage.recordFailure(KEY, now, next, "", pauseAfter = 0) }
+        assertFailsWith<IllegalArgumentException> { storage.subscriptionsOf(guild, limit = 0) }
+        assertFailsWith<IllegalArgumentException> { storage.subscriptionsDue(NEWS, now, limit = MAX_PAGE_LIMIT + 1) }
+        assertFailsWith<IllegalArgumentException> { storage.subscriptionsDue(NEWS, now, elsewhere, limit = 1) }
+        assertFailsWith<IllegalArgumentException> { storage.subscriptionsOf(guild, keyIn(2, 1), limit = 1) }
+        assertIs<StorageException.NotFound>(storage.read(KEY).exceptionOrNull())
+    }
+
+    @Test
     fun `a blank reason, a blank detail and a negative count of failures are refused`() {
         val never = RecordedTime.NotYet
 
         assertFailsWith<IllegalArgumentException> { StorageException.Conflict(DataSetName.JobStates, " ") }
         assertFailsWith<IllegalArgumentException> { StorageException.Corrupt(" ") }
         assertFailsWith<IllegalArgumentException> { JobState(JobId("poll"), never, never, never, -1, "") }
+        assertFailsWith<IllegalArgumentException> { SubscriptionHealth(never, never, millis(1), -1, "", false) }
+        assertFailsWith<IllegalArgumentException> { ErasureReport(mapOf(DataSetName.AccountLinks to -1)) }
     }
     //endregion
 
@@ -263,24 +538,50 @@ class InMemoryStorageGatingTest {
 
     @Test
     fun `a dataset name sorts and prints as its text`() {
-        val names = listOf(DataSetName.JobStates, DataSetName.GuildSettings, DataSetName.AccountLinks)
+        val names = listOf(
+            DataSetName.Subscriptions,
+            DataSetName.JobStates,
+            DataSetName.GuildSettings,
+            DataSetName.AccountLinks,
+        )
 
-        assertEquals("[core.account_links, core.guild_settings, core.job_states]", names.sorted().toString())
+        assertEquals(
+            "[core.account_links, core.guild_settings, core.job_states, core.subscriptions]",
+            names.sorted().toString(),
+        )
     }
     //endregion
 
     //region Stored values
     @Test
+    fun `a stored time holds the whole millisecond it is in`() {
+        val finer = millis(1) + 999_999.nanoseconds
+
+        assertEquals(millis(1), RecordedTime.At(finer).time)
+        assertEquals(millis(1), SubscriptionHealth(NEVER, NEVER, finer, 0, "", paused = false).nextPollAt)
+        assertEquals(millis(1), DuePosition(finer, KEY).dueAt)
+    }
+
+    @Test
     fun `the stored values are equal by what they hold and print no stored text`() {
         val text = "sentinel-Zx9"
         val never = RecordedTime.NotYet
         val key = { KvKey(PluginId("trivia"), KvOwner.Global, text) }
+        val target = { SubscriptionKey(KEY.guild, KEY.channel, KEY.kind, text) }
+        val health = { error: String -> SubscriptionHealth(never, never, millis(1), 0, error, paused = false) }
         val values = listOf<() -> Any>(
             { AccountLink(UserId(1), GameId("dota2"), AccountKind("steam"), text) },
             { GuildSetting(GuildId(1), SettingKey("tracker.channel"), text) },
             { JobState(JobId("poll"), never, never, never, 0, text) },
             key,
             { KvEntry(key(), text) },
+            target,
+            { Subscription(KEY, ALICE, text, health("")) },
+            { health(text) },
+            { DuePosition(millis(1), target()) },
+            { SubscriptionSubject.Nobody },
+            { SubscriptionSubject.User(UserId(1)) },
+            { ErasureReport(mapOf(DataSetName.AccountLinks to 1)) },
         )
 
         values.forEach { build ->
@@ -294,16 +595,25 @@ class InMemoryStorageGatingTest {
     fun `stored values that hold something else are not equal`() {
         val never = RecordedTime.NotYet
         val key = KvKey(TRIVIA, KvOwner.Global, "a")
+        val target = { text: String -> SubscriptionKey(KEY.guild, KEY.channel, KEY.kind, text) }
+        val health = { error: String -> SubscriptionHealth(never, never, millis(1), 0, error, paused = false) }
+        val report = { count: Int -> ErasureReport(mapOf(DataSetName.AccountLinks to count)) }
         val pairs = listOf<(String) -> Any>(
             { AccountLink(UserId(1), GameId("dota2"), AccountKind("steam"), it) },
             { GuildSetting(GuildId(1), SettingKey("tracker.channel"), it) },
             { JobState(JobId("poll"), never, never, never, 0, it) },
             { KvKey(TRIVIA, KvOwner.Global, it) },
             { KvEntry(key, it) },
+            target,
+            { Subscription(KEY, ALICE, it, health("")) },
+            health,
+            { DuePosition(millis(1), target(it)) },
         )
 
         pairs.forEach { build -> assertNotEquals(build("a"), build("b")) }
         assertNotEquals<RecordedTime>(never, RecordedTime.At(Instant.fromEpochMilliseconds(0)))
+        assertNotEquals<SubscriptionSubject>(SubscriptionSubject.Nobody, ALICE)
+        assertNotEquals(report(1), report(2))
     }
 
     @Test
@@ -338,5 +648,23 @@ class InMemoryStorageGatingTest {
 
     private companion object {
         val TRIVIA = PluginId("trivia")
+        val NEWS = SubscriptionKind("news")
+        val ALICE = SubscriptionSubject.User(UserId(1))
+        val KEY = SubscriptionKey(GuildId(1), ChannelId(1), NEWS, "target")
+        val OTHER_KIND = SubscriptionKey(GuildId(1), ChannelId(1), SubscriptionKind("other"), "target")
+        val LINK = AccountLink(UserId(1), GameId("dota2"), AccountKind("steam"), "account")
+        val NEVER = RecordedTime.NotYet
+
+        // The subscriptions of guild 1 in the channels 1 to 3, never polled and due from one millisecond on.
+        val ROWS = listOf(1L, 2L, 3L).map { channel ->
+            val health = SubscriptionHealth(NEVER, NEVER, millis(1), 0, "", paused = false)
+
+            Subscription(keyIn(1, channel), SubscriptionSubject.Nobody, "", health)
+        }
+
+        fun millis(value: Long): Instant = Instant.fromEpochMilliseconds(value)
+
+        fun keyIn(guild: Long, channel: Long): SubscriptionKey =
+            SubscriptionKey(GuildId(guild), ChannelId(channel), NEWS, "target")
     }
 }

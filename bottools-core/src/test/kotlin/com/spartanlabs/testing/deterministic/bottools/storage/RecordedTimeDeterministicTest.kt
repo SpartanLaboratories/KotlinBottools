@@ -3,6 +3,7 @@ package com.spartanlabs.testing.deterministic.bottools.storage
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.bottools.storage.RecordedTime
+import com.spartanlabs.bottools.storage.toWholeMilliseconds
 //endregion
 
 //region 3. Utility / Catch-all
@@ -18,8 +19,8 @@ import kotlin.test.assertEquals
 //endregion
 
 /**
- * Deterministic tests - the time [RecordedTime.At] keeps for a given one: whole milliseconds, and the nearest time a
- * [Long] of milliseconds holds for one beyond it.
+ * Deterministic tests - the time [RecordedTime.At] keeps for a given one: whole milliseconds, the earlier one for a time
+ * before the epoch, and the nearest time a [Long] of milliseconds holds for one beyond it.
  */
 class RecordedTimeDeterministicTest {
 
@@ -48,6 +49,19 @@ class RecordedTimeDeterministicTest {
 
         kept.forEach { (given, stored) ->
             assertEquals(Instant.fromEpochMilliseconds(stored), RecordedTime.At(given).time)
+        }
+    }
+
+    @Test
+    fun `a time before the epoch is cut to the millisecond before it`() {
+        val kept = mapOf(
+            "1969-12-31T23:59:59.999999999Z" to "1969-12-31T23:59:59.999Z",
+            "1969-12-31T23:59:59.998500Z" to "1969-12-31T23:59:59.998Z",
+            "1969-12-31T23:59:59.999Z" to "1969-12-31T23:59:59.999Z",
+        )
+
+        kept.forEach { (given, stored) ->
+            assertEquals(Instant.parse(stored), Instant.parse(given).toWholeMilliseconds(), given)
         }
     }
 }

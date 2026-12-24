@@ -414,28 +414,14 @@ abstract class PluginKvStoreContract {
         // How many updates run at once.
         const val UPDATES = 100
 
-        val LIMITS_OUT_OF_RANGE = listOf(Int.MIN_VALUE, -1, 0, MAX_PAGE_LIMIT + 1, Int.MAX_VALUE)
-
-        // In UTF-8 byte order. The last two are where UTF-16 order differs: U+FF5E sorts before U+1F600, whose first
-        // UTF-16 unit is the smaller one.
-        val TEXTS_IN_ORDER = listOf("A", "a", "a1", "ab", "b", "\u00E9", "\uFF5E", "\uD83D\uDE00")
-
         fun key(owner: KvOwner, text: String): KvKey = KvKey(PLUGIN, owner, text)
 
         // Every page of a scan of [PLUGIN], up to and with the first one shorter than [limit].
         suspend fun PluginKvStore.pagesOfPlugin(limit: Int): List<List<KvEntry>> =
-            pages(limit) { entriesOfPlugin(PLUGIN, it, limit) }
+            pages(limit, KvEntry::key) { entriesOfPlugin(PLUGIN, it, limit) }
 
         // Every page of a scan of [GUILD], up to and with the first one shorter than [limit].
         suspend fun PluginKvStore.pagesOfGuild(limit: Int): List<List<KvEntry>> =
-            pages(limit) { entriesOfGuild(PLUGIN, GUILD, it, limit) }
-
-        suspend fun pages(limit: Int, read: suspend (KvKey?) -> Result<List<KvEntry>>): List<List<KvEntry>> =
-            buildList {
-                do {
-                    val page = read(lastOrNull()?.last()?.key).getOrThrow()
-                    add(page)
-                } while (page.size == limit)
-            }
+            pages(limit, KvEntry::key) { entriesOfGuild(PLUGIN, GUILD, it, limit) }
     }
 }
