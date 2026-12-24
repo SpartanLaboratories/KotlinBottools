@@ -1,0 +1,3170 @@
+{
+  "schema": "state-board/2",
+  "kind": "repository",
+  "slug": "kotlinbottools",
+  "header": {
+    "trail": "KotlinBottools",
+    "name": "KotlinBottools",
+    "function": "BotTools, a Kotlin library for Discord bots on JDA, pre-release: one Gradle build of six artifacts at 1.0.0-SNAPSHOT, with nothing published. Of the library's twelve systems six are built. The build and CI skeleton: the two convention plugins, the skip that keeps a module's test fixtures out of every publication, the seven test-set tasks, Dokka, the ABI check, detekt with its two source guards and the Java-floor, logging-backend, release-metadata, test-fixtures and umbrella-jar checks, the project site, and the CI, GitHub Pages and Release workflows. The failure model and Result helpers, the first of the five systems the core foundation adds to bottools-core: BotToolsException, the stackless base of every expected failure, the parse failure ValueFormatException, the helpers foldFailure, flatMap and recoverFailure, and suspendCatching. The ids and names, the second of the five: a type for each of five Discord snowflakes, never 0, and for each of six stored names, all six under one grammar. The text parsing vocabulary, the third: TextParser and TextCodec, which turn text into typed values and typed values into stored text, and the codecs TextCodecs supplies. The logging events, the fourth, all Experimental: EventName and EventCatalogue, in which a module names its events, and EventLog, which logs one with the typed fields of EventFields. And storage, in its first part: four keyed stores, the six kinds of failure they return, and InMemoryStorage, which keeps their data in memory; its subscriptions, its erasure and its SQLite storage are planned. The command model, the bot runtime, outbound HTTP, the stats framework and the plugins are planned, as is the core foundation's fifth system, settings. bottools-core holds the failure model, the ids and names, the text parsing vocabulary, the logging events, the keyed stores and three stability markers. The 7.x framework's sources are kept, unbuilt, under legacy/. Beside the library stands its Internal Tooling, ten systems in four groups that purge the six bot repositories' histories of secrets and data. Its one core group, Repository hygiene, is built in the repository: the ignore list, the secret scan's configuration and the Secret scan workflow; its three optional groups are planned. KotlinBottools' history is rewritten: the repository is a fresh one holding that history, every issue on its own number, public with secret scanning and push protection on, and its predecessor is private and archived under its legacy name. GKB2's, GKB's, BotTools' and the private repositories' histories are rewritten in place. The phase's workspace is deleted, its data folder is kept, verified and listed in full, and what GitHub still serves of the old histories is reported in counts.",
+    "chips": [
+      {"from": "systems"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin 2.5.0-RC · JDA 6.7.0 · JDK 21 · Gradle 9.7.1 · 1.0.0-SNAPSHOT**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "sides": {"consumer": "the consumer's code", "external": "outside the repository"},
+  "tabs": [
+    {
+      "id": "systems",
+      "label": "Systems",
+      "title": "Systems",
+      "lede": "Each system keeps its colour on every tab of this board; hover or focus a card for its plan and its units."
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "How the systems compose and depend on each other",
+      "lede": "Click a system for its role, its dependencies both ways and its place in the C4 model.",
+      "alt": "How the systems compose and depend on each other",
+      "map": {
+        "height": 1000,
+        "lanes": [{"id": "bottools-library-twelve-systems-six", "text": "THE BOTTOOLS LIBRARY · TWELVE SYSTEMS, SIX BUILT AND SIX PLANNED", "at": {"x": 24, "y": 548}}],
+        "notes": [
+          {
+            "id": "repository-hygiene-is-built-in",
+            "at": {"x": 24, "y": 500},
+            "lines": [
+              "Repository hygiene is built, in the repository; every other Internal Tooling system is planned, with nothing of it here: they live in the workspace and the data folder.",
+              "The transfer rehearsal ran there too, and so did KotlinBottools' rewrite, swap and this working directory's realignment, and GKB2's and GKB's rewrites."
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "tooling",
+            "sys": "internal-tooling",
+            "container": true,
+            "x": 12,
+            "y": 44,
+            "w": 976,
+            "h": 428,
+            "t": "Internal Tooling",
+            "s": "one core group built · three optional planned",
+            "d": {
+              "role": "The tooling that runs the Phase 0 history rewrite from this repository, in four groups: the workspace's lifecycle, the rewrite and cut-over, the exposure proofs, and the repository's hygiene files."
+            }
+          },
+          {
+            "id": "lifecycle",
+            "sys": "workspace-lifecycle",
+            "container": true,
+            "x": 24,
+            "y": 96,
+            "w": 210,
+            "h": 362,
+            "t": "Workspace lifecycle",
+            "s": "planned · four systems",
+            "d": {
+              "role": "Prepare the ground before anything is rewritten and clear it afterwards: pinned tools, untouched backups and the preserved data in, the workspace out."
+            }
+          },
+          {
+            "id": "cutover",
+            "sys": "rewrite-and-cut-over",
+            "container": true,
+            "x": 238,
+            "y": 96,
+            "w": 424,
+            "h": 362,
+            "t": "Rewrite and cut-over",
+            "s": "planned · three systems",
+            "d": {
+              "role": "Replace the old histories and move everything onto them: each repository rewritten and proven, KotlinBottools made public as a fresh repository, the local clones realigned."
+            }
+          },
+          {
+            "id": "exposure",
+            "sys": "exposure-proof",
+            "container": true,
+            "x": 666,
+            "y": 96,
+            "w": 210,
+            "h": 202,
+            "t": "Exposure proof",
+            "s": "planned · two systems",
+            "d": {"role": "Say by count what is exposed: that what becomes public names nothing it should not, and what GitHub still serves of each old history."}
+          },
+          {
+            "id": "cleanup",
+            "sys": "cleanup",
+            "x": 34,
+            "y": 150,
+            "w": 190,
+            "h": 56,
+            "t": "Cleanup",
+            "s": "planned · unit 8",
+            "d": {
+              "role": "Re-verifies the data folder, copies the tools into it, deletes the workspace and confirms the deletion (§6.7). It ran once, outside the repository: the data folder's 47 checksum lists verified and the 344 files under none listed, the 139 files of the workspace tools copied into it and proved, the document checks moved onto that copy, and the workspace, 10,234 files in 5,966 folders, renamed aside on its first try and removed, both paths confirmed absent with nothing left over."
+            }
+          },
+          {
+            "id": "dataCopy",
+            "sys": "legacy-data-copy",
+            "x": 34,
+            "y": 230,
+            "w": 190,
+            "h": 56,
+            "t": "Legacy data copy",
+            "s": "planned · unit 1",
+            "d": {
+              "role": "BotData.xml and guildData/ copied byte-exactly from three revisions and verified; COPY-VERIFIED is the precondition of every step that deletes or rewrites anything (§6.3)."
+            }
+          },
+          {
+            "id": "backups",
+            "sys": "backups-and-manifests",
+            "x": 34,
+            "y": 310,
+            "w": 190,
+            "h": 56,
+            "t": "Backups and manifests",
+            "s": "planned · units 1, 3",
+            "d": {
+              "role": "One untouched mirror per repository, and from it the manifest of purged blob ids, the expectation row and the positive-control scan the rewrite is judged against (§6.2). For KotlinBottools' rewrite a new mirror, its untouched backup and a manifest of 346 purged blobs were taken in the workspace."
+            }
+          },
+          {
+            "id": "toolchain",
+            "sys": "toolchain",
+            "x": 34,
+            "y": 390,
+            "w": 190,
+            "h": 56,
+            "t": "Toolchain",
+            "s": "planned · units 1, 7",
+            "d": {
+              "role": "Installs, verifies and pins git-filter-repo 2.47.0, gitleaks v8.30.1 and the scripts; the canary and the fixture rehearsal prove each check is not blind before it is trusted (architecture §6.1). For BotTools and the private repositories a new, self-contained tool folder is planned, derived from the one GKB2's and GKB's rewrites ran, saved and pinned before the first push, with its self-test run by test kind and the clone scripts rebuilt as request procedures (unit 7's design §7)."
+            }
+          },
+          {
+            "id": "swap",
+            "sys": "repository-swap",
+            "x": 248,
+            "y": 150,
+            "w": 190,
+            "h": 56,
+            "t": "Repository swap",
+            "s": "planned · units 2, 3, 5",
+            "d": {
+              "role": "The fresh repository, the number walk and link reconciliation, the renames with the old repository made private before it is archived, then the visibility and scanning settings (§7). The transfer rehearsal ran the walk and the rename order on two throwaway repositories, with a tool outside the repository. KotlinBottools' swap ran there too: 28 issues moved onto their own numbers, closed placeholders at 20, 30 and 31, all 91 links kept; the fresh repository holds the name, and the old one is kept under its legacy name, private and archived. The visibility and scanning settings were then set from outside the repository: KotlinBottools is public, with secret scanning and push protection on, each read back."
+            }
+          },
+          {
+            "id": "pipeline",
+            "sys": "rewrite-pipeline",
+            "x": 248,
+            "y": 310,
+            "w": 190,
+            "h": 56,
+            "t": "Rewrite pipeline",
+            "s": "planned · units 3, 6, 7",
+            "d": {
+              "role": "The same gated stages for all six repositories, from the list proof to the exit tests; KotlinBottools adds the path scrub in the same run, Gate 1 and the fresh repository as its push target (§6.4). KotlinBottools' run took 87 commits to 85 with the fidelity check passed, then one mirror push without force to the empty fresh repository. GKB2's and GKB's runs took 32 commits to 30 and 11 to 9, each with every manifest blob missing and a clean scan of its branches and tags before the push; each master was then force-pushed once by a refspec push under a lease on its recorded tip, in place of a mirror push, verified on heads and tags with the pull-request refs as recorded, and both fresh mirrors passed their exit tests. BotTools and the private repositories follow in that order, each starting once the one before it holds its stage-8 marker, and each is planned to be pushed once: every branch in one atomic push with an explicit lease per branch, 2, 2 and 1 branches, after the same line as a dry run, the state after any non-zero status read back as neither, both or partial (unit 7's design §8)."
+            }
+          },
+          {
+            "id": "realign",
+            "sys": "clone-realignment",
+            "x": 462,
+            "y": 390,
+            "w": 190,
+            "h": 56,
+            "t": "Clone realignment",
+            "s": "planned · units 3, 7",
+            "d": {
+              "role": "This working directory moved onto the rewritten history in place, with the push-safety proof before any push; the private repository clone replaced at the same path (§9). This working directory is realigned, its old objects deleted and its push-safety proof passed, with nothing deferred. The private repository clone's replacement is planned as a unit of its own after the rewrites: the clone renamed aside on its own volume, a fresh clone at the same path carrying only its four .idea/ files of what git does not track, the old clone deleted once the fresh one is read back, then a code-only graph build from the rewritten tree (unit 7's design §10)."
+            }
+          },
+          {
+            "id": "residual",
+            "sys": "residual-exposure",
+            "x": 676,
+            "y": 150,
+            "w": 190,
+            "h": 56,
+            "t": "Residual exposure",
+            "s": "planned · units 3, 5–8",
+            "d": {
+              "role": "Status-only probes of every old tip, first-changed commit and a sample of manifest blobs, and the fresh mirror's reachability counts, reported as tallies (§6.6). For KotlinBottools the fresh repository serves no old tip, first-changed commit or sampled blob; the legacy repository serves them only to someone with access. Once KotlinBottools was public, all 87 pre-rewrite commits, the old trees and a sample of the purged blobs read absent anonymously, and its activity feeds listed no old id. For GKB2 and GKB, rewritten in place, GitHub still serves every old id probed, authenticated and anonymously, and their activity feeds list 18 and 9 pre-rewrite ids; through GKB2's refs/pull/6/head 70 of its 81 purged blobs stay reachable, as predicted. For BotTools and the private repositories, measured once after the last of the three pushes, every old object probed is still served, in all three to an authenticated reader and in BotTools to anyone, and the feeds were read twice. The six repositories' report rows are joined in one report of counts, posted on the phase's tracking issue."
+            }
+          },
+          {
+            "id": "gate",
+            "sys": "privacy-gate",
+            "x": 676,
+            "y": 230,
+            "w": 190,
+            "h": 56,
+            "t": "Privacy gate",
+            "s": "planned · units 3, 4, 5",
+            "d": {
+              "role": "Three gate runs that count guild, member and id hits over what becomes public with KotlinBottools, and the id-reference check with Gate 3 (§6.5). Gates 1, 2 and 3 ran for KotlinBottools, each with 0 blocking hits, and the id-reference check found only the expected ids."
+            }
+          },
+          {
+            "id": "plugins",
+            "sys": "plugins",
+            "x": 60,
+            "y": 566,
+            "w": 190,
+            "h": 56,
+            "t": "Plugins",
+            "s": "planned · bottools-plugins",
+            "d": {
+              "role": "Reaction roles with its join features, math, admin, weather over Trusted ApiClients and feeds over an Untrusted one, each a plugin installed into the runtime (architecture §7.6). Nothing of it is built yet."
+            }
+          },
+          {
+            "id": "http",
+            "sys": "outbound-http",
+            "x": 405,
+            "y": 566,
+            "w": 190,
+            "h": 56,
+            "t": "Outbound HTTP",
+            "s": "planned · bottools-http",
+            "d": {
+              "role": "The call surface every provider and plugin programs against — ApiClient and its factory, endpoint descriptors, lanes, decode functions, typed failures, the Trusted and Untrusted choice, the RateSignals reader — and the internal adapter onto WebTools' stack, the only module with WebTools on its classpath (architecture §7.4). Nothing of it is built yet."
+            }
+          },
+          {
+            "id": "stats",
+            "sys": "stats-framework",
+            "x": 750,
+            "y": 566,
+            "w": 190,
+            "h": 56,
+            "t": "Stats framework",
+            "s": "planned · bottools-stats",
+            "d": {
+              "role": "The provider SPI and its capabilities, account links, the match tracker, game news sources and the GameCommands factory; every call goes through an ApiClient (architecture §7.5). Nothing of it is built yet."
+            }
+          },
+          {
+            "id": "buildCi",
+            "sys": "build-and-ci-skeleton",
+            "x": 60,
+            "y": 656,
+            "w": 190,
+            "h": 56,
+            "t": "Build and CI skeleton",
+            "s": "built · build-logic, root build, .github",
+            "d": {
+              "role": "The six-module build at 1.0.0-SNAPSHOT: build-logic, an included build, with BotToolsBuild and the two convention plugins, bottools.kotlin-library (explicit API, Kotlin 2.5, the JDK 21 toolchain and a Java floor of 21, the ABI check, detekt with its two source guards, which leaves src/testFixtures alone in ten rules, the seven test-set tasks) and bottools.published-library (the publication, Dokka as the javadoc jar, the skip that keeps a module's three test-fixtures variants out of every publication, and the Java-floor, logging-backend, release-metadata and test-fixtures checks); the umbrella's two jar guards; the root's aggregated API reference and its check; the project site with the organisation's Dokka theme; and the CI, GitHub Pages and Release workflows (architecture §6, §14). The WebTools composite with its published lane and the release to Maven Central are planned. Its own tests number 396 in 47 classes in six of the seven sets. On GitHub, CI has run 22 times and GitHub Pages ten; the Release workflow has not run yet (read on 2026-12-23)."
+            }
+          },
+          {
+            "id": "runtime",
+            "sys": "bot-runtime",
+            "x": 405,
+            "y": 656,
+            "w": 190,
+            "h": 56,
+            "t": "Bot runtime",
+            "s": "planned · bottools-core",
+            "d": {
+              "role": "Start-up and shutdown, the coroutine scope, the gateway and shard manager, the event registry and router, the plugin host, jobs, configuration and the built-in help and privacy commands (architecture §7.2). Nothing of it is built yet."
+            }
+          },
+          {
+            "id": "commandModel",
+            "sys": "command-model",
+            "x": 60,
+            "y": 746,
+            "w": 190,
+            "h": 56,
+            "t": "Command model",
+            "s": "planned · bottools-core",
+            "d": {
+              "role": "One immutable command definition turned into a slash registration, a typed parser and generated help, with one handler per invocation run through one context (architecture §7.1). Nothing of it is built yet."
+            }
+          },
+          {
+            "id": "storage",
+            "sys": "storage",
+            "x": 750,
+            "y": 836,
+            "w": 190,
+            "h": 56,
+            "t": "Storage",
+            "s": "built · bottools-core",
+            "d": {
+              "role": "Four keyed stores, AccountLinkStore, GuildSettingStore, JobStateStore and PluginKvStore, whose operations suspend and return a Result; the six kinds of StorageException they return; and InMemoryStorage, which implements the four over one lock (core foundation architecture §7.6, §7.7). An unpublished suite of 65 cases states what any implementation keeps to. The subscriptions, the erasure of a user's or a guild's data and SqliteStorage are planned (architecture §7.3). Built in com.spartanlabs.bottools.storage: 16 source files; its tests number 181 in 19 classes in four of the seven sets."
+            }
+          },
+          {
+            "id": "hygiene",
+            "sys": "repository-hygiene",
+            "x": 676,
+            "y": 350,
+            "w": 190,
+            "h": 56,
+            "t": "Repository hygiene",
+            "s": "built · .gitleaks.toml, .github/",
+            "d": {
+              "role": "The root-anchored .gitignore, .gitleaks.toml with one allowlist table scoped to one rule, one research document and its exact text, the scan wrapper, the allowlist controls that show the table exempts that one match and nothing else, and the Secret scan workflow that runs them (§10). The workflow has run 58 times on GitHub, 57 completed with success and one cancelled (read on 2026-12-23); its files' comments, help and message text were corrected later with no scan behaving differently, and the ignore list ignores __pycache__/; the workspace's copy of the configuration took these bytes after the merge."
+            }
+          },
+          {
+            "id": "loggingEvents",
+            "sys": "logging-events",
+            "x": 60,
+            "y": 836,
+            "w": 190,
+            "h": 56,
+            "t": "Logging events",
+            "s": "built · bottools-core",
+            "d": {
+              "role": "EventName, the name of an event in the names' grammar; EventCatalogue, in which a module lists its names; and the emitter EventLog, which logs one at debug, info, warn or error with the typed fields of EventFields. No exception of the block or of the logging backend reaches the caller, and no logging library's type is in a public signature (core foundation architecture §7.10). All of it is Experimental, and no module logs an event through it yet: core's own catalogue comes with the configuration. Built in com.spartanlabs.bottools.logging: 5 source files; its tests number 49 in 9 classes in five of the seven sets."
+            }
+          },
+          {
+            "id": "text",
+            "sys": "text-codecs",
+            "x": 405,
+            "y": 746,
+            "w": 190,
+            "h": 56,
+            "t": "Text parsing and codecs",
+            "s": "built · bottools-core",
+            "d": {
+              "role": "TextParser and TextCodec, one vocabulary that turns text into typed values and typed values into stored text, in three forms: stored, typed and shown; and the codecs TextCodecs supplies for a boolean, the five ids, a bounded text, whole numbers, durations, enum constants and lists (core foundation architecture §7.4). Built in com.spartanlabs.bottools.text: 11 source files; its tests number 133 in 25 classes in five of the seven sets, one of them in bottools-data-sqlite."
+            }
+          },
+          {
+            "id": "settings",
+            "sys": "settings",
+            "x": 750,
+            "y": 926,
+            "w": 190,
+            "h": 56,
+            "t": "Settings",
+            "s": "planned · bottools-core",
+            "d": {
+              "role": "Setting<T>, a setting key with its codec and an optional default, and typed access to the settings port, which stays text in and text out (core foundation architecture §7.5). Nothing of it is built yet."
+            }
+          },
+          {
+            "id": "failure",
+            "sys": "failure-and-result",
+            "x": 60,
+            "y": 926,
+            "w": 190,
+            "h": 56,
+            "t": "Failure model and Result",
+            "s": "built · bottools-core",
+            "d": {
+              "role": "BotToolsException, the stackless base of every expected failure, and ValueFormatException, the parse failure; the Result helpers foldFailure, flatMap and recoverFailure, and suspendCatching, which captures a suspend call's outcome without swallowing the caller's cancellation (core foundation architecture §7.2). Built in com.spartanlabs.bottools.failure and .result: 3 source files; its tests number 93 in 13 classes in five of the seven sets, one of them in bottools-data-sqlite."
+            }
+          },
+          {
+            "id": "ids",
+            "sys": "ids-and-names",
+            "x": 405,
+            "y": 926,
+            "w": 190,
+            "h": 56,
+            "t": "Ids and names",
+            "s": "built · bottools-core",
+            "d": {
+              "role": "GuildId, UserId, ChannelId, RoleId and MessageId, each over a Discord snowflake, never 0 and printed unsigned; and the six stored names SubscriptionKind, GameId, AccountKind, PluginId, JobId and SettingKey under one grammar, built from a literal by the constructor and read from data by parse, which returns a Result (core foundation architecture §7.3). Built in com.spartanlabs.bottools.id: 12 source files; its tests number 49 in 12 classes in five of the seven sets."
+            }
+          }
+        ],
+        "deps": [
+          ["backups", "toolchain", "pinned gitleaks"],
+          ["dataCopy", "backups", "copies from"],
+          ["pipeline", "toolchain", "filter-repo, wrapper"],
+          ["pipeline", "backups", "judged against"],
+          ["pipeline", "dataCopy", "after COPY-VERIFIED"],
+          ["pipeline", "gate", "Gate 1"],
+          ["pipeline", "swap", "push target"],
+          ["residual", "pipeline", "rewrite records"],
+          ["residual", "backups", "old ids"],
+          ["swap", "gate", "Gates 2, 3"],
+          ["realign", "swap", "fresh repository"],
+          ["realign", "pipeline", "commit-map, ref-map"],
+          ["hygiene", "swap", "lands on main"],
+          ["hygiene", "gate", "gate over the branch"],
+          ["cleanup", "dataCopy", "re-verifies"],
+          ["plugins", "http", "weather, feeds"],
+          ["stats", "http", "Steam news"],
+          ["plugins", "runtime", "installs"],
+          ["stats", "runtime", "installs"],
+          ["stats", "storage", "links, subscriptions"],
+          ["runtime", "commandModel", "dispatch per event"],
+          ["runtime", "storage", "jobs, erasure"],
+          ["commandModel", "storage", "settings, KV"],
+          ["settings", "storage", "setting text"],
+          ["settings", "text", "a codec each"],
+          ["text", "ids", "id codecs"],
+          ["text", "failure", "read failures"],
+          ["ids", "failure", "parse failures"],
+          ["storage", "ids", "keyed by"],
+          ["storage", "failure", "failure kinds"],
+          ["loggingEvents", "ids", "name grammar, ids"],
+          ["runtime", "text", "config parsers"],
+          ["runtime", "loggingEvents", "config events"]
+        ]
+      }
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "The context the repository sits in, the systems as containers, and any flow that crosses them.",
+      "elements": {
+        "toolchain": "kbt.toolchain",
+        "backups": "kbt.backups",
+        "dataCopy": "kbt.dataCopy",
+        "pipeline": "kbt.pipeline",
+        "gate": "kbt.gate",
+        "residual": "kbt.residual",
+        "cleanup": "kbt.cleanup",
+        "swap": "kbt.swap",
+        "realign": "kbt.realign",
+        "hygiene": "kbt.hygiene",
+        "commandModel": "kbt.commandModel",
+        "runtime": "kbt.runtime",
+        "storage": "kbt.storage",
+        "http": "kbt.http",
+        "stats": "kbt.stats",
+        "plugins": "kbt.plugins",
+        "buildCi": "kbt.buildCi",
+        "failure": "kbt.failure",
+        "ids": "kbt.ids",
+        "text": "kbt.text",
+        "settings": "kbt.settings",
+        "loggingEvents": "kbt.loggingEvents"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "The processes the systems run",
+      "lede": "The systems start no thread of a bot; each runs tools or workflows as processes. Click one for details.",
+      "groups": [
+        {"id": "toolchain", "title": "Toolchain", "sub": "planned", "system": "toolchain", "threads": ["canary-fixture"]},
+        {
+          "id": "backups-manifests",
+          "title": "Backups and manifests",
+          "sub": "planned",
+          "system": "backups-and-manifests",
+          "threads": ["mirror-clone", "positive-control"]
+        },
+        {"id": "legacy-data-copy", "title": "Legacy data copy", "sub": "planned", "system": "legacy-data-copy", "threads": ["data-copy"]},
+        {
+          "id": "rewrite-pipeline",
+          "title": "Rewrite pipeline",
+          "sub": "planned",
+          "system": "rewrite-pipeline",
+          "threads": ["filter-repo", "mirror-push", "exit-scan"]
+        },
+        {
+          "id": "privacy-gate-id-reference-check",
+          "title": "Privacy gate and id-reference check",
+          "sub": "planned",
+          "system": "privacy-gate",
+          "threads": ["privacy-gate", "oldid-refs"]
+        },
+        {
+          "id": "residual-exposure-measurement",
+          "title": "Residual-exposure measurement",
+          "sub": "planned",
+          "system": "residual-exposure",
+          "threads": ["probes"]
+        },
+        {"id": "repository-swap", "title": "Repository swap", "sub": "planned", "system": "repository-swap", "threads": ["number-walk"]},
+        {
+          "id": "clone-realignment",
+          "title": "Clone realignment",
+          "sub": "planned",
+          "system": "clone-realignment",
+          "threads": ["realign-block", "private-clone"]
+        },
+        {"id": "repository-hygiene", "title": "Repository hygiene", "sub": "built", "system": "repository-hygiene", "threads": ["secret-scan"]},
+        {"id": "cleanup", "title": "Cleanup", "sub": "planned", "system": "cleanup", "threads": ["ws-delete"]},
+        {
+          "id": "build-ci-skeleton",
+          "title": "Build and CI skeleton",
+          "sub": "built",
+          "system": "build-and-ci-skeleton",
+          "threads": ["gradle-build", "ci", "pages", "release"]
+        }
+      ],
+      "threads": [
+        {
+          "name": "canary-fixture",
+          "sys": "toolchain",
+          "kind": "process",
+          "created": "once, in the preparation unit, before any real scan or rewrite",
+          "runs": "The synthetic gitleaks canary must give its exact per-rule file counts, and the filter-repo fixture rehearsal, the path scrub's cases included, must come out exactly as predicted.",
+          "note": "Planned: its plan is in the Context Panel.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "once, before any real scan",
+          "shown": "canary and fixture rehearsal {kind|process}"
+        },
+        {
+          "name": "mirror-clone",
+          "sys": "backups-and-manifests",
+          "kind": "process",
+          "created": "per repository: the five static ones in the preparation unit, KotlinBottools again at the start of its rewrite",
+          "runs": "git clone --mirror, copied at once to the backup before any other git command runs in it; the refs listing is recorded.",
+          "note": "Planned, with nothing of it in the repository; its plan is in the Context Panel. It ran for KotlinBottools outside it: a new mirror, copied to an untouched backup, with its refs listing recorded.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "per repository, then copied to the backup",
+          "shown": "mirror clone {kind|process}"
+        },
+        {
+          "name": "positive-control",
+          "sys": "backups-and-manifests",
+          "kind": "process",
+          "created": "per repository, on the untouched backup",
+          "runs": "gitleaks with the real configuration through the scan wrapper: every path rule's file count must equal git's own count.",
+          "note": "Planned: its plan is in the Context Panel.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "per repository, on the untouched backup",
+          "shown": "positive-control scan {kind|process}"
+        },
+        {
+          "name": "data-copy",
+          "sys": "legacy-data-copy",
+          "kind": "process",
+          "created": "once, before any rewrite",
+          "runs": "git cat-file blob record by record from git ls-tree -r -z, each file verified by git hash-object --no-filters; never git archive, which converts line endings.",
+          "note": "Planned: its plan is in the Context Panel.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "once, before any rewrite",
+          "shown": "data copy {kind|process}"
+        },
+        {
+          "name": "filter-repo",
+          "sys": "rewrite-pipeline",
+          "kind": "process",
+          "created": "one invocation per mirror, stdin from /dev/null",
+          "runs": "git filter-repo --sensitive-data-removal --invert-paths --paths-from-file; for KotlinBottools also --replace-text and --replace-message, so the purge and the path scrub make one rewritten history.",
+          "note": "Planned, with nothing of it in the repository; its plan is in the Context Panel. It ran for KotlinBottools, GKB2 and GKB outside it: for KotlinBottools one run, 87 commits to 85, every one of the 346 manifest blobs missing and the scrub's count zero; for GKB2 and GKB one run each, 32 commits to 30 and 11 to 9, every one of their 81 and 58 manifest blobs missing.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "one invocation per mirror",
+          "shown": "git filter-repo {kind|process}"
+        },
+        {
+          "name": "mirror-push",
+          "sys": "rewrite-pipeline",
+          "kind": "process",
+          "created": "per repository, carried out on request",
+          "runs": "git push --porcelain: a dry run and then the push, both tallied, the push's flags equal to the dry run's. To KotlinBottools' empty fresh repository a --mirror push without --force; in place, for GKB2 and GKB, a refspec push of the one branch, master, with an explicit lease on its recorded old tip, never --mirror, under which git ignores a lease; planned for BotTools and the private repositories, every branch in one --atomic push with an explicit lease per branch, its expected tally forced=N and done=1 with every other count 0.",
+          "note": "Planned, with nothing of it in the repository; its plan is in the Context Panel. It ran for KotlinBottools, GKB2 and GKB outside it: to KotlinBottools' empty fresh repository without --force, tallied new=2 with nothing forced, deleted or rejected; to GKB2 and GKB in place, each tallied forced=1 and done=1 with every other count 0, classed pushed with every refusal marker at 0, and read back at its new tip.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "per repository, on request",
+          "shown": "git push {kind|process}"
+        },
+        {
+          "name": "exit-scan",
+          "sys": "rewrite-pipeline",
+          "kind": "process",
+          "created": "per repository, on a fresh mirror after its push",
+          "runs": "The gitleaks branches-and-tags scan through secret_scan.py, which checks the scanned-commit count and prints counts and rule ids only; it must report RESULT: CLEAN.",
+          "note": "Planned, with nothing of it in the repository; its plan is in the Context Panel. It ran for KotlinBottools, GKB2 and GKB outside it: for KotlinBottools RESULT: FINDINGS, 2 findings of one default rule in 1 kept file and none of a custom rule, recorded as a hold on the visibility change; for GKB2 and GKB RESULT: CLEAN on branches and tags, on the rewritten mirror before the push and on the fresh mirror after it, GKB2's scan of every ref reading 66 custom-rule findings in the old history that only its pull-request ref reaches.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "per repository, on a fresh mirror",
+          "shown": "exit-test scan {kind|process}"
+        },
+        {
+          "name": "privacy-gate",
+          "sys": "privacy-gate",
+          "kind": "process",
+          "created": "three runs: before KotlinBottools' push, before the renames, before the visibility change",
+          "runs": "Builds its name lists in memory from the data folder, scans the corpus for whole-word hits and prints counts and masked locations; non-zero on any hit outside the reviewed allow-list.",
+          "note": "Planned, with nothing of it in the repository; its plan is in the Context Panel. It ran for KotlinBottools outside it: Gate 1 before the push and Gate 2 before the renames, each with 0 blocking hits.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "three runs, before each irreversible step",
+          "shown": "privacy_gate.py {kind|process}"
+        },
+        {
+          "name": "oldid-refs",
+          "sys": "privacy-gate",
+          "kind": "process",
+          "created": "with Gate 3",
+          "runs": "Counts pre-rewrite ids that still resolve in what the phase adds; it must report 0.",
+          "note": "Planned: its plan is in the Context Panel.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "with Gate 3",
+          "shown": "oldid_refs.py {kind|process}"
+        },
+        {
+          "name": "probes",
+          "sys": "residual-exposure",
+          "kind": "process",
+          "created": "per repository, after its push; for BotTools and the private repositories once, after the last of the three pushes is verified, anonymously for BotTools alone",
+          "runs": "Status-only HEAD probes of the old tips, first-changed commits, their trees and at most 60 manifest blobs, with a positive and a negative control; every result a tally.",
+          "note": "Planned, with nothing of it in the repository; its plan is in the Context Panel. It ran for KotlinBottools, GKB2 and GKB outside it: KotlinBottools' fresh repository serves no old tip, first-changed commit or sampled blob, and its legacy repository serves every one with access and none anonymously; GKB2 and GKB, rewritten in place, serve every old id probed, authenticated and anonymously: each its old tip and first-changed commit, their 2 trees, and its sample of manifest blobs, 41 of GKB2's 81 and all 58 of GKB's; BotTools and the private repositories, also rewritten in place, serve every old object probed, all three to an authenticated reader and BotTools to anyone. The six repositories' counts are reported in one table.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "per repository, after its push; for the last three, once after their pushes",
+          "shown": "probe.sh {kind|process}"
+        },
+        {
+          "name": "number-walk",
+          "sys": "repository-swap",
+          "kind": "process",
+          "created": "once, after the fresh repository's exit tests, carried out on request",
+          "runs": "Numbers 1 to N in order: each issue transferred, each pull request reproduced by a closed placeholder, each checked on its number; then every recorded link kept or re-created.",
+          "note": "Planned, with nothing of it in the repository; its plan is in the Context Panel. It ran for KotlinBottools outside it: 28 issues moved onto their own numbers, closed placeholders at 20, 30 and 31, and all 91 links kept by the transfers.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "once, after the fresh repository's exit tests",
+          "shown": "number walk {kind|process}"
+        },
+        {
+          "name": "realign-block",
+          "sys": "clone-realignment",
+          "kind": "process",
+          "created": "once, the last step before unit 3 lands, carried out on request",
+          "runs": "Preflight, fetch --prune, reset --hard, reflog expiry and gc --prune=now, then the push-safety proof; a blocked gc is recorded and deferred.",
+          "note": "Planned, with nothing of it in the repository; its plan is in the Context Panel. It ran for KotlinBottools outside it: this working directory realigned in place, its old objects deleted and its push-safety proof passed, with nothing deferred.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "once, the last step before unit 3 lands",
+          "shown": "realignment {kind|process}"
+        },
+        {
+          "name": "private-clone",
+          "sys": "clone-realignment",
+          "kind": "process",
+          "created": "once, after the first private repository's push is proven, carried out on request",
+          "runs": "The clone renamed aside on its own volume, the rename doubling as the lock probe; a fresh clone made at the same path, its four .idea/ files restored and nothing else git does not track, the proofs run; the old clone deleted once the fresh one is read back; then a code-only graph build from the rewritten tree, with its two hooks, read back.",
+          "note": "Planned: its plan is in the Context Panel.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "once, after the first private repository's push is proven",
+          "shown": "Private repository clone replacement {kind|process}"
+        },
+        {
+          "name": "secret-scan",
+          "sys": "repository-hygiene",
+          "kind": "process",
+          "created": "on GitHub's ubuntu-latest runner, on pushes and pull requests to main and by dispatch; one job of at most 15 minutes, read-only",
+          "runs": "Installs gitleaks 8.30.1 checked against its release archive's sha256 and checks the scan inputs, then runs the canary, the allowlist controls, the scan of every ref's history and the scan of the working tree through secret_scan.py, which prints only counts, rule ids, exit statuses and fixed markers.",
+          "note": "Built: .github/workflows/secret-scan.yml. 58 runs on GitHub, 57 completed with success and one cancelled (read on 2026-12-23).",
+          "start": {"kind": "cond", "word": "if pushed"},
+          "short": "on pushes and pull requests to main, and by dispatch; 52 runs on GitHub, 51 passed and one cancelled",
+          "shown": "Secret scan workflow {kind|process}"
+        },
+        {
+          "name": "gradle-build",
+          "sys": "build-and-ci-skeleton",
+          "kind": "process",
+          "created": "on demand, on a JDK 21 or newer, and as CI's build job",
+          "runs": "./gradlew build: each of the six projects compiles, runs detektMain and detektTest, apiCheck, its Dokka publication and its four checks, verifyJavaFloor, verifyNoLoggingBackend, verifyReleasableMetadata and verifyNoPublishedTestFixtures; the root builds the aggregated API reference and verifyDocsAggregate checks it. build-logic's own tests run apart, with ./gradlew -p build-logic test integrationTest e2eTest nonfunctionalTest.",
+          "note": "Built: settings.gradle.kts, build.gradle.kts and build-logic. On a clean copy of the change set it succeeded in 38 s, and a second run reused the configuration cache in 1 s.",
+          "start": {"kind": "cond", "word": "on demand"},
+          "short": "./gradlew build: every module's compile, checks, tests, Dokka and ABI check",
+          "shown": "Gradle build {kind|process}"
+        },
+        {
+          "name": "ci",
+          "sys": "build-and-ci-skeleton",
+          "kind": "process",
+          "created": "on GitHub's ubuntu-latest runners, on pushes and pull requests to main and by dispatch; read-only",
+          "runs": "Three jobs: Build (gradlew build), which also publishes to Maven Local and checks the six artifacts; API docs (Dokka); build-logic (TestKit), which runs build-logic's own test sets.",
+          "note": "Built: .github/workflows/ci.yml, every action pinned to a commit. 22 runs on GitHub: twenty completed with success, one failed and one cancelled (read on 2026-12-23).",
+          "start": {"kind": "cond", "word": "if pushed"},
+          "short": "on pushes and pull requests to main, and by dispatch; three jobs; 16 runs on GitHub, fourteen passed, one failed and one cancelled",
+          "shown": "CI workflow {kind|process}"
+        },
+        {
+          "name": "pages",
+          "sys": "build-and-ci-skeleton",
+          "kind": "process",
+          "created": "on GitHub's ubuntu-latest runners, on pushes to main and by dispatch",
+          "runs": "Builds the API reference and checks the aggregate, assembles the site from website/ with the reference at api/, then deploys it; only the deploy job holds the GitHub Pages scopes.",
+          "note": "Built: .github/workflows/pages.yml. Ten runs on GitHub, each completed with success (read on 2026-12-23).",
+          "start": {"kind": "cond", "word": "if pushed"},
+          "short": "on pushes to main, and by dispatch; builds the site, then deploys it; seven runs, each passed",
+          "shown": "GitHub Pages workflow {kind|process}"
+        },
+        {
+          "name": "release",
+          "sys": "build-and-ci-skeleton",
+          "kind": "process",
+          "created": "on a pushed version tag, plain or lettered, with or without a leading v",
+          "runs": "Checks the tag name, then builds and runs verifyReleasableMetadata with the tag given to the metadata check; it publishes nothing and holds no write permission.",
+          "note": "Built: .github/workflows/release.yml. It has not run on GitHub yet: no tag is pushed.",
+          "start": {"kind": "cond", "word": "if tagged"},
+          "short": "on a pushed version tag; verifies the tagged build, publishes nothing; not run yet",
+          "shown": "Release workflow {kind|process}"
+        },
+        {
+          "name": "ws-delete",
+          "sys": "cleanup",
+          "kind": "process",
+          "created": "once, in the last unit, after the data folder is re-verified",
+          "runs": "Copies the workspace's tools into the data folder, deletes the workspace and confirms the deletion.",
+          "note": "Planned, with nothing of it in the repository; its plan is in the Context Panel. It ran once outside it: the workspace's 10,234 files in 5,966 folders renamed aside after 1 of 5 tries and removed, the workspace and its rename target confirmed absent with 0 entries left over, and the old private repository clone's recorded path confirmed absent.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "once, in the last unit",
+          "shown": "workspace deletion {kind|process}"
+        }
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Which path does a repository take through the rewrite?",
+      "lede": "Pick a repository; the path lights up and ends at the system that finishes it.",
+      "alt": "Cross-system decision path",
+      "flows": [
+        {
+          "id": "repo",
+          "label": "which path",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "per repository: KotlinBottools first, then GKB2 and GKB, then BotTools and the private repositories",
+          "controls": [
+            {
+              "id": "repo",
+              "label": "Repository",
+              "def": "kbt",
+              "options": [
+                ["kbt", "KotlinBottools"],
+                ["gkb2", "GKB2"],
+                ["gkb", "GKB"],
+                ["bottools", "BotTools"],
+                ["private1", "First private repository"],
+                ["private2", "Second private repository"]
+              ]
+            }
+          ],
+          "names": {
+            "kbt": "KotlinBottools",
+            "gkb2": "GKB2",
+            "gkb": "GKB",
+            "bottools": "BotTools",
+            "private1": "First private repository",
+            "private2": "Second private repository"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a repository", "to purge"]},
+            "BK": {"c": 1, "r": 0, "k": "p", "sys": "backups-and-manifests", "t": ["backup mirror", "and manifest"]},
+            "PL": {"c": 2, "r": 0, "k": "p", "sys": "rewrite-pipeline", "t": ["rewrite", "pipeline"]},
+            "Q": {"c": 3, "r": 0, "k": "d", "sys": "rewrite-pipeline", "t": ["KotlinBottools?"]},
+            "G1": {"c": 4, "r": 0, "k": "p", "sys": "privacy-gate", "t": ["privacy gate", "Gate 1"]},
+            "SW": {"c": 5, "r": 0, "k": "t", "sys": "repository-swap", "t": ["pushed to the", "fresh repository"]},
+            "PR": {"c": 4, "r": 1, "k": "d", "sys": "rewrite-pipeline", "t": ["pull-request", "refs?"]},
+            "RPR": {"c": 5, "r": 1, "k": "t", "sys": "residual-exposure", "t": ["force-pushed;", "residual counted"]},
+            "TB": {"c": 5, "r": 2, "k": "d", "sys": "rewrite-pipeline", "t": ["first private", "repository?"]},
+            "CL": {"c": 6, "r": 2, "k": "t", "sys": "clone-realignment", "t": ["force-pushed;", "clone replaced"]},
+            "SRV": {"c": 6, "r": 3, "k": "t", "sys": "residual-exposure", "t": ["force-pushed;", "old ids served"]}
+          },
+          "edges": [
+            ["IN", "BK"],
+            ["BK", "PL"],
+            ["PL", "Q"],
+            ["Q", "G1", "yes"],
+            ["G1", "SW"],
+            ["Q", "PR", "no"],
+            ["PR", "RPR", "yes"],
+            ["PR", "TB", "no"],
+            ["TB", "CL", "yes"],
+            ["TB", "SRV", "no"]
+          ],
+          "paths": [
+            {
+              "id": "kbt",
+              "when": {"repo": "kbt"},
+              "path": ["IN", "BK", "PL", "Q", "G1", "SW"],
+              "outcome": "KotlinBottools: rewritten with the path scrub in the same run, Gate 1 passed, then pushed to KotlinBottools-next, never to the old repository; the swap carries it on.",
+              "irrelevant": []
+            },
+            {
+              "id": "gkb2",
+              "when": {"repo": "gkb2"},
+              "path": ["IN", "BK", "PL", "Q", "PR", "RPR"],
+              "outcome": "GKB2: force-pushed in place; 70 of its 81 purged blobs stay reachable through refs/pull/6/head, counted and reported.",
+              "irrelevant": []
+            },
+            {
+              "id": "gkb",
+              "when": {"repo": "gkb"},
+              "path": ["IN", "BK", "PL", "Q", "PR", "TB", "SRV"],
+              "outcome": "GKB: force-pushed in place; every old object is still served by id, measured and reported.",
+              "irrelevant": []
+            },
+            {
+              "id": "bottools",
+              "when": {"repo": "bottools"},
+              "path": ["IN", "BK", "PL", "Q", "PR", "RPR"],
+              "outcome": "BotTools: force-pushed in place; all 39 purged blobs stay reachable through refs/pull/2/head and refs/pull/3/head, counted and reported.",
+              "irrelevant": []
+            },
+            {
+              "id": "private1",
+              "when": {"repo": "private1"},
+              "path": ["IN", "BK", "PL", "Q", "PR", "TB", "CL"],
+              "outcome": "First private repository: force-pushed in place and its residual measured, then its local clone replaced by a fresh one at the same path.",
+              "irrelevant": []
+            },
+            {
+              "id": "private2",
+              "when": {"repo": "private2"},
+              "path": ["IN", "BK", "PL", "Q", "PR", "TB", "SRV"],
+              "outcome": "Second private repository: force-pushed in place; every old object is still served by id, measured and reported.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "KotlinBottools from its rewrite to public",
+      "lede": "One interaction that crosses systems: step through it, or click any message.",
+      "alt": "Cross-system sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "backups", "n": "backups", "sys": "backups-and-manifests"},
+          {"id": "pipeline", "n": "pipeline", "sys": "rewrite-pipeline"},
+          {"id": "privacy-gate", "n": "privacy gate", "sys": "privacy-gate"},
+          {"id": "swap", "n": "swap", "sys": "repository-swap"},
+          {"id": "realignment", "n": "realignment", "sys": "clone-realignment"},
+          {"id": "hygiene", "n": "hygiene", "sys": "repository-hygiene"},
+          {"id": "github", "n": "GitHub", "side": "external"}
+        ],
+        "steps": [
+          {
+            "id": "fresh-mirror-backup",
+            "from": "pipeline",
+            "to": "backups",
+            "label": "fresh mirror, backup",
+            "n": "At unit 3's start, with nothing landing on KotlinBottools meanwhile: a fresh mirror, its untouched backup, the manifest, the expectation row and the positive control."
+          },
+          {
+            "id": "gate-1",
+            "from": "pipeline",
+            "to": "privacy-gate",
+            "label": "Gate 1",
+            "n": "After the rewrite with the path scrub and its post-run checks: Gate 1 over the rewritten mirror, the other five mirrors' commit messages and identities, and the pre-rewrite repository's issue and pull-request texts."
+          },
+          {
+            "id": "no-hits",
+            "from": "privacy-gate",
+            "to": "pipeline",
+            "label": "no hits",
+            "ret": true,
+            "n": "Any hit outside the reviewed allow-list stops KotlinBottools before its push."
+          },
+          {
+            "id": "create-kotlinbottools-next",
+            "from": "swap",
+            "to": "github",
+            "label": "create KotlinBottools-next",
+            "n": "Created private with no README and set to the old repository's settings; its id is recorded, the key of every later check."
+          },
+          {
+            "id": "mirror-push",
+            "from": "pipeline",
+            "to": "github",
+            "label": "mirror push",
+            "n": "From a second remote on the mirror: a dry run, then the push, both tallied; then per-ref verification, a fresh mirror, the exit tests and the probe that no old id resolves."
+          },
+          {
+            "id": "number-walk-links",
+            "from": "swap",
+            "to": "github",
+            "label": "number walk, links",
+            "n": "Numbers 1 to N in order: each issue transferred, each pull request reproduced by a closed placeholder, each checked on its number; every recorded link kept or re-created."
+          },
+          {
+            "id": "gate-2",
+            "from": "swap",
+            "to": "privacy-gate",
+            "label": "Gate 2",
+            "n": "Over the reproduced issues, placeholders and comments, before the renames."
+          },
+          {
+            "id": "renames-archive",
+            "from": "swap",
+            "to": "github",
+            "label": "renames, archive",
+            "n": "The old repository takes its legacy name, private and archived; the fresh one takes the name KotlinBottools, its id checked."
+          },
+          {
+            "id": "fetch-checked-by-id",
+            "from": "realignment",
+            "to": "github",
+            "label": "fetch, checked by id",
+            "n": "This working directory realigned in place: fetch, reset, reflog expiry and gc, then the push-safety proof before any push leaves it."
+          },
+          {
+            "id": "pull-request-secret-scan",
+            "from": "hygiene",
+            "to": "github",
+            "label": "pull request, Secret scan",
+            "n": "The hygiene files landed on the fresh repository's main once the Secret scan workflow had passed on their pull request, its first run."
+          },
+          {
+            "id": "gate-3-id-check",
+            "from": "swap",
+            "to": "privacy-gate",
+            "label": "Gate 3, id check",
+            "n": "Over a fresh mirror of the fresh repository, its issues, placeholders and comments, and every file the phase's landings put on it."
+          },
+          {
+            "id": "public-scanning-on",
+            "from": "swap",
+            "to": "github",
+            "label": "public, scanning on",
+            "n": "The visibility change, then secret scanning and push protection enabled and verified; the anonymous measurements follow."
+          }
+        ],
+        "phases": [
+          {"id": "rewrite", "label": "REWRITE", "from": "fresh-mirror-backup", "to": "no-hits"},
+          {"id": "swap", "label": "SWAP", "from": "create-kotlinbottools-next", "to": "renames-archive"},
+          {"id": "realign", "label": "REALIGN", "from": "fetch-checked-by-id", "to": "fetch-checked-by-id"},
+          {"id": "publish", "label": "PUBLISH", "from": "pull-request-secret-scan", "to": "public-scanning-on"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles across systems",
+      "lede": "The library from source to a release, the rewrite's units, one repository's rewrite, the workspace.",
+      "cards": [
+        {
+          "id": "library-source-to-release",
+          "title": "The library, source to a release",
+          "sub": "the build and CI skeleton",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "compile-at-kotlin-2-5", "text": "compile at Kotlin 2.5, explicit API", "part": "sys:build-and-ci-skeleton", "phase": "start"},
+                {
+                  "id": "detekt-abi-check-dokka-with",
+                  "text": "detekt, the ABI check, Dokka with no warning",
+                  "part": "sys:build-and-ci-skeleton",
+                  "phase": "start"
+                },
+                {"id": "seven-test-sets", "text": "the seven test sets", "part": "sys:build-and-ci-skeleton", "phase": "run"},
+                {
+                  "id": "java-floor-logging-backend-release",
+                  "text": "Java floor, logging backend, release metadata, no published test fixtures",
+                  "part": "sys:build-and-ci-skeleton",
+                  "phase": "run"
+                },
+                {
+                  "id": "umbrella-s-sources-javadoc-jars",
+                  "text": "the umbrella's sources and javadoc jars guarded",
+                  "part": "sys:build-and-ci-skeleton",
+                  "phase": "run"
+                },
+                {"id": "ci-on-every-pull-request", "text": "CI on every pull request and push to main", "part": "sys:build-and-ci-skeleton", "phase": "stop"},
+                {
+                  "id": "github-pages-site-api-reference",
+                  "text": "GitHub Pages: the site, the API reference at api/",
+                  "part": "sys:build-and-ci-skeleton",
+                  "phase": "stop"
+                },
+                {"id": "release-version-tag-verified", "text": "Release: a version tag verified", "part": "sys:build-and-ci-skeleton", "phase": "stop"}
+              ]
+            },
+            {
+              "id": "nothing-is-published-all-six",
+              "kind": "note",
+              "text": "**Nothing is published.** All six artifacts stand at 1.0.0-SNAPSHOT; the Release workflow verifies a tagged build and its release metadata and publishes nothing, and the release to Maven Central is a later unit of the roadmap.",
+              "phase": "stop"
+            }
+          ]
+        },
+        {
+          "id": "phase-unit-by-unit",
+          "title": "The phase, unit by unit",
+          "sub": "each unit lands through its own pull request",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "preparation", "text": "preparation", "part": "sys:toolchain", "phase": "start"},
+                {"id": "transfer-rehearsal", "text": "transfer rehearsal", "part": "sys:repository-swap", "phase": "start"},
+                {"id": "kotlinbottools-rewrite-swap", "text": "KotlinBottools rewrite and swap", "part": "sys:rewrite-pipeline", "phase": "run"},
+                {"id": "repository-hygiene", "text": "repository hygiene", "part": "sys:repository-hygiene", "phase": "run"},
+                {"id": "kotlinbottools-made-public", "text": "KotlinBottools made public", "part": "sys:repository-swap", "phase": "stop"},
+                {"id": "gkb2-gkb", "text": "GKB2 and GKB", "part": "sys:rewrite-pipeline", "phase": "run"},
+                {"id": "bottools-private-repositories", "text": "BotTools and the private repositories", "part": "sys:rewrite-pipeline", "phase": "run"},
+                {"id": "residual-report-cleanup", "text": "residual report and cleanup", "part": "sys:cleanup", "phase": "stop"}
+              ]
+            },
+            {
+              "id": "no-unit-stops-for-person",
+              "kind": "note",
+              "text": "**No unit stops for a person** before a push, a force-push or the visibility change: every stop is a failed verification, and nothing lands on KotlinBottools while unit 3 runs (architecture §8, §11).",
+              "phase": "stop"
+            }
+          ]
+        },
+        {
+          "id": "one-repository-s-rewrite",
+          "title": "One repository's rewrite",
+          "sub": "each stage a gate",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "list-proof-pre-run-checks", "text": "list proof, pre-run checks", "part": "sys:rewrite-pipeline", "phase": "start"},
+                {"id": "positive-control", "text": "positive control", "part": "sys:backups-and-manifests", "phase": "start"},
+                {"id": "one-filter-repo-invocation", "text": "one filter-repo invocation", "part": "sys:rewrite-pipeline", "phase": "run"},
+                {"id": "post-run-checks", "text": "post-run checks", "part": "sys:rewrite-pipeline", "phase": "run"},
+                {"id": "push-preparation", "text": "push preparation", "part": "sys:rewrite-pipeline", "phase": "run"},
+                {"id": "push-on-request", "text": "push, on request", "part": "sys:rewrite-pipeline", "phase": "stop"},
+                {"id": "per-ref-verification", "text": "per-ref verification", "part": "sys:rewrite-pipeline", "phase": "stop"},
+                {"id": "fresh-mirror-exit-tests", "text": "fresh mirror, exit tests", "part": "sys:rewrite-pipeline", "phase": "stop"},
+                {"id": "residual-probes", "text": "residual probes", "part": "sys:residual-exposure", "phase": "stop"}
+              ]
+            },
+            {
+              "id": "failure-before-push-discards-mirror",
+              "kind": "note",
+              "text": "**A failure before the push** discards the mirror and changes nothing on GitHub; after it, the unit reports the tally and never repeats the push blindly (architecture §6.4, §8).",
+              "phase": "stop"
+            }
+          ]
+        },
+        {
+          "id": "workspace-data-folder",
+          "title": "The workspace and the data folder",
+          "sub": "both outside every repository",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "ws-data-created-access-checked", "text": "WS and DATA created, access checked", "part": "sys:toolchain", "phase": "start"},
+                {"id": "data-copied-copy-verified", "text": "data copied, COPY-VERIFIED", "part": "sys:legacy-data-copy", "phase": "start"},
+                {
+                  "id": "backups-mirrors-fresh-mirrors-in",
+                  "text": "backups, mirrors and fresh mirrors in WS",
+                  "part": "sys:backups-and-manifests",
+                  "phase": "run"
+                },
+                {"id": "data-re-verified", "text": "DATA re-verified", "part": "sys:cleanup", "phase": "stop"},
+                {"id": "tools-copied-into-data", "text": "tools copied into DATA", "part": "sys:cleanup", "phase": "stop"},
+                {"id": "ws-deleted-deletion-confirmed", "text": "WS deleted, deletion confirmed", "part": "sys:cleanup", "phase": "stop"}
+              ]
+            },
+            {
+              "id": "data-outlives-phase-nothing-under",
+              "kind": "note",
+              "text": "**DATA outlives the phase.** Nothing under it is committed, printed or quoted; the records and the report carry counts only (architecture §5, §6.7).",
+              "phase": "stop"
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "first-phase-prepare-compile", "mark": {"phase": "start"}, "text": "first phase: prepare, compile"},
+        {"id": "middle-phase-rewrite-land-test", "mark": {"phase": "run"}, "text": "middle phase: rewrite, land, test, check"},
+        {"id": "last-phase-push-prove-publish", "mark": {"phase": "stop"}, "text": "last phase: push, prove, publish, finish"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "internal-tooling",
+              "system": "internal-tooling",
+              "part": "sys:internal-tooling",
+              "cells": [
+                {"text": "internal-tooling", "head": true},
+                "built — nothing of its own: its one core group, repository-hygiene, is built (its row below); its three optional groups are planned"
+              ]
+            },
+            {
+              "id": "workspace-lifecycle",
+              "system": "workspace-lifecycle",
+              "part": "sys:workspace-lifecycle",
+              "cells": [{"text": "workspace-lifecycle", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "toolchain",
+              "system": "toolchain",
+              "part": "sys:toolchain",
+              "cells": [{"text": "toolchain", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "backups-manifests",
+              "system": "backups-and-manifests",
+              "part": "sys:backups-and-manifests",
+              "cells": [{"text": "backups-and-manifests", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "legacy-data-copy",
+              "system": "legacy-data-copy",
+              "part": "sys:legacy-data-copy",
+              "cells": [{"text": "legacy-data-copy", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "cleanup",
+              "system": "cleanup",
+              "part": "sys:cleanup",
+              "cells": [{"text": "cleanup", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "rewrite-cut-over",
+              "system": "rewrite-and-cut-over",
+              "part": "sys:rewrite-and-cut-over",
+              "cells": [{"text": "rewrite-and-cut-over", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "rewrite-pipeline",
+              "system": "rewrite-pipeline",
+              "part": "sys:rewrite-pipeline",
+              "cells": [{"text": "rewrite-pipeline", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "repository-swap",
+              "system": "repository-swap",
+              "part": "sys:repository-swap",
+              "cells": [{"text": "repository-swap", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "clone-realignment",
+              "system": "clone-realignment",
+              "part": "sys:clone-realignment",
+              "cells": [{"text": "clone-realignment", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "exposure-proof",
+              "system": "exposure-proof",
+              "part": "sys:exposure-proof",
+              "cells": [{"text": "exposure-proof", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "privacy-gate",
+              "system": "privacy-gate",
+              "part": "sys:privacy-gate",
+              "cells": [{"text": "privacy-gate", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "residual-exposure",
+              "system": "residual-exposure",
+              "part": "sys:residual-exposure",
+              "cells": [{"text": "residual-exposure", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "repository-hygiene",
+              "system": "repository-hygiene",
+              "part": "sys:repository-hygiene",
+              "cells": [
+                {"text": "repository-hygiene", "head": true},
+                "The workflow fails its run on a finding (status 1) or a scan it cannot verify (status 2), with an error annotation; the canary fails it when the rules stop finding planted secrets, the allowlist controls when the one table exempts more than its match. The log shows only counts, rule ids, exit statuses and fixed markers, never a path, a match or a secret; nothing is retried. It has run 58 times on GitHub, 57 completed with success and one cancelled (read on 2026-12-23)."
+              ]
+            },
+            {
+              "id": "command-model",
+              "system": "command-model",
+              "part": "sys:command-model",
+              "cells": [{"text": "command-model", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "bot-runtime",
+              "system": "bot-runtime",
+              "part": "sys:bot-runtime",
+              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "storage",
+              "system": "storage",
+              "part": "sys:storage",
+              "cells": [
+                {"text": "storage", "head": true},
+                "A failure of a store is in the `Result` and is a `StorageException` of one of six kinds: `NotFound`, from a read of one thing alone, `Conflict`, `Busy`, the one that can pass on its own, `SchemaTooNew`, `Corrupt` and `Unexpected`; no message holds a stored text. A bad text, limit or position throws `IllegalArgumentException`, an `update`'s transform throws through unwrapped, and a cancelled caller gets its `CancellationException` with nothing applied. `InMemoryStorage` returns `NotFound` alone. Nothing is retried. {gap|An ignored `Result` goes unnoticed.}"
+              ]
+            },
+            {
+              "id": "outbound-http",
+              "system": "outbound-http",
+              "part": "sys:outbound-http",
+              "cells": [{"text": "outbound-http", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "stats-framework",
+              "system": "stats-framework",
+              "part": "sys:stats-framework",
+              "cells": [{"text": "stats-framework", "head": true}, "planned — nothing built yet"]
+            },
+            {"id": "plugins", "system": "plugins", "part": "sys:plugins", "cells": [{"text": "plugins", "head": true}, "planned — nothing built yet"]},
+            {
+              "id": "build-ci-skeleton",
+              "system": "build-and-ci-skeleton",
+              "part": "sys:build-and-ci-skeleton",
+              "cells": [
+                {"text": "build-and-ci-skeleton", "head": true},
+                "A failed check fails the build with its task's message: Dokka on a warning or an undocumented declaration, `apiCheck` on a change to an ABI dump, `detektMain` on a swallowed cancellation, `detektMain` and `detektTest` on a call to `mapCatching` or `recoverCatching` in any library module, every detekt task on an import of `java.time.Instant`, `Clock` or `Duration` in `bottools-core`,`verifyNoLoggingBackend` naming the jar, its coordinates and the fix, `verifyReleasableMetadata` on a dependency edge that is not pinned strictly, `verifyNoPublishedTestFixtures` on a test-fixtures variant or capability in a module's metadata, naming each and the fix, on metadata it cannot read and on metadata with no variant to verify. The scans return a `Result` and their tasks turn a failure into a failed build; nothing is retried. On GitHub, CI has run 22 times, twenty completed with success, one failed and one cancelled, and GitHub Pages ten times, each with success (read on 2026-12-23). {gap|The Release workflow has not run yet: no tag is pushed.}"
+              ]
+            },
+            {
+              "id": "failure-result",
+              "system": "failure-and-result",
+              "part": "sys:failure-and-result",
+              "cells": [
+                {"text": "failure-and-result", "head": true},
+                "An expected failure is a `BotToolsException`, carried as the failure of a `Result`: stackless, its suppression kept on, a lower-level exception passed as its cause. `ValueFormatException` is the parse failure: its message names the `expected` phrase, never the input, and a blank phrase throws `IllegalArgumentException`. `foldFailure` ends a chain: a `BotToolsException` goes to `onFailure`, a captured `CancellationException` is thrown as the cause of an `IllegalStateException`, so the folding coroutine fails, and any other failure is rethrown; `flatMap` and `recoverFailure` pass every other failure through as a value. `suspendCatching` captures every `Exception` but throws the caller's own cancellation once the caller is no longer active; an `Error` is never caught. Nothing is retried."
+              ]
+            },
+            {
+              "id": "ids-names",
+              "system": "ids-and-names",
+              "part": "sys:ids-and-names",
+              "cells": [
+                {"text": "ids-and-names", "head": true},
+                "Each name's `parse` returns its failure as a `Result` holding a `ValueFormatException` and never throws, for any text; its `expected` is the grammar's phrase, never the text. The constructors throw `IllegalArgumentException`: an id's for `0`, a name's for a text outside the grammar, which makes the constructor the way in for literals only. Nothing is retried or logged."
+              ]
+            },
+            {
+              "id": "text-codecs",
+              "system": "text-codecs",
+              "part": "sys:text-codecs",
+              "cells": [
+                {"text": "text-codecs", "head": true},
+                "`parse` and `decode` return a `Result` and never throw, for any text: one a codec refuses is a failure holding a `ValueFormatException` with the codec's own phrase, never the text; a list's failure does not say which item was wrong. A factory throws `IllegalArgumentException` for a bad argument, and `encode` and `format` for a value the codec cannot hold. Nothing is retried or logged."
+              ]
+            },
+            {"id": "settings", "system": "settings", "part": "sys:settings", "cells": [{"text": "settings", "head": true}, "planned — nothing built yet"]},
+            {
+              "id": "logging-events",
+              "system": "logging-events",
+              "part": "sys:logging-events",
+              "cells": [
+                {"text": "logging-events", "head": true},
+                "An exception of an event's block or of the logging backend never reaches the caller: plain lines at WARN report it, with no key and no value of a field. An `Error` passes through. `EventName`'s constructor and a catalogue's `event` throw `IllegalArgumentException` for a bad name; `EventName.parse` returns a `Result`. Nothing is retried."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "internal-tooling",
+              "system": "internal-tooling",
+              "part": "sys:internal-tooling",
+              "cells": [
+                {"text": "internal-tooling", "head": true},
+                "built — nothing of its own: its one core group, repository-hygiene, is built (its row below); its three optional groups are planned"
+              ]
+            },
+            {
+              "id": "workspace-lifecycle",
+              "system": "workspace-lifecycle",
+              "part": "sys:workspace-lifecycle",
+              "cells": [{"text": "workspace-lifecycle", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "toolchain",
+              "system": "toolchain",
+              "part": "sys:toolchain",
+              "cells": [{"text": "toolchain", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "backups-manifests",
+              "system": "backups-and-manifests",
+              "part": "sys:backups-and-manifests",
+              "cells": [{"text": "backups-and-manifests", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "legacy-data-copy",
+              "system": "legacy-data-copy",
+              "part": "sys:legacy-data-copy",
+              "cells": [{"text": "legacy-data-copy", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "cleanup",
+              "system": "cleanup",
+              "part": "sys:cleanup",
+              "cells": [{"text": "cleanup", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "rewrite-cut-over",
+              "system": "rewrite-and-cut-over",
+              "part": "sys:rewrite-and-cut-over",
+              "cells": [{"text": "rewrite-and-cut-over", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "rewrite-pipeline",
+              "system": "rewrite-pipeline",
+              "part": "sys:rewrite-pipeline",
+              "cells": [{"text": "rewrite-pipeline", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "repository-swap",
+              "system": "repository-swap",
+              "part": "sys:repository-swap",
+              "cells": [{"text": "repository-swap", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "clone-realignment",
+              "system": "clone-realignment",
+              "part": "sys:clone-realignment",
+              "cells": [{"text": "clone-realignment", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "exposure-proof",
+              "system": "exposure-proof",
+              "part": "sys:exposure-proof",
+              "cells": [{"text": "exposure-proof", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "privacy-gate",
+              "system": "privacy-gate",
+              "part": "sys:privacy-gate",
+              "cells": [{"text": "privacy-gate", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "residual-exposure",
+              "system": "residual-exposure",
+              "part": "sys:residual-exposure",
+              "cells": [{"text": "residual-exposure", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "repository-hygiene",
+              "system": "repository-hygiene",
+              "part": "sys:repository-hygiene",
+              "cells": [
+                {"text": "repository-hygiene", "head": true},
+                "No consumer seam: a further suppression is one more `[[allowlists]]` table scoped to one rule and one path, with its reason in `description` and its own fixtures in the allowlist controls."
+              ]
+            },
+            {
+              "id": "command-model",
+              "system": "command-model",
+              "part": "sys:command-model",
+              "cells": [{"text": "command-model", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "bot-runtime",
+              "system": "bot-runtime",
+              "part": "sys:bot-runtime",
+              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "storage",
+              "system": "storage",
+              "part": "sys:storage",
+              "cells": [
+                {"text": "storage", "head": true},
+                "The four stores, `AccountLinkStore`, `GuildSettingStore`, `JobStateStore` and `PluginKvStore`: Stable Core to call, Experimental to implement, behind `@ExperimentalForInheritanceBotToolsApi`. Each of the six failure kinds is open, their base closed. {gap|`InMemoryStorage`, the failures and the values carry no stability marker. The suite that states the stores' contract is not published.}"
+              ]
+            },
+            {
+              "id": "outbound-http",
+              "system": "outbound-http",
+              "part": "sys:outbound-http",
+              "cells": [{"text": "outbound-http", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "stats-framework",
+              "system": "stats-framework",
+              "part": "sys:stats-framework",
+              "cells": [{"text": "stats-framework", "head": true}, "planned — nothing built yet"]
+            },
+            {"id": "plugins", "system": "plugins", "part": "sys:plugins", "cells": [{"text": "plugins", "head": true}, "planned — nothing built yet"]},
+            {
+              "id": "build-ci-skeleton",
+              "system": "build-and-ci-skeleton",
+              "part": "sys:build-and-ci-skeleton",
+              "cells": [
+                {"text": "build-and-ci-skeleton", "head": true},
+                "No consumer seam: the two convention plugins, `bottools.kotlin-library` and `bottools.published-library`, are applied inside this build only. The library's tiers are marked by `bottools-core`'s three stability markers: `@SupportedExtension`; the opt-in `@ExperimentalBotToolsApi`, whose declarations the ABI check leaves out of the dumps; and the opt-in `@ExperimentalForInheritanceBotToolsApi`, at the error level, for implementing, delegating to or subclassing a seam gated with `@SubclassOptInRequired`, which storage's four stores carry."
+              ]
+            },
+            {
+              "id": "failure-result",
+              "system": "failure-and-result",
+              "part": "sys:failure-and-result",
+              "cells": [
+                {"text": "failure-and-result", "head": true},
+                "`BotToolsException` is abstract with one protected constructor, so a failure kind in another module, an application or a plugin extends it; `ValueFormatException` is open. Neither carries a stability marker. The three helpers are `inline`, so their bodies, compiled into the caller, commit the library to `Result.fold`, `BotToolsException`, `CancellationException` and `IllegalStateException`."
+              ]
+            },
+            {
+              "id": "ids-names",
+              "system": "ids-and-names",
+              "part": "sys:ids-and-names",
+              "cells": [
+                {"text": "ids-and-names", "head": true},
+                "No seam: the eleven types are final value classes. Each name's public companion is where the module that owns a value defines its constant, as an extension property. No type carries a stability marker."
+              ]
+            },
+            {
+              "id": "text-codecs",
+              "system": "text-codecs",
+              "part": "sys:text-codecs",
+              "cells": [
+                {"text": "text-codecs", "head": true},
+                "Two seams, both `@SupportedExtension`: `TextParser`, a `fun interface` whose one member stays its only one, so a lambda is a parser; and `TextCodec`, whose new members arrive only with defaults. The supplied codecs are the worked examples; their classes are internal. {gap|`TextCodecs` carries no stability marker in the code. The library does not check that a consumer's codec keeps the contract.}"
+              ]
+            },
+            {"id": "settings", "system": "settings", "part": "sys:settings", "cells": [{"text": "settings", "head": true}, "planned — nothing built yet"]},
+            {
+              "id": "logging-events",
+              "system": "logging-events",
+              "part": "sys:logging-events",
+              "cells": [
+                {"text": "logging-events", "head": true},
+                "`EventCatalogue`, an abstract class a module extends once with an object. `EventName`, `EventLog` and `EventFields` are final. All four are Experimental, behind `@ExperimentalBotToolsApi`. {gap|Nothing checks that names are unique across catalogues.}"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "test classes · tests; the Build and CI skeleton's, build-logic's own",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "wide": true,
+          "columns": [
+            {"id": "system", "text": "System"},
+            {"id": "gating", "text": "gating", "number": true},
+            {"id": "component", "text": "component", "number": true},
+            {"id": "integration", "text": "integration", "number": true},
+            {"id": "deterministic", "text": "deterministic", "number": true},
+            {"id": "e2e", "text": "e2e", "number": true},
+            {"id": "nonfunctional", "text": "nonfunctional", "number": true},
+            {"id": "uat", "text": "uat", "number": true}
+          ],
+          "rows": [
+            {
+              "id": "internal-tooling",
+              "system": "internal-tooling",
+              "part": "sys:internal-tooling",
+              "cells": [
+                {"text": "internal-tooling", "head": true},
+                {
+                  "text": "built — no tests of its own: its one core group, repository-hygiene, is built (its row below); its three optional groups are planned",
+                  "span": 7
+                }
+              ]
+            },
+            {
+              "id": "workspace-lifecycle",
+              "system": "workspace-lifecycle",
+              "part": "sys:workspace-lifecycle",
+              "cells": [{"text": "workspace-lifecycle", "head": true}, {"text": "planned — no tests yet", "span": 7}]
+            },
+            {
+              "id": "toolchain",
+              "system": "toolchain",
+              "part": "sys:toolchain",
+              "cells": [{"text": "toolchain", "head": true}, {"text": "planned — no tests yet", "span": 7}]
+            },
+            {
+              "id": "backups-manifests",
+              "system": "backups-and-manifests",
+              "part": "sys:backups-and-manifests",
+              "cells": [{"text": "backups-and-manifests", "head": true}, {"text": "planned — no tests in the repository", "span": 7}]
+            },
+            {
+              "id": "legacy-data-copy",
+              "system": "legacy-data-copy",
+              "part": "sys:legacy-data-copy",
+              "cells": [{"text": "legacy-data-copy", "head": true}, {"text": "planned — no tests yet", "span": 7}]
+            },
+            {
+              "id": "cleanup",
+              "system": "cleanup",
+              "part": "sys:cleanup",
+              "cells": [{"text": "cleanup", "head": true}, {"text": "planned — no tests in the repository", "span": 7}]
+            },
+            {
+              "id": "rewrite-cut-over",
+              "system": "rewrite-and-cut-over",
+              "part": "sys:rewrite-and-cut-over",
+              "cells": [{"text": "rewrite-and-cut-over", "head": true}, {"text": "planned — no tests yet", "span": 7}]
+            },
+            {
+              "id": "rewrite-pipeline",
+              "system": "rewrite-pipeline",
+              "part": "sys:rewrite-pipeline",
+              "cells": [{"text": "rewrite-pipeline", "head": true}, {"text": "planned — no tests in the repository", "span": 7}]
+            },
+            {
+              "id": "repository-swap",
+              "system": "repository-swap",
+              "part": "sys:repository-swap",
+              "cells": [{"text": "repository-swap", "head": true}, {"text": "planned — no tests in the repository", "span": 7}]
+            },
+            {
+              "id": "clone-realignment",
+              "system": "clone-realignment",
+              "part": "sys:clone-realignment",
+              "cells": [{"text": "clone-realignment", "head": true}, {"text": "planned — no tests in the repository", "span": 7}]
+            },
+            {
+              "id": "exposure-proof",
+              "system": "exposure-proof",
+              "part": "sys:exposure-proof",
+              "cells": [{"text": "exposure-proof", "head": true}, {"text": "planned — no tests yet", "span": 7}]
+            },
+            {
+              "id": "privacy-gate",
+              "system": "privacy-gate",
+              "part": "sys:privacy-gate",
+              "cells": [{"text": "privacy-gate", "head": true}, {"text": "planned — no tests in the repository", "span": 7}]
+            },
+            {
+              "id": "residual-exposure",
+              "system": "residual-exposure",
+              "part": "sys:residual-exposure",
+              "cells": [{"text": "residual-exposure", "head": true}, {"text": "planned — no tests in the repository", "span": 7}]
+            },
+            {
+              "id": "repository-hygiene",
+              "system": "repository-hygiene",
+              "part": "sys:repository-hygiene",
+              "cells": [
+                {"text": "repository-hygiene", "head": true},
+                {"text": "No test classes: the canary and the allowlist controls check the configuration inside each workflow run.", "span": 7}
+              ]
+            },
+            {
+              "id": "command-model",
+              "system": "command-model",
+              "part": "sys:command-model",
+              "cells": [{"text": "command-model", "head": true}, {"text": "planned — no tests yet", "span": 7}]
+            },
+            {
+              "id": "bot-runtime",
+              "system": "bot-runtime",
+              "part": "sys:bot-runtime",
+              "cells": [{"text": "bot-runtime", "head": true}, {"text": "planned — no tests yet", "span": 7}]
+            },
+            {
+              "id": "storage",
+              "system": "storage",
+              "part": "sys:storage",
+              "cells": [
+                {"text": "storage", "head": true},
+                {"text": "1 · 21", "number": true},
+                {"text": "12 · 146", "number": true},
+                {"text": "0", "number": true},
+                {"text": "4 · 10", "number": true},
+                {"text": "0", "number": true},
+                {"text": "2 · 4", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "id": "outbound-http",
+              "system": "outbound-http",
+              "part": "sys:outbound-http",
+              "cells": [{"text": "outbound-http", "head": true}, {"text": "planned — no tests yet", "span": 7}]
+            },
+            {
+              "id": "stats-framework",
+              "system": "stats-framework",
+              "part": "sys:stats-framework",
+              "cells": [{"text": "stats-framework", "head": true}, {"text": "planned — no tests yet", "span": 7}]
+            },
+            {
+              "id": "plugins",
+              "system": "plugins",
+              "part": "sys:plugins",
+              "cells": [{"text": "plugins", "head": true}, {"text": "planned — no tests yet", "span": 7}]
+            },
+            {
+              "id": "build-ci-skeleton",
+              "system": "build-and-ci-skeleton",
+              "part": "sys:build-and-ci-skeleton",
+              "cells": [
+                {"text": "build-and-ci-skeleton", "head": true},
+                {"text": "3 · 29", "number": true},
+                {"text": "16 · 180", "number": true},
+                {"text": "17 · 111", "number": true},
+                {"text": "5 · 47", "number": true},
+                {"text": "4 · 16", "number": true},
+                {"text": "2 · 13", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "id": "failure-result",
+              "system": "failure-and-result",
+              "part": "sys:failure-and-result",
+              "cells": [
+                {"text": "failure-and-result", "head": true},
+                {"text": "3 · 3", "number": true},
+                {"text": "6 · 56", "number": true},
+                {"text": "1 · 29", "number": true},
+                {"text": "2 · 4", "number": true},
+                {"text": "0", "number": true},
+                {"text": "1 · 1", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "id": "ids-names",
+              "system": "ids-and-names",
+              "part": "sys:ids-and-names",
+              "cells": [
+                {"text": "ids-and-names", "head": true},
+                {"text": "2 · 2", "number": true},
+                {"text": "5 · 24", "number": true},
+                {"text": "1 · 1", "number": true},
+                {"text": "3 · 18", "number": true},
+                {"text": "0", "number": true},
+                {"text": "1 · 4", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "id": "text-codecs",
+              "system": "text-codecs",
+              "part": "sys:text-codecs",
+              "cells": [
+                {"text": "text-codecs", "head": true},
+                {"text": "1 · 6", "number": true},
+                {"text": "12 · 72", "number": true},
+                {"text": "2 · 16", "number": true},
+                {"text": "9 · 35", "number": true},
+                {"text": "0", "number": true},
+                {"text": "1 · 4", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "id": "settings",
+              "system": "settings",
+              "part": "sys:settings",
+              "cells": [{"text": "settings", "head": true}, {"text": "planned — no tests yet", "span": 7}]
+            },
+            {
+              "id": "logging-events",
+              "system": "logging-events",
+              "part": "sys:logging-events",
+              "cells": [
+                {"text": "logging-events", "head": true},
+                {"text": "1 · 4", "number": true},
+                {"text": "4 · 29", "number": true},
+                {"text": "1 · 4", "number": true},
+                {"text": "2 · 8", "number": true},
+                {"text": "0", "number": true},
+                {"text": "1 · 4", "number": true},
+                {"text": "0", "number": true}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "internal-tooling",
+              "system": "internal-tooling",
+              "part": "sys:internal-tooling",
+              "cells": [
+                {"text": "internal-tooling", "head": true},
+                "built — nothing of its own: its one core group, repository-hygiene, is built (its row below); its three optional groups are planned"
+              ]
+            },
+            {
+              "id": "workspace-lifecycle",
+              "system": "workspace-lifecycle",
+              "part": "sys:workspace-lifecycle",
+              "cells": [{"text": "workspace-lifecycle", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "toolchain",
+              "system": "toolchain",
+              "part": "sys:toolchain",
+              "cells": [{"text": "toolchain", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "backups-manifests",
+              "system": "backups-and-manifests",
+              "part": "sys:backups-and-manifests",
+              "cells": [{"text": "backups-and-manifests", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "legacy-data-copy",
+              "system": "legacy-data-copy",
+              "part": "sys:legacy-data-copy",
+              "cells": [{"text": "legacy-data-copy", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "cleanup",
+              "system": "cleanup",
+              "part": "sys:cleanup",
+              "cells": [{"text": "cleanup", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "rewrite-cut-over",
+              "system": "rewrite-and-cut-over",
+              "part": "sys:rewrite-and-cut-over",
+              "cells": [{"text": "rewrite-and-cut-over", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "rewrite-pipeline",
+              "system": "rewrite-pipeline",
+              "part": "sys:rewrite-pipeline",
+              "cells": [{"text": "rewrite-pipeline", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "repository-swap",
+              "system": "repository-swap",
+              "part": "sys:repository-swap",
+              "cells": [{"text": "repository-swap", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "clone-realignment",
+              "system": "clone-realignment",
+              "part": "sys:clone-realignment",
+              "cells": [{"text": "clone-realignment", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "exposure-proof",
+              "system": "exposure-proof",
+              "part": "sys:exposure-proof",
+              "cells": [{"text": "exposure-proof", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "privacy-gate",
+              "system": "privacy-gate",
+              "part": "sys:privacy-gate",
+              "cells": [{"text": "privacy-gate", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "residual-exposure",
+              "system": "residual-exposure",
+              "part": "sys:residual-exposure",
+              "cells": [{"text": "residual-exposure", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "repository-hygiene",
+              "system": "repository-hygiene",
+              "part": "sys:repository-hygiene",
+              "cells": [
+                {"text": "repository-hygiene", "head": true},
+                "No version and nothing published. gitleaks is pinned to 8.30.1 by its release archive's sha256, and the checkout action to a commit."
+              ]
+            },
+            {
+              "id": "command-model",
+              "system": "command-model",
+              "part": "sys:command-model",
+              "cells": [{"text": "command-model", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "bot-runtime",
+              "system": "bot-runtime",
+              "part": "sys:bot-runtime",
+              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "storage",
+              "system": "storage",
+              "part": "sys:storage",
+              "cells": [
+                {"text": "storage", "head": true},
+                "`1.0.0-SNAPSHOT` in `bottools-core`, nothing published. `bottools-core`'s ABI dump holds the package's 15 public declarations with their members, and `apiCheck` fails the build on any change to it. The value types are plain classes, so each can gain a property. {gap|The dump does not show the gate on the stores; a component test reads it from their class files.}"
+              ]
+            },
+            {
+              "id": "outbound-http",
+              "system": "outbound-http",
+              "part": "sys:outbound-http",
+              "cells": [{"text": "outbound-http", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "stats-framework",
+              "system": "stats-framework",
+              "part": "sys:stats-framework",
+              "cells": [{"text": "stats-framework", "head": true}, "planned — nothing built yet"]
+            },
+            {"id": "plugins", "system": "plugins", "part": "sys:plugins", "cells": [{"text": "plugins", "head": true}, "planned — nothing built yet"]},
+            {
+              "id": "build-ci-skeleton",
+              "system": "build-and-ci-skeleton",
+              "part": "sys:build-and-ci-skeleton",
+              "cells": [
+                {"text": "build-and-ci-skeleton", "head": true},
+                "`1.0.0-SNAPSHOT` for all six artifacts, nothing published or tagged; the umbrella pins the other five with `strictly`. Kotlin 2.5.0-RC at language and API version 2.5 with explicit API mode; a consumer compiles with Kotlin 2.4.0 or newer and gets `kotlin-stdlib` 2.5. JDK 21 toolchain and a Java floor of 21, set apart. An ABI dump per module, checked by `apiCheck`: `bottools-core`'s holds its three annotation classes and the entries of the failure model, of the ids and names, of the text parsing vocabulary and of storage, the other five are empty."
+              ]
+            },
+            {
+              "id": "failure-result",
+              "system": "failure-and-result",
+              "part": "sys:failure-and-result",
+              "cells": [
+                {"text": "failure-and-result", "head": true},
+                "`1.0.0-SNAPSHOT` in `bottools-core`, nothing published. `bottools-core`'s ABI dump holds `BotToolsException`, `ValueFormatException` and the facade `ResultsKt` with `foldFailure`, `flatMap` and `suspendCatching`; `recoverFailure`, inline with a reified type parameter, compiles to a synthetic method and has no line in it. `apiCheck` fails the build on any change to the dump."
+              ]
+            },
+            {
+              "id": "ids-names",
+              "system": "ids-and-names",
+              "part": "sys:ids-and-names",
+              "cells": [
+                {"text": "ids-and-names", "head": true},
+                "`1.0.0-SNAPSHOT` in `bottools-core`, nothing published. `bottools-core`'s ABI dump holds the eleven classes and the six names' companions, and `apiCheck` fails the build on any change to it; the validator is internal and has no line in it. The grammar may loosen in a later release and never tighten, because a stored name that no longer parses is unreadable."
+              ]
+            },
+            {
+              "id": "text-codecs",
+              "system": "text-codecs",
+              "part": "sys:text-codecs",
+              "cells": [
+                {"text": "text-codecs", "head": true},
+                "`1.0.0-SNAPSHOT` in `bottools-core`, nothing published. The ABI dump holds `TextParser`, `TextCodec` and `TextCodecs`, and no internal class; `apiCheck` fails the build on any change to it. Fixed for good: the package, the three names, their members' signatures and every supplied codec's stored form."
+              ]
+            },
+            {"id": "settings", "system": "settings", "part": "sys:settings", "cells": [{"text": "settings", "head": true}, "planned — nothing built yet"]},
+            {
+              "id": "logging-events",
+              "system": "logging-events",
+              "part": "sys:logging-events",
+              "cells": [
+                {"text": "logging-events", "head": true},
+                "`1.0.0-SNAPSHOT` in `bottools-core`, nothing published. Experimental: it may change incompatibly in a feature release until it graduates. The ABI dump leaves out a type that carries the marker, so a component test holds the package's public methods in its place."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "internal-tooling",
+              "system": "internal-tooling",
+              "part": "sys:internal-tooling",
+              "cells": [
+                {"text": "internal-tooling", "head": true},
+                "built — nothing of its own: its one core group, repository-hygiene, is built (its row below); its three optional groups are planned"
+              ]
+            },
+            {
+              "id": "workspace-lifecycle",
+              "system": "workspace-lifecycle",
+              "part": "sys:workspace-lifecycle",
+              "cells": [{"text": "workspace-lifecycle", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "toolchain",
+              "system": "toolchain",
+              "part": "sys:toolchain",
+              "cells": [{"text": "toolchain", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "backups-manifests",
+              "system": "backups-and-manifests",
+              "part": "sys:backups-and-manifests",
+              "cells": [{"text": "backups-and-manifests", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "legacy-data-copy",
+              "system": "legacy-data-copy",
+              "part": "sys:legacy-data-copy",
+              "cells": [{"text": "legacy-data-copy", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "cleanup",
+              "system": "cleanup",
+              "part": "sys:cleanup",
+              "cells": [{"text": "cleanup", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "rewrite-cut-over",
+              "system": "rewrite-and-cut-over",
+              "part": "sys:rewrite-and-cut-over",
+              "cells": [{"text": "rewrite-and-cut-over", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "rewrite-pipeline",
+              "system": "rewrite-pipeline",
+              "part": "sys:rewrite-pipeline",
+              "cells": [{"text": "rewrite-pipeline", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "repository-swap",
+              "system": "repository-swap",
+              "part": "sys:repository-swap",
+              "cells": [{"text": "repository-swap", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "clone-realignment",
+              "system": "clone-realignment",
+              "part": "sys:clone-realignment",
+              "cells": [{"text": "clone-realignment", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "exposure-proof",
+              "system": "exposure-proof",
+              "part": "sys:exposure-proof",
+              "cells": [{"text": "exposure-proof", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "privacy-gate",
+              "system": "privacy-gate",
+              "part": "sys:privacy-gate",
+              "cells": [{"text": "privacy-gate", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "residual-exposure",
+              "system": "residual-exposure",
+              "part": "sys:residual-exposure",
+              "cells": [{"text": "residual-exposure", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "repository-hygiene",
+              "system": "repository-hygiene",
+              "part": "sys:repository-hygiene",
+              "cells": [
+                {"text": "repository-hygiene", "head": true},
+                "One job, `Secret scan (gitleaks)`, on one runner, 15 minutes at most; a newer run on the same pull request cancels the one in progress."
+              ]
+            },
+            {
+              "id": "command-model",
+              "system": "command-model",
+              "part": "sys:command-model",
+              "cells": [{"text": "command-model", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "bot-runtime",
+              "system": "bot-runtime",
+              "part": "sys:bot-runtime",
+              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "storage",
+              "system": "storage",
+              "part": "sys:storage",
+              "cells": [
+                {"text": "storage", "head": true},
+                "Any store may be called from any thread concurrently, each call applied whole or not at all. `InMemoryStorage` runs a call on the caller's thread under one lock for all four stores: a waiting call blocks its thread. An `update`'s transform runs once at most, while every other call waits. No thread or coroutine is started."
+              ]
+            },
+            {
+              "id": "outbound-http",
+              "system": "outbound-http",
+              "part": "sys:outbound-http",
+              "cells": [{"text": "outbound-http", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "stats-framework",
+              "system": "stats-framework",
+              "part": "sys:stats-framework",
+              "cells": [{"text": "stats-framework", "head": true}, "planned — nothing built yet"]
+            },
+            {"id": "plugins", "system": "plugins", "part": "sys:plugins", "cells": [{"text": "plugins", "head": true}, "planned — nothing built yet"]},
+            {
+              "id": "build-ci-skeleton",
+              "system": "build-and-ci-skeleton",
+              "part": "sys:build-and-ci-skeleton",
+              "cells": [
+                {"text": "build-and-ci-skeleton", "head": true},
+                "No shared state for a consumer: CI's three jobs each run on a runner of their own, and a newer run on the same pull request cancels the one in progress; GitHub Pages deployments never cancel one another. The configuration cache is on, and a second build reuses its entry."
+              ]
+            },
+            {
+              "id": "failure-result",
+              "system": "failure-and-result",
+              "part": "sys:failure-and-result",
+              "cells": [
+                {"text": "failure-and-result", "head": true},
+                "A failure is immutable once built, and its suppressed list, the JDK's own, is safe to read from any thread. `suspendCatching` reads only the calling coroutine's own job state and starts no coroutine or thread. Its two limits, in its KDoc: never wrap a `Flow`'s `emit`, and never rethrow a captured `CancellationException` without `ensureActive()`."
+              ]
+            },
+            {
+              "id": "ids-names",
+              "system": "ids-and-names",
+              "part": "sys:ids-and-names",
+              "cells": [
+                {"text": "ids-and-names", "head": true},
+                "Every id and name is immutable. `parse` is pure and may be called from any thread; the system starts no thread or coroutine."
+              ]
+            },
+            {
+              "id": "text-codecs",
+              "system": "text-codecs",
+              "part": "sys:text-codecs",
+              "cells": [
+                {"text": "text-codecs", "head": true},
+                "Every supplied codec is immutable and may be called from any thread concurrently. A parser or codec of a consumer's own must be thread-safe too, as the interfaces' KDoc asks. No thread or coroutine is started."
+              ]
+            },
+            {"id": "settings", "system": "settings", "part": "sys:settings", "cells": [{"text": "settings", "head": true}, "planned — nothing built yet"]},
+            {
+              "id": "logging-events",
+              "system": "logging-events",
+              "part": "sys:logging-events",
+              "cells": [
+                {"text": "logging-events", "head": true},
+                "An `EventLog` may be used from any thread concurrently; an `EventFields` belongs to the one call that made it. The block runs on the calling thread, once, and only when the level is on. No thread or coroutine is started."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "internal-tooling",
+              "system": "internal-tooling",
+              "part": "sys:internal-tooling",
+              "cells": [
+                {"text": "internal-tooling", "head": true},
+                "built — nothing of its own: its one core group, repository-hygiene, is built (its row below); its three optional groups are planned"
+              ]
+            },
+            {
+              "id": "workspace-lifecycle",
+              "system": "workspace-lifecycle",
+              "part": "sys:workspace-lifecycle",
+              "cells": [{"text": "workspace-lifecycle", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "toolchain",
+              "system": "toolchain",
+              "part": "sys:toolchain",
+              "cells": [{"text": "toolchain", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "backups-manifests",
+              "system": "backups-and-manifests",
+              "part": "sys:backups-and-manifests",
+              "cells": [{"text": "backups-and-manifests", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "legacy-data-copy",
+              "system": "legacy-data-copy",
+              "part": "sys:legacy-data-copy",
+              "cells": [{"text": "legacy-data-copy", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "cleanup",
+              "system": "cleanup",
+              "part": "sys:cleanup",
+              "cells": [{"text": "cleanup", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "rewrite-cut-over",
+              "system": "rewrite-and-cut-over",
+              "part": "sys:rewrite-and-cut-over",
+              "cells": [{"text": "rewrite-and-cut-over", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "rewrite-pipeline",
+              "system": "rewrite-pipeline",
+              "part": "sys:rewrite-pipeline",
+              "cells": [{"text": "rewrite-pipeline", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "repository-swap",
+              "system": "repository-swap",
+              "part": "sys:repository-swap",
+              "cells": [{"text": "repository-swap", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "clone-realignment",
+              "system": "clone-realignment",
+              "part": "sys:clone-realignment",
+              "cells": [{"text": "clone-realignment", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "exposure-proof",
+              "system": "exposure-proof",
+              "part": "sys:exposure-proof",
+              "cells": [{"text": "exposure-proof", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "privacy-gate",
+              "system": "privacy-gate",
+              "part": "sys:privacy-gate",
+              "cells": [{"text": "privacy-gate", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "residual-exposure",
+              "system": "residual-exposure",
+              "part": "sys:residual-exposure",
+              "cells": [{"text": "residual-exposure", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "repository-hygiene",
+              "system": "repository-hygiene",
+              "part": "sys:repository-hygiene",
+              "cells": [
+                {"text": "repository-hygiene", "head": true},
+                "Nothing to close: the job reads the repository only (`contents: read`, no credentials kept by the checkout), needs no secret and writes only under the runner's temporary folder."
+              ]
+            },
+            {
+              "id": "command-model",
+              "system": "command-model",
+              "part": "sys:command-model",
+              "cells": [{"text": "command-model", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "bot-runtime",
+              "system": "bot-runtime",
+              "part": "sys:bot-runtime",
+              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "storage",
+              "system": "storage",
+              "part": "sys:storage",
+              "cells": [{"text": "storage", "head": true}, "Nothing to close: `InMemoryStorage` holds no thread and no file, and nothing in it outlives the process."]
+            },
+            {
+              "id": "outbound-http",
+              "system": "outbound-http",
+              "part": "sys:outbound-http",
+              "cells": [{"text": "outbound-http", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "stats-framework",
+              "system": "stats-framework",
+              "part": "sys:stats-framework",
+              "cells": [{"text": "stats-framework", "head": true}, "planned — nothing built yet"]
+            },
+            {"id": "plugins", "system": "plugins", "part": "sys:plugins", "cells": [{"text": "plugins", "head": true}, "planned — nothing built yet"]},
+            {
+              "id": "build-ci-skeleton",
+              "system": "build-and-ci-skeleton",
+              "part": "sys:build-and-ci-skeleton",
+              "cells": [
+                {"text": "build-and-ci-skeleton", "head": true},
+                "Nothing to close: CI and Release read the repository only (`contents: read`), and only GitHub Pages' deploy job holds `pages: write` and `id-token: write`."
+              ]
+            },
+            {
+              "id": "failure-result",
+              "system": "failure-and-result",
+              "part": "sys:failure-and-result",
+              "cells": [
+                {"text": "failure-and-result", "head": true},
+                "Nothing to close: no type holds a resource. Suppression stays on, so the failures of closing a resource in `use {}` attach to the failure."
+              ]
+            },
+            {
+              "id": "ids-names",
+              "system": "ids-and-names",
+              "part": "sys:ids-and-names",
+              "cells": [{"text": "ids-and-names", "head": true}, "Nothing to close: no type holds a resource."]
+            },
+            {
+              "id": "text-codecs",
+              "system": "text-codecs",
+              "part": "sys:text-codecs",
+              "cells": [{"text": "text-codecs", "head": true}, "Nothing to close: no type holds a resource."]
+            },
+            {"id": "settings", "system": "settings", "part": "sys:settings", "cells": [{"text": "settings", "head": true}, "planned — nothing built yet"]},
+            {
+              "id": "logging-events",
+              "system": "logging-events",
+              "part": "sys:logging-events",
+              "cells": [{"text": "logging-events", "head": true}, "Nothing to close: no type holds a resource. The logging backend is the application's."]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "internal-tooling",
+              "system": "internal-tooling",
+              "part": "sys:internal-tooling",
+              "cells": [
+                {"text": "internal-tooling", "head": true},
+                "built — nothing of its own: its one core group, repository-hygiene, is built (its row below); its three optional groups are planned"
+              ]
+            },
+            {
+              "id": "workspace-lifecycle",
+              "system": "workspace-lifecycle",
+              "part": "sys:workspace-lifecycle",
+              "cells": [{"text": "workspace-lifecycle", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "toolchain",
+              "system": "toolchain",
+              "part": "sys:toolchain",
+              "cells": [{"text": "toolchain", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "backups-manifests",
+              "system": "backups-and-manifests",
+              "part": "sys:backups-and-manifests",
+              "cells": [{"text": "backups-and-manifests", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "legacy-data-copy",
+              "system": "legacy-data-copy",
+              "part": "sys:legacy-data-copy",
+              "cells": [{"text": "legacy-data-copy", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "cleanup",
+              "system": "cleanup",
+              "part": "sys:cleanup",
+              "cells": [{"text": "cleanup", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "rewrite-cut-over",
+              "system": "rewrite-and-cut-over",
+              "part": "sys:rewrite-and-cut-over",
+              "cells": [{"text": "rewrite-and-cut-over", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "rewrite-pipeline",
+              "system": "rewrite-pipeline",
+              "part": "sys:rewrite-pipeline",
+              "cells": [{"text": "rewrite-pipeline", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "repository-swap",
+              "system": "repository-swap",
+              "part": "sys:repository-swap",
+              "cells": [{"text": "repository-swap", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "clone-realignment",
+              "system": "clone-realignment",
+              "part": "sys:clone-realignment",
+              "cells": [{"text": "clone-realignment", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "exposure-proof",
+              "system": "exposure-proof",
+              "part": "sys:exposure-proof",
+              "cells": [{"text": "exposure-proof", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "privacy-gate",
+              "system": "privacy-gate",
+              "part": "sys:privacy-gate",
+              "cells": [{"text": "privacy-gate", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "residual-exposure",
+              "system": "residual-exposure",
+              "part": "sys:residual-exposure",
+              "cells": [{"text": "residual-exposure", "head": true}, "planned — nothing built in the repository"]
+            },
+            {
+              "id": "repository-hygiene",
+              "system": "repository-hygiene",
+              "part": "sys:repository-hygiene",
+              "cells": [{"text": "repository-hygiene", "head": true}, "Nothing: the files are repository tooling, outside every build artifact."]
+            },
+            {
+              "id": "command-model",
+              "system": "command-model",
+              "part": "sys:command-model",
+              "cells": [{"text": "command-model", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "bot-runtime",
+              "system": "bot-runtime",
+              "part": "sys:bot-runtime",
+              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "storage",
+              "system": "storage",
+              "part": "sys:storage",
+              "cells": [
+                {"text": "storage", "head": true},
+                "Nothing of its own: it is part of `bottools-core` and uses the Kotlin and Java standard libraries, kotlinx-coroutines, which `bottools-core` gives as `api`, the ids and the failure model; no JDA type."
+              ]
+            },
+            {
+              "id": "outbound-http",
+              "system": "outbound-http",
+              "part": "sys:outbound-http",
+              "cells": [{"text": "outbound-http", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "stats-framework",
+              "system": "stats-framework",
+              "part": "sys:stats-framework",
+              "cells": [{"text": "stats-framework", "head": true}, "planned — nothing built yet"]
+            },
+            {"id": "plugins", "system": "plugins", "part": "sys:plugins", "cells": [{"text": "plugins", "head": true}, "planned — nothing built yet"]},
+            {
+              "id": "build-ci-skeleton",
+              "system": "build-and-ci-skeleton",
+              "part": "sys:build-and-ci-skeleton",
+              "cells": [
+                {"text": "build-and-ci-skeleton", "head": true},
+                "As the build declares it: `bottools-core` gives JDA 6.7.0 and kotlinx-coroutines 1.11.0 as `api`, jda-ktx 0.15.0, kotlin-logging 8.0.7 and slf4j-api 2.0.19 as `implementation`, off a consumer's compile classpath; every module asks for `kotlin-stdlib` 2.5.0-RC; no logging backend, logback being for the tests alone and checked by `verifyNoLoggingBackend`. `bottools-stats` adds kotlinx-serialization-json 1.13.0 as `implementation`. kotlinx-coroutines-test, on the coroutines version, is a `testImplementation` of `bottools-core` and `bottools-data-sqlite` only, and with the JUnit API and `kotlin(\"test\")` a dependency of `bottools-core`'s test fixtures. No test fixture reaches it: the published-library convention skips the three test-fixtures variants of a module that applies `java-test-fixtures`, which `bottools-core` alone does, and no publication leaves the build before `verifyNoPublishedTestFixtures` finds none in its metadata."
+              ]
+            },
+            {
+              "id": "failure-result",
+              "system": "failure-and-result",
+              "part": "sys:failure-and-result",
+              "cells": [
+                {"text": "failure-and-result", "head": true},
+                "Nothing of its own: it is part of `bottools-core`, and `suspendCatching` uses kotlinx-coroutines-core, which `bottools-core` already gives as `api`."
+              ]
+            },
+            {
+              "id": "ids-names",
+              "system": "ids-and-names",
+              "part": "sys:ids-and-names",
+              "cells": [
+                {"text": "ids-and-names", "head": true},
+                "Nothing of its own: it is part of `bottools-core` and uses only the standard library and the failure model, no JDA type."
+              ]
+            },
+            {
+              "id": "text-codecs",
+              "system": "text-codecs",
+              "part": "sys:text-codecs",
+              "cells": [
+                {"text": "text-codecs", "head": true},
+                "Nothing of its own: it is part of `bottools-core` and uses the Kotlin and Java standard libraries, the ids and `ValueFormatException`; no JDA type."
+              ]
+            },
+            {"id": "settings", "system": "settings", "part": "sys:settings", "cells": [{"text": "settings", "head": true}, "planned — nothing built yet"]},
+            {
+              "id": "logging-events",
+              "system": "logging-events",
+              "part": "sys:logging-events",
+              "cells": [
+                {"text": "logging-events", "head": true},
+                "kotlin-logging 8.0.7 and slf4j-api 2.0.19, on the runtime classpath alone; no type of theirs is in a public signature. No logging backend: the application brings one made for slf4j 2, and without one the events are discarded."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "4 items · 39 issues · 2026-12-23",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "kotlinbottools-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "[BotTools consolidation & MagicBot (tracking)](board:1) {small|tracking issue · its phases in the [roadmap](file:docs/plans/1-bottools-consolidation/roadmap.md)}",
+              "chain": {
+                "landed": 2,
+                "total": 18,
+                "units": [
+                  {"name": "History rewrite", "state": "done"},
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Core foundation", "state": "current"},
+                  {"name": "Command model", "state": "todo"},
+                  {"name": "SQLite storage", "state": "todo"},
+                  {"name": "Bot runtime", "state": "todo"},
+                  {"name": "HTTP call surface", "state": "todo"},
+                  {"name": "WebTools adapter", "state": "todo"},
+                  {"name": "Stats provider framework", "state": "todo"},
+                  {"name": "Reaction-roles plugin", "state": "todo"},
+                  {"name": "Math plugin", "state": "todo"},
+                  {"name": "Admin plugin", "state": "todo"},
+                  {"name": "Weather plugin", "state": "todo"},
+                  {"name": "Feeds plugin", "state": "todo"},
+                  {"name": "Release 1.0.0 and archive the predecessors", "state": "todo"},
+                  {"name": "Published test fixtures", "state": "todo"},
+                  {"name": "Poker plugin", "state": "todo"},
+                  {"name": "Desktop manager", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "kotlinbottools-2",
+                      "issue": 2,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 0 — History rewrite: purge secrets and data from the six bot repositories",
+                      "board": true,
+                      "note": "tracking issue · its eight units are the next roadmap item",
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "kotlinbottools-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 1 — Build skeleton: multi-module build, conventions, CI and repository scaffolding",
+                      "board": true,
+                      "note": "landed · folds in [#29](issue:29) and [#33](issue:33)",
+                      "badges": [
+                        {"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"},
+                        {"id": "repository-hygiene", "text": "repository-hygiene", "system": "repository-hygiene"},
+                        {"id": "closed", "text": "closed"}
+                      ]
+                    },
+                    {
+                      "id": "kotlinbottools-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
+                      "board": true,
+                      "note": "tracking issue · its nine units, filed as [#64](issue:64) to [#72](issue:72), are the last roadmap item",
+                      "badges": [
+                        {"id": "storage", "text": "storage", "system": "storage"},
+                        {"id": "bot-runtime", "text": "bot-runtime", "system": "bot-runtime"},
+                        {"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"},
+                        {"id": "failure-result", "text": "failure-and-result", "system": "failure-and-result"},
+                        {"id": "ids-names", "text": "ids-and-names", "system": "ids-and-names"},
+                        {"id": "text-codecs", "text": "text-codecs", "system": "text-codecs"},
+                        {"id": "settings", "text": "settings", "system": "settings"},
+                        {"id": "logging-events", "text": "logging-events", "system": "logging-events"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
+                      "id": "kotlinbottools-5",
+                      "issue": 5,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 4 — SQLite storage: migrations, erasure and backups",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 5 — Bot runtime: plugins, events, gateway, jobs, registration and built-in commands",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 6a — HTTP call surface: the bottools-http API, endpoint vocabulary, failures and test fake",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-9",
+                      "issue": 9,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 6b — WebTools adapter: the internal adapter, composite build, strict pin, alignment checks and CI lanes",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-10",
+                      "issue": 10,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 7 — Stats provider framework: provider SPI, account links, match tracker and game news",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-11",
+                      "issue": 11,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 8 — Reaction-roles plugin, with the default role and welcome message on join",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-12",
+                      "issue": 12,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 9 — Math plugin",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-13",
+                      "issue": 13,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 10 — Admin plugin: typed get and set over guild settings",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-14",
+                      "issue": 14,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 11 — Weather plugin: conditions and forecast from Open-Meteo",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-15",
+                      "issue": 15,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 12 — Feeds plugin: RSS and Atom subscriptions with content safeguards",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-16",
+                      "issue": 16,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 17 — Release 1.0.0 to Maven Central and archive the predecessor repositories",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-17",
+                      "issue": 17,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 18 — Published test fixtures for plugin and provider authors (Experimental)",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-18",
+                      "issue": 18,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 19 — Poker plugin: playable Texas hold 'em (Experimental)",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-19",
+                      "issue": 19,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 23 — Desktop manager on SpartanUI and SpartanGraphics (unscheduled)",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "3-consolidation-s-first-library",
+                  "kind": "text",
+                  "text": "[#3](issue:3), the consolidation's first library unit, built the Build and CI skeleton in the repository: the six-module build at 1.0.0-SNAPSHOT with its two convention plugins and their checks, the project site with the organisation's Dokka theme, and the CI, GitHub Pages and Release workflows; its build-logic tests number 294 in 37 classes, and `bottools-core`'s and `bottools-stats`' 18 more check the two stability markers and the JDA and serialization linkage. It moved the 7.x sources, unchanged, to an unbuilt `legacy/`, and changed Repository hygiene's files in comments, help and message text only, with no scan behaving differently. The library's six other systems stayed planned ([as built](file:docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/final-implementation.md) §1, §3). [#4](issue:4)'s design plans the core of Storage (its ports, the in-memory implementation and the port contract suite), the configuration part of Bot runtime, the Build and CI skeleton's conventions for unpublished test fixtures, and five new systems in `bottools-core` ([its design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) §6). Its first unit, [#64](issue:64), built the first of the five, the failure model and Result helpers, and its second, [#65](issue:65), the conventions for unpublished test fixtures; its third, [#66](issue:66), the second of the five, the ids and names; its fourth, [#67](issue:67), the third of the five, the text parsing vocabulary; its fifth, [#68](issue:68), the fourth of the five, the logging events; its sixth, [#69](issue:69), builds the first part of Storage's core, the four keyed stores and the in-memory store; the rest stay planned.",
+                  "role": "more"
+                }
+              ]
+            },
+            {
+              "id": "kotlinbottools-2",
+              "issue": 2,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "[Phase 0 — History rewrite: purge secrets and data from the six bot repositories](board:2) {small|tracking issue · its units in landing order}",
+              "chain": {
+                "landed": 8,
+                "total": 8,
+                "units": [
+                  {"name": "Preparation", "state": "done"},
+                  {"name": "Transfer rehearsal", "state": "done"},
+                  {"name": "KotlinBottools rewrite and swap", "state": "done"},
+                  {"name": "Repository hygiene", "state": "done"},
+                  {"name": "Make KotlinBottools public", "state": "done"},
+                  {"name": "Rewrite GKB2 and GKB", "state": "done"},
+                  {"name": "Rewrite BotTools and the private repositories", "state": "done"},
+                  {"name": "Residual report and cleanup", "state": "done"}
+                ]
+              },
+              "badges": [{"id": "closed", "text": "closed"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "kotlinbottools-21",
+                      "issue": 21,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 0 · 1 — Preparation: pinned tools, workspace, backup mirrors, legacy data copy and manifests",
+                      "board": true,
+                      "badges": [
+                        {"id": "toolchain", "text": "toolchain", "system": "toolchain"},
+                        {"id": "backups-manifests", "text": "backups-and-manifests", "system": "backups-and-manifests"},
+                        {"id": "legacy-data-copy", "text": "legacy-data-copy", "system": "legacy-data-copy"},
+                        {"id": "closed", "text": "closed"}
+                      ]
+                    },
+                    {
+                      "id": "kotlinbottools-22",
+                      "issue": 22,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 0 · 2 — Transfer rehearsal on two throwaway repositories",
+                      "board": true,
+                      "badges": [{"id": "repository-swap", "text": "repository-swap", "system": "repository-swap"}, {"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "kotlinbottools-23",
+                      "issue": 23,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 0 · 3 — KotlinBottools: rewrite with path scrub, fresh repository, number-preserving swap and clone realignment",
+                      "board": true,
+                      "badges": [
+                        {"id": "backups-manifests", "text": "backups-and-manifests", "system": "backups-and-manifests"},
+                        {"id": "rewrite-pipeline", "text": "rewrite-pipeline", "system": "rewrite-pipeline"},
+                        {"id": "privacy-gate", "text": "privacy-gate", "system": "privacy-gate"},
+                        {"id": "residual-exposure", "text": "residual-exposure", "system": "residual-exposure"},
+                        {"id": "repository-swap", "text": "repository-swap", "system": "repository-swap"},
+                        {"id": "clone-realignment", "text": "clone-realignment", "system": "clone-realignment"},
+                        {"id": "closed", "text": "closed"}
+                      ]
+                    },
+                    {
+                      "id": "kotlinbottools-24",
+                      "issue": 24,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 0 · 4 — KotlinBottools repository hygiene: .gitignore, gitleaks configuration and CI, README and CHANGELOG",
+                      "board": true,
+                      "badges": [
+                        {"id": "privacy-gate", "text": "privacy-gate", "system": "privacy-gate"},
+                        {"id": "repository-hygiene", "text": "repository-hygiene", "system": "repository-hygiene"},
+                        {"id": "closed", "text": "closed"}
+                      ]
+                    },
+                    {
+                      "id": "kotlinbottools-25",
+                      "issue": 25,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 0 · 5 — Make KotlinBottools public with secret scanning and push protection",
+                      "board": true,
+                      "badges": [
+                        {"id": "privacy-gate", "text": "privacy-gate", "system": "privacy-gate"},
+                        {"id": "residual-exposure", "text": "residual-exposure", "system": "residual-exposure"},
+                        {"id": "repository-swap", "text": "repository-swap", "system": "repository-swap"},
+                        {"id": "closed", "text": "closed"}
+                      ]
+                    },
+                    {
+                      "id": "kotlinbottools-26",
+                      "issue": 26,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 0 · 6 — Rewrite GKB2 and GKB",
+                      "board": true,
+                      "badges": [
+                        {"id": "rewrite-pipeline", "text": "rewrite-pipeline", "system": "rewrite-pipeline"},
+                        {"id": "residual-exposure", "text": "residual-exposure", "system": "residual-exposure"},
+                        {"id": "closed", "text": "closed"}
+                      ]
+                    },
+                    {
+                      "id": "kotlinbottools-27",
+                      "issue": 27,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 0 · 7 — Rewrite BotTools and the private repositories, and replace the private repository clone",
+                      "board": true,
+                      "note": "tracking issue · its four units are the next roadmap item",
+                      "badges": [
+                        {"id": "toolchain", "text": "toolchain", "system": "toolchain"},
+                        {"id": "rewrite-pipeline", "text": "rewrite-pipeline", "system": "rewrite-pipeline"},
+                        {"id": "residual-exposure", "text": "residual-exposure", "system": "residual-exposure"},
+                        {"id": "clone-realignment", "text": "clone-realignment", "system": "clone-realignment"},
+                        {"id": "closed", "text": "closed"}
+                      ]
+                    },
+                    {
+                      "id": "kotlinbottools-28",
+                      "issue": 28,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 0 · 8 — Residual-exposure report and workspace cleanup",
+                      "board": true,
+                      "badges": [
+                        {"id": "residual-exposure", "text": "residual-exposure", "system": "residual-exposure"},
+                        {"id": "cleanup", "text": "cleanup", "system": "cleanup"},
+                        {"id": "closed", "text": "closed"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "units-3-to-5-follow",
+                  "kind": "text",
+                  "text": "Units 3 to 5 follow unit 2 in that order; units 6 and 7 follow unit 3, in that order, and unit 8 follows units 5 and 7 ([architecture](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/architecture.md) §15). The ten systems on the Systems tab sit in the four groups of Internal Tooling. [#24](issue:24) built Repository hygiene in the repository: the ignore list, the scan's configuration, the scan wrapper, the allowlist controls and the Secret scan workflow. The other nine stay planned: [#21](issue:21) set up the toolchain, the backups and manifests and the legacy data copy on the working machine, [#22](issue:22) rehearsed the repository swap's number walk and rename order on two throwaway repositories with a tool kept there, [#23](issue:23) rewrote KotlinBottools, swapped it for a fresh private repository on the same numbers and realigned this working directory, [#25](issue:25) made that repository public with secret scanning and push protection on, after Gate 3 and the id-reference check and followed by the anonymous measurements, and [#26](issue:26) ran the rewrite pipeline and the residual-exposure measurement for GKB2 and GKB, each force-pushed in place under a lease on its recorded tip, all outside every repository, so the repository holds no code of them and they stay drawn dashed. BotTools' and the private repositories' rewrites, the measurement for them and the private repository clone's replacement ran under [#27](issue:27), the next roadmap item, whose four units have all landed. [#28](issue:28), the last unit, posted the residual-exposure report on [#2](issue:2), one table of the six repositories' counts; it verified the data folder's 47 checksum lists and listed the 344 files that were under none, copied the 139 files of the workspace tools into the data folder, and deleted the workspace, 10,234 files in 5,966 folders, with both of its paths confirmed absent. It too ran outside every repository, so Residual-exposure measurement and Cleanup stay drawn dashed. [#2](issue:2) is closed after that unit's landing ([architecture](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/architecture.md) §11).",
+                  "role": "more"
+                }
+              ]
+            },
+            {
+              "id": "kotlinbottools-27",
+              "issue": 27,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "[Phase 0 · 7 — Rewrite BotTools and the private repositories, and replace the private repository clone](board:27) {small|tracking issue · its units in landing order}",
+              "chain": {
+                "landed": 4,
+                "total": 4,
+                "units": [
+                  {"name": "Extend the workspace tools", "state": "done"},
+                  {"name": "Rewrite BotTools and the private repositories", "state": "done"},
+                  {"name": "Measure what GitHub still serves", "state": "done"},
+                  {"name": "Replace the private repository clone", "state": "done"}
+                ]
+              },
+              "badges": [{"id": "closed", "text": "closed"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "kotlinbottools-39",
+                      "issue": 39,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 0 · 7.1 — Extend the workspace tools for BotTools and the private repositories",
+                      "board": true,
+                      "badges": [{"id": "toolchain", "text": "toolchain", "system": "toolchain"}, {"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "kotlinbottools-40",
+                      "issue": 40,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 0 · 7.2 — Rewrite BotTools and the private repositories",
+                      "board": true,
+                      "badges": [{"id": "rewrite-pipeline", "text": "rewrite-pipeline", "system": "rewrite-pipeline"}, {"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "kotlinbottools-41",
+                      "issue": 41,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 0 · 7.3 — Measure what GitHub still serves of BotTools and the private repositories",
+                      "board": true,
+                      "badges": [{"id": "residual-exposure", "text": "residual-exposure", "system": "residual-exposure"}, {"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "kotlinbottools-42",
+                      "issue": 42,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 0 · 7.4 — Replace the private repository clone",
+                      "board": true,
+                      "badges": [{"id": "clone-realignment", "text": "clone-realignment", "system": "clone-realignment"}, {"id": "closed", "text": "closed"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "four-units-are-filed-as",
+                  "kind": "text",
+                  "text": "The four units are filed as sub-issues: the workspace tools first, then the rewrites, then the residual measurement and the private repository clone's replacement, each of those two waiting on the rewrites alone ([design](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/architecture.md) §16). Each sits in a system already planned: Toolchain, Rewrite pipeline, Residual-exposure measurement and Clone realignment, all four drawn dashed. [#39](issue:39) saved and proved a second tool folder for the three repositories on the working machine, beside the earlier one, which stays at its pins; it lies outside every repository, so the repository holds no code of it and Toolchain stays drawn dashed. [#40](issue:40) ran the rewrite pipeline for BotTools and the private repositories: each history rewritten and force-pushed in place under a lease on every branch's recorded tip, every branch and tag clean on a fresh mirror, BotTools public and the other two private as before; it too ran outside every repository, so Rewrite pipeline stays drawn dashed. [#41](issue:41) ran the residual-exposure measurement for the three: every old object probed is still served, in all three to an authenticated reader and in BotTools to anyone, the feeds were read twice, and each repository's report row is recorded in counts for the report; it only read GitHub, outside every repository, so Residual-exposure measurement stays drawn dashed. [#42](issue:42) replaced the private repository clone on the working machine: the old clone renamed aside on its own volume, a fresh clone of the rewritten repository made at the same path with its four carried files restored and proven to reach no pre-rewrite commit, the old clone deleted at its recorded path and the graph rebuilt from the rewritten tree; it changed one checkout outside every repository, so Clone realignment stays drawn dashed. All four units have landed and [#27](issue:27) is closed.",
+                  "role": "more"
+                }
+              ]
+            },
+            {
+              "id": "kotlinbottools-4",
+              "issue": 4,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "[Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration](board:4) {small|tracking issue · its units in landing order}",
+              "chain": {
+                "landed": 5,
+                "total": 9,
+                "units": [
+                  {"name": "failure-foundations", "state": "done"},
+                  {"name": "test-fixtures-packaging", "state": "done"},
+                  {"name": "ids-and-names", "state": "done"},
+                  {"name": "text-codecs", "state": "done"},
+                  {"name": "logging-events", "state": "done"},
+                  {"name": "storage-keyed-stores", "state": "current"},
+                  {"name": "typed-settings", "state": "todo"},
+                  {"name": "storage-subscriptions-and-erasure", "state": "todo"},
+                  {"name": "configuration", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "kotlinbottools-64",
+                      "issue": 64,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 1 — Failure base, Result helpers, suspendCatching and the inheritance marker",
+                      "board": true,
+                      "note": "landed",
+                      "badges": [
+                        {"id": "failure-result", "text": "failure-and-result", "system": "failure-and-result"},
+                        {"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"},
+                        {"id": "closed", "text": "closed"}
+                      ]
+                    },
+                    {
+                      "id": "kotlinbottools-65",
+                      "issue": 65,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 2 — Unpublished test fixtures in the build conventions",
+                      "board": true,
+                      "note": "landed",
+                      "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "kotlinbottools-66",
+                      "issue": 66,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 3 — Ids and validated names",
+                      "board": true,
+                      "note": "landed",
+                      "badges": [{"id": "ids-names", "text": "ids-and-names", "system": "ids-and-names"}, {"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "kotlinbottools-67",
+                      "issue": 67,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
+                      "board": true,
+                      "note": "landed",
+                      "badges": [{"id": "text-codecs", "text": "text-codecs", "system": "text-codecs"}, {"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "kotlinbottools-68",
+                      "issue": 68,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 5 — Named logging events and their emitter",
+                      "board": true,
+                      "note": "landed",
+                      "badges": [
+                        {"id": "logging-events", "text": "logging-events", "system": "logging-events"},
+                        {"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"},
+                        {"id": "closed", "text": "closed"}
+                      ]
+                    },
+                    {
+                      "id": "kotlinbottools-69",
+                      "issue": 69,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
+                      "board": true,
+                      "note": "its branch is what this board shows",
+                      "badges": [{"id": "storage", "text": "storage", "system": "storage"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-70",
+                      "issue": 70,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-71",
+                      "issue": 71,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-72",
+                      "issue": 72,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 9 — Configuration reader, Secret and BotConfig",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "nine-units-are-filed-as",
+                  "kind": "text",
+                  "text": "The nine units are filed as sub-issues. Unit 1 comes first and unit 2 beside it; units 3 to 9 follow in the order their dependencies allow, units 4, 5 and 6 side by side, then 7, 8 and 9 ([design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) §13). The port contract suite passes against the in-memory implementation in unit 8, and the configuration returns every problem in one result in unit 9. [#64](issue:64) builds the failure model and Result helpers in `bottools-core`: `BotToolsException` and `ValueFormatException`, the helpers `foldFailure`, `flatMap` and `recoverFailure`, `suspendCatching`, and the inheritance marker beside the two stability markers; it adds two source guards to the Build and CI skeleton's detekt configuration and loosens two of its default rules, with gating and nested-build tests in build-logic ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/final-implementation.md) §1). [#65](issue:65) adds to the Build and CI skeleton's published-library convention the skip that keeps the three test-fixtures variants of a module that applies `java-test-fixtures` out of every publication, and a fourth check of what is published, `verifyNoPublishedTestFixtures`, run in `check` and before every publication; its detekt configuration leaves `src/testFixtures` alone in ten rules. Nothing published changed ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/final-implementation.md) §1). [#66](issue:66) builds the ids and names in `bottools-core`: `GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId` over a snowflake that is never `0`, the six stored names under one grammar of at most 64 characters, each with a `parse` that returns a `Result`, and the internal validator that holds the grammar; core defines no constant, which is left to the module that owns each value ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/final-implementation.md) §1). [#67](issue:67) builds the text parsing vocabulary in `bottools-core`: `TextParser`, which reads a typed value from text; `TextCodec`, which also writes one stored text per value and shows it to a person; and `TextCodecs`, which supplies codecs for a boolean, the five ids, a bounded text, whole numbers, durations, enum constants and lists, each returning a `Result` whose failure never holds the text ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/final-implementation.md) §1). [#68](issue:68) builds the logging events in `bottools-core`, all Experimental: `EventName`, in the names' grammar; `EventCatalogue`, in which a module lists its names; `EventLog`, which logs one with a constant message; and `EventFields`, its typed fields. An exception while an event is logged is reported at WARN and never reaches the caller. It puts Logback on every module's test compile classpath, where it was on the test runtime classpath only ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/final-implementation.md) §1). [#69](issue:69) builds the first part of Storage in `bottools-core`: the stores `AccountLinkStore`, `GuildSettingStore`, `JobStateStore` and `PluginKvStore`, open to a caller and Experimental to implement; `StorageException` with its six kinds; `DataSetName` and the value types; and `InMemoryStorage`. Their contract suite of 65 cases is in the module's test fixtures, the first a module of the build has, which no publication carries ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/final-implementation.md) §1). The other three units are planned, with nothing of them built: Settings and Bot runtime are drawn dashed here, and Storage's subscriptions and erasure on [its own board](at:docs/dashboards/storage).",
+                  "role": "more"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "8 open · 2026-12-23",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "kotlinbottools-83",
+              "issue": 83,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+              "board": true,
+              "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "kotlinbottools-79",
+              "issue": 79,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "The published POM's SCM connection uses git://, which GitHub no longer serves",
+              "board": true,
+              "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "kotlinbottools-76",
+              "issue": 76,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "The failure message of verifyNoPublishedTestFixtures credits java-test-fixtures with all three variants",
+              "board": true,
+              "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "kotlinbottools-74",
+              "issue": 74,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Record the system type and adoption state of each system",
+              "board": true,
+              "badges": [{"id": "kotlinbottools", "text": "kotlinbottools", "system": "kotlinbottools"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "kotlinbottools-60",
+              "issue": 60,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Planning documents name commits from before the history rewrite",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "kotlinbottools-58",
+              "issue": 58,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Group imports as the Commenting page sets out",
+              "board": true,
+              "badges": [{"id": "kotlinbottools", "text": "kotlinbottools", "system": "kotlinbottools"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "kotlinbottools-56",
+              "issue": 56,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Log through kotlin-logging instead of slf4j directly",
+              "board": true,
+              "badges": [{"id": "kotlinbottools", "text": "kotlinbottools", "system": "kotlinbottools"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "kotlinbottools-47",
+              "issue": 47,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Workspace clone tools: the deletion and move-back requests carry the replacement's check sentences",
+              "board": true,
+              "badges": [{"id": "toolchain", "text": "toolchain", "system": "toolchain"}, {"id": "bug", "text": "bug", "kind": "bug"}, {"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "2-architecture-consequences-research-ten",
+              "text": "[#2 architecture](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/architecture.md) · [consequences](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/consequences.md) · [research](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/research/README.md) — the ten systems of the history rewrite (§6, §7, §9, §10), the nine still planned drawn dashed, the eight units (§15), and the dated notes on the cleanup's two additions (§6.7) and on the closing of [#2](issue:2) (§11)"
+            },
+            {
+              "id": "1-architecture-roadmap-consequences-consolidation",
+              "text": "[#1 architecture](file:docs/plans/1-bottools-consolidation/architecture.md) · [roadmap](file:docs/plans/1-bottools-consolidation/roadmap.md) · [consequences](file:docs/plans/1-bottools-consolidation/consequences.md) — the consolidation's design and its phases, rewritten for Kotlin 2.5 with their landed versions kept under `superseded/`"
+            },
+            {
+              "id": "4-design-consequences-research-core",
+              "text": "[#4 design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/consequences.md) · [research](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/research/README.md) — the core foundation's systems design: what it adds to `bottools-core` and at which tier, the five new systems and the parts of Storage, Bot runtime and the Build and CI skeleton it plans (§5, §6, §7), and the nine units it is cut into (§13)"
+            },
+            {
+              "id": "69-plan-as-built-consequences",
+              "text": "[#69 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/consequences.md) — the keyed stores: the rules every store keeps, the failure kinds, the in-memory store and the contract suite, what was built, the acceptance, the verification runs and the tests by set, the deviations, the known gaps and the follow-ups; the system's own board is [storage](at:docs/dashboards/storage)"
+            },
+            {
+              "id": "68-plan-as-built-consequences",
+              "text": "[#68 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/consequences.md) · [research](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/research/README.md) — the logging events: the names and the catalogue, how an event is logged, the key rule and the treatment of a text, what was built, the acceptance, the verification runs and the tests by set, the deviations, the known gaps and the follow-ups; the system's own board is [logging-events](at:docs/dashboards/logging-events)"
+            },
+            {
+              "id": "67-plan-as-built-consequences",
+              "text": "[#67 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/consequences.md) — the text parsing vocabulary: the two interfaces, each supplied codec's grammar, what was built, the acceptance, the verification runs and the tests by set, the deviations, the known gaps and the follow-ups; the system's own board is [text-codecs](at:docs/dashboards/text-codecs)"
+            },
+            {
+              "id": "66-plan-as-built-consequences",
+              "text": "[#66 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/consequences.md) — the ids and names: the grammar, the constructors and `parse`, the ABI dump, what was built, the acceptance, the verification runs and the tests by set, the deviations, the known gaps and the follow-ups; the system's own board is [ids-and-names](at:docs/dashboards/ids-and-names)"
+            },
+            {
+              "id": "65-plan-as-built-consequences",
+              "text": "[#65 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/consequences.md) — the conventions for unpublished test fixtures: the skip, the fourth check of what is published, the detekt exemptions for `src/testFixtures`, what was built, the acceptance, the verification runs and the tests by set, the deviations, the known gaps and the follow-ups"
+            },
+            {
+              "id": "64-plan-as-built-consequences",
+              "text": "[#64 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/consequences.md) · [research](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/research/README.md) — the failure model and Result helpers, the inheritance marker and the two source guards: what was built, the acceptance, the verification runs and the tests by set, the compiled facade, the deviations, the known gaps and the follow-ups"
+            },
+            {
+              "id": "3-plan-as-built-consequences",
+              "text": "[#3 plan](file:docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/consequences.md) · [research](file:docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/research/README.md) — the Build and CI skeleton: the six-module build, the two convention plugins and their checks, the project site and the three workflows, what the real build and its mutations measured, the tests by set, the deviations, the known gaps and the follow-ups"
+            },
+            {
+              "id": "22-as-built-consequences-what",
+              "text": "[#22 as built](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/22-transfer-rehearsal/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/22-transfer-rehearsal/consequences.md) — what the transfer rehearsal measured: numbers, links, issue references, the rename swap and old URLs, and the tool's known gaps"
+            },
+            {
+              "id": "23-as-built-consequences-what",
+              "text": "[#23 as built](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/23-kotlinbottools-rewrite-and-swap/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/23-kotlinbottools-rewrite-and-swap/consequences.md) — what KotlinBottools' rewrite, swap and this working directory's realignment measured, what they left on GitHub and on this machine, and the known gaps"
+            },
+            {
+              "id": "24-as-built-consequences-seven",
+              "text": "[#24 as built](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/24-repository-hygiene/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/24-repository-hygiene/consequences.md) — the seven files the change built and what they measured, the follow-ups and the known gaps"
+            },
+            {
+              "id": "25-as-built-consequences-issue",
+              "text": "[#25 as built](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/25-kotlinbottools-publish/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/25-kotlinbottools-publish/consequences.md) — the issue texts edited, the change to public and the scanning settings, Gate 3, the anonymous measurements and the access check, the follow-ups and the known gaps"
+            },
+            {
+              "id": "26-as-built-consequences-gkb2",
+              "text": "[#26 as built](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/26-gkb2-gkb-rewrite/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/26-gkb2-gkb-rewrite/consequences.md) — GKB2's and GKB's rewrites, their pushes and exit tests, what GitHub still serves of both histories, the tools handed on, the follow-ups and the known gaps"
+            },
+            {
+              "id": "27-design-consequences-research-bottools",
+              "text": "[#27 design](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/architecture.md) · [consequences](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/consequences.md) · [research](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/research/README.md) — BotTools' and the private repositories' rewrites and the private repository clone's replacement as four units in four planned systems (§5, §16), the dated notes on the phase's design (§13.1), the rewrites' dated notes on the request service's reruns (§2.4, §12), the clone replacement's dated note on a graph's footprint (§10.3), and the research's verification results on what the builds found against the findings"
+            },
+            {
+              "id": "39-as-built-consequences-second",
+              "text": "[#39 as built](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/39-workspace-tools/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/39-workspace-tools/consequences.md) — the second tool folder saved and proved for BotTools and the private repositories, the self-test by test set, the readiness reads of the three repositories, the two deviations, the known gaps and the follow-ups"
+            },
+            {
+              "id": "40-as-built-consequences-bottools",
+              "text": "[#40 as built](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/40-rewrites/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/40-rewrites/consequences.md) — BotTools' and the private repositories' rewrites, their three pushes and the exit tests on fresh mirrors, BotTools' pull-request residual and webhook deliveries counted, the four deviations, the known gaps and the follow-ups"
+            },
+            {
+              "id": "41-as-built-consequences-what",
+              "text": "[#41 as built](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/41-residual-measurement/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/41-residual-measurement/consequences.md) — what GitHub still serves of BotTools' and the private repositories' old histories, in counts: the events gate, the probes, the two feed reads and the report rows, the acceptance, the two deviations, the outcome of each assumption, the known gaps and the follow-ups"
+            },
+            {
+              "id": "42-as-built-consequences-private",
+              "text": "[#42 as built](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/42-clone-replacement/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/42-clone-replacement/consequences.md) — the private repository clone replaced at the same path: the old clone moved aside and deleted, the four carried files restored, the fresh clone's proofs, the graph rebuilt and read back, the acceptance, the three deviations, the outcome of each assumption, the known gaps and the follow-ups"
+            },
+            {
+              "id": "28-as-built-consequences-residual",
+              "text": "[#28 as built](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/28-residual-report-and-cleanup/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/28-residual-report-and-cleanup/consequences.md) — the residual-exposure report as posted, the data folder verified and listed in full, the tools copy, the document checks moved off the workspace, the workspace's deletion, the acceptance, the nine deviations, the known gaps and the follow-ups"
+            },
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run · [#1](issue:1) tracking board — the eighteen units of the consolidation · [#2](issue:2) tracking board — the eight units of the history rewrite · [#21](issue:21) issue board — the preparation unit · [#22](issue:22) issue board — the transfer rehearsal · [#23](issue:23) issue board — the rewrite and swap · [#24](issue:24) issue board — the repository hygiene · [#25](issue:25) issue board — the change to public · [#26](issue:26) issue board — GKB2's and GKB's rewrites · [#27](issue:27) tracking board — the four units of BotTools' and the private repositories' rewrites and the clone replacement · [#39](issue:39) issue board — the workspace tools · [#40](issue:40) issue board — the rewrites · [#41](issue:41) issue board — the residual measurement · [#42](issue:42) issue board — the clone replacement · [#28](issue:28) issue board — the residual report and cleanup · [#3](issue:3) issue board — the build skeleton · [#4](issue:4) tracking board — the nine units of the core foundation · [#64](issue:64) issue board — the failure foundations · [#65](issue:65) issue board — the unpublished test fixtures · [#66](issue:66) issue board — the ids and names · [#67](issue:67) issue board — the text parsing vocabulary · [#68](issue:68) issue board — the logging events · [#69](issue:69) issue board — the keyed stores, which last amended this board"
+            },
+            {
+              "id": "readme-six-artifacts-what-consumer",
+              "text": "[README](file:README.md) — the six artifacts, what a consumer needs, the old framework under `legacy/`, the build and the documentation · [CONTRIBUTING.md](file:CONTRIBUTING.md) — the build and test commands, the module layout and publishing"
+            },
+            {
+              "id": "systems-json-registry-this-board",
+              "text": "[`systems.json`](file:docs/dashboards/systems.json) — the registry this board is built from · [`workspace.dsl`](file:docs/dashboards/workspace.dsl) — the C4 model in the C4 tab"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `docs/dashboards/systems.json` and `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-bottools-consolidation",
+      "2": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite",
+      "3": "at:docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton",
+      "4": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation",
+      "21": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/21-preparation",
+      "22": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/22-transfer-rehearsal",
+      "23": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/23-kotlinbottools-rewrite-and-swap",
+      "24": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/24-repository-hygiene",
+      "25": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/25-kotlinbottools-publish",
+      "26": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/26-gkb2-gkb-rewrite",
+      "27": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories",
+      "28": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/28-residual-report-and-cleanup",
+      "39": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/39-workspace-tools",
+      "40": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/40-rewrites",
+      "41": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/41-residual-measurement",
+      "42": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/27-rewrite-bottools-and-the-private-repositories/42-clone-replacement",
+      "64": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations",
+      "65": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging",
+      "66": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names",
+      "67": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs",
+      "68": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events",
+      "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores"
+    }
+  },
+  "record": ["divergences from the template: none"]
+}

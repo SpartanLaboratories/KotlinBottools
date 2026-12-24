@@ -1,0 +1,1516 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "text-codecs",
+  "header": {
+    "trail": "[KotlinBottools](at:docs/dashboards) › text-codecs",
+    "name": "text-codecs",
+    "function": "Turns text into typed values, and typed values into stored text, with one grammar per kind of value. A TextParser reads; a TextCodec also writes, in three forms: the stored text, what a person types and what a person sees. TextCodecs supplies codecs for a boolean, the five ids, a bounded text, whole numbers, durations, enum constants and lists; a read returns a Result and never throws. Part of the artifact bottools-core, in the package com.spartanlabs.bottools.text; nothing is published yet.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin/JVM · bottools-core**"},
+      {"id": "visibility", "label": "visibility", "value": "**public**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "11 files", "note": "933 lines · com.spartanlabs.bottools.text"},
+    {"id": "types", "label": "Types", "value": "3 public", "note": "8 internal: seven codecs, their helpers"},
+    {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
+    {"id": "contracts", "label": "Contracts", "value": "3 forms", "note": "stored, typed, shown · a read never throws"},
+    {"id": "tests", "label": "Tests", "value": "25 classes", "note": "133 tests across 5 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "0 bugs · 1 untyped"}
+  ],
+  "sides": {
+    "server": "the interfaces",
+    "client": "the supplied codecs",
+    "wire": "the shared helpers",
+    "consumer": "the caller's code",
+    "external": "the ids and the failure model, other systems"
+  },
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Each supplied codec stands beside its class. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of text-codecs",
+      "map": {
+        "h": 650,
+        "lanes": [
+          {"id": "interfaces", "text": "THE INTERFACES", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "supplied-codecs", "text": "THE SUPPLIED CODECS", "at": {"x": 320, "y": 44}, "align": "start"},
+          {"id": "their-classes", "text": "THEIR CLASSES", "at": {"x": 645, "y": 44}, "align": "start"},
+          {"id": "shared-helpers", "text": "THE SHARED HELPERS", "at": {"x": 40, "y": 490}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "id": "every-class-in-third-column",
+            "at": {"x": 40, "y": 632},
+            "lines": [
+              "Every class in the third column is a TextCodec, and so a TextParser. A codec of a caller's own implements the same interfaces and may wrap a supplied one."
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "parser",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 40,
+            "y": 56,
+            "w": 240,
+            "h": 100,
+            "t": "TextParser<T>",
+            "s": "fun interface · a lambda is one",
+            "d": {
+              "role": "Turns a person's or a source's text into a typed value, or into a failure that never holds the text. For a value that is only read, such as a configuration key; one that is also stored needs a TextCodec, and every supplied codec is a TextParser too. The member set is final, so a lambda stays a parser.",
+              "vis": "public fun interface · @SupportedExtension",
+              "files": ["TextParser.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "parserParse",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 98,
+            "w": 220,
+            "h": 46,
+            "t": "parse",
+            "s": "(input): Result<T>, never a throw",
+            "d": {
+              "role": "The one member. It returns Result.success of the value, or Result.failure of a ValueFormatException; it never throws, for any input, and its failure never holds, quotes or reproduces the input.",
+              "vis": "public · abstract member of TextParser",
+              "files": ["TextParser.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "codec",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 40,
+            "y": 166,
+            "w": 240,
+            "h": 300,
+            "t": "TextCodec<T>",
+            "s": "interface · extends TextParser",
+            "d": {
+              "role": "Turns a value into text and back, in three forms: the stored form, which encode writes and decode alone reads; the typed form, which parse reads and which may be wider; and the shown form, which format writes for a person. Encoding is canonical, one text for one value, and decoding strict, so a store may rely on one stored text per value. New members arrive only with defaults.",
+              "vis": "public interface · @SupportedExtension",
+              "files": ["TextCodec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "encode",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 208,
+            "w": 220,
+            "h": 46,
+            "t": "encode",
+            "s": "(value): the stored text",
+            "d": {
+              "role": "The one stored text of a value, which decode reads back as the same value. It may refuse a value the codec cannot hold with an IllegalArgumentException that never names the value: a value read by decode or parse is always held.",
+              "vis": "public · abstract member of TextCodec",
+              "files": ["TextCodec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "decode",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 259,
+            "w": 220,
+            "h": 46,
+            "t": "decode",
+            "s": "(text): Result<T>, stored form only",
+            "d": {
+              "role": "Reads the stored form and nothing else: nothing is trimmed, and a text encode could not have written is a failure. It never throws.",
+              "vis": "public · abstract member of TextCodec",
+              "files": ["TextCodec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "parse",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 310,
+            "w": 220,
+            "h": 46,
+            "t": "parse",
+            "s": "(input): decode, trimmed, by default",
+            "d": {
+              "role": "What a person types. By default it decodes the trimmed input; most supplied codecs override it to read more than the stored form.",
+              "vis": "public · member of TextCodec with a default",
+              "files": ["TextCodec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "format",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 361,
+            "w": 220,
+            "h": 46,
+            "t": "format",
+            "s": "(value): encode, by default",
+            "d": {
+              "role": "What a person sees. By default it is the stored text; the duration, enum and list codecs show another. It may refuse a value the codec cannot hold, as encode may.",
+              "vis": "public · member of TextCodec with a default",
+              "files": ["TextCodec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "expects",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 412,
+            "w": 220,
+            "h": 46,
+            "t": "expects",
+            "s": "the phrase in every failure",
+            "d": {
+              "role": "What a value looks like, in words, for help and errors: the expected of every failure the codec returns, the same on every read and never an input.",
+              "vis": "public · abstract property of TextCodec",
+              "files": ["TextCodec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "codecs",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 320,
+            "y": 56,
+            "w": 315,
+            "h": 410,
+            "t": "TextCodecs",
+            "s": "object · 6 properties, 7 functions",
+            "d": {
+              "role": "The codecs the library supplies, each returned as a TextCodec. Every one is immutable, strict in decode, wider in parse, and one text per value in encode. A factory called with a bad argument throws IllegalArgumentException. It carries no stability marker in the code.",
+              "vis": "public object",
+              "files": ["TextCodecs.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "cBoolean",
+            "side": "client",
+            "vis": "pub",
+            "x": 330,
+            "y": 98,
+            "w": 295,
+            "h": 46,
+            "t": "boolean",
+            "s": "true or false",
+            "d": {
+              "role": "A boolean, stored as true or false. A person may also type yes, on, 1, enable or enabled, and no, off, 0, disable or disabled, in any ASCII case.",
+              "vis": "public · property of TextCodecs",
+              "files": ["TextCodecs.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "cIds",
+            "side": "client",
+            "vis": "pub",
+            "x": 330,
+            "y": 150,
+            "w": 295,
+            "h": 46,
+            "t": "the five ids",
+            "s": "guildId, userId, channelId, roleId, messageId",
+            "d": {
+              "role": "The five ids, each stored as the unsigned decimal Discord prints, never 0. A person may also type a mention of a user, <@7> or <@!7>, a channel, <#7>, or a role, <@&7>; a guild and a message have none.",
+              "vis": "public · five properties of TextCodecs",
+              "files": ["TextCodecs.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "cText",
+            "side": "client",
+            "vis": "pub",
+            "x": 330,
+            "y": 202,
+            "w": 295,
+            "h": 46,
+            "t": "text(maxLength)",
+            "s": "not blank, at most so many characters",
+            "d": {
+              "role": "A text that is not blank and at most maxLength characters long, stored as it is. A character is a Unicode code point, so an emoji outside the basic plane counts once. A maximum below 1 throws.",
+              "vis": "public · function of TextCodecs",
+              "files": ["TextCodecs.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "cNumber",
+            "side": "client",
+            "vis": "pub",
+            "x": 330,
+            "y": 254,
+            "w": 295,
+            "h": 46,
+            "t": "int(range) · long(range)",
+            "s": "a whole number in the range",
+            "d": {
+              "role": "A whole number in the range, stored as its decimal with no plus sign and no leading zero. A person may also type one leading plus sign. An empty range throws.",
+              "vis": "public · two functions of TextCodecs",
+              "files": ["TextCodecs.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "cDuration",
+            "side": "client",
+            "vis": "pub",
+            "x": 330,
+            "y": 306,
+            "w": 295,
+            "h": 46,
+            "t": "duration(range)",
+            "s": "above zero, in a finite range",
+            "d": {
+              "role": "A duration in the range, stored in Kotlin's ISO form, such as PT1H30M, and shown as Kotlin prints it, such as 1h 30m. A person may type every form Kotlin's Duration reads. The range must be non-empty, start above zero and end at a finite value.",
+              "vis": "public · function of TextCodecs",
+              "files": ["TextCodecs.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "cEnum",
+            "side": "client",
+            "vis": "pub",
+            "x": 330,
+            "y": 358,
+            "w": 295,
+            "h": 46,
+            "t": "enumeration(entries) · (entries, wireName)",
+            "s": "one of the constants given",
+            "d": {
+              "role": "One constant of an enum, out of the entries given, stored by its name or by the wire name a function gives it. A person may type it in any ASCII case. A name is shown in lower case, a wire name as it is. Stored by name, a constant must never be renamed.",
+              "vis": "public · two functions of TextCodecs",
+              "files": ["TextCodecs.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "cList",
+            "side": "client",
+            "vis": "pub",
+            "x": 330,
+            "y": 410,
+            "w": 295,
+            "h": 46,
+            "t": "list(element, size)",
+            "s": "items of another codec, separated by commas",
+            "d": {
+              "role": "A list whose items another codec reads and writes, its size in a range. Stored items are joined by a comma, a comma or backslash inside an item written with a backslash before it. The empty text is the empty list, and only when the size range holds 0.",
+              "vis": "public · function of TextCodecs",
+              "files": ["TextCodecs.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "iBoolean",
+            "side": "client",
+            "vis": "int",
+            "x": 645,
+            "y": 98,
+            "w": 315,
+            "h": 46,
+            "t": "BooleanCodec",
+            "s": "twelve words, six for each value",
+            "d": {
+              "role": "Holds the words read for true and for false; it decodes true and false alone.",
+              "vis": "internal · object",
+              "files": ["BooleanCodec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "iId",
+            "side": "client",
+            "vis": "int",
+            "x": 645,
+            "y": 150,
+            "w": 315,
+            "h": 46,
+            "t": "IdCodec",
+            "s": "one class for the five ids",
+            "d": {
+              "role": "Built with an id's phrase, its mention openers and the two functions that wrap a Long in the id and take it out. It strips a mention, then decodes: the text must be the canonical unsigned decimal and not 0.",
+              "vis": "internal · class",
+              "files": ["IdCodec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "iText",
+            "side": "client",
+            "vis": "int",
+            "x": 645,
+            "y": 202,
+            "w": 315,
+            "h": 46,
+            "t": "BoundedTextCodec",
+            "s": "the length by code point, bounded work",
+            "d": {
+              "role": "Counts code points only for a text at most twice the maximum in UTF-16 units; a longer one is refused by its length alone.",
+              "vis": "internal · class",
+              "files": ["BoundedTextCodec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "iNumber",
+            "side": "client",
+            "vis": "int",
+            "x": 645,
+            "y": 254,
+            "w": 315,
+            "h": 46,
+            "t": "WholeNumberCodec",
+            "s": "one class for Int and Long",
+            "d": {
+              "role": "Reads the number, then requires that it prints as the very text read and lies in the range. For typed text it drops one leading plus sign before an ASCII digit.",
+              "vis": "internal · class",
+              "files": ["WholeNumberCodec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "iDuration",
+            "side": "client",
+            "vis": "int",
+            "x": 645,
+            "y": 306,
+            "w": 315,
+            "h": 46,
+            "t": "DurationCodec",
+            "s": "stored in ISO form, shown as Kotlin prints it",
+            "d": {
+              "role": "Decodes only the ISO text Kotlin would write for the duration; parses every text Duration.parseOrNull reads. Both require the range.",
+              "vis": "internal · class",
+              "files": ["DurationCodec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "iEnum",
+            "side": "client",
+            "vis": "int",
+            "x": 645,
+            "y": 358,
+            "w": 315,
+            "h": 46,
+            "t": "EnumCodec",
+            "s": "each spelling computed once, when it is built",
+            "d": {
+              "role": "Holds three immutable maps, made when it is built: a constant's spelling, the constant of a stored text and the constant of a lower-cased one. It keeps no reference to the function that named the constants.",
+              "vis": "internal · class",
+              "files": ["EnumCodec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "iList",
+            "side": "client",
+            "vis": "int",
+            "x": 645,
+            "y": 410,
+            "w": 315,
+            "h": 46,
+            "t": "ListCodec",
+            "s": "one pass, stopped at the first fault",
+            "d": {
+              "role": "Splits the text in one pass that stops at an empty item, a bad escape or an item past the largest size, then reads each item with the element codec. A failure carries the list's own phrase and does not say which item was wrong. The list returned is unmodifiable.",
+              "vis": "internal · class",
+              "files": ["ListCodec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "support",
+            "side": "wire",
+            "vis": "int",
+            "container": true,
+            "x": 40,
+            "y": 502,
+            "w": 920,
+            "h": 104,
+            "t": "CodecSupport",
+            "s": "what the seven codecs share · holds no state",
+            "d": {
+              "role": "The helpers the supplied codecs share. ASCII alone is folded and counted as a digit, so no text reads differently from one locale to another.",
+              "vis": "internal · object",
+              "files": ["CodecSupport.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "failure",
+            "side": "wire",
+            "vis": "int",
+            "x": 56,
+            "y": 548,
+            "w": 168,
+            "h": 46,
+            "t": "failure",
+            "s": "a read's one failure",
+            "d": {
+              "role": "Result.failure of a ValueFormatException built from the codec's phrase: the only place this package builds one, so no failure can hold the text read.",
+              "vis": "internal · member of CodecSupport",
+              "files": ["CodecSupport.kt"]
+            }
+          },
+          {
+            "id": "refusal",
+            "side": "wire",
+            "vis": "int",
+            "x": 236,
+            "y": 548,
+            "w": 168,
+            "h": 46,
+            "t": "refusal",
+            "s": "a refused value's message",
+            "d": {
+              "role": "The message encode and format throw with for a value the codec cannot hold: what was expected, never the value.",
+              "vis": "internal · member of CodecSupport",
+              "files": ["CodecSupport.kt"]
+            }
+          },
+          {
+            "id": "lower",
+            "side": "wire",
+            "vis": "int",
+            "x": 416,
+            "y": 548,
+            "w": 168,
+            "h": 46,
+            "t": "asciiLowercase",
+            "s": "A to Z only",
+            "d": {
+              "role": "Lowers A to Z and leaves every other character as it is; a text with nothing to lower is returned as it came.",
+              "vis": "internal · member of CodecSupport",
+              "files": ["CodecSupport.kt"]
+            }
+          },
+          {
+            "id": "digit",
+            "side": "wire",
+            "vis": "int",
+            "x": 596,
+            "y": 548,
+            "w": 168,
+            "h": 46,
+            "t": "isAsciiDigit",
+            "s": "0 to 9 only",
+            "d": {"role": "Whether a character is 0 to 9: no other script's digits count.", "vis": "internal · member of CodecSupport", "files": ["CodecSupport.kt"]}
+          },
+          {
+            "id": "unsigned",
+            "side": "wire",
+            "vis": "int",
+            "x": 776,
+            "y": 548,
+            "w": 168,
+            "h": 46,
+            "t": "canonicalUnsigned",
+            "s": "an id's digits, or null",
+            "d": {
+              "role": "The unsigned 64-bit number a text spells canonically, with no sign and no leading zero, or null.",
+              "vis": "internal · member of CodecSupport",
+              "files": ["CodecSupport.kt"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-interfaces", "mark": {"side": "server", "visibility": "public"}, "text": "public · the interfaces"},
+        {"id": "public-supplied-codecs", "mark": {"side": "client", "visibility": "public"}, "text": "public · the supplied codecs"},
+        {"id": "internal-their-classes", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · their classes"},
+        {"id": "internal-shared-helpers", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the shared helpers"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "parser": "kbt.text.parser",
+        "parserParse": "kbt.text.parser",
+        "codec": "kbt.text.codec",
+        "encode": "kbt.text.codec",
+        "decode": "kbt.text.codec",
+        "parse": "kbt.text.codec",
+        "format": "kbt.text.codec",
+        "expects": "kbt.text.codec",
+        "codecs": "kbt.text.supplied",
+        "cBoolean": "kbt.text.supplied",
+        "cIds": "kbt.text.supplied",
+        "cText": "kbt.text.supplied",
+        "cNumber": "kbt.text.supplied",
+        "cDuration": "kbt.text.supplied",
+        "cEnum": "kbt.text.supplied",
+        "cList": "kbt.text.supplied",
+        "iBoolean": "kbt.text.classes",
+        "iId": "kbt.text.classes",
+        "iText": "kbt.text.classes",
+        "iNumber": "kbt.text.classes",
+        "iDuration": "kbt.text.classes",
+        "iEnum": "kbt.text.classes",
+        "iList": "kbt.text.classes",
+        "support": "kbt.text.support",
+        "failure": "kbt.text.support",
+        "refusal": "kbt.text.support",
+        "lower": "kbt.text.support",
+        "digit": "kbt.text.support",
+        "unsigned": "kbt.text.support"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The system starts no thread. Click the row for what runs there.",
+      "groups": [
+        {"id": "where-its-code-runs", "title": "Where its code runs", "threads": ["the caller's thread"]},
+        {
+          "id": "threads-its-own",
+          "title": "Threads of its own",
+          "body": [
+            {
+              "id": "none-no-thread-coroutine-scope",
+              "kind": "text",
+              "text": "None: no thread, coroutine, scope or timer. The caller's own code runs inside a call in two places: the function that names enum constants, once per entry while the codec is built, and a list's element codec, once per item."
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "name": "the caller's thread",
+          "side": "wire",
+          "kind": "the caller's",
+          "daemon": false,
+          "created": "never by the system: every call runs where the caller makes it",
+          "runs": "every factory, and every codec's parse, decode, encode and format. Nothing suspends, blocks or does I/O.",
+          "sends": [],
+          "note": "Every supplied codec is immutable, so its methods may be called from any thread concurrently. A TextParser or TextCodec of the caller's own must be thread-safe too, as the interfaces' KDoc asks.",
+          "start": {"kind": "eager", "word": "the caller's"},
+          "short": "every factory, `parse`, `decode`, `encode` and `format`"
+        }
+      ],
+      "after": [
+        {
+          "id": "what-runs-there",
+          "title": "What runs there",
+          "lede": "Nothing here suspends, blocks or does I/O.",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "matrix",
+              "wide": true,
+              "columns": [{"id": "work", "text": "Work"}, {"id": "caller-s-thread", "text": "The caller's thread"}],
+              "rows": [
+                {"id": "factory-its-arguments-checked-enum", "cells": ["A factory: its arguments checked, and an enum codec's spellings read once", "{dot}"]},
+                {"id": "decode-stored-text-as-it", "cells": ["`decode`: the stored text, as it is", "{dot}"]},
+                {"id": "parse-typed-text-trimmed-first", "cells": ["`parse`: the typed text, trimmed first", "{dot}"]},
+                {"id": "encode-format-value-checked-then", "cells": ["`encode` and `format`: the value checked, then written", "{dot}"]},
+                {"id": "list-one-pass-over-text", "cells": ["A list: one pass over the text, then its element codec for each item", "{dot}"]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "codecs-what-they-share", "mark": {"thread": "wire"}, "text": "the codecs and what they share"},
+        {"id": "runs-where-caller-calls", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where the caller calls"},
+        {"id": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Is this text read, is this value written?",
+      "lede": "Pick a whole number's text and the way in, an id's text and its codec, or a duration to write; the path it takes lights up.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "number",
+          "label": "a whole number",
+          "kicker": "A WHOLE NUMBER'S TEXT",
+          "runsOn": "the caller's thread",
+          "foot": "TextCodecs.int(1..100) · decode reads the stored form, parse what a person types",
+          "controls": [
+            {
+              "id": "text",
+              "label": "Text",
+              "def": "plain",
+              "options": [["plain", "42"], ["plus", "+42"], ["zeros", "007"], ["over", "101"], ["word", "forty-two"]]
+            },
+            {"id": "way", "label": "Way in", "def": "parse", "options": [["parse", "parse"], ["decode", "decode"]]}
+          ],
+          "names": {"plain": "42", "plus": "+42", "zeros": "007", "over": "101", "word": "forty-two"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a text", "typed or stored"]},
+            "WAY": {"c": 1, "r": 0, "k": "d", "t": ["which", "way in?"]},
+            "EASE": {"c": 2, "r": 1, "k": "p", "t": ["trim, drop one", "leading +"]},
+            "CANON": {"c": 3, "r": 0, "k": "d", "t": ["a canonical", "decimal?"]},
+            "RANGE": {"c": 4, "r": 0, "k": "d", "t": ["in the", "range?"]},
+            "SUCCESS": {"c": 5, "r": 0, "k": "t", "lvl": "READ", "status": "good", "t": ["Result.success", "of the number"]},
+            "FAILURE": {"c": 5, "r": 2, "k": "t", "lvl": "RETURNED", "status": "warning", "t": ["ValueFormat-", "Exception"]}
+          },
+          "edges": [
+            ["IN", "WAY"],
+            ["WAY", "CANON", "decode"],
+            ["WAY", "EASE", "parse"],
+            ["EASE", "CANON"],
+            ["CANON", "RANGE", "yes"],
+            ["RANGE", "SUCCESS", "yes"],
+            ["CANON", "FAILURE", "no"],
+            ["RANGE", "FAILURE", "no"]
+          ],
+          "paths": [
+            {
+              "id": "plain-parse",
+              "when": {"text": "plain", "way": "parse"},
+              "path": ["IN", "WAY", "EASE", "CANON", "RANGE", "SUCCESS"],
+              "outcome": "parse returns Result.success of 42.",
+              "irrelevant": []
+            },
+            {
+              "id": "plain-decode",
+              "when": {"text": "plain", "way": "decode"},
+              "path": ["IN", "WAY", "CANON", "RANGE", "SUCCESS"],
+              "outcome": "decode returns Result.success of 42.",
+              "irrelevant": []
+            },
+            {
+              "id": "plus-parse",
+              "when": {"text": "plus", "way": "parse"},
+              "path": ["IN", "WAY", "EASE", "CANON", "RANGE", "SUCCESS"],
+              "outcome": "parse drops the plus sign and returns Result.success of 42.",
+              "irrelevant": []
+            },
+            {
+              "id": "plus-decode",
+              "when": {"text": "plus", "way": "decode"},
+              "path": ["IN", "WAY", "CANON", "FAILURE"],
+              "outcome": "Refused, the stored form has no plus sign: a ValueFormatException that expected a whole number from 1 to 100, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "zeros-parse",
+              "when": {"text": "zeros", "way": "parse"},
+              "path": ["IN", "WAY", "EASE", "CANON", "FAILURE"],
+              "outcome": "Refused, a leading zero is not canonical: a ValueFormatException that expected a whole number from 1 to 100, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "zeros-decode",
+              "when": {"text": "zeros", "way": "decode"},
+              "path": ["IN", "WAY", "CANON", "FAILURE"],
+              "outcome": "Refused, a leading zero is not canonical: a ValueFormatException that expected a whole number from 1 to 100, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "over-parse",
+              "when": {"text": "over", "way": "parse"},
+              "path": ["IN", "WAY", "EASE", "CANON", "RANGE", "FAILURE"],
+              "outcome": "Refused, the range ends at 100: a ValueFormatException that expected a whole number from 1 to 100, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "over-decode",
+              "when": {"text": "over", "way": "decode"},
+              "path": ["IN", "WAY", "CANON", "RANGE", "FAILURE"],
+              "outcome": "Refused, the range ends at 100: a ValueFormatException that expected a whole number from 1 to 100, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "word-parse",
+              "when": {"text": "word", "way": "parse"},
+              "path": ["IN", "WAY", "EASE", "CANON", "FAILURE"],
+              "outcome": "Refused, it spells no number: a ValueFormatException that expected a whole number from 1 to 100, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "word-decode",
+              "when": {"text": "word", "way": "decode"},
+              "path": ["IN", "WAY", "CANON", "FAILURE"],
+              "outcome": "Refused, it spells no number: a ValueFormatException that expected a whole number from 1 to 100, never the text.",
+              "irrelevant": []
+            }
+          ]
+        },
+        {
+          "id": "id",
+          "label": "an id",
+          "kicker": "AN ID'S TEXT",
+          "runsOn": "the caller's thread",
+          "foot": "IdCodec.parse, one class for the five ids · each knows its own mention openers",
+          "controls": [
+            {
+              "id": "text",
+              "label": "Text",
+              "def": "user",
+              "options": [["digits", "42"], ["user", "<@42>"], ["nick", "<@!42>"], ["channel", "<#42>"], ["role", "<@&42>"], ["zero", "0"]]
+            },
+            {
+              "id": "codec",
+              "label": "Codec",
+              "def": "userId",
+              "options": [["userId", "userId"], ["channelId", "channelId"], ["roleId", "roleId"], ["guildId", "guildId"]]
+            }
+          ],
+          "names": {"digits": "42", "user": "<@42>", "nick": "<@!42>", "channel": "<#42>", "role": "<@&42>", "zero": "0"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a typed text", "trimmed"]},
+            "OPEN": {"c": 1, "r": 0, "k": "d", "t": ["a mention this", "codec opens?"]},
+            "INNER": {"c": 2, "r": 1, "k": "p", "t": ["what is inside", "the mention"]},
+            "CANON": {"c": 3, "r": 0, "k": "d", "t": ["a canonical", "decimal?"]},
+            "ZERO": {"c": 4, "r": 0, "k": "d", "t": ["is it 0?"]},
+            "SUCCESS": {"c": 5, "r": 0, "k": "t", "lvl": "READ", "status": "good", "t": ["Result.success", "of the id"]},
+            "FAILURE": {"c": 5, "r": 2, "k": "t", "lvl": "RETURNED", "status": "warning", "t": ["ValueFormat-", "Exception"]}
+          },
+          "edges": [
+            ["IN", "OPEN"],
+            ["OPEN", "CANON", "no"],
+            ["OPEN", "INNER", "yes"],
+            ["INNER", "CANON"],
+            ["CANON", "ZERO", "yes"],
+            ["ZERO", "SUCCESS", "no"],
+            ["CANON", "FAILURE", "no"],
+            ["ZERO", "FAILURE", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "digits",
+              "when": {"text": "digits"},
+              "path": ["IN", "OPEN", "CANON", "ZERO", "SUCCESS"],
+              "outcome": "The digits are read as they are: Result.success of the id 42.",
+              "irrelevant": []
+            },
+            {
+              "id": "user-nick-userid",
+              "when": {"text": ["user", "nick"], "codec": "userId"},
+              "path": ["IN", "OPEN", "INNER", "CANON", "ZERO", "SUCCESS"],
+              "outcome": "The mention is taken off and its digits read: Result.success of the id 42.",
+              "irrelevant": []
+            },
+            {
+              "id": "user-nick-role-channelid",
+              "when": {"text": ["user", "nick", "role"], "codec": "channelId"},
+              "path": ["IN", "OPEN", "CANON", "FAILURE"],
+              "outcome": "Refused, it is a mention of another kind: a ValueFormatException that expected a channel id or mention, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "user-nick-channel-roleid",
+              "when": {"text": ["user", "nick", "channel"], "codec": "roleId"},
+              "path": ["IN", "OPEN", "CANON", "FAILURE"],
+              "outcome": "Refused, it is a mention of another kind: a ValueFormatException that expected a role id or mention, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "user-nick-channel-role-guildid",
+              "when": {"text": ["user", "nick", "channel", "role"], "codec": "guildId"},
+              "path": ["IN", "OPEN", "CANON", "FAILURE"],
+              "outcome": "Refused, a guild has no mention: a ValueFormatException that expected a guild id, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "channel-userid",
+              "when": {"text": "channel", "codec": "userId"},
+              "path": ["IN", "OPEN", "CANON", "FAILURE"],
+              "outcome": "Refused, it is a mention of another kind: a ValueFormatException that expected a user id or mention, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "channel-channelid",
+              "when": {"text": "channel", "codec": "channelId"},
+              "path": ["IN", "OPEN", "INNER", "CANON", "ZERO", "SUCCESS"],
+              "outcome": "The mention is taken off and its digits read: Result.success of the id 42.",
+              "irrelevant": []
+            },
+            {
+              "id": "role-userid",
+              "when": {"text": "role", "codec": "userId"},
+              "path": ["IN", "OPEN", "INNER", "CANON", "FAILURE"],
+              "outcome": "Refused, what follows <@ is a role's mark, not digits: a ValueFormatException that expected a user id or mention, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "role-roleid",
+              "when": {"text": "role", "codec": "roleId"},
+              "path": ["IN", "OPEN", "INNER", "CANON", "ZERO", "SUCCESS"],
+              "outcome": "The mention is taken off and its digits read: Result.success of the id 42.",
+              "irrelevant": []
+            },
+            {
+              "id": "zero-userid",
+              "when": {"text": "zero", "codec": "userId"},
+              "path": ["IN", "OPEN", "CANON", "ZERO", "FAILURE"],
+              "outcome": "Refused, 0 is never an id: a ValueFormatException that expected a user id or mention, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "zero-channelid",
+              "when": {"text": "zero", "codec": "channelId"},
+              "path": ["IN", "OPEN", "CANON", "ZERO", "FAILURE"],
+              "outcome": "Refused, 0 is never an id: a ValueFormatException that expected a channel id or mention, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "zero-roleid",
+              "when": {"text": "zero", "codec": "roleId"},
+              "path": ["IN", "OPEN", "CANON", "ZERO", "FAILURE"],
+              "outcome": "Refused, 0 is never an id: a ValueFormatException that expected a role id or mention, never the text.",
+              "irrelevant": []
+            },
+            {
+              "id": "zero-guildid",
+              "when": {"text": "zero", "codec": "guildId"},
+              "path": ["IN", "OPEN", "CANON", "ZERO", "FAILURE"],
+              "outcome": "Refused, 0 is never an id: a ValueFormatException that expected a guild id, never the text.",
+              "irrelevant": []
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "label": "a value to write",
+          "kicker": "A VALUE TO WRITE",
+          "runsOn": "the caller's thread",
+          "foot": "TextCodecs.duration(1.minutes..1.days) · encode writes for a store, format for a person",
+          "controls": [
+            {"id": "value", "label": "Duration", "def": "held", "options": [["held", "90 minutes"], ["over", "2 days"]]},
+            {"id": "way", "label": "Way out", "def": "encode", "options": [["encode", "encode"], ["format", "format"]]}
+          ],
+          "names": {"held": "90 minutes", "over": "2 days"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a value"]},
+            "HELD": {"c": 1, "r": 0, "k": "d", "t": ["does the codec", "hold it?"]},
+            "WAY": {"c": 2, "r": 0, "k": "d", "t": ["which", "way out?"]},
+            "STORED": {"c": 3, "r": 0, "k": "t", "lvl": "STORED", "status": "good", "t": ["the one", "stored text"]},
+            "SHOWN": {"c": 3, "r": 1, "k": "t", "lvl": "SHOWN", "status": "good", "t": ["the text a", "person sees"]},
+            "THROWS": {"c": 3, "r": 2, "k": "t", "lvl": "THROWN", "status": "critical", "t": ["Illegal-", "ArgumentException"]}
+          },
+          "edges": [["IN", "HELD"], ["HELD", "WAY", "yes"], ["WAY", "STORED", "encode"], ["WAY", "SHOWN", "format"], ["HELD", "THROWS", "no"]],
+          "paths": [
+            {
+              "id": "held-encode",
+              "when": {"value": "held", "way": "encode"},
+              "path": ["IN", "HELD", "WAY", "STORED"],
+              "outcome": "encode writes PT1H30M, the only text decode reads back.",
+              "irrelevant": []
+            },
+            {
+              "id": "held-format",
+              "when": {"value": "held", "way": "format"},
+              "path": ["IN", "HELD", "WAY", "SHOWN"],
+              "outcome": "format writes 1h 30m, which parse reads too.",
+              "irrelevant": []
+            },
+            {
+              "id": "over-encode",
+              "when": {"value": "over", "way": "encode"},
+              "path": ["IN", "HELD", "THROWS"],
+              "outcome": "Past the range's end: encode throws IllegalArgumentException, its message naming what was expected and never the value.",
+              "irrelevant": []
+            },
+            {
+              "id": "over-format",
+              "when": {"value": "over", "way": "format"},
+              "path": ["IN", "HELD", "THROWS"],
+              "outcome": "Past the range's end: format throws IllegalArgumentException, its message naming what was expected and never the value.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "A typed list of users read into ids",
+      "lede": "Shown for `TextCodecs.list(TextCodecs.userId, 1..3)`, the one codec that uses another: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "PARSE SEQUENCE",
+        "lifelines": [
+          {"id": "caller", "n": "caller", "side": "consumer"},
+          {"id": "listcodec", "n": "ListCodec", "side": "client"},
+          {"id": "idcodec", "n": "IdCodec", "side": "client"},
+          {"id": "codecsupport", "n": "CodecSupport", "side": "wire"},
+          {"id": "userid", "n": "UserId", "side": "external"},
+          {"id": "valueformatexc", "n": "ValueFormatExc…", "side": "external"}
+        ],
+        "steps": [
+          {
+            "id": "parse-input",
+            "from": "caller",
+            "to": "listcodec",
+            "label": "parse(input)",
+            "n": "The caller hands in what a person typed, such as <@7>, 42. The codec is the one TextCodecs.list built over TextCodecs.userId."
+          },
+          {
+            "id": "trim-then-split-at-commas",
+            "from": "listcodec",
+            "to": "listcodec",
+            "label": "trim, then split at the commas",
+            "self": true,
+            "n": "One pass over the trimmed text, reading the escapes. It stops at the first empty item, bad escape or item past the largest size; a list of fewer items than the smallest size is refused too."
+          },
+          {
+            "id": "parse-item",
+            "from": "listcodec",
+            "to": "idcodec",
+            "label": "parse(item)",
+            "n": "Each item in order, trimmed: what a person may type for the element, a mention included."
+          },
+          {
+            "id": "take-off",
+            "from": "idcodec",
+            "to": "idcodec",
+            "label": "take off <@ and >",
+            "self": true,
+            "n": "A text that opens with one of the codec's mention openers and ends with > is read by what is inside; any other text is read as it is."
+          },
+          {
+            "id": "canonicalunsigned",
+            "from": "idcodec",
+            "to": "codecsupport",
+            "label": "canonicalUnsigned",
+            "n": "The text must be the unsigned decimal of a 64-bit number, with no sign and no leading zero."
+          },
+          {
+            "id": "number-or-null",
+            "from": "codecsupport",
+            "to": "idcodec",
+            "label": "the number, or null",
+            "ret": true,
+            "n": "null, or a number that is 0, makes the item a failure."
+          },
+          {
+            "id": "userid-number",
+            "from": "idcodec",
+            "to": "userid",
+            "label": "UserId(number)",
+            "n": "The id's own constructor, in another system of the same artifact. It refuses 0 alone, which never reaches it."
+          },
+          {
+            "id": "success-id",
+            "from": "idcodec",
+            "to": "listcodec",
+            "label": "success(id)",
+            "ret": true,
+            "n": "The id joins the list. An item that failed ends the read here, and its own failure is dropped."
+          },
+          {
+            "id": "failure-expects",
+            "from": "listcodec",
+            "to": "codecsupport",
+            "label": "failure(expects)",
+            "n": "For a list that was not split, was too short or held a bad item: one failure with the list's own phrase, which does not say which item was wrong."
+          },
+          {
+            "id": "phrase-never-input",
+            "from": "codecsupport",
+            "to": "valueformatexc",
+            "label": "the phrase, never the input",
+            "n": "The one place this package builds a ValueFormatException, which belongs to the failure model in the same artifact."
+          },
+          {
+            "id": "failure-exception",
+            "from": "codecsupport",
+            "to": "listcodec",
+            "label": "failure(exception)",
+            "ret": true,
+            "n": "Result.failure of that exception. Nothing is thrown."
+          },
+          {
+            "id": "result-list",
+            "from": "listcodec",
+            "to": "caller",
+            "label": "Result<List>",
+            "ret": true,
+            "n": "An unmodifiable list of UserId, or the failure. parse throws for no text."
+          }
+        ],
+        "phases": [
+          {"id": "split", "label": "SPLIT", "from": "parse-input", "to": "trim-then-split-at-commas"},
+          {"id": "each-item", "label": "EACH ITEM", "from": "parse-item", "to": "success-id"},
+          {"id": "not-valid", "label": "NOT VALID", "from": "failure-expects", "to": "failure-exception"},
+          {"id": "answer", "label": "ANSWER", "from": "result-list", "to": "result-list"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "How a codec is made, and the text it keeps",
+      "lede": "A codec has no start-up and no shutdown: it is built, its arguments checked once, and it never changes.",
+      "cards": [
+        {
+          "id": "taking-supplied-codec",
+          "title": "Taking a supplied codec",
+          "sub": "from TextCodecs",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "read-property-textcodecs-userid-or", "text": "read a property, `TextCodecs.userId`, or call a factory, `TextCodecs.int(1..100)`"},
+                {"id": "factory-checks-its-arguments-throws", "text": "the factory checks its arguments and throws for a bad one"},
+                {"id": "keep-codec-share-it-it", "text": "keep the codec and share it: it is immutable"}
+              ]
+            },
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "factory", "text": "Factory"}, {"id": "throws-illegalargumentexception-for", "text": "Throws `IllegalArgumentException` for"}],
+              "rows": [
+                {"id": "text-maxlength", "cells": ["`text(maxLength)`", "a maximum below 1"]},
+                {"id": "int-long", "cells": ["`int`, `long`", "an empty range"]},
+                {"id": "duration-range", "cells": ["`duration(range)`", "an empty range, a lower bound not above zero, an infinite upper bound"]},
+                {"id": "enumeration", "cells": ["`enumeration(…)`", "no entries, a blank or padded spelling, two spellings equal but for ASCII case"]},
+                {"id": "list-element-size", "cells": ["`list(element, size)`", "an empty size range, or one starting below 0"]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "writing-your-own",
+          "title": "Writing your own",
+          "sub": "two seams",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "value-only-read-such-as", "text": "a value only read, such as a configuration key: a `TextParser`, for which a lambda will do"},
+                {
+                  "id": "value-also-stored-textcodec-with",
+                  "text": "a value also stored: a `TextCodec` with `encode`, `decode` and `expects`, best over a supplied one"
+                },
+                {
+                  "id": "parse-format-come-with-defaults",
+                  "text": "`parse` and `format` come with defaults; override them for a wider typed form or another shown form"
+                }
+              ]
+            },
+            {
+              "id": "its-contract-is-its-writer",
+              "kind": "note",
+              "text": "**Its contract is its writer's to keep.** The library does not check that a consumer's codec never throws, reads back what it writes or keeps the input out of its failures."
+            }
+          ]
+        },
+        {
+          "id": "three-forms",
+          "title": "The three forms",
+          "sub": "by supplied codec",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "wide": true,
+              "columns": [
+                {"id": "codec", "text": "Codec"},
+                {"id": "stored", "text": "Stored"},
+                {"id": "typed-once-trimmed", "text": "Typed, once trimmed"},
+                {"id": "shown", "text": "Shown"}
+              ],
+              "rows": [
+                {
+                  "id": "boolean",
+                  "cells": ["`boolean`", "`true`, `false`", "also yes, on, 1, enable, enabled and no, off, 0, disable, disabled, in any ASCII case", "as stored"]
+                },
+                {"id": "five-ids", "cells": ["the five ids", "the unsigned decimal, never 0", "also a mention, for a user, a channel and a role", "as stored"]},
+                {"id": "text", "cells": ["`text`", "the text itself", "the trimmed text", "as stored"]},
+                {"id": "int-long", "cells": ["`int`, `long`", "the decimal, no plus sign, no leading zero", "also with one leading `+`", "as stored"]},
+                {"id": "duration", "cells": ["`duration`", "`PT1H30M`", "every form Kotlin's `Duration` reads", "`1h 30m`"]},
+                {
+                  "id": "enumeration",
+                  "cells": ["`enumeration`", "the constant's name, or the given wire name", "in any ASCII case", "a name in lower case; a wire name as it is"]
+                },
+                {
+                  "id": "list",
+                  "cells": ["`list`", "items joined by `,` with `\\,` and `\\\\` escaped", "each item trimmed, then typed", "joined by a comma and a space"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "stored-form-never-changes-for",
+              "kind": "note",
+              "text": "**A stored form never changes** for a value that exists: `encode` writes one text for one value, and `decode` reads that text alone."
+            },
+            {
+              "id": "failure-names-what-was-expected",
+              "kind": "note",
+              "text": "**A failure names what was expected,** with the codec's `expects`, and never holds the text it rejected."
+            },
+            {
+              "id": "what-was-read-can-always",
+              "kind": "note",
+              "text": "**What was read can always be written.** `encode` and `format` refuse only a value the codec could not have read, such as one out of its range."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "creation", "mark": {"phase": "start"}, "text": "creation"},
+        {"id": "rules-codec-keeps", "mark": {"phase": "run"}, "text": "the rules a codec keeps"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "returned-supplied-codec-s-parse",
+              "text": "Returned: a supplied codec's `parse` and `decode` give `Result.failure` of a `ValueFormatException` whose `expected` is the codec's phrase, for any text they refuse, and never throw."
+            },
+            {
+              "id": "thrown-illegalargumentexception-by-factory-for",
+              "text": "Thrown: `IllegalArgumentException` by a factory for a bad argument, and by `encode` and `format` for a value the codec cannot hold. An exception from the function that names enum constants passes through."
+            },
+            {"id": "no-message-holds-rejected-text", "text": "No message holds the rejected text or value. Nothing is retried or logged."},
+            {"id": "list-s-failure-does-not", "text": "{gap|A list's failure does not say which item was wrong.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "textparser-t-fun-interface-lambda",
+              "text": "`TextParser<T>`, a `fun interface`: a lambda is a parser, and its one member stays its only one {tier|Supported Extension}"
+            },
+            {
+              "id": "textcodec-t-three-members-to",
+              "text": "`TextCodec<T>`: three members to write, two with defaults; new members arrive only with defaults {tier|Supported Extension}"
+            },
+            {
+              "id": "worked-examples-supplied-codecs-codec",
+              "text": "Worked examples: the supplied codecs, and the codec for a type of its own in `TextCodec`'s KDoc. The classes behind `TextCodecs` are internal."
+            },
+            {"id": "tier-textcodecs-not-marked-in", "text": "{gap|Tier of `TextCodecs`: ? not marked in the code.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "25 classes · 133 tests",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "gating", "name": "gating", "count": 1, "text": "1"},
+            {"id": "component", "name": "component", "count": 12, "text": "12"},
+            {"id": "integration", "name": "integration", "count": 2, "text": "2"},
+            {"id": "deterministic", "name": "deterministic", "count": 9, "text": "9"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "id": "packages-com-spartanlabs-testing-set",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>.bottools.text`; run one set with `./gradlew :bottools-core:gatingTest`, `componentTest`, … One integration class, a parser written in another module, runs in `bottools-data-sqlite`. {gap|No test report is committed.}"
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "1-0-0-snapshot-in", "text": "`1.0.0-SNAPSHOT`, in `bottools-core`; nothing is published."},
+            {
+              "id": "checked-apicheck-fails-build-on",
+              "text": "Checked: `apiCheck` fails the build on any change to the ABI dump, which holds `TextParser`, `TextCodec` and `TextCodecs`; no internal class has a line in it."
+            },
+            {
+              "id": "fixed-for-good-package-three",
+              "text": "Fixed for good: the package, the three names, their members' signatures, and every supplied codec's stored form."
+            },
+            {"id": "java-floor-21-consumer-compiles", "text": "Java floor 21; a consumer compiles with Kotlin 2.4.0 or newer."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "safe-to-share-every-supplied",
+              "text": "Safe to share: every supplied codec is immutable, and its methods may be called from any thread concurrently."
+            },
+            {"id": "list-that-is-read-is", "text": "A list that is read is unmodifiable."},
+            {
+              "id": "confined-nothing-callbacks-list-s",
+              "text": "Confined: nothing. Callbacks: a list's element codec, on the calling thread; it must be thread-safe, as `TextCodec`'s contract asks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close-no-type", "text": "Nothing to close: no type holds a resource, a thread or a file."}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "nothing-its-own-it-uses",
+              "text": "Nothing of its own: it uses the Kotlin and Java standard libraries, and the ids and `ValueFormatException` from the same artifact; no JDA type."
+            },
+            {
+              "id": "with-bottools-core-come-as",
+              "text": "With `bottools-core` come, as `api`, `net.dv8tion:JDA:6.7.0` and `org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0`."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "2 items · 2026-12-23",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "kotlinbottools-4",
+              "issue": 4,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "[Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration](board:4) {small|tracking issue · its units in landing order}",
+              "chain": {
+                "landed": 5,
+                "total": 9,
+                "units": [
+                  {"name": "failure-foundations", "state": "done"},
+                  {"name": "test-fixtures-packaging", "state": "done"},
+                  {"name": "ids-and-names", "state": "done"},
+                  {"name": "text-codecs", "state": "done"},
+                  {"name": "logging-events", "state": "done"},
+                  {"name": "storage-keyed-stores", "state": "current"},
+                  {"name": "typed-settings", "state": "todo"},
+                  {"name": "storage-subscriptions-and-erasure", "state": "todo"},
+                  {"name": "configuration", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "kotlinbottools-67",
+                      "issue": 67,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
+                      "board": true,
+                      "note": "landed",
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "its-eight-other-units-touch",
+                  "kind": "text",
+                  "text": "Its eight other units touch other systems. Two still to come build on the vocabulary: the typed settings ([#70](issue:70)), each stored through its codec, and the configuration ([#72](issue:72)), each key read by a parser.",
+                  "role": "more"
+                }
+              ]
+            },
+            {
+              "id": "kotlinbottools-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "[BotTools consolidation & MagicBot (tracking)](board:1) {small|tracking issue · its phases in landing order}",
+              "chain": {
+                "landed": 2,
+                "total": 18,
+                "units": [
+                  {"name": "History rewrite", "state": "done"},
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Core foundation", "state": "current"},
+                  {"name": "Command model", "state": "todo"},
+                  {"name": "SQLite storage", "state": "todo"},
+                  {"name": "Bot runtime", "state": "todo"},
+                  {"name": "HTTP call surface", "state": "todo"},
+                  {"name": "WebTools adapter", "state": "todo"},
+                  {"name": "Stats provider framework", "state": "todo"},
+                  {"name": "Reaction-roles plugin", "state": "todo"},
+                  {"name": "Math plugin", "state": "todo"},
+                  {"name": "Admin plugin", "state": "todo"},
+                  {"name": "Weather plugin", "state": "todo"},
+                  {"name": "Feeds plugin", "state": "todo"},
+                  {"name": "Release 1.0.0 and archive the predecessors", "state": "todo"},
+                  {"name": "Published test fixtures", "state": "todo"},
+                  {"name": "Poker plugin", "state": "todo"},
+                  {"name": "Desktop manager", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "kotlinbottools-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
+                      "board": true,
+                      "note": "the item above",
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "its-other-phases-touch-other",
+                  "kind": "text",
+                  "text": "Its other phases touch other systems; the admin plugin ([#13](issue:13)) reads and writes every registered setting through its codec.",
+                  "role": "more"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "1 open · 2026-12-23",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "kotlinbottools-74",
+              "issue": 74,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Record the system type and adoption state of each system",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "4-design-core-foundation-s",
+              "text": "[#4 design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) — the core foundation's systems design; the text parsing vocabulary is its §7.4, with the dated note on what a supplied codec refuses and on the surface of `TextCodecs`"
+            },
+            {
+              "id": "67-plan-as-built-consequences",
+              "text": "[#67 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/consequences.md) — each codec's grammar, what the change built and measured, the known gaps and the follow-ups"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "issue-board-that-shaped-system", "text": "Issue board that shaped the system: [#67](issue:67)"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/KotlinBottools",
+    "source": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-bottools-consolidation",
+      "4": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation",
+      "67": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs"
+    }
+  },
+  "record": ["divergences from the template: none"]
+}
