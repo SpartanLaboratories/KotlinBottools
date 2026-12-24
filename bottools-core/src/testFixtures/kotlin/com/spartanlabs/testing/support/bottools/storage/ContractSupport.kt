@@ -51,6 +51,7 @@ internal fun assertNotFound(dataSet: DataSetName, result: Result<*>) {
  */
 internal suspend fun assertCancelled(call: suspend () -> Unit) {
     coroutineScope {
+        // Undispatched, so the body runs at once and cancels itself. A coroutine cancelled before it starts never runs.
         launch(start = CoroutineStart.UNDISPATCHED) {
             cancel()
             assertFailsWith<CancellationException> { call() }

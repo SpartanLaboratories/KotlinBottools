@@ -28,8 +28,6 @@ import com.spartanlabs.bottools.storage.StorageException
 // 3.2.1 Standard library
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
-// 3.2.2 Kotlinx extensions
-import kotlinx.coroutines.test.runTest
 //endregion
 
 //region 4. Programming Infrastructure and Support
@@ -41,6 +39,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotEquals
 import kotlin.test.assertSame
+import kotlinx.coroutines.test.runTest
 //endregion
 
 /**
@@ -54,6 +53,7 @@ class InMemoryStorageGatingTest {
 
     private val storage = InMemoryStorage()
 
+    //region What is stored is read back and removed
     @Test
     fun `an account link is stored, read and removed`() = runTest {
         val link = AccountLink(UserId(1), GameId("dota2"), AccountKind("steam"), "account")
@@ -97,7 +97,9 @@ class InMemoryStorageGatingTest {
         assertEquals(Result.success(true), storage.remove(key))
         assertIs<StorageException.NotFound>(storage.read(key).exceptionOrNull())
     }
+    //endregion
 
+    //region Lists and scans
     @Test
     fun `account links are listed by user and by game`() = runTest {
         val link = AccountLink(UserId(1), GameId("dota2"), AccountKind("steam"), "account")
@@ -119,58 +121,6 @@ class InMemoryStorageGatingTest {
     }
 
     @Test
-    fun `a text and a page limit outside their rules are refused`() = runTest {
-        assertFailsWith<IllegalArgumentException> { storage.set(GuildId(1), SettingKey("a"), "\u0000") }
-        assertFailsWith<IllegalArgumentException> { KvKey(PluginId("trivia"), KvOwner.Global, "") }
-        assertFailsWith<IllegalArgumentException> { storage.entriesOfPlugin(PluginId("trivia"), limit = 0) }
-    }
-
-    @Test
-    fun `a dataset name is made for a plugin and read from text`() {
-        assertEquals(Result.success(DataSetName.ofPlugin(PluginId("trivia"))), DataSetName.parse("kv.trivia"))
-        assertIs<ValueFormatException>(DataSetName.parse("Kv").exceptionOrNull())
-    }
-
-    @Test
-    fun `a busy store's failure says how long the call waited`() {
-        val failure: StorageException = StorageException.Busy(5.seconds)
-
-        assertEquals(5.seconds, assertIs<StorageException.Busy>(failure).waited)
-    }
-
-    @Test
-    fun `the other failure kinds carry what they say`() {
-        val cause = IllegalStateException("below")
-        val conflict = StorageException.Conflict(DataSetName.AccountLinks, "a reason")
-        val tooNew = StorageException.SchemaTooNew(found = 7, supported = 5)
-
-        assertEquals(DataSetName.AccountLinks to "a reason", conflict.dataSet to conflict.reason)
-        assertEquals(7 to 5, tooNew.found to tooNew.supported)
-        assertEquals("a detail", StorageException.Corrupt("a detail").detail)
-        assertSame(cause, StorageException.Unexpected(cause).cause)
-    }
-
-    @Test
-    fun `a blank reason, a blank detail and a negative count of failures are refused`() {
-        val never = RecordedTime.NotYet
-
-        assertFailsWith<IllegalArgumentException> { StorageException.Conflict(DataSetName.JobStates, " ") }
-        assertFailsWith<IllegalArgumentException> { StorageException.Corrupt(" ") }
-        assertFailsWith<IllegalArgumentException> { JobState(JobId("poll"), never, never, never, -1, "") }
-    }
-
-    @Test
-    fun `a job's state holds the time of its start and no other`() = runTest {
-        val job = JobId("poll")
-        val now = Instant.fromEpochMilliseconds(1)
-        val expected = JobState(job, RecordedTime.NotYet, RecordedTime.At(now), RecordedTime.NotYet, 0, "")
-        storage.recordStart(job, now).getOrThrow()
-
-        assertEquals(Result.success(expected), storage.read(job))
-        assertEquals(now, RecordedTime.At(now).time)
-    }
-
-    @Test
     fun `a plugin's entries of every kind of owner come in order on the largest page`() = runTest {
         val plugin = PluginId("trivia")
         val owners = listOf(
@@ -183,29 +133,6 @@ class InMemoryStorageGatingTest {
         entries.reversed().forEach { storage.put(it.key, it.value).getOrThrow() }
 
         assertEquals(Result.success(entries), storage.entriesOfPlugin(plugin, limit = MAX_PAGE_LIMIT))
-    }
-
-    @Test
-    fun `a failure and a success each change the whole of a job's state as they should`() = runTest {
-        val job = JobId("poll")
-        val started = Instant.fromEpochMilliseconds(1)
-        val retryAt = Instant.fromEpochMilliseconds(2)
-        val succeeded = Instant.fromEpochMilliseconds(3)
-        val dueAt = Instant.fromEpochMilliseconds(4)
-        val laterRetryAt = Instant.fromEpochMilliseconds(5)
-        val start = RecordedTime.At(started)
-        val success = RecordedTime.At(succeeded)
-        val failed = JobState(job, RecordedTime.At(retryAt), start, RecordedTime.NotYet, 1, "")
-        val succeededAfter = JobState(job, RecordedTime.At(dueAt), start, success, 0, "cursor")
-        val failedAgain = JobState(job, RecordedTime.At(laterRetryAt), start, success, 1, "cursor")
-        storage.recordStart(job, started).getOrThrow()
-
-        assertEquals(Result.success(failed), storage.recordFailure(job, retryAt))
-        assertEquals(Result.success(failed), storage.read(job))
-        storage.recordSuccess(job, succeeded, dueAt, "cursor").getOrThrow()
-        assertEquals(Result.success(succeededAfter), storage.read(job))
-        assertEquals(Result.success(failedAgain), storage.recordFailure(job, laterRetryAt))
-        assertEquals(Result.success(failedAgain), storage.read(job))
     }
 
     @Test
@@ -238,7 +165,45 @@ class InMemoryStorageGatingTest {
             storage.entriesOfGuild(TRIVIA, GuildId(1), after = entries[1].key, limit = 3),
         )
     }
+    //endregion
 
+    //region Job states
+    @Test
+    fun `a job's state holds the time of its start and no other`() = runTest {
+        val job = JobId("poll")
+        val now = Instant.fromEpochMilliseconds(1)
+        val expected = JobState(job, RecordedTime.NotYet, RecordedTime.At(now), RecordedTime.NotYet, 0, "")
+        storage.recordStart(job, now).getOrThrow()
+
+        assertEquals(Result.success(expected), storage.read(job))
+        assertEquals(now, RecordedTime.At(now).time)
+    }
+
+    @Test
+    fun `a failure and a success each change the whole of a job's state as they should`() = runTest {
+        val job = JobId("poll")
+        val started = Instant.fromEpochMilliseconds(1)
+        val retryAt = Instant.fromEpochMilliseconds(2)
+        val succeeded = Instant.fromEpochMilliseconds(3)
+        val dueAt = Instant.fromEpochMilliseconds(4)
+        val laterRetryAt = Instant.fromEpochMilliseconds(5)
+        val start = RecordedTime.At(started)
+        val success = RecordedTime.At(succeeded)
+        val failed = JobState(job, RecordedTime.At(retryAt), start, RecordedTime.NotYet, 1, "")
+        val succeededAfter = JobState(job, RecordedTime.At(dueAt), start, success, 0, "cursor")
+        val failedAgain = JobState(job, RecordedTime.At(laterRetryAt), start, success, 1, "cursor")
+        storage.recordStart(job, started).getOrThrow()
+
+        assertEquals(Result.success(failed), storage.recordFailure(job, retryAt))
+        assertEquals(Result.success(failed), storage.read(job))
+        storage.recordSuccess(job, succeeded, dueAt, "cursor").getOrThrow()
+        assertEquals(Result.success(succeededAfter), storage.read(job))
+        assertEquals(Result.success(failedAgain), storage.recordFailure(job, laterRetryAt))
+        assertEquals(Result.success(failedAgain), storage.read(job))
+    }
+    //endregion
+
+    //region Failures and refusals
     @Test
     fun `a miss names the data it was looked for in`() = runTest {
         val misses = listOf(
@@ -254,12 +219,57 @@ class InMemoryStorageGatingTest {
     }
 
     @Test
+    fun `a busy store's failure says how long the call waited`() {
+        val failure: StorageException = StorageException.Busy(5.seconds)
+
+        assertEquals(5.seconds, assertIs<StorageException.Busy>(failure).waited)
+    }
+
+    @Test
+    fun `the other failure kinds carry what they say`() {
+        val cause = IllegalStateException("below")
+        val conflict = StorageException.Conflict(DataSetName.AccountLinks, "a reason")
+        val tooNew = StorageException.SchemaTooNew(found = 7, supported = 5)
+
+        assertEquals(DataSetName.AccountLinks to "a reason", conflict.dataSet to conflict.reason)
+        assertEquals(7 to 5, tooNew.found to tooNew.supported)
+        assertEquals("a detail", StorageException.Corrupt("a detail").detail)
+        assertSame(cause, StorageException.Unexpected(cause).cause)
+    }
+
+    @Test
+    fun `a text and a page limit outside their rules are refused`() = runTest {
+        assertFailsWith<IllegalArgumentException> { storage.set(GuildId(1), SettingKey("a"), "\u0000") }
+        assertFailsWith<IllegalArgumentException> { KvKey(PluginId("trivia"), KvOwner.Global, "") }
+        assertFailsWith<IllegalArgumentException> { storage.entriesOfPlugin(PluginId("trivia"), limit = 0) }
+    }
+
+    @Test
+    fun `a blank reason, a blank detail and a negative count of failures are refused`() {
+        val never = RecordedTime.NotYet
+
+        assertFailsWith<IllegalArgumentException> { StorageException.Conflict(DataSetName.JobStates, " ") }
+        assertFailsWith<IllegalArgumentException> { StorageException.Corrupt(" ") }
+        assertFailsWith<IllegalArgumentException> { JobState(JobId("poll"), never, never, never, -1, "") }
+    }
+    //endregion
+
+    //region Dataset names
+    @Test
+    fun `a dataset name is made for a plugin and read from text`() {
+        assertEquals(Result.success(DataSetName.ofPlugin(PluginId("trivia"))), DataSetName.parse("kv.trivia"))
+        assertIs<ValueFormatException>(DataSetName.parse("Kv").exceptionOrNull())
+    }
+
+    @Test
     fun `a dataset name sorts and prints as its text`() {
         val names = listOf(DataSetName.JobStates, DataSetName.GuildSettings, DataSetName.AccountLinks)
 
         assertEquals("[core.account_links, core.guild_settings, core.job_states]", names.sorted().toString())
     }
+    //endregion
 
+    //region Stored values
     @Test
     fun `the stored values are equal by what they hold and print no stored text`() {
         val text = "sentinel-Zx9"
@@ -315,6 +325,7 @@ class InMemoryStorageGatingTest {
             owners.drop(index + 1).forEach { assertNotEquals(build(), it()) }
         }
     }
+    //endregion
 
     // Four entries of guild 1 and one of guild 2, in the order of a scan, beside an entry of another plugin.
     private suspend fun storeTwoGuilds(): List<KvEntry> {

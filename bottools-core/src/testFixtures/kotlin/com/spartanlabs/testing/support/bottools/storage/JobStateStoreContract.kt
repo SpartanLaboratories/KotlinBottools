@@ -19,7 +19,6 @@ import kotlin.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 //endregion
 
@@ -28,6 +27,7 @@ import kotlinx.coroutines.withContext
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 //endregion
 
@@ -135,6 +135,7 @@ abstract class JobStateStoreContract {
     @Test
     fun `a time is stored in whole milliseconds`() = runTest {
         val store = openStore()
+        // The most that can stand below a millisecond, so a store that rounds it up is a millisecond off.
         val finer = 999_999.nanoseconds
         store.recordStart(JOB, T1 + finer).getOrThrow()
         store.recordSuccess(JOB, T2 + finer, T3 + finer, "").getOrThrow()
@@ -146,6 +147,7 @@ abstract class JobStateStoreContract {
     fun `a cursor is returned as it was given, whatever its length`() = runTest {
         val store = openStore()
 
+        // No limit applies, so the last text is far longer than any key: 100,000 characters, 400,000 bytes in UTF-8.
         (STORABLE_TEXTS + "\uD83D\uDE00".repeat(100_000)).forEach { cursor ->
             store.recordSuccess(JOB, T1, T2, cursor).getOrThrow()
 

@@ -97,6 +97,7 @@ class StoredValuesTest {
         ),
     )
 
+    //region Equality and printed form
     @Test
     fun `two values are equal, with one hash, when every property is`() {
         families.forEach { family ->
@@ -129,7 +130,9 @@ class StoredValuesTest {
 
         texts.forEach { (value, text) -> assertEquals(text, value.toString()) }
     }
+    //endregion
 
+    //region What a value refuses
     @Test
     fun `a text that no store may hold is refused by the value that would carry it`() {
         listOf("\u0000", "\uD83D").forEach { text ->
@@ -159,7 +162,9 @@ class StoredValuesTest {
     fun `a job's failures are never fewer than none`() {
         assertFailsWith<IllegalArgumentException> { state(consecutiveFailures = -1) }
     }
+    //endregion
 
+    //region Recorded times
     @Test
     fun `a recorded time holds whole milliseconds`() {
         assertEquals(time, RecordedTime.At(time + 999_999.nanoseconds).time)
@@ -174,7 +179,9 @@ class StoredValuesTest {
         assertEquals(Long.MAX_VALUE, latest.toEpochMilliseconds())
         assertEquals(Long.MIN_VALUE, earliest.toEpochMilliseconds())
     }
+    //endregion
 
+    //region Builders
     private fun link(
         user: Long = 1,
         game: String = "dota2",
@@ -189,4 +196,5 @@ class StoredValuesTest {
         consecutiveFailures: Int = 0,
         cursor: String = "",
     ): JobState = JobState(JobId("job"), nextDueAt, lastStartedAt, lastSucceededAt, consecutiveFailures, cursor)
+    //endregion
 }

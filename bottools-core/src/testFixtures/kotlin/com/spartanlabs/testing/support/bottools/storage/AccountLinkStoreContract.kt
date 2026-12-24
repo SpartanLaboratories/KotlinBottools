@@ -11,15 +11,10 @@ import com.spartanlabs.bottools.storage.DataSetName
 import com.spartanlabs.bottools.storage.MAX_PAGE_LIMIT
 //endregion
 
-//region 3. Utility / Catch-all
-// 3.2 Kotlin
-// 3.2.2 Kotlinx extensions
-import kotlinx.coroutines.test.runTest
-//endregion
-
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
+import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 //endregion
 
@@ -83,6 +78,7 @@ abstract class AccountLinkStoreContract {
     fun `an account is returned as it was given`() = runTest {
         val store = openStore()
 
+        // The pair is one character of two UTF-16 units, so this is the longest account, at twice its limit in units.
         (STORABLE_TEXTS + "\uD83D\uDE00".repeat(256)).forEach { account ->
             val link = AccountLink(ALICE, DOTA, STEAM, account)
             store.link(link).getOrThrow()

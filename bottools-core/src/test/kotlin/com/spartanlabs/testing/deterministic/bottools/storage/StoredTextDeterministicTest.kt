@@ -21,9 +21,13 @@ class StoredTextDeterministicTest {
     // Two UTF-16 units and one character.
     private val pair = "\uD83D\uDE00"
 
+    // U+0000 alone and inside a text; each half of a pair alone, at the end and at the start; the halves in the wrong
+    // order; and a half before a whole pair.
     private val broken =
         listOf("\u0000", "a\u0000b", "\uD83D", "\uDE00", "a\uD83D", "\uDE00a", "\uDE00\uD83D", "\uD83D$pair")
 
+    // The empty text, a space and a letter; the characters next to U+0000 and at the end of ASCII; the last one before
+    // the surrogates and the first one after them; the last one of a single unit; a pair, and the last pair there is.
     private val storable =
         listOf("", " ", "a", "\u0001", "\u007F", "\uD7FF", "\uE000", "\uFFFF", pair, "\uDBFF\uDFFF")
 

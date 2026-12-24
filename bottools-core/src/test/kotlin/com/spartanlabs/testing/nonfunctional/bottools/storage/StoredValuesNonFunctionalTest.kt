@@ -19,18 +19,13 @@ import com.spartanlabs.bottools.storage.KvOwner
 import com.spartanlabs.bottools.storage.RecordedTime
 //endregion
 
-//region 3. Utility / Catch-all
-// 3.2 Kotlin
-// 3.2.2 Kotlinx extensions
-import kotlinx.coroutines.test.runTest
-//endregion
-
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlinx.coroutines.test.runTest
 //endregion
 
 /**

@@ -9,16 +9,11 @@ import com.spartanlabs.bottools.storage.GuildSetting
 import com.spartanlabs.bottools.storage.GuildSettingStore
 //endregion
 
-//region 3. Utility / Catch-all
-// 3.2 Kotlin
-// 3.2.2 Kotlinx extensions
-import kotlinx.coroutines.test.runTest
-//endregion
-
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 //endregion
 
@@ -63,6 +58,7 @@ abstract class GuildSettingStoreContract {
     fun `a value is returned as it was given, whatever its length`() = runTest {
         val store = openStore()
 
+        // No limit applies, so the last text is far longer than any key: 100,000 characters, 400,000 bytes in UTF-8.
         (STORABLE_TEXTS + "\uD83D\uDE00".repeat(100_000)).forEach { value ->
             store.set(GUILD, KEY, value).getOrThrow()
 

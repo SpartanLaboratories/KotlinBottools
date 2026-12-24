@@ -57,6 +57,7 @@ class StorageNamesDeterministicTest {
 
         names.forEachIndexed { index, name ->
             names.forEachIndexed { otherIndex, other ->
+                // Only the sign of a comparison is promised, never its size.
                 assertEquals(index.compareTo(otherIndex), name.compareTo(other).coerceIn(-1, 1), "$name, $other")
             }
         }

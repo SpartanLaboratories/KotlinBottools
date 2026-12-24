@@ -20,7 +20,6 @@ import java.util.concurrent.atomic.AtomicInteger
 // 3.2.2 Kotlinx extensions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 //endregion
 
@@ -29,6 +28,7 @@ import kotlinx.coroutines.withContext
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 //endregion
 
@@ -65,6 +65,7 @@ abstract class PluginKvStoreContract {
     fun `a key's text and a value are returned as they were given`() = runTest {
         val store = openStore()
 
+        // The pair is one character of two UTF-16 units, so this is the longest key's text: 512 units.
         (STORABLE_TEXTS + "\uD83D\uDE00".repeat(256)).forEach { text ->
             val entry = KvEntry(key(KvOwner.Global, text), text.repeat(100))
             store.put(entry.key, entry.value).getOrThrow()

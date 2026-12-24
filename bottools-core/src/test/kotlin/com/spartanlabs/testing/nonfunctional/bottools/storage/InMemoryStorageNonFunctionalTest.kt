@@ -53,6 +53,7 @@ class InMemoryStorageNonFunctionalTest {
 
         runBlocking {
             assertEquals(THREADS * CALLS, storage.read(JOB).getOrThrow().consecutiveFailures)
+            // Each thread removes the entry of every second call again, so half of all entries stay.
             assertEquals(THREADS * CALLS / 2, storage.entriesOfPlugin(PLUGIN, limit = MAX_PAGE_LIMIT).getOrThrow().size)
         }
     }
@@ -64,6 +65,7 @@ class InMemoryStorageNonFunctionalTest {
             // One more than the guild holds, so that the scan has to notice where the guild ends.
             { it.entriesOfGuild(PLUGIN, GUILD, limit = PAGE + 1).getOrThrow().size },
         )
+        // A hundred times as many entries after the page: a cost that grew with them would show far above MAX_RATIO.
         val small = storageOf(after = PAGE * 10)
         val large = storageOf(after = PAGE * 1_000)
 
