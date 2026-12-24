@@ -84,6 +84,7 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   tracked, and adds patterns for credential files, databases, logs and binaries.
 - Comments, docstrings and message text of the secret-scan files corrected; `__pycache__/` ignored. No scan behaviour
   changed.
+- The Spartan Laboratories logo on the project site and in the API reference is the redrawn one.
 
 ### Removed
 
