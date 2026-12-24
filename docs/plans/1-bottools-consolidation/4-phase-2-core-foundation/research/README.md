@@ -517,6 +517,15 @@ text, so `coroutineContext.ensureActive()` or a braced body is reported.
   ([its as-built record, §2](../65-test-fixtures-packaging/final-implementation.md#2-acceptance)). The finding's other
   claims that those builds reach held there: `detektTestFixtures` joins `check`, and it runs with type resolution, since
   `ForbiddenMethodCall` and `SuspendFunSwallowedCancellation`, which need it, report their seeds in test fixtures.
+- `time-types.md` [§5](time-types.md#5-pitfalls-and-regrets), item 8, on cutting a time to whole milliseconds. It says, as
+  the function's KDoc does, that `Instant.toEpochMilliseconds()` drops the part below a millisecond toward zero. That holds
+  from the epoch on. For a time before the epoch the function returns the earlier millisecond: on Kotlin 2.5.0-RC, a time
+  one nanosecond before the epoch is cut to one millisecond before it, where a cut toward zero gives the epoch.
+  `RecordedTimeDeterministicTest` shows it in `storage-subscriptions-and-erasure` (#71)
+  ([its as-built record, §3.2](../71-storage-subscriptions-and-erasure/final-implementation.md#32-the-test-classes)). No
+  design changes with it: the unit's plan states what the function does
+  ([its §2.2](../71-storage-subscriptions-and-erasure/plan.md#22-outside-world-facts-this-unit-rests-on)), and the item's
+  advice, to compare stored times at whole milliseconds, holds.
 
 ---
 

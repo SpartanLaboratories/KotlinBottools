@@ -3406,8 +3406,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "live": {
           "step": "implementation",
           "since": "2026-12-07T00:33:53Z",
-          "updated": "2026-12-24T00:15:57Z",
-          "detail": "5 of 9 units landed; #69 in progress; #70 up next.",
+          "updated": "2026-12-24T04:24:45Z",
+          "detail": "6 of 9 units landed; #71 in progress; #70 up next.",
           "steps": [
             "sizing",
             "interview",
@@ -4950,15 +4950,41 @@ window.dashboardLive&&window.dashboardLive("plan",
                   "from": "2026-12-24T02:56:21Z",
                   "to": "2026-12-24T02:58:55Z",
                   "ms": 154000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-24T02:58:55Z",
+                  "to": "2026-12-24T04:01:59Z",
+                  "ms": 3784000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-24T04:01:59Z",
+                  "to": "2026-12-24T04:02:39Z",
+                  "ms": 40000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-24T04:02:39Z",
+                  "to": "2026-12-24T04:13:20Z",
+                  "ms": 641000
                 }
               ],
-              "activeMs": 8198000,
+              "activeMs": 12663000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
-                "as-planned": 11,
-                "amended": 1,
-                "pending": 1
+                "as-planned": 12,
+                "amended": 1
               },
               "qa": [
                 {
@@ -4993,6 +5019,171 @@ window.dashboardLive&&window.dashboardLive("plan",
                 }
               ],
               "sized": "2026-12-24T00:15:57Z",
+              "merged": "2026-12-24T04:13:20Z"
+            }
+          },
+          {
+            "issue": 71,
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 1",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-24T04:24:45Z",
+                  "to": "2026-12-24T04:24:52Z",
+                  "ms": 7000
+                },
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 2",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-24T04:27:41Z",
+                  "to": "2026-12-24T04:52:04Z",
+                  "ms": 1463000
+                },
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 3",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-24T05:06:23Z",
+                  "to": "2026-12-24T05:07:00Z",
+                  "ms": 37000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-24T05:07:00Z",
+                  "to": "2026-12-24T05:07:00Z",
+                  "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-24T05:07:00Z",
+                  "to": "2026-12-24T06:29:18Z",
+                  "ms": 4938000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-24T06:29:18Z",
+                  "to": "2026-12-24T06:30:37Z",
+                  "ms": 79000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-24T06:30:37Z",
+                  "to": "2026-12-24T06:47:09Z",
+                  "ms": 992000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T06:47:09Z",
+                  "to": "2026-12-24T06:53:40Z",
+                  "ms": 391000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T06:53:40Z",
+                  "to": "2026-12-24T06:54:42Z",
+                  "ms": 62000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T06:54:42Z",
+                  "to": "2026-12-24T07:01:19Z",
+                  "ms": 397000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T07:01:19Z",
+                  "to": "2026-12-24T07:05:57Z",
+                  "ms": 278000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T07:05:57Z",
+                  "to": "2026-12-24T07:13:33Z",
+                  "ms": 456000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T14:13:14Z",
+                  "to": "2026-12-24T14:16:28Z",
+                  "ms": 194000
+                }
+              ],
+              "activeMs": 9294000,
+              "untimed": 1,
+              "rows": 13,
+              "asBuilt": {
+                "as-planned": 12,
+                "pending": 1
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T06:53:40Z",
+                  "findings": {
+                    "test": 4,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T07:01:19Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T07:13:33Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                }
+              ],
+              "sized": "2026-12-24T04:24:45Z",
               "merged": null
             }
           }
@@ -6532,7 +6723,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "issueBoards": {
     "64": "4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
-    "69": "4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html"
+    "71": "4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dashboard.html"
   }
 }
 );

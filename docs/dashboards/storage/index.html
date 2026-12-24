@@ -502,15 +502,15 @@ footer code{color:var(--ink-2)}
 span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 /* the slots' CSS (verify/slots.json), each owned by one job */
 /* slot s51 begin */
-/* The public surface's Tab (its script's slot): the counts as filter Chips; the seams, one Row each (its supplied implementations, its Card with
+/* The public surface's Tab (its script's slot): the counts as filter ToggleButtons; the seams, one Row each (its supplied implementations, its Card with
    two neutral tier Badges, the members it is passed to), drawn in SVG and stacked as Cards under 760 px; every public declaration, one Row
    each, a Card per Row under 760 px. Tiers are never coloured; a Row's colour (--sc) is its component's side or its part's colour. */
-#slot-s55 .filter-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
-#slot-s55 .filter-chip{appearance:none;font:12px/1.2 var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
-#slot-s55 .filter-chip b{color:var(--ink);font-weight:700}
-#slot-s55 .filter-chip:hover{border-color:var(--ink-2)}
-#slot-s55 .filter-chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#slot-s55 .filter-chip[aria-pressed="true"] b{color:var(--bg)}
+#slot-s55 .surface-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+#slot-s55 .filter-togglebutton{appearance:none;font:12px/1.2 var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
+#slot-s55 .filter-togglebutton b{color:var(--ink);font-weight:700}
+#slot-s55 .filter-togglebutton:hover{border-color:var(--ink-2)}
+#slot-s55 .filter-togglebutton[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#slot-s55 .filter-togglebutton[aria-pressed="true"] b{color:var(--bg)}
 #slot-s55 .fact-label{font:12px/1.2 var(--mono);padding:6px 4px;color:var(--ink-2);overflow-wrap:anywhere}
 #slot-s55 .fact-label b{color:var(--ink)}
 #slot-s55 .fact-label.gap-label{font-style:italic;color:var(--muted)}
@@ -594,7 +594,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 #slot-s55 .legend i.seam-swatch{border-color:var(--ink-2);background:var(--surface-2);border-width:2px}
 #slot-s55 .legend i.fold-swatch{background:var(--surface-2)}
 #slot-s55 .legend svg.sample-arrow{flex:none}
-#slot-s55 .legend .filter-chip{cursor:default;padding:2px 6px}
+#slot-s55 .legend .filter-togglebutton{cursor:default;padding:2px 6px}
 #slot-s55 .legend .tier-text{font:11px var(--mono);color:var(--ink-2)}
 .inspector .tier-quote{margin:4px 0;padding:6px 8px;border-left:3px solid var(--line);background:var(--surface-2);font-size:12.5px;color:var(--ink);border-radius:3px}
 .inspector .surface-list{margin:2px 0;padding-left:16px}
@@ -783,7 +783,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "header": {
     "trail": "[KotlinBottools](at:docs/dashboards) › storage",
     "name": "storage",
-    "function": "Defines the stores a bot keeps its data in and ships one that keeps it in memory. Four keyed stores are built: the game accounts users link, the settings of guilds, where each background job stands, and the entries of plugins. Every operation is a suspend function that is one unit of work and returns a Result, and every failure in it is one of six kinds. InMemoryStorage implements the four, and an unpublished suite of tests states what any implementation keeps to. The subscriptions, the erasure of a user's or a guild's data and the durable SQLite storage are planned. Part of the artifact bottools-core, in the package com.spartanlabs.bottools.storage; nothing is published yet.",
+    "function": "Defines the stores a bot keeps its data in and ships one that keeps it in memory. Five stores are built: the game accounts users link, the settings of guilds, where each background job stands, the entries of plugins, and the subscriptions, what the channels of guilds follow. Beside them stands the eraser, which removes everything the stores hold of a user or of a guild in one step and reports what went. Every operation is a suspend function that is one unit of work and returns a Result, and every failure in it is one of six kinds. InMemoryStorage implements the five stores and the eraser, and an unpublished suite of tests states what any implementation keeps to. The durable SQLite storage is planned. Part of the artifact bottools-core, in the package com.spartanlabs.bottools.storage; nothing is published yet.",
     "chips": [
       {"from": "version"},
       {"id": "platform", "label": "platform", "value": "**Kotlin/JVM · bottools-core**"},
@@ -795,12 +795,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   },
   "figures": [
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call of `InMemoryStorage` runs on the caller's thread"},
-    {"id": "contracts", "label": "Contracts", "value": "4 stores", "note": "6 failure kinds · 65 contract cases"},
-    {"id": "tests", "label": "Tests", "value": "19 classes", "note": "181 tests across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "0 bugs · 3 features · 1 untyped"}
+    {"id": "contracts", "label": "Contracts", "value": "5 stores, 1 eraser", "note": "6 failure kinds · 113 contract cases"},
+    {"id": "tests", "label": "Tests", "value": "26 classes", "note": "322 tests across 4 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "0 bugs · 2 features · 1 untyped"}
   ],
   "sides": {
-    "server": "the stores",
+    "server": "the stores and the eraser",
     "client": "the implementations and their tests",
     "wire": "names, values, failures and shared rules",
     "consumer": "the code that stores",
@@ -814,13 +814,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
       "alt": "Component map of storage",
       "map": {
-        "h": 812,
+        "h": 770,
         "lanes": [
-          {"id": "stores", "text": "THE STORES", "at": {"x": 40, "y": 44}, "align": "start"},
-          {"id": "implementations", "text": "THE IMPLEMENTATIONS", "at": {"x": 40, "y": 360}, "align": "start"},
-          {"id": "values", "text": "NAMES, KEYS AND VALUES", "at": {"x": 40, "y": 468}, "align": "start"},
-          {"id": "failures", "text": "THE FAILURES", "at": {"x": 40, "y": 566}, "align": "start"},
-          {"id": "rules", "text": "SHARED RULES", "at": {"x": 660, "y": 566}, "align": "start"}
+          {"id": "stores", "text": "THE STORES AND THE ERASER", "at": {"x": 40, "y": 22}, "align": "start"},
+          {"id": "implementations", "text": "THE IMPLEMENTATIONS", "at": {"x": 40, "y": 354}, "align": "start"},
+          {"id": "values", "text": "NAMES, KEYS AND VALUES", "at": {"x": 40, "y": 432}, "align": "start"},
+          {"id": "failures", "text": "THE FAILURES", "at": {"x": 40, "y": 554}, "align": "start"},
+          {"id": "rules", "text": "SHARED RULES AND PAGING", "at": {"x": 660, "y": 554}, "align": "start"}
         ],
         "notes": [],
         "nodes": [
@@ -830,9 +830,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "vis": "pub",
             "container": true,
             "x": 40,
-            "y": 56,
+            "y": 32,
             "w": 215,
-            "h": 200,
+            "h": 170,
             "t": "AccountLinkStore",
             "s": "by user and game",
             "d": {
@@ -847,9 +847,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 50,
-            "y": 98,
+            "y": 72,
             "w": 195,
-            "h": 46,
+            "h": 38,
             "t": "link · unlink",
             "s": "replace, or true / false",
             "d": {
@@ -864,9 +864,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 50,
-            "y": 149,
+            "y": 114,
             "w": 195,
-            "h": 46,
+            "h": 38,
             "t": "read · linksOf",
             "s": "one, or all of a user",
             "d": {
@@ -881,9 +881,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 50,
-            "y": 200,
+            "y": 156,
             "w": 195,
-            "h": 46,
+            "h": 38,
             "t": "linksFor",
             "s": "a set of users, one game",
             "d": {
@@ -899,9 +899,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "vis": "pub",
             "container": true,
             "x": 275,
-            "y": 56,
+            "y": 32,
             "w": 215,
-            "h": 200,
+            "h": 170,
             "t": "GuildSettingStore",
             "s": "by guild and SettingKey",
             "d": {
@@ -916,9 +916,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 285,
-            "y": 98,
+            "y": 72,
             "w": 195,
-            "h": 46,
+            "h": 38,
             "t": "set · clear",
             "s": "replace, or true / false",
             "d": {
@@ -933,9 +933,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 285,
-            "y": 149,
+            "y": 114,
             "w": 195,
-            "h": 46,
+            "h": 38,
             "t": "read",
             "s": "the text, or NotFound",
             "d": {
@@ -950,9 +950,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 285,
-            "y": 200,
+            "y": 156,
             "w": 195,
-            "h": 46,
+            "h": 38,
             "t": "settingsOf",
             "s": "all of a guild, by key",
             "d": {
@@ -968,9 +968,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "vis": "pub",
             "container": true,
             "x": 510,
-            "y": 56,
+            "y": 32,
             "w": 215,
-            "h": 200,
+            "h": 170,
             "t": "JobStateStore",
             "s": "by JobId",
             "d": {
@@ -985,9 +985,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 520,
-            "y": 98,
+            "y": 72,
             "w": 195,
-            "h": 46,
+            "h": 38,
             "t": "recordStart",
             "s": "the last start",
             "d": {
@@ -1002,9 +1002,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 520,
-            "y": 149,
+            "y": 114,
             "w": 195,
-            "h": 46,
+            "h": 38,
             "t": "success · failure",
             "s": "recordSuccess, recordFailure",
             "d": {
@@ -1019,9 +1019,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 520,
-            "y": 200,
+            "y": 156,
             "w": 195,
-            "h": 46,
+            "h": 38,
             "t": "read · clear",
             "s": "the state, or true / false",
             "d": {
@@ -1037,9 +1037,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "vis": "pub",
             "container": true,
             "x": 745,
-            "y": 56,
+            "y": 32,
             "w": 215,
-            "h": 200,
+            "h": 170,
             "t": "PluginKvStore",
             "s": "by plugin, owner and text",
             "d": {
@@ -1054,9 +1054,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 755,
-            "y": 98,
+            "y": 72,
             "w": 195,
-            "h": 46,
+            "h": 38,
             "t": "read · put · remove",
             "s": "one entry",
             "d": {
@@ -1071,9 +1071,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 755,
-            "y": 149,
+            "y": 114,
             "w": 195,
-            "h": 46,
+            "h": 38,
             "t": "update(key, transform)",
             "s": "read and write, one step",
             "d": {
@@ -1088,9 +1088,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 755,
-            "y": 200,
+            "y": 156,
             "w": 195,
-            "h": 46,
+            "h": 38,
             "t": "two paged scans",
             "s": "of a plugin, of a guild",
             "d": {
@@ -1104,32 +1104,172 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "id": "subscriptions",
             "side": "server",
             "vis": "pub",
-            "kind": "planned",
+            "container": true,
             "x": 40,
-            "y": 276,
-            "w": 450,
-            "h": 56,
+            "y": 212,
+            "w": 685,
+            "h": 126,
             "t": "SubscriptionStore",
-            "s": "planned · guild, channel, kind and target",
+            "s": "by guild, channel, kind and target",
             "d": {
-              "role": "Which guild channel follows which source, each with its cursor and its health, read when due. Nothing of it is built.",
-              "vis": "planned · public interface"
+              "role": "Keeps what the channels of guilds follow, one subscription for each guild, channel, kind and target: the person it is about, how far its poller has read and how the polling has gone. It holds no list of kinds: the module that polls a kind defines it.",
+              "vis": "public interface · Stable Core to call, Experimental to implement",
+              "files": ["SubscriptionStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "subsMake",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 252,
+            "w": 216,
+            "h": 38,
+            "t": "subscribe · unsubscribe",
+            "s": "keep the one there, or true / false",
+            "d": {
+              "role": "subscribe makes a subscription that was never polled, with the cursor and the next poll time it is given, and keeps and returns one that is there as it is. unsubscribe removes it and says whether there was one.",
+              "vis": "public · member of SubscriptionStore",
+              "files": ["SubscriptionStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "subsRead",
+            "side": "server",
+            "vis": "pub",
+            "x": 274,
+            "y": 252,
+            "w": 217,
+            "h": 38,
+            "t": "read · subscriptionsOf",
+            "s": "one, or a page of a guild's",
+            "d": {
+              "role": "read returns the subscription, or NotFound. subscriptionsOf returns one page of a guild's, paused ones included, ordered by channel id, then kind, then target.",
+              "vis": "public · member of SubscriptionStore",
+              "files": ["SubscriptionStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "subsDue",
+            "side": "server",
+            "vis": "pub",
+            "x": 499,
+            "y": 252,
+            "w": 216,
+            "h": 38,
+            "t": "subscriptionsDue",
+            "s": "a page of what is due, by kind",
+            "d": {
+              "role": "One page of the subscriptions of a kind that are not paused and whose next poll time is at or before the time given, the most overdue first. Every page of one scan is read with the same time.",
+              "vis": "public · member of SubscriptionStore",
+              "files": ["SubscriptionStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "subsSuccess",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 294,
+            "w": 216,
+            "h": 38,
+            "t": "recordSuccess",
+            "s": "times and cursor; failures to 0",
+            "d": {
+              "role": "Stores the time of the poll, the next poll time and the cursor, sets the failures to 0 and clears the last error. A paused subscription stays paused. NotFound when the subscription is gone: a recording never makes one.",
+              "vis": "public · member of SubscriptionStore",
+              "files": ["SubscriptionStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "subsFailure",
+            "side": "server",
+            "vis": "pub",
+            "x": 274,
+            "y": 294,
+            "w": 217,
+            "h": 38,
+            "t": "recordFailure",
+            "s": "one more; pauses at a threshold",
+            "d": {
+              "role": "Stores the time of the poll, the next poll time and the error, and counts one more failure. The subscription is paused in the same step when the count reaches the threshold the caller gives. Returns the updated subscription, or NotFound.",
+              "vis": "public · member of SubscriptionStore",
+              "files": ["SubscriptionStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "subsPause",
+            "side": "server",
+            "vis": "pub",
+            "x": 499,
+            "y": 294,
+            "w": 216,
+            "h": 38,
+            "t": "pause · resume",
+            "s": "only resume ends a pause",
+            "d": {
+              "role": "pause keeps the reason as the last error. resume ends the pause, the failures and the last error, and sets the next poll time its caller gives. Either returns NotFound when the subscription is not there.",
+              "vis": "public · member of SubscriptionStore",
+              "files": ["SubscriptionStore.kt"],
+              "threads": ["the caller's thread"]
             }
           },
           {
             "id": "eraser",
             "side": "server",
             "vis": "pub",
-            "kind": "planned",
-            "x": 510,
-            "y": 276,
-            "w": 450,
-            "h": 56,
+            "container": true,
+            "x": 745,
+            "y": 212,
+            "w": 215,
+            "h": 126,
             "t": "UserDataEraser",
-            "s": "planned · one user or one guild, across every store",
+            "s": "over every store, in one step",
             "d": {
-              "role": "Erases what every store holds of a user or of a guild in one atomic operation, and reports the counts. Nothing of it is built.",
-              "vis": "planned · public interface"
+              "role": "Removes everything the stores hold of a user or of a guild in one step: no other call sees a part gone and a part still there. Data is found by who it belongs to, never by reading a text. No job's state is removed: it belongs to no person and no guild.",
+              "vis": "public interface · Stable Core to call, Experimental to implement",
+              "files": ["UserDataEraser.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "eraseUser",
+            "side": "server",
+            "vis": "pub",
+            "x": 755,
+            "y": 252,
+            "w": 195,
+            "h": 38,
+            "t": "eraseUser",
+            "s": "links, subscriptions, entries",
+            "d": {
+              "role": "Removes a user's account links, every subscription whose subject the user is, in any guild, and every plugin's entry the user owns, alone or as a member of a guild.",
+              "vis": "public · member of UserDataEraser",
+              "files": ["UserDataEraser.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "eraseGuild",
+            "side": "server",
+            "vis": "pub",
+            "x": 755,
+            "y": 294,
+            "w": 195,
+            "h": 38,
+            "t": "eraseGuild",
+            "s": "settings, subscriptions, entries",
+            "d": {
+              "role": "Removes a guild's subscriptions, its settings and every plugin's entry that the guild or a member of it owns. Account links belong to no guild and stay.",
+              "vis": "public · member of UserDataEraser",
+              "files": ["UserDataEraser.kt"],
+              "threads": ["the caller's thread"]
             }
           },
           {
@@ -1137,15 +1277,32 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "x": 40,
-            "y": 372,
-            "w": 600,
-            "h": 66,
+            "y": 364,
+            "w": 390,
+            "h": 48,
             "t": "InMemoryStorage",
-            "s": "final class · the four stores over sorted maps and one lock · nothing outlives the process",
+            "s": "final class · all of the above over sorted maps and one lock",
             "d": {
-              "role": "Implements the four stores for tests and for a bot that needs no durability. It checks the caller's cancellation, takes its one lock, and never suspends while it holds it. NotFound is the only failure it returns. Making one and calling it needs no opt-in.",
+              "role": "Implements the five stores and the eraser for tests and for a bot that needs no durability; nothing in it outlives the process. It checks the caller's cancellation, takes its one lock, and never suspends while it holds it. NotFound is the only failure it returns. Making one and calling it needs no opt-in.",
               "vis": "public final class",
               "files": ["InMemoryStorage.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "rowIndex",
+            "side": "client",
+            "vis": "int",
+            "x": 440,
+            "y": 364,
+            "w": 200,
+            "h": 48,
+            "t": "SubscriptionRows",
+            "s": "by guild, and the due ones by kind",
+            "d": {
+              "role": "The subscriptions of an InMemoryStorage: every one by its guild, in the order of a guild's list, and each that is not paused by its kind, in the order of a due read. It is not safe to call from several threads: InMemoryStorage calls it with its lock held.",
+              "vis": "internal class",
+              "files": ["SubscriptionRows.kt"],
               "threads": ["the caller's thread"]
             }
           },
@@ -1155,9 +1312,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "vis": "pub",
             "kind": "planned",
             "x": 660,
-            "y": 372,
+            "y": 364,
             "w": 300,
-            "h": 66,
+            "h": 48,
             "t": "SqliteStorage",
             "s": "planned · bottools-data-sqlite",
             "d": {
@@ -1170,13 +1327,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 40,
-            "y": 480,
+            "y": 442,
             "w": 215,
-            "h": 60,
+            "h": 42,
             "t": "DataSetName",
             "s": "a name, 67 characters at most",
             "d": {
-              "role": "The logical name of a set of stored data, never a table's: core.account_links, core.guild_settings, core.job_states, and kv. before a plugin's id. The constructor serves literals and throws; parse reads data and returns a Result.",
+              "role": "The logical name of a set of stored data, never a table's: core.account_links, core.guild_settings, core.job_states, core.subscriptions, and kv. before a plugin's id. The constructor serves literals and throws; parse reads data and returns a Result.",
               "vis": "public value class",
               "files": ["DataSetName.kt"],
               "threads": ["the caller's thread"]
@@ -1187,9 +1344,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 275,
-            "y": 480,
+            "y": 442,
             "w": 215,
-            "h": 60,
+            "h": 42,
             "t": "AccountLink · GuildSetting",
             "s": "one stored row each",
             "d": {
@@ -1204,9 +1361,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 510,
-            "y": 480,
+            "y": 442,
             "w": 215,
-            "h": 60,
+            "h": 42,
             "t": "JobState · RecordedTime",
             "s": "NotYet, or At a time",
             "d": {
@@ -1221,9 +1378,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 745,
-            "y": 480,
+            "y": 442,
             "w": 215,
-            "h": 60,
+            "h": 42,
             "t": "KvKey · KvOwner · KvEntry",
             "s": "global, guild, user or member",
             "d": {
@@ -1234,14 +1391,116 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             }
           },
           {
+            "id": "subKey",
+            "side": "wire",
+            "vis": "pub",
+            "x": 40,
+            "y": 492,
+            "w": 145,
+            "h": 42,
+            "t": "SubscriptionKey",
+            "s": "one row for each",
+            "d": {
+              "role": "A guild, a channel, a kind and a target: what one subscription is stored under, and the position of a scan of a guild. The target is free text of 1 to 2048 characters and can hold credentials, so the printed form leaves it out.",
+              "vis": "public final class",
+              "files": ["SubscriptionKey.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "subSubject",
+            "side": "wire",
+            "vis": "pub",
+            "x": 195,
+            "y": 492,
+            "w": 145,
+            "h": 42,
+            "t": "SubscriptionSubject",
+            "s": "a user, or nobody",
+            "d": {
+              "role": "The person a subscription is about, if there is one: Nobody, or a User. An erasure of that user removes the subscription; a person named only in a target is not found.",
+              "vis": "public sealed interface",
+              "files": ["SubscriptionSubject.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "subRow",
+            "side": "wire",
+            "vis": "pub",
+            "x": 350,
+            "y": 492,
+            "w": 145,
+            "h": 42,
+            "t": "Subscription",
+            "s": "its cursor and its health",
+            "d": {
+              "role": "One subscription as the store keeps it: its key, its subject, its cursor and its health. duePosition gives where it stands in a scan of what is due. The printed form leaves out the target, the cursor and the error.",
+              "vis": "public final class",
+              "files": ["Subscription.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "subHealth",
+            "side": "wire",
+            "vis": "pub",
+            "x": 505,
+            "y": 492,
+            "w": 145,
+            "h": 42,
+            "t": "SubscriptionHealth",
+            "s": "times, failures, paused",
+            "d": {
+              "role": "When it was last polled and last succeeded, when it is due next, the failures in a row, the last error or the reason of a pause, and whether it is paused. Its times are kept in whole milliseconds.",
+              "vis": "public final class",
+              "files": ["SubscriptionHealth.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "duePosition",
+            "side": "wire",
+            "vis": "pub",
+            "x": 660,
+            "y": 492,
+            "w": 145,
+            "h": 42,
+            "t": "DuePosition",
+            "s": "a time and a key",
+            "d": {
+              "role": "The position in a scan of what is due: a next poll time and a key. It need not be the position of a stored subscription, so a scan goes on from it when the subscription is gone, and after a restart.",
+              "vis": "public final class",
+              "files": ["DuePosition.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "report",
+            "side": "wire",
+            "vis": "pub",
+            "x": 815,
+            "y": 492,
+            "w": 145,
+            "h": 42,
+            "t": "ErasureReport",
+            "s": "a count for each set",
+            "d": {
+              "role": "How much an erasure removed, by the name of the set of data, in the order of the names. 0 means the set was looked through and held nothing. plus adds up two reports, for a plugin that keeps data of its own elsewhere.",
+              "vis": "public final class",
+              "files": ["ErasureReport.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
             "id": "failures",
             "side": "wire",
             "vis": "pub",
             "container": true,
             "x": 40,
-            "y": 578,
+            "y": 564,
             "w": 600,
-            "h": 152,
+            "h": 126,
             "t": "StorageException",
             "s": "abstract · six open kinds · a caller branches with an else",
             "d": {
@@ -1256,13 +1515,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 50,
-            "y": 620,
+            "y": 604,
             "w": 188,
-            "h": 46,
+            "h": 38,
             "t": "NotFound",
             "s": "nothing under the key",
             "d": {
-              "role": "Only a read of one thing returns it. It names the set of data, never the key.",
+              "role": "A read of one thing returns it, and so does a change of a subscription that is not there. It names the set of data, never the key.",
               "vis": "public open class · nested in StorageException",
               "files": ["StorageException.kt"],
               "threads": ["the caller's thread"]
@@ -1273,9 +1532,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 246,
-            "y": 620,
+            "y": 604,
             "w": 188,
-            "h": 46,
+            "h": 38,
             "t": "Conflict",
             "s": "a constraint, not applied",
             "d": {
@@ -1290,9 +1549,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 442,
-            "y": 620,
+            "y": 604,
             "w": 188,
-            "h": 46,
+            "h": 38,
             "t": "Busy",
             "s": "held too long, may pass",
             "d": {
@@ -1307,9 +1566,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 50,
-            "y": 671,
+            "y": 646,
             "w": 188,
-            "h": 46,
+            "h": 38,
             "t": "SchemaTooNew",
             "s": "written by a newer release",
             "d": {
@@ -1324,9 +1583,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 246,
-            "y": 671,
+            "y": 646,
             "w": 188,
-            "h": 46,
+            "h": 38,
             "t": "Corrupt",
             "s": "stored, and unreadable",
             "d": {
@@ -1341,9 +1600,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 442,
-            "y": 671,
+            "y": 646,
             "w": 188,
-            "h": 46,
+            "h": 38,
             "t": "Unexpected",
             "s": "anything else, with cause",
             "d": {
@@ -1358,13 +1617,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "int",
             "x": 660,
-            "y": 578,
+            "y": 564,
             "w": 300,
-            "h": 70,
+            "h": 38,
             "t": "StoredText",
-            "s": ["no U+0000, no unpaired surrogate", "a key or an account: 1 to 256 characters"],
+            "s": "storable texts, length bounds and one order of texts",
             "d": {
-              "role": "The rule every stored text passes as its value type is built: a text a store could not return as it was given is refused with IllegalArgumentException, whose message never holds it. Characters are Unicode code points.",
+              "role": "The rule every stored text passes as its value type is built: a text a store could not return as it was given, one with U+0000 or an unpaired surrogate, is refused with IllegalArgumentException, whose message never holds it. A key's text and an account have 1 to 256 characters, a target 1 to 2048, counted as Unicode code points. It also holds the one order of texts, by their UTF-8 bytes.",
               "vis": "internal object",
               "files": ["StoredText.kt"],
               "threads": ["the caller's thread"]
@@ -1375,15 +1634,32 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 660,
-            "y": 660,
+            "y": 608,
             "w": 300,
-            "h": 70,
+            "h": 38,
             "t": "MAX_PAGE_LIMIT",
-            "s": ["a page: 1 to 1000 entries", "checked before anything is read"],
+            "s": "a page: 1 to 1000, checked before anything is read",
             "d": {
               "role": "The most entries one page may ask for. An internal function refuses a limit outside 1 to 1000 with IllegalArgumentException.",
               "vis": "public constant · its check internal",
               "files": ["Paging.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "pageHelpers",
+            "side": "server",
+            "vis": "pub",
+            "x": 660,
+            "y": 652,
+            "w": 300,
+            "h": 38,
+            "t": "Page helpers",
+            "s": "Experimental · four paged reads, each as a Flow",
+            "d": {
+              "role": "dueSubscriptionPages, guildSubscriptionPages, pluginEntryPages and guildEntryPages: extension functions that give every page of a scan as a cold Flow of Results. A page is emitted once its position is taken, so a collector may change what it was given; a failure is emitted once and ends the flow.",
+              "vis": "public extension functions · Experimental, behind ExperimentalBotToolsApi",
+              "files": ["StoragePages.kt"],
               "threads": ["the caller's thread"]
             }
           },
@@ -1393,23 +1669,33 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "vis": "int",
             "kind": "standalone",
             "x": 40,
-            "y": 750,
+            "y": 708,
             "w": 920,
-            "h": 50,
+            "h": 48,
             "t": "The contract suite",
-            "s": "unpublished test fixtures · 4 abstract classes, 65 cases, one class a store · run over InMemoryStorage and over a store that suspends",
+            "s": "unpublished test fixtures · 6 abstract classes, 113 cases, one class a store and one for the eraser · run over InMemoryStorage and over a store that suspends",
             "d": {
-              "role": "States the four stores' contract as tests, for any implementation: a subclass supplies the store. It is in bottools-core's test fixtures, which no publication carries.",
+              "role": "States the contract of the five stores and the eraser as tests, for any implementation: a subclass supplies the storage. It is in bottools-core's test fixtures, which no publication carries.",
               "vis": "test fixtures · unpublished",
-              "files": ["AccountLinkStoreContract.kt", "GuildSettingStoreContract.kt", "JobStateStoreContract.kt", "PluginKvStoreContract.kt", "ContractSupport.kt"]
+              "files": [
+                "AccountLinkStoreContract.kt",
+                "GuildSettingStoreContract.kt",
+                "JobStateStoreContract.kt",
+                "PluginKvStoreContract.kt",
+                "SubscriptionStoreContract.kt",
+                "UserDataEraserContract.kt",
+                "StorageUnderTest.kt",
+                "ContractSupport.kt"
+              ]
             }
           }
         ]
       },
       "legend": [
-        {"id": "stores", "mark": {"side": "server", "visibility": "public"}, "text": "public · the stores"},
+        {"id": "stores", "mark": {"side": "server", "visibility": "public"}, "text": "public · the stores, the eraser and the page helpers"},
         {"id": "memory", "mark": {"side": "client", "visibility": "public"}, "text": "public · the implementation"},
         {"id": "values", "mark": {"side": "wire", "visibility": "public"}, "text": "public · names, values and failures"},
+        {"id": "rows", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · the subscriptions in memory"},
         {"id": "rule", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the rule for stored texts"},
         {"id": "suite", "mark": {"shape": "standalone"}, "text": "unpublished · the contract suite"},
         {"id": "planned", "mark": {"state": "planned"}, "text": "planned, not built"}
@@ -1437,13 +1723,28 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "kvUpdate": "kbt.storage.pluginKv",
         "kvScan": "kbt.storage.pluginKv",
         "subscriptions": "kbt.storage.subscriptions",
+        "subsMake": "kbt.storage.subscriptions",
+        "subsRead": "kbt.storage.subscriptions",
+        "subsDue": "kbt.storage.subscriptions",
+        "subsSuccess": "kbt.storage.subscriptions",
+        "subsFailure": "kbt.storage.subscriptions",
+        "subsPause": "kbt.storage.subscriptions",
         "eraser": "kbt.storage.eraser",
+        "eraseUser": "kbt.storage.eraser",
+        "eraseGuild": "kbt.storage.eraser",
         "memory": "kbt.storage.memory",
+        "rowIndex": "kbt.storage.rowIndex",
         "sqlite": "kbt.storage.sqlite",
         "dataSet": "kbt.storage.dataSet",
         "rows": "kbt.storage.values",
         "jobState": "kbt.storage.values",
         "kvTypes": "kbt.storage.values",
+        "subKey": "kbt.storage.subValues",
+        "subSubject": "kbt.storage.subValues",
+        "subRow": "kbt.storage.subValues",
+        "subHealth": "kbt.storage.subValues",
+        "duePosition": "kbt.storage.subValues",
+        "report": "kbt.storage.report",
         "failures": "kbt.storage.failures",
         "fNotFound": "kbt.storage.failures",
         "fConflict": "kbt.storage.failures",
@@ -1453,6 +1754,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "fUnexpected": "kbt.storage.failures",
         "textRule": "kbt.storage.textRule",
         "paging": "kbt.storage.paging",
+        "pageHelpers": "kbt.storage.pageHelpers",
         "contract": "kbt.storage.contract"
       }
     },
@@ -1467,7 +1769,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "name": "the caller's thread",
           "side": "client",
           "created": "never by the system: a call of InMemoryStorage runs where the caller makes it",
-          "runs": "the checks, the wait for the lock, the work on the maps, and the transform of an update.",
+          "runs": "the checks, the wait for the lock, the work on the maps, the transform of an update, and a page helper's flow, in its collector's coroutine.",
           "start": {"kind": "eager", "word": "the caller's"},
           "short": "the whole call, the wait for the lock and a transform included",
           "note": "InMemoryStorage never suspends: a call that waits for the lock blocks its thread. Another implementation may run a call on another dispatcher."
@@ -1487,10 +1789,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "rows": [
                 {"id": "cancel", "cells": ["The check that the caller is active", "{dot}", ""]},
                 {"id": "page-checks", "cells": ["A page's limit and position checked", "{dot}", ""]},
+                {"id": "subscription-text", "cells": ["A subscription's cursor, error or reason checked", "{dot}", ""]},
                 {"id": "maps", "cells": ["The read or the write of the maps", "{dot}", "{dot}"]},
-                {"id": "text", "cells": ["A setting's, a cursor's or an entry's text checked, as its value is built", "{dot}", "{dot}"]},
+                {"id": "text", "cells": ["A setting's, a job's cursor or an entry's text checked, as its value is built", "{dot}", "{dot}"]},
                 {"id": "transform", "cells": ["An update's transform", "{dot}", "{dot}"]},
-                {"id": "copy", "cells": ["A list copied, so that it never changes", "{dot}", "{dot}"]}
+                {"id": "erasure", "cells": ["An erasure: every plugin's entries looked through, and for a user every subscription", "{dot}", "{dot}"]},
+                {"id": "copy", "cells": ["A list copied, so that it never changes", "{dot}", "{dot}"]},
+                {"id": "flow", "cells": ["A page helper's flow between two reads, its collector's work included", "{dot}", ""]}
               ]
             }
           ]
@@ -1506,15 +1811,15 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "id": "datagrams",
       "label": "Decision path",
       "title": "What does a call answer?",
-      "lede": "Pick how a call goes, an update or a page of a scan; the path it takes lights up.",
+      "lede": "Pick how a call goes, an update, a page of a scan or a poll that is recorded; the path it takes lights up.",
       "alt": "Decision path",
       "flows": [
         {
           "id": "call",
           "label": "one call",
-          "kicker": "ONE CALL ON A STORE",
+          "kicker": "ONE CALL ON A KEYED STORE",
           "runsOn": "the caller's thread, with InMemoryStorage",
-          "foot": "the four stores · as InMemoryStorage answers",
+          "foot": "the four keyed stores · as InMemoryStorage answers",
           "controls": [
             {
               "id": "op",
@@ -1684,23 +1989,23 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "label": "one page",
           "kicker": "ONE PAGE OF A SCAN",
           "runsOn": "the caller's thread, with InMemoryStorage",
-          "foot": "PluginKvStore.entriesOfPlugin and entriesOfGuild",
+          "foot": "entriesOfPlugin and entriesOfGuild · subscriptionsOf and subscriptionsDue",
           "controls": [
             {"id": "limit", "label": "The limit", "def": "fine", "options": [["fine", "1 to 1000"], ["bad", "0, or over 1000"]]},
             {
               "id": "after",
               "label": "The position",
               "def": "none",
-              "options": [["none", "none: the first page"], ["own", "a key of this scan"], ["other", "a key of another"]]
+              "options": [["none", "none: the first page"], ["own", "one of this scan"], ["other", "one of another"]]
             },
-            {"id": "left", "label": "Entries after it", "def": "more", "options": [["more", "as many as the limit, or more"], ["fewer", "fewer"]]}
+            {"id": "left", "label": "Rows after it", "def": "more", "options": [["more", "as many as the limit, or more"], ["fewer", "fewer"]]}
           ],
           "nodes": {
             "IN": {"c": 0, "r": 0, "k": "p", "t": ["a page: after", "and limit"]},
             "LIMIT": {"c": 1, "r": 0, "k": "d", "t": ["limit in", "1 to 1000?"]},
             "AFTER": {"c": 2, "r": 0, "k": "d", "t": ["position of", "another scan?"]},
             "REFUSED": {"c": 2, "r": 2, "k": "t", "lvl": "THROWN", "status": "critical", "t": ["bad argument;", "nothing read"]},
-            "READ": {"c": 3, "r": 0, "k": "p", "t": ["the entries after", "it, in order"]},
+            "READ": {"c": 3, "r": 0, "k": "p", "t": ["the rows after", "it, in order"]},
             "MORE": {"c": 4, "r": 0, "k": "d", "t": ["as many as", "the limit?"]},
             "FULL": {"c": 5, "r": 0, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["a full page:", "ask for the next"]},
             "LAST": {"c": 5, "r": 2, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["a shorter page:", "the last"]}
@@ -1727,14 +2032,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "id": "other",
               "when": {"after": "other"},
               "path": ["IN", "LIMIT", "AFTER", "REFUSED"],
-              "outcome": "A position from the scan of another plugin or another guild is refused with IllegalArgumentException.",
+              "outcome": "A position from the scan of another plugin, guild or kind is refused with IllegalArgumentException.",
               "irrelevant": ["left"]
             },
             {
               "id": "full",
               "when": {"left": "more"},
               "path": ["IN", "LIMIT", "AFTER", "READ", "MORE", "FULL"],
-              "outcome": "A full page. The next one is read after the key of its last entry; when none are left, that page is empty and is the last.",
+              "outcome": "A full page. The next one is read after the position of its last row; when none are left, that page is empty and is the last.",
               "irrelevant": ["after"]
             },
             {
@@ -1743,6 +2048,79 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "path": ["IN", "LIMIT", "AFTER", "READ", "MORE", "LAST"],
               "outcome": "A page shorter than the limit, an empty one included, is the last.",
               "irrelevant": ["after"]
+            }
+          ]
+        },
+        {
+          "id": "poll",
+          "label": "a poll recorded",
+          "kicker": "ONE POLL OF A SUBSCRIPTION RECORDED",
+          "runsOn": "the caller's thread, with InMemoryStorage",
+          "foot": "SubscriptionStore.recordSuccess and recordFailure",
+          "controls": [
+            {"id": "poll", "label": "The poll", "def": "failed", "options": [["succeeded", "succeeded"], ["failed", "failed"]]},
+            {"id": "text", "label": "The cursor or error", "def": "fine", "options": [["fine", "can be stored"], ["bad", "holds U+0000"]]},
+            {"id": "row", "label": "The subscription", "def": "there", "options": [["there", "is there"], ["gone", "was removed or erased"]]},
+            {"id": "count", "label": "Failures, with this one", "def": "below", "options": [["below", "below pauseAfter"], ["reached", "pauseAfter, or more"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a poll's outcome", "recorded"]},
+            "TEXT": {"c": 1, "r": 0, "k": "d", "t": ["can the text", "be stored?"]},
+            "REFUSED": {"c": 1, "r": 2, "k": "t", "lvl": "THROWN", "status": "critical", "t": ["bad argument;", "nothing written"]},
+            "ROW": {"c": 2, "r": 0, "k": "d", "t": ["is it still", "there?"]},
+            "GONE": {"c": 2, "r": 2, "k": "t", "lvl": "FAILURE", "status": "warning", "t": ["NotFound: not", "brought back"]},
+            "HOW": {"c": 3, "r": 0, "k": "d", "t": ["did the poll", "succeed?"]},
+            "DONE": {"c": 4, "r": 0, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["cursor stored,", "failures at 0"]},
+            "COUNT": {"c": 3, "r": 2, "k": "d", "t": ["failures reach", "pauseAfter?"]},
+            "COUNTED": {"c": 4, "r": 2, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["one failure more,", "next poll set"]},
+            "PAUSED": {"c": 4, "r": 3, "k": "t", "lvl": "SUCCESS", "status": "serious", "t": ["paused, in the", "same step"]}
+          },
+          "edges": [
+            ["IN", "TEXT"],
+            ["TEXT", "REFUSED", "no"],
+            ["TEXT", "ROW", "yes"],
+            ["ROW", "GONE", "no"],
+            ["ROW", "HOW", "yes"],
+            ["HOW", "DONE", "yes"],
+            ["HOW", "COUNT", "no"],
+            ["COUNT", "COUNTED", "no"],
+            ["COUNT", "PAUSED", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "bad",
+              "when": {"text": "bad"},
+              "path": ["IN", "TEXT", "REFUSED"],
+              "outcome": "IllegalArgumentException is thrown without the text, whether or not the subscription is there, and nothing is written. A pauseAfter below 1 is refused the same way.",
+              "irrelevant": ["poll", "row", "count"]
+            },
+            {
+              "id": "gone",
+              "when": {"row": "gone"},
+              "path": ["IN", "TEXT", "ROW", "GONE"],
+              "outcome": "A failure holding NotFound of core.subscriptions. A recording never makes a subscription, so a poll that was under way brings back none that was removed or erased.",
+              "irrelevant": ["poll", "count"]
+            },
+            {
+              "id": "succeeded",
+              "when": {"poll": "succeeded"},
+              "path": ["IN", "TEXT", "ROW", "HOW", "DONE"],
+              "outcome": "The time of the poll, the next poll time and the cursor are stored, the failures are 0 and the last error is empty. A paused subscription stays paused.",
+              "irrelevant": ["count"]
+            },
+            {
+              "id": "counted",
+              "when": {"poll": "failed", "count": "below"},
+              "path": ["IN", "TEXT", "ROW", "HOW", "COUNT", "COUNTED"],
+              "outcome": "The time of the poll, the next poll time and the error are stored and the failures are one more. The last success and the cursor stay. The updated subscription is returned.",
+              "irrelevant": []
+            },
+            {
+              "id": "paused",
+              "when": {"poll": "failed", "count": "reached"},
+              "path": ["IN", "TEXT", "ROW", "HOW", "COUNT", "PAUSED"],
+              "outcome": "The failure is recorded and the subscription is paused in one step. It leaves what is due and stays in its guild's list until resume.",
+              "irrelevant": []
             }
           ]
         }
@@ -1867,7 +2245,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "kind": "steps",
               "items": [
                 {"id": "make", "text": "make one `InMemoryStorage()` and keep it for as long as the bot runs"},
-                {"id": "pass", "text": "pass it on as the store each part needs, such as `PluginKvStore`"},
+                {"id": "pass", "text": "pass it on as the store each part needs, such as `SubscriptionStore`"},
                 {"id": "call", "text": "call it from a coroutine, and branch on the `Result`"},
                 {"id": "drop", "text": "drop it: there is nothing to close"}
               ]
@@ -1918,10 +2296,23 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                 {
                   "id": "kv",
                   "cells": ["`PluginKvStore`", "plugin, owner and text", "`kv.` and the plugin's id", "guild id, user id, then the text's UTF-8 bytes"]
+                },
+                {
+                  "id": "subscriptions",
+                  "cells": [
+                    "`SubscriptionStore`",
+                    "guild, channel, kind and target",
+                    "`core.subscriptions`",
+                    "channel id, kind, target; or next poll time, guild id, channel id, target"
+                  ]
                 }
               ]
             },
-            {"id": "ids", "kind": "note", "text": "**An id is ordered as a signed `Long`,** and one the owner lacks counts as 0."}
+            {
+              "id": "ids",
+              "kind": "note",
+              "text": "**An id is ordered as a signed `Long`,** and one a plugin entry's owner lacks counts as 0. A target is ordered by its UTF-8 bytes."
+            }
           ]
         },
         {
@@ -1951,9 +2342,77 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           ]
         },
         {
+          "id": "a-subscription",
+          "title": "A subscription's polling",
+          "sub": "what each call changes",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "wide": true,
+              "columns": [{"id": "call", "text": "Call"}, {"id": "changes", "text": "Changes"}, {"id": "stays", "text": "Stays"}],
+              "rows": [
+                {"id": "subscribe", "cells": ["`subscribe`", "makes one never polled, with no failures and not paused", "all of one that is there"]},
+                {
+                  "id": "success",
+                  "cells": ["`recordSuccess`", "the last poll and success, the next poll time, the cursor; the failures are 0, the last error is empty", "a pause"]
+                },
+                {
+                  "id": "failure",
+                  "cells": [
+                    "`recordFailure`",
+                    "the last poll, the next poll time, the last error; one failure more; paused at the threshold given",
+                    "the last success, the cursor, a pause"
+                  ]
+                },
+                {"id": "pause", "cells": ["`pause`", "paused; the reason is the last error", "all else"]},
+                {
+                  "id": "resume",
+                  "cells": ["`resume`", "not paused; the next poll time; the failures are 0, the last error is empty", "the recorded times, the cursor"]
+                },
+                {"id": "unsubscribe", "cells": ["`unsubscribe`", "all of it is removed", "nothing"]}
+              ]
+            },
+            {
+              "id": "subject",
+              "kind": "note",
+              "text": "**No call changes whom it is about,** and only `subscribe` makes one: every other change of one that is not there returns `NotFound`."
+            }
+          ]
+        },
+        {
+          "id": "an-erasure",
+          "title": "What an erasure removes",
+          "sub": "in one step over every store",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "wide": true,
+              "columns": [{"id": "data", "text": "Set of data"}, {"id": "user", "text": "`eraseUser`"}, {"id": "guild", "text": "`eraseGuild`"}],
+              "rows": [
+                {"id": "links", "cells": ["`core.account_links`", "all of the user's", "stays"]},
+                {"id": "subscriptions", "cells": ["`core.subscriptions`", "those about the user, in any guild", "all of the guild's"]},
+                {"id": "settings", "cells": ["`core.guild_settings`", "stays", "all of the guild's"]},
+                {"id": "jobs", "cells": ["`core.job_states`", "stays", "stays"]},
+                {"id": "kv", "cells": ["`kv.` and a plugin's id", "entries of the user, alone or as a member", "entries of the guild and of its members"]}
+              ]
+            },
+            {
+              "id": "report",
+              "kind": "note",
+              "text": "**The report names the two `core` sets it erases from, with 0 for one that held nothing,** and a plugin only when it lost an entry."
+            }
+          ]
+        },
+        {
           "id": "a-scan",
           "title": "A scan, page by page",
-          "sub": "of a plugin, or of one guild in it",
+          "sub": "a plugin's entries, a guild's in it, a guild's subscriptions, or what is due",
           "phase": "run",
           "body": [
             {
@@ -1961,14 +2420,19 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "kind": "steps",
               "items": [
                 {"id": "first", "text": "ask for the first page with no position"},
-                {"id": "next", "text": "ask for each further one after the key of the last entry received"},
+                {"id": "next", "text": "ask for each further one after the position of the last row received: its key, or its `duePosition` for what is due"},
                 {"id": "end", "text": "stop at a page shorter than the limit"}
               ]
             },
             {
               "id": "no-snapshot",
               "kind": "note",
-              "text": "**A scan is no snapshot:** each page is one step. An entry that stays is met exactly once, and one written meanwhile when it comes after the position."
+              "text": "**A scan is no snapshot:** each page is one step. A row that stays in its place is met exactly once, and one written meanwhile when it comes after the position. One recorded as due again during a scan of what is due can be met again."
+            },
+            {
+              "id": "helpers",
+              "kind": "note",
+              "text": "**The page helpers do these steps:** each gives the pages as a cold `Flow`, 100 rows a page unless told otherwise, and ends it after a failure."
             }
           ]
         },
@@ -1985,7 +2449,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "wide": true,
               "columns": [{"id": "kind", "text": "Kind"}, {"id": "holds", "text": "Holds"}, {"id": "supplied", "text": "From `InMemoryStorage`"}],
               "rows": [
-                {"id": "not-found", "cells": ["`NotFound`", "the set of data", "yes, from `read` alone"]},
+                {"id": "not-found", "cells": ["`NotFound`", "the set of data", "yes, from `read` and from a change of a subscription"]},
                 {"id": "conflict", "cells": ["`Conflict`", "the set of data, a reason", "never"]},
                 {"id": "busy", "cells": ["`Busy`", "how long the call waited; it can pass on its own", "never"]},
                 {"id": "schema", "cells": ["`SchemaTooNew`", "the version found, the newest supported", "never"]},
@@ -2013,11 +2477,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "items": [
             {
               "id": "returned",
-              "text": "Returned: a failure of the store is in the `Result` and is a `StorageException` of one of six kinds. Only `read` returns `NotFound`; an empty list and a removal of nothing are successes."
+              "text": "Returned: a failure of the store is in the `Result` and is a `StorageException` of one of six kinds. `NotFound` comes from `read` and from a change of a subscription that is not there; an empty list, a removal of nothing and an erasure of nothing are successes."
             },
             {
               "id": "thrown",
-              "text": "Thrown, never in the `Result`: `IllegalArgumentException` for a bad text, limit or position; the exception of an `update`'s transform, unwrapped; the caller's `CancellationException`."
+              "text": "Thrown, never in the `Result`: `IllegalArgumentException` for a bad text, limit, position or pause threshold; the exception of an `update`'s transform, unwrapped; the caller's `CancellationException`."
             },
             {"id": "no-text", "text": "No failure of the system holds a stored text. A cause's own message is the layer's below."},
             {"id": "branch", "text": "A caller branches with an `else`: a later release can add a kind. Nothing is retried."},
@@ -2036,14 +2500,15 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "items": [
             {
               "id": "stores",
-              "text": "`AccountLinkStore`, `GuildSettingStore`, `JobStateStore`, `PluginKvStore` {tier|call · Stable Core} {tier|implement · Experimental}"
+              "text": "`AccountLinkStore`, `GuildSettingStore`, `JobStateStore`, `PluginKvStore`, `SubscriptionStore`, `UserDataEraser` {tier|call · Stable Core} {tier|implement · Experimental}"
             },
             {
               "id": "gate",
-              "text": "Implementing or delegating to a store needs `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`; calling one or passing one on does not, nor does `InMemoryStorage`."
+              "text": "Implementing or delegating to one needs `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`; calling one or passing one on does not, nor does `InMemoryStorage`."
             },
             {"id": "kinds", "text": "Each of the six kinds is open, so a store refines one by extending it; the base has an internal constructor {tier|closed}"},
-            {"id": "tiers", "text": "{gap|Tiers: ? not marked on `InMemoryStorage`, the failures, the names and the values.}"}
+            {"id": "pages", "text": "No seam, the four page helpers need `@OptIn(ExperimentalBotToolsApi::class)` {tier|call · Experimental}"},
+            {"id": "tiers", "text": "{gap|Tiers: ? not marked on `InMemoryStorage`, the failures, the names, the values and `ErasureReport`.}"}
           ]
         }
       ]
@@ -2051,7 +2516,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "19 classes · 181 tests",
+      "sub": "26 classes · 322 tests",
       "body": [
         {
           "id": "bars",
@@ -2059,20 +2524,20 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "label": "Test classes per test set",
           "rows": [
             {"id": "gating", "name": "gating", "count": 1, "text": "1"},
-            {"id": "component", "name": "component", "count": 12, "text": "12"},
-            {"id": "deterministic", "name": "deterministic", "count": 4, "text": "4"},
+            {"id": "component", "name": "component", "count": 18, "text": "18"},
+            {"id": "deterministic", "name": "deterministic", "count": 5, "text": "5"},
             {"id": "nonfunctional", "name": "nonfunctional", "count": 2, "text": "2"}
           ]
         },
         {
           "id": "suite",
           "kind": "text",
-          "text": "130 of them are the contract suite's 65 cases, run over `InMemoryStorage` and over a test store that runs each call on another dispatcher."
+          "text": "226 of them are the contract suite's 113 cases, run over `InMemoryStorage` and over a test store that runs each call on another dispatcher."
         },
         {
           "id": "packages",
           "kind": "text",
-          "text": "Packages `com.spartanlabs.testing.<set>.bottools.storage`; run one set with `./gradlew :bottools-core:gatingTest`, `componentTest`, … {gap|No test report is committed. The suite cannot show how a store reads a row it cannot parse, and no test compiles an implementation without the opt-in.}"
+          "text": "Packages `com.spartanlabs.testing.<set>.bottools.storage`; run one set with `./gradlew :bottools-core:gatingTest`, `componentTest`, … {gap|No test report is committed. The suite cannot show how a store reads a row it cannot parse, its two concurrent erasure cases depend on timing, and no test compiles an implementation without the opt-in.}"
         }
       ]
     },
@@ -2087,7 +2552,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {"id": "version", "text": "`1.0.0-SNAPSHOT`, in `bottools-core`; nothing is published."},
             {
               "id": "dump",
-              "text": "Checked: `apiCheck` fails the build on any change to the ABI dump, which holds the package's public types. {gap|The dump does not show the opt-in gate; `StoragePortsGateTest` reads it from the class files.}"
+              "text": "Checked: `apiCheck` fails the build on any change to the ABI dump, which holds the package's public types. {gap|The dump leaves out the Experimental page helpers and does not show the opt-in gate; `StoragePortsGateTest` reads the gate from the class files.}"
             },
             {
               "id": "grow",
@@ -2108,9 +2573,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "items": [
             {
               "id": "any",
-              "text": "Any store may be called from any thread concurrently. Each call is applied whole or not at all, so failures or updates at once are each counted."
+              "text": "Any store and the eraser may be called from any thread concurrently. Each call is applied whole or not at all, so failures or updates at once are each counted, and no call sees an erasure half done."
             },
-            {"id": "blocks", "text": "`InMemoryStorage` holds one lock for all four stores: a waiting call blocks its thread and never suspends."},
+            {
+              "id": "blocks",
+              "text": "`InMemoryStorage` holds one lock for all of it: a waiting call blocks its thread and never suspends. An erasure looks through every plugin's entries, and a user's through every subscription, while the others wait."
+            },
             {
               "id": "callback",
               "text": "Callback: an `update`'s transform, once at most, while every other call waits. It is short, does no I/O and does not call the store. {gap|A call to the store from inside it is not detected.}"
@@ -2132,7 +2600,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {"id": "nothing", "text": "Nothing to close: `InMemoryStorage` holds no thread and no file."},
             {
               "id": "memory",
-              "text": "What it stores stays in memory until it is removed or the store is dropped. {gap|The empty map of a user, a guild or a plugin whose entries are all gone stays.}"
+              "text": "What it stores stays in memory until it is removed or the store is dropped. {gap|The empty map of a user, a guild, a plugin or a kind whose rows are all gone can stay.}"
             }
           ]
         }
@@ -2166,14 +2634,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "items": [
             {
               "id": "account",
-              "text": "An account link ties a Discord user to a game account: data about a person. A plugin's entry can belong to a user or a member."
+              "text": "An account link ties a Discord user to a game account: data about a person. A plugin's entry can belong to a user or a member, and a subscription can be about a user."
             },
             {
               "id": "printed",
-              "text": "The printed form of a value leaves out the account, the key's text, the value and the cursor, so a log of one shows none of them."
+              "text": "The printed form of a value leaves out the account, the key's text, the value, the target, the cursor and the error, so a log of one shows none of them."
             },
             {"id": "plain", "text": "{gap|Nothing stored is encrypted, and a value can hold a secret its writer put there.}"},
-            {"id": "erase", "text": "{gap|No operation erases all of a user's or a guild's data yet: the erasure is planned.}", "part": "kbt.storage.eraser"}
+            {
+              "id": "erase",
+              "text": "`eraseUser` and `eraseGuild` remove all the stores hold of a user or a guild, in one step. {gap|A person named only in a target or a value is not found.}"
+            }
           ]
         }
       ]
@@ -2183,7 +2654,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-23",
+      "sub": "2 items · 2026-12-24",
       "body": [
         {
           "id": "roadmap",
@@ -2198,7 +2669,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "board": true,
               "badges": [{"id": "open", "text": "open"}],
               "chain": {
-                "landed": 5,
+                "landed": 6,
                 "total": 9,
                 "units": [
                   {"name": "failure-foundations", "state": "done"},
@@ -2206,9 +2677,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "ids-and-names", "state": "done"},
                   {"name": "text-codecs", "state": "done"},
                   {"name": "logging-events", "state": "done"},
-                  {"name": "storage-keyed-stores", "state": "current"},
+                  {"name": "storage-keyed-stores", "state": "done"},
                   {"name": "typed-settings", "state": "todo"},
-                  {"name": "storage-subscriptions-and-erasure", "state": "todo"},
+                  {"name": "storage-subscriptions-and-erasure", "state": "current"},
                   {"name": "configuration", "state": "todo"}
                 ]
               },
@@ -2221,16 +2692,16 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "id": "kotlinbottools-69",
                       "issue": 69,
                       "repo": "SpartanLaboratories/KotlinBottools",
-                      "note": "its branch is what this board shows",
+                      "note": "landed · the keyed stores",
                       "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "kotlinbottools-71",
                       "issue": 71,
                       "repo": "SpartanLaboratories/KotlinBottools",
-                      "note": "the two stores drawn dashed",
+                      "note": "its branch is what this board shows",
                       "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
                       "board": true,
                       "badges": [{"id": "open", "text": "open"}]
@@ -2317,7 +2788,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-23",
+      "sub": "1 open · 2026-12-24",
       "body": [
         {
           "id": "issues",
@@ -2345,11 +2816,15 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "items": [
             {
               "id": "design",
-              "text": "[#4 design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) — the core foundation's systems design; the stores are its §7.6, the in-memory storage its §7.7 and the contract suite its §7.8"
+              "text": "[#4 design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) — the core foundation's systems design; the stores are its §7.6, with the dated note on seven points of the subscriptions, the in-memory storage its §7.7 and the contract suite its §7.8"
+            },
+            {
+              "id": "plan-71",
+              "text": "[#71 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/consequences.md) — the subscriptions, the erasure and the page helpers: the change file by file, what it built and measured, the known gaps and the follow-ups"
             },
             {
               "id": "plan",
-              "text": "[#69 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/consequences.md) — the change file by file, what it built and measured, the known gaps and the follow-ups"
+              "text": "[#69 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/consequences.md) — the keyed stores: the change file by file, what it built and measured, the known gaps and the follow-ups"
             },
             {
               "id": "research",
@@ -2362,7 +2837,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {"id": "dsl", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
             {
               "id": "boards",
-              "text": "Issue board that shaped the system: [#69](issue:69) · the system whose ids and names key its rows: [ids-and-names](at:docs/dashboards/ids-and-names)"
+              "text": "Issue boards that shaped the system: [#69](issue:69) and [#71](issue:71) · the system whose ids and names key its rows: [ids-and-names](at:docs/dashboards/ids-and-names)"
             },
             {"id": "work-board", "text": "[Repository work board](work-board:) — every planning and development run in the repository"}
           ]
@@ -2383,7 +2858,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     "boards": {
       "1": "at:docs/plans/1-bottools-consolidation",
       "4": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation",
-      "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores"
+      "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores",
+      "71": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure"
     }
   }
 }
@@ -2395,13 +2871,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "storage",
   "version": "1.0.0-SNAPSHOT",
-  "asIs": {"ref": "feat/issue-69-keyed-stores", "sha": "b52bade", "date": "2026-12-24T03:00:39Z"},
-  "lastAmended": {"issue": 69, "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite", "sha": "b52bade"},
-  "written": {"sha": "b52bade"},
-  "surface": {"computed": {"sha": "b52bade", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/KotlinBottools/api/", "modules": [{"module": "bottools-core", "explicitApi": true, "version": null, "dump": {"path": "bottools-core/api/bottools-core.api", "lines": 499, "classes": 56, "members": 331}}], "types": [{"name": "AccountLink", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/AccountLink.kt", "line": 27, "ref": "bottools-core/com.spartanlabs.bottools.storage/-account-link/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 8, "implementers": [], "plugs": [{"member": "AccountLinkStore.link", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.link", "system": "storage", "where": "dump"}], "returnedBy": [], "hooks": []}, {"name": "AccountLinkStore", "kind": "interface", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/AccountLinkStore.kt", "line": 34, "ref": "bottools-core/com.spartanlabs.bottools.storage/-account-link-store/index.html", "tier": "Stable Core (call)", "tierFrom": "sentence", "tierLine": 29, "tierText": "**Stable Core (call), Experimental (implement).** Implementing or delegating to this interface needs `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`; calling it and passing it are Stable Core, and the supplied [InMemoryStorage] needs no opt-in.", "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 5, "implementers": [{"name": "InMemoryStorage", "nested": false, "system": "storage", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "DataSetName", "kind": "class", "mods": "value", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/DataSetName.kt", "line": 33, "ref": "bottools-core/com.spartanlabs.bottools.storage/-data-set-name/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 20, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "GuildSetting", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/GuildSetting.kt", "line": 22, "ref": "bottools-core/com.spartanlabs.bottools.storage/-guild-setting/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 7, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "GuildSettingStore", "kind": "interface", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/GuildSettingStore.kt", "line": 38, "ref": "bottools-core/com.spartanlabs.bottools.storage/-guild-setting-store/index.html", "tier": "Stable Core (call)", "tierFrom": "sentence", "tierLine": 33, "tierText": "**Stable Core (call), Experimental (implement).** Implementing or delegating to this interface needs `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`; calling it and passing it are Stable Core, and the supplied [InMemoryStorage] needs no opt-in.", "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 4, "implementers": [{"name": "InMemoryStorage", "nested": false, "system": "storage", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "InMemoryStorage", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt", "line": 41, "ref": "bottools-core/com.spartanlabs.bottools.storage/-in-memory-storage/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["AccountLinkStore", "GuildSettingStore", "JobStateStore", "PluginKvStore"], "inDump": true, "nested": [], "members": 21, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "JobState", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/JobState.kt", "line": 27, "ref": "bottools-core/com.spartanlabs.bottools.storage/-job-state/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 10, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "JobStateStore", "kind": "interface", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/JobStateStore.kt", "line": 46, "ref": "bottools-core/com.spartanlabs.bottools.storage/-job-state-store/index.html", "tier": "Stable Core (call)", "tierFrom": "sentence", "tierLine": 41, "tierText": "**Stable Core (call), Experimental (implement).** Implementing or delegating to this interface needs `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`; calling it and passing it are Stable Core, and the supplied [InMemoryStorage] needs no opt-in.", "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 5, "implementers": [{"name": "InMemoryStorage", "nested": false, "system": "storage", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "KvEntry", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvEntry.kt", "line": 15, "ref": "bottools-core/com.spartanlabs.bottools.storage/-kv-entry/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 6, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "KvKey", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvKey.kt", "line": 25, "ref": "bottools-core/com.spartanlabs.bottools.storage/-kv-key/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 7, "implementers": [], "plugs": [{"member": "InMemoryStorage.entriesOfGuild", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.entriesOfPlugin", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.put", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.read", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.remove", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.update", "system": "storage", "where": "dump"}, {"member": "KvEntry(…)", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.entriesOfGuild", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.entriesOfPlugin", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.put", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.read", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.remove", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.update", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.DefaultImpls.entriesOfGuild", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.DefaultImpls.entriesOfPlugin", "system": "storage", "where": "dump"}], "returnedBy": [{"member": "KvEntry.getKey", "system": "storage"}], "hooks": []}, {"name": "KvOwner", "kind": "interface", "mods": "sealed", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvOwner.kt", "line": 18, "ref": "bottools-core/com.spartanlabs.bottools.storage/-kv-owner/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["Global", "Guild", "Member", "User"], "members": 20, "implementers": [{"name": "KvOwner.Global", "nested": true, "system": "storage", "where": "dump"}, {"name": "KvOwner.Guild", "nested": true, "system": "storage", "where": "dump"}, {"name": "KvOwner.Member", "nested": true, "system": "storage", "where": "dump"}, {"name": "KvOwner.User", "nested": true, "system": "storage", "where": "dump"}], "plugs": [{"member": "KvKey(…)", "system": "storage", "where": "dump"}], "returnedBy": [{"member": "KvKey.getOwner", "system": "storage"}], "hooks": []}, {"name": "MAX_PAGE_LIMIT", "kind": "val", "mods": "const", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/Paging.kt", "line": 4, "ref": "bottools-core/com.spartanlabs.bottools.storage/-m-a-x_-p-a-g-e_-l-i-m-i-t.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "PluginKvStore", "kind": "interface", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/PluginKvStore.kt", "line": 48, "ref": "bottools-core/com.spartanlabs.bottools.storage/-plugin-kv-store/index.html", "tier": "Stable Core (call)", "tierFrom": "sentence", "tierLine": 43, "tierText": "**Stable Core (call), Experimental (implement).** Implementing or delegating to this interface needs `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`; calling it and passing it are Stable Core, and the supplied [InMemoryStorage] needs no opt-in.", "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["DefaultImpls"], "members": 10, "implementers": [{"name": "InMemoryStorage", "nested": false, "system": "storage", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "RecordedTime", "kind": "interface", "mods": "sealed", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/RecordedTime.kt", "line": 10, "ref": "bottools-core/com.spartanlabs.bottools.storage/-recorded-time/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["At", "NotYet"], "members": 9, "implementers": [{"name": "RecordedTime.At", "nested": true, "system": "storage", "where": "dump"}, {"name": "RecordedTime.NotYet", "nested": true, "system": "storage", "where": "dump"}], "plugs": [{"member": "JobState(…)", "system": "storage", "where": "dump"}], "returnedBy": [{"member": "JobState.getLastStartedAt", "system": "storage"}, {"member": "JobState.getLastSucceededAt", "system": "storage"}, {"member": "JobState.getNextDueAt", "system": "storage"}], "hooks": []}, {"name": "StorageException", "kind": "class", "mods": "abstract", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StorageException.kt", "line": 32, "ref": "bottools-core/com.spartanlabs.bottools.storage/-storage-exception/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["BotToolsException"], "inDump": true, "nested": ["Busy", "Conflict", "Corrupt", "NotFound", "SchemaTooNew", "Unexpected"], "members": 18, "implementers": [{"name": "StorageException.Busy", "nested": true, "system": "storage", "where": "dump"}, {"name": "StorageException.Conflict", "nested": true, "system": "storage", "where": "dump"}, {"name": "StorageException.Corrupt", "nested": true, "system": "storage", "where": "dump"}, {"name": "StorageException.NotFound", "nested": true, "system": "storage", "where": "dump"}, {"name": "StorageException.SchemaTooNew", "nested": true, "system": "storage", "where": "dump"}, {"name": "StorageException.Unexpected", "nested": true, "system": "storage", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}], "functions": [{"name": "MAX_PAGE_LIMIT", "kind": "val", "system": "storage", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/Paging.kt", "line": 4, "inDump": true}], "taken": []},
-  "consumers": {"computed": {"sha": "b52bade", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T03:55:26Z", "inside": [{"slug": "settings", "element": "kbt.settings", "status": "planned", "rel": "Typed reads and writes of a guild's settings"}, {"slug": "command-model", "element": "kbt.commandModel", "status": "planned", "rel": "Guild settings and a command's entries"}, {"slug": "bot-runtime", "element": "kbt.runtime", "status": "planned", "rel": "Job states, a plugin's entries and erasure"}, {"slug": "stats-framework", "element": "kbt.stats", "status": "planned", "rel": "Account links and subscriptions"}, {"slug": "command-model", "element": "kbt.commandModel", "status": "planned", "rel": "Reads settings, key-value data and subscriptions"}, {"slug": "bot-runtime", "element": "kbt.runtime", "status": "planned", "rel": "Runs jobs and the erasure fan-out"}, {"slug": "settings", "element": "kbt.settings", "status": "planned", "rel": "Reads and writes a setting's text through GuildSettingStore"}], "artifact": {"module": "bottools-core", "coordinates": null, "version": "1.0.0-SNAPSHOT", "unreleased": true, "visibility": "public"}, "org": [{"repo": "WebTools", "sha": "7760d4e", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "095ffaa", "found": []}, {"repo": "OrganizationPage", "sha": "412c53f", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "15b85c3", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Bot developer", "rel": "Makes one for a bot or a test"}, {"kind": "person", "name": "Bot developer", "rel": "Keeps a plugin's entries"}, {"kind": "person", "name": "Bot developer", "rel": "Reads and sets a guild's settings"}, {"kind": "person", "name": "Bot developer", "rel": "Links accounts and reads them"}, {"kind": "person", "name": "Bot developer", "rel": "Records a job's runs"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
-  "figures": {"computed": {"sha": "b52bade", "from": "git"}, "source": {"files": 16, "lines": 1372}, "types": {"public": 14, "internal": 2}, "seams": 5, "dump": {"lines": 499, "classes": 56, "members": 331}, "tests": null},
-  "figureStamps": [{"sha": "b52bade", "date": "2026-12-24T03:00:39Z", "source": {"files": 16, "lines": 1372}, "types": {"public": 14, "internal": 2}, "seams": 5, "dump": {"lines": 499, "classes": 56, "members": 331}, "tests": null}]
+  "asIs": {"ref": "feat/issue-71-subscriptions-and-erasure", "sha": "07f6818", "date": "2026-12-24T14:18:51Z"},
+  "lastAmended": {"issue": 71, "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite", "sha": "07f6818"},
+  "written": {"sha": "07f6818"},
+  "surface": {"computed": {"sha": "07f6818", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/KotlinBottools/api/", "modules": [{"module": "bottools-core", "explicitApi": true, "version": null, "dump": {"path": "bottools-core/api/bottools-core.api", "lines": 614, "classes": 68, "members": 410}}], "types": [{"name": "AccountLink", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/AccountLink.kt", "line": 30, "ref": "bottools-core/com.spartanlabs.bottools.storage/-account-link/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 8, "implementers": [], "plugs": [{"member": "AccountLinkStore.link", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.link", "system": "storage", "where": "dump"}], "returnedBy": [], "hooks": []}, {"name": "AccountLinkStore", "kind": "interface", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/AccountLinkStore.kt", "line": 34, "ref": "bottools-core/com.spartanlabs.bottools.storage/-account-link-store/index.html", "tier": "Stable Core (call)", "tierFrom": "sentence", "tierLine": 29, "tierText": "**Stable Core (call), Experimental (implement).** Implementing or delegating to this interface needs `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`; calling it and passing it are Stable Core, and the supplied [InMemoryStorage] needs no opt-in.", "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 5, "implementers": [{"name": "InMemoryStorage", "nested": false, "system": "storage", "where": "dump"}], "plugs": [{"member": "StorageUnderTest(…)", "system": null, "where": "source"}], "returnedBy": [], "hooks": []}, {"name": "DataSetName", "kind": "class", "mods": "value", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/DataSetName.kt", "line": 33, "ref": "bottools-core/com.spartanlabs.bottools.storage/-data-set-name/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 21, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "DuePosition", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/DuePosition.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.storage/-due-position/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 6, "implementers": [], "plugs": [{"member": "InMemoryStorage.subscriptionsDue", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.subscriptionsDue", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.DefaultImpls.subscriptionsDue", "system": "storage", "where": "dump"}], "returnedBy": [{"member": "Subscription.getDuePosition", "system": "storage"}], "hooks": []}, {"name": "ErasureReport", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/ErasureReport.kt", "line": 17, "ref": "bottools-core/com.spartanlabs.bottools.storage/-erasure-report/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["Companion"], "members": 8, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "GuildSetting", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/GuildSetting.kt", "line": 22, "ref": "bottools-core/com.spartanlabs.bottools.storage/-guild-setting/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 7, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "GuildSettingStore", "kind": "interface", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/GuildSettingStore.kt", "line": 38, "ref": "bottools-core/com.spartanlabs.bottools.storage/-guild-setting-store/index.html", "tier": "Stable Core (call)", "tierFrom": "sentence", "tierLine": 33, "tierText": "**Stable Core (call), Experimental (implement).** Implementing or delegating to this interface needs `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`; calling it and passing it are Stable Core, and the supplied [InMemoryStorage] needs no opt-in.", "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 4, "implementers": [{"name": "InMemoryStorage", "nested": false, "system": "storage", "where": "dump"}], "plugs": [{"member": "StorageUnderTest(…)", "system": null, "where": "source"}], "returnedBy": [], "hooks": []}, {"name": "InMemoryStorage", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt", "line": 44, "ref": "bottools-core/com.spartanlabs.bottools.storage/-in-memory-storage/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["AccountLinkStore", "GuildSettingStore", "JobStateStore", "PluginKvStore", "SubscriptionStore", "UserDataEraser"], "inDump": true, "nested": [], "members": 32, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "JobState", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/JobState.kt", "line": 27, "ref": "bottools-core/com.spartanlabs.bottools.storage/-job-state/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 10, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "JobStateStore", "kind": "interface", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/JobStateStore.kt", "line": 46, "ref": "bottools-core/com.spartanlabs.bottools.storage/-job-state-store/index.html", "tier": "Stable Core (call)", "tierFrom": "sentence", "tierLine": 41, "tierText": "**Stable Core (call), Experimental (implement).** Implementing or delegating to this interface needs `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`; calling it and passing it are Stable Core, and the supplied [InMemoryStorage] needs no opt-in.", "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 5, "implementers": [{"name": "InMemoryStorage", "nested": false, "system": "storage", "where": "dump"}], "plugs": [{"member": "StorageUnderTest(…)", "system": null, "where": "source"}], "returnedBy": [], "hooks": []}, {"name": "KvEntry", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvEntry.kt", "line": 18, "ref": "bottools-core/com.spartanlabs.bottools.storage/-kv-entry/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 6, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "KvKey", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvKey.kt", "line": 25, "ref": "bottools-core/com.spartanlabs.bottools.storage/-kv-key/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 7, "implementers": [], "plugs": [{"member": "InMemoryStorage.entriesOfGuild", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.entriesOfPlugin", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.put", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.read", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.remove", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.update", "system": "storage", "where": "dump"}, {"member": "KvEntry(…)", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.entriesOfGuild", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.entriesOfPlugin", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.put", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.read", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.remove", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.update", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.DefaultImpls.entriesOfGuild", "system": "storage", "where": "dump"}, {"member": "PluginKvStore.DefaultImpls.entriesOfPlugin", "system": "storage", "where": "dump"}], "returnedBy": [{"member": "KvEntry.getKey", "system": "storage"}], "hooks": []}, {"name": "KvOwner", "kind": "interface", "mods": "sealed", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvOwner.kt", "line": 18, "ref": "bottools-core/com.spartanlabs.bottools.storage/-kv-owner/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["Global", "Guild", "Member", "User"], "members": 20, "implementers": [{"name": "KvOwner.Global", "nested": true, "system": "storage", "where": "dump"}, {"name": "KvOwner.Guild", "nested": true, "system": "storage", "where": "dump"}, {"name": "KvOwner.Member", "nested": true, "system": "storage", "where": "dump"}, {"name": "KvOwner.User", "nested": true, "system": "storage", "where": "dump"}], "plugs": [{"member": "KvKey(…)", "system": "storage", "where": "dump"}], "returnedBy": [{"member": "KvKey.getOwner", "system": "storage"}], "hooks": []}, {"name": "MAX_PAGE_LIMIT", "kind": "val", "mods": "const", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/Paging.kt", "line": 4, "ref": "bottools-core/com.spartanlabs.bottools.storage/-m-a-x_-p-a-g-e_-l-i-m-i-t.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "PluginKvStore", "kind": "interface", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/PluginKvStore.kt", "line": 70, "ref": "bottools-core/com.spartanlabs.bottools.storage/-plugin-kv-store/index.html", "tier": "Stable Core (call)", "tierFrom": "sentence", "tierLine": 65, "tierText": "**Stable Core (call), Experimental (implement).** Implementing or delegating to this interface needs `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`; calling it and passing it are Stable Core, and the supplied [InMemoryStorage] needs no opt-in.", "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["DefaultImpls"], "members": 10, "implementers": [{"name": "InMemoryStorage", "nested": false, "system": "storage", "where": "dump"}], "plugs": [{"member": "StorageUnderTest(…)", "system": null, "where": "source"}], "returnedBy": [], "hooks": []}, {"name": "RecordedTime", "kind": "interface", "mods": "sealed", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/RecordedTime.kt", "line": 10, "ref": "bottools-core/com.spartanlabs.bottools.storage/-recorded-time/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["At", "NotYet"], "members": 9, "implementers": [{"name": "RecordedTime.At", "nested": true, "system": "storage", "where": "dump"}, {"name": "RecordedTime.NotYet", "nested": true, "system": "storage", "where": "dump"}], "plugs": [{"member": "JobState(…)", "system": "storage", "where": "dump"}, {"member": "SubscriptionHealth(…)", "system": "storage", "where": "dump"}], "returnedBy": [{"member": "JobState.getLastStartedAt", "system": "storage"}, {"member": "JobState.getLastSucceededAt", "system": "storage"}, {"member": "JobState.getNextDueAt", "system": "storage"}, {"member": "SubscriptionHealth.getLastPolledAt", "system": "storage"}, {"member": "SubscriptionHealth.getLastSucceededAt", "system": "storage"}], "hooks": []}, {"name": "StorageException", "kind": "class", "mods": "abstract", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StorageException.kt", "line": 32, "ref": "bottools-core/com.spartanlabs.bottools.storage/-storage-exception/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["BotToolsException"], "inDump": true, "nested": ["Busy", "Conflict", "Corrupt", "NotFound", "SchemaTooNew", "Unexpected"], "members": 18, "implementers": [{"name": "StorageException.Busy", "nested": true, "system": "storage", "where": "dump"}, {"name": "StorageException.Conflict", "nested": true, "system": "storage", "where": "dump"}, {"name": "StorageException.Corrupt", "nested": true, "system": "storage", "where": "dump"}, {"name": "StorageException.NotFound", "nested": true, "system": "storage", "where": "dump"}, {"name": "StorageException.SchemaTooNew", "nested": true, "system": "storage", "where": "dump"}, {"name": "StorageException.Unexpected", "nested": true, "system": "storage", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "dueSubscriptionPages", "kind": "fun", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoragePages.kt", "line": 42, "ref": "bottools-core/com.spartanlabs.bottools.storage/due-subscription-pages.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 41, "tierText": null, "gate": null, "optIn": "ExperimentalBotToolsApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "guildSubscriptionPages", "kind": "fun", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoragePages.kt", "line": 68, "ref": "bottools-core/com.spartanlabs.bottools.storage/guild-subscription-pages.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 67, "tierText": null, "gate": null, "optIn": "ExperimentalBotToolsApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "pluginEntryPages", "kind": "fun", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoragePages.kt", "line": 93, "ref": "bottools-core/com.spartanlabs.bottools.storage/plugin-entry-pages.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 92, "tierText": null, "gate": null, "optIn": "ExperimentalBotToolsApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "guildEntryPages", "kind": "fun", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoragePages.kt", "line": 119, "ref": "bottools-core/com.spartanlabs.bottools.storage/guild-entry-pages.html", "tier": "Experimental", "tierFrom": "opt-in", "tierLine": 118, "tierText": null, "gate": null, "optIn": "ExperimentalBotToolsApi", "supportedExtension": false, "supers": [], "inDump": false, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "Subscription", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/Subscription.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.storage/-subscription/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 9, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SubscriptionHealth", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionHealth.kt", "line": 28, "ref": "bottools-core/com.spartanlabs.bottools.storage/-subscription-health/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 10, "implementers": [], "plugs": [{"member": "Subscription(…)", "system": "storage", "where": "dump"}], "returnedBy": [{"member": "Subscription.getHealth", "system": "storage"}], "hooks": []}, {"name": "SubscriptionKey", "kind": "class", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionKey.kt", "line": 30, "ref": "bottools-core/com.spartanlabs.bottools.storage/-subscription-key/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 8, "implementers": [], "plugs": [{"member": "DuePosition(…)", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.pause", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.read", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.recordFailure", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.recordSuccess", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.resume", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.subscribe", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.subscriptionsOf", "system": "storage", "where": "dump"}, {"member": "InMemoryStorage.unsubscribe", "system": "storage", "where": "dump"}, {"member": "Subscription(…)", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.pause", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.read", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.recordFailure", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.recordSuccess", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.resume", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.subscribe", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.subscriptionsOf", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.unsubscribe", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.DefaultImpls.subscribe", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.DefaultImpls.subscriptionsOf", "system": "storage", "where": "dump"}], "returnedBy": [{"member": "DuePosition.getKey", "system": "storage"}, {"member": "Subscription.getKey", "system": "storage"}], "hooks": []}, {"name": "SubscriptionStore", "kind": "interface", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionStore.kt", "line": 99, "ref": "bottools-core/com.spartanlabs.bottools.storage/-subscription-store/index.html", "tier": "Stable Core (call)", "tierFrom": "sentence", "tierLine": 94, "tierText": "**Stable Core (call), Experimental (implement).** Implementing or delegating to this interface needs `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`; calling it and passing it are Stable Core, and the supplied [InMemoryStorage] needs no opt-in.", "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["DefaultImpls"], "members": 15, "implementers": [{"name": "InMemoryStorage", "nested": false, "system": "storage", "where": "dump"}], "plugs": [{"member": "StorageUnderTest(…)", "system": null, "where": "source"}], "returnedBy": [], "hooks": []}, {"name": "SubscriptionSubject", "kind": "interface", "mods": "sealed", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionSubject.kt", "line": 14, "ref": "bottools-core/com.spartanlabs.bottools.storage/-subscription-subject/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["Nobody", "User"], "members": 9, "implementers": [{"name": "SubscriptionSubject.Nobody", "nested": true, "system": "storage", "where": "dump"}, {"name": "SubscriptionSubject.User", "nested": true, "system": "storage", "where": "dump"}], "plugs": [{"member": "InMemoryStorage.subscribe", "system": "storage", "where": "dump"}, {"member": "Subscription(…)", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.subscribe", "system": "storage", "where": "dump"}, {"member": "SubscriptionStore.DefaultImpls.subscribe", "system": "storage", "where": "dump"}], "returnedBy": [{"member": "Subscription.getSubject", "system": "storage"}], "hooks": []}, {"name": "UserDataEraser", "kind": "interface", "mods": "", "system": "storage", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/UserDataEraser.kt", "line": 43, "ref": "bottools-core/com.spartanlabs.bottools.storage/-user-data-eraser/index.html", "tier": "Stable Core (call)", "tierFrom": "sentence", "tierLine": 38, "tierText": "**Stable Core (call), Experimental (implement).** Implementing or delegating to this interface needs `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`; calling it and passing it are Stable Core, and the supplied [InMemoryStorage] needs no opt-in.", "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [{"name": "InMemoryStorage", "nested": false, "system": "storage", "where": "dump"}], "plugs": [{"member": "StorageUnderTest(…)", "system": null, "where": "source"}], "returnedBy": [], "hooks": []}], "functions": [{"name": "MAX_PAGE_LIMIT", "kind": "val", "system": "storage", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/Paging.kt", "line": 4, "inDump": true}, {"name": "dueSubscriptionPages", "kind": "fun", "system": "storage", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoragePages.kt", "line": 42, "inDump": false}, {"name": "guildSubscriptionPages", "kind": "fun", "system": "storage", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoragePages.kt", "line": 68, "inDump": false}, {"name": "pluginEntryPages", "kind": "fun", "system": "storage", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoragePages.kt", "line": 93, "inDump": false}, {"name": "guildEntryPages", "kind": "fun", "system": "storage", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoragePages.kt", "line": 119, "inDump": false}], "taken": []},
+  "consumers": {"computed": {"sha": "07f6818", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T15:09:39Z", "inside": [{"slug": "settings", "element": "kbt.settings", "status": "planned", "rel": "Typed reads and writes of a guild's settings"}, {"slug": "command-model", "element": "kbt.commandModel", "status": "planned", "rel": "Guild settings and a command's entries"}, {"slug": "bot-runtime", "element": "kbt.runtime", "status": "planned", "rel": "Job states, a plugin's entries and erasure"}, {"slug": "stats-framework", "element": "kbt.stats", "status": "planned", "rel": "Account links and subscriptions"}, {"slug": "command-model", "element": "kbt.commandModel", "status": "planned", "rel": "Reads settings, key-value data and subscriptions"}, {"slug": "bot-runtime", "element": "kbt.runtime", "status": "planned", "rel": "Runs jobs and the erasure fan-out"}, {"slug": "settings", "element": "kbt.settings", "status": "planned", "rel": "Reads and writes a setting's text through GuildSettingStore"}], "artifact": {"module": "bottools-core", "coordinates": null, "version": "1.0.0-SNAPSHOT", "unreleased": true, "visibility": "public"}, "org": [{"repo": "WebTools", "sha": "bf50b40", "found": []}, {"repo": "SpartanGraphics", "sha": "209dc49", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "4236194", "found": []}, {"repo": "OrganizationPage", "sha": "a7b2c6a", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Bot developer", "rel": "Makes one for a bot or a test"}, {"kind": "person", "name": "Bot developer", "rel": "Keeps a plugin's entries"}, {"kind": "person", "name": "Bot developer", "rel": "Reads and sets a guild's settings"}, {"kind": "person", "name": "Bot developer", "rel": "Links accounts and reads them"}, {"kind": "person", "name": "Bot developer", "rel": "Records a job's runs"}, {"kind": "person", "name": "Bot developer", "rel": "Subscribes, polls what is due and records each poll"}, {"kind": "person", "name": "Bot developer", "rel": "Erases a user's or a guild's data"}, {"kind": "person", "name": "Bot developer", "rel": "Collects the pages of a scan"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "figures": {"computed": {"sha": "07f6818", "from": "git"}, "source": {"files": 26, "lines": 2577}, "types": {"public": 22, "internal": 3}, "seams": 7, "dump": {"lines": 614, "classes": 68, "members": 410}, "tests": null},
+  "figureStamps": [{"sha": "b52bade", "date": "2026-12-24T03:00:39Z", "source": {"files": 16, "lines": 1372}, "types": {"public": 14, "internal": 2}, "seams": 5, "dump": {"lines": 499, "classes": 56, "members": 331}, "tests": null}, {"sha": "07f6818", "date": "2026-12-24T14:18:51Z", "source": {"files": 26, "lines": 2577}, "types": {"public": 22, "internal": 3}, "seams": 7, "dump": {"lines": 614, "classes": 68, "members": 410}, "tests": null}]
 }
 </script>
 
@@ -2409,7 +2885,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // storage — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/storage/index.html.
-// As-is at KotlinBottools feat/issue-69-keyed-stores b52bade (2026-12-24), the keyed stores inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): four stores behind an opt-in for their implementers, the failures they return, the names and values they take, the in-memory storage and the unpublished contract suite. The subscriptions, the erasure and the SQLite storage are planned. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-71-subscriptions-and-erasure 07f6818 (2026-12-24), the stores inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): four keyed stores, the subscriptions and the erasure of a user's or a guild's data, each behind an opt-in for its implementers, the failures they return, the names and values they take, the page helpers, the in-memory storage and the unpublished contract suite. The SQLite storage is planned. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -2417,25 +2893,29 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
     model {
         dev = person "Bot developer" "Writes a bot, a plugin or a provider on bottools-core: makes a storage, passes its stores on and calls them, or implements one."
 
-        kbt = softwareSystem "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA; the keyed stores are part of its artifact bottools-core." {
-            storage = container "Storage" "Four keyed stores whose operations suspend and return a Result, the six kinds of failure they return, and InMemoryStorage, which implements the four." "bottools-core · com.spartanlabs.bottools.storage" {
+        kbt = softwareSystem "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA; the stores are part of its artifact bottools-core." {
+            storage = container "Storage" "Four keyed stores, the subscriptions and the erasure of a user's or a guild's data, whose operations suspend and return a Result; the six kinds of failure they return; and InMemoryStorage, which implements them all." "bottools-core · com.spartanlabs.bottools.storage" {
                 // ---- public surface ----
                 links         = component "AccountLinkStore" "The game accounts users linked, at most one for each user and game." "interface · Stable Core to call, Experimental to implement" "Public"
                 guildSettings = component "GuildSettingStore" "The settings of guilds, one text for each guild and setting key." "interface · Stable Core to call, Experimental to implement" "Public"
                 jobStates     = component "JobStateStore" "Where each background job stands: its due time, last start, last success, failures in a row and cursor." "interface · Stable Core to call, Experimental to implement" "Public"
                 pluginKv      = component "PluginKvStore" "The entries of plugins: read, put, remove, an update in one step and two paged scans." "interface · Stable Core to call, Experimental to implement" "Public"
-                memory        = component "InMemoryStorage" "Implements the four stores over sorted maps and one lock. It never suspends, and nothing outlives the process." "final class" "Public"
+                subscriptions = component "SubscriptionStore" "What the channels of guilds follow, one subscription for each guild, channel, kind and target, with its cursor and its health, read when due." "interface · Stable Core to call, Experimental to implement" "Public"
+                eraser        = component "UserDataEraser" "Erases what every store holds of a user or of a guild in one step, and reports the count of each set of data." "interface · Stable Core to call, Experimental to implement" "Public"
+                memory        = component "InMemoryStorage" "Implements the five stores and the eraser over sorted maps and one lock. It never suspends, and nothing outlives the process." "final class" "Public"
+                pageHelpers   = component "Page helpers" "Four extension functions, one for each paged read of the stores, that give its pages as a cold Flow." "extension functions · Experimental" "Public"
                 failures      = component "StorageException" "The base of every failure a store returns, with six open kinds: NotFound, Conflict, Busy, SchemaTooNew, Corrupt and Unexpected." "abstract class, internal constructor" "Public"
                 dataSet       = component "DataSetName" "The logical name of a set of stored data, in the names' grammar at 67 characters at most." "value class" "Public"
                 values        = component "Keys and values" "AccountLink, GuildSetting, JobState with RecordedTime, and KvKey with KvOwner and KvEntry; their printed forms leave out every stored text." "final classes and two sealed interfaces" "Public"
+                subValues     = component "Subscription values" "SubscriptionKey, SubscriptionSubject, Subscription with its SubscriptionHealth, and DuePosition; their printed forms leave out the target, the cursor and the error." "final classes and a sealed interface" "Public"
+                report        = component "ErasureReport" "How much an erasure removed, by the name of the set of data; two reports add up." "final class" "Public"
                 paging        = component "MAX_PAGE_LIMIT" "The most entries one page may ask for, 1000; its check is internal." "constant" "Public"
                 // ---- internals ----
-                textRule      = component "StoredText" "Refuses a text a store could not return as it was given: U+0000 or an unpaired surrogate, and a key or an account outside 1 to 256 characters." "internal object" "Internal"
+                textRule      = component "StoredText" "Refuses a text a store could not return as it was given: U+0000 or an unpaired surrogate, a key or an account outside 1 to 256 characters, and a target outside 1 to 2048. It holds the order of texts too, by their UTF-8 bytes." "internal object" "Internal"
+                rowIndex      = component "SubscriptionRows" "The subscriptions in memory: all of them by guild, and the unpaused ones by kind in due order." "internal class" "Internal"
                 // ---- unpublished: the test fixtures ----
-                contract      = component "The contract suite" "One abstract test class for each store, 65 cases in all, run over any implementation a subclass supplies. No publication carries it." "test fixtures · unpublished" "Standalone"
+                contract      = component "The contract suite" "One abstract test class for each store and one for the eraser, 113 cases in all, run over any implementation a subclass supplies. No publication carries it." "test fixtures · unpublished" "Standalone"
                 // ---- planned, not built ----
-                subscriptions = component "SubscriptionStore" "Which guild channel follows which source, with its cursor and its health." "planned · interface" "Public,Planned"
-                eraser        = component "UserDataEraser" "Erases what every store holds of a user or of a guild, in one atomic operation." "planned · interface" "Public,Planned"
                 sqlite        = component "SqliteStorage" "The durable implementation over SQLite, with migrations and backups." "planned · bottools-data-sqlite" "Public,Planned"
             }
             ids      = container "Ids and names" "GuildId, UserId, ChannelId, RoleId and MessageId over a snowflake; the six stored names SubscriptionKind, GameId, AccountKind, PluginId, JobId and SettingKey under one grammar." "bottools-core · com.spartanlabs.bottools.id" "Public"
@@ -2452,26 +2932,40 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         dev -> kbt.storage.guildSettings "Reads and sets a guild's settings"
         dev -> kbt.storage.links "Links accounts and reads them"
         dev -> kbt.storage.jobStates "Records a job's runs"
+        dev -> kbt.storage.subscriptions "Subscribes, polls what is due and records each poll"
+        dev -> kbt.storage.eraser "Erases a user's or a guild's data"
+        dev -> kbt.storage.pageHelpers "Collects the pages of a scan"
         kbt.storage.memory -> kbt.storage.links "Implements"
         kbt.storage.memory -> kbt.storage.guildSettings "Implements"
         kbt.storage.memory -> kbt.storage.jobStates "Implements"
         kbt.storage.memory -> kbt.storage.pluginKv "Implements"
+        kbt.storage.memory -> kbt.storage.subscriptions "Implements"
+        kbt.storage.memory -> kbt.storage.eraser "Implements"
+        kbt.storage.memory -> kbt.storage.rowIndex "Keeps the subscriptions in it"
         kbt.storage.memory -> kbt.storage.failures "Returns NotFound"
         kbt.storage.memory -> kbt.storage.paging "Checks a page's limit"
         kbt.storage.links -> kbt.storage.values "Takes and returns an AccountLink"
         kbt.storage.guildSettings -> kbt.storage.values "Lists GuildSettings"
         kbt.storage.jobStates -> kbt.storage.values "Returns a JobState"
         kbt.storage.pluginKv -> kbt.storage.values "Keyed by KvKey, pages of KvEntry"
+        kbt.storage.subscriptions -> kbt.storage.subValues "Takes and returns subscriptions and their positions"
+        kbt.storage.eraser -> kbt.storage.report "Returns what was removed"
+        kbt.storage.report -> kbt.storage.dataSet "Counts by the name of the set"
+        kbt.storage.pageHelpers -> kbt.storage.subscriptions "Reads its two scans page by page"
+        kbt.storage.pageHelpers -> kbt.storage.pluginKv "Reads its two scans page by page"
+        kbt.storage.pageHelpers -> kbt.storage.paging "Checks the page size"
         kbt.storage.failures -> kbt.storage.dataSet "NotFound and Conflict name one"
         kbt.storage.values -> kbt.storage.textRule "Check every stored text as they are built"
+        kbt.storage.subValues -> kbt.storage.textRule "Check every stored text as they are built"
+        kbt.storage.subValues -> kbt.storage.values "Keep a poll's times as RecordedTime"
+        kbt.storage.rowIndex -> kbt.storage.textRule "Orders targets by its order of texts"
         kbt.storage.contract -> kbt.storage.memory "Runs its cases over it"
         kbt.storage.values -> kbt.ids "Hold ids and names"
+        kbt.storage.subValues -> kbt.ids "Hold ids and a kind"
         kbt.storage.dataSet -> kbt.ids "Uses the names' grammar"
         kbt.storage.failures -> kbt.failure "Extends BotToolsException"
         // ---- planned: every relationship below has a planned end ----
-        kbt.storage.memory -> kbt.storage.subscriptions "Will implement"
-        kbt.storage.memory -> kbt.storage.eraser "Will implement"
-        kbt.storage.sqlite -> kbt.storage.links "Will implement, with the other stores"
+        kbt.storage.sqlite -> kbt.storage.links "Will implement, with the other stores and the eraser"
         kbt.storage.contract -> kbt.storage.sqlite "Will run its cases over it"
         kbt.settings -> kbt.storage.guildSettings "Typed reads and writes of a guild's settings"
         kbt.commandModel -> kbt.storage "Guild settings and a command's entries"
@@ -2488,7 +2982,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        component kbt.storage "Components" "The keyed stores as built at b52bade; the planned stores, the SQLite storage and the systems that will use them are drawn dashed." {
+        component kbt.storage "Components" "The stores, the eraser and the in-memory storage as built at 07f6818; the SQLite storage and the systems that will use them are drawn dashed." {
             include *
             autoLayout tb
         }
@@ -3560,15 +4054,15 @@ const kdOf=r=>kindText(r.t)+(r.gated?" · gated":"")+(r.taken?" · of "+sysLabel
 /* ---------- the counts, each a filter ---------- */
 function countsHtml(M){
   const T=M.rows.filter(r=>!r.fn), F=M.rows.filter(r=>r.fn), n=k=>M.rows.filter(FILTERS[k]).length, typed=M.rows.filter(r=>!r.listed);
-  const chip=(k,c,label)=>`<button type="button" class="filter-chip" data-filter="${k}" aria-pressed="${FILTER===k}"><b>${num(c)}</b> ${E(label)}</button>`;
+  const count=(k,c,label)=>`<button type="button" class="filter-togglebutton" data-filter="${k}" aria-pressed="${FILTER===k}"><b>${num(c)}</b> ${E(label)}</button>`;
   const fact=(h,gap)=>`<span class="fact-label${gap?" gap-label":""}">${h}</span>`;
-  let h=chip("all",M.rows.length,M.rows.length===1?"public declaration":"public declarations")+fact(`${plural(T.length,"type")} · ${plural(F.length,"top-level function or property","top-level functions and properties")}`);
-  h+=chip("seams",n("seams"),n("seams")===1?"seam":"seams");
-  if(n("gated")) h+=chip("gated",n("gated"),"gated by an opt-in to extend");
-  if(n("sealed")) h+=chip("sealed",n("sealed"),"sealed");
-  if(n("dump")) h+=chip("dump",n("dump"),"in the ABI dump");
-  if(n("source")) h+=chip("source",n("source"),"source only, not in the dump");
-  if(n("unmarked")) h+=chip("unmarked",n("unmarked"),"tier not marked or not stated");
+  let h=count("all",M.rows.length,M.rows.length===1?"public declaration":"public declarations")+fact(`${plural(T.length,"type")} · ${plural(F.length,"top-level function or property","top-level functions and properties")}`);
+  h+=count("seams",n("seams"),n("seams")===1?"seam":"seams");
+  if(n("gated")) h+=count("gated",n("gated"),"gated by an opt-in to extend");
+  if(n("sealed")) h+=count("sealed",n("sealed"),"sealed");
+  if(n("dump")) h+=count("dump",n("dump"),"in the ABI dump");
+  if(n("source")) h+=count("source",n("source"),"source only, not in the dump");
+  if(n("unmarked")) h+=count("unmarked",n("unmarked"),"tier not marked or not stated");
   h+=fact(`a tier sentence on <b>${num(typed.filter(r=>fromOf(r.t)==="sentence").length)}</b> of ${num(typed.length)}`);
   const marked=typed.filter(r=>str(r.t.tier)&&fromOf(r.t)!=="sentence").length; if(marked) h+=fact(`a tier read from a marker on <b>${num(marked)}</b>`);
   if(M.taken.length) h+=fact(`takes ${plural(M.taken.length,"seam")} of other systems`);
@@ -3653,7 +4147,7 @@ function legendHtml(M,bands,taken){
   if(M.rows.some(r=>NM.test(r.call||"")||NM.test(r.ext||""))) l.push(`<span><span class="tier-badge nm">? not marked</span> no tier stated in the code: never Stable Core by default; "? not stated": its sentence speaks of extending only</span>`);
   if(M.rows.some(r=>r.gaps.length)) l.push(`<span><i class="gapk">gap</i>italic, muted: what the build does not check</span>`);
   if(M.rows.some(r=>str(r.t.tier)&&fromOf(r.t)!=="sentence")) l.push(`<span><span class="tier-text">Experimental<sup>*</sup></span> a tier read from a marker the code carries, not a KDoc sentence (the inspector names it)</span>`);
-  l.push(`<span><span class="filter-chip" aria-hidden="true"><b>n</b></span> a count is a filter: pressed, only its Rows show and the other seams fade</span>`,`<span>✓ in the dump · source only: not in the dump · not checked: no ABI dump</span>`);
+  l.push(`<span><span class="filter-togglebutton" aria-hidden="true"><b>n</b></span> a count is a filter: pressed, only its Rows show and the other seams fade</span>`,`<span>✓ in the dump · source only: not in the dump · not checked: no ABI dump</span>`);
   if(M.rows.some(r=>str(r.t.ref))) l.push(`<span>reference: the page in the generated reference, relative to its root${referenceSite()?" (the link on the counts line)":", which no registry entry records"}; not linked one by one</span>`);
   return `<div class="legend">${l.join("")}</div>`; }
 
@@ -3706,7 +4200,7 @@ const LEDE=KIND==="supersystem"?"One Row per seam across its parts: what impleme
 /* a surface the stamp could not read: one line with its reason, the Tab shown */
 const errorHtml=M=>`<p class="surface-error">not recorded at ${E(M.sha||"?")}: ${E(M.error)}</p><div class="legend"><span><i class="gapk">not recorded</i>italic, muted: the public surface could not be read at the stamp, so nothing else is drawn</span></div>`;
 function draw(el){ const M=model(); if(!M){ el.innerHTML=""; return; } wire(el); watchPanel(el); if(M.error){ el.innerHTML=errorHtml(M); return; } const bands=bandsOf(M), taken=takenBands(M);
-  el.innerHTML=`<p class="lede">${E(LEDE)}</p><div class="filter-chips" role="group" aria-label="The counts, each a filter of the Rows">${countsHtml(M)}</div><h3 class="surface-sub">Seams <small>what implements each, and the members it is passed to</small></h3><div class="seam-map">${mapSvg(M,bands,taken)}<div class="seam-stack">${stackHtml(M,bands,taken)}</div></div><h3 class="surface-sub">Public declarations <small>one Row each, grouped</small></h3><div class="surface-scroll">${tableHtml(M)}</div>${legendHtml(M,bands,taken)}`; }
+  el.innerHTML=`<p class="lede">${E(LEDE)}</p><div class="surface-filters" role="group" aria-label="The counts, each a filter of the Rows">${countsHtml(M)}</div><h3 class="surface-sub">Seams <small>what implements each, and the members it is passed to</small></h3><div class="seam-map">${mapSvg(M,bands,taken)}<div class="seam-stack">${stackHtml(M,bands,taken)}</div></div><h3 class="surface-sub">Public declarations <small>one Row each, grouped</small></h3><div class="surface-scroll">${tableHtml(M)}</div>${legendHtml(M,bands,taken)}`; }
 /* the component map's entry (hook structure-inspector): the public types the chosen component holds, each opening its entry on this Tab */
 const TAB="t-t6";
 function holds(n,t){ if(KIND==="supersystem") return !!n.sys&&t.system===n.sys; return nodeOf(t)===n||(!!t.file&&arr(n.d&&n.d.files).some(f=>endsAt(str(t.file),str(f)))); }

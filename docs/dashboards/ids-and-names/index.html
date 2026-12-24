@@ -502,15 +502,15 @@ footer code{color:var(--ink-2)}
 span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 /* the slots' CSS (verify/slots.json), each owned by one job */
 /* slot s51 begin */
-/* The public surface's Tab (its script's slot): the counts as filter Chips; the seams, one Row each (its supplied implementations, its Card with
+/* The public surface's Tab (its script's slot): the counts as filter ToggleButtons; the seams, one Row each (its supplied implementations, its Card with
    two neutral tier Badges, the members it is passed to), drawn in SVG and stacked as Cards under 760 px; every public declaration, one Row
    each, a Card per Row under 760 px. Tiers are never coloured; a Row's colour (--sc) is its component's side or its part's colour. */
-#slot-s55 .filter-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
-#slot-s55 .filter-chip{appearance:none;font:12px/1.2 var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
-#slot-s55 .filter-chip b{color:var(--ink);font-weight:700}
-#slot-s55 .filter-chip:hover{border-color:var(--ink-2)}
-#slot-s55 .filter-chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#slot-s55 .filter-chip[aria-pressed="true"] b{color:var(--bg)}
+#slot-s55 .surface-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+#slot-s55 .filter-togglebutton{appearance:none;font:12px/1.2 var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
+#slot-s55 .filter-togglebutton b{color:var(--ink);font-weight:700}
+#slot-s55 .filter-togglebutton:hover{border-color:var(--ink-2)}
+#slot-s55 .filter-togglebutton[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#slot-s55 .filter-togglebutton[aria-pressed="true"] b{color:var(--bg)}
 #slot-s55 .fact-label{font:12px/1.2 var(--mono);padding:6px 4px;color:var(--ink-2);overflow-wrap:anywhere}
 #slot-s55 .fact-label b{color:var(--ink)}
 #slot-s55 .fact-label.gap-label{font-style:italic;color:var(--muted)}
@@ -594,7 +594,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 #slot-s55 .legend i.seam-swatch{border-color:var(--ink-2);background:var(--surface-2);border-width:2px}
 #slot-s55 .legend i.fold-swatch{background:var(--surface-2)}
 #slot-s55 .legend svg.sample-arrow{flex:none}
-#slot-s55 .legend .filter-chip{cursor:default;padding:2px 6px}
+#slot-s55 .legend .filter-togglebutton{cursor:default;padding:2px 6px}
 #slot-s55 .legend .tier-text{font:11px var(--mono);color:var(--ink-2)}
 .inspector .tier-quote{margin:4px 0;padding:6px 8px;border-left:3px solid var(--line);background:var(--surface-2);font-size:12.5px;color:var(--ink);border-radius:3px}
 .inspector .surface-list{margin:2px 0;padding-left:16px}
@@ -1866,7 +1866,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-23",
+      "sub": "2 items · 2026-12-24",
       "body": [
         {
           "id": "roadmap",
@@ -1878,7 +1878,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "[Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration](board:4) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 5,
+                "landed": 6,
                 "total": 9,
                 "units": [
                   {"name": "failure-foundations", "state": "done"},
@@ -1886,9 +1886,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "ids-and-names", "state": "done"},
                   {"name": "text-codecs", "state": "done"},
                   {"name": "logging-events", "state": "done"},
-                  {"name": "storage-keyed-stores", "state": "current"},
+                  {"name": "storage-keyed-stores", "state": "done"},
                   {"name": "typed-settings", "state": "todo"},
-                  {"name": "storage-subscriptions-and-erasure", "state": "todo"},
+                  {"name": "storage-subscriptions-and-erasure", "state": "current"},
                   {"name": "configuration", "state": "todo"}
                 ]
               },
@@ -1931,7 +1931,16 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
                       "board": true,
-                      "note": "its branch is what this board shows",
+                      "note": "landed",
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "kotlinbottools-71",
+                      "issue": 71,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
+                      "board": true,
+                      "note": "keys its rows by the ids and a kind",
                       "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
@@ -1939,7 +1948,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                 {
                   "id": "67-built-codecs-that-read",
                   "kind": "text",
-                  "text": "[#67](issue:67) built the codecs that read an id from text and print it, [#68](issue:68) the logging events, whose names and field keys follow the names' grammar and whose fields record the ids, and [#69](issue:69) builds the keyed stores, whose rows are keyed by the ids and names and whose dataset names follow the grammar at a bound of their own; none changes the code of the ids and names. The five other units touch other systems, and three of them build on the ids and names: the typed settings ([#70](issue:70)), the subscriptions and erasure ([#71](issue:71)) and the configuration ([#72](issue:72)).",
+                  "text": "[#67](issue:67) built the codecs that read an id from text and print it, [#68](issue:68) the logging events, whose names and field keys follow the names' grammar and whose fields record the ids, [#69](issue:69) the keyed stores, whose rows are keyed by the ids and names and whose dataset names follow the grammar at a bound of their own, and [#71](issue:71) builds the subscriptions, keyed by a guild, a channel and a `SubscriptionKind`, and the erasure, by a user or a guild; none changes the code of the ids and names. The four other units touch other systems, and two of them build on the ids and names: the typed settings ([#70](issue:70)) and the configuration ([#72](issue:72)).",
                   "role": "more"
                 }
               ]
@@ -2005,7 +2014,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-23",
+      "sub": "1 open · 2026-12-24",
       "body": [
         {
           "id": "issues",
@@ -2042,7 +2051,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
             {
               "id": "issue-board-that-shaped-system",
-              "text": "Issue board that shaped the system: [#66](issue:66) · the systems that use it have boards of their own, [text-codecs](at:docs/dashboards/text-codecs) ([#67](issue:67)), [logging-events](at:docs/dashboards/logging-events) ([#68](issue:68)) and [storage](at:docs/dashboards/storage) ([#69](issue:69))"
+              "text": "Issue board that shaped the system: [#66](issue:66) · the systems that use it have boards of their own, [text-codecs](at:docs/dashboards/text-codecs) ([#67](issue:67)), [logging-events](at:docs/dashboards/logging-events) ([#68](issue:68)) and [storage](at:docs/dashboards/storage) ([#69](issue:69), [#71](issue:71))"
             },
             {
               "id": "repository-work-board-every-planning",
@@ -2064,7 +2073,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "66": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names",
       "67": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs",
       "68": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events",
-      "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores"
+      "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores",
+      "71": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure"
     }
   },
   "record": ["divergences from the template: none"]
@@ -2077,13 +2087,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "ids-and-names",
   "version": "1.0.0-SNAPSHOT",
-  "asIs": {"ref": "feat/issue-69-keyed-stores", "sha": "b52bade", "date": "2026-12-24T03:00:39Z"},
-  "lastAmended": {"issue": 69, "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite", "sha": "b52bade"},
-  "written": {"sha": "b52bade"},
-  "surface": {"computed": {"sha": "b52bade", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/KotlinBottools/api/", "modules": [{"module": "bottools-core", "explicitApi": true, "version": null, "dump": {"path": "bottools-core/api/bottools-core.api", "lines": 499, "classes": 56, "members": 331}}], "types": [{"name": "AccountKind", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/AccountKind.kt", "line": 29, "ref": "bottools-core/com.spartanlabs.bottools.id/-account-kind/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 16, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "ChannelId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/ChannelId.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.id/-channel-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 11, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "GameId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/GameId.kt", "line": 29, "ref": "bottools-core/com.spartanlabs.bottools.id/-game-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 16, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "GuildId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/GuildId.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.id/-guild-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 11, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "JobId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/JobId.kt", "line": 30, "ref": "bottools-core/com.spartanlabs.bottools.id/-job-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 16, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "MessageId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/MessageId.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.id/-message-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 11, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "PluginId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/PluginId.kt", "line": 29, "ref": "bottools-core/com.spartanlabs.bottools.id/-plugin-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 16, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "RoleId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/RoleId.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.id/-role-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 11, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SettingKey", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/SettingKey.kt", "line": 29, "ref": "bottools-core/com.spartanlabs.bottools.id/-setting-key/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 16, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SubscriptionKind", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/SubscriptionKind.kt", "line": 29, "ref": "bottools-core/com.spartanlabs.bottools.id/-subscription-kind/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 16, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "UserId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/UserId.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.id/-user-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 11, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}], "functions": [], "taken": []},
-  "consumers": {"computed": {"sha": "b52bade", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T03:55:26Z", "inside": [{"slug": "text-codecs", "element": "kbt.text", "status": "built", "rel": "Builds and prints the ids in their stored form"}, {"slug": "logging-events", "element": "kbt.loggingEvents", "status": "built", "rel": "Checks event names and field keys with the names' grammar"}, {"slug": "logging-events", "element": "kbt.loggingEvents", "status": "built", "rel": "Records ids in an event's fields"}, {"slug": "storage", "element": "kbt.storage", "status": "built", "rel": "Keys every stored row by ids and validated names"}, {"slug": "storage", "element": "kbt.storage", "status": "built", "rel": "Checks a dataset name with the names' grammar"}, {"slug": "logging-events", "element": "kbt.loggingEvents.eventName", "status": "built", "rel": "Checks event names with the names' grammar"}, {"slug": "logging-events", "element": "kbt.loggingEvents.fields", "status": "built", "rel": "Checks field keys with the names' grammar, and records ids"}], "artifact": {"module": "bottools-core", "coordinates": null, "version": "1.0.0-SNAPSHOT", "unreleased": true, "visibility": "public"}, "org": [{"repo": "WebTools", "sha": "7760d4e", "found": []}, {"repo": "SpartanGraphics", "sha": "2573266", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "095ffaa", "found": []}, {"repo": "OrganizationPage", "sha": "412c53f", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "15b85c3", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Bot developer", "rel": "Wraps JDA's getIdLong() and reads value"}, {"kind": "person", "name": "Bot developer", "rel": "Builds a name from a literal"}, {"kind": "person", "name": "Bot developer", "rel": "Reads a name from text; defines constants"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
-  "figures": {"computed": {"sha": "b52bade", "from": "git"}, "source": {"files": 12, "lines": 780}, "types": {"public": 11, "internal": 1}, "seams": 0, "dump": {"lines": 499, "classes": 56, "members": 331}, "tests": null},
-  "figureStamps": [{"sha": "ef7c76d", "date": "2026-12-22T17:03:14Z", "source": {"files": 12, "lines": 664}, "types": {"public": 11, "internal": 1}, "seams": 0, "dump": {"lines": 227, "classes": 23, "members": 158}, "tests": null}, {"sha": "1299c1c", "date": "2026-12-22T20:46:43Z", "source": {"files": 12, "lines": 780}, "types": {"public": 11, "internal": 1}, "seams": 0, "dump": {"lines": 261, "classes": 27, "members": 180}, "tests": null}, {"sha": "3236932", "date": "2026-12-23T19:55:29Z", "source": {"files": 12, "lines": 780}, "types": {"public": 11, "internal": 1}, "seams": 0, "dump": {"lines": 261, "classes": 27, "members": 180}, "tests": null}, {"sha": "b52bade", "date": "2026-12-24T03:00:39Z", "source": {"files": 12, "lines": 780}, "types": {"public": 11, "internal": 1}, "seams": 0, "dump": {"lines": 499, "classes": 56, "members": 331}, "tests": null}]
+  "asIs": {"ref": "feat/issue-71-subscriptions-and-erasure", "sha": "07f6818", "date": "2026-12-24T14:18:51Z"},
+  "lastAmended": {"issue": 71, "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite", "sha": "07f6818"},
+  "written": {"sha": "07f6818"},
+  "surface": {"computed": {"sha": "07f6818", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/KotlinBottools/api/", "modules": [{"module": "bottools-core", "explicitApi": true, "version": null, "dump": {"path": "bottools-core/api/bottools-core.api", "lines": 614, "classes": 68, "members": 410}}], "types": [{"name": "AccountKind", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/AccountKind.kt", "line": 29, "ref": "bottools-core/com.spartanlabs.bottools.id/-account-kind/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 16, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "ChannelId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/ChannelId.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.id/-channel-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 11, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "GameId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/GameId.kt", "line": 29, "ref": "bottools-core/com.spartanlabs.bottools.id/-game-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 16, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "GuildId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/GuildId.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.id/-guild-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 11, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "JobId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/JobId.kt", "line": 30, "ref": "bottools-core/com.spartanlabs.bottools.id/-job-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 16, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "MessageId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/MessageId.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.id/-message-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 11, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "PluginId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/PluginId.kt", "line": 29, "ref": "bottools-core/com.spartanlabs.bottools.id/-plugin-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 16, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "RoleId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/RoleId.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.id/-role-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 11, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SettingKey", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/SettingKey.kt", "line": 29, "ref": "bottools-core/com.spartanlabs.bottools.id/-setting-key/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 16, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "SubscriptionKind", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/SubscriptionKind.kt", "line": 29, "ref": "bottools-core/com.spartanlabs.bottools.id/-subscription-kind/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Comparable"], "inDump": true, "nested": ["Companion"], "members": 16, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "UserId", "kind": "class", "mods": "value", "system": "ids-and-names", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/UserId.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.id/-user-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 11, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}], "functions": [], "taken": []},
+  "consumers": {"computed": {"sha": "07f6818", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T15:09:56Z", "inside": [{"slug": "text-codecs", "element": "kbt.text", "status": "built", "rel": "Builds and prints the ids in their stored form"}, {"slug": "logging-events", "element": "kbt.loggingEvents", "status": "built", "rel": "Checks event names and field keys with the names' grammar"}, {"slug": "logging-events", "element": "kbt.loggingEvents", "status": "built", "rel": "Records ids in an event's fields"}, {"slug": "storage", "element": "kbt.storage", "status": "built", "rel": "Keys every stored row by ids and validated names"}, {"slug": "storage", "element": "kbt.storage", "status": "built", "rel": "Checks a dataset name with the names' grammar"}, {"slug": "logging-events", "element": "kbt.loggingEvents.eventName", "status": "built", "rel": "Checks event names with the names' grammar"}, {"slug": "logging-events", "element": "kbt.loggingEvents.fields", "status": "built", "rel": "Checks field keys with the names' grammar, and records ids"}], "artifact": {"module": "bottools-core", "coordinates": null, "version": "1.0.0-SNAPSHOT", "unreleased": true, "visibility": "public"}, "org": [{"repo": "WebTools", "sha": "bf50b40", "found": []}, {"repo": "SpartanGraphics", "sha": "209dc49", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "4236194", "found": []}, {"repo": "OrganizationPage", "sha": "a7b2c6a", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Bot developer", "rel": "Wraps JDA's getIdLong() and reads value"}, {"kind": "person", "name": "Bot developer", "rel": "Builds a name from a literal"}, {"kind": "person", "name": "Bot developer", "rel": "Reads a name from text; defines constants"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "figures": {"computed": {"sha": "07f6818", "from": "git"}, "source": {"files": 12, "lines": 780}, "types": {"public": 11, "internal": 1}, "seams": 0, "dump": {"lines": 614, "classes": 68, "members": 410}, "tests": null},
+  "figureStamps": [{"sha": "ef7c76d", "date": "2026-12-22T17:03:14Z", "source": {"files": 12, "lines": 664}, "types": {"public": 11, "internal": 1}, "seams": 0, "dump": {"lines": 227, "classes": 23, "members": 158}, "tests": null}, {"sha": "1299c1c", "date": "2026-12-22T20:46:43Z", "source": {"files": 12, "lines": 780}, "types": {"public": 11, "internal": 1}, "seams": 0, "dump": {"lines": 261, "classes": 27, "members": 180}, "tests": null}, {"sha": "3236932", "date": "2026-12-23T19:55:29Z", "source": {"files": 12, "lines": 780}, "types": {"public": 11, "internal": 1}, "seams": 0, "dump": {"lines": 261, "classes": 27, "members": 180}, "tests": null}, {"sha": "b52bade", "date": "2026-12-24T03:00:39Z", "source": {"files": 12, "lines": 780}, "types": {"public": 11, "internal": 1}, "seams": 0, "dump": {"lines": 499, "classes": 56, "members": 331}, "tests": null}, {"sha": "07f6818", "date": "2026-12-24T14:18:51Z", "source": {"files": 12, "lines": 780}, "types": {"public": 11, "internal": 1}, "seams": 0, "dump": {"lines": 614, "classes": 68, "members": 410}, "tests": null}]
 }
 </script>
 
@@ -2091,7 +2101,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // ids-and-names — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/ids-and-names/index.html.
-// As-is at KotlinBottools feat/issue-69-keyed-stores b52bade (2026-12-24), the ids and names inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): five ids over a Discord snowflake, six stored names under one grammar, and the internal validator that holds the grammar. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-71-subscriptions-and-erasure 07f6818 (2026-12-24), the ids and names inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): five ids over a Discord snowflake, six stored names under one grammar, and the internal validator that holds the grammar. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -2111,7 +2121,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             failure       = container "Failure model and Result helpers" "BotToolsException, the stackless base of every expected failure, and ValueFormatException; foldFailure, flatMap, recoverFailure and suspendCatching." "bottools-core · com.spartanlabs.bottools.failure, .result" "Public"
             text          = container "Text parsing and codecs" "TextParser and TextCodec, the vocabulary that turns text into typed values and typed values into stored text, and the codecs TextCodecs supplies." "bottools-core · com.spartanlabs.bottools.text" "Public"
             loggingEvents = container "Logging events" "EventName, the catalogue a module lists its event names in, and the emitter EventLog with typed EventFields, hiding the logging library. All of it is Experimental." "bottools-core · com.spartanlabs.bottools.logging" "Public"
-            storage       = container "Storage" "Four keyed stores whose operations suspend and return a Result, the six kinds of failure they return, and InMemoryStorage, which implements the four. The subscriptions, the erasure and the SQLite storage are planned." "bottools-core · com.spartanlabs.bottools.storage" "Public"
+            storage       = container "Storage" "Four keyed stores, the subscriptions and the erasure of a user's or a guild's data, whose operations suspend and return a Result; the six kinds of failure they return; and InMemoryStorage, which implements them all. The SQLite storage is planned." "bottools-core · com.spartanlabs.bottools.storage" "Public"
         }
 
         dev -> kbt.ids.snowflakes "Wraps JDA's getIdLong() and reads value"
@@ -2139,7 +2149,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        component kbt.ids "Components" "The ids and names as built at b52bade, and the systems that use them." {
+        component kbt.ids "Components" "The ids and names as built at 07f6818, and the systems that use them." {
             include *
             autoLayout tb
         }
@@ -3212,15 +3222,15 @@ const kdOf=r=>kindText(r.t)+(r.gated?" · gated":"")+(r.taken?" · of "+sysLabel
 /* ---------- the counts, each a filter ---------- */
 function countsHtml(M){
   const T=M.rows.filter(r=>!r.fn), F=M.rows.filter(r=>r.fn), n=k=>M.rows.filter(FILTERS[k]).length, typed=M.rows.filter(r=>!r.listed);
-  const chip=(k,c,label)=>`<button type="button" class="filter-chip" data-filter="${k}" aria-pressed="${FILTER===k}"><b>${num(c)}</b> ${E(label)}</button>`;
+  const count=(k,c,label)=>`<button type="button" class="filter-togglebutton" data-filter="${k}" aria-pressed="${FILTER===k}"><b>${num(c)}</b> ${E(label)}</button>`;
   const fact=(h,gap)=>`<span class="fact-label${gap?" gap-label":""}">${h}</span>`;
-  let h=chip("all",M.rows.length,M.rows.length===1?"public declaration":"public declarations")+fact(`${plural(T.length,"type")} · ${plural(F.length,"top-level function or property","top-level functions and properties")}`);
-  h+=chip("seams",n("seams"),n("seams")===1?"seam":"seams");
-  if(n("gated")) h+=chip("gated",n("gated"),"gated by an opt-in to extend");
-  if(n("sealed")) h+=chip("sealed",n("sealed"),"sealed");
-  if(n("dump")) h+=chip("dump",n("dump"),"in the ABI dump");
-  if(n("source")) h+=chip("source",n("source"),"source only, not in the dump");
-  if(n("unmarked")) h+=chip("unmarked",n("unmarked"),"tier not marked or not stated");
+  let h=count("all",M.rows.length,M.rows.length===1?"public declaration":"public declarations")+fact(`${plural(T.length,"type")} · ${plural(F.length,"top-level function or property","top-level functions and properties")}`);
+  h+=count("seams",n("seams"),n("seams")===1?"seam":"seams");
+  if(n("gated")) h+=count("gated",n("gated"),"gated by an opt-in to extend");
+  if(n("sealed")) h+=count("sealed",n("sealed"),"sealed");
+  if(n("dump")) h+=count("dump",n("dump"),"in the ABI dump");
+  if(n("source")) h+=count("source",n("source"),"source only, not in the dump");
+  if(n("unmarked")) h+=count("unmarked",n("unmarked"),"tier not marked or not stated");
   h+=fact(`a tier sentence on <b>${num(typed.filter(r=>fromOf(r.t)==="sentence").length)}</b> of ${num(typed.length)}`);
   const marked=typed.filter(r=>str(r.t.tier)&&fromOf(r.t)!=="sentence").length; if(marked) h+=fact(`a tier read from a marker on <b>${num(marked)}</b>`);
   if(M.taken.length) h+=fact(`takes ${plural(M.taken.length,"seam")} of other systems`);
@@ -3305,7 +3315,7 @@ function legendHtml(M,bands,taken){
   if(M.rows.some(r=>NM.test(r.call||"")||NM.test(r.ext||""))) l.push(`<span><span class="tier-badge nm">? not marked</span> no tier stated in the code: never Stable Core by default; "? not stated": its sentence speaks of extending only</span>`);
   if(M.rows.some(r=>r.gaps.length)) l.push(`<span><i class="gapk">gap</i>italic, muted: what the build does not check</span>`);
   if(M.rows.some(r=>str(r.t.tier)&&fromOf(r.t)!=="sentence")) l.push(`<span><span class="tier-text">Experimental<sup>*</sup></span> a tier read from a marker the code carries, not a KDoc sentence (the inspector names it)</span>`);
-  l.push(`<span><span class="filter-chip" aria-hidden="true"><b>n</b></span> a count is a filter: pressed, only its Rows show and the other seams fade</span>`,`<span>✓ in the dump · source only: not in the dump · not checked: no ABI dump</span>`);
+  l.push(`<span><span class="filter-togglebutton" aria-hidden="true"><b>n</b></span> a count is a filter: pressed, only its Rows show and the other seams fade</span>`,`<span>✓ in the dump · source only: not in the dump · not checked: no ABI dump</span>`);
   if(M.rows.some(r=>str(r.t.ref))) l.push(`<span>reference: the page in the generated reference, relative to its root${referenceSite()?" (the link on the counts line)":", which no registry entry records"}; not linked one by one</span>`);
   return `<div class="legend">${l.join("")}</div>`; }
 
@@ -3358,7 +3368,7 @@ const LEDE=KIND==="supersystem"?"One Row per seam across its parts: what impleme
 /* a surface the stamp could not read: one line with its reason, the Tab shown */
 const errorHtml=M=>`<p class="surface-error">not recorded at ${E(M.sha||"?")}: ${E(M.error)}</p><div class="legend"><span><i class="gapk">not recorded</i>italic, muted: the public surface could not be read at the stamp, so nothing else is drawn</span></div>`;
 function draw(el){ const M=model(); if(!M){ el.innerHTML=""; return; } wire(el); watchPanel(el); if(M.error){ el.innerHTML=errorHtml(M); return; } const bands=bandsOf(M), taken=takenBands(M);
-  el.innerHTML=`<p class="lede">${E(LEDE)}</p><div class="filter-chips" role="group" aria-label="The counts, each a filter of the Rows">${countsHtml(M)}</div><h3 class="surface-sub">Seams <small>what implements each, and the members it is passed to</small></h3><div class="seam-map">${mapSvg(M,bands,taken)}<div class="seam-stack">${stackHtml(M,bands,taken)}</div></div><h3 class="surface-sub">Public declarations <small>one Row each, grouped</small></h3><div class="surface-scroll">${tableHtml(M)}</div>${legendHtml(M,bands,taken)}`; }
+  el.innerHTML=`<p class="lede">${E(LEDE)}</p><div class="surface-filters" role="group" aria-label="The counts, each a filter of the Rows">${countsHtml(M)}</div><h3 class="surface-sub">Seams <small>what implements each, and the members it is passed to</small></h3><div class="seam-map">${mapSvg(M,bands,taken)}<div class="seam-stack">${stackHtml(M,bands,taken)}</div></div><h3 class="surface-sub">Public declarations <small>one Row each, grouped</small></h3><div class="surface-scroll">${tableHtml(M)}</div>${legendHtml(M,bands,taken)}`; }
 /* the component map's entry (hook structure-inspector): the public types the chosen component holds, each opening its entry on this Tab */
 const TAB="t-t6";
 function holds(n,t){ if(KIND==="supersystem") return !!n.sys&&t.system===n.sys; return nodeOf(t)===n||(!!t.file&&arr(n.d&&n.d.files).some(f=>endsAt(str(t.file),str(f)))); }

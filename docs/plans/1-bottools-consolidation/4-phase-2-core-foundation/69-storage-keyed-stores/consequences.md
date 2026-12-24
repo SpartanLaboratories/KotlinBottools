@@ -157,6 +157,9 @@ What the change provides to other units, and what each of them must honour, is i
 - **#71 `storage-subscriptions-and-erasure`** extends `InMemoryStorage`, the second test store, the suite and the gate test
   in place. Its own store keeps the rules that hold for every store
   ([plan §5.2](plan.md#52-rules-that-hold-for-every-store)), and it gives a subscription's target a length limit of its own.
+
+  > **Dated note, 2026-12-24.** Closed by `storage-subscriptions-and-erasure` (#71)
+  > ([its as-built record, §1](../71-storage-subscriptions-and-erasure/final-implementation.md#1-what-was-built)).
 - **#72 `configuration`** takes nothing from `storage`.
 - **The dump.** This change regenerates `bottools-core/api/bottools-core.api` on top of #67's. #70, #71 and #72 regenerate it
   after this one.
@@ -220,6 +223,10 @@ What the change provides to other units, and what each of them must honour, is i
 | Kotlin 2.5.0 writes the gate into a class file as the 2.5.0-RC compiler does | Open: the build is on 2.5.0-RC, where the gate test passes. The move to 2.5.0 runs it again ([§6](#6-follow-ups)) |
 | The cost case's bound of 10 separates a right page from a wrong one on other machines too | Open until the case has run on the CI machines. On the machine it was written on it passes, in the `test` task and in its set's own task |
 
+> **Dated note, 2026-12-24.** The cost case passes on the CI machines too: the build of this change's merge, `beedfda`, ran
+> it there. #71 adds pages to it, and two more cases on the cost of a page
+> ([its as-built record, §3.3](../71-storage-subscriptions-and-erasure/final-implementation.md#33-what-the-heavier-cases-cost)).
+
 **An assumption of #65** ([its consequences, §5](../65-test-fixtures-packaging/consequences.md#5-known-gaps)): that a
 contract suite trips no active detekt rule beyond the ten that exempt test fixtures, or that its trips are fixed in the
 suite's code. It held: `detektTestFixtures` passes over the suite, which has no suppression.
@@ -239,6 +246,9 @@ open, with its owner:
 
 - **Typed access to settings:** #70.
 - **The subscriptions, the erasure, the `Flow` page helpers and the completed suite:** #71.
+
+  > **Dated note, 2026-12-24.** Closed by `storage-subscriptions-and-erasure` (#71)
+  > ([its as-built record, §1](../71-storage-subscriptions-and-erasure/final-implementation.md#1-what-was-built)).
 - **The durable store:** #6. It builds a stored name through `parse`, reports a row that a name, an id or a value type
   refuses as `Corrupt`, and reads a stored `0` as an id that the entry's `KvOwner` lacks. With it come the tests of that, and
   of the failure kinds that only a durable store raises.
@@ -254,3 +264,7 @@ open, with its owner:
   `BotToolsException.kt`, `EventCatalogue.kt`, `EventFields.kt` and `Results.kt` between the KDoc and the annotation
   ([`final-implementation.md`](final-implementation.md#the-comments-say-more-than-the-plans-text-and-two-stand-above-the-kdoc)).
   It is a move of comments alone, for the next change to one of those files.
+
+  > **Dated note, 2026-12-24.** Closed by `storage-subscriptions-and-erasure` (#71): the reason stands between the KDoc and
+  > the annotation in every main source
+  > ([its consequences, §3](../71-storage-subscriptions-and-erasure/consequences.md#3-adoption)).

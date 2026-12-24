@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-24T03:56:53Z",
+  "generated": "2026-12-24T15:10:40Z",
   "asOf": "2026-12-24",
   "tree": {
     "ref": "main",
-    "sha": "b52bade"
+    "sha": "07f6818"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -1628,9 +1628,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "5 of 9 units landed; #69 in progress; #70 up next.",
+      "detail": "6 of 9 units landed; #71 in progress; #70 up next.",
       "since": "2026-12-07T00:33:53Z",
-      "updated": "2026-12-24T00:15:57Z",
+      "updated": "2026-12-24T04:24:45Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -1638,13 +1638,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 5,
+        "landed": 6,
         "total": 9
       },
       "active": false,
       "chain": {
         "total": 9,
-        "landed": 5,
+        "landed": 6,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -1652,19 +1652,15 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 69,
-            "slug": "storage-keyed-stores",
+            "issue": 71,
+            "slug": "storage-subscriptions-and-erasure",
             "step": "document"
           }
         ],
         "next": {
           "issue": 70,
           "slug": "typed-settings",
-          "blockedBy": [
-            {
-              "issue": 69
-            }
-          ]
+          "blockedBy": []
         },
         "units": [
           {
@@ -1701,7 +1697,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 6,
             "issue": 69,
             "name": "Keyed stores",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 7,
@@ -1713,7 +1709,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 8,
             "issue": 71,
             "name": "Subscriptions and erasure",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 9,
@@ -3014,7 +3010,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 69,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T04:13:21Z",
           "hold": "enables"
         }
       ],
@@ -3303,7 +3301,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 69,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T04:13:21Z",
           "hold": "enables"
         },
         {
@@ -4061,7 +4061,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 69,
       "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 4,
       "waitsOn": [
@@ -4086,22 +4087,22 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 71,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 70,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
       "folder": "1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/",
-      "branch": "feat/issue-69-keyed-stores",
+      "branch": null,
       "system": "storage",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
-      "since": "2026-12-24T02:58:55Z",
-      "updated": "2026-12-24T03:46:38Z",
+      "step": "landed",
+      "detail": "Landed in PR #84.",
+      "since": "2026-12-24T04:18:35Z",
+      "updated": "2026-12-24T04:18:35Z",
       "qa": [
         {
           "pass": 1,
@@ -4153,15 +4154,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 84,
+        "merge": "beedfda1add0302d131269eed6a24b318e115ba7",
+        "version": null,
+        "date": "2026-12-24"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Storage",
       "run": {
         "visits": [
@@ -4272,15 +4278,41 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-24T02:56:21Z",
             "to": "2026-12-24T02:58:55Z",
             "ms": 154000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-24T02:58:55Z",
+            "to": "2026-12-24T04:01:59Z",
+            "ms": 3784000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-24T04:01:59Z",
+            "to": "2026-12-24T04:02:39Z",
+            "ms": 40000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-24T04:02:39Z",
+            "to": "2026-12-24T04:13:20Z",
+            "ms": 641000
           }
         ],
-        "activeMs": 8198000,
+        "activeMs": 12663000,
         "untimed": 1,
         "rows": 13,
         "asBuilt": {
-          "as-planned": 11,
-          "amended": 1,
-          "pending": 1
+          "as-planned": 12,
+          "amended": 1
         },
         "qa": [
           {
@@ -4315,7 +4347,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-24T00:15:57Z",
-        "merged": null
+        "merged": "2026-12-24T04:13:20Z"
       },
       "group": "4",
       "order": 6
@@ -4329,8 +4361,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 69,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T04:13:21Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -4367,11 +4401,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "next": true,
-      "blockedBy": [
-        {
-          "issue": 69
-        }
-      ],
+      "blockedBy": [],
       "systemName": "KotlinBottools",
       "run": null,
       "group": "4",
@@ -4386,8 +4416,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 69,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T04:13:21Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -4403,20 +4435,243 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/",
+      "branch": "feat/issue-71-subscriptions-and-erasure",
       "system": "storage",
-      "step": null,
-      "detail": "Filed as #71; its run has not started. It starts once #69 has landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "not-started",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-24T14:16:28Z",
+      "updated": "2026-12-24T15:10:28Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T06:53:40Z",
+          "findings": {
+            "test": 4,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 4
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/ca070e8d/tests/index.html",
+          "note": "No fault in the code. Asked for: three more cases in the gating set, for the order of texts by their UTF-8 bytes, for a paused subscription that stays paused whatever is recorded for it, and for the cut of a stored time to its millisecond; and a load case that also times the pages read after a position, not only the first page of a scan."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T07:01:19Z",
+          "findings": {
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/949b5d33/tests/index.html",
+          "note": "No fault in the code. Asked for: the load case also times the pages read after a position that stands deep in the data, for the two subscription reads, due and by guild, and for the two entry scans, by plugin and by guild."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T07:13:33Z",
+          "findings": {
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dda89436/tests/index.html",
+          "note": "No fault in the code. Asked for: cases for the page helpers, on a collection that throws and on one that is buffered; and a case on the cost of a due read behind paused rows."
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Storage",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T04:24:45Z",
+            "to": "2026-12-24T04:24:52Z",
+            "ms": 7000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T04:27:41Z",
+            "to": "2026-12-24T04:52:04Z",
+            "ms": 1463000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 3",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T05:06:23Z",
+            "to": "2026-12-24T05:07:00Z",
+            "ms": 37000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-24T05:07:00Z",
+            "to": "2026-12-24T05:07:00Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-24T05:07:00Z",
+            "to": "2026-12-24T06:29:18Z",
+            "ms": 4938000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-24T06:29:18Z",
+            "to": "2026-12-24T06:30:37Z",
+            "ms": 79000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-24T06:30:37Z",
+            "to": "2026-12-24T06:47:09Z",
+            "ms": 992000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T06:47:09Z",
+            "to": "2026-12-24T06:53:40Z",
+            "ms": 391000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T06:53:40Z",
+            "to": "2026-12-24T06:54:42Z",
+            "ms": 62000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T06:54:42Z",
+            "to": "2026-12-24T07:01:19Z",
+            "ms": 397000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T07:01:19Z",
+            "to": "2026-12-24T07:05:57Z",
+            "ms": 278000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T07:05:57Z",
+            "to": "2026-12-24T07:13:33Z",
+            "ms": 456000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T14:13:14Z",
+            "to": "2026-12-24T14:16:28Z",
+            "ms": 194000
+          }
+        ],
+        "activeMs": 9294000,
+        "untimed": 1,
+        "rows": 13,
+        "asBuilt": {
+          "as-planned": 12,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T06:53:40Z",
+            "findings": {
+              "test": 4,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T07:01:19Z",
+            "findings": {
+              "test": 2,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T07:13:33Z",
+            "findings": {
+              "test": 2,
+              "code": 0
+            },
+            "route": "remediation"
+          }
+        ],
+        "sized": "2026-12-24T04:24:45Z",
+        "merged": null
+      },
       "group": "4",
       "order": 8
     },
@@ -7368,7 +7623,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 69,
           "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 70,
@@ -7389,6 +7645,20 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 89,
+      "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
+      "labels": [],
+      "created": "2026-12-24",
+      "system": "build-and-ci-skeleton"
+    },
+    {
+      "issue": 85,
+      "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
+      "labels": [],
+      "created": "2026-12-24",
+      "system": "build-and-ci-skeleton"
+    },
     {
       "issue": 83,
       "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",

@@ -10,12 +10,13 @@
   - the blast radius in this repository, on GitHub and in the documents;
   - adoption;
   - the sibling units and the neighbouring issues;
-  - the known gaps, and the plan's assumptions;
+  - the known gaps, and the outcome of the plan's assumptions;
   - the follow-ups.
 
   It is written with the plan and brought up to date once the change is built.
 - **Related:**
   - [`plan.md`](plan.md): the change, file by file;
+  - [`final-implementation.md`](final-implementation.md): the change as built, and what it measured;
   - the phase design, [`../architecture.md`](../architecture.md#131-the-units), unit `storage-subscriptions-and-erasure`
     (§13.1, row 8), with the systems it implements in [§7.6](../architecture.md#76-storage-ports),
     [§7.7](../architecture.md#77-inmemorystorage) and [§7.8](../architecture.md#78-the-port-contract-suite);
@@ -65,8 +66,9 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 ### 2.1 This repository
 
 - **`bottools-core`:**
-  - ten new main files and six changed ones in the package `storage` ([plan §5.1](plan.md#51-shape),
-    [§6](plan.md#6-file-by-file-changes)), and the regenerated dump;
+  - ten new main files and nine changed ones in the package `storage`, and the regenerated dump. Six of the nine are the
+    ones [plan §5.1](plan.md#51-shape) names. The other three are landed stores whose KDoc alone changes
+    ([`final-implementation.md`](final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change));
   - the test fixtures: the contract classes of the two ports, a holder of all six ports over one set of data, and support
     that two paged contracts now share;
   - seven new test classes and eight changed ones in the gating, component, deterministic and nonfunctional sets, and the
@@ -74,9 +76,10 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 - **The landed stores behave as they did.** `KvPosition` and `RecordedTime.At` take the order of texts and the cut of a
   time from definitions that the subscriptions use too, with the same results, and no case of the landed contract classes
   changes.
-- **What `:bottools-core:check` gains.** 134 test cases, 96 of them the two new contract classes over each of the two
-  stores. Two cases of the erasure's contract run on real threads for 200 rounds each, and the nonfunctional set fills the
-  store with subscriptions too. The module's `test` task grows from 492 tests to 626.
+- **What `:bottools-core:check` gains.** The two new contract classes run over each of the two stores, two of the erasure's
+  cases on real threads, and the cost cases fill large stores with subscriptions too.
+  [`final-implementation.md` §3](final-implementation.md#3-measurements) has the number of tests before and after, and what
+  the heavier ones cost.
 - **The build is unchanged:** no build file, catalog entry or detekt configuration moves, so `build-logic` and its tests
   are untouched.
 - **No other module changes.** In the root API reference, the `storage` package page gains the new declarations.
@@ -111,7 +114,9 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   `Instant.toEpochMilliseconds()` drops the part below a millisecond toward zero, as the function's documentation does. For
   a time before the epoch it takes the earlier millisecond ([plan §2.2](plan.md#22-outside-world-facts-this-unit-rests-on)).
   No KDoc of the landed stores states a direction, and a bot stores no time before the epoch, so nothing built on the
-  sentence is wrong. Both documents stay as written.
+  sentence is wrong. Both documents stay as written, and the research's
+  [verification results](../research/README.md#verification-results) carry a note on what the build found.
+- **The consequences of #65, #66 and #69** carry dated notes of 2026-12-24 on what each left to this change.
 - **The state boards** under `docs/dashboards/` are regenerated from the code when the work lands.
 - **The work boards** of this issue and of the issues above it (#4, #1) record the change; they are generated.
 
@@ -166,7 +171,7 @@ What the change provides to other units, and what each of them must honour, is i
   `InMemoryStorage`. Its second waits for #72.
 - **The SQLite storage (#6)** has the whole contract to build against. It runs all six classes of the suite, makes each
   transition and each erasure one transaction, and tests what the suite cannot: a stored row that a name, an id or a value
-  type refuses.
+  type refuses. Where the work of its calls runs is its own choice, as the KDoc of each port says.
 - **The bot runtime (#7)** runs the pollers' jobs, merges what its plugins report with the store's report, and runs
   `eraseGuild` when a bot leaves a guild, where that is configured. The parent design gives a plugin's `eraseUser` a default
   that removes the plugin's stored entries ([§7.2](../../architecture.md#72-bot-runtime)). `UserDataEraser` removes those
@@ -189,8 +194,9 @@ What the change provides to other units, and what each of them must honour, is i
 - **The suite cannot show how a store reads a broken row.** It writes only through the stores, so it cannot make a stored
   subscription that a name, an id or a value type refuses. The KDoc says that such a row is `Corrupt`; a store that can hold
   one tests it itself ([§6](#6-follow-ups)).
-- **The suite's concurrent cases depend on timing.** An erasure in more than one step can pass a run, the more so on few
-  cores ([plan §5.11](plan.md#511-the-contract-suite)).
+- **The suite's two concurrent cases depend on timing.** On a machine with few cores a run can pass a store that erases in
+  more than one step, so one run there does not prove that an erasure is one step. [Plan
+  §5.11](plan.md#511-the-contract-suite) has how often each case finds it, on 32 cores and on 4.
 - **A person who is named only in a target** is not found by an erasure ([plan §5.6](plan.md#56-erasure)). Whoever makes the
   row names them as its subject.
 - **A message that a poll posted before an erasure** stays posted. Only the recording that follows it is refused
@@ -203,24 +209,27 @@ What the change provides to other units, and what each of them must honour, is i
   other call waits meanwhile ([plan §5.9](plan.md#59-the-in-memory-store)).
 - **The in-memory store keeps an emptied group's map,** such as that of a kind or a plugin whose rows are all gone, for as
   long as the store lives.
-- **The cost case compares times,** so a machine under heavy load could fail it with no defect.
-- **The API pages print the sequence diagram of `SubscriptionStore` as its Mermaid source,** as they do that of
-  `PluginKvStore`. The list above it states the same rules in words.
+- **The cost cases compare times,** so a machine under heavy load could fail them with no defect.
+- **The cost cases check how many rows a page holds, not which.** Which rows a page holds is what the contract classes check,
+  on small stores. A page of the right size that holds the wrong rows, deep in a large store, would fail no test.
+- **Nothing checks where the reason of a `@Suppress` stands,** so a later file can put it elsewhere.
+- **The API pages print the sequence diagrams of `SubscriptionStore` and `dueSubscriptionPages` as their Mermaid source,** as
+  they do that of `PluginKvStore`. The text above each diagram states the same in words.
 - **How the API reference and the README read** is not tested.
 - **The phase's known gaps** hold for this change too: the suite runs only inside this build, the ABI dump does not show the
   gate, and one lock serves every call of the in-memory store
   ([the phase's consequences, §5](../consequences.md#5-known-gaps)).
 
-**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), each with what settles it:
+**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them, each with what settles it:
 
 | Assumption | Outcome |
 |---|---|
-| Kotlin 2.5.0 writes the gate into a class file as the 2.5.0-RC compiler does | Open: the build is on 2.5.0-RC. The move to 2.5.0 runs the gate test again ([§6](#6-follow-ups)) |
+| Kotlin 2.5.0 writes the gate into a class file as the 2.5.0-RC compiler does | Open: the build is on 2.5.0-RC, where the gate test passes for all six ports. The move to 2.5.0 runs it again ([§6](#6-follow-ups)) |
 | 2048 characters hold every feed address and every account id a target is made of | Open: nothing polls yet. It is settled as the match tracker (#10) and the feeds plugin (#15) store theirs |
-| An in-memory store holds few enough rows that an erasure can look through them | Open: no bot runs on the store yet |
-| The 200 rounds of each of the suite's two concurrent cases show an erasure that is done in more than one step | Open: it is measured on an erasure in memory ([plan §5.11](plan.md#511-the-contract-suite)), and the CI machines have fewer cores |
+| An in-memory store holds few enough rows that an erasure can look through them | Open: no bot runs on the store yet. It is settled as the first one does; if an erasure is felt there, the index of [§6](#6-follow-ups) takes over |
+| The 200 rounds of each of the suite's two concurrent cases show an erasure that is done in more than one step | Held on 32 cores, in every run, and in part on 4 ([plan §5.11](plan.md#511-the-contract-suite)), for an erasure in memory. What a run on few cores can miss is a known gap, above |
 | A SQLite store can keep the contract as it stands | Open: no SQLite store exists. It is settled when the SQLite storage (#6) runs the suite |
-| The cost case's bound of 10 separates a right page from a wrong one for the two new pages too | Open until the case has run on the CI machines |
+| The cost case's bound of 10 separates a right page from a wrong one for the two new pages too | Held on the machine it was written on: these two pages pass, and so do those the build adds, in the `test` task and in the set's own. A wrong read was tried on the added ones and costs far more than 10 times as much ([`final-implementation.md` §3.4](final-implementation.md#34-what-was-tried-by-hand)). On the CI machines the case of #69 passes ([its consequences, §5](../69-storage-keyed-stores/consequences.md#5-known-gaps)), and the build job runs the cost cases of this change there before the merge |
 
 **The phase design's assumptions** ([architecture §3](../architecture.md#3-assumptions)): one bears on this unit, that
 KT-92303's trigger is limited to `suspend inline` functions that return `Result` and that the library publishes none. The

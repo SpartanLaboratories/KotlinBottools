@@ -1179,7 +1179,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-23",
+      "sub": "2 items · 2026-12-24",
       "body": [
         {
           "id": "roadmap",
@@ -1194,7 +1194,7 @@
               "board": true,
               "badges": [{"id": "open", "text": "open"}],
               "chain": {
-                "landed": 5,
+                "landed": 6,
                 "total": 9,
                 "units": [
                   {"name": "failure-foundations", "state": "done"},
@@ -1202,9 +1202,9 @@
                   {"name": "ids-and-names", "state": "done"},
                   {"name": "text-codecs", "state": "done"},
                   {"name": "logging-events", "state": "done"},
-                  {"name": "storage-keyed-stores", "state": "current"},
+                  {"name": "storage-keyed-stores", "state": "done"},
                   {"name": "typed-settings", "state": "todo"},
-                  {"name": "storage-subscriptions-and-erasure", "state": "todo"},
+                  {"name": "storage-subscriptions-and-erasure", "state": "current"},
                   {"name": "configuration", "state": "todo"}
                 ]
               },
@@ -1304,7 +1304,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "2 open · 2026-12-23",
+      "sub": "2 open · 2026-12-24",
       "body": [
         {
           "id": "issues",
