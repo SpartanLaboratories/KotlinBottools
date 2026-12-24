@@ -248,6 +248,7 @@ class StoredValuesTest {
     //region Stored times and positions
     @Test
     fun `a recorded time holds whole milliseconds`() {
+        // The most that can stand below a millisecond, so rounding up would show.
         assertEquals(time, RecordedTime.At(time + 999_999.nanoseconds).time)
         assertEquals(at, RecordedTime.At(time + 1.nanoseconds))
     }
@@ -263,6 +264,7 @@ class StoredValuesTest {
 
     @Test
     fun `a next poll time and a due position hold whole milliseconds`() {
+        // The most that can stand below a millisecond, so rounding up would show.
         val finer = time + 999_999.nanoseconds
 
         assertEquals(time, health(nextPollAt = finer).nextPollAt)

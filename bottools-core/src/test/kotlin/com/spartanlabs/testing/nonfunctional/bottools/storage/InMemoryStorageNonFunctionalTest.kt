@@ -45,6 +45,7 @@ import kotlin.test.assertTrue
  */
 class InMemoryStorageNonFunctionalTest {
 
+    //region Calls from many threads
     @Test
     fun `calls from many threads lose nothing and tear no page`() {
         val storage = InMemoryStorage()
@@ -71,7 +72,9 @@ class InMemoryStorageNonFunctionalTest {
             assertEquals(THREADS * CALLS / 2, storage.entriesOfPlugin(PLUGIN, limit = MAX_PAGE_LIMIT).getOrThrow().size)
         }
     }
+    //endregion
 
+    //region The cost of a page
     @Test
     fun `a page costs the same however many rows come after it`() {
         val pages = listOf<suspend (InMemoryStorage) -> Int>(
@@ -120,7 +123,9 @@ class InMemoryStorageNonFunctionalTest {
             { large.subscriptionsDue(KIND, DUE, limit = PAGE).getOrThrow().size },
         )
     }
+    //endregion
 
+    //region Helpers
     // Asserts that a page of a large store costs no more than MAX_RATIO times the same page of a small one.
     private fun assertCostAlike(small: suspend () -> Int, large: suspend () -> Int) {
         repeat(WARM_UP) {
@@ -195,6 +200,7 @@ class InMemoryStorageNonFunctionalTest {
         repeat(BATCH) { assertEquals(PAGE, page()) }
         System.nanoTime() - start
     }
+    //endregion
 
     private companion object {
         val PLUGIN = PluginId("trivia")

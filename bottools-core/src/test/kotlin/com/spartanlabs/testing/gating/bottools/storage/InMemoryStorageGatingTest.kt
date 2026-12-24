@@ -555,6 +555,7 @@ class InMemoryStorageGatingTest {
     //region Stored values
     @Test
     fun `a stored time holds the whole millisecond it is in`() {
+        // The most that can stand below a millisecond, so rounding up would show.
         val finer = millis(1) + 999_999.nanoseconds
 
         assertEquals(millis(1), RecordedTime.At(finer).time)

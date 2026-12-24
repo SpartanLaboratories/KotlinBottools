@@ -49,6 +49,7 @@ class StoragePortsGateTest {
     }
 
     private companion object {
+        // Both are names as a JVM class file writes them, with slashes between the packages.
         const val GATE = "kotlin/SubclassOptInRequired"
         const val MARKER = "com/spartanlabs/bottools/annotation/ExperimentalForInheritanceBotToolsApi"
     }

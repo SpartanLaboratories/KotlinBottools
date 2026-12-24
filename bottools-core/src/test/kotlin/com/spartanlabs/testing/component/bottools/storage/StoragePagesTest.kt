@@ -82,6 +82,7 @@ class StoragePagesTest {
     @Test
     fun `a page has 100 elements unless another size is given`() = runTest {
         val storage = InMemoryStorage()
+        // One more than the default size of 100, so a second page of one follows; 101 is no bound itself.
         storage.subscribeAll(101)
         repeat(101) { storage.put(KvKey(PLUGIN, KvOwner.Guild(GUILD), "text $it"), "value").getOrThrow() }
         val sizes = listOf(100, 1)
@@ -113,6 +114,7 @@ class StoragePagesTest {
     fun `a size out of range is refused at the call`() {
         val storage = InMemoryStorage()
 
+        // One below and one above the sizes allowed, 1 to 1000.
         listOf(0, 1001).forEach { size ->
             assertFailsWith<IllegalArgumentException> { storage.dueSubscriptionPages(KIND, T1, size) }
             assertFailsWith<IllegalArgumentException> { storage.guildSubscriptionPages(GUILD, size) }
