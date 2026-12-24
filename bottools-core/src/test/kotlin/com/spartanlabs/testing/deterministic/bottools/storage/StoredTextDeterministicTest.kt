@@ -10,11 +10,12 @@ import com.spartanlabs.bottools.storage.StoredText
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 //endregion
 
 /**
  * Deterministic tests - [StoredText] at its edges: which texts are storable, which are keys, and the message of each
- * refusal. A key's length is counted in Unicode code points, so a surrogate pair is one character.
+ * refusal; and the order of texts. A length is counted in Unicode code points, so a surrogate pair is one character.
  */
 class StoredTextDeterministicTest {
 
@@ -51,4 +52,29 @@ class StoredTextDeterministicTest {
         }
         broken.forEach { assertFailsWith<IllegalArgumentException> { StoredText.requireKey(it, "It") } }
     }
+
+    @Test
+    fun `a target is storable and has 1 to 2048 characters, counted as code points`() {
+        assertEquals(2048, StoredText.TARGET_MAX_LENGTH)
+        listOf("a", "a".repeat(2048), pair.repeat(2048)).forEach { requireTarget(it) }
+        listOf("", "a".repeat(2049), pair.repeat(2049), pair.repeat(2048) + "a").forEach { text ->
+            val thrown = assertFailsWith<IllegalArgumentException> { requireTarget(text) }
+
+            assertEquals("It must be 1 to 2048 characters long", thrown.message)
+        }
+        broken.forEach { assertFailsWith<IllegalArgumentException> { requireTarget(it) } }
+    }
+
+    @Test
+    fun `texts are ordered by their UTF-8 bytes, each taken as unsigned`() {
+        val texts = listOf(pair, "\uFF5E", "\u00E9", "b", "ab", "a1", "a", "A")
+
+        assertEquals(texts.reversed(), texts.sortedWith(StoredText.ORDER))
+        assertEquals(0, StoredText.ORDER.compare("a", "a"))
+        // UTF-16 units order these two the other way round.
+        assertTrue(StoredText.ORDER.compare("\uFF5E", pair) < 0)
+        assertTrue("\uFF5E".compareTo(pair) > 0)
+    }
+
+    private fun requireTarget(text: String) = StoredText.requireKey(text, "It", StoredText.TARGET_MAX_LENGTH)
 }

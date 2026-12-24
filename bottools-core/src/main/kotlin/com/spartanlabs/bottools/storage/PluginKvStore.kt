@@ -11,12 +11,14 @@ import com.spartanlabs.bottools.id.PluginId
  * Keeps the entries of plugins: one text for each [KvKey], which names the plugin, who the entry belongs to and the
  * plugin's own text.
  *
- * It is one of the four stores of this package, beside [AccountLinkStore], [GuildSettingStore] and [JobStateStore]. A
- * caller holds a store by its interface and an implementation keeps the data; [InMemoryStorage] implements all four.
+ * It is one of the stores of this package, beside [AccountLinkStore], [GuildSettingStore], [JobStateStore] and
+ * [SubscriptionStore]. A caller holds a store by its interface and an implementation keeps the data; [InMemoryStorage]
+ * implements them all.
  *
  * **What a caller relies on.**
  * - Each call is one complete unit of work, applied whole or not at all, and calls may be made at the same time from
  *   any thread.
+ * - Where the work of a call runs is the implementation's choice; the caller resumes in its own coroutine context.
  * - An expected failure is in the [Result] and is a [StorageException]. Only [read] returns
  *   [StorageException.NotFound]; a page with nothing in it is an empty list and a success.
  * - A value has any length, the empty text included, and is returned as it was given. One that holds U+0000 or an

@@ -155,6 +155,10 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 - **#71 `storage-subscriptions-and-erasure`:** `SubscriptionKind` is the subscription key's kind; `UserId` is the subject's
   id, with `Nobody` the sealed absence and never `UserId(0)`; the dataset name `kv.<pluginId>` is checked at `DataSetName`'s
   bound.
+
+  > **Dated note, 2026-12-24.** Closed by `storage-subscriptions-and-erasure` (#71): `SubscriptionKey` and
+  > `SubscriptionSubject` are built so, and an erasure's report names a plugin's entries through `DataSetName.ofPlugin`
+  > ([its as-built record, §1](../71-storage-subscriptions-and-erasure/final-implementation.md#1-what-was-built)).
 - **#72 `configuration`:** `CommandRegistration.Guild(GuildId)` holds a guild id read through the id codec, so a configured
   `0` is a codec failure and never the constructor's exception. A configuration key is dotted kebab case, not a name of this
   grammar.
@@ -242,6 +246,11 @@ Each with its owner:
   > place of an absent id, and the orders of `InMemoryStorage`
   > ([its as-built record, §1](../69-storage-keyed-stores/final-implementation.md#1-what-was-built)).
   > The part of #71 stays open.
+
+  > **Dated note, 2026-12-24.** The part of #71 is closed by `storage-subscriptions-and-erasure`: `SubscriptionStore` and
+  > `UserDataEraser` take the ids and the names, `SubscriptionSubject.Nobody` stands in place of an absent person, and both
+  > scans order ids by their signed `value`
+  > ([its as-built record, §1](../71-storage-subscriptions-and-erasure/final-implementation.md#1-what-was-built)).
 - **The owner constants,** each with a test in its module that reads it: the stats provider framework (#10) for `GameId` and
   `AccountKind`; the bot runtime (#7), whose plugin host and jobs give `PluginId` and `JobId` their values; the module that
   polls a kind for its `SubscriptionKind`; the module that owns a setting for its `SettingKey`, the reaction-roles plugin's

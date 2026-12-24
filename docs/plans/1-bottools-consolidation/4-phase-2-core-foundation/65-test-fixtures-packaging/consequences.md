@@ -155,6 +155,11 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   > ([§2](../69-storage-keyed-stores/final-implementation.md#2-acceptance)).
 - **#71 `storage-subscriptions-and-erasure`** completes the contract suite in core's test fixtures under the same
   conventions, with no change to the build.
+
+  > **Dated note, 2026-12-24.** Closed by `storage-subscriptions-and-erasure` (#71): the suite has a class for each of the
+  > six ports ([its as-built record, §1](../71-storage-subscriptions-and-erasure/final-implementation.md#1-what-was-built)),
+  > and no convention and no build file changes with it
+  > ([its consequences, §2.1](../71-storage-subscriptions-and-erasure/consequences.md#21-this-repository)).
 - **#66 `ids-and-names`, #67 `text-codecs`, #68 `logging-events`, #70 `typed-settings` and #72 `configuration`** neither
   provide nor expect anything of this change.
 - **The dump.** This change touches no ABI dump, so it takes no place in the order of the units that do.
@@ -239,6 +244,9 @@ Each with its owner:
   > **Dated note, 2026-12-23.** Closed by `storage-keyed-stores` (#69), for the four keyed stores
   > ([its as-built record, §1](../69-storage-keyed-stores/final-implementation.md#1-what-was-built)).
   > #71 completes the suite.
+
+  > **Dated note, 2026-12-24.** #71 has completed it
+  > ([its as-built record, §1](../71-storage-subscriptions-and-erasure/final-implementation.md#1-what-was-built)).
 - **`java-test-fixtures` on `bottools-http`,** with `FakeApiClient`: #8.
 - **The first module that consumes another module's test fixtures,** `bottools-data-sqlite` with the SQLite storage (#6),
   is the first build here to resolve them under the skip ([§5](#5-known-gaps)).

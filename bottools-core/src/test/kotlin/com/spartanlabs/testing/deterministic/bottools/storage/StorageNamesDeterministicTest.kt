@@ -38,6 +38,7 @@ class StorageNamesDeterministicTest {
         assertEquals("core.account_links", DataSetName.AccountLinks.value)
         assertEquals("core.guild_settings", DataSetName.GuildSettings.value)
         assertEquals("core.job_states", DataSetName.JobStates.value)
+        assertEquals("core.subscriptions", DataSetName.Subscriptions.value)
         assertEquals("kv.trivia", DataSetName.ofPlugin(PluginId("trivia")).value)
     }
 

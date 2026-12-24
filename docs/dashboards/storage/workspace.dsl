@@ -1,5 +1,5 @@
 // storage — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/storage/index.html.
-// As-is at KotlinBottools feat/issue-69-keyed-stores b52bade (2026-12-24), the keyed stores inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): four stores behind an opt-in for their implementers, the failures they return, the names and values they take, the in-memory storage and the unpublished contract suite. The subscriptions, the erasure and the SQLite storage are planned. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-71-subscriptions-and-erasure 07f6818 (2026-12-24), the stores inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): four keyed stores, the subscriptions and the erasure of a user's or a guild's data, each behind an opt-in for its implementers, the failures they return, the names and values they take, the page helpers, the in-memory storage and the unpublished contract suite. The SQLite storage is planned. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -7,25 +7,29 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
     model {
         dev = person "Bot developer" "Writes a bot, a plugin or a provider on bottools-core: makes a storage, passes its stores on and calls them, or implements one."
 
-        kbt = softwareSystem "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA; the keyed stores are part of its artifact bottools-core." {
-            storage = container "Storage" "Four keyed stores whose operations suspend and return a Result, the six kinds of failure they return, and InMemoryStorage, which implements the four." "bottools-core · com.spartanlabs.bottools.storage" {
+        kbt = softwareSystem "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA; the stores are part of its artifact bottools-core." {
+            storage = container "Storage" "Four keyed stores, the subscriptions and the erasure of a user's or a guild's data, whose operations suspend and return a Result; the six kinds of failure they return; and InMemoryStorage, which implements them all." "bottools-core · com.spartanlabs.bottools.storage" {
                 // ---- public surface ----
                 links         = component "AccountLinkStore" "The game accounts users linked, at most one for each user and game." "interface · Stable Core to call, Experimental to implement" "Public"
                 guildSettings = component "GuildSettingStore" "The settings of guilds, one text for each guild and setting key." "interface · Stable Core to call, Experimental to implement" "Public"
                 jobStates     = component "JobStateStore" "Where each background job stands: its due time, last start, last success, failures in a row and cursor." "interface · Stable Core to call, Experimental to implement" "Public"
                 pluginKv      = component "PluginKvStore" "The entries of plugins: read, put, remove, an update in one step and two paged scans." "interface · Stable Core to call, Experimental to implement" "Public"
-                memory        = component "InMemoryStorage" "Implements the four stores over sorted maps and one lock. It never suspends, and nothing outlives the process." "final class" "Public"
+                subscriptions = component "SubscriptionStore" "What the channels of guilds follow, one subscription for each guild, channel, kind and target, with its cursor and its health, read when due." "interface · Stable Core to call, Experimental to implement" "Public"
+                eraser        = component "UserDataEraser" "Erases what every store holds of a user or of a guild in one step, and reports the count of each set of data." "interface · Stable Core to call, Experimental to implement" "Public"
+                memory        = component "InMemoryStorage" "Implements the five stores and the eraser over sorted maps and one lock. It never suspends, and nothing outlives the process." "final class" "Public"
+                pageHelpers   = component "Page helpers" "Four extension functions, one for each paged read of the stores, that give its pages as a cold Flow." "extension functions · Experimental" "Public"
                 failures      = component "StorageException" "The base of every failure a store returns, with six open kinds: NotFound, Conflict, Busy, SchemaTooNew, Corrupt and Unexpected." "abstract class, internal constructor" "Public"
                 dataSet       = component "DataSetName" "The logical name of a set of stored data, in the names' grammar at 67 characters at most." "value class" "Public"
                 values        = component "Keys and values" "AccountLink, GuildSetting, JobState with RecordedTime, and KvKey with KvOwner and KvEntry; their printed forms leave out every stored text." "final classes and two sealed interfaces" "Public"
+                subValues     = component "Subscription values" "SubscriptionKey, SubscriptionSubject, Subscription with its SubscriptionHealth, and DuePosition; their printed forms leave out the target, the cursor and the error." "final classes and a sealed interface" "Public"
+                report        = component "ErasureReport" "How much an erasure removed, by the name of the set of data; two reports add up." "final class" "Public"
                 paging        = component "MAX_PAGE_LIMIT" "The most entries one page may ask for, 1000; its check is internal." "constant" "Public"
                 // ---- internals ----
-                textRule      = component "StoredText" "Refuses a text a store could not return as it was given: U+0000 or an unpaired surrogate, and a key or an account outside 1 to 256 characters." "internal object" "Internal"
+                textRule      = component "StoredText" "Refuses a text a store could not return as it was given: U+0000 or an unpaired surrogate, a key or an account outside 1 to 256 characters, and a target outside 1 to 2048. It holds the order of texts too, by their UTF-8 bytes." "internal object" "Internal"
+                rowIndex      = component "SubscriptionRows" "The subscriptions in memory: all of them by guild, and the unpaused ones by kind in due order." "internal class" "Internal"
                 // ---- unpublished: the test fixtures ----
-                contract      = component "The contract suite" "One abstract test class for each store, 65 cases in all, run over any implementation a subclass supplies. No publication carries it." "test fixtures · unpublished" "Standalone"
+                contract      = component "The contract suite" "One abstract test class for each store and one for the eraser, 113 cases in all, run over any implementation a subclass supplies. No publication carries it." "test fixtures · unpublished" "Standalone"
                 // ---- planned, not built ----
-                subscriptions = component "SubscriptionStore" "Which guild channel follows which source, with its cursor and its health." "planned · interface" "Public,Planned"
-                eraser        = component "UserDataEraser" "Erases what every store holds of a user or of a guild, in one atomic operation." "planned · interface" "Public,Planned"
                 sqlite        = component "SqliteStorage" "The durable implementation over SQLite, with migrations and backups." "planned · bottools-data-sqlite" "Public,Planned"
             }
             ids      = container "Ids and names" "GuildId, UserId, ChannelId, RoleId and MessageId over a snowflake; the six stored names SubscriptionKind, GameId, AccountKind, PluginId, JobId and SettingKey under one grammar." "bottools-core · com.spartanlabs.bottools.id" "Public"
@@ -42,26 +46,40 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         dev -> kbt.storage.guildSettings "Reads and sets a guild's settings"
         dev -> kbt.storage.links "Links accounts and reads them"
         dev -> kbt.storage.jobStates "Records a job's runs"
+        dev -> kbt.storage.subscriptions "Subscribes, polls what is due and records each poll"
+        dev -> kbt.storage.eraser "Erases a user's or a guild's data"
+        dev -> kbt.storage.pageHelpers "Collects the pages of a scan"
         kbt.storage.memory -> kbt.storage.links "Implements"
         kbt.storage.memory -> kbt.storage.guildSettings "Implements"
         kbt.storage.memory -> kbt.storage.jobStates "Implements"
         kbt.storage.memory -> kbt.storage.pluginKv "Implements"
+        kbt.storage.memory -> kbt.storage.subscriptions "Implements"
+        kbt.storage.memory -> kbt.storage.eraser "Implements"
+        kbt.storage.memory -> kbt.storage.rowIndex "Keeps the subscriptions in it"
         kbt.storage.memory -> kbt.storage.failures "Returns NotFound"
         kbt.storage.memory -> kbt.storage.paging "Checks a page's limit"
         kbt.storage.links -> kbt.storage.values "Takes and returns an AccountLink"
         kbt.storage.guildSettings -> kbt.storage.values "Lists GuildSettings"
         kbt.storage.jobStates -> kbt.storage.values "Returns a JobState"
         kbt.storage.pluginKv -> kbt.storage.values "Keyed by KvKey, pages of KvEntry"
+        kbt.storage.subscriptions -> kbt.storage.subValues "Takes and returns subscriptions and their positions"
+        kbt.storage.eraser -> kbt.storage.report "Returns what was removed"
+        kbt.storage.report -> kbt.storage.dataSet "Counts by the name of the set"
+        kbt.storage.pageHelpers -> kbt.storage.subscriptions "Reads its two scans page by page"
+        kbt.storage.pageHelpers -> kbt.storage.pluginKv "Reads its two scans page by page"
+        kbt.storage.pageHelpers -> kbt.storage.paging "Checks the page size"
         kbt.storage.failures -> kbt.storage.dataSet "NotFound and Conflict name one"
         kbt.storage.values -> kbt.storage.textRule "Check every stored text as they are built"
+        kbt.storage.subValues -> kbt.storage.textRule "Check every stored text as they are built"
+        kbt.storage.subValues -> kbt.storage.values "Keep a poll's times as RecordedTime"
+        kbt.storage.rowIndex -> kbt.storage.textRule "Orders targets by its order of texts"
         kbt.storage.contract -> kbt.storage.memory "Runs its cases over it"
         kbt.storage.values -> kbt.ids "Hold ids and names"
+        kbt.storage.subValues -> kbt.ids "Hold ids and a kind"
         kbt.storage.dataSet -> kbt.ids "Uses the names' grammar"
         kbt.storage.failures -> kbt.failure "Extends BotToolsException"
         // ---- planned: every relationship below has a planned end ----
-        kbt.storage.memory -> kbt.storage.subscriptions "Will implement"
-        kbt.storage.memory -> kbt.storage.eraser "Will implement"
-        kbt.storage.sqlite -> kbt.storage.links "Will implement, with the other stores"
+        kbt.storage.sqlite -> kbt.storage.links "Will implement, with the other stores and the eraser"
         kbt.storage.contract -> kbt.storage.sqlite "Will run its cases over it"
         kbt.settings -> kbt.storage.guildSettings "Typed reads and writes of a guild's settings"
         kbt.commandModel -> kbt.storage "Guild settings and a command's entries"
@@ -78,7 +96,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        component kbt.storage "Components" "The keyed stores as built at b52bade; the planned stores, the SQLite storage and the systems that will use them are drawn dashed." {
+        component kbt.storage "Components" "The stores, the eraser and the in-memory storage as built at 07f6818; the SQLite storage and the systems that will use them are drawn dashed." {
             include *
             autoLayout tb
         }

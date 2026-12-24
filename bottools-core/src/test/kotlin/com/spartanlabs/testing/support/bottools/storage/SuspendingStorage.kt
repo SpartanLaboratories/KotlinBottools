@@ -8,9 +8,12 @@ import com.spartanlabs.bottools.id.GuildId
 import com.spartanlabs.bottools.id.JobId
 import com.spartanlabs.bottools.id.PluginId
 import com.spartanlabs.bottools.id.SettingKey
+import com.spartanlabs.bottools.id.SubscriptionKind
 import com.spartanlabs.bottools.id.UserId
 import com.spartanlabs.bottools.storage.AccountLink
 import com.spartanlabs.bottools.storage.AccountLinkStore
+import com.spartanlabs.bottools.storage.DuePosition
+import com.spartanlabs.bottools.storage.ErasureReport
 import com.spartanlabs.bottools.storage.GuildSetting
 import com.spartanlabs.bottools.storage.GuildSettingStore
 import com.spartanlabs.bottools.storage.InMemoryStorage
@@ -19,6 +22,11 @@ import com.spartanlabs.bottools.storage.JobStateStore
 import com.spartanlabs.bottools.storage.KvEntry
 import com.spartanlabs.bottools.storage.KvKey
 import com.spartanlabs.bottools.storage.PluginKvStore
+import com.spartanlabs.bottools.storage.Subscription
+import com.spartanlabs.bottools.storage.SubscriptionKey
+import com.spartanlabs.bottools.storage.SubscriptionStore
+import com.spartanlabs.bottools.storage.SubscriptionSubject
+import com.spartanlabs.bottools.storage.UserDataEraser
 //endregion
 
 //region 3. Utility / Catch-all
@@ -31,11 +39,12 @@ import kotlinx.coroutines.withContext
 //endregion
 
 /**
- * The four stores over one [InMemoryStorage], each call run on another dispatcher, as the calls of a store over a
- * database are, so that each result reaches its caller through a resumed coroutine.
+ * Every port over one [InMemoryStorage], each call run on another dispatcher, as the calls of a store over a database
+ * are, so that each result reaches its caller through a resumed coroutine.
  */
 @OptIn(ExperimentalForInheritanceBotToolsApi::class)
-internal class SuspendingStorage : AccountLinkStore, GuildSettingStore, JobStateStore, PluginKvStore {
+internal class SuspendingStorage :
+    AccountLinkStore, GuildSettingStore, JobStateStore, PluginKvStore, SubscriptionStore, UserDataEraser {
 
     private val storage = InMemoryStorage()
 
@@ -99,6 +108,59 @@ internal class SuspendingStorage : AccountLinkStore, GuildSettingStore, JobState
         after: KvKey?,
         limit: Int,
     ): Result<List<KvEntry>> = dispatched { storage.entriesOfGuild(plugin, guild, after, limit) }
+    //endregion
+
+    //region Subscriptions
+    override suspend fun subscribe(
+        key: SubscriptionKey,
+        subject: SubscriptionSubject,
+        nextPollAt: Instant,
+        cursor: String,
+    ): Result<Subscription> = dispatched { storage.subscribe(key, subject, nextPollAt, cursor) }
+
+    override suspend fun unsubscribe(key: SubscriptionKey): Result<Boolean> = dispatched { storage.unsubscribe(key) }
+
+    override suspend fun read(key: SubscriptionKey): Result<Subscription> = dispatched { storage.read(key) }
+
+    override suspend fun subscriptionsOf(
+        guild: GuildId,
+        after: SubscriptionKey?,
+        limit: Int,
+    ): Result<List<Subscription>> = dispatched { storage.subscriptionsOf(guild, after, limit) }
+
+    override suspend fun subscriptionsDue(
+        kind: SubscriptionKind,
+        now: Instant,
+        after: DuePosition?,
+        limit: Int,
+    ): Result<List<Subscription>> = dispatched { storage.subscriptionsDue(kind, now, after, limit) }
+
+    override suspend fun recordSuccess(
+        key: SubscriptionKey,
+        now: Instant,
+        nextPollAt: Instant,
+        cursor: String,
+    ): Result<Unit> = dispatched { storage.recordSuccess(key, now, nextPollAt, cursor) }
+
+    override suspend fun recordFailure(
+        key: SubscriptionKey,
+        now: Instant,
+        nextPollAt: Instant,
+        error: String,
+        pauseAfter: Int,
+    ): Result<Subscription> = dispatched { storage.recordFailure(key, now, nextPollAt, error, pauseAfter) }
+
+    override suspend fun pause(key: SubscriptionKey, reason: String): Result<Unit> =
+        dispatched { storage.pause(key, reason) }
+
+    override suspend fun resume(key: SubscriptionKey, nextPollAt: Instant): Result<Unit> =
+        dispatched { storage.resume(key, nextPollAt) }
+    //endregion
+
+    //region Erasure
+    override suspend fun eraseUser(user: UserId): Result<ErasureReport> = dispatched { storage.eraseUser(user) }
+
+    override suspend fun eraseGuild(guild: GuildId): Result<ErasureReport> = dispatched { storage.eraseGuild(guild) }
     //endregion
 
     private suspend fun <T> dispatched(call: suspend () -> Result<T>): Result<T> =

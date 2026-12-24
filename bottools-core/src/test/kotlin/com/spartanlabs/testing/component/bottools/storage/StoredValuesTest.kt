@@ -3,24 +3,34 @@ package com.spartanlabs.testing.component.bottools.storage
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.bottools.id.AccountKind
+import com.spartanlabs.bottools.id.ChannelId
 import com.spartanlabs.bottools.id.GameId
 import com.spartanlabs.bottools.id.GuildId
 import com.spartanlabs.bottools.id.JobId
 import com.spartanlabs.bottools.id.PluginId
 import com.spartanlabs.bottools.id.SettingKey
+import com.spartanlabs.bottools.id.SubscriptionKind
 import com.spartanlabs.bottools.id.UserId
 import com.spartanlabs.bottools.storage.AccountLink
+import com.spartanlabs.bottools.storage.DataSetName
+import com.spartanlabs.bottools.storage.DuePosition
+import com.spartanlabs.bottools.storage.ErasureReport
 import com.spartanlabs.bottools.storage.GuildSetting
 import com.spartanlabs.bottools.storage.JobState
 import com.spartanlabs.bottools.storage.KvEntry
 import com.spartanlabs.bottools.storage.KvKey
 import com.spartanlabs.bottools.storage.KvOwner
 import com.spartanlabs.bottools.storage.RecordedTime
+import com.spartanlabs.bottools.storage.Subscription
+import com.spartanlabs.bottools.storage.SubscriptionHealth
+import com.spartanlabs.bottools.storage.SubscriptionKey
+import com.spartanlabs.bottools.storage.SubscriptionSubject
 //endregion
 
 //region 3. Utility / Catch-all
 // 3.2 Kotlin
 // 3.2.1 Standard library
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.Instant
 //endregion
@@ -35,8 +45,10 @@ import kotlin.test.assertNotEquals
 
 /**
  * Component tests - the values a store takes and returns, in isolation: [AccountLink], [GuildSetting], [JobState],
- * [KvKey], [KvEntry], [KvOwner] and [RecordedTime] are equal by every property and print every property but a stored
- * text, each refuses a text or a count it may not hold, and a recorded time holds whole milliseconds.
+ * [KvKey], [KvEntry], [KvOwner], [RecordedTime], [SubscriptionKey], [SubscriptionSubject], [SubscriptionHealth],
+ * [Subscription], [DuePosition] and [ErasureReport] are equal by every property and print every property but a stored
+ * text, each refuses a text or a count it may not hold, a stored time holds whole milliseconds, and a subscription's due
+ * position is its next poll time and its key.
  */
 class StoredValuesTest {
 
@@ -95,6 +107,45 @@ class StoredValuesTest {
             { at },
             { RecordedTime.At(Instant.fromEpochMilliseconds(1_001)) },
         ),
+        listOf(
+            { key() },
+            { key(guild = 2) },
+            { key(channel = 2) },
+            { key(kind = "other") },
+            { key(target = "other") },
+        ),
+        listOf(
+            { SubscriptionSubject.Nobody },
+            { SubscriptionSubject.User(UserId(1)) },
+            { SubscriptionSubject.User(UserId(2)) },
+        ),
+        listOf(
+            { health() },
+            { health(lastPolledAt = at) },
+            { health(lastSucceededAt = at) },
+            { health(nextPollAt = time + 1.milliseconds) },
+            { health(consecutiveFailures = 1) },
+            { health(lastError = "error") },
+            { SubscriptionHealth(RecordedTime.NotYet, RecordedTime.NotYet, time, 0, "", paused = true) },
+        ),
+        listOf(
+            { subscription() },
+            { subscription(key = key(target = "other")) },
+            { subscription(subject = SubscriptionSubject.User(UserId(1))) },
+            { subscription(cursor = "cursor") },
+            { subscription(health = health(consecutiveFailures = 1)) },
+        ),
+        listOf(
+            { DuePosition(time, key()) },
+            { DuePosition(time + 1.milliseconds, key()) },
+            { DuePosition(time, key(target = "other")) },
+        ),
+        listOf(
+            { ErasureReport.Empty },
+            { ErasureReport(mapOf(DataSetName.AccountLinks to 0)) },
+            { ErasureReport(mapOf(DataSetName.AccountLinks to 1)) },
+            { ErasureReport(mapOf(DataSetName.Subscriptions to 1)) },
+        ),
     )
 
     //region Equality and printed form
@@ -115,6 +166,8 @@ class StoredValuesTest {
     fun `a value prints its type and every property but a stored text`() {
         val key = KvKey(PluginId("a"), KvOwner.Global, "text")
         val state = state(nextDueAt = at, consecutiveFailures = 2, cursor = "cursor")
+        val news = key(channel = 2)
+        val polled = SubscriptionHealth(RecordedTime.NotYet, at, time, 2, "error", paused = true)
         val texts = listOf(
             link() to "AccountLink(user=1, game=dota2, kind=steam)",
             GuildSetting(GuildId(1), SettingKey("a"), "value") to "GuildSetting(guild=1, key=a)",
@@ -126,6 +179,18 @@ class StoredValuesTest {
             KvOwner.User(UserId(2)) to "User(user=2)",
             KvOwner.Member(GuildId(1), UserId(2)) to "Member(guild=1, user=2)",
             at to "At(time=1970-01-01T00:00:01Z)",
+            news to "SubscriptionKey(guild=1, channel=2, kind=news)",
+            SubscriptionSubject.Nobody to "Nobody",
+            SubscriptionSubject.User(UserId(3)) to "User(user=3)",
+            polled to "SubscriptionHealth(lastPolledAt=NotYet, lastSucceededAt=At(time=1970-01-01T00:00:01Z), " +
+                "nextPollAt=1970-01-01T00:00:01Z, consecutiveFailures=2, paused=true)",
+            subscription(news, SubscriptionSubject.User(UserId(3)), "cursor", polled) to
+                "Subscription(key=SubscriptionKey(guild=1, channel=2, kind=news), subject=User(user=3), " +
+                "health=SubscriptionHealth(lastPolledAt=NotYet, lastSucceededAt=At(time=1970-01-01T00:00:01Z), " +
+                "nextPollAt=1970-01-01T00:00:01Z, consecutiveFailures=2, paused=true))",
+            DuePosition(time, news) to
+                "DuePosition(dueAt=1970-01-01T00:00:01Z, key=SubscriptionKey(guild=1, channel=2, kind=news))",
+            ErasureReport(mapOf(DataSetName.AccountLinks to 1)) to "ErasureReport(counts={core.account_links=1})",
         )
 
         texts.forEach { (value, text) -> assertEquals(text, value.toString()) }
@@ -143,6 +208,9 @@ class StoredValuesTest {
             assertFailsWith<IllegalArgumentException> {
                 KvEntry(KvKey(PluginId("a"), KvOwner.Global, "text"), text)
             }
+            assertFailsWith<IllegalArgumentException> { key(target = text) }
+            assertFailsWith<IllegalArgumentException> { subscription(cursor = text) }
+            assertFailsWith<IllegalArgumentException> { health(lastError = text) }
         }
     }
 
@@ -159,14 +227,28 @@ class StoredValuesTest {
     }
 
     @Test
+    fun `a target has 1 to 2048 characters`() {
+        listOf("", "a".repeat(2049)).forEach { text ->
+            assertFailsWith<IllegalArgumentException> { key(target = text) }
+        }
+        assertEquals(2048, key(target = "a".repeat(2048)).target.length)
+    }
+
+    @Test
     fun `a job's failures are never fewer than none`() {
         assertFailsWith<IllegalArgumentException> { state(consecutiveFailures = -1) }
     }
+
+    @Test
+    fun `a subscription's failures are never fewer than none`() {
+        assertFailsWith<IllegalArgumentException> { health(consecutiveFailures = -1) }
+    }
     //endregion
 
-    //region Recorded times
+    //region Stored times and positions
     @Test
     fun `a recorded time holds whole milliseconds`() {
+        // The most that can stand below a millisecond, so rounding up would show.
         assertEquals(time, RecordedTime.At(time + 999_999.nanoseconds).time)
         assertEquals(at, RecordedTime.At(time + 1.nanoseconds))
     }
@@ -178,6 +260,20 @@ class StoredValuesTest {
 
         assertEquals(Long.MAX_VALUE, latest.toEpochMilliseconds())
         assertEquals(Long.MIN_VALUE, earliest.toEpochMilliseconds())
+    }
+
+    @Test
+    fun `a next poll time and a due position hold whole milliseconds`() {
+        // The most that can stand below a millisecond, so rounding up would show.
+        val finer = time + 999_999.nanoseconds
+
+        assertEquals(time, health(nextPollAt = finer).nextPollAt)
+        assertEquals(time, DuePosition(finer, key()).dueAt)
+    }
+
+    @Test
+    fun `a subscription's due position is its next poll time and its key`() {
+        assertEquals(DuePosition(time, key()), subscription().duePosition)
     }
     //endregion
 
@@ -196,5 +292,28 @@ class StoredValuesTest {
         consecutiveFailures: Int = 0,
         cursor: String = "",
     ): JobState = JobState(JobId("job"), nextDueAt, lastStartedAt, lastSucceededAt, consecutiveFailures, cursor)
+
+    private fun key(
+        guild: Long = 1,
+        channel: Long = 1,
+        kind: String = "news",
+        target: String = "target",
+    ): SubscriptionKey = SubscriptionKey(GuildId(guild), ChannelId(channel), SubscriptionKind(kind), target)
+
+    private fun health(
+        lastPolledAt: RecordedTime = RecordedTime.NotYet,
+        lastSucceededAt: RecordedTime = RecordedTime.NotYet,
+        nextPollAt: Instant = time,
+        consecutiveFailures: Int = 0,
+        lastError: String = "",
+    ): SubscriptionHealth =
+        SubscriptionHealth(lastPolledAt, lastSucceededAt, nextPollAt, consecutiveFailures, lastError, paused = false)
+
+    private fun subscription(
+        key: SubscriptionKey = key(),
+        subject: SubscriptionSubject = SubscriptionSubject.Nobody,
+        cursor: String = "",
+        health: SubscriptionHealth = health(),
+    ): Subscription = Subscription(key, subject, cursor, health)
     //endregion
 }

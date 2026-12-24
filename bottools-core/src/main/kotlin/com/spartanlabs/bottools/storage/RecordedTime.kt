@@ -23,7 +23,7 @@ public sealed interface RecordedTime {
     public class At(time: Instant) : RecordedTime {
 
         /** The time, in whole milliseconds. */
-        public val time: Instant = Instant.fromEpochMilliseconds(time.toEpochMilliseconds())
+        public val time: Instant = time.toWholeMilliseconds()
 
         /**
          * Compares by [time].
@@ -48,3 +48,11 @@ public sealed interface RecordedTime {
         override fun toString(): String = "At(time=$time)"
     }
 }
+
+/**
+ * This time as a store keeps it: in whole milliseconds.
+ *
+ * @return this time without its part below a millisecond, or the nearest time that a [Long] of milliseconds from the
+ *   epoch holds when this one is further away.
+ */
+internal fun Instant.toWholeMilliseconds(): Instant = Instant.fromEpochMilliseconds(toEpochMilliseconds())

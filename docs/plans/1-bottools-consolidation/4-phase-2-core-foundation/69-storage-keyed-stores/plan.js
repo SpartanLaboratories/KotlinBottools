@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Keyed stores",
   "issueTitle": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
   "function": "`bottools-core` has ids, names and failures, but nothing that stores a bot's data; the earlier framework kept it in XML files found by a guild's name. This run adds the `com.spartanlabs.bottools.storage` package: four ports, `GuildSettingStore`, `PluginKvStore`, `JobStateStore` and `AccountLinkStore`, each method one unit of work that returns a `Result`; `StorageException` with its six kinds; and `DataSetName` and the paging contract the ports share. `InMemoryStorage` implements the four for tests and for a bot that needs no durable data. A contract suite in core's unpublished test fixtures states what every store must do, so the SQLite storage (#6) can run the same tests later. Subscriptions and erasure follow in #71. Unit 6 of #4, with the version kept at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-24T00:15:57Z",
   "parent": {
     "issue": 4,
@@ -23,7 +23,674 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "55020365bdad2e8a5e9ea4c438e9bd0a17ab7f98",
     "date": "2026-12-23"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "beedfda1add0302d131269eed6a24b318e115ba7",
+    "merge": "beedfda1add0302d131269eed6a24b318e115ba7",
+    "pr": 84,
+    "date": "2026-12-24",
+    "at": "2026-12-24T04:13:20Z",
+    "footprint": {
+      "computed": {
+        "base": "8aa0568",
+        "merge": "beedfda",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 89,
+        "add": 49844,
+        "del": 6444,
+        "byKind": {
+          "code": {
+            "files": 21,
+            "add": 2527,
+            "del": 0
+          },
+          "tests": {
+            "files": 26,
+            "add": 1439,
+            "del": 40
+          },
+          "dump": {
+            "files": 1,
+            "add": 238,
+            "del": 0
+          },
+          "build": {
+            "files": 1,
+            "add": 6,
+            "del": 0
+          },
+          "documents": {
+            "files": 11,
+            "add": 2901,
+            "del": 4
+          },
+          "boards": {
+            "files": 29,
+            "add": 42733,
+            "del": 6400
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 37,
+          "add": 45617,
+          "del": 6400,
+          "kinds": {
+            "documents": 2884,
+            "boards": 49133
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 23,
+              "add": 39654,
+              "del": 6279,
+              "kinds": {
+                "documents": 2884,
+                "boards": 43049
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 20,
+                  "add": 38689,
+                  "del": 6100,
+                  "kinds": {
+                    "documents": 2884,
+                    "boards": 41905
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/",
+                      "files": 17,
+                      "add": 38107,
+                      "del": 6069,
+                      "kinds": {
+                        "documents": 2884,
+                        "boards": 41292
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 14,
+              "add": 5963,
+              "del": 121,
+              "kinds": {
+                "boards": 6084
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/storage/",
+                  "files": 4,
+                  "add": 5827,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 5827
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/ids-and-names/",
+                  "files": 3,
+                  "add": 33,
+                  "del": 32,
+                  "kinds": {
+                    "boards": 65
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/logging-events/",
+                  "files": 2,
+                  "add": 15,
+                  "del": 13,
+                  "kinds": {
+                    "boards": 28
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/text-codecs/",
+                  "files": 1,
+                  "add": 4,
+                  "del": 2,
+                  "kinds": {
+                    "boards": 6
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 49,
+          "add": 4210,
+          "del": 40,
+          "kinds": {
+            "code": 2527,
+            "tests": 1479,
+            "dump": 238,
+            "build": 6
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 47,
+              "add": 3966,
+              "del": 40,
+              "kinds": {
+                "code": 2527,
+                "tests": 1479
+              },
+              "system": null,
+              "systems": 1,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 26,
+                  "add": 1439,
+                  "del": 40,
+                  "kinds": {
+                    "tests": 1479
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 26,
+                      "add": 1439,
+                      "del": 40,
+                      "kinds": {
+                        "tests": 1479
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 16,
+                  "add": 1410,
+                  "del": 0,
+                  "kinds": {
+                    "code": 1410
+                  },
+                  "system": "storage",
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 16,
+                      "add": 1410,
+                      "del": 0,
+                      "kinds": {
+                        "code": 1410
+                      },
+                      "system": "storage"
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/testFixtures/",
+                  "files": 5,
+                  "add": 1117,
+                  "del": 0,
+                  "kinds": {
+                    "code": 1117
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/testFixtures/kotlin/",
+                      "files": 5,
+                      "add": 1117,
+                      "del": 0,
+                      "kinds": {
+                        "code": 1117
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "bottools-core/api/",
+              "files": 1,
+              "add": 238,
+              "del": 0,
+              "kinds": {
+                "dump": 238
+              },
+              "system": null
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
+          "add": 10954,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/plan.js",
+          "add": 5300,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/plan.json",
+          "add": 5297,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+          "add": 3262,
+          "del": 1792,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.js",
+          "add": 3250,
+          "del": 1782,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.json",
+          "add": 3250,
+          "del": 1782,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/storage/index.html",
+          "add": 4099,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/plan.md",
+          "add": 2323,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/storage/content.json",
+          "add": 1614,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html",
+          "add": 1312,
+          "del": 245,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/plan.js",
+          "add": 1299,
+          "del": 234,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/plan.json",
+          "add": 1299,
+          "del": 234,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/PluginKvStoreContract.kt",
+          "add": 441,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 323,
+          "del": 61,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 321,
+          "del": 59,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 321,
+          "del": 59,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt",
+          "add": 342,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt",
+          "add": 268,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/consequences.md",
+          "add": 256,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/final-implementation.md",
+          "add": 240,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "add": 238,
+          "del": 0,
+          "bin": false,
+          "kind": "dump",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/JobStateStoreContract.kt",
+          "add": 238,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 202,
+          "del": 17,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/AccountLinkStoreContract.kt",
+          "add": 208,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
+          "add": 200,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 190,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 190,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/GuildSettingStoreContract.kt",
+          "add": 160,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/PluginKvStore.kt",
+          "add": 154,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/InMemoryStorageNonFunctionalTest.kt",
+          "add": 134,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvOwner.kt",
+          "add": 113,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StorageException.kt",
+          "add": 113,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 60,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/storage/SuspendingStorage.kt",
+          "add": 106,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/storage/workspace.dsl",
+          "add": 103,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/JobStateStore.kt",
+          "add": 101,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/DataSetName.kt",
+          "add": 93,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StorageExceptionTest.kt",
+          "add": 90,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StorageNamesDeterministicTest.kt",
+          "add": 90,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/AccountLinkStore.kt",
+          "add": 85,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/StoredValuesNonFunctionalTest.kt",
+          "add": 85,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/GuildSettingStore.kt",
+          "add": 79,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/JobState.kt",
+          "add": 71,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/ContractSupport.kt",
+          "add": 70,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/AccountLink.kt",
+          "add": 63,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvKey.kt",
+          "add": 57,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/GuildSetting.kt",
+          "add": 54,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StoredTextDeterministicTest.kt",
+          "add": 54,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/DataSetNameTest.kt",
+          "add": 53,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/RecordedTimeDeterministicTest.kt",
+          "add": 53,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 39,
+        "add": 566,
+        "del": 112
+      }
+    }
+  },
   "systems": [
     {
       "slug": "storage",
@@ -35,10 +702,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-24T02:58:55Z",
-    "updated": "2026-12-24T03:59:50Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-24T04:18:35Z",
+    "updated": "2026-12-24T04:18:35Z",
+    "detail": "Landed in PR #84.",
     "steps": [
       "sizing",
       "interview",
@@ -53,9 +720,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -342,9 +1007,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-24T03:59:50Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-24T04:18:35Z"
     },
     "history": {
       "sizing": [
@@ -1008,6 +1672,103 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-24T02:58:55Z",
+          "ended": "2026-12-24T04:01:59Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-24T03:59:50Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-24T03:01:29Z",
+                "finished": "2026-12-24T03:11:52Z",
+                "report": "The documentation check found seven items, each a comment, an import or a layout point."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-24T03:11:52Z",
+                "finished": "2026-12-24T03:27:16Z",
+                "report": "The documentation findings are applied; the module check passes with 492 tests and the Dokka build has no warnings."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-24T03:27:16Z",
+                "report": "The documentation findings are applied; the module check passes with 492 tests and the Dokka build has no warnings."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-24T03:27:16Z",
+                "finished": "2026-12-24T03:44:42Z",
+                "report": "The plan records are reconciled; the README and CHANGELOG needed no change."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-24T03:44:42Z",
+                "report": "The plan records are reconciled; the README and CHANGELOG needed no change."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-24T03:46:38Z",
+                "finished": "2026-12-24T03:57:04Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-24T03:57:04Z",
+                "finished": "2026-12-24T03:59:50Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-24T04:01:59Z",
+          "ended": "2026-12-24T04:02:39Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-24T04:01:59Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-24T04:02:39Z",
+          "ended": "2026-12-24T04:18:35Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-24T04:14:06Z"
+          },
+          "detail": "Landed in PR #84."
+        }
       ]
     },
     "next": null,
@@ -1175,6 +1936,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-24",
       "ref": "plan.md",
       "note": "six stages, from the names and failures to a last one that proves the module, what it publishes and the API reference, with the consequences; the plan adds the options it weighed on what a removal returns, the length and the characters of a stored text, the due time after a failure, the form of the value types and how the suite compares an exception, and the phase design carries a dated note on the points this unit settles"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-24",
+      "ref": "PR #84",
+      "note": "merged as beedfda"
     }
   ],
   "trail": [
@@ -1353,6 +2121,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-24",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "Landed in PR #84, merge beedfda",
+      "ref": "PR #84"
     }
   ],
   "rows": [
@@ -1415,47 +2199,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../research/storage-port-shapes.md#5-pitfalls-and-regrets"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StorageException.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StorageExceptionTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StorageNamesDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/StoredValuesNonFunctionalTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "`StorageException` was built abstract with an internal constructor, over six open kinds: `NotFound`, `Conflict`, `Busy`, `SchemaTooNew`, `Corrupt` and `Unexpected`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The messages were built from constant text and fields that hold no stored text. A test shows that no refused text and no missed key appears in the failure about it; a cause keeps the message of the layer below.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The gating set also reads how long the call waited from a `Busy` failure.",
-            "why": "With the plan's four smoke cases alone, a break in this part would pass the gating set.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "The gating set also reads what the other failure kinds carry, `Conflict`, `SchemaTooNew`, `Corrupt` and `Unexpected`, and checks that a blank reason and a blank detail are refused.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "The gating set also checks that a miss in each of the four stores, a `NotFound`, names the dataset it was looked for in.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1522,6 +2265,47 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.3, §6.2, §8.3, §8.4",
         "link": "plan.md#53-the-failure-kinds"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StorageException.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StorageExceptionTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StorageNamesDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/StoredValuesNonFunctionalTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "`StorageException` was built abstract with an internal constructor, over six open kinds: `NotFound`, `Conflict`, `Busy`, `SchemaTooNew`, `Corrupt` and `Unexpected`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The messages were built from constant text and fields that hold no stored text. A test shows that no refused text and no missed key appears in the failure about it; a cause keeps the message of the layer below.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The gating set also reads how long the call waited from a `Busy` failure.",
+            "why": "With the plan's four smoke cases alone, a break in this part would pass the gating set.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "The gating set also reads what the other failure kinds carry, `Conflict`, `SchemaTooNew`, `Corrupt` and `Unexpected`, and checks that a blank reason and a blank detail are refused.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "The gating set also checks that a miss in each of the four stores, a `NotFound`, names the dataset it was looked for in.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          }
+        ]
       }
     },
     {
@@ -1559,45 +2343,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#12-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`DataSetName` was built as a comparable value class over the names' own validator, `NameSyntax`, with a bound of 67 characters: the names' 64 and the prefix `kv.`. A test gave a plugin id of 64 characters its dataset.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`DataSetName.JobStates` was given the name `core.job_states`, beside `core.account_links` and `core.guild_settings`, and a test pins all three.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/DataSetName.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/DataSetNameTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StorageNamesDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "`StorageNamesDeterministicTest` has two cases beyond the plan's: the texts `DataSetName.parse` reads and refuses, names of 67 and of 68 characters among them, and the order of names.",
-            "why": "It is a pure function of its input, and the deterministic set pins such functions at their edges.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-deterministic-set-has-five-more-cases-in-two-new-classes-and-one-that-the-plan-lists"
-          },
-          {
-            "what": "The gating set also makes a plugin's dataset name and reads it from text.",
-            "why": "With the plan's four smoke cases alone, a break in this part would pass the gating set.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "The gating set also sorts and prints the three constant names, `core.account_links`, `core.guild_settings` and `core.job_states`.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1653,6 +2398,45 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.4, §6.2, §8.3, §9",
         "link": "plan.md#54-names-keys-and-values"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`DataSetName` was built as a comparable value class over the names' own validator, `NameSyntax`, with a bound of 67 characters: the names' 64 and the prefix `kv.`. A test gave a plugin id of 64 characters its dataset.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`DataSetName.JobStates` was given the name `core.job_states`, beside `core.account_links` and `core.guild_settings`, and a test pins all three.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/DataSetName.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/DataSetNameTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StorageNamesDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "`StorageNamesDeterministicTest` has two cases beyond the plan's: the texts `DataSetName.parse` reads and refuses, names of 67 and of 68 characters among them, and the order of names.",
+            "why": "It is a pure function of its input, and the deterministic set pins such functions at their edges.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-deterministic-set-has-five-more-cases-in-two-new-classes-and-one-that-the-plan-lists"
+          },
+          {
+            "what": "The gating set also makes a plugin's dataset name and reads it from text.",
+            "why": "With the plan's four smoke cases alone, a break in this part would pass the gating set.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "The gating set also sorts and prints the three constant names, `core.account_links`, `core.guild_settings` and `core.job_states`.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          }
+        ]
       }
     },
     {
@@ -1714,65 +2498,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#76-storage-ports"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/Paging.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/PluginKvStore.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/PluginKvStoreContract.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/ContractSupport.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/InMemoryStorageNonFunctionalTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/PageLimitDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "The two scans of `PluginKvStore` were built with a `limit` from 1 to `MAX_PAGE_LIMIT`, which is 1000, and an exclusive `after`, the key of the last entry received. A scan goes on after an entry that is gone.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A position from another plugin's or guild's scan was made an `IllegalArgumentException`, as a limit out of range is, and the suite checks each refusal.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A page was built as a plain list of `KvEntry`, with no page type and no token.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`PageLimitDeterministicTest`, a class the plan does not list, has one case: a limit of 1 and of 1000 is accepted, and 0 and 1001 are refused with their message.",
-            "why": "It is a pure function of its input, and the deterministic set pins such functions at their edges.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-deterministic-set-has-five-more-cases-in-two-new-classes-and-one-that-the-plan-lists"
-          },
-          {
-            "what": "The gating set also gives a scan a limit of 0, which it refuses.",
-            "why": "With the plan's four smoke cases alone, a break in this part would pass the gating set.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "The gating set also reads a page with a limit of `MAX_PAGE_LIMIT`, its entries in order.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "`PluginKvStoreContract` also holds a guild's scan to what the plan's cases hold a plugin's scan to: it goes on after an entry that is gone, it meets an entry written during the scan after its position, and a page it returned does not change with a later write.",
-            "why": "A store can read a guild's page by another query than a plugin's, so a break in one of them does not show in the other.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#three-contracts-have-more-cases"
-          },
-          {
-            "what": "The gating set also reads on from a position in a plugin's scan and in a guild's, up to the limit, and a guild's scan stops at the guild's last entry.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1848,6 +2573,65 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.6, §6.6, §8.2, §9",
         "link": "plan.md#56-order-and-pages"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/Paging.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/PluginKvStore.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/PluginKvStoreContract.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/ContractSupport.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/InMemoryStorageNonFunctionalTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/PageLimitDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "The two scans of `PluginKvStore` were built with a `limit` from 1 to `MAX_PAGE_LIMIT`, which is 1000, and an exclusive `after`, the key of the last entry received. A scan goes on after an entry that is gone.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A position from another plugin's or guild's scan was made an `IllegalArgumentException`, as a limit out of range is, and the suite checks each refusal.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A page was built as a plain list of `KvEntry`, with no page type and no token.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`PageLimitDeterministicTest`, a class the plan does not list, has one case: a limit of 1 and of 1000 is accepted, and 0 and 1001 are refused with their message.",
+            "why": "It is a pure function of its input, and the deterministic set pins such functions at their edges.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-deterministic-set-has-five-more-cases-in-two-new-classes-and-one-that-the-plan-lists"
+          },
+          {
+            "what": "The gating set also gives a scan a limit of 0, which it refuses.",
+            "why": "With the plan's four smoke cases alone, a break in this part would pass the gating set.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "The gating set also reads a page with a limit of `MAX_PAGE_LIMIT`, its entries in order.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "`PluginKvStoreContract` also holds a guild's scan to what the plan's cases hold a plugin's scan to: it goes on after an entry that is gone, it meets an entry written during the scan after its position, and a page it returned does not change with a later write.",
+            "why": "A store can read a guild's page by another query than a plugin's, so a break in one of them does not show in the other.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#three-contracts-have-more-cases"
+          },
+          {
+            "what": "The gating set also reads on from a position in a plugin's scan and in a guild's, up to the limit, and a guild's scan stops at the guild's last entry.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          }
+        ]
       }
     },
     {
@@ -1917,65 +2701,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#52-rules-that-hold-for-every-store"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/GuildSetting.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/GuildSettingStore.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/GuildSettingStoreContract.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryGuildSettingStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingGuildSettingStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "`GuildSettingStore.clear` was built to return `Result<Boolean>`, and a case of the suite checks both answers and that every other setting stays.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`GuildSetting` was built with no length limit on its value. The suite reads back an empty value and a long one as they were given.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`settingsOf` was built to return a guild's settings in one list, in the order of their keys, and an empty list for a guild without any.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`GuildSettingStoreContract` has a case beyond the plan's: `clear` for a guild that never had a setting succeeds with `false`.",
-            "why": "The plan's cases remove from a guild, a user or a plugin that was written before, and `InMemoryStorage` has another path for one that never was.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#three-contracts-have-more-cases"
-          },
-          {
-            "what": "The gating set also lists a guild's settings, through `settingsOf`, and gives the store a value that holds U+0000, which it refuses.",
-            "why": "With the plan's four smoke cases alone, a break in this part would pass the gating set.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "`StoredValuesTest` also compares the whole printed form of `GuildSetting`, which leaves out the value.",
-            "why": "The plan's test shows that no stored text is printed, which a printed form that says nothing would pass too.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-values-component-test-has-one-more-case"
-          },
-          {
-            "what": "The gating set also checks that two equal `GuildSetting` values are equal and that neither prints its value.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "The gating set also checks that two `GuildSetting` values that differ in their text are not equal.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2050,6 +2775,65 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §6.4, §6.6, §8.2, §9",
         "link": "plan.md#66-pagingkt-and-the-four-stores"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/GuildSetting.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/GuildSettingStore.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/GuildSettingStoreContract.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryGuildSettingStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingGuildSettingStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "`GuildSettingStore.clear` was built to return `Result<Boolean>`, and a case of the suite checks both answers and that every other setting stays.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`GuildSetting` was built with no length limit on its value. The suite reads back an empty value and a long one as they were given.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`settingsOf` was built to return a guild's settings in one list, in the order of their keys, and an empty list for a guild without any.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`GuildSettingStoreContract` has a case beyond the plan's: `clear` for a guild that never had a setting succeeds with `false`.",
+            "why": "The plan's cases remove from a guild, a user or a plugin that was written before, and `InMemoryStorage` has another path for one that never was.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#three-contracts-have-more-cases"
+          },
+          {
+            "what": "The gating set also lists a guild's settings, through `settingsOf`, and gives the store a value that holds U+0000, which it refuses.",
+            "why": "With the plan's four smoke cases alone, a break in this part would pass the gating set.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "`StoredValuesTest` also compares the whole printed form of `GuildSetting`, which leaves out the value.",
+            "why": "The plan's test shows that no stored text is printed, which a printed form that says nothing would pass too.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-values-component-test-has-one-more-case"
+          },
+          {
+            "what": "The gating set also checks that two equal `GuildSetting` values are equal and that neither prints its value.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "The gating set also checks that two `GuildSetting` values that differ in their text are not equal.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          }
+        ]
       }
     },
     {
@@ -2120,83 +2904,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#52-rules-that-hold-for-every-store"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoredText.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvOwner.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvKey.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvEntry.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/PluginKvStore.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/PluginKvStoreContract.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryPluginKvStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingPluginKvStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StoredTextDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "`update` was built to run its transform at most once, with no retry. The suite makes updates at once and checks that each ran its transform once, on what the one before it stored; a transform that throws writes nothing.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`KvKey` was built to take a text of 1 to 256 characters, counted as Unicode code points, by the one rule for stored texts, `StoredText`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`KvOwner` was built with its four cases: the plugin as a whole, a guild, a user and a member of a guild. One text under each owner is an entry of its own.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The two paged scans were built as `entriesOfPlugin`, over all of a plugin's owners, and `entriesOfGuild`, for one guild and its members.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`remove` was built to return `Result<Boolean>`, and a case of the suite checks both answers and that every other entry stays.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`PluginKvStoreContract` was given a case beyond the plan's: `remove` for a plugin that never had an entry succeeds with `false`.",
-            "why": "The plan's cases remove from a guild, a user or a plugin that was written before, and `InMemoryStorage` has another path for one that never was.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#three-contracts-have-more-cases"
-          },
-          {
-            "what": "The gating set also lists a guild's entries, through `entriesOfGuild`, and gives a key an empty text, which it refuses.",
-            "why": "With the plan's four smoke cases alone, a break in this part would pass the gating set.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "`StoredValuesTest` also compares the whole printed form of `KvKey`, `KvEntry` and the three owners that hold an id; the key's text and the entry's value are left out.",
-            "why": "The plan's test shows that no stored text is printed, which a printed form that says nothing would pass too.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-values-component-test-has-one-more-case"
-          },
-          {
-            "what": "The gating set also stores an entry for each of the four cases of `KvOwner` and reads them back in order, and checks that `KvKey` and `KvEntry` are equal by what they hold and print no stored text.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "`PluginKvStoreContract` was given three more cases, for a guild's scan: four beyond the plan's, and 25 in all.",
-            "why": "A store can read a guild's page by another query than a plugin's, so a break in one of them does not show in the other.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#three-contracts-have-more-cases"
-          },
-          {
-            "what": "The gating set also checks that two `KvKey` or `KvEntry` values that differ in their text are not equal, and that two values of `KvOwner` are equal only when they are the same owner.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2316,6 +3023,83 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §5.4, §5.7, §6.3, §6.5, §6.6, §8.2, §9",
         "link": "plan.md#57-update"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoredText.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvOwner.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvKey.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/KvEntry.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/PluginKvStore.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/PluginKvStoreContract.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryPluginKvStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingPluginKvStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StoredTextDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "`update` was built to run its transform at most once, with no retry. The suite makes updates at once and checks that each ran its transform once, on what the one before it stored; a transform that throws writes nothing.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`KvKey` was built to take a text of 1 to 256 characters, counted as Unicode code points, by the one rule for stored texts, `StoredText`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`KvOwner` was built with its four cases: the plugin as a whole, a guild, a user and a member of a guild. One text under each owner is an entry of its own.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The two paged scans were built as `entriesOfPlugin`, over all of a plugin's owners, and `entriesOfGuild`, for one guild and its members.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`remove` was built to return `Result<Boolean>`, and a case of the suite checks both answers and that every other entry stays.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`PluginKvStoreContract` was given a case beyond the plan's: `remove` for a plugin that never had an entry succeeds with `false`.",
+            "why": "The plan's cases remove from a guild, a user or a plugin that was written before, and `InMemoryStorage` has another path for one that never was.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#three-contracts-have-more-cases"
+          },
+          {
+            "what": "The gating set also lists a guild's entries, through `entriesOfGuild`, and gives a key an empty text, which it refuses.",
+            "why": "With the plan's four smoke cases alone, a break in this part would pass the gating set.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "`StoredValuesTest` also compares the whole printed form of `KvKey`, `KvEntry` and the three owners that hold an id; the key's text and the entry's value are left out.",
+            "why": "The plan's test shows that no stored text is printed, which a printed form that says nothing would pass too.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-values-component-test-has-one-more-case"
+          },
+          {
+            "what": "The gating set also stores an entry for each of the four cases of `KvOwner` and reads them back in order, and checks that `KvKey` and `KvEntry` are equal by what they hold and print no stored text.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "`PluginKvStoreContract` was given three more cases, for a guild's scan: four beyond the plan's, and 25 in all.",
+            "why": "A store can read a guild's page by another query than a plugin's, so a break in one of them does not show in the other.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#three-contracts-have-more-cases"
+          },
+          {
+            "what": "The gating set also checks that two `KvKey` or `KvEntry` values that differ in their text are not equal, and that two values of `KvOwner` are equal only when they are the same owner.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          }
+        ]
       }
     },
     {
@@ -2386,65 +3170,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "signature": "recordFailure(job): Result<JobState>"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/RecordedTime.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/JobState.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/JobStateStore.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/JobStateStoreContract.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryJobStateStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingJobStateStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/RecordedTimeDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "`recordFailure(job, nextDueAt)` was built to store the next due time together with the failure, and it keeps the rest of the state.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`recordFailure` was built to return the updated `JobState`. The suite records failures at once and checks that each is counted and that each call returns its own count.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`RecordedTime` was built as `NotYet` or `At` a time in whole milliseconds, and `JobState` uses it for its due time, its last start and its last success.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`clear` was built to return `Result<Boolean>`, and a case of the suite checks both answers and that every other job's state stays.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`RecordedTimeDeterministicTest`, a class the plan does not list, has two cases: `RecordedTime.At` drops the part of a time below a millisecond, and keeps a time beyond a `Long` of milliseconds at its bound.",
-            "why": "It is a pure function of its input, and the deterministic set pins such functions at their edges.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-deterministic-set-has-five-more-cases-in-two-new-classes-and-one-that-the-plan-lists"
-          },
-          {
-            "what": "`StoredValuesTest` also compares the whole printed form of `JobState`, which leaves out the cursor, and of `RecordedTime.At`.",
-            "why": "The plan's test shows that no stored text is printed, which a printed form that says nothing would pass too.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-values-component-test-has-one-more-case"
-          },
-          {
-            "what": "The gating set also compares a whole `JobState` after a start, with its `RecordedTime` values, checks that a negative count of failures is refused, and that `JobState` is equal by what it holds and prints no cursor.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "The gating set also compares the whole `JobState` after a failure, a success and another failure, and checks that two states that differ in their cursor are not equal, nor `RecordedTime.NotYet` and an `At`.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2531,6 +3256,65 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.5, §6.3, §6.4, §6.6, §8.2, §9",
         "link": "plan.md#55-job-states"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/RecordedTime.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/JobState.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/JobStateStore.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/JobStateStoreContract.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryJobStateStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingJobStateStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/RecordedTimeDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "`recordFailure(job, nextDueAt)` was built to store the next due time together with the failure, and it keeps the rest of the state.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`recordFailure` was built to return the updated `JobState`. The suite records failures at once and checks that each is counted and that each call returns its own count.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`RecordedTime` was built as `NotYet` or `At` a time in whole milliseconds, and `JobState` uses it for its due time, its last start and its last success.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`clear` was built to return `Result<Boolean>`, and a case of the suite checks both answers and that every other job's state stays.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`RecordedTimeDeterministicTest`, a class the plan does not list, has two cases: `RecordedTime.At` drops the part of a time below a millisecond, and keeps a time beyond a `Long` of milliseconds at its bound.",
+            "why": "It is a pure function of its input, and the deterministic set pins such functions at their edges.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-deterministic-set-has-five-more-cases-in-two-new-classes-and-one-that-the-plan-lists"
+          },
+          {
+            "what": "`StoredValuesTest` also compares the whole printed form of `JobState`, which leaves out the cursor, and of `RecordedTime.At`.",
+            "why": "The plan's test shows that no stored text is printed, which a printed form that says nothing would pass too.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-values-component-test-has-one-more-case"
+          },
+          {
+            "what": "The gating set also compares a whole `JobState` after a start, with its `RecordedTime` values, checks that a negative count of failures is refused, and that `JobState` is equal by what it holds and prints no cursor.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "The gating set also compares the whole `JobState` after a failure, a success and another failure, and checks that two states that differ in their cursor are not equal, nor `RecordedTime.NotYet` and an `At`.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          }
+        ]
       }
     },
     {
@@ -2584,69 +3368,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#51-shape"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/AccountLink.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/AccountLinkStore.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/AccountLinkStoreContract.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryAccountLinkStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingAccountLinkStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "`link` was built to create the link or replace the one the user has for that game. The suite also links one account to two users.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`unlink` was built to return `Result<Boolean>`, and the suite checks both answers and that every other link stays.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`AccountLink` was built to take an account of 1 to 256 characters, counted as Unicode code points, and leaves it out when it is printed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`linksFor` was built to return one link for each user of the set who has one, in the order of the users' ids. It has no page limit, and the suite reads more links than a page holds.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`AccountLinkStoreContract` has a case beyond the plan's: `unlink` for a user who never linked an account succeeds with `false`.",
-            "why": "The plan's cases remove from a guild, a user or a plugin that was written before, and `InMemoryStorage` has another path for one that never was.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#three-contracts-have-more-cases"
-          },
-          {
-            "what": "The gating set also lists links, through `linksOf` and `linksFor`.",
-            "why": "With the plan's four smoke cases alone, a break in this part would pass the gating set.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "`StoredValuesTest` also compares the whole printed form of `AccountLink`, which leaves out the account.",
-            "why": "The plan's test shows that no stored text is printed, which a printed form that says nothing would pass too.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-values-component-test-has-one-more-case"
-          },
-          {
-            "what": "The gating set also checks that two equal `AccountLink` values are equal and that neither prints its account.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "The gating set also checks that two `AccountLink` values that differ in their account are not equal.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2732,6 +3453,69 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §5.6, §6.4, §6.6, §8.2",
         "link": "plan.md#66-pagingkt-and-the-four-stores"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/AccountLink.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/AccountLinkStore.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/AccountLinkStoreContract.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryAccountLinkStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingAccountLinkStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "`link` was built to create the link or replace the one the user has for that game. The suite also links one account to two users.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`unlink` was built to return `Result<Boolean>`, and the suite checks both answers and that every other link stays.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`AccountLink` was built to take an account of 1 to 256 characters, counted as Unicode code points, and leaves it out when it is printed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`linksFor` was built to return one link for each user of the set who has one, in the order of the users' ids. It has no page limit, and the suite reads more links than a page holds.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`AccountLinkStoreContract` has a case beyond the plan's: `unlink` for a user who never linked an account succeeds with `false`.",
+            "why": "The plan's cases remove from a guild, a user or a plugin that was written before, and `InMemoryStorage` has another path for one that never was.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#three-contracts-have-more-cases"
+          },
+          {
+            "what": "The gating set also lists links, through `linksOf` and `linksFor`.",
+            "why": "With the plan's four smoke cases alone, a break in this part would pass the gating set.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "`StoredValuesTest` also compares the whole printed form of `AccountLink`, which leaves out the account.",
+            "why": "The plan's test shows that no stored text is printed, which a printed form that says nothing would pass too.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-values-component-test-has-one-more-case"
+          },
+          {
+            "what": "The gating set also checks that two equal `AccountLink` values are equal and that neither prints its account.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "The gating set also checks that two `AccountLink` values that differ in their account are not equal.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          }
+        ]
       }
     },
     {
@@ -2793,49 +3577,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../research/storage-port-shapes.md#63-inmemorystorage"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryAccountLinkStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryGuildSettingStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryJobStateStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryPluginKvStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/InMemoryStorageNonFunctionalTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "`InMemoryStorage` was built with one JVM lock that guards every map, and the block it runs is no suspend function, so the compiler refuses a suspension inside it. Calls from eight threads lost nothing and tore no page.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A scan was built to start at its position in a sorted map and to stop at the page's limit or the guild's end. A test compared a page before 1,000 and before 100,000 later entries and allows at most ten times the time, a margin for noise.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`InMemoryStorageGatingTest` was given five cases beyond the plan's four: the lists of account links, those of a guild's settings and entries, the refusal of a text and of a page limit outside their rules, a dataset's name made and read, and the wait a `Busy` failure reports.",
-            "why": "With the plan's cases alone, a break in these reads, in the two refusals, in `DataSetName` or in a failure kind other than `NotFound` would pass the gating set.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "`InMemoryStorageGatingTest` was given six more cases, eleven beyond the plan's four and 15 in all: the other failure kinds, three refusals, a job's whole state, every kind of owner on the largest page, the order of dataset names, and the stored values' equality and printed form.",
-            "why": "With the cases the gating set had before, a break in this part would pass it.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          },
-          {
-            "what": "`InMemoryStorageGatingTest` was given six more cases, 17 beyond the plan's four and 21 in all: the scans from a position, a plugin's and a guild's, a job's whole state after a failure and a success, the dataset a miss names, and what makes two stored values or two owners unequal.",
-            "why": "With them, every operation of the four stores has a gating case that asserts what it returns or stores, and every failure kind has one. The set does not cover every refusal, nor the exact printed form of the value types: both are recorded as known gaps, and the component set checks them.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2914,6 +3655,49 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.8, §6.7, §8.3, §8.5, §8.6, §9",
         "link": "plan.md#58-the-in-memory-store"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryAccountLinkStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryGuildSettingStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryJobStateStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryPluginKvStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/InMemoryStorageNonFunctionalTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "`InMemoryStorage` was built with one JVM lock that guards every map, and the block it runs is no suspend function, so the compiler refuses a suspension inside it. Calls from eight threads lost nothing and tore no page.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A scan was built to start at its position in a sorted map and to stop at the page's limit or the guild's end. A test compared a page before 1,000 and before 100,000 later entries and allows at most ten times the time, a margin for noise.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`InMemoryStorageGatingTest` was given five cases beyond the plan's four: the lists of account links, those of a guild's settings and entries, the refusal of a text and of a page limit outside their rules, a dataset's name made and read, and the wait a `Busy` failure reports.",
+            "why": "With the plan's cases alone, a break in these reads, in the two refusals, in `DataSetName` or in a failure kind other than `NotFound` would pass the gating set.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "`InMemoryStorageGatingTest` was given six more cases, eleven beyond the plan's four and 15 in all: the other failure kinds, three refusals, a job's whole state, every kind of owner on the largest page, the order of dataset names, and the stored values' equality and printed form.",
+            "why": "With the cases the gating set had before, a break in this part would pass it.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          },
+          {
+            "what": "`InMemoryStorageGatingTest` was given six more cases, 17 beyond the plan's four and 21 in all: the scans from a position, a plugin's and a guild's, a job's whole state after a failure and a success, the dataset a miss names, and what makes two stored values or two owners unequal.",
+            "why": "With them, every operation of the four stores has a gating case that asserts what it returns or stores, and every failure kind has one. The set does not cover every refusal, nor the exact printed form of the value types: both are recorded as known gaps, and the component set checks them.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#the-gating-set-has-seventeen-more-cases"
+          }
+        ]
       }
     },
     {
@@ -2967,34 +3751,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../research/implementation-opt-in-and-binary-surface.md#6-recommendation-for-this-repo"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/AccountLinkStore.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/GuildSettingStore.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/JobStateStore.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/PluginKvStore.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePortsGateTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/annotation/ClassFileText.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalBotToolsApiTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalForInheritanceBotToolsApiTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/SupportedExtensionTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextParserTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "Each of the four interfaces was built with `@SubclassOptInRequired` and `ExperimentalForInheritanceBotToolsApi`. Calling a store needs nothing, and neither does using `InMemoryStorage`, which opts in itself.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`StoragePortsGateTest` was added and reads each interface's class file. It failed when the gate was taken off `JobStateStore` for a try, and passes with it back. The reader of class files moved to one helper, which five older tests use too.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3068,6 +3824,34 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.9, §6.8, §8.3, §8.8, §9",
         "link": "plan.md#59-the-gate"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/AccountLinkStore.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/GuildSettingStore.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/JobStateStore.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/PluginKvStore.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePortsGateTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/annotation/ClassFileText.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalBotToolsApiTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalForInheritanceBotToolsApiTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/SupportedExtensionTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextParserTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "Each of the four interfaces was built with `@SubclassOptInRequired` and `ExperimentalForInheritanceBotToolsApi`. Calling a store needs nothing, and neither does using `InMemoryStorage`, which opts in itself.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`StoragePortsGateTest` was added and reads each interface's class file. It failed when the gate was taken off `JobStateStore` for a try, and passes with it back. The reader of class files moved to one helper, which five older tests use too.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3138,58 +3922,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#9-risks-and-edge-cases"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "files": [
-          "bottools-core/build.gradle.kts",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/AccountLinkStoreContract.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/GuildSettingStoreContract.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/JobStateStoreContract.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/PluginKvStoreContract.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/ContractSupport.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/storage/SuspendingStorage.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryAccountLinkStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryGuildSettingStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryJobStateStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryPluginKvStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingAccountLinkStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingGuildSettingStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingJobStateStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingPluginKvStoreTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "The suite was built as four abstract classes, one per store and 65 cases in all, six more than planned, in the test fixtures of `bottools-core`. The generated POM and module metadata name neither the fixtures nor a test library.",
-            "state": "amended",
-            "ref": "final-implementation.md#three-contracts-have-more-cases",
-            "excerpt": {
-              "ref": "final-implementation.md#three-contracts-have-more-cases",
-              "heading": "Three contracts have more cases",
-              "paragraph": "Departs from: plan §8.2, 59 cases. · As built: 65 cases, which run twice. Three of the new ones remove something from a store that holds nothing, and expect `Result.success(false)`: · `AccountLinkStoreContract`: `unlink for a user who never linked an account removes nothing`; · `GuildSettingStoreContract`: `clear for a guild that never had a setting removes nothing`; · `PluginKvStoreContract`: `remove for a plugin that never had an entry removes nothing`.",
-              "hash": "5f533876a94c"
-            }
-          },
-          {
-            "text": "It ran over `InMemoryStorage` and over `SuspendingStorage`, which runs every call on another dispatcher, and passed over both: 130 cases.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The suite was given three cases beyond the plan's 59, which run twice: `AccountLinkStoreContract`, `GuildSettingStoreContract` and `PluginKvStoreContract` got one more each, a removal from a store that holds nothing, which succeeds with `false`.",
-            "why": "The plan's cases remove from a guild, a user or a plugin that was written before, and `InMemoryStorage` has another path for one that never was.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#three-contracts-have-more-cases"
-          },
-          {
-            "what": "`PluginKvStoreContract` was given three more cases, for a guild's scan, so the suite has 65 cases, six beyond the plan's 59.",
-            "why": "A store can read a guild's page by another query than a plugin's, so a break in one of them does not show in the other.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#three-contracts-have-more-cases"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3274,6 +4006,58 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.10, §6.1, §8.1 to §8.3, §8.8",
         "link": "plan.md#510-the-contract-suite"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "files": [
+          "bottools-core/build.gradle.kts",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/AccountLinkStoreContract.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/GuildSettingStoreContract.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/JobStateStoreContract.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/PluginKvStoreContract.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/ContractSupport.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/storage/SuspendingStorage.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryAccountLinkStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryGuildSettingStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryJobStateStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryPluginKvStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingAccountLinkStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingGuildSettingStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingJobStateStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingPluginKvStoreTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "The suite was built as four abstract classes, one per store and 65 cases in all, six more than planned, in the test fixtures of `bottools-core`. The generated POM and module metadata name neither the fixtures nor a test library.",
+            "state": "amended",
+            "ref": "final-implementation.md#three-contracts-have-more-cases",
+            "excerpt": {
+              "ref": "final-implementation.md#three-contracts-have-more-cases",
+              "heading": "Three contracts have more cases",
+              "paragraph": "Departs from: plan §8.2, 59 cases. · As built: 65 cases, which run twice. Three of the new ones remove something from a store that holds nothing, and expect `Result.success(false)`: · `AccountLinkStoreContract`: `unlink for a user who never linked an account removes nothing`; · `GuildSettingStoreContract`: `clear for a guild that never had a setting removes nothing`; · `PluginKvStoreContract`: `remove for a plugin that never had an entry removes nothing`.",
+              "hash": "5f533876a94c"
+            }
+          },
+          {
+            "text": "It ran over `InMemoryStorage` and over `SuspendingStorage`, which runs every call on another dispatcher, and passed over both: 130 cases.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The suite was given three cases beyond the plan's 59, which run twice: `AccountLinkStoreContract`, `GuildSettingStoreContract` and `PluginKvStoreContract` got one more each, a removal from a store that holds nothing, which succeeds with `false`.",
+            "why": "The plan's cases remove from a guild, a user or a plugin that was written before, and `InMemoryStorage` has another path for one that never was.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#three-contracts-have-more-cases"
+          },
+          {
+            "what": "`PluginKvStoreContract` was given three more cases, for a guild's scan, so the suite has 65 cases, six beyond the plan's 59.",
+            "why": "A store can read a guild's page by another query than a plugin's, so a break in one of them does not show in the other.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#three-contracts-have-more-cases"
+          }
+        ]
       }
     },
     {
@@ -3302,21 +4086,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`README.md` gained the keyed stores in its list of what `bottools-core` holds, `CHANGELOG.md` one bullet under Added and the note that the module applies the test fixtures plugin, and `CONTRIBUTING.md` the stores in its module table.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "README.md",
-          "CHANGELOG.md",
-          "CONTRIBUTING.md"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3364,6 +4133,21 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.9, §6.10, §8.8",
         "link": "plan.md#69-readme-changelog-and-contributing"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`README.md` gained the keyed stores in its list of what `bottools-core` holds, `CHANGELOG.md` one bullet under Added and the note that the module applies the test fixtures plugin, and `CONTRIBUTING.md` the stores in its module table.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "README.md",
+          "CHANGELOG.md",
+          "CONTRIBUTING.md"
+        ]
       }
     },
     {
@@ -3401,23 +4185,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../research/implementation-opt-in-and-binary-surface.md#6-recommendation-for-this-repo"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "bottools-core/api/bottools-core.api"
-        ],
-        "statements": [
-          {
-            "text": "The dump grew from 261 to 499 lines, and no line left it. The module's whole check passed with it, and the new package reached the umbrella's sources jar and the aggregated API reference.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The version stayed `1.0.0-SNAPSHOT`.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3479,6 +4246,23 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.11, §5.11, §8.8, §11",
         "link": "plan.md#611-the-abi-dump-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "bottools-core/api/bottools-core.api"
+        ],
+        "statements": [
+          {
+            "text": "The dump grew from 261 to 499 lines, and no line left it. The module's whole check passed with it, and the new package reached the umbrella's sources jar and the aggregated API reference.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The version stayed `1.0.0-SNAPSHOT`.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3507,9 +4291,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3532,11 +4313,27 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §4, §11",
         "link": "plan.md#no-subscriptions-no-erasure-and-no-page-helpers"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No subscription store, no erasure and no `Flow` page helper was added: they stay with #71, which finds the paging contract, `DataSetName`, `InMemoryStorage` and the contract suite in place to extend.",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Left by this change (plan §4, §12 and the build), each open, with its owner:",
+              "hash": "8699af5c5297"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.storage`: four stores, the failures they return, their value types and `InMemoryStorage`. It is Stable Core to call, and implementing a store is Experimental. No dependency is added, and the ABI dump gains 238 lines and loses none. The module is the first with test fixtures, which stay unpublished. Nothing is published and the version stays at `1.0.0-SNAPSHOT`.",
     "release": {
       "bump": "none",
@@ -3559,7 +4356,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "artifact",
         "system": "storage",
         "effect": "additive",
-        "summary": "The umbrella's sources and javadoc jars gain the `storage` package, and the aggregated reference on the project site gains its page at the next deployment.",
+        "summary": "The umbrella's sources and javadoc jars gain the `storage` package, and the aggregated reference on the project site gains its page at the next deployment. The API pages print the sequence diagram of `PluginKvStore` as its source text, since nothing in the documentation build draws it.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -3630,7 +4427,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "The SQLite storage (#6)",
         "need": "required",
         "system": "storage",
-        "summary": "Run the four classes of the suite, and test what they cannot: a broken stored row, reported as `Corrupt`, and the failure kinds only a durable store raises.",
+        "summary": "Run the four classes of the suite, 65 cases, and test what they cannot: a stored name built through `parse`, a broken stored row reported as `Corrupt`, a stored `0` read as an id the entry's owner lacks, and the failure kinds only a durable store raises.",
         "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
       },
       {
@@ -3685,7 +4482,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "tier": "stable-core",
         "extendTier": "stable-core",
         "system": "storage",
-        "summary": "The six kinds, nested in `StorageException` and open, so a store refines one of them and a caller branches on the six with an `else`. `Busy` is the one transient kind.",
+        "summary": "The six kinds, nested in `StorageException` and open, so a store refines one of them and a caller branches on the six with an `else`. `Busy` is the one transient kind; how long a call waits before it is the store's own bound, and a store without a bound, such as `InMemoryStorage`, never returns it.",
         "link": "plan.md#53-the-failure-kinds"
       },
       {
@@ -3748,7 +4545,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "storage",
-        "summary": "Final immutable classes that check their own text when they are made. `toString` leaves out the account, the value, the cursor and the key's text.",
+        "summary": "Final immutable classes that check their own text when they are made. `toString` leaves out the account, the value, the cursor and the key's text. An account identifies a person and a plugin's value can be a secret, and neither the types nor a store's contract encrypts them.",
         "link": "plan.md#54-names-keys-and-values"
       },
       {
@@ -3772,7 +4569,397 @@ window.dashboardLive&&window.dashboardLive("plan",
     ],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "8aa0568",
+        "merge": "beedfda",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": true,
+          "before": {
+            "lines": 261,
+            "classes": 27,
+            "members": 180
+          },
+          "after": {
+            "lines": 499,
+            "classes": 56,
+            "members": 331
+          },
+          "classes": {
+            "added": [
+              "AccountLink",
+              "AccountLinkStore",
+              "DataSetName",
+              "DataSetName$Companion",
+              "GuildSetting",
+              "GuildSettingStore",
+              "InMemoryStorage",
+              "JobState",
+              "JobStateStore",
+              "KvEntry",
+              "KvKey",
+              "KvOwner",
+              "KvOwner$Global",
+              "KvOwner$Guild",
+              "KvOwner$Member",
+              "KvOwner$User",
+              "PagingKt",
+              "PluginKvStore",
+              "PluginKvStore$DefaultImpls",
+              "RecordedTime",
+              "RecordedTime$At",
+              "RecordedTime$NotYet",
+              "StorageException",
+              "StorageException$Busy",
+              "StorageException$Conflict",
+              "StorageException$Corrupt",
+              "StorageException$NotFound",
+              "StorageException$SchemaTooNew",
+              "StorageException$Unexpected"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 151,
+            "removed": []
+          },
+          "addedKinds": {
+            "final": 8,
+            "interface": 6,
+            "nested": 14,
+            "abstract": 1
+          },
+          "seams": [
+            {
+              "name": "AccountLinkStore",
+              "kind": "interface",
+              "members": 5,
+              "implementations": [
+                {
+                  "name": "InMemoryStorage",
+                  "nested": false,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "GuildSettingStore",
+              "kind": "interface",
+              "members": 4,
+              "implementations": [
+                {
+                  "name": "InMemoryStorage",
+                  "nested": false,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "JobStateStore",
+              "kind": "interface",
+              "members": 5,
+              "implementations": [
+                {
+                  "name": "InMemoryStorage",
+                  "nested": false,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "KvOwner",
+              "kind": "interface",
+              "members": 0,
+              "implementations": [
+                {
+                  "name": "KvOwner.Global",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "KvOwner.Guild",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "KvOwner.Member",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "KvOwner.User",
+                  "nested": true,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [
+                "KvKey(…)"
+              ],
+              "returnedBy": [
+                "KvKey.getOwner"
+              ]
+            },
+            {
+              "name": "PluginKvStore",
+              "kind": "interface",
+              "members": 8,
+              "implementations": [
+                {
+                  "name": "InMemoryStorage",
+                  "nested": false,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "RecordedTime",
+              "kind": "interface",
+              "members": 0,
+              "implementations": [
+                {
+                  "name": "RecordedTime.At",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "RecordedTime.NotYet",
+                  "nested": true,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [
+                "JobState(…)"
+              ],
+              "returnedBy": [
+                "JobState.getLastStartedAt",
+                "JobState.getLastSucceededAt",
+                "JobState.getNextDueAt"
+              ]
+            },
+            {
+              "name": "StorageException",
+              "kind": "abstract",
+              "members": 0,
+              "implementations": [
+                {
+                  "name": "StorageException.Busy",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "StorageException.Conflict",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "StorageException.Corrupt",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "StorageException.NotFound",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "StorageException.SchemaTooNew",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "StorageException.Unexpected",
+                  "nested": true,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": []
+            }
+          ]
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    },
+    "changes": [
+      {
+        "what": "The contract suite an implementation must pass has 65 cases, not 59: three remove something from a store that holds nothing, and three hold a guild's scan to what a plugin's scan is held to.",
+        "why": "`InMemoryStorage` has another path for a user, guild or plugin that was never written, and a store can read a guild's page by another query than a plugin's.",
+        "when": "#69 landing",
+        "entry": "adaptation.2",
+        "system": "storage",
+        "ref": "final-implementation.md#three-contracts-have-more-cases"
+      },
+      {
+        "what": "The SQLite storage's own tests also cover a stored name built through `parse` and a stored `0` read as an id the entry's owner lacks.",
+        "why": "The suite writes only through the stores, so it cannot make a stored row that a name, an id or a value type refuses.",
+        "when": "#69 landing",
+        "entry": "adaptation.2",
+        "system": "storage",
+        "ref": "consequences.md#6-follow-ups"
+      },
+      {
+        "what": "The API reference says that an account identifies a person, that a plugin's value can be a secret, and that neither the types nor a store's contract encrypts them.",
+        "why": "A consumer reads the API reference without the plan, so what stored data can reveal stands there.",
+        "when": "#69 landing",
+        "entry": "api.8",
+        "system": "storage",
+        "ref": "final-implementation.md#the-comments-say-more-than-the-plans-text-and-two-stand-above-the-kdoc"
+      },
+      {
+        "what": "The API reference says that the time a call waits before `Busy` is the store's own bound, and that a store without one never returns this kind.",
+        "why": "No store interface states a bound, so a caller reads there which stores can be busy.",
+        "when": "#69 landing",
+        "entry": "api.1",
+        "system": "storage",
+        "ref": "final-implementation.md#the-comments-say-more-than-the-plans-text-and-two-stand-above-the-kdoc"
+      },
+      {
+        "what": "The API pages print the sequence diagram of `PluginKvStore` as its source text, in a code block.",
+        "why": "The diagram was added beyond the plan, and nothing in the documentation build draws it. The list above it states the same rules in words.",
+        "when": "#69 landing",
+        "entry": "downstream.1",
+        "system": "storage",
+        "ref": "consequences.md#5-known-gaps"
+      }
+    ]
   },
   "tests": {
     "base": "55020365bdad2e8a5e9ea4c438e9bd0a17ab7f98",
@@ -5270,7 +6457,40 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ]
   },
-  "followUps": [],
+  "followUps": [
+    {
+      "issue": 70,
+      "note": "typed access to settings, over `GuildSettingStore`; it settles how a typed write reports a text the store refuses"
+    },
+    {
+      "issue": 71,
+      "note": "the subscriptions, the erasure, the `Flow` page helpers and the completed suite"
+    },
+    {
+      "issue": 6,
+      "note": "the durable store runs the suite, and tests broken stored rows and the failure kinds only it can raise"
+    },
+    {
+      "name": "The graduation of the four stores from the implementation gate",
+      "note": "to `@SupportedExtension`, once the SQLite storage and an application have built against them"
+    },
+    {
+      "name": "A warning for an ignored `Result`",
+      "note": "whether the library marks its operations with `@MustUseReturnValues` is a choice for the whole library; no issue holds it yet"
+    },
+    {
+      "name": "The move to Kotlin 2.5.0",
+      "note": "runs the gate test again, since it searches for what the compiler writes; due before the first release"
+    },
+    {
+      "name": "Drawing Mermaid diagrams on the API pages",
+      "note": "a change to the documentation build, so that the diagram of `PluginKvStore` shows as one; no issue holds it yet"
+    },
+    {
+      "name": "One place for the reason of a `@Suppress`",
+      "note": "above the KDoc in two files and under it in four; a move of comments alone, for the next change to one of those files"
+    }
+  ],
   "documents": [],
   "notes": {
     "corrections": [
@@ -5287,7 +6507,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "65": "../65-test-fixtures-packaging/dashboard.html",
     "66": "../66-ids-and-names/dashboard.html",
     "67": "../67-text-codecs/dashboard.html",
-    "68": "../68-logging-events/dashboard.html"
+    "68": "../68-logging-events/dashboard.html",
+    "71": "../71-storage-subscriptions-and-erasure/dashboard.html"
   },
   "links": {
     "workBoard": "../../../index.html",

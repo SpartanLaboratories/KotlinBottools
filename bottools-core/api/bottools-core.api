@@ -266,8 +266,32 @@ public final class com/spartanlabs/bottools/storage/DataSetName$Companion {
 	public final fun getAccountLinks-YZ_rZEg ()Ljava/lang/String;
 	public final fun getGuildSettings-YZ_rZEg ()Ljava/lang/String;
 	public final fun getJobStates-YZ_rZEg ()Ljava/lang/String;
+	public final fun getSubscriptions-YZ_rZEg ()Ljava/lang/String;
 	public final fun ofPlugin-TK5KtV4 (Ljava/lang/String;)Ljava/lang/String;
 	public final fun parse-IoAF18A (Ljava/lang/String;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/storage/DuePosition {
+	public fun <init> (Lkotlin/time/Instant;Lcom/spartanlabs/bottools/storage/SubscriptionKey;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDueAt ()Lkotlin/time/Instant;
+	public final fun getKey ()Lcom/spartanlabs/bottools/storage/SubscriptionKey;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/storage/ErasureReport {
+	public static final field Companion Lcom/spartanlabs/bottools/storage/ErasureReport$Companion;
+	public fun <init> (Ljava/util/Map;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCounts ()Ljava/util/Map;
+	public fun hashCode ()I
+	public final fun plus (Lcom/spartanlabs/bottools/storage/ErasureReport;)Lcom/spartanlabs/bottools/storage/ErasureReport;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/storage/ErasureReport$Companion {
+	public final fun getEmpty ()Lcom/spartanlabs/bottools/storage/ErasureReport;
 }
 
 public final class com/spartanlabs/bottools/storage/GuildSetting {
@@ -287,27 +311,38 @@ public abstract interface class com/spartanlabs/bottools/storage/GuildSettingSto
 	public abstract fun settingsOf-V-0Ifa4 (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public final class com/spartanlabs/bottools/storage/InMemoryStorage : com/spartanlabs/bottools/storage/AccountLinkStore, com/spartanlabs/bottools/storage/GuildSettingStore, com/spartanlabs/bottools/storage/JobStateStore, com/spartanlabs/bottools/storage/PluginKvStore {
+public final class com/spartanlabs/bottools/storage/InMemoryStorage : com/spartanlabs/bottools/storage/AccountLinkStore, com/spartanlabs/bottools/storage/GuildSettingStore, com/spartanlabs/bottools/storage/JobStateStore, com/spartanlabs/bottools/storage/PluginKvStore, com/spartanlabs/bottools/storage/SubscriptionStore, com/spartanlabs/bottools/storage/UserDataEraser {
 	public fun <init> ()V
 	public fun clear-WXP83FQ (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun clear-t-sjhIk (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun entriesOfGuild-90nPUrA (Ljava/lang/String;JLcom/spartanlabs/bottools/storage/KvKey;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun entriesOfPlugin-c1gU29s (Ljava/lang/String;Lcom/spartanlabs/bottools/storage/KvKey;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun eraseGuild-V-0Ifa4 (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun eraseUser-Gp8rmOU (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun link-gIAlu-s (Lcom/spartanlabs/bottools/storage/AccountLink;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun linksFor-d7WEIec (Ljava/util/Set;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun linksOf-Gp8rmOU (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun pause-0E7RQCE (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun put-0E7RQCE (Lcom/spartanlabs/bottools/storage/KvKey;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun read-Ut1iOnw (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun read-WXP83FQ (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun read-gIAlu-s (Lcom/spartanlabs/bottools/storage/KvKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun read-gIAlu-s (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun read-t-sjhIk (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun recordFailure-hUnOzRk (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun recordFailure-puKYAWI (Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun recordStart-puKYAWI (Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun recordSuccess-ml-sw4c (Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun recordSuccess-yxL6bBk (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun remove-gIAlu-s (Lcom/spartanlabs/bottools/storage/KvKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun resume-0E7RQCE (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun set-SNFGRtQ (JLjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun settingsOf-V-0Ifa4 (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun subscribe-yxL6bBk (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lcom/spartanlabs/bottools/storage/SubscriptionSubject;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun subscriptionsDue-C43Iinc (Ljava/lang/String;Lkotlin/time/Instant;Lcom/spartanlabs/bottools/storage/DuePosition;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun subscriptionsOf-B5rdJ10 (JLcom/spartanlabs/bottools/storage/SubscriptionKey;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun unlink-Ut1iOnw (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun unsubscribe-gIAlu-s (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun update-0E7RQCE (Lcom/spartanlabs/bottools/storage/KvKey;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
@@ -461,6 +496,86 @@ public class com/spartanlabs/bottools/storage/StorageException$SchemaTooNew : co
 
 public class com/spartanlabs/bottools/storage/StorageException$Unexpected : com/spartanlabs/bottools/storage/StorageException {
 	public fun <init> (Ljava/lang/Throwable;)V
+}
+
+public final class com/spartanlabs/bottools/storage/Subscription {
+	public fun <init> (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lcom/spartanlabs/bottools/storage/SubscriptionSubject;Ljava/lang/String;Lcom/spartanlabs/bottools/storage/SubscriptionHealth;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCursor ()Ljava/lang/String;
+	public final fun getDuePosition ()Lcom/spartanlabs/bottools/storage/DuePosition;
+	public final fun getHealth ()Lcom/spartanlabs/bottools/storage/SubscriptionHealth;
+	public final fun getKey ()Lcom/spartanlabs/bottools/storage/SubscriptionKey;
+	public final fun getSubject ()Lcom/spartanlabs/bottools/storage/SubscriptionSubject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/storage/SubscriptionHealth {
+	public fun <init> (Lcom/spartanlabs/bottools/storage/RecordedTime;Lcom/spartanlabs/bottools/storage/RecordedTime;Lkotlin/time/Instant;ILjava/lang/String;Z)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConsecutiveFailures ()I
+	public final fun getLastError ()Ljava/lang/String;
+	public final fun getLastPolledAt ()Lcom/spartanlabs/bottools/storage/RecordedTime;
+	public final fun getLastSucceededAt ()Lcom/spartanlabs/bottools/storage/RecordedTime;
+	public final fun getNextPollAt ()Lkotlin/time/Instant;
+	public final fun getPaused ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/storage/SubscriptionKey {
+	public synthetic fun <init> (JJLjava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChannel-p6oB6GE ()J
+	public final fun getGuild-KM3gkBc ()J
+	public final fun getKind-Fpklzm0 ()Ljava/lang/String;
+	public final fun getTarget ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/spartanlabs/bottools/storage/SubscriptionStore {
+	public abstract fun pause-0E7RQCE (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun read-gIAlu-s (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun recordFailure-hUnOzRk (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun recordSuccess-yxL6bBk (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun resume-0E7RQCE (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun subscribe-yxL6bBk (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lcom/spartanlabs/bottools/storage/SubscriptionSubject;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun subscribe-yxL6bBk$default (Lcom/spartanlabs/bottools/storage/SubscriptionStore;Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lcom/spartanlabs/bottools/storage/SubscriptionSubject;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun subscriptionsDue-C43Iinc (Ljava/lang/String;Lkotlin/time/Instant;Lcom/spartanlabs/bottools/storage/DuePosition;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun subscriptionsDue-C43Iinc$default (Lcom/spartanlabs/bottools/storage/SubscriptionStore;Ljava/lang/String;Lkotlin/time/Instant;Lcom/spartanlabs/bottools/storage/DuePosition;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun subscriptionsOf-B5rdJ10 (JLcom/spartanlabs/bottools/storage/SubscriptionKey;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun subscriptionsOf-B5rdJ10$default (Lcom/spartanlabs/bottools/storage/SubscriptionStore;JLcom/spartanlabs/bottools/storage/SubscriptionKey;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun unsubscribe-gIAlu-s (Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/storage/SubscriptionStore$DefaultImpls {
+	public static synthetic fun subscribe-yxL6bBk$default (Lcom/spartanlabs/bottools/storage/SubscriptionStore;Lcom/spartanlabs/bottools/storage/SubscriptionKey;Lcom/spartanlabs/bottools/storage/SubscriptionSubject;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun subscriptionsDue-C43Iinc$default (Lcom/spartanlabs/bottools/storage/SubscriptionStore;Ljava/lang/String;Lkotlin/time/Instant;Lcom/spartanlabs/bottools/storage/DuePosition;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun subscriptionsOf-B5rdJ10$default (Lcom/spartanlabs/bottools/storage/SubscriptionStore;JLcom/spartanlabs/bottools/storage/SubscriptionKey;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class com/spartanlabs/bottools/storage/SubscriptionSubject {
+}
+
+public final class com/spartanlabs/bottools/storage/SubscriptionSubject$Nobody : com/spartanlabs/bottools/storage/SubscriptionSubject {
+	public static final field INSTANCE Lcom/spartanlabs/bottools/storage/SubscriptionSubject$Nobody;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/storage/SubscriptionSubject$User : com/spartanlabs/bottools/storage/SubscriptionSubject {
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUser-3dRE99s ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/spartanlabs/bottools/storage/UserDataEraser {
+	public abstract fun eraseGuild-V-0Ifa4 (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun eraseUser-Gp8rmOU (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public abstract interface class com/spartanlabs/bottools/text/TextCodec : com/spartanlabs/bottools/text/TextParser {
