@@ -27,10 +27,9 @@ import kotlinx.coroutines.ensureActive
  * The stores of this package and [UserDataEraser] in memory: for tests, and for a bot that needs no durability. Nothing
  * in it survives the process.
  *
- * It is safe to call from any thread. It runs one call at a time, the transform of an [update] included, so a slow
- * transform holds every other call. A call waits by blocking its thread and never by suspending; every call but an
- * erasure and an [update] with a slow transform is short. An erasure looks through every entry of every plugin, and one
- * of a person through every subscription too, so its time grows with them, and other calls wait meanwhile.
+ * It is safe to call from any thread. A call can be delayed by another one that is under way, noticeably by an [update]
+ * whose transform is slow or by an erasure, and it blocks its thread while it waits rather than suspending. The time an
+ * erasure takes grows with the data that is stored.
  *
  * [StorageException.NotFound] is the only failure it returns. It has no clock: every time is passed in.
  *

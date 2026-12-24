@@ -13,6 +13,7 @@ import com.spartanlabs.bottools.id.SettingKey
  * **What a caller relies on.**
  * - Each call is one complete unit of work, applied whole or not at all, and calls may be made at the same time from
  *   any thread.
+ * - Where the work of a call runs is the implementation's choice; the caller resumes in its own coroutine context.
  * - An expected failure is in the [Result] and is a [StorageException]. Only [read] returns
  *   [StorageException.NotFound]; a list with nothing in it is an empty list and a success.
  * - A value has any length, the empty text included, and is returned as it was given. One that holds U+0000 or an

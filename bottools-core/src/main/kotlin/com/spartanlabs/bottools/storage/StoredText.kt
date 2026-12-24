@@ -58,5 +58,6 @@ internal object StoredText {
         }
     }
 
+    // The UTF-16 surrogate range. codePoints() returns a value in it only for a surrogate that is unpaired.
     private val SURROGATES = 0xD800..0xDFFF
 }

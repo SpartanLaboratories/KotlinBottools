@@ -469,6 +469,7 @@ abstract class SubscriptionStoreContract {
     @Test
     fun `a guild's subscriptions come by channel, then kind, then target in UTF-8 byte order`() = runTest {
         val store = openStore()
+        // A channel id is ordered as the signed Long it is stored as, so -1 comes before 2 and 10.
         val keys = listOf(-1L, 2L, 10L).flatMap { channel ->
             listOf("a", "a.b", "a2", "a_b", "b").flatMap { kind ->
                 TEXTS_IN_ORDER.map { target -> key(1, channel, kind, target) }

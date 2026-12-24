@@ -17,12 +17,14 @@ import com.spartanlabs.bottools.id.UserId
  * - Each erasure is one step over all of the stores, applied whole or not at all: no other call sees a part of the data
  *   gone and a part still there. Calls may be made at the same time from any thread, and of two erasures of the same
  *   data at once, one removes all of it and the other finds nothing.
+ * - Where the work of a call runs is the implementation's choice; the caller resumes in its own coroutine context.
  * - Data is found by who it belongs to, never by reading a text: a person who is named only in a target or in a value is
  *   not found there.
  * - The [ErasureReport] always names the fixed sets of data of its operation, with 0 for one that held nothing, and
  *   names the entries of a plugin only when something of them was removed. The state of a job belongs to no person and
  *   no guild, so it stays and is never named.
  * - What a plugin keeps outside the stores it erases itself, and adds its own report with [ErasureReport.plus].
+ * - An erasure is final for the stores it covers: no call undoes it or brings anything back.
  * - What is written after an erasure is new data. A change to a subscription that was erased is
  *   [StorageException.NotFound], so a poll that was under way does not bring it back.
  * - An expected failure is in the [Result] and is a [StorageException].

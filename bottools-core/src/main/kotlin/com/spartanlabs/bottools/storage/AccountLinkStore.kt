@@ -13,12 +13,15 @@ import com.spartanlabs.bottools.id.UserId
  * **What a caller relies on.**
  * - Each call is one complete unit of work, applied whole or not at all, and calls may be made at the same time from
  *   any thread.
+ * - Where the work of a call runs is the implementation's choice; the caller resumes in its own coroutine context.
  * - An expected failure is in the [Result] and is a [StorageException]. Only [read] returns
  *   [StorageException.NotFound]; a list with nothing in it is an empty list and a success.
  * - A list that a call returned never changes.
  * - A call from a cancelled coroutine throws its
  *   [CancellationException][kotlin.coroutines.cancellation.CancellationException] and applies nothing, reads included.
  *   A call cancelled while it runs may or may not have been applied, so a caller that must know reads again.
+ * - A linked account can identify a person, so a link is data about that person. [AccountLink.toString] leaves the
+ *   account out, and nothing here encrypts it.
  *
  * **What an implementer keeps to.**
  * - All of the above, and the order each list states: ids by their signed [Long], names by their text.

@@ -21,6 +21,7 @@ import kotlin.time.Instant
  * **What a caller relies on.**
  * - Each call is one complete unit of work, applied whole or not at all, and calls may be made at the same time from
  *   any thread, so failures recorded at once are each counted.
+ * - Where the work of a call runs is the implementation's choice; the caller resumes in its own coroutine context.
  * - An expected failure is in the [Result] and is a [StorageException]. Only [read] returns
  *   [StorageException.NotFound].
  * - The store has no clock: every time is passed in. A time is kept in whole milliseconds; the part below is dropped.

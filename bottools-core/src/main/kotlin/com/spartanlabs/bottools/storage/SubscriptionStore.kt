@@ -23,6 +23,7 @@ import kotlin.time.Instant
  * **What a caller relies on.**
  * - Each call is one complete unit of work, applied whole or not at all, and calls may be made at the same time from
  *   any thread, so failures recorded at once are each counted.
+ * - Where the work of a call runs is the implementation's choice; the caller resumes in its own coroutine context.
  * - An expected failure is in the [Result] and is a [StorageException]. [read] and the four changes, [recordSuccess],
  *   [recordFailure], [pause] and [resume], return [StorageException.NotFound] of [DataSetName.Subscriptions] when the
  *   subscription is not there. A change never makes one, so a poll that was under way cannot bring back a subscription
@@ -98,6 +99,7 @@ import kotlin.time.Instant
 @SubclassOptInRequired(ExperimentalForInheritanceBotToolsApi::class)
 public interface SubscriptionStore {
 
+    //region Subscribing and reading
     /**
      * Makes the subscription under [key], unless there is one. One that is there is kept and returned as it is,
      * whatever the other arguments are, so a caller that must know compares what comes back with what it gave.
@@ -137,7 +139,9 @@ public interface SubscriptionStore {
      *   [StorageException.NotFound] of [DataSetName.Subscriptions] when there is none.
      */
     public suspend fun read(key: SubscriptionKey): Result<Subscription>
+    //endregion
 
+    //region Scans
     /**
      * One page of the subscriptions of [guild], paused ones included, ordered by channel id, then by kind, then by
      * target. An id is ordered as a signed [Long], a kind and a target by their UTF-8 bytes.
@@ -175,7 +179,9 @@ public interface SubscriptionStore {
         after: DuePosition? = null,
         limit: Int,
     ): Result<List<Subscription>>
+    //endregion
 
+    //region Recording, pausing and resuming
     /**
      * Records that a poll of the subscription under [key] succeeded: [now] is the time of the last poll and of the last
      * success, the next poll time and the cursor are stored, the count of failures is 0 again and the last error is
@@ -247,4 +253,5 @@ public interface SubscriptionStore {
      *   [StorageException.NotFound] of [DataSetName.Subscriptions] when there is no such subscription.
      */
     public suspend fun resume(key: SubscriptionKey, nextPollAt: Instant): Result<Unit>
+    //endregion
 }

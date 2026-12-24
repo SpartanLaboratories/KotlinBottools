@@ -16,11 +16,11 @@ import kotlin.time.Instant
 //endregion
 
 /**
- * The subscriptions of an [InMemoryStorage]: every one by its guild, in the order of
- * [SubscriptionStore.subscriptionsOf], and those that are not paused by their kind, in the order of
+ * The subscriptions of an [InMemoryStorage], one row for each [SubscriptionKey]. [ofGuild] returns the rows of a guild
+ * in the order of [SubscriptionStore.subscriptionsOf], and [due] returns the due rows of a kind in the order of
  * [SubscriptionStore.subscriptionsDue].
  *
- * It is not safe to call from several threads at once: the caller holds the storage's lock.
+ * It is not safe for concurrent use: every call is made under the exclusion of the storage that owns it.
  */
 internal class SubscriptionRows {
 
@@ -44,6 +44,7 @@ internal class SubscriptionRows {
      * @param row the row to store.
      */
     fun put(row: Subscription) {
+        // The old row leaves both indexes first: its due position, or whether it is paused, may have changed.
         remove(row.key)
         rows.getOrPut(row.key.guild) { TreeMap(LIST_ORDER) }[row.key] = row
         if (!row.health.paused) unpaused.getOrPut(row.key.kind) { TreeMap(DUE_ORDER) }[row.duePosition] = row
@@ -110,6 +111,7 @@ internal class SubscriptionRows {
      * @return a new list of at most [limit] rows.
      */
     fun due(kind: SubscriptionKind, now: Instant, after: DuePosition?, limit: Int): List<Subscription> =
+        // The rows are in the order of their next poll time, so the first one that is not due yet ends the read.
         unpaused[kind].after(after).takeWhile { it.health.nextPollAt <= now }.take(limit).toList()
 
     // The rows that follow [start], or every row without one. They are read as a sequence, because asking the view for

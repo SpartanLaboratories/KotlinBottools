@@ -8,8 +8,8 @@ import com.spartanlabs.bottools.id.UserId
 /**
  * The person a subscription is about, if there is one: [Nobody], or a [User].
  *
- * It is stored apart from the [SubscriptionKey]. [UserDataEraser.eraseUser] finds the subscriptions of a person by it
- * and never reads a target, so a subscription that is about a person names them here.
+ * [UserDataEraser.eraseUser] of that person removes the subscription. A person who is named only in the target of the
+ * [SubscriptionKey] does not count, so a subscription that is about a person names them here.
  */
 public sealed interface SubscriptionSubject {
 

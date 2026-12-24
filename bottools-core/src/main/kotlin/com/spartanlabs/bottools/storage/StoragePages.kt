@@ -30,6 +30,30 @@ private const val DEFAULT_PAGE_SIZE = 100
  * given. The next page is read when the collector is done with the last one, unless an operator such as `buffer` reads
  * ahead; the positions stay right then too.
  *
+ * The flow runs in the coroutine context of its collector. The KDoc of [SubscriptionStore] draws a scan page by page.
+ *
+ * One collection with a page size of 2, when three subscriptions are due:
+ *
+ * ```mermaid
+ * sequenceDiagram
+ *     participant C as Collector
+ *     participant F as Flow
+ *     participant S as SubscriptionStore
+ *     C->>F: collect
+ *     F->>S: subscriptionsDue(kind, now, limit = 2)
+ *     S-->>F: a, b
+ *     Note over F: takes the position of b
+ *     F->>C: emit a, b
+ *     Note over C: records a and b
+ *     C-->>F: done with the page
+ *     Note over F: an operator that reads ahead, such as buffer, does not wait for this
+ *     F->>S: subscriptionsDue(kind, now, after = position, limit = 2)
+ *     S-->>F: c
+ *     F->>C: emit c
+ *     C-->>F: done with the page
+ *     F-->>C: complete, as the page was short
+ * ```
+ *
  * It is Experimental: it may change incompatibly in a feature release until it graduates.
  *
  * @param kind the kind whose due subscriptions to read.
@@ -57,6 +81,8 @@ public fun SubscriptionStore.dueSubscriptionPages(
  * given. The next page is read when the collector is done with the last one, unless an operator such as `buffer` reads
  * ahead; the positions stay right then too.
  *
+ * The flow runs in the coroutine context of its collector. The KDoc of [SubscriptionStore] draws a scan page by page.
+ *
  * It is Experimental: it may change incompatibly in a feature release until it graduates.
  *
  * @param guild the guild whose subscriptions to read.
@@ -82,6 +108,8 @@ public fun SubscriptionStore.guildSubscriptionPages(
  * next page is read when the collector is done with the last one, unless an operator such as `buffer` reads ahead; the
  * positions stay right then too.
  *
+ * The flow runs in the coroutine context of its collector. The KDoc of [PluginKvStore] draws a scan page by page.
+ *
  * It is Experimental: it may change incompatibly in a feature release until it graduates.
  *
  * @param plugin the plugin whose entries to read.
@@ -106,6 +134,8 @@ public fun PluginKvStore.pluginEntryPages(
  * The position is taken from a page before the page is emitted, so a collector may change the entries it was given. The
  * next page is read when the collector is done with the last one, unless an operator such as `buffer` reads ahead; the
  * positions stay right then too.
+ *
+ * The flow runs in the coroutine context of its collector. The KDoc of [PluginKvStore] draws a scan page by page.
  *
  * It is Experimental: it may change incompatibly in a feature release until it graduates.
  *
@@ -133,6 +163,8 @@ private fun <T, P : Any> pages(
     requirePageLimit(size)
     return flow {
         var after: P? = null
+        // Only a short page ends the scan, so a full last page costs one more read, which may be empty and is then not
+        // emitted.
         do {
             val page = read(after)
             // A failure counts as no elements, so it ends the scan as a last page does.
