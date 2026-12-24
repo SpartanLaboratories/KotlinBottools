@@ -1,5 +1,5 @@
 // ids-and-names — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/ids-and-names/index.html.
-// As-is at KotlinBottools feat/issue-68-logging-events 3236932 (2026-12-23), the ids and names inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): five ids over a Discord snowflake, six stored names under one grammar, and the internal validator that holds the grammar. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-69-keyed-stores b52bade (2026-12-24), the ids and names inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): five ids over a Discord snowflake, six stored names under one grammar, and the internal validator that holds the grammar. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -19,8 +19,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             failure       = container "Failure model and Result helpers" "BotToolsException, the stackless base of every expected failure, and ValueFormatException; foldFailure, flatMap, recoverFailure and suspendCatching." "bottools-core · com.spartanlabs.bottools.failure, .result" "Public"
             text          = container "Text parsing and codecs" "TextParser and TextCodec, the vocabulary that turns text into typed values and typed values into stored text, and the codecs TextCodecs supplies." "bottools-core · com.spartanlabs.bottools.text" "Public"
             loggingEvents = container "Logging events" "EventName, the catalogue a module lists its event names in, and the emitter EventLog with typed EventFields, hiding the logging library. All of it is Experimental." "bottools-core · com.spartanlabs.bottools.logging" "Public"
-            // ---- planned, not built: the system that will build on the ids and names ----
-            storage       = container "Storage" "The snowflake-keyed storage ports with their failure kinds, the in-memory implementation and the port contract suite in core, and SqliteStorage with migrations, backups and atomic erasure in bottools-data-sqlite." "planned · bottools-core, bottools-data-sqlite" "Public,Planned"
+            storage       = container "Storage" "Four keyed stores whose operations suspend and return a Result, the six kinds of failure they return, and InMemoryStorage, which implements the four. The subscriptions, the erasure and the SQLite storage are planned." "bottools-core · com.spartanlabs.bottools.storage" "Public"
         }
 
         dev -> kbt.ids.snowflakes "Wraps JDA's getIdLong() and reads value"
@@ -34,9 +33,9 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.loggingEvents -> kbt.ids.syntax "Checks event names and field keys with the names' grammar"
         kbt.loggingEvents -> kbt.ids.snowflakes "Records ids in an event's fields"
         kbt.loggingEvents -> kbt.ids.names "Records ids in an event's fields"
-        // ---- planned: every relationship below has a planned end ----
         kbt.storage -> kbt.ids.snowflakes "Keys every stored row by ids and validated names"
         kbt.storage -> kbt.ids.names "Keys every stored row by ids and validated names"
+        kbt.storage -> kbt.ids.syntax "Checks a dataset name with the names' grammar"
     }
 
     views {
@@ -44,11 +43,11 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        container kbt "Containers" "The ids and names, the failure model they fail with, the text codecs that read and print the ids, the logging events that check their names and record the ids, and the planned storage that will build on them, dashed." {
+        container kbt "Containers" "The ids and names, the failure model they fail with, the text codecs that read and print the ids, the logging events that check their names and record the ids, and the storage that keys its rows by them." {
             include *
             autoLayout lr
         }
-        component kbt.ids "Components" "The ids and names as built at 3236932; the planned system that will use them is drawn dashed." {
+        component kbt.ids "Components" "The ids and names as built at b52bade, and the systems that use them." {
             include *
             autoLayout tb
         }

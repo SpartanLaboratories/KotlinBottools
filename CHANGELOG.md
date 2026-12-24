@@ -47,8 +47,8 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   applies `java-test-fixtures`, with no per-module opt-out; `verifyNoPublishedTestFixtures`, a fourth check of what is
   published, fails on a test-fixtures variant or capability in a generated `.module` file, joins `check` and runs before
   every publication; and `config/detekt/detekt.yml` leaves `src/testFixtures` alone in `InjectDispatcher` and in nine
-  rules that test code trips, while the two source guards and `SuspendFunSwallowedCancellation` still read it. No module
-  applies the plugin yet.
+  rules that test code trips, while the two source guards and `SuspendFunSwallowedCancellation` still read it.
+  `bottools-core` applies the plugin, for the contract suite of its stores.
 - The ids and the names of `bottools-core`, in `com.spartanlabs.bottools.id`. The five ids `GuildId`, `UserId`,
   `ChannelId`, `RoleId` and `MessageId` are value classes over a Discord snowflake that refuse `0`, JDA's and the stored
   data's mark of an absent id, and print the unsigned decimal JDA's `getId()` prints. The six names `SubscriptionKind`,
@@ -71,6 +71,17 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   graduate from Experimental once a consumer has built against them. `bottools-core` logs through kotlin-logging and slf4j 2
   and brings no logging backend; the convention `bottools.kotlin-library` puts Logback on every module's test compile
   classpath, where it was on the test runtime classpath only.
+- The keyed stores of `bottools-core`, in `com.spartanlabs.bottools.storage`: `AccountLinkStore` for a person's game
+  accounts, `GuildSettingStore` for a guild's settings as text, `JobStateStore` for where a background job stands, and
+  `PluginKvStore` for a plugin's own entries, with `update`, which changes one entry in one step, and two paged scans.
+  Every call is one complete unit of work and returns a `Result`. A failure is a `StorageException` of one of six kinds,
+  `NotFound`, `Conflict`, `Busy`, `SchemaTooNew`, `Corrupt` and `Unexpected`, whose message never holds a stored text; a
+  removal says whether there was something to remove. A key's text and an account have 1 to 256 characters, and a text
+  that holds U+0000 or an unpaired surrogate is refused. `DataSetName` names a set of stored data, such as
+  `core.guild_settings`. `InMemoryStorage` implements the four stores for tests and for a bot that needs no durability.
+  Calling a store is Stable Core. Implementing one is Experimental, behind `ExperimentalForInheritanceBotToolsApi`,
+  until the SQLite storage and an application have built against the stores. A contract suite in the module's test
+  fixtures, which are not published, holds every implementation to the same behaviour.
 
 ### Changed
 

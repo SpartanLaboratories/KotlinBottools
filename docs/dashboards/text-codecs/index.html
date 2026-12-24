@@ -867,7 +867,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <div class="cards">
     <div class="card"><h3>Roadmap <small>2 items · 2026-12-23</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/KotlinBottools/issues/4" target="_blank" rel="noopener">#4</a><span><a data-board="4">Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration</a> <small>tracking issue · its units in landing order</small> <span class="chainprog" data-landed="4" data-total="9"><span data-unit="done">failure-foundations</span><span data-unit="done">test-fixtures-packaging</span><span data-unit="done">ids-and-names</span><span data-unit="done">text-codecs</span><span data-unit="current">logging-events</span><span data-unit="todo">storage-keyed-stores</span><span data-unit="todo">typed-settings</span><span data-unit="todo">storage-subscriptions-and-erasure</span><span data-unit="todo">configuration</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/KotlinBottools/issues/4" target="_blank" rel="noopener">#4</a><span><a data-board="4">Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration</a> <small>tracking issue · its units in landing order</small> <span class="chainprog" data-landed="5" data-total="9"><span data-unit="done">failure-foundations</span><span data-unit="done">test-fixtures-packaging</span><span data-unit="done">ids-and-names</span><span data-unit="done">text-codecs</span><span data-unit="done">logging-events</span><span data-unit="current">storage-keyed-stores</span><span data-unit="todo">typed-settings</span><span data-unit="todo">storage-subscriptions-and-erasure</span><span data-unit="todo">configuration</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
             <li><a href="https://github.com/SpartanLaboratories/KotlinBottools/issues/67" target="_blank" rel="noopener">#67</a><span><a data-board="67">Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs</a> <small>landed</small></span><span class="tags"><span class="badge">closed</span></span></li>
           </ul>
@@ -1181,7 +1181,9 @@ function parts(C,dir){
     sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
     ...(C.words?{words:C.words}:{})};
   const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
-  return {title:plainOf(C.header.name),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
+  /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
+  const repoName=one&&K.repository?K.repository.split("/").pop():"";
+  return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
     links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
 }
 return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};

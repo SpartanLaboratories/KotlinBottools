@@ -5166,8 +5166,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "live": {
           "step": "implementation",
           "since": "2026-12-07T00:33:53Z",
-          "updated": "2026-12-23T13:10:14Z",
-          "detail": "4 of 9 units landed; #68 in progress; #69 up next.",
+          "updated": "2026-12-24T00:15:57Z",
+          "detail": "5 of 9 units landed; #69 in progress; #70 up next.",
           "steps": [
             "sizing",
             "interview",
@@ -6524,18 +6524,44 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                   "step": "document",
                   "label": "Document · visit 1",
                   "family": "landing",
-                  "shade": 50,
+                  "shade": 0,
                   "from": "2026-12-23T19:56:09Z",
                   "to": "2026-12-23T20:12:30Z",
                   "ms": 981000
+                },
+                {
+                  "step": "document",
+                  "label": "Document · visit 2",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-23T20:27:12Z",
+                  "to": "2026-12-23T21:09:59Z",
+                  "ms": 2567000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-23T21:09:59Z",
+                  "to": "2026-12-23T21:10:43Z",
+                  "ms": 44000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-23T21:10:43Z",
+                  "to": "2026-12-23T21:20:10Z",
+                  "ms": 567000
                 }
               ],
-              "activeMs": 10610000,
+              "activeMs": 13788000,
               "untimed": 1,
               "rows": 12,
               "asBuilt": {
-                "as-planned": 10,
-                "pending": 2
+                "as-planned": 12
               },
               "qa": [
                 {
@@ -6570,6 +6596,163 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                 }
               ],
               "sized": "2026-12-23T13:10:14Z",
+              "merged": "2026-12-23T21:20:10Z"
+            }
+          },
+          {
+            "issue": 69,
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 1",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-24T00:15:57Z",
+                  "to": "2026-12-24T00:39:01Z",
+                  "ms": 1384000
+                },
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 2",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-24T01:02:07Z",
+                  "to": "2026-12-24T01:02:50Z",
+                  "ms": 43000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-24T01:02:50Z",
+                  "to": "2026-12-24T01:02:50Z",
+                  "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-24T01:02:50Z",
+                  "to": "2026-12-24T02:11:56Z",
+                  "ms": 4146000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-24T02:11:56Z",
+                  "to": "2026-12-24T02:13:11Z",
+                  "ms": 75000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-24T02:13:11Z",
+                  "to": "2026-12-24T02:29:34Z",
+                  "ms": 983000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T02:29:34Z",
+                  "to": "2026-12-24T02:37:58Z",
+                  "ms": 504000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T02:37:58Z",
+                  "to": "2026-12-24T02:40:58Z",
+                  "ms": 180000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T02:40:58Z",
+                  "to": "2026-12-24T02:46:11Z",
+                  "ms": 313000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T02:46:11Z",
+                  "to": "2026-12-24T02:47:27Z",
+                  "ms": 76000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T02:47:27Z",
+                  "to": "2026-12-24T02:53:07Z",
+                  "ms": 340000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T02:56:21Z",
+                  "to": "2026-12-24T02:58:55Z",
+                  "ms": 154000
+                }
+              ],
+              "activeMs": 8198000,
+              "untimed": 1,
+              "rows": 13,
+              "asBuilt": {
+                "as-planned": 11,
+                "amended": 1,
+                "pending": 1
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T02:37:58Z",
+                  "findings": {
+                    "test": 4,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T02:46:11Z",
+                  "findings": {
+                    "test": 1,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T02:53:07Z",
+                  "findings": {
+                    "test": 4,
+                    "code": 1
+                  },
+                  "route": "remediation"
+                }
+              ],
+              "sized": "2026-12-24T00:15:57Z",
               "merged": null
             }
           }
@@ -8109,7 +8292,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   },
   "issueBoards": {
     "64": "4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
-    "68": "4-phase-2-core-foundation/68-logging-events/dashboard.html"
+    "69": "4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html"
   }
 }
 </script>
@@ -8246,7 +8429,7 @@ function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]"
    the live board on this machine; else the committed one, else the words stay plain text. The Markdown a board links opens its rendered
    copy when one is on disk (docs/plans/.live/docs/index.js lists them; embed.js writes them), else the .md itself. */
 let LIVE_WB=null, LIVE_DOCS=null, LIVE_OPEN=null;
-/* A build output's copy (GUIDANCE.md §11, "Open points: a build output linked live"): an open point's report and a qa pass's test report are build outputs, never committed, so the
+/* A build output's copy (plan/RULES.md §3, wip.open): an open point's report and a qa pass's test report are build outputs, never committed, so the
    committed board names them as plain text; apply-event.js copies each when the point is raised (or the pass returns) under the git-ignored
    docs/plans/.live/open/, whose index.js lists the copies on disk, and on this machine the board links the copy beside the plain text. */
 const liveCopyLink=(copy,label)=>copy&&LIVE_OPEN&&LIVE_OPEN.has(String(copy))?` <a class="livecopy" href="${esc(`${UP}docs/plans/.live/open/${copy}`)}" title="the copy taken when it was recorded, on this machine (never committed)">${esc(label||"its copy")} ↗</a>`:"";
@@ -8254,7 +8437,7 @@ function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.c
   sc.onload=()=>{ const v=(window.DASHBOARDS_LIVE||{})[key]; sc.remove(); cb(v==null?null:v); }; sc.onerror=()=>{ sc.remove(); cb(null); }; document.head.appendChild(sc); }
 const relTo=(base,href)=>/^[a-z][a-z0-9+.-]*:/i.test(href)||href.startsWith("/")?href:base.replace(/[^/]*$/,"")+href;
 const hasLinks=()=>!!PLAN.links&&typeof PLAN.links==="object"&&!Array.isArray(PLAN.links);
-/* the links' keys: repoBoard and boards (GUIDANCE.md §11, "Boards, never pages"); a board embedded before reads repoPage and pages alike */
+/* the links' keys: repoBoard and boards (plan/RULES.md §1, "Links to the shared boards"); a board embedded before reads repoPage and pages alike */
 const linkOf=(L,k)=>L?(L[k]!==undefined?L[k]:L[{repoBoard:"repoPage",boards:"pages"}[k]]):undefined;
 const sharedLink=k=>hasLinks()?(relLink(linkOf(PLAN.links,k))?linkOf(PLAN.links,k):null):({workBoard:`${UP}docs/plans/index.html`,repoBoard:`${UP}docs/dashboards/index.html`})[k]||null;
 const wbHref=()=>LIVE_WB||sharedLink("workBoard");
@@ -8321,11 +8504,11 @@ const routeName=r=>ROUTE_NAME[routeKey(r)]||ROUTE_NAME.remediation;
 const remediationName=(r,p)=>{ const n=parseInt(p,10); return Number.isInteger(n)&&n>1?`${routeName(r)} of ${passName(n)}`:routeName(r); };
 /* a step by its name; c {route, pass} names a remediation visit (no pass: the step, bare) */
 const stepLabel=(s,c)=>!s?"":s==="remediation"?(c&&c.pass!=null?remediationName(c.route,c.pass):routeName(c&&c.route)):STEP_NAME[s]||String(s);
-/* the step a halt names (GUIDANCE.md §11, "A halt during a fix step names it by its route alone"):a fix step by its route alone, "Correction" or "Resolution", never its pass; every other step by its name (passnames.js haltName()) */
+/* the step a halt names (GUIDANCE.md §4, "A qa pass is named "Quality Review N""):a fix step by its route alone, "Correction" or "Resolution", never its pass; every other step by its name (passnames.js haltName()) */
 const haltLabel=(s,c)=>s==="remediation"?routeName(c&&c.route):stepLabel(s,c);
 const REMEDIATION_NOTE="Correction or Resolution after a Quality Review; each stage is recorded as it runs";
 const PROGRESS_NOTE="a progress note: a report of the work as it happens";
-/* a progress note by the work it reports, [the stem its file name begins with, the label]: stems, so the board carries no file's name (noteLabel()). A Quality Review's checks by the check, "documentation check", "code check", "test check" (GUIDANCE.md §11, "A Quality Review's checks by the check"; passnames.js NOTE_WORK, verify/cases-check-labels.js holds noteLabel() to it) */
+/* a progress note by the work it reports, [the stem its file name begins with, the label]: stems, so the board carries no file's name (noteLabel()). A Quality Review's checks by the check, "documentation check", "code check", "test check" (GUIDANCE.md §4, "A qa pass is named "Quality Review N""; passnames.js NOTE_WORK, verify/cases-check-labels.js holds noteLabel() to it) */
 const NOTE_WORK=[["plann","planning"],["interview","interview"],["research","research"],["verif","verification"],["archit","architecture"],["plan-wr","plan writing"],["implementer","implementation"],["rookie-d","implementation"],["test-insp","test check"],["qa",PASS_NAME],["code-rev","code check"],["documentation-rev","documentation check"]];
 const EVENT_STEP={sized:"sizing","research-planning":"research","research-started":"research","research-returned":"research","research-verifying":"research","research-complete":"research",interview:"interview","architecture-signed-off":"architecture","sub-issues-filed":"sub-issues","boards-created":"boards","plan-accepted":"plan","branch-cut":"branch","implementation-stage":"implementation","qa-pass":"qa",document:"document",landing:"landing","state-boards":"state-boards",merge:"merge",landed:"landed"};
 function raisedWords(raised){ const s=String(raised==null?"":raised).trim(); if(!s) return ""; let m=/^implementation-stage(?:\s+(\S+))?$/i.exec(s);
@@ -8334,7 +8517,7 @@ function raisedWords(raised){ const s=String(raised==null?"":raised).trim(); if(
   const st=EVENT_STEP[s]||(STEP_NAME[s]?s:null); return st?`raised at ${stepLabel(st)}`:`raised at ${s}`; }
 const inPlaceWords=p=>p&&p.inPlace?`${p.inPlace==="fixing"?"fixing":"fixed"} in place · no additional ${REVIEW}`:"";
 const findingsTotal=f=>Object.values(f||{}).filter(n=>Number.isInteger(n)&&n>=0).reduce((a,b)=>a+b,0);
-/* a Quality Review's findings line (GUIDANCE.md §11, "A Quality Review's findings line"; passnames.js findingsWords()):the count, then the severities (minor,
+/* a Quality Review's findings line (GUIDANCE.md §4, "A qa pass is named "Quality Review N""; passnames.js findingsWords()):the count, then the severities (minor,
    other), then the kinds (documentation, test, code), each zero left out, "18 findings (2 minor, 16 other; 3 documentation, 15 code)" */
 const FINDING_KINDS=["documentation","test","code"], FINDING_SEVERITIES=["minor","other"];
 const findingParts=(m,order)=>{ const r=k=>order.indexOf(k)<0?order.length:order.indexOf(k); return Object.entries(m&&typeof m==="object"?m:{}).filter(([,n])=>Number.isInteger(n)&&n>0).sort((a,b)=>r(a[0])-r(b[0])).map(([k,n])=>`${n} ${k}`); };
@@ -8363,7 +8546,7 @@ function routesOf(R){ R=R||{}; const by={}, M=R.remediation&&typeof R.remediatio
   (Array.isArray(R.qa)?R.qa:[]).forEach(p=>{ if(p&&p.route&&Number.isInteger(p.pass)) by[p.pass]=p.route; });
   H.forEach(v=>{ const X=v&&v.remediation; if(X&&X.route&&Number.isInteger(X.pass)&&!by[X.pass]) by[X.pass]=X.route; }); if(M&&M.route&&Number.isInteger(M.pass)) by[M.pass]=M.route;
   const last=Object.keys(by).map(Number).sort((a,b)=>b-a)[0]; return {routeOf:n=>by[n]||null,route:(M&&M.route)||(last!=null?by[last]:null)}; }
-/* The qa passes a run shows (GUIDANCE.md §11, "Every qa pass is shown, the pass running included"; plan/scripts/lib.js qaShown(), the same rule): every pass wip.qa records and the one
+/* The qa passes a run shows (plan/RULES.md §5, "Quality Reviews"; plan/scripts/lib.js qaShown(), the same rule): every pass wip.qa records and the one
    running, which wip.qa records only once its verdict arrives: at qa, the pass the remediation's current stage names ("Quality Review 2",
    or "qa pass 2" on a board written before), else
    the one after the last recorded; at remediation, the pass its current stage names. None after an approving pass or past qaMax. W is
@@ -8689,8 +8872,8 @@ const askedBlock=(list,keys)=>list.length?`<div class="sp-asked">${questionsHtml
 /* the questions a halted run waits on, for the "waiting on you" card: the interview's while it halted there, else the halt's */
 const waitingQs=R=>{ const S=R&&R.step==="halted"?R.resume:null; if(!S) return []; return (S==="interview"?(Array.isArray(R.interview)?R.interview:[]):askedShown(R,S)).filter(q=>q&&q.text&&!qAnsweredOf(q)); };
 /* the step a halted run resumes at, on the "waiting on you" card: a fix step by its route alone (haltLabel();
-   GUIDANCE.md §11, "A halt during a fix step names it by its route alone"), every other step by its name, "Implementation", "Architecture",
-   never its id (GUIDANCE.md §11, "A run's step by its name where a line still showed its id") */
+   GUIDANCE.md §4, "A qa pass is named "Quality Review N""), every other step by its name, "Implementation", "Architecture",
+   never its id (GUIDANCE.md §4, "A qa pass is named "Quality Review N"") */
 const resumeAt=(s,c)=>haltLabel(s,c);
 const PANEL={
   sizing:R=>`<p>The issue is being sized: its systems and how much planning it takes.</p>`,
@@ -8765,7 +8948,7 @@ const PANEL={
      (several may run in parallel) and to come, the state boards among them */
   document:(R,o,keys)=>{ const ts=R.document&&Array.isArray(R.document.tasks)?R.document.tasks.filter(x=>x&&typeof x==="object"):[];
     let h=`<p>The documents are brought up to the build on the branch: the documentation reviewed and reconciled, the Dokka check, the plan and its consequences reconciled, the README and the CHANGELOG, and the state boards as built, then the Document commit that carries them.</p>`;
-    /* the last qa pass's test report, a build output: plain text, its copy linked on this machine (GUIDANCE.md §11, "The test report's neutral path") */
+    /* the last qa pass's test report, a build output: plain text, its copy linked on this machine (plan/RULES.md §3, wip.qa) */
     const lq=(Array.isArray(R.qa)?R.qa:[]).filter(p=>p&&p.report).slice(-1)[0];
     if(lq) h+=`<p class="sp-when">The test report of ${esc(passName(lq.pass))}: <code>${esc(lq.report)}</code> (a build output, not committed)${liveCopyLink(lq.reportCopy,"its copy")}</p>`;
     if(!ts.length) return h+(oneBranchOf(R)?lineDocNote(R):`<p>No stage recorded yet.</p>`);
@@ -9251,7 +9434,7 @@ function chainSteps(rows,o){ o=o||{}; if(!rows.length) return "";
 function chainChip(){ const {units,counted,landed,M,extra}=chainCounts();
   const cur=LANDED||STOPPED?[]:units.filter(rowActive);
   const done=LANDED||(M>0&&landed===M), started=landed>0||cur.length>0||units.some(r=>stateOf(r)==="complete");
-  const runWord=r=>{ const L=runOf(r); if(!L) return "in progress"; const k=runKind(L); return k==="halted"?"waiting on you":k==="escalated"?"escalated":k==="cancelled"?"run cancelled":`in progress${L.step?` (${esc(stepLabel(L.step,runCtx(L)))})`:""}`; }; /* the unit's step by its name, as its run Pill names it (GUIDANCE.md §11, "A run's step by its name where a line still showed its id") */
+  const runWord=r=>{ const L=runOf(r); if(!L) return "in progress"; const k=runKind(L); return k==="halted"?"waiting on you":k==="escalated"?"escalated":k==="cancelled"?"run cancelled":`in progress${L.step?` (${esc(stepLabel(L.step,runCtx(L)))})`:""}`; }; /* the unit's step by its name, as its run Pill names it (GUIDANCE.md §4, "A qa pass is named "Quality Review N"") */
   const u=r=>r.unit.issue?ilink(r.unit.issue):esc(r.unit.slug||r.id);
   let txt;
   if(done) txt=[`<b>landed</b> · ${landed} of ${M}`,...extra];
@@ -9797,6 +9980,8 @@ function renderBoard(){
     +Q_ORDER.filter(x=>[...RROWS.values()].includes(x)).map(KEY_RS).join("")
     +(CHARGING()&&ROWS.some(r=>!verdictOf(r))?KEY_CHG():"")
     +refKey(ROWS.flatMap(r=>stmtsOf(r.verdict)),ROWS.flatMap(r=>stmtsOf(r.asBuilt)));
+  /* a board with no Rows draws no encoding here: its Legend says so, as every Tab shows one (GUIDANCE.md §2) */
+  if(!$("#design-key").innerHTML) $("#design-key").innerHTML=`<span>no ${TRACKING?"units":"rows"} recorded yet</span>`;
 }
 /* The kind chips the Timeline draws, in its legend: the gap's kind (column 1) and the written verdict's (column 3), each a neutral,
    solid chip (GUIDANCE.md §1: a kind is a fact, not an outcome, and dashed means only planned or pending), listed only when drawn. */

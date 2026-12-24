@@ -154,6 +154,11 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 - **#69 `storage-keyed-stores`** gates its ports with `@SubclassOptInRequired(ExperimentalForInheritanceBotToolsApi::class)`,
   adds the class-bytes test of the gate, extends `BotToolsException` with `StorageException` through its protected
   constructor, and adds `kotlinx-coroutines-test` to core's test fixtures on this change's catalog entry.
+
+  > **Dated note, 2026-12-23.** Closed by `storage-keyed-stores` (#69): its four stores carry the gate, a test reads it from
+  > their class files, `StorageException` extends `BotToolsException`, and core's test fixtures declare
+  > `kotlinx-coroutines-test` from this catalog entry
+  > ([its as-built record, §1](../69-storage-keyed-stores/final-implementation.md#1-what-was-built)).
 - **#68 `logging-events`, #70 `typed-settings`, #71 `storage-subscriptions-and-erasure`** are held by the two guards, and
   call the helpers and `suspendCatching` by the signatures of [plan §6.2](plan.md#62-the-result-helpers) and
   [§6.3](plan.md#63-suspendcatching) wherever they handle a `Result` or wrap a suspend call.
@@ -232,6 +237,10 @@ other two stand as follows.
 Each with its owner:
 
 - **The class-bytes test of the gate** and the first gated ports: #69.
+
+  > **Dated note, 2026-12-23.** Closed by `storage-keyed-stores` (#69): the four keyed stores are the first gated ports, and
+  > `StoragePortsGateTest` reads the gate from their class files
+  > ([its as-built record, §1](../69-storage-keyed-stores/final-implementation.md#1-what-was-built)).
 - **`mapFailure`:** the first unit with a second call site ([architecture §4](../architecture.md#4-non-goals)).
 - **A `detektTestFixtures` seed for the two guards:** whichever change first applies `java-test-fixtures` to a sample
   project (#65) or to `bottools-core` (#69).
@@ -240,6 +249,9 @@ Each with its owner:
   > `src/testFixtures` fails `detektTestFixtures`, naming its rule
   > ([its as-built record, §2](../65-test-fixtures-packaging/final-implementation.md#2-acceptance)).
 - **`kotlinx-coroutines-test` in core's test fixtures:** #69, on the catalog entry this change adds.
+
+  > **Dated note, 2026-12-23.** Closed by `storage-keyed-stores` (#69): `bottools-core` declares it for its test fixtures
+  > from that entry ([its as-built record, §1](../69-storage-keyed-stores/final-implementation.md#1-what-was-built)).
 - **A detekt bump** re-runs the four nested-build classes of the detekt configuration: those of the swallowed-cancellation
   rule and the two guards, and the proof of the two loosened rules. At 2.0.0-alpha.7 the import guard matches star
   imports with their star and rules move between rule sets, so the keys of `config/detekt/detekt.yml` and of its copy are

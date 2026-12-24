@@ -147,6 +147,12 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   The suite is held to both guards and to `SuspendFunSwallowedCancellation`: `bottools-core/src/testFixtures` is inside the
   import guard's `includes`. A rule outside the ten that the suite trips is fixed in the suite, or suppressed on its
   declaration with a one-line reason ([plan §11](plan.md#11-interfaces-with-sibling-units)). This change lands before #69.
+
+  > **Dated note, 2026-12-23.** Closed by `storage-keyed-stores` (#69): `bottools-core` applies `java-test-fixtures` under
+  > these conventions and changes none of them
+  > ([its as-built record, §1](../69-storage-keyed-stores/final-implementation.md#1-what-was-built)), and the suite
+  > passes `detektTestFixtures` with no suppression
+  > ([§2](../69-storage-keyed-stores/final-implementation.md#2-acceptance)).
 - **#71 `storage-subscriptions-and-erasure`** completes the contract suite in core's test fixtures under the same
   conventions, with no change to the build.
 - **#66 `ids-and-names`, #67 `text-codecs`, #68 `logging-events`, #70 `typed-settings` and #72 `configuration`** neither
@@ -216,6 +222,10 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 | No default rule that is active and has no test-path `excludes` is tripped by a contract suite, or its trips are fixed in the suite's code | Not exercised: no contract suite exists yet. It stays an assumption, which #69 meets first ([§4](#4-sibling-units-and-neighbouring-issues)) |
 | detekt 2.0.0-alpha.6 matches a restated list in `excludes` the same way as the default one it replaces | Held: under its restated list each of the nine rules reports its seed in `src/main` and leaves it alone in `src/testFixtures` |
 
+> **Dated note, 2026-12-23.** The assumption that no other active rule is tripped by a contract suite held in
+> `storage-keyed-stores` (#69), the first to exercise it: `detektTestFixtures` passes over the suite, which has no
+> suppression ([its as-built record, §2](../69-storage-keyed-stores/final-implementation.md#2-acceptance)).
+
 None of the phase design's assumptions ([architecture §3](../architecture.md#3-assumptions)) concerns this unit.
 
 ---
@@ -225,6 +235,10 @@ None of the phase design's assumptions ([architecture §3](../architecture.md#3-
 Each with its owner:
 
 - **`java-test-fixtures` on `bottools-core`,** with the contract suite: #69.
+
+  > **Dated note, 2026-12-23.** Closed by `storage-keyed-stores` (#69), for the four keyed stores
+  > ([its as-built record, §1](../69-storage-keyed-stores/final-implementation.md#1-what-was-built)).
+  > #71 completes the suite.
 - **`java-test-fixtures` on `bottools-http`,** with `FakeApiClient`: #8.
 - **The first module that consumes another module's test fixtures,** `bottools-data-sqlite` with the SQLite storage (#6),
   is the first build here to resolve them under the skip ([§5](#5-known-gaps)).

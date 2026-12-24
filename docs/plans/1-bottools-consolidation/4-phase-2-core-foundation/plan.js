@@ -46,8 +46,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       "name": "Storage",
       "slot": 3,
       "top": "Storage",
-      "status": "planned",
-      "board": null
+      "status": "built",
+      "board": "docs/dashboards/storage/index.html"
     },
     {
       "slug": "bot-runtime",
@@ -101,8 +101,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-12-07T00:33:53Z",
-    "updated": "2026-12-23T13:10:14Z",
-    "detail": "4 of 9 units landed; #68 in progress; #69 up next.",
+    "updated": "2026-12-24T00:15:57Z",
+    "detail": "5 of 9 units landed; #69 in progress; #70 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -116,7 +116,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "logging-events.built"
+      "storage-keyed-stores.built"
     ],
     "questions": [],
     "research": null,
@@ -551,7 +551,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ]
     },
-    "next": "storage-keyed-stores",
+    "next": "typed-settings",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -980,6 +980,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-23",
       "column": "built",
       "label": "#68 started"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "#68 landed"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "#69 started"
     }
   ],
   "rows": [
@@ -4621,1403 +4631,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 68,
         "dates": {
           "created": "2026-12-06",
-          "landed": null
+          "landed": "2026-12-23"
         },
         "board": "68-logging-events/dashboard.html",
         "folder": "68-logging-events/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-23T20:27:12Z",
-          "updated": "2026-12-23T21:08:29Z",
-          "detail": "Document: 7 of 7 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-23",
-              "at": "2026-12-23T18:38:40Z",
-              "findings": {
-                "test": 4,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 4
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/ca070e8d/tests/index.html",
-              "note": "The code matches the plan, with no finding. The test results this review read are those of the build's closing check, on the same sources, and none failed. Asked for: four gaps in the tests closed. `debug`, `info`, `warn` and `error` are not each tested with a message, a cause and a field; no test covers failures that come together in one event; some of the characters `logText` replaces are never given to it; and the gating set covers only the plain case. The findings touch the emitter and the typed fields."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-23",
-              "at": "2026-12-23T18:47:29Z",
-              "findings": {
-                "test": 3,
-                "code": 0
-              },
-              "severity": {
-                "minor": 1,
-                "other": 2
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/949b5d33/tests/index.html",
-              "note": "The code has no finding, and the four test gaps of Quality Review 1 are closed. All tests ran in this review and passed. Asked for: three small gaps in the tests closed. No test shows that a message longer than a text field's limit is logged whole; none shows that a level check that fails is reported; and the two characters beside the surrogate range are never given to `logText`. The first two touch the emitter, the third the typed fields."
-            },
-            {
-              "pass": 3,
-              "verdict": "changes-requested",
-              "date": "2026-12-23",
-              "at": "2026-12-23T18:55:41Z",
-              "findings": {
-                "test": 1,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 1
-              },
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dda89436/tests/index.html",
-              "note": "The code has no finding, and the three test gaps of Quality Review 2 are closed. All tests ran in this review and passed. One finding is left: the gating set reaches only part of the logging package, through the two cases of `EventLogGatingTest`, and the component set covers the rest. It touches the emitter, the typed fields and the catalogue.",
-              "route": "on-the-spot"
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-68-logging-events",
-          "event": {
-            "name": "document",
-            "at": "2026-12-23T21:08:29Z",
-            "note": "7 of 7 stages done"
-          },
-          "asked": [
-            {
-              "step": "plan",
-              "text": "How does a call give an event its fields?",
-              "options": [
-                "A block that fills the fields",
-                "A value built before the call",
-                "Both"
-              ],
-              "answer": "A block fills the event's fields.",
-              "asked": "2026-12-23T13:37:43Z",
-              "answered": "2026-12-23T16:49:39Z"
-            },
-            {
-              "step": "plan",
-              "text": "Who names the key of an id field?",
-              "options": [
-                "A default key the caller can replace",
-                "The caller writes every key",
-                "Fixed keys with no replacement"
-              ],
-              "answer": "An id field has a default key, which a call can replace.",
-              "asked": "2026-12-23T13:37:43Z",
-              "answered": "2026-12-23T16:49:39Z"
-            },
-            {
-              "step": "plan",
-              "text": "Which of the six validated names get a field of their own?",
-              "options": [
-                "All six",
-                "PluginId and JobId only",
-                "None now"
-              ],
-              "answer": "`PluginId` and `JobId` only.",
-              "asked": "2026-12-23T13:37:43Z",
-              "answered": "2026-12-23T16:49:39Z"
-            },
-            {
-              "step": "plan",
-              "text": "How long can a text field be, and who sets the limit?",
-              "options": [
-                "One library limit",
-                "A library default the caller can change for one field",
-                "The caller states the limit every time"
-              ],
-              "answer": "A library default, which a call can change for one field.",
-              "asked": "2026-12-23T13:37:43Z",
-              "answered": "2026-12-23T16:49:39Z"
-            },
-            {
-              "step": "plan",
-              "text": "How is a duration written?",
-              "options": [
-                "Whole milliseconds as a number, with the unit in the key",
-                "ISO-8601 text",
-                "Kotlin's readable text"
-              ],
-              "answer": "Whole milliseconds as a number, with the unit in the key.",
-              "asked": "2026-12-23T13:37:43Z",
-              "answered": "2026-12-23T16:49:39Z"
-            },
-            {
-              "step": "plan",
-              "text": "Where is the correction on the ABI dump recorded, now that a unit of Experimental declarations leaves the dump unchanged?",
-              "options": [
-                "A dated note in the phase design's section 13.1",
-                "The same note in the phase's consequences as well",
-                "No note, only this unit's plan"
-              ],
-              "answer": "A dated note in the phase design's section 13.1.",
-              "asked": "2026-12-23T13:37:43Z",
-              "answered": "2026-12-23T16:49:39Z"
-            },
-            {
-              "step": "research",
-              "text": "Which default key does a message's id get, now that message.id is found to clash with a log record's own message?",
-              "options": [
-                "message_id, the other four unchanged",
-                "discord.message.id, the other four unchanged",
-                "discord. before all five"
-              ],
-              "answer": "`message_id`, the other four unchanged.",
-              "asked": "2026-12-23T17:24:32Z",
-              "answered": "2026-12-23T17:28:27Z"
-            },
-            {
-              "step": "research",
-              "text": "Does the emitter refuse a key that cannot stand beside the record's other keys?",
-              "options": [
-                "Yes, by one added rule",
-                "No, the documentation only advises against such keys"
-              ],
-              "answer": "Yes, by one added rule: the field that comes second is left out with a warning, and the event is still logged.",
-              "asked": "2026-12-23T17:24:32Z",
-              "answered": "2026-12-23T17:28:27Z"
-            },
-            {
-              "step": "remediation",
-              "text": "The gating set touches only part of the logging package; the component set covers the rest. Add two more gating cases, or keep the two there are?",
-              "options": [
-                "Add the two gating cases, run the tests, then go on to the documents",
-                "Keep the gating set as it is and go on to the documents"
-              ],
-              "answer": null,
-              "asked": "2026-12-23T18:55:41Z",
-              "answered": "2026-12-23T19:45:16Z"
-            }
-          ],
-          "stages": [
-            {
-              "id": "s1",
-              "name": "Logging libraries",
-              "state": "done",
-              "rows": [
-                "logging-libraries",
-                "event-capture"
-              ],
-              "brief": "The module can log, and its tests can use the logging backend",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "pins",
-                  "name": "change the two build tests",
-                  "state": "done",
-                  "finished": "2026-12-23T18:16:50Z"
-                },
-                {
-                  "id": "libraries",
-                  "name": "add the libraries and move logback",
-                  "state": "done",
-                  "finished": "2026-12-23T18:19:07Z"
-                }
-              ],
-              "started": "2026-12-23T18:14:02Z",
-              "finished": "2026-12-23T18:19:14Z",
-              "report": "bottools-core declares kotlin-logging 8.0.7 and slf4j-api 2.0.19 as implementation dependencies, and every module's tests can name logback's types. The two build tests failed before the build change and pass after it, and the core module's check for a logging backend still passes."
-            },
-            {
-              "id": "s2",
-              "name": "Event names",
-              "state": "done",
-              "rows": [
-                "event-name",
-                "event-catalogue",
-                "event-name-key"
-              ],
-              "brief": "A module names its events and lists them",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "name",
-                  "name": "EventName and its row in the name table",
-                  "state": "done",
-                  "finished": "2026-12-23T18:19:49Z"
-                },
-                {
-                  "id": "catalogue",
-                  "name": "EventCatalogue and its test",
-                  "state": "done",
-                  "finished": "2026-12-23T18:20:32Z"
-                }
-              ],
-              "started": "2026-12-23T18:19:14Z",
-              "finished": "2026-12-23T18:20:40Z",
-              "report": "EventName and EventCatalogue are built, both Experimental. The names' own tests now cover EventName through a seventh row of their shared table, and the catalogue's four cases pass. The API dump is unchanged."
-            },
-            {
-              "id": "s3",
-              "name": "Safe text",
-              "state": "done",
-              "rows": [
-                "event-fields"
-              ],
-              "brief": "A text from outside is logged as one safe line",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "treatment",
-                  "name": "logText",
-                  "state": "done",
-                  "finished": "2026-12-23T18:20:58Z"
-                },
-                {
-                  "id": "examples",
-                  "name": "its examples and invariants",
-                  "state": "done",
-                  "finished": "2026-12-23T18:21:49Z"
-                }
-              ],
-              "started": "2026-12-23T18:20:40Z",
-              "finished": "2026-12-23T18:21:50Z",
-              "report": "The treatment of a text is built: one line, no character that drives a terminal or reorders text, and a cut that splits nothing. The 32 worked examples give their listed text, and 200,000 generated texts keep the invariants."
-            },
-            {
-              "id": "s4",
-              "name": "Typed fields",
-              "state": "done",
-              "rows": [
-                "event-fields",
-                "event-name-key"
-              ],
-              "brief": "An event takes typed fields under checked keys",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "fields",
-                  "name": "EventFields",
-                  "state": "done",
-                  "finished": "2026-12-23T18:22:16Z"
-                },
-                {
-                  "id": "keys",
-                  "name": "its component and key tests",
-                  "state": "done",
-                  "finished": "2026-12-23T18:23:14Z"
-                }
-              ],
-              "started": "2026-12-23T18:21:50Z",
-              "finished": "2026-12-23T18:23:15Z",
-              "report": "EventFields is built: ids, counts, flags, durations and bounded texts under checked keys. A field with a wrong key is left out and its position and reason are kept. Its nine cases pass: six on what each function records, three on the key rule."
-            },
-            {
-              "id": "s5",
-              "name": "Emitter",
-              "state": "done",
-              "rows": [
-                "event-log",
-                "event-name-key",
-                "event-capture",
-                "emitted-record-tests",
-                "logging-libraries",
-                "abi-dump-and-version"
-              ],
-              "brief": "A named event is logged and never fails its caller",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "capture",
-                  "name": "the capture helper",
-                  "state": "done",
-                  "finished": "2026-12-23T18:23:38Z"
-                },
-                {
-                  "id": "emitter",
-                  "name": "EventLog",
-                  "state": "done",
-                  "finished": "2026-12-23T18:24:05Z"
-                },
-                {
-                  "id": "cases",
-                  "name": "the component, surface and gating tests",
-                  "state": "done",
-                  "finished": "2026-12-23T18:25:29Z"
-                }
-              ],
-              "started": "2026-12-23T18:23:15Z",
-              "finished": "2026-12-23T18:25:30Z",
-              "report": "EventLog and the capture helper are built. A named event is logged with its fields, a level that is off runs nothing, and a wrong key, a block that throws or a failing backend is reported while the call returns. The surface test finds no logging library in any signature, and the API dump is unchanged."
-            },
-            {
-              "id": "s6",
-              "name": "Output and load",
-              "state": "done",
-              "rows": [
-                "emitted-record-tests",
-                "event-log",
-                "event-fields"
-              ],
-              "brief": "Records hold up in the backend's layouts and under load",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "output",
-                  "name": "the layout test",
-                  "state": "done",
-                  "finished": "2026-12-23T18:26:19Z"
-                },
-                {
-                  "id": "load",
-                  "name": "the nonfunctional test",
-                  "state": "done",
-                  "finished": "2026-12-23T18:26:36Z"
-                }
-              ],
-              "started": "2026-12-23T18:25:30Z",
-              "finished": "2026-12-23T18:26:37Z",
-              "report": "A record keeps its fields on one line in logback's default layout, in a pattern with %kvp and in its JSON encoder, and a pattern without %kvp prints none. 40,000 events from eight threads each keep their own fields, no hostile text breaks its line, and a text of a million code points costs no more than one just past the limit."
-            },
-            {
-              "id": "s7",
-              "name": "Documents",
-              "state": "done",
-              "rows": [
-                "readme-changelog"
-              ],
-              "brief": "The repository's documents describe the events",
-              "kind": "work",
-              "started": "2026-12-23T18:26:37Z",
-              "finished": "2026-12-23T18:27:00Z",
-              "report": "The README lists the named events and has a Logging section that says how an operator sees an event's fields; its Kotlin example compiles. The changelog has its entry, and the contributing guide has the module's new row and the rule on events and plain log lines."
-            },
-            {
-              "id": "s8",
-              "name": "Proof",
-              "state": "done",
-              "rows": [
-                "abi-dump-and-version"
-              ],
-              "brief": "The module and the build pass with the change",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "core",
-                  "name": "check bottools-core",
-                  "state": "done",
-                  "finished": "2026-12-23T18:28:09Z"
-                },
-                {
-                  "id": "build",
-                  "name": "run the two build tests",
-                  "state": "done",
-                  "finished": "2026-12-23T18:29:24Z"
-                },
-                {
-                  "id": "dependants",
-                  "name": "compile the other test sources",
-                  "state": "done",
-                  "finished": "2026-12-23T18:29:52Z"
-                }
-              ],
-              "started": "2026-12-23T18:27:00Z",
-              "finished": "2026-12-23T18:30:05Z",
-              "report": "Every check passes. bottools-core's check ran 302 tests in 62 classes with none failed or skipped, and its API dump is unchanged at 261 lines. The two build tests pass, the test sources of the SQLite and statistics modules compile, and the umbrella's jars and the root API reference hold the logging package.",
-              "result": "passed"
-            }
-          ],
-          "remediation": {
-            "pass": 3,
-            "route": "on-the-spot",
-            "steps": [
-              {
-                "id": "fixes",
-                "name": "Fixes for Quality Review 3's findings",
-                "state": "done",
-                "finished": "2026-12-23T19:53:45Z",
-                "report": "Two gating cases are added; no production code changed. The bottools-core tests are now 311 and pass. One earlier run failed once in the case on a text of a million code points, with an InternalError thrown inside the JDK's string concatenation; it has not come back in 25 further runs of its class, and its cause is not known."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-23T19:56:09Z",
-                "finished": "2026-12-23T20:11:25Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-23T20:11:25Z",
-                "finished": "2026-12-23T20:40:18Z"
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "finished": "2026-12-23T20:40:18Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-23T20:40:18Z",
-                "finished": "2026-12-23T20:57:49Z",
-                "report": "final-implementation.md now holds four deviations, and consequences.md the known gaps and the outcome of each assumption."
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "finished": "2026-12-23T20:57:49Z",
-                "report": "final-implementation.md now holds four deviations, and consequences.md the known gaps and the outcome of each assumption."
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-23T20:57:49Z",
-                "finished": "2026-12-23T21:05:57Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-23T21:05:57Z",
-                "finished": "2026-12-23T21:08:29Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-23T13:10:14Z",
-                "endedBy": "sized",
-                "to": "plan"
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-23T13:10:14Z",
-                "ended": "2026-12-23T13:37:43Z",
-                "endedBy": "halted",
-                "to": "plan",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-23T13:10:14Z"
-                },
-                "detail": "Re-validating the phase design's logging events (architecture section 7.10) against the code as it stands, then planning them in detail.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-23T13:10:14Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "current",
-                      "started": "2026-12-23T13:10:14Z"
-                    },
-                    {
-                      "id": "write",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                },
-                "held": true,
-                "asked": [
-                  {
-                    "text": "How does a call give an event its fields?",
-                    "options": [
-                      "A block that fills the fields",
-                      "A value built before the call",
-                      "Both"
-                    ],
-                    "answer": "A block fills the event's fields.",
-                    "asked": "2026-12-23T13:37:43Z",
-                    "answered": "2026-12-23T16:49:39Z"
-                  },
-                  {
-                    "text": "Who names the key of an id field?",
-                    "options": [
-                      "A default key the caller can replace",
-                      "The caller writes every key",
-                      "Fixed keys with no replacement"
-                    ],
-                    "answer": "An id field has a default key, which a call can replace.",
-                    "asked": "2026-12-23T13:37:43Z",
-                    "answered": "2026-12-23T16:49:39Z"
-                  },
-                  {
-                    "text": "Which of the six validated names get a field of their own?",
-                    "options": [
-                      "All six",
-                      "PluginId and JobId only",
-                      "None now"
-                    ],
-                    "answer": "`PluginId` and `JobId` only.",
-                    "asked": "2026-12-23T13:37:43Z",
-                    "answered": "2026-12-23T16:49:39Z"
-                  },
-                  {
-                    "text": "How long can a text field be, and who sets the limit?",
-                    "options": [
-                      "One library limit",
-                      "A library default the caller can change for one field",
-                      "The caller states the limit every time"
-                    ],
-                    "answer": "A library default, which a call can change for one field.",
-                    "asked": "2026-12-23T13:37:43Z",
-                    "answered": "2026-12-23T16:49:39Z"
-                  },
-                  {
-                    "text": "How is a duration written?",
-                    "options": [
-                      "Whole milliseconds as a number, with the unit in the key",
-                      "ISO-8601 text",
-                      "Kotlin's readable text"
-                    ],
-                    "answer": "Whole milliseconds as a number, with the unit in the key.",
-                    "asked": "2026-12-23T13:37:43Z",
-                    "answered": "2026-12-23T16:49:39Z"
-                  },
-                  {
-                    "text": "Where is the correction on the ABI dump recorded, now that a unit of Experimental declarations leaves the dump unchanged?",
-                    "options": [
-                      "A dated note in the phase design's section 13.1",
-                      "The same note in the phase's consequences as well",
-                      "No note, only this unit's plan"
-                    ],
-                    "answer": "A dated note in the phase design's section 13.1.",
-                    "asked": "2026-12-23T13:37:43Z",
-                    "answered": "2026-12-23T16:49:39Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T16:49:39Z",
-                "ended": "2026-12-23T16:51:30Z",
-                "endedBy": "research-planning",
-                "to": "research",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-23T16:49:39Z"
-                },
-                "detail": "All six points are answered: a block fills an event's fields; an id field has a default key the caller can replace; PluginId and JobId get fields of their own; a text field has a default limit the caller can change; a duration is whole milliseconds with the unit in the key; a dated note in the phase design's section 13.1 records that a unit of Experimental declarations leaves the ABI dump unchanged.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-23T13:10:14Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "current",
-                      "started": "2026-12-23T13:10:14Z"
-                    },
-                    {
-                      "id": "write",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                }
-              },
-              {
-                "since": "2026-12-23T17:29:33Z",
-                "ended": "2026-12-23T18:12:34Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-23T18:11:19Z"
-                },
-                "detail": "The consequences record an unchanged ABI dump, two new runtime dependencies of bottools-core, logback on every module's test compile classpath, twelve known gaps and six follow-ups, each follow-up with its owner.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-23T13:10:14Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-23T13:10:14Z",
-                      "finished": "2026-12-23T17:43:48Z",
-                      "report": "The phase design's logging events hold against the code as it stands: their scope, their seams and their Experimental tier are unchanged, event names reuse the names' validator, and the API dump does not grow, because the build leaves Experimental declarations out of it."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-23T17:43:48Z",
-                      "finished": "2026-12-23T18:01:15Z",
-                      "report": "The plan is drafted: five source files with their full code, two logging libraries and one build convention change, tests in five sets, and the texts of the README, the changelog and CONTRIBUTING."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-23T18:01:15Z",
-                      "finished": "2026-12-23T18:06:47Z",
-                      "report": "The plan covers the whole scope inside bottools-core and the build convention; its listed code was compiled and run against its own test tables with no difference, and its stage notes, run list, README text and risk statements were corrected.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-23T18:06:47Z",
-                      "finished": "2026-12-23T18:11:19Z",
-                      "report": "The consequences record an unchanged ABI dump, two new runtime dependencies of bottools-core, logback on every module's test compile classpath, twelve known gaps and six follow-ups, each follow-up with its owner."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-23T18:11:19Z",
-                      "finished": "2026-12-23T18:12:34Z",
-                      "report": "The plan is complete with no open decision: it adds the logging package to bottools-core in seven stages and leaves the ABI dump unchanged."
-                    }
-                  ]
-                }
-              }
-            ],
-            "research": [
-              {
-                "since": "2026-12-23T16:51:30Z",
-                "ended": "2026-12-23T17:24:32Z",
-                "endedBy": "halted",
-                "to": "research",
-                "event": {
-                  "name": "verification-started",
-                  "at": "2026-12-23T17:08:35Z"
-                },
-                "detail": "The findings on the field keys and on the text values are written; the statements about outside systems they rest on are being checked against their sources.",
-                "research": {
-                  "phase": "verification",
-                  "drafted": 0,
-                  "since": {
-                    "planning": "2026-12-23T16:51:30Z",
-                    "research": "2026-12-23T16:52:36Z",
-                    "verification": "2026-12-23T17:08:35Z"
-                  }
-                },
-                "questions": [
-                  {
-                    "question": "field-keys",
-                    "rows": [
-                      "event-fields",
-                      "event-name-key"
-                    ],
-                    "findings": "research/field-keys.md",
-                    "state": "verifying",
-                    "started": "2026-12-23T16:52:36Z",
-                    "returned": "2026-12-23T17:03:33Z"
-                  },
-                  {
-                    "question": "text-values",
-                    "rows": [
-                      "event-fields"
-                    ],
-                    "findings": "research/text-values.md",
-                    "state": "verifying",
-                    "started": "2026-12-23T16:52:36Z",
-                    "returned": "2026-12-23T17:03:33Z"
-                  }
-                ],
-                "held": true,
-                "asked": [
-                  {
-                    "text": "Which default key does a message's id get, now that message.id is found to clash with a log record's own message?",
-                    "options": [
-                      "message_id, the other four unchanged",
-                      "discord.message.id, the other four unchanged",
-                      "discord. before all five"
-                    ],
-                    "answer": "`message_id`, the other four unchanged.",
-                    "asked": "2026-12-23T17:24:32Z",
-                    "answered": "2026-12-23T17:28:27Z"
-                  },
-                  {
-                    "text": "Does the emitter refuse a key that cannot stand beside the record's other keys?",
-                    "options": [
-                      "Yes, by one added rule",
-                      "No, the documentation only advises against such keys"
-                    ],
-                    "answer": "Yes, by one added rule: the field that comes second is left out with a warning, and the event is still logged.",
-                    "asked": "2026-12-23T17:24:32Z",
-                    "answered": "2026-12-23T17:28:27Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T17:28:27Z",
-                "ended": "2026-12-23T17:29:33Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-23T17:28:27Z"
-                },
-                "detail": "Both points are answered: a message's id has the default key message_id, with guild.id, user.id, channel.id and role.id unchanged; and the emitter leaves out, with a warning, a field whose key cannot stand beside the record's other keys.",
-                "research": {
-                  "phase": "complete",
-                  "drafted": 0,
-                  "since": {
-                    "planning": "2026-12-23T16:51:30Z",
-                    "research": "2026-12-23T16:52:36Z",
-                    "verification": "2026-12-23T17:08:35Z",
-                    "complete": "2026-12-23T17:29:33Z"
-                  }
-                },
-                "questions": [
-                  {
-                    "question": "field-keys",
-                    "rows": [
-                      "event-fields",
-                      "event-name-key"
-                    ],
-                    "findings": "research/field-keys.md",
-                    "state": "complete",
-                    "started": "2026-12-23T16:52:36Z",
-                    "returned": "2026-12-23T17:03:33Z"
-                  },
-                  {
-                    "question": "text-values",
-                    "rows": [
-                      "event-fields"
-                    ],
-                    "findings": "research/text-values.md",
-                    "state": "complete",
-                    "started": "2026-12-23T16:52:36Z",
-                    "returned": "2026-12-23T17:03:33Z"
-                  }
-                ]
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-23T18:12:34Z",
-                "ended": "2026-12-23T18:14:02Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-23T18:12:34Z"
-                },
-                "detail": "The plan is complete with no open decision: it adds the logging package to bottools-core in seven stages and leaves the ABI dump unchanged.",
-                "branch": "feat/issue-68-logging-events"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-23T18:14:02Z",
-                "ended": "2026-12-23T18:31:18Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-23T18:30:05Z",
-                  "note": "s8 reported done; Quality Review next"
-                },
-                "detail": "Every check passes. bottools-core's check ran 302 tests in 62 classes with none failed or skipped, and its API dump is unchanged at 261 lines. The two build tests pass, the test sources of the SQLite and statistics modules compile, and the umbrella's jars and the root API reference hold the logging package.",
-                "stages": [
-                  {
-                    "id": "s1",
-                    "name": "Logging libraries",
-                    "state": "done",
-                    "rows": [
-                      "logging-libraries",
-                      "event-capture"
-                    ],
-                    "brief": "The module can log, and its tests can use the logging backend",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "pins",
-                        "name": "change the two build tests",
-                        "state": "done",
-                        "finished": "2026-12-23T18:16:50Z"
-                      },
-                      {
-                        "id": "libraries",
-                        "name": "add the libraries and move logback",
-                        "state": "done",
-                        "finished": "2026-12-23T18:19:07Z"
-                      }
-                    ],
-                    "started": "2026-12-23T18:14:02Z",
-                    "finished": "2026-12-23T18:19:14Z",
-                    "report": "bottools-core declares kotlin-logging 8.0.7 and slf4j-api 2.0.19 as implementation dependencies, and every module's tests can name logback's types. The two build tests failed before the build change and pass after it, and the core module's check for a logging backend still passes."
-                  },
-                  {
-                    "id": "s2",
-                    "name": "Event names",
-                    "state": "done",
-                    "rows": [
-                      "event-name",
-                      "event-catalogue",
-                      "event-name-key"
-                    ],
-                    "brief": "A module names its events and lists them",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "name",
-                        "name": "EventName and its row in the name table",
-                        "state": "done",
-                        "finished": "2026-12-23T18:19:49Z"
-                      },
-                      {
-                        "id": "catalogue",
-                        "name": "EventCatalogue and its test",
-                        "state": "done",
-                        "finished": "2026-12-23T18:20:32Z"
-                      }
-                    ],
-                    "started": "2026-12-23T18:19:14Z",
-                    "finished": "2026-12-23T18:20:40Z",
-                    "report": "EventName and EventCatalogue are built, both Experimental. The names' own tests now cover EventName through a seventh row of their shared table, and the catalogue's four cases pass. The API dump is unchanged."
-                  },
-                  {
-                    "id": "s3",
-                    "name": "Safe text",
-                    "state": "done",
-                    "rows": [
-                      "event-fields"
-                    ],
-                    "brief": "A text from outside is logged as one safe line",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "treatment",
-                        "name": "logText",
-                        "state": "done",
-                        "finished": "2026-12-23T18:20:58Z"
-                      },
-                      {
-                        "id": "examples",
-                        "name": "its examples and invariants",
-                        "state": "done",
-                        "finished": "2026-12-23T18:21:49Z"
-                      }
-                    ],
-                    "started": "2026-12-23T18:20:40Z",
-                    "finished": "2026-12-23T18:21:50Z",
-                    "report": "The treatment of a text is built: one line, no character that drives a terminal or reorders text, and a cut that splits nothing. The 32 worked examples give their listed text, and 200,000 generated texts keep the invariants."
-                  },
-                  {
-                    "id": "s4",
-                    "name": "Typed fields",
-                    "state": "done",
-                    "rows": [
-                      "event-fields",
-                      "event-name-key"
-                    ],
-                    "brief": "An event takes typed fields under checked keys",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "fields",
-                        "name": "EventFields",
-                        "state": "done",
-                        "finished": "2026-12-23T18:22:16Z"
-                      },
-                      {
-                        "id": "keys",
-                        "name": "its component and key tests",
-                        "state": "done",
-                        "finished": "2026-12-23T18:23:14Z"
-                      }
-                    ],
-                    "started": "2026-12-23T18:21:50Z",
-                    "finished": "2026-12-23T18:23:15Z",
-                    "report": "EventFields is built: ids, counts, flags, durations and bounded texts under checked keys. A field with a wrong key is left out and its position and reason are kept. Its nine cases pass: six on what each function records, three on the key rule."
-                  },
-                  {
-                    "id": "s5",
-                    "name": "Emitter",
-                    "state": "done",
-                    "rows": [
-                      "event-log",
-                      "event-name-key",
-                      "event-capture",
-                      "emitted-record-tests",
-                      "logging-libraries",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "A named event is logged and never fails its caller",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "capture",
-                        "name": "the capture helper",
-                        "state": "done",
-                        "finished": "2026-12-23T18:23:38Z"
-                      },
-                      {
-                        "id": "emitter",
-                        "name": "EventLog",
-                        "state": "done",
-                        "finished": "2026-12-23T18:24:05Z"
-                      },
-                      {
-                        "id": "cases",
-                        "name": "the component, surface and gating tests",
-                        "state": "done",
-                        "finished": "2026-12-23T18:25:29Z"
-                      }
-                    ],
-                    "started": "2026-12-23T18:23:15Z",
-                    "finished": "2026-12-23T18:25:30Z",
-                    "report": "EventLog and the capture helper are built. A named event is logged with its fields, a level that is off runs nothing, and a wrong key, a block that throws or a failing backend is reported while the call returns. The surface test finds no logging library in any signature, and the API dump is unchanged."
-                  },
-                  {
-                    "id": "s6",
-                    "name": "Output and load",
-                    "state": "done",
-                    "rows": [
-                      "emitted-record-tests",
-                      "event-log",
-                      "event-fields"
-                    ],
-                    "brief": "Records hold up in the backend's layouts and under load",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "output",
-                        "name": "the layout test",
-                        "state": "done",
-                        "finished": "2026-12-23T18:26:19Z"
-                      },
-                      {
-                        "id": "load",
-                        "name": "the nonfunctional test",
-                        "state": "done",
-                        "finished": "2026-12-23T18:26:36Z"
-                      }
-                    ],
-                    "started": "2026-12-23T18:25:30Z",
-                    "finished": "2026-12-23T18:26:37Z",
-                    "report": "A record keeps its fields on one line in logback's default layout, in a pattern with %kvp and in its JSON encoder, and a pattern without %kvp prints none. 40,000 events from eight threads each keep their own fields, no hostile text breaks its line, and a text of a million code points costs no more than one just past the limit."
-                  },
-                  {
-                    "id": "s7",
-                    "name": "Documents",
-                    "state": "done",
-                    "rows": [
-                      "readme-changelog"
-                    ],
-                    "brief": "The repository's documents describe the events",
-                    "kind": "work",
-                    "started": "2026-12-23T18:26:37Z",
-                    "finished": "2026-12-23T18:27:00Z",
-                    "report": "The README lists the named events and has a Logging section that says how an operator sees an event's fields; its Kotlin example compiles. The changelog has its entry, and the contributing guide has the module's new row and the rule on events and plain log lines."
-                  },
-                  {
-                    "id": "s8",
-                    "name": "Proof",
-                    "state": "done",
-                    "rows": [
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "The module and the build pass with the change",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "core",
-                        "name": "check bottools-core",
-                        "state": "done",
-                        "finished": "2026-12-23T18:28:09Z"
-                      },
-                      {
-                        "id": "build",
-                        "name": "run the two build tests",
-                        "state": "done",
-                        "finished": "2026-12-23T18:29:24Z"
-                      },
-                      {
-                        "id": "dependants",
-                        "name": "compile the other test sources",
-                        "state": "done",
-                        "finished": "2026-12-23T18:29:52Z"
-                      }
-                    ],
-                    "started": "2026-12-23T18:27:00Z",
-                    "finished": "2026-12-23T18:30:05Z",
-                    "report": "Every check passes. bottools-core's check ran 302 tests in 62 classes with none failed or skipped, and its API dump is unchanged at 261 lines. The two build tests pass, the test sources of the SQLite and statistics modules compile, and the umbrella's jars and the root API reference hold the logging package.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-23T18:31:18Z",
-                "ended": "2026-12-23T18:38:40Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-23T18:31:18Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T18:38:40Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 4
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/ca070e8d/tests/index.html",
-                    "note": "The code matches the plan, with no finding. The test results this review read are those of the build's closing check, on the same sources, and none failed. Asked for: four gaps in the tests closed. `debug`, `info`, `warn` and `error` are not each tested with a message, a cause and a field; no test covers failures that come together in one event; some of the characters `logText` replaces are never given to it; and the gating set covers only the plain case. The findings touch the emitter and the typed fields."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T18:40:34Z",
-                "ended": "2026-12-23T18:47:29Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-23T18:40:34Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T18:47:29Z",
-                    "findings": {
-                      "test": 3,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 2
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/949b5d33/tests/index.html",
-                    "note": "The code has no finding, and the four test gaps of Quality Review 1 are closed. All tests ran in this review and passed. Asked for: three small gaps in the tests closed. No test shows that a message longer than a text field's limit is logged whole; none shows that a level check that fails is reported; and the two characters beside the surrogate range are never given to `logText`. The first two touch the emitter, the third the typed fields."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T18:48:54Z",
-                "ended": "2026-12-23T18:55:41Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-23T18:48:54Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "Quality Review 3 running.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T18:55:41Z",
-                    "findings": {
-                      "test": 1,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dda89436/tests/index.html",
-                    "note": "The code has no finding, and the three test gaps of Quality Review 2 are closed. All tests ran in this review and passed. One finding is left: the gating set reaches only part of the logging package, through the two cases of `EventLogGatingTest`, and the component set covers the rest. It touches the emitter, the typed fields and the catalogue."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-23T18:38:40Z",
-                "ended": "2026-12-23T18:40:34Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-23T18:40:10Z",
-                  "note": "1 of 2 stages done; the next current"
-                },
-                "detail": "Five test cases are added and one is made stronger; all pass and no production code changed. The bottools-core check passes with 307 tests.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 1's findings",
-                      "state": "done",
-                      "finished": "2026-12-23T18:40:10Z",
-                      "report": "Five test cases are added and one is made stronger; all pass and no production code changed. The bottools-core check passes with 307 tests."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 2",
-                      "state": "current",
-                      "started": "2026-12-23T18:40:10Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T18:38:40Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 4
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/ca070e8d/tests/index.html",
-                    "note": "The code matches the plan, with no finding. The test results this review read are those of the build's closing check, on the same sources, and none failed. Asked for: four gaps in the tests closed. `debug`, `info`, `warn` and `error` are not each tested with a message, a cause and a field; no test covers failures that come together in one event; some of the characters `logText` replaces are never given to it; and the gating set covers only the plain case. The findings touch the emitter and the typed fields."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T18:47:29Z",
-                "ended": "2026-12-23T18:48:54Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-23T18:48:54Z",
-                  "note": "1 of 2 stages done; the next current"
-                },
-                "detail": "Two test cases are added and one is extended; all pass and no production code changed. The bottools-core tests are now 309, all passing.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 2's findings",
-                      "state": "done",
-                      "finished": "2026-12-23T18:48:54Z",
-                      "report": "Two test cases are added and one is extended; all pass and no production code changed. The bottools-core tests are now 309, all passing."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 3",
-                      "state": "current",
-                      "started": "2026-12-23T18:48:54Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T18:47:29Z",
-                    "findings": {
-                      "test": 3,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 2
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/949b5d33/tests/index.html",
-                    "note": "The code has no finding, and the four test gaps of Quality Review 1 are closed. All tests ran in this review and passed. Asked for: three small gaps in the tests closed. No test shows that a message longer than a text field's limit is logged whole; none shows that a level check that fails is reported; and the two characters beside the surrogate range are never given to `logText`. The first two touch the emitter, the third the typed fields."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-23T19:45:16Z",
-                "ended": "2026-12-23T19:56:09Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-23T19:53:45Z",
-                  "note": "1 of 1 stage done"
-                },
-                "detail": "Two gating cases are added; no production code changed. The bottools-core tests are now 311 and pass. One earlier run failed once in the case on a text of a million code points, with an InternalError thrown inside the JDK's string concatenation; it has not come back in 25 further runs of its class, and its cause is not known.",
-                "remediation": {
-                  "pass": 3,
-                  "route": "on-the-spot",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 3's findings",
-                      "state": "done",
-                      "finished": "2026-12-23T19:53:45Z",
-                      "report": "Two gating cases are added; no production code changed. The bottools-core tests are now 311 and pass. One earlier run failed once in the case on a text of a million code points, with an InternalError thrown inside the JDK's string concatenation; it has not come back in 25 further runs of its class, and its cause is not known."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-23",
-                    "at": "2026-12-23T18:55:41Z",
-                    "findings": {
-                      "test": 1,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 1
-                    },
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dda89436/tests/index.html",
-                    "note": "The code has no finding, and the three test gaps of Quality Review 2 are closed. All tests ran in this review and passed. One finding is left: the gating set reaches only part of the logging package, through the two cases of `EventLogGatingTest`, and the component set covers the rest. It touches the emitter, the typed fields and the catalogue.",
-                    "route": "on-the-spot"
-                  }
-                ]
-              }
-            ],
-            "document": [
-              {
-                "since": "2026-12-23T19:56:09Z",
-                "ended": "2026-12-23T20:12:30Z",
-                "endedBy": "run-restarted",
-                "to": "document",
-                "event": {
-                  "name": "document",
-                  "at": "2026-12-23T20:11:25Z",
-                  "note": "1 of 7 stages done"
-                },
-                "detail": "Document: 1 of 7 stages done; Reconcile documentation current.",
-                "document": {
-                  "tasks": [
-                    {
-                      "id": "documentation-review",
-                      "name": "Documentation review",
-                      "state": "done",
-                      "started": "2026-12-23T19:56:09Z",
-                      "finished": "2026-12-23T20:11:25Z"
-                    },
-                    {
-                      "id": "reconcile-documentation",
-                      "name": "Reconcile documentation",
-                      "state": "current",
-                      "started": "2026-12-23T20:11:25Z"
-                    },
-                    {
-                      "id": "dokka-check",
-                      "name": "Dokka check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "reconcile-plan",
-                      "name": "Reconcile plan",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "readme-changelog",
-                      "name": "README and CHANGELOG",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "state-boards",
-                      "name": "State boards",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "document-landing",
-                      "name": "Document commit",
-                      "state": "todo"
-                    }
-                  ]
-                },
-                "outage": "The computer restarted while the documentation was being reconciled."
-              }
-            ]
-          },
-          "rowNames": {
-            "event-name": "`EventName`, the type of an event's name",
-            "event-catalogue": "`EventCatalogue`, a module's list of events",
-            "event-log": "`EventLog`, the emitter",
-            "event-fields": "`EventFields`, the typed fields of an event",
-            "event-name-key": "`event.name`, the key an event's name travels under",
-            "logging-libraries": "kotlin-logging and slf4j-api on `bottools-core`",
-            "event-capture": "Capturing events in tests",
-            "emitted-record-tests": "The emitted record, checked by running it",
-            "readme-changelog": "The README and the changelog",
-            "abi-dump-and-version": "The ABI dump and the version"
-          },
-          "recon": {
-            "interview": {
-              "reconstructed": true,
-              "ended": null,
-              "trail": [],
-              "milestones": []
-            }
-          }
-        },
         "tests": {
           "updated": "2026-12-23T19:53:45Z",
           "added": [
@@ -6509,18 +5126,44 @@ window.dashboardLive&&window.dashboardLive("plan",
               "step": "document",
               "label": "Document · visit 1",
               "family": "landing",
-              "shade": 50,
+              "shade": 0,
               "from": "2026-12-23T19:56:09Z",
               "to": "2026-12-23T20:12:30Z",
               "ms": 981000
+            },
+            {
+              "step": "document",
+              "label": "Document · visit 2",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-23T20:27:12Z",
+              "to": "2026-12-23T21:09:59Z",
+              "ms": 2567000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-23T21:09:59Z",
+              "to": "2026-12-23T21:10:43Z",
+              "ms": 44000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-23T21:10:43Z",
+              "to": "2026-12-23T21:20:10Z",
+              "ms": 567000
             }
           ],
-          "activeMs": 10610000,
+          "activeMs": 13788000,
           "untimed": 1,
           "rows": 12,
           "asBuilt": {
-            "as-planned": 10,
-            "pending": 2
+            "as-planned": 12
           },
           "qa": [
             {
@@ -6555,7 +5198,36 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-23T13:10:14Z",
-          "merged": null
+          "merged": "2026-12-23T21:20:10Z"
+        },
+        "dump": {
+          "merge": "685a367",
+          "dumps": 6,
+          "changed": false,
+          "lines": [
+            261,
+            261
+          ],
+          "classes": [
+            27,
+            27
+          ],
+          "members": [
+            180,
+            180
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 80,
+          "merge": "685a367e103163bb9b69908a9f488fcdf9249663"
         }
       },
       "gap": {
@@ -6619,7 +5291,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#710-logging-events",
               "heading": "7.10 Logging events",
               "paragraph": "Owns. The type of an event name, the catalogue that lists a module's names, core's catalogue, and the emitter.",
-              "hash": "6429f5fa78f1"
+              "hash": "275e0e9b04a5"
             }
           },
           {
@@ -6629,7 +5301,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#710-logging-events",
               "heading": "7.10 Logging events",
               "paragraph": "Owns. The type of an event name, the catalogue that lists a module's names, core's catalogue, and the emitter.",
-              "hash": "6429f5fa78f1"
+              "hash": "275e0e9b04a5"
             }
           },
           {
@@ -6639,7 +5311,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#710-logging-events",
               "heading": "7.10 Logging events",
               "paragraph": "Owns. The type of an event name, the catalogue that lists a module's names, core's catalogue, and the emitter.",
-              "hash": "6429f5fa78f1"
+              "hash": "275e0e9b04a5"
             }
           },
           {
@@ -6649,7 +5321,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#710-logging-events",
               "heading": "7.10 Logging events",
               "paragraph": "Owns. The type of an event name, the catalogue that lists a module's names, core's catalogue, and the emitter.",
-              "hash": "6429f5fa78f1"
+              "hash": "275e0e9b04a5"
             }
           },
           {
@@ -6659,7 +5331,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#710-logging-events",
               "heading": "7.10 Logging events",
               "paragraph": "Owns. The type of an event name, the catalogue that lists a module's names, core's catalogue, and the emitter.",
-              "hash": "6429f5fa78f1"
+              "hash": "275e0e9b04a5"
             }
           },
           {
@@ -6703,8 +5375,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#710-logging-events"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#68's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #80 as 685a367. `bottools-core` holds the package `logging`, all of it Experimental: `EventName`, `EventCatalogue`, the emitter `EventLog` and its typed `EventFields`, with kotlin-logging and slf4j-api on its runtime classpath only. No `Exception` reaches the caller of a logging call. The ABI dump does not change, the library logs no event of its own yet, and nothing is published."
       }
     },
     {
@@ -6725,6 +5397,2742 @@ window.dashboardLive&&window.dashboardLive("plan",
         "dates": {
           "created": "2026-12-06",
           "landed": null
+        },
+        "board": "69-storage-keyed-stores/dashboard.html",
+        "folder": "69-storage-keyed-stores/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-24T02:58:55Z",
+          "updated": "2026-12-24T03:59:50Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-24",
+              "at": "2026-12-24T02:37:58Z",
+              "findings": {
+                "test": 4,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 4
+              },
+              "route": "remediation",
+              "note": "The code has no finding. All 457 tests of `bottools-core` ran in this review and passed. Asked for: four places where the tests are thin made stronger. The findings touch the contract suite, the in-memory store, the paging contract and the names of datasets."
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-24",
+              "at": "2026-12-24T02:46:11Z",
+              "findings": {
+                "test": 1,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 1
+              },
+              "route": "remediation",
+              "note": "The code has no finding. The six test classes this review reports ran and passed, 46 cases. Asked for: the gating set made to cover more. Of the six kinds of `StorageException` it builds only `NotFound` and `Busy`, and it checks none of three refusals: a `Conflict` with a blank reason, a `Corrupt` with a blank detail and a `JobState` with a negative count of failures. The finding touches the storage failures and the job state store."
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "date": "2026-12-24",
+              "at": "2026-12-24T02:53:07Z",
+              "findings": {
+                "test": 4,
+                "code": 1
+              },
+              "severity": {
+                "minor": 1,
+                "other": 4
+              },
+              "note": "No defect was found in the code. All 480 tests of `bottools-core` ran in this review and passed. Asked for: four gaps in the tests closed, chiefly in the gating set, and one sentence of the as-built record, which claims too much, narrowed. Gaps in the tests of paging, of a job's times and of the scan of a guild's entries are among them. The findings touch the storage failures, the contract suite, the paging contract and the job state store.",
+              "route": "remediation"
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-69-keyed-stores",
+          "event": {
+            "name": "document",
+            "at": "2026-12-24T03:59:50Z",
+            "note": "7 of 7 stages done"
+          },
+          "interview": [
+            {
+              "text": "What does removing something that is not there return?",
+              "options": [
+                "Result<Boolean>: succeeds either way and says whether something was removed",
+                "Result<Unit>, failing with NotFound when nothing was there",
+                "Result<Unit>, succeeding either way"
+              ],
+              "answer": "Result<Boolean>: a removal succeeds either way, true when something was removed and false when nothing was there",
+              "asked": "2026-12-24T00:39:01Z",
+              "answered": "2026-12-24T01:02:07Z"
+            },
+            {
+              "text": "Which text do the stores accept?",
+              "options": [
+                "Keys and accounts of 1 to 256 characters, unlimited values and cursors, broken surrogate pairs and U+0000 refused",
+                "The same with 2,048 characters for keys and accounts",
+                "As the first, with values and cursors limited to 65,536 characters",
+                "The lengths of the first, with no check of the characters"
+              ],
+              "answer": "A key's text and an account hold 1 to 256 characters, counted as Unicode code points; setting values, entry values and job cursors have no length limit and may be empty; a broken surrogate pair or U+0000 is refused with IllegalArgumentException",
+              "asked": "2026-12-24T00:39:01Z",
+              "answered": "2026-12-24T01:02:07Z"
+            },
+            {
+              "text": "When a job run fails, does the store also record when it is next due?",
+              "options": [
+                "recordFailure(job, nextDueAt)",
+                "recordFailure(job), the due time unchanged"
+              ],
+              "answer": "Yes: recordFailure(job, nextDueAt) stores the next due time together with the failure",
+              "asked": "2026-12-24T00:39:01Z",
+              "answered": "2026-12-24T01:02:07Z"
+            },
+            {
+              "text": "Should a dated note on the phase design's §7.6 record what this unit settles?",
+              "options": [
+                "Add the note with this change",
+                "Keep these points in this unit's documents only"
+              ],
+              "answer": "Yes: this change adds the dated note to §7.6",
+              "asked": "2026-12-24T00:39:01Z",
+              "answered": "2026-12-24T01:02:07Z"
+            }
+          ],
+          "asked": [
+            {
+              "step": "remediation",
+              "text": "Which of the remaining test findings should be closed before landing?",
+              "options": [
+                "Close the paging, job-time and guild-scan gaps and narrow the sentence",
+                "Close all of them",
+                "Narrow the sentence only"
+              ],
+              "answer": "Close the gaps in the tests of paging, of a job's times and of the guild scan, narrow the sentence of the as-built record, and leave the rest.",
+              "asked": "2026-12-24T02:53:07Z",
+              "answered": "2026-12-24T02:56:21Z"
+            }
+          ],
+          "stages": [
+            {
+              "id": "s1",
+              "name": "Names and failures",
+              "state": "done",
+              "rows": [
+                "storage-exception",
+                "data-set-name",
+                "abi-dump-and-version"
+              ],
+              "brief": "Stored data has names, and a failed call says what went wrong without holding a stored text",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "names",
+                  "name": "DataSetName",
+                  "state": "done",
+                  "finished": "2026-12-24T02:14:07Z"
+                },
+                {
+                  "id": "kinds",
+                  "name": "StorageException and its six kinds",
+                  "state": "done",
+                  "finished": "2026-12-24T02:14:36Z"
+                },
+                {
+                  "id": "cases",
+                  "name": "their component and deterministic tests",
+                  "state": "done",
+                  "finished": "2026-12-24T02:15:52Z"
+                }
+              ],
+              "started": "2026-12-24T02:13:11Z",
+              "finished": "2026-12-24T02:15:52Z",
+              "report": "DataSetName and StorageException with its six kinds are in bottools-core as the plan lists them. Their ten component and deterministic tests pass, the module's check passes, and the API dump gained 65 lines and lost none (326 lines)."
+            },
+            {
+              "id": "s2",
+              "name": "Stored values",
+              "state": "done",
+              "rows": [
+                "guild-setting-store",
+                "plugin-kv-store",
+                "job-state-store",
+                "account-link-store",
+                "abi-dump-and-version"
+              ],
+              "brief": "Every value a store takes or returns checks itself when it is made",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "text",
+                  "name": "the rule for stored texts",
+                  "state": "done",
+                  "finished": "2026-12-24T02:16:17Z"
+                },
+                {
+                  "id": "values",
+                  "name": "RecordedTime and the value types",
+                  "state": "done",
+                  "finished": "2026-12-24T02:17:00Z"
+                },
+                {
+                  "id": "checks",
+                  "name": "their component and deterministic tests",
+                  "state": "done",
+                  "finished": "2026-12-24T02:17:49Z"
+                }
+              ],
+              "started": "2026-12-24T02:15:52Z",
+              "finished": "2026-12-24T02:17:49Z",
+              "report": "The rule for stored texts, RecordedTime and the six value types are in bottools-core as the plan lists them. Their eight component and deterministic tests pass, the module's check passes, and the API dump only gained lines (432 lines)."
+            },
+            {
+              "id": "s3",
+              "name": "Stores and contract",
+              "state": "done",
+              "rows": [
+                "paging-contract",
+                "guild-setting-store",
+                "plugin-kv-store",
+                "job-state-store",
+                "account-link-store",
+                "in-memory-storage",
+                "implementation-gate",
+                "contract-suite",
+                "abi-dump-and-version"
+              ],
+              "brief": "The four stores exist, and one suite holds the in-memory store to their contract",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "build",
+                  "name": "test fixtures on bottools-core",
+                  "state": "done",
+                  "finished": "2026-12-24T02:18:16Z"
+                },
+                {
+                  "id": "ports",
+                  "name": "the four interfaces and the page limit",
+                  "state": "done",
+                  "finished": "2026-12-24T02:19:24Z"
+                },
+                {
+                  "id": "suite",
+                  "name": "the contract's classes",
+                  "state": "done",
+                  "finished": "2026-12-24T02:21:32Z"
+                },
+                {
+                  "id": "memory",
+                  "name": "InMemoryStorage",
+                  "state": "done",
+                  "finished": "2026-12-24T02:21:48Z"
+                },
+                {
+                  "id": "runs",
+                  "name": "the suite over it and over a store on another dispatcher",
+                  "state": "done",
+                  "finished": "2026-12-24T02:23:16Z"
+                }
+              ],
+              "started": "2026-12-24T02:17:49Z",
+              "finished": "2026-12-24T02:23:16Z",
+              "report": "The four stores, the page limit, InMemoryStorage and the contract suite are built as the plan lists them. The suite's 59 cases pass over the in-memory store and again over a store on another dispatcher, 118 in all. The module's check passes, and the API dump is 499 lines: 238 added in one block, none removed or changed."
+            },
+            {
+              "id": "s4",
+              "name": "Gate, smoke and load",
+              "state": "done",
+              "rows": [
+                "implementation-gate",
+                "in-memory-storage",
+                "paging-contract",
+                "storage-exception"
+              ],
+              "brief": "A store cannot lose its gate unnoticed, and the in-memory store holds up under threads and size",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "helper",
+                  "name": "one reader of class files for every test",
+                  "state": "done",
+                  "finished": "2026-12-24T02:24:06Z"
+                },
+                {
+                  "id": "gate",
+                  "name": "the gate test",
+                  "state": "done",
+                  "finished": "2026-12-24T02:24:49Z"
+                },
+                {
+                  "id": "smoke",
+                  "name": "the gating tests",
+                  "state": "done",
+                  "finished": "2026-12-24T02:25:17Z"
+                },
+                {
+                  "id": "load",
+                  "name": "the nonfunctional tests",
+                  "state": "done",
+                  "finished": "2026-12-24T02:26:23Z"
+                }
+              ],
+              "started": "2026-12-24T02:23:16Z",
+              "finished": "2026-12-24T02:26:23Z",
+              "report": "One helper reads class files for the gate test and the five older tests. The gate test passes, and failed as it should when the annotation was taken off JobStateStore for a try. The gating and nonfunctional tests pass, and so does the module's check: 457 tests, no failure and no skip."
+            },
+            {
+              "id": "s5",
+              "name": "Documents",
+              "state": "done",
+              "rows": [
+                "readme-changelog"
+              ],
+              "brief": "The repository's documents describe the stores",
+              "kind": "work",
+              "started": "2026-12-24T02:26:23Z",
+              "finished": "2026-12-24T02:26:44Z",
+              "report": "The README's list of what bottools-core holds, the changelog and the contributing guide's module table carry the plan's text on the keyed stores."
+            },
+            {
+              "id": "s6",
+              "name": "Proof",
+              "state": "done",
+              "rows": [
+                "abi-dump-and-version",
+                "contract-suite"
+              ],
+              "brief": "The module, what it publishes and the API reference pass with the change",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "core",
+                  "name": "check bottools-core",
+                  "state": "done",
+                  "finished": "2026-12-24T02:26:53Z"
+                },
+                {
+                  "id": "sets",
+                  "name": "run each set's task",
+                  "state": "done",
+                  "finished": "2026-12-24T02:27:19Z"
+                },
+                {
+                  "id": "publication",
+                  "name": "read the generated POM and module metadata",
+                  "state": "done",
+                  "finished": "2026-12-24T02:27:30Z"
+                },
+                {
+                  "id": "reference",
+                  "name": "check the umbrella's jars and the aggregated reference",
+                  "state": "done",
+                  "finished": "2026-12-24T02:28:24Z"
+                }
+              ],
+              "started": "2026-12-24T02:26:44Z",
+              "finished": "2026-12-24T02:28:24Z",
+              "report": "All four proofs pass. The module's check: 457 tests, no failure and no skip. The set tasks: gating 20, component 335, deterministic 70, nonfunctional 17, each new class under its own set. The generated POM and module metadata name no test fixtures and no test library. The umbrella's sources jar holds the 16 storage files, and the root API reference has the storage package page.",
+              "result": "passed"
+            }
+          ],
+          "remediation": {
+            "pass": 3,
+            "route": "remediation",
+            "steps": [
+              {
+                "id": "fixes",
+                "name": "Fixes for Quality Review 3's findings",
+                "state": "done",
+                "finished": "2026-12-24T02:58:55Z",
+                "report": "The chosen gaps are closed and the module check passes with 492 tests. The remaining two are recorded as known gaps."
+              }
+            ]
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-24T03:01:29Z",
+                "finished": "2026-12-24T03:11:52Z",
+                "report": "The documentation check found seven items, each a comment, an import or a layout point."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-24T03:11:52Z",
+                "finished": "2026-12-24T03:27:16Z",
+                "report": "The documentation findings are applied; the module check passes with 492 tests and the Dokka build has no warnings."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-24T03:27:16Z",
+                "report": "The documentation findings are applied; the module check passes with 492 tests and the Dokka build has no warnings."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-24T03:27:16Z",
+                "finished": "2026-12-24T03:44:42Z",
+                "report": "The plan records are reconciled; the README and CHANGELOG needed no change."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-24T03:44:42Z",
+                "report": "The plan records are reconciled; the README and CHANGELOG needed no change."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-24T03:46:38Z",
+                "finished": "2026-12-24T03:57:04Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-24T03:57:04Z",
+                "finished": "2026-12-24T03:59:50Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-24T00:15:57Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-24T00:15:57Z",
+                "ended": "2026-12-24T00:39:01Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-24T00:15:57Z"
+                },
+                "detail": "Sized; the interview starts.",
+                "interview": [
+                  {
+                    "text": "What does removing something that is not there return?",
+                    "options": [
+                      "Result<Boolean>: succeeds either way and says whether something was removed",
+                      "Result<Unit>, failing with NotFound when nothing was there",
+                      "Result<Unit>, succeeding either way"
+                    ],
+                    "answer": "Result<Boolean>: a removal succeeds either way, true when something was removed and false when nothing was there",
+                    "asked": "2026-12-24T00:39:01Z",
+                    "answered": "2026-12-24T01:02:07Z"
+                  },
+                  {
+                    "text": "Which text do the stores accept?",
+                    "options": [
+                      "Keys and accounts of 1 to 256 characters, unlimited values and cursors, broken surrogate pairs and U+0000 refused",
+                      "The same with 2,048 characters for keys and accounts",
+                      "As the first, with values and cursors limited to 65,536 characters",
+                      "The lengths of the first, with no check of the characters"
+                    ],
+                    "answer": "A key's text and an account hold 1 to 256 characters, counted as Unicode code points; setting values, entry values and job cursors have no length limit and may be empty; a broken surrogate pair or U+0000 is refused with IllegalArgumentException",
+                    "asked": "2026-12-24T00:39:01Z",
+                    "answered": "2026-12-24T01:02:07Z"
+                  },
+                  {
+                    "text": "When a job run fails, does the store also record when it is next due?",
+                    "options": [
+                      "recordFailure(job, nextDueAt)",
+                      "recordFailure(job), the due time unchanged"
+                    ],
+                    "answer": "Yes: recordFailure(job, nextDueAt) stores the next due time together with the failure",
+                    "asked": "2026-12-24T00:39:01Z",
+                    "answered": "2026-12-24T01:02:07Z"
+                  },
+                  {
+                    "text": "Should a dated note on the phase design's §7.6 record what this unit settles?",
+                    "options": [
+                      "Add the note with this change",
+                      "Keep these points in this unit's documents only"
+                    ],
+                    "answer": "Yes: this change adds the dated note to §7.6",
+                    "asked": "2026-12-24T00:39:01Z",
+                    "answered": "2026-12-24T01:02:07Z"
+                  }
+                ],
+                "held": true
+              },
+              {
+                "since": "2026-12-24T01:02:07Z",
+                "ended": "2026-12-24T01:02:50Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-24T01:02:07Z"
+                },
+                "detail": "The recommended answer was taken for all four storage questions.",
+                "interview": [
+                  {
+                    "text": "What does removing something that is not there return?",
+                    "options": [
+                      "Result<Boolean>: succeeds either way and says whether something was removed",
+                      "Result<Unit>, failing with NotFound when nothing was there",
+                      "Result<Unit>, succeeding either way"
+                    ],
+                    "answer": "Result<Boolean>: a removal succeeds either way, true when something was removed and false when nothing was there",
+                    "asked": "2026-12-24T00:39:01Z",
+                    "answered": "2026-12-24T01:02:07Z"
+                  },
+                  {
+                    "text": "Which text do the stores accept?",
+                    "options": [
+                      "Keys and accounts of 1 to 256 characters, unlimited values and cursors, broken surrogate pairs and U+0000 refused",
+                      "The same with 2,048 characters for keys and accounts",
+                      "As the first, with values and cursors limited to 65,536 characters",
+                      "The lengths of the first, with no check of the characters"
+                    ],
+                    "answer": "A key's text and an account hold 1 to 256 characters, counted as Unicode code points; setting values, entry values and job cursors have no length limit and may be empty; a broken surrogate pair or U+0000 is refused with IllegalArgumentException",
+                    "asked": "2026-12-24T00:39:01Z",
+                    "answered": "2026-12-24T01:02:07Z"
+                  },
+                  {
+                    "text": "When a job run fails, does the store also record when it is next due?",
+                    "options": [
+                      "recordFailure(job, nextDueAt)",
+                      "recordFailure(job), the due time unchanged"
+                    ],
+                    "answer": "Yes: recordFailure(job, nextDueAt) stores the next due time together with the failure",
+                    "asked": "2026-12-24T00:39:01Z",
+                    "answered": "2026-12-24T01:02:07Z"
+                  },
+                  {
+                    "text": "Should a dated note on the phase design's §7.6 record what this unit settles?",
+                    "options": [
+                      "Add the note with this change",
+                      "Keep these points in this unit's documents only"
+                    ],
+                    "answer": "Yes: this change adds the dated note to §7.6",
+                    "asked": "2026-12-24T00:39:01Z",
+                    "answered": "2026-12-24T01:02:07Z"
+                  }
+                ]
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-24T01:02:50Z",
+                "ended": "2026-12-24T02:11:56Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-24T02:10:30Z"
+                },
+                "detail": "The change adds one public package to the core module, no new dependency and nothing published, and what it leaves goes to typed settings (#70), subscriptions and erasure (#71) and the SQLite storage (#6).",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-24T01:02:50Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-24T01:02:50Z",
+                      "finished": "2026-12-24T01:35:51Z",
+                      "report": "The unit still fits the code as built, and its types, stores and contract suite compile and pass in a trial build."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-24T01:35:51Z",
+                      "finished": "2026-12-24T01:50:51Z",
+                      "report": "The draft holds the whole unit: sixteen source files, a contract suite of 59 cases, six stages and the wording of every document the change touches."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-24T01:50:51Z",
+                      "finished": "2026-12-24T02:02:37Z",
+                      "report": "The plan holds: its listed code passes 146 new tests stage by stage, the contract suite now also suits a store that changes threads, and cancelled reads, entries written during a scan and out-of-range times each have a test.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-24T02:02:37Z",
+                      "finished": "2026-12-24T02:10:30Z",
+                      "report": "The change adds one public package to the core module, no new dependency and nothing published, and what it leaves goes to typed settings (#70), subscriptions and erasure (#71) and the SQLite storage (#6)."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-24T02:10:30Z",
+                      "finished": "2026-12-24T02:11:56Z",
+                      "report": "The plan is complete in six stages, with no open consideration."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-24T02:11:56Z",
+                "ended": "2026-12-24T02:13:11Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-24T02:11:56Z"
+                },
+                "detail": "The plan is complete in six stages, with no open consideration.",
+                "branch": "feat/issue-69-keyed-stores"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-24T02:13:11Z",
+                "ended": "2026-12-24T02:29:34Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-24T02:28:24Z",
+                  "note": "s6 reported done; Quality Review next"
+                },
+                "detail": "All four proofs pass. The module's check: 457 tests, no failure and no skip. The set tasks: gating 20, component 335, deterministic 70, nonfunctional 17, each new class under its own set. The generated POM and module metadata name no test fixtures and no test library. The umbrella's sources jar holds the 16 storage files, and the root API reference has the storage package page.",
+                "stages": [
+                  {
+                    "id": "s1",
+                    "name": "Names and failures",
+                    "state": "done",
+                    "rows": [
+                      "storage-exception",
+                      "data-set-name",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "Stored data has names, and a failed call says what went wrong without holding a stored text",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "names",
+                        "name": "DataSetName",
+                        "state": "done",
+                        "finished": "2026-12-24T02:14:07Z"
+                      },
+                      {
+                        "id": "kinds",
+                        "name": "StorageException and its six kinds",
+                        "state": "done",
+                        "finished": "2026-12-24T02:14:36Z"
+                      },
+                      {
+                        "id": "cases",
+                        "name": "their component and deterministic tests",
+                        "state": "done",
+                        "finished": "2026-12-24T02:15:52Z"
+                      }
+                    ],
+                    "started": "2026-12-24T02:13:11Z",
+                    "finished": "2026-12-24T02:15:52Z",
+                    "report": "DataSetName and StorageException with its six kinds are in bottools-core as the plan lists them. Their ten component and deterministic tests pass, the module's check passes, and the API dump gained 65 lines and lost none (326 lines)."
+                  },
+                  {
+                    "id": "s2",
+                    "name": "Stored values",
+                    "state": "done",
+                    "rows": [
+                      "guild-setting-store",
+                      "plugin-kv-store",
+                      "job-state-store",
+                      "account-link-store",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "Every value a store takes or returns checks itself when it is made",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "text",
+                        "name": "the rule for stored texts",
+                        "state": "done",
+                        "finished": "2026-12-24T02:16:17Z"
+                      },
+                      {
+                        "id": "values",
+                        "name": "RecordedTime and the value types",
+                        "state": "done",
+                        "finished": "2026-12-24T02:17:00Z"
+                      },
+                      {
+                        "id": "checks",
+                        "name": "their component and deterministic tests",
+                        "state": "done",
+                        "finished": "2026-12-24T02:17:49Z"
+                      }
+                    ],
+                    "started": "2026-12-24T02:15:52Z",
+                    "finished": "2026-12-24T02:17:49Z",
+                    "report": "The rule for stored texts, RecordedTime and the six value types are in bottools-core as the plan lists them. Their eight component and deterministic tests pass, the module's check passes, and the API dump only gained lines (432 lines)."
+                  },
+                  {
+                    "id": "s3",
+                    "name": "Stores and contract",
+                    "state": "done",
+                    "rows": [
+                      "paging-contract",
+                      "guild-setting-store",
+                      "plugin-kv-store",
+                      "job-state-store",
+                      "account-link-store",
+                      "in-memory-storage",
+                      "implementation-gate",
+                      "contract-suite",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "The four stores exist, and one suite holds the in-memory store to their contract",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "build",
+                        "name": "test fixtures on bottools-core",
+                        "state": "done",
+                        "finished": "2026-12-24T02:18:16Z"
+                      },
+                      {
+                        "id": "ports",
+                        "name": "the four interfaces and the page limit",
+                        "state": "done",
+                        "finished": "2026-12-24T02:19:24Z"
+                      },
+                      {
+                        "id": "suite",
+                        "name": "the contract's classes",
+                        "state": "done",
+                        "finished": "2026-12-24T02:21:32Z"
+                      },
+                      {
+                        "id": "memory",
+                        "name": "InMemoryStorage",
+                        "state": "done",
+                        "finished": "2026-12-24T02:21:48Z"
+                      },
+                      {
+                        "id": "runs",
+                        "name": "the suite over it and over a store on another dispatcher",
+                        "state": "done",
+                        "finished": "2026-12-24T02:23:16Z"
+                      }
+                    ],
+                    "started": "2026-12-24T02:17:49Z",
+                    "finished": "2026-12-24T02:23:16Z",
+                    "report": "The four stores, the page limit, InMemoryStorage and the contract suite are built as the plan lists them. The suite's 59 cases pass over the in-memory store and again over a store on another dispatcher, 118 in all. The module's check passes, and the API dump is 499 lines: 238 added in one block, none removed or changed."
+                  },
+                  {
+                    "id": "s4",
+                    "name": "Gate, smoke and load",
+                    "state": "done",
+                    "rows": [
+                      "implementation-gate",
+                      "in-memory-storage",
+                      "paging-contract",
+                      "storage-exception"
+                    ],
+                    "brief": "A store cannot lose its gate unnoticed, and the in-memory store holds up under threads and size",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "helper",
+                        "name": "one reader of class files for every test",
+                        "state": "done",
+                        "finished": "2026-12-24T02:24:06Z"
+                      },
+                      {
+                        "id": "gate",
+                        "name": "the gate test",
+                        "state": "done",
+                        "finished": "2026-12-24T02:24:49Z"
+                      },
+                      {
+                        "id": "smoke",
+                        "name": "the gating tests",
+                        "state": "done",
+                        "finished": "2026-12-24T02:25:17Z"
+                      },
+                      {
+                        "id": "load",
+                        "name": "the nonfunctional tests",
+                        "state": "done",
+                        "finished": "2026-12-24T02:26:23Z"
+                      }
+                    ],
+                    "started": "2026-12-24T02:23:16Z",
+                    "finished": "2026-12-24T02:26:23Z",
+                    "report": "One helper reads class files for the gate test and the five older tests. The gate test passes, and failed as it should when the annotation was taken off JobStateStore for a try. The gating and nonfunctional tests pass, and so does the module's check: 457 tests, no failure and no skip."
+                  },
+                  {
+                    "id": "s5",
+                    "name": "Documents",
+                    "state": "done",
+                    "rows": [
+                      "readme-changelog"
+                    ],
+                    "brief": "The repository's documents describe the stores",
+                    "kind": "work",
+                    "started": "2026-12-24T02:26:23Z",
+                    "finished": "2026-12-24T02:26:44Z",
+                    "report": "The README's list of what bottools-core holds, the changelog and the contributing guide's module table carry the plan's text on the keyed stores."
+                  },
+                  {
+                    "id": "s6",
+                    "name": "Proof",
+                    "state": "done",
+                    "rows": [
+                      "abi-dump-and-version",
+                      "contract-suite"
+                    ],
+                    "brief": "The module, what it publishes and the API reference pass with the change",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "core",
+                        "name": "check bottools-core",
+                        "state": "done",
+                        "finished": "2026-12-24T02:26:53Z"
+                      },
+                      {
+                        "id": "sets",
+                        "name": "run each set's task",
+                        "state": "done",
+                        "finished": "2026-12-24T02:27:19Z"
+                      },
+                      {
+                        "id": "publication",
+                        "name": "read the generated POM and module metadata",
+                        "state": "done",
+                        "finished": "2026-12-24T02:27:30Z"
+                      },
+                      {
+                        "id": "reference",
+                        "name": "check the umbrella's jars and the aggregated reference",
+                        "state": "done",
+                        "finished": "2026-12-24T02:28:24Z"
+                      }
+                    ],
+                    "started": "2026-12-24T02:26:44Z",
+                    "finished": "2026-12-24T02:28:24Z",
+                    "report": "All four proofs pass. The module's check: 457 tests, no failure and no skip. The set tasks: gating 20, component 335, deterministic 70, nonfunctional 17, each new class under its own set. The generated POM and module metadata name no test fixtures and no test library. The umbrella's sources jar holds the 16 storage files, and the root API reference has the storage package page.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-24T02:29:34Z",
+                "ended": "2026-12-24T02:37:58Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-24T02:29:34Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-24",
+                    "at": "2026-12-24T02:37:58Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 4
+                    },
+                    "route": "remediation",
+                    "note": "The code has no finding. All 457 tests of `bottools-core` ran in this review and passed. Asked for: four places where the tests are thin made stronger. The findings touch the contract suite, the in-memory store, the paging contract and the names of datasets."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-24T02:40:58Z",
+                "ended": "2026-12-24T02:46:11Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-24T02:40:58Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-24",
+                    "at": "2026-12-24T02:46:11Z",
+                    "findings": {
+                      "test": 1,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 1
+                    },
+                    "route": "remediation",
+                    "note": "The code has no finding. The six test classes this review reports ran and passed, 46 cases. Asked for: the gating set made to cover more. Of the six kinds of `StorageException` it builds only `NotFound` and `Busy`, and it checks none of three refusals: a `Conflict` with a blank reason, a `Corrupt` with a blank detail and a `JobState` with a negative count of failures. The finding touches the storage failures and the job state store."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-24T02:47:27Z",
+                "ended": "2026-12-24T02:53:07Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-24T02:47:27Z",
+                  "note": "Quality Review 3: running"
+                },
+                "detail": "Quality Review 3 running.",
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-24",
+                    "at": "2026-12-24T02:53:07Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 4
+                    },
+                    "note": "No defect was found in the code. All 480 tests of `bottools-core` ran in this review and passed. Asked for: four gaps in the tests closed, chiefly in the gating set, and one sentence of the as-built record, which claims too much, narrowed. Gaps in the tests of paging, of a job's times and of the scan of a guild's entries are among them. The findings touch the storage failures, the contract suite, the paging contract and the job state store."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-24T02:37:58Z",
+                "ended": "2026-12-24T02:40:58Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-24T02:40:27Z",
+                  "note": "1 of 2 stages done"
+                },
+                "detail": "The four test gaps are closed; the module check passes with 474 tests.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 1's findings",
+                      "state": "done",
+                      "finished": "2026-12-24T02:40:27Z",
+                      "report": "The four test gaps are closed; the module check passes with 474 tests."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 2",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-24",
+                    "at": "2026-12-24T02:37:58Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 4
+                    },
+                    "route": "remediation",
+                    "note": "The code has no finding. All 457 tests of `bottools-core` ran in this review and passed. Asked for: four places where the tests are thin made stronger. The findings touch the contract suite, the in-memory store, the paging contract and the names of datasets."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-24T02:46:11Z",
+                "ended": "2026-12-24T02:47:27Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-24T02:47:03Z",
+                  "note": "1 of 2 stages done"
+                },
+                "detail": "The gating set now covers the whole public surface of the storage package; the module check passes with 480 tests.",
+                "remediation": {
+                  "pass": 2,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 2's findings",
+                      "state": "done",
+                      "finished": "2026-12-24T02:47:03Z",
+                      "report": "The gating set now covers the whole public surface of the storage package; the module check passes with 480 tests."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 3",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-24",
+                    "at": "2026-12-24T02:46:11Z",
+                    "findings": {
+                      "test": 1,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 1
+                    },
+                    "route": "remediation",
+                    "note": "The code has no finding. The six test classes this review reports ran and passed, 46 cases. Asked for: the gating set made to cover more. Of the six kinds of `StorageException` it builds only `NotFound` and `Busy`, and it checks none of three refusals: a `Conflict` with a blank reason, a `Corrupt` with a blank detail and a `JobState` with a negative count of failures. The finding touches the storage failures and the job state store."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-24T02:56:21Z",
+                "ended": "2026-12-24T02:58:55Z",
+                "endedBy": "document",
+                "to": "document",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-24T02:58:55Z",
+                  "note": "1 of 1 stage done"
+                },
+                "detail": "The chosen gaps are closed and the module check passes with 492 tests. The remaining two are recorded as known gaps.",
+                "remediation": {
+                  "pass": 3,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 3's findings",
+                      "state": "done",
+                      "finished": "2026-12-24T02:58:55Z",
+                      "report": "The chosen gaps are closed and the module check passes with 492 tests. The remaining two are recorded as known gaps."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-24",
+                    "at": "2026-12-24T02:53:07Z",
+                    "findings": {
+                      "test": 4,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 4
+                    },
+                    "note": "No defect was found in the code. All 480 tests of `bottools-core` ran in this review and passed. Asked for: four gaps in the tests closed, chiefly in the gating set, and one sentence of the as-built record, which claims too much, narrowed. Gaps in the tests of paging, of a job's times and of the scan of a guild's entries are among them. The findings touch the storage failures, the contract suite, the paging contract and the job state store.",
+                    "route": "remediation"
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "storage-exception": "`StorageException` and its six kinds",
+            "data-set-name": "`DataSetName`, the name of a stored dataset",
+            "paging-contract": "The paging contract",
+            "guild-setting-store": "`GuildSettingStore`, a guild's settings",
+            "plugin-kv-store": "`PluginKvStore`, a plugin's own data, with `update`",
+            "job-state-store": "`JobStateStore`, where a background job stands",
+            "account-link-store": "`AccountLinkStore`, a person's game accounts",
+            "in-memory-storage": "`InMemoryStorage` over the four ports",
+            "implementation-gate": "The gate on implementing a port, read from class bytes",
+            "contract-suite": "The contract suite, in core's test fixtures",
+            "readme-changelog": "The README and the changelog",
+            "abi-dump-and-version": "The ABI dump and the version"
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-24",
+              "trail": [
+                {
+                  "date": "2026-12-24",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-06",
+                  "label": "Research verified, in #4's run",
+                  "ref": "../research/README.md",
+                  "note": "written on this board at sized from #4's research summary (storage ports and `InMemoryStorage`; the implementation opt-in; time; the contract suite), its findings behind them and architecture §2.1, with this unit's row in §13.1, and from the code at the baseline"
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "base": "55020365bdad2e8a5e9ea4c438e9bd0a17ab7f98",
+          "updated": "2026-12-24T02:58:55Z",
+          "added": [
+            {
+              "class": "StorageExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StorageExceptionTest.kt",
+              "tests": 4,
+              "rows": [
+                "storage-exception"
+              ],
+              "stage": "s1",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "DataSetNameTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/DataSetNameTest.kt",
+              "tests": 3,
+              "rows": [
+                "data-set-name"
+              ],
+              "stage": "s1",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "StorageNamesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StorageNamesDeterministicTest.kt",
+              "tests": 5,
+              "rows": [
+                "data-set-name",
+                "storage-exception"
+              ],
+              "stage": "s1",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "StoredValuesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
+              "tests": 7,
+              "rows": [
+                "account-link-store",
+                "guild-setting-store",
+                "job-state-store",
+                "plugin-kv-store"
+              ],
+              "stage": "s2",
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "StoredTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StoredTextDeterministicTest.kt",
+              "tests": 2,
+              "rows": [
+                "plugin-kv-store"
+              ],
+              "stage": "s2",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "InMemoryAccountLinkStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryAccountLinkStoreTest.kt",
+              "tests": 15,
+              "rows": [
+                "account-link-store",
+                "in-memory-storage",
+                "contract-suite"
+              ],
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "InMemoryGuildSettingStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryGuildSettingStoreTest.kt",
+              "tests": 11,
+              "rows": [
+                "guild-setting-store",
+                "in-memory-storage",
+                "contract-suite"
+              ],
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "InMemoryJobStateStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryJobStateStoreTest.kt",
+              "tests": 14,
+              "rows": [
+                "job-state-store",
+                "in-memory-storage",
+                "contract-suite"
+              ],
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "InMemoryPluginKvStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryPluginKvStoreTest.kt",
+              "tests": 25,
+              "rows": [
+                "plugin-kv-store",
+                "paging-contract",
+                "in-memory-storage",
+                "contract-suite"
+              ],
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 25,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-24T02:58:55Z"
+              }
+            },
+            {
+              "class": "SuspendingAccountLinkStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingAccountLinkStoreTest.kt",
+              "tests": 15,
+              "rows": [
+                "account-link-store",
+                "contract-suite"
+              ],
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "SuspendingGuildSettingStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingGuildSettingStoreTest.kt",
+              "tests": 11,
+              "rows": [
+                "guild-setting-store",
+                "contract-suite"
+              ],
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "SuspendingJobStateStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingJobStateStoreTest.kt",
+              "tests": 14,
+              "rows": [
+                "job-state-store",
+                "contract-suite"
+              ],
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "SuspendingPluginKvStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingPluginKvStoreTest.kt",
+              "tests": 25,
+              "rows": [
+                "plugin-kv-store",
+                "paging-contract",
+                "contract-suite"
+              ],
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 25,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-24T02:58:55Z"
+              }
+            },
+            {
+              "class": "StoragePortsGateTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePortsGateTest.kt",
+              "tests": 2,
+              "rows": [
+                "implementation-gate"
+              ],
+              "stage": "s4",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "InMemoryStorageGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt",
+              "tests": 21,
+              "rows": [
+                "in-memory-storage",
+                "account-link-store",
+                "guild-setting-store",
+                "plugin-kv-store",
+                "job-state-store",
+                "paging-contract",
+                "data-set-name",
+                "storage-exception"
+              ],
+              "stage": "s4",
+              "result": {
+                "state": "passed",
+                "passed": 21,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-24T02:58:55Z"
+              }
+            },
+            {
+              "class": "InMemoryStorageNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/InMemoryStorageNonFunctionalTest.kt",
+              "tests": 2,
+              "rows": [
+                "in-memory-storage",
+                "paging-contract"
+              ],
+              "stage": "s4",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "StoredValuesNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/StoredValuesNonFunctionalTest.kt",
+              "tests": 2,
+              "rows": [
+                "storage-exception",
+                "plugin-kv-store"
+              ],
+              "stage": "s4",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "PageLimitDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/PageLimitDeterministicTest.kt",
+              "tests": 1,
+              "rows": [
+                "paging-contract"
+              ],
+              "stage": "Quality Review 1 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "RecordedTimeDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/RecordedTimeDeterministicTest.kt",
+              "tests": 2,
+              "rows": [
+                "job-state-store"
+              ],
+              "stage": "Quality Review 1 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            }
+          ],
+          "amended": [
+            {
+              "class": "ExperimentalBotToolsApiTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalBotToolsApiTest.kt",
+              "rows": [
+                "implementation-gate"
+              ],
+              "stage": "s4",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "ExperimentalForInheritanceBotToolsApiTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalForInheritanceBotToolsApiTest.kt",
+              "rows": [
+                "implementation-gate"
+              ],
+              "stage": "s4",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "SupportedExtensionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/SupportedExtensionTest.kt",
+              "rows": [
+                "implementation-gate"
+              ],
+              "stage": "s4",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecTest.kt",
+              "rows": [
+                "implementation-gate"
+              ],
+              "stage": "s4",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextParserTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextParserTest.kt",
+              "rows": [
+                "implementation-gate"
+              ],
+              "stage": "s4",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            }
+          ],
+          "relevant": [
+            {
+              "class": "TextCodecsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/text/TextCodecsGatingTest.kt",
+              "tests": 6,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "EventLogGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/logging/EventLogGatingTest.kt",
+              "tests": 4,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "ResultsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/result/ResultsGatingTest.kt",
+              "tests": 1,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "BotToolsExceptionGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/BotToolsExceptionGatingTest.kt",
+              "tests": 1,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "NamesGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/id/NamesGatingTest.kt",
+              "tests": 1,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "ExperimentalForInheritanceBotToolsApiGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/annotation/ExperimentalForInheritanceBotToolsApiGatingTest.kt",
+              "tests": 1,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "ValueFormatExceptionGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/ValueFormatExceptionGatingTest.kt",
+              "tests": 1,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "IdsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/id/IdsGatingTest.kt",
+              "tests": 1,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "EventLogTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventLogTest.kt",
+              "tests": 15,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "FoldFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FoldFailureTest.kt",
+              "tests": 8,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "SuspendCatchingTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/SuspendCatchingTest.kt",
+              "tests": 13,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "NameParseTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameParseTest.kt",
+              "tests": 7,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "BotToolsExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/BotToolsExceptionTest.kt",
+              "tests": 9,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "IdsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/IdsTest.kt",
+              "tests": 6,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "NameComparisonTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameComparisonTest.kt",
+              "tests": 5,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsFailureTest.kt",
+              "tests": 2,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "EventFieldsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventFieldsTest.kt",
+              "tests": 6,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "NameConstructorTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameConstructorTest.kt",
+              "tests": 5,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsListTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsListTest.kt",
+              "tests": 10,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "ValueFormatExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/ValueFormatExceptionTest.kt",
+              "tests": 11,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsEnumerationTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsEnumerationTest.kt",
+              "tests": 11,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "LoggingSurfaceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/LoggingSurfaceTest.kt",
+              "tests": 4,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "RecoverFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/RecoverFailureTest.kt",
+              "tests": 9,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsBooleanTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsBooleanTest.kt",
+              "tests": 6,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsDurationTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsDurationTest.kt",
+              "tests": 6,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsIdsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsIdsTest.kt",
+              "tests": 8,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "EventCatalogueTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventCatalogueTest.kt",
+              "tests": 4,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "FlatMapTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FlatMapTest.kt",
+              "tests": 6,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "NameConstantTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameConstantTest.kt",
+              "tests": 1,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsRoundTripTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsRoundTripTest.kt",
+              "tests": 1,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsSurfaceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsSurfaceTest.kt",
+              "tests": 4,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsTextTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsTextTest.kt",
+              "tests": 6,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsWholeNumberTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsWholeNumberTest.kt",
+              "tests": 5,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "EventLogOutputIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/logging/EventLogOutputIntegrationTest.kt",
+              "tests": 4,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsJdaIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/text/TextCodecsJdaIntegrationTest.kt",
+              "tests": 6,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "JdaKtxLinkageTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/JdaKtxLinkageTest.kt",
+              "tests": 4,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "IdsJdaIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/id/IdsJdaIntegrationTest.kt",
+              "tests": 1,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "LogTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/logging/LogTextDeterministicTest.kt",
+              "tests": 5,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "NameSyntaxDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/NameSyntaxDeterministicTest.kt",
+              "tests": 12,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "EventFieldKeysDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/logging/EventFieldKeysDeterministicTest.kt",
+              "tests": 3,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "ResultsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/result/ResultsDeterministicTest.kt",
+              "tests": 3,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "CodecSupportDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/CodecSupportDeterministicTest.kt",
+              "tests": 5,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsListDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsListDeterministicTest.kt",
+              "tests": 6,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "ValueFormatExceptionDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/failure/ValueFormatExceptionDeterministicTest.kt",
+              "tests": 1,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "IdsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/IdsDeterministicTest.kt",
+              "tests": 3,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "NamesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/NamesDeterministicTest.kt",
+              "tests": 3,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsEnumerationDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsEnumerationDeterministicTest.kt",
+              "tests": 3,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsIdsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsIdsDeterministicTest.kt",
+              "tests": 6,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsTextDeterministicTest.kt",
+              "tests": 3,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsWholeNumberDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsWholeNumberDeterministicTest.kt",
+              "tests": 4,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsBooleanDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsBooleanDeterministicTest.kt",
+              "tests": 3,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsDurationDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsDurationDeterministicTest.kt",
+              "tests": 4,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsPhrasesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsPhrasesDeterministicTest.kt",
+              "tests": 1,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "EventLogNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/logging/EventLogNonFunctionalTest.kt",
+              "tests": 4,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "TextCodecsNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/text/TextCodecsNonFunctionalTest.kt",
+              "tests": 4,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "NamesNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/id/NamesNonFunctionalTest.kt",
+              "tests": 4,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            },
+            {
+              "class": "BotToolsExceptionNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/failure/BotToolsExceptionNonFunctionalTest.kt",
+              "tests": 1,
+              "rows": [],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-24T02:53:07Z"
+              }
+            }
+          ],
+          "other": {
+            "byModule": {
+              "bottools-data-sqlite": {
+                "integration": {
+                  "classes": 2
+                }
+              },
+              "bottools-stats": {
+                "integration": {
+                  "classes": 1
+                }
+              },
+              "build-logic": {
+                "gating": {
+                  "classes": 3
+                },
+                "component": {
+                  "classes": 16
+                },
+                "integration": {
+                  "classes": 17
+                },
+                "deterministic": {
+                  "classes": 5
+                },
+                "e2e": {
+                  "classes": 4
+                },
+                "nonfunctional": {
+                  "classes": 2
+                }
+              }
+            }
+          },
+          "rowNames": {
+            "storage-exception": "`StorageException` and its six kinds",
+            "data-set-name": "`DataSetName`, the name of a stored dataset",
+            "paging-contract": "The paging contract",
+            "guild-setting-store": "`GuildSettingStore`, a guild's settings",
+            "plugin-kv-store": "`PluginKvStore`, a plugin's own data, with `update`",
+            "job-state-store": "`JobStateStore`, where a background job stands",
+            "account-link-store": "`AccountLinkStore`, a person's game accounts",
+            "in-memory-storage": "`InMemoryStorage` over the four ports",
+            "implementation-gate": "The gate on implementing a port, read from class bytes",
+            "contract-suite": "The contract suite, in core's test fixtures"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview · visit 1",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-24T00:15:57Z",
+              "to": "2026-12-24T00:39:01Z",
+              "ms": 1384000
+            },
+            {
+              "step": "interview",
+              "label": "Interview · visit 2",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-24T01:02:07Z",
+              "to": "2026-12-24T01:02:50Z",
+              "ms": 43000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-24T01:02:50Z",
+              "to": "2026-12-24T01:02:50Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-24T01:02:50Z",
+              "to": "2026-12-24T02:11:56Z",
+              "ms": 4146000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-24T02:11:56Z",
+              "to": "2026-12-24T02:13:11Z",
+              "ms": 75000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-24T02:13:11Z",
+              "to": "2026-12-24T02:29:34Z",
+              "ms": 983000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-24T02:29:34Z",
+              "to": "2026-12-24T02:37:58Z",
+              "ms": 504000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-24T02:37:58Z",
+              "to": "2026-12-24T02:40:58Z",
+              "ms": 180000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-24T02:40:58Z",
+              "to": "2026-12-24T02:46:11Z",
+              "ms": 313000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-24T02:46:11Z",
+              "to": "2026-12-24T02:47:27Z",
+              "ms": 76000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 3",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-24T02:47:27Z",
+              "to": "2026-12-24T02:53:07Z",
+              "ms": 340000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 3",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-24T02:56:21Z",
+              "to": "2026-12-24T02:58:55Z",
+              "ms": 154000
+            }
+          ],
+          "activeMs": 8198000,
+          "untimed": 1,
+          "rows": 13,
+          "asBuilt": {
+            "as-planned": 11,
+            "amended": 1,
+            "pending": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-24T02:37:58Z",
+              "findings": {
+                "test": 4,
+                "code": 0
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-24T02:46:11Z",
+              "findings": {
+                "test": 1,
+                "code": 0
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "at": "2026-12-24T02:53:07Z",
+              "findings": {
+                "test": 4,
+                "code": 1
+              },
+              "route": "remediation"
+            }
+          ],
+          "sized": "2026-12-24T00:15:57Z",
+          "merged": null
         }
       },
       "gap": {
@@ -6797,7 +8205,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           },
           {
@@ -6807,7 +8215,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           },
           {
@@ -6817,7 +8225,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           },
           {
@@ -6827,7 +8235,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           },
           {
@@ -6837,7 +8245,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           },
           {
@@ -6847,7 +8255,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           },
           {
@@ -6894,7 +8302,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #69; its run has not started. It starts once #65 and #66 have landed."
+        "summary": "#69's run has started; it is not merged yet."
       }
     },
     {
@@ -7093,7 +8501,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           },
           {
@@ -7103,7 +8511,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           },
           {
@@ -7113,7 +8521,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           },
           {
@@ -7123,7 +8531,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           },
           {
@@ -7133,7 +8541,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           },
           {
@@ -7143,7 +8551,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           },
           {
@@ -7153,7 +8561,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           },
           {
@@ -7163,7 +8571,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#76-storage-ports",
               "heading": "7.6 Storage ports",
               "paragraph": "Owns. Six ports, their value types, their failure kinds, and the contract every implementation meets.",
-              "hash": "f130a222d211"
+              "hash": "b34f15229324"
             }
           }
         ],
@@ -7377,7 +8785,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#710-logging-events",
               "heading": "7.10 Logging events",
               "paragraph": "Owns. The type of an event name, the catalogue that lists a module's names, core's catalogue, and the emitter.",
-              "hash": "6429f5fa78f1"
+              "hash": "275e0e9b04a5"
             }
           }
         ],
@@ -7413,7 +8821,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "bump": "none",
       "version": "1.0.0-SNAPSHOT",
       "unreleased": true,
-      "note": "nothing is published and no version moves; each unit grows `bottools-core`'s public API and its ABI dump"
+      "note": "nothing is published and no version moves; the units grow `bottools-core`'s public API, and its ABI dump where they add a declaration it records"
     },
     "none": null,
     "downstream": [
@@ -7422,7 +8830,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "artifact",
         "system": "kotlinbottools",
         "effect": "additive",
-        "summary": "Its public API grows with each unit, and its ABI dump with it: declarations behind `@ExperimentalBotToolsApi` stay out of the dump, and the gated ports stay in it. It gains kotlin-logging 8.0.7 and slf4j-api 2.0.19 as `implementation` dependencies, on a consumer's runtime classpath only, and publishes no logging backend.",
+        "summary": "Its public API grows with the units, and its ABI dump with each declaration the dump records: those behind `@ExperimentalBotToolsApi`, the logging events among them, stay out of it, and the gated ports stay in it. It gains kotlin-logging 8.0.7 and slf4j-api 2.0.19 as `implementation` dependencies, on a consumer's runtime classpath only, and publishes no logging backend.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -7471,7 +8879,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "The SQLite storage (#6)",
         "need": "required",
         "system": "storage",
-        "summary": "Implement the six ports with `@OptIn` on the class, run the contract suite through core's test fixtures in its integration set, raise and test the four kinds `InMemoryStorage` cannot reach, and meet what the ports pin: a stored `next_poll_at` with its due index, each row's subject, text in UTF-8 byte order, whole milliseconds and erasure counts by dataset name.",
+        "summary": "Implement the six ports with `@OptIn` on the class, run the contract suite through core's test fixtures in its integration set, raise and test the four kinds `InMemoryStorage` cannot reach, and meet what the ports pin: a stored `next_poll_at` with its due index, each row's subject, text in UTF-8 byte order, whole milliseconds and erasure counts by dataset name. If it adds the second event catalogue, before the WebTools adapter (#9) does, add the test that names are unique across catalogues.",
         "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
       },
       {
@@ -7622,7 +9030,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "tier": "experimental",
         "extendTier": "closed",
         "system": "kotlinbottools",
-        "summary": "The event name, core's catalogue with `config.loaded` and `config.unknown_key`, and the emitter with its typed fields, which keeps kotlin-logging and slf4j out of every signature.",
+        "summary": "The event name, core's catalogue with `config.loaded` and `config.unknown_key`, and the emitter with its typed fields, which keeps kotlin-logging and slf4j out of every signature. No `Exception` reaches the caller of a logging call; an `Error` passes through.",
         "link": "architecture.md#710-logging-events"
       }
     ],
@@ -7727,8 +9135,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       {
         "unit": "logging-events",
-        "basis": "plan",
-        "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.logging`, all of it Experimental: `EventName`, `EventCatalogue`, `EventLog` and `EventFields`. Its runtime dependencies gain kotlin-logging and slf4j-api, neither on a consumer's compile classpath, and the ABI dump does not change. In the build, every Kotlin module's tests can name logback's types. Nothing is published. Core's own first events come with the configuration unit.",
+        "basis": "as-built",
+        "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.logging`, all of it Experimental: `EventName`, `EventCatalogue`, `EventLog` and `EventFields`. Its runtime dependencies gain kotlin-logging 8.0.7 and slf4j-api 2.0.19, neither on a consumer's compile classpath, and the ABI dump does not change. In the build, every Kotlin module's tests can name logback's types. Nothing is published, and core's own first events come with the configuration unit (#72).",
         "release": {
           "bump": "none",
           "version": "1.0.0-SNAPSHOT",
@@ -7737,7 +9145,39 @@ window.dashboardLive&&window.dashboardLive("plan",
         },
         "source": "68-logging-events/consequences.md §1 to §4",
         "link": "68-logging-events/consequences.md#1-published-artifacts",
-        "changes": []
+        "changes": [
+          {
+            "what": "The API documentation and the changelog promise that no `Exception` reaches the caller of a logging call; an `Error` passes through.",
+            "why": "The plan's changelog text said that logging an event never fails the caller, while its own design lets an `Error` through.",
+            "when": "#68 landing",
+            "ref": "68-logging-events/final-implementation.md#the-documentation-comments-and-the-changelog-say-more-than-the-plans-text"
+          },
+          {
+            "what": "The direction marks stay in a text, so in some viewers a text can still move the punctuation beside it; the embeddings, overrides and isolates are replaced, as planned.",
+            "why": "Replacing the marks would protect from nothing more and would damage ordinary Arabic and Hebrew text.",
+            "when": "#68 landing",
+            "ref": "68-logging-events/consequences.md#5-known-gaps"
+          },
+          {
+            "what": "The timing case on a text of a million code points is to be watched in the build job: it ended once in an `InternalError` of the JDK.",
+            "why": "The cause is not established. The case passed in 31 runs of its class on the same code.",
+            "when": "#68 landing",
+            "ref": "68-logging-events/final-implementation.md#33-what-the-heavier-cases-cost"
+          }
+        ]
+      },
+      {
+        "unit": "storage-keyed-stores",
+        "basis": "plan",
+        "summary": "`bottools-core` gains, at Stable Core to call, the package `com.spartanlabs.bottools.storage`: `StorageException` with its six kinds, `DataSetName`, the stores `AccountLinkStore`, `GuildSettingStore`, `JobStateStore` and `PluginKvStore` with their value types, and `InMemoryStorage`, which implements the four. Implementing a store is Experimental, behind `ExperimentalForInheritanceBotToolsApi`. The ABI dump gains 238 lines and loses none, and no dependency is added. The module is the first to apply `java-test-fixtures`, for the contract suite the SQLite storage (#6) runs later; the fixtures stay unpublished. Nothing is published.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "`bottools-core` has never been released: the stores reach consumers with its first release, and this unit publishes nothing"
+        },
+        "source": "69-storage-keyed-stores/consequences.md §1 to §4",
+        "link": "69-storage-keyed-stores/consequences.md#1-published-artifacts"
       }
     ],
     "changes": [
@@ -7799,6 +9239,33 @@ window.dashboardLive&&window.dashboardLive("plan",
         "what": "A supplied codec's `encode` and `format` throw `IllegalArgumentException`, with a message that never holds the value, for a value the codec cannot hold, so a typed write through a supplied codec fails before anything is stored and needs no check of its own. A codec a consumer writes may refuse the same way and need not, so the typed settings (#70) are to check that one themselves.",
         "why": "The design left open what `encode` does with a value outside the codec's range. It carries a dated note of 2026-12-22 on it.",
         "ref": "architecture.md#74-text-parsing-and-codecs"
+      },
+      {
+        "unit": "logging-events",
+        "when": "#68 landing",
+        "entry": "downstream.0",
+        "system": "kotlinbottools",
+        "what": "The ABI dump does not grow with this unit: all its declarations are Experimental, which the dump leaves out. A unit regenerates the dump only when it adds a declaration the dump records.",
+        "why": "The design had every unit leave `main` with a larger dump. It carries a dated note of 2026-12-23 on it.",
+        "ref": "architecture.md#131-the-units"
+      },
+      {
+        "unit": "logging-events",
+        "when": "#68 landing",
+        "entry": "api.14",
+        "system": "kotlinbottools",
+        "what": "No `Exception` reaches the caller of a logging call, and an `Error` passes through.",
+        "why": "The design said that emission never fails a caller. An `Error` is no failure of an event, and `suspendCatching` lets one through too.",
+        "ref": "68-logging-events/consequences.md#23-documents-and-boards"
+      },
+      {
+        "unit": "logging-events",
+        "when": "#68 landing",
+        "entry": "adaptation.0",
+        "system": "storage",
+        "what": "The test that event names are unique across catalogues comes with the second catalogue, in the SQLite storage (#6) or the WebTools adapter (#9), whichever first declares names of its own.",
+        "why": "The design has one such test. This phase plans one catalogue, core's, so there is nothing yet to compare it with.",
+        "ref": "68-logging-events/plan.md#no-check-that-names-are-unique-across-catalogues"
       }
     ]
   },
@@ -7978,6 +9445,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     "repoBoard": "../../../dashboards/index.html",
     "boards": {
       "kotlinbottools": "../../../dashboards/index.html",
+      "storage": "../../../dashboards/storage/index.html",
       "ids-and-names": "../../../dashboards/ids-and-names/index.html",
       "text-codecs": "../../../dashboards/text-codecs/index.html",
       "logging-events": "../../../dashboards/logging-events/index.html"
