@@ -3406,8 +3406,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "live": {
           "step": "implementation",
           "since": "2026-12-07T00:33:53Z",
-          "updated": "2026-12-23T13:10:14Z",
-          "detail": "4 of 9 units landed; #68 in progress; #69 up next.",
+          "updated": "2026-12-24T00:15:57Z",
+          "detail": "5 of 9 units landed; #69 in progress; #70 up next.",
           "steps": [
             "sizing",
             "interview",
@@ -4764,18 +4764,44 @@ window.dashboardLive&&window.dashboardLive("plan",
                   "step": "document",
                   "label": "Document · visit 1",
                   "family": "landing",
-                  "shade": 50,
+                  "shade": 0,
                   "from": "2026-12-23T19:56:09Z",
                   "to": "2026-12-23T20:12:30Z",
                   "ms": 981000
+                },
+                {
+                  "step": "document",
+                  "label": "Document · visit 2",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-23T20:27:12Z",
+                  "to": "2026-12-23T21:09:59Z",
+                  "ms": 2567000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-23T21:09:59Z",
+                  "to": "2026-12-23T21:10:43Z",
+                  "ms": 44000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-23T21:10:43Z",
+                  "to": "2026-12-23T21:20:10Z",
+                  "ms": 567000
                 }
               ],
-              "activeMs": 10610000,
+              "activeMs": 13788000,
               "untimed": 1,
               "rows": 12,
               "asBuilt": {
-                "as-planned": 10,
-                "pending": 2
+                "as-planned": 12
               },
               "qa": [
                 {
@@ -4810,6 +4836,163 @@ window.dashboardLive&&window.dashboardLive("plan",
                 }
               ],
               "sized": "2026-12-23T13:10:14Z",
+              "merged": "2026-12-23T21:20:10Z"
+            }
+          },
+          {
+            "issue": 69,
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 1",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-24T00:15:57Z",
+                  "to": "2026-12-24T00:39:01Z",
+                  "ms": 1384000
+                },
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 2",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-24T01:02:07Z",
+                  "to": "2026-12-24T01:02:50Z",
+                  "ms": 43000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-24T01:02:50Z",
+                  "to": "2026-12-24T01:02:50Z",
+                  "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-24T01:02:50Z",
+                  "to": "2026-12-24T02:11:56Z",
+                  "ms": 4146000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-24T02:11:56Z",
+                  "to": "2026-12-24T02:13:11Z",
+                  "ms": 75000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-24T02:13:11Z",
+                  "to": "2026-12-24T02:29:34Z",
+                  "ms": 983000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T02:29:34Z",
+                  "to": "2026-12-24T02:37:58Z",
+                  "ms": 504000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T02:37:58Z",
+                  "to": "2026-12-24T02:40:58Z",
+                  "ms": 180000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T02:40:58Z",
+                  "to": "2026-12-24T02:46:11Z",
+                  "ms": 313000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T02:46:11Z",
+                  "to": "2026-12-24T02:47:27Z",
+                  "ms": 76000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T02:47:27Z",
+                  "to": "2026-12-24T02:53:07Z",
+                  "ms": 340000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T02:56:21Z",
+                  "to": "2026-12-24T02:58:55Z",
+                  "ms": 154000
+                }
+              ],
+              "activeMs": 8198000,
+              "untimed": 1,
+              "rows": 13,
+              "asBuilt": {
+                "as-planned": 11,
+                "amended": 1,
+                "pending": 1
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T02:37:58Z",
+                  "findings": {
+                    "test": 4,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T02:46:11Z",
+                  "findings": {
+                    "test": 1,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T02:53:07Z",
+                  "findings": {
+                    "test": 4,
+                    "code": 1
+                  },
+                  "route": "remediation"
+                }
+              ],
+              "sized": "2026-12-24T00:15:57Z",
               "merged": null
             }
           }
@@ -6349,7 +6532,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "issueBoards": {
     "64": "4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
-    "68": "4-phase-2-core-foundation/68-logging-events/dashboard.html"
+    "69": "4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html"
   }
 }
 );

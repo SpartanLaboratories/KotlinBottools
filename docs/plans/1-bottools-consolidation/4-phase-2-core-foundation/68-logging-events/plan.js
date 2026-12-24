@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Logging events",
   "issueTitle": "Phase 2 · 5 — Named logging events and their emitter",
   "function": "`bottools-core` logs nothing yet: it declares no logging library, no type names an event, and no test can capture a log record. This run adds the `com.spartanlabs.bottools.logging` package: `EventName`, in the grammar the other names share; `EventCatalogue`, which each module extends once to list its events; `EventLog`, an emitter that keeps kotlin-logging and slf4j out of every signature; and `EventFields`, typed fields that take ids, counts, flags, durations and bounded text, and never a secret or a person's name. An event's name travels as its first key-value, `event.name`, so an operator can query for it. kotlin-logging and slf4j-api join core as `implementation` dependencies, and logback joins the tests' compile classpath so that a helper can capture events. All of it is Experimental. Core's own first events come with the configuration unit (#72). Unit 5 of #4, with the version kept at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-23T13:10:14Z",
   "parent": {
     "issue": 4,
@@ -23,7 +23,728 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "a782cccedd6f705478107669cdbcb36bf5babee9",
     "date": "2026-12-22"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "685a367e103163bb9b69908a9f488fcdf9249663",
+    "merge": "685a367e103163bb9b69908a9f488fcdf9249663",
+    "pr": 80,
+    "date": "2026-12-23",
+    "at": "2026-12-23T21:20:10Z",
+    "commits": [
+      {
+        "sha": "5a1a740",
+        "at": "2026-12-23T16:53:18Z",
+        "step": "research"
+      },
+      {
+        "sha": "4698989",
+        "at": "2026-12-23T17:09:55Z",
+        "step": "research"
+      },
+      {
+        "sha": "ebfb193",
+        "at": "2026-12-23T17:24:03Z",
+        "step": "research"
+      },
+      {
+        "sha": "4f9ca47",
+        "at": "2026-12-23T17:29:27Z",
+        "step": "research"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "a782ccc",
+        "merge": "685a367",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 65,
+        "add": 42485,
+        "del": 8387,
+        "byKind": {
+          "code": {
+            "files": 5,
+            "add": 623,
+            "del": 0
+          },
+          "tests": {
+            "files": 19,
+            "add": 1624,
+            "del": 17
+          },
+          "build": {
+            "files": 3,
+            "add": 7,
+            "del": 1
+          },
+          "documents": {
+            "files": 11,
+            "add": 2728,
+            "del": 3
+          },
+          "boards": {
+            "files": 27,
+            "add": 37503,
+            "del": 8366
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 35,
+          "add": 40176,
+          "del": 8366,
+          "kinds": {
+            "documents": 2673,
+            "boards": 45869
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 23,
+              "add": 34011,
+              "del": 8238,
+              "kinds": {
+                "documents": 2673,
+                "boards": 39576
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 20,
+                  "add": 33000,
+                  "del": 8091,
+                  "kinds": {
+                    "documents": 2673,
+                    "boards": 38418
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/",
+                      "files": 17,
+                      "add": 32385,
+                      "del": 8079,
+                      "kinds": {
+                        "documents": 2673,
+                        "boards": 37791
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 12,
+              "add": 6165,
+              "del": 128,
+              "kinds": {
+                "boards": 6293
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/logging-events/",
+                  "files": 4,
+                  "add": 5325,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 5325
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/ids-and-names/",
+                  "files": 3,
+                  "add": 280,
+                  "del": 41,
+                  "kinds": {
+                    "boards": 321
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/text-codecs/",
+                  "files": 1,
+                  "add": 247,
+                  "del": 13,
+                  "kinds": {
+                    "boards": 260
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 23,
+          "add": 2230,
+          "del": 12,
+          "kinds": {
+            "code": 623,
+            "tests": 1617,
+            "build": 2
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 22,
+              "add": 2228,
+              "del": 12,
+              "kinds": {
+                "code": 623,
+                "tests": 1617
+              },
+              "system": null,
+              "systems": 1,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 17,
+                  "add": 1605,
+                  "del": 12,
+                  "kinds": {
+                    "tests": 1617
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 17,
+                      "add": 1605,
+                      "del": 12,
+                      "kinds": {
+                        "tests": 1617
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 5,
+                  "add": 623,
+                  "del": 0,
+                  "kinds": {
+                    "code": 623
+                  },
+                  "system": "logging-events",
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 5,
+                      "add": 623,
+                      "del": 0,
+                      "kinds": {
+                        "code": 623
+                      },
+                      "system": "logging-events"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 3,
+          "add": 20,
+          "del": 6,
+          "kinds": {
+            "tests": 24,
+            "build": 2
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 3,
+              "add": 20,
+              "del": 6,
+              "kinds": {
+                "tests": 24,
+                "build": 2
+              },
+              "system": "build-and-ci-skeleton",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 2,
+                  "add": 19,
+                  "del": 5,
+                  "kinds": {
+                    "tests": 24
+                  },
+                  "system": "build-and-ci-skeleton",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 2,
+                      "add": 19,
+                      "del": 5,
+                      "kinds": {
+                        "tests": 24
+                      },
+                      "system": "build-and-ci-skeleton"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 1,
+                  "add": 1,
+                  "del": 1,
+                  "kinds": {
+                    "build": 2
+                  },
+                  "system": "build-and-ci-skeleton",
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 1,
+                      "add": 1,
+                      "del": 1,
+                      "kinds": {
+                        "build": 2
+                      },
+                      "system": "build-and-ci-skeleton"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "gradle/",
+          "files": 1,
+          "add": 4,
+          "del": 0,
+          "kinds": {
+            "build": 4
+          },
+          "system": "build-and-ci-skeleton"
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html",
+          "add": 9471,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+          "add": 2832,
+          "del": 2317,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.js",
+          "add": 2832,
+          "del": 2317,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.json",
+          "add": 2832,
+          "del": 2317,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/logging-events/index.html",
+          "add": 3847,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/plan.js",
+          "add": 3819,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/plan.json",
+          "add": 3816,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html",
+          "add": 1370,
+          "del": 376,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/plan.js",
+          "add": 1370,
+          "del": 376,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/plan.json",
+          "add": 1370,
+          "del": 376,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/logging-events/content.json",
+          "add": 1389,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/plan.md",
+          "add": 1240,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/research/text-values.md",
+          "add": 408,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventLogTest.kt",
+          "add": 398,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 337,
+          "del": 49,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 337,
+          "del": 49,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 337,
+          "del": 49,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 293,
+          "del": 56,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/research/field-keys.md",
+          "add": 323,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/ids-and-names/index.html",
+          "add": 265,
+          "del": 28,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/text-codecs/index.html",
+          "add": 247,
+          "del": 13,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/logging/EventFields.kt",
+          "add": 255,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "logging-events"
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/research/README.md",
+          "add": 250,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/consequences.md",
+          "add": 224,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/final-implementation.md",
+          "add": 215,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 205,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 205,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 205,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/logging/EventLogNonFunctionalTest.kt",
+          "add": 201,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventFieldsTest.kt",
+          "add": 187,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/logging/LogTextDeterministicTest.kt",
+          "add": 177,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/logging/EventLog.kt",
+          "add": 176,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "logging-events"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/logging/EventFieldKeysDeterministicTest.kt",
+          "add": 152,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/LoggingSurfaceTest.kt",
+          "add": 134,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/logging/EventLogGatingTest.kt",
+          "add": 113,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/logging/EventLogOutputIntegrationTest.kt",
+          "add": 106,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/logging-events/workspace.dsl",
+          "add": 78,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventCatalogueTest.kt",
+          "add": 76,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/logging/EventName.kt",
+          "add": 74,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "logging-events"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/logging/LogText.kt",
+          "add": 67,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "logging-events"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/logging/EventCatalogue.kt",
+          "add": 51,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "logging-events"
+        },
+        {
+          "path": "README.md",
+          "add": 44,
+          "del": 2,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/logging/CaptureEvents.kt",
+          "add": 45,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 10,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/KotlinLibraryConventionIntegrationTest.kt",
+          "add": 10,
+          "del": 4,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/dashboards/ids-and-names/state.json",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/ids-and-names/workspace.dsl",
+          "add": 8,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/logging-events/state.json",
+          "add": 11,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/id/NameKind.kt",
+          "add": 7,
+          "del": 3,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 15,
+        "add": 53,
+        "del": 16
+      }
+    }
+  },
   "systems": [
     {
       "slug": "logging-events",
@@ -35,10 +756,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-23T20:27:12Z",
-    "updated": "2026-12-23T21:08:29Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-23T21:42:06Z",
+    "updated": "2026-12-23T21:42:06Z",
+    "detail": "Landed in PR #80.",
     "steps": [
       "sizing",
       "interview",
@@ -53,9 +774,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -303,9 +1022,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-23T21:08:29Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-23T21:42:06Z"
     },
     "history": {
       "sizing": [
@@ -1189,6 +1907,98 @@ window.dashboardLive&&window.dashboardLive("plan",
             ]
           },
           "outage": "The computer restarted while the documentation was being reconciled."
+        },
+        {
+          "since": "2026-12-23T20:27:12Z",
+          "ended": "2026-12-23T21:09:59Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-23T21:08:29Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-23T19:56:09Z",
+                "finished": "2026-12-23T20:11:25Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-23T20:11:25Z",
+                "finished": "2026-12-23T20:40:18Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-23T20:40:18Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-23T20:40:18Z",
+                "finished": "2026-12-23T20:57:49Z",
+                "report": "final-implementation.md now holds four deviations, and consequences.md the known gaps and the outcome of each assumption."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-23T20:57:49Z",
+                "report": "final-implementation.md now holds four deviations, and consequences.md the known gaps and the outcome of each assumption."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-23T20:57:49Z",
+                "finished": "2026-12-23T21:05:57Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-23T21:05:57Z",
+                "finished": "2026-12-23T21:08:29Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-23T21:09:59Z",
+          "ended": "2026-12-23T21:10:43Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-23T21:09:59Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-23T21:10:43Z",
+          "ended": "2026-12-23T21:42:06Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-23T21:20:53Z"
+          },
+          "detail": "Landed in PR #80."
         }
       ]
     },
@@ -1475,6 +2285,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-23",
       "ref": "plan.md",
       "note": "seven stages of work, from the logging libraries to the documents, and a last one that proves the module and the build, with the consequences; the plan adds the options it weighed on a block for the fields, a failure that never reaches the caller, the default keys, clashing keys, the treatment and the length of a text, a uniqueness check across catalogues and a cross-module test, and leaves the ABI dump unchanged"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-23",
+      "ref": "PR #80",
+      "note": "merged as 685a367"
     }
   ],
   "trail": [
@@ -1691,6 +2508,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-23",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landed in PR #80, merge 685a367",
+      "ref": "PR #80"
     }
   ],
   "rows": [
@@ -1753,19 +2586,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#12-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`EventName` was built as a comparable value class whose initialiser calls the names' own validator, `NameSyntax`, with its bound of 64 characters. It is Experimental, and it became the seventh row of the names' shared test table.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The constructor threw `IllegalArgumentException` for a text outside the grammar, and `EventName.parse` returned a `Result` whose failure held a `ValueFormatException`; neither message carried the text.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1826,6 +2646,19 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.2, §5.7, §8.1, §9",
         "link": "plan.md#62-eventnamekt"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`EventName` was built as a comparable value class whose initialiser calls the names' own validator, `NameSyntax`, with its bound of 64 characters. It is Experimental, and it became the seventh row of the names' shared test table.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The constructor threw `IllegalArgumentException` for a text outside the grammar, and `EventName.parse` returned a `Result` whose failure held a `ValueFormatException`; neither message carried the text.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1871,19 +2704,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#no-check-that-names-are-unique-across-catalogues"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`EventCatalogue` was built as an Experimental abstract class that a module's object extends. Its protected `event` recorded each name, and each read of `events` gave a new copy in declaration order.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A name declared twice, or one outside the grammar, threw `IllegalArgumentException` inside the object's initialisation. `EventCatalogueTest` met both, as the cause of an `ExceptionInInitializerError`.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1939,6 +2759,19 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.3, §5.1, §5.7, §8.2, §9",
         "link": "plan.md#63-eventcataloguekt"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`EventCatalogue` was built as an Experimental abstract class that a module's object extends. Its protected `event` recorded each name, and each read of `events` gave a new copy in declaration order.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A name declared twice, or one outside the grammar, threw `IllegalArgumentException` inside the object's initialisation. `EventCatalogueTest` met both, as the cause of an `ExceptionInInitializerError`.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2009,54 +2842,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#57-error-handling-signature-by-signature"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`EventLog` was built as a final, Experimental class whose `debug`, `info`, `warn` and `error` each took an event, a message, an optional cause and a block for the fields. `EventLogTest` saw one record per function, at its level.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The level was checked first. For a level that was on, the block ran once, on the calling thread; for one that was off, it did not run and nothing was logged.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A block that threw an exception left the event logged with the fields added so far, and a warning after it carried the exception as its cause.",
-            "state": "as-planned"
-          },
-          {
-            "text": "An exception from the block or from a failing appender was caught and reported at WARN on the same logger, and the call returned. A level check that failed was reported the same way, with its exception; where the report failed too, the call still returned.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`EventLogGatingTest` has a second case, where the plan gives it one: an event whose block adds an unsafe text and a wrong key and then throws is logged with the text made safe, and its two reports follow in order.",
-            "why": "The gating set runs before every push. With the one smoke case, a break in the treatment of a text, or in the promise that an event never fails its caller, would pass it.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-gating-set-has-three-more-cases"
-          },
-          {
-            "what": "`EventLogTest` has two cases beyond the plan's: `debug`, `info`, `warn` and `error` each hand on a message, a cause and a field of their own, and a wrong key is reported before the block that then throws. The block of its failing-appender case now also adds a wrong key and throws, and the one line that the event could not be logged still stands alone.",
-            "why": "The plan's cases pass a cause through `info` alone, so another function that dropped its cause would pass, and each of them has one failure at a time, where the plan sets the order of several reports.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-emitters-component-test-has-four-more-cases-and-a-harder-failing-backend"
-          },
-          {
-            "what": "`EventLogTest` has two further cases beyond the plan's: a message of 513 characters, one more than a text field's limit, is logged whole, and a backend that fails at the level check alone is reported in one line, with its exception as the cause.",
-            "why": "The plan says that a message is never cut and that a failing level check is reported. No case of the plan shows the first, and its case for the second cannot show the report, because its filter fails the report too.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#the-emitters-component-test-has-four-more-cases-and-a-harder-failing-backend"
-          },
-          {
-            "what": "`EventLogGatingTest` has a further case beyond the plan's: with the level at INFO, `info`, `warn` and `error` each log at their own level, and `debug` logs nothing and does not run its block.",
-            "why": "The gating set runs before every push. Without these cases, a break in the levels, in the typed fields or in the key rule would pass it.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#the-gating-set-has-three-more-cases"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2147,6 +2932,54 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.6, §5.2, §5.7, §8.2, §8.4, §8.6, §9",
         "link": "plan.md#66-eventlogkt"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`EventLog` was built as a final, Experimental class whose `debug`, `info`, `warn` and `error` each took an event, a message, an optional cause and a block for the fields. `EventLogTest` saw one record per function, at its level.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The level was checked first. For a level that was on, the block ran once, on the calling thread; for one that was off, it did not run and nothing was logged.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A block that threw an exception left the event logged with the fields added so far, and a warning after it carried the exception as its cause.",
+            "state": "as-planned"
+          },
+          {
+            "text": "An exception from the block or from a failing appender was caught and reported at WARN on the same logger, and the call returned. A level check that failed was reported the same way, with its exception; where the report failed too, the call still returned.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`EventLogGatingTest` has a second case, where the plan gives it one: an event whose block adds an unsafe text and a wrong key and then throws is logged with the text made safe, and its two reports follow in order.",
+            "why": "The gating set runs before every push. With the one smoke case, a break in the treatment of a text, or in the promise that an event never fails its caller, would pass it.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-gating-set-has-three-more-cases"
+          },
+          {
+            "what": "`EventLogTest` has two cases beyond the plan's: `debug`, `info`, `warn` and `error` each hand on a message, a cause and a field of their own, and a wrong key is reported before the block that then throws. The block of its failing-appender case now also adds a wrong key and throws, and the one line that the event could not be logged still stands alone.",
+            "why": "The plan's cases pass a cause through `info` alone, so another function that dropped its cause would pass, and each of them has one failure at a time, where the plan sets the order of several reports.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-emitters-component-test-has-four-more-cases-and-a-harder-failing-backend"
+          },
+          {
+            "what": "`EventLogTest` has two further cases beyond the plan's: a message of 513 characters, one more than a text field's limit, is logged whole, and a backend that fails at the level check alone is reported in one line, with its exception as the cause.",
+            "why": "The plan says that a message is never cut and that a failing level check is reported. No case of the plan shows the first, and its case for the second cannot show the report, because its filter fails the report too.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#the-emitters-component-test-has-four-more-cases-and-a-harder-failing-backend"
+          },
+          {
+            "what": "`EventLogGatingTest` has a further case beyond the plan's: with the level at INFO, `info`, `warn` and `error` each log at their own level, and `debug` logs nothing and does not run its block.",
+            "why": "The gating set runs before every push. Without these cases, a break in the levels, in the typed fields or in the key rule would pass it.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#the-gating-set-has-three-more-cases"
+          }
+        ]
       }
     },
     {
@@ -2261,48 +3094,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "research/README.md#what-does-not-fit"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`EventFields` was built with functions for the five ids, a plugin id, a job id, counts, flags, durations in whole milliseconds and text, and none for any other value.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each id took a default key that a call could replace: `guild.id`, `user.id`, `channel.id`, `role.id`, `message_id`, `plugin.id` and `job.id`. `EventFieldKeysDeterministicTest` saw the seven stand together in one event.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A field whose key was outside the grammar, already used, or the start of another key up to a dot, either way round, was left out, and its position and reason were kept for the report. `EventLogNonFunctionalTest` found no refused key or value in a report.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The internal `logText` wrote a text as one line, with control and direction characters as visible escapes, and cut it at 512 code points unless the call gave another limit. No hostile text broke its line, and a text of a million code points stayed within the test's cost bound. One run of that case ended in an `InternalError` thrown inside the JDK's string concatenation; it has not failed again, and the cause is not known.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`LogTextDeterministicTest` has two cases beyond the plan's: each of the 2,124 characters `logText` replaces gives its own escape, alone and inside a text, and the four neighbours of the characters that reorder text stay as they are.",
-            "why": "The worked examples and the generated texts held only some characters of each range, so six of those that reorder text were in none of them, and a range one character too wide would pass.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-treatment-of-a-text-is-tested-on-every-character-it-replaces"
-          },
-          {
-            "what": "The case in `LogTextDeterministicTest` on the neighbours of the replaced characters also holds the two beside the surrogate range, U+D7FF and U+E000: both stay as they are.",
-            "why": "A surrogate range one character too wide would otherwise pass.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#the-treatment-of-a-text-is-tested-on-every-character-it-replaces"
-          },
-          {
-            "what": "`EventLogGatingTest` has a further case beyond the plan's: an id, a flag and a duration in whole milliseconds are recorded, and a field whose key clashes with the id's is left out and reported by its position.",
-            "why": "The gating set runs before every push. Without these cases, a break in the levels, in the typed fields or in the key rule would pass it.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#the-gating-set-has-three-more-cases"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2401,6 +3192,48 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.4, §6.5, §5.3, §5.4, §8, §9",
         "link": "plan.md#53-fields-and-keys"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`EventFields` was built with functions for the five ids, a plugin id, a job id, counts, flags, durations in whole milliseconds and text, and none for any other value.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each id took a default key that a call could replace: `guild.id`, `user.id`, `channel.id`, `role.id`, `message_id`, `plugin.id` and `job.id`. `EventFieldKeysDeterministicTest` saw the seven stand together in one event.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A field whose key was outside the grammar, already used, or the start of another key up to a dot, either way round, was left out, and its position and reason were kept for the report. `EventLogNonFunctionalTest` found no refused key or value in a report.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The internal `logText` wrote a text as one line, with control and direction characters as visible escapes, and cut it at 512 code points unless the call gave another limit. No hostile text broke its line, and a text of a million code points stayed within the test's cost bound. One run of that case ended in an `InternalError` thrown inside the JDK's string concatenation; it has not failed again, and the cause is not known.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`LogTextDeterministicTest` has two cases beyond the plan's: each of the 2,124 characters `logText` replaces gives its own escape, alone and inside a text, and the four neighbours of the characters that reorder text stay as they are.",
+            "why": "The worked examples and the generated texts held only some characters of each range, so six of those that reorder text were in none of them, and a range one character too wide would pass.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-treatment-of-a-text-is-tested-on-every-character-it-replaces"
+          },
+          {
+            "what": "The case in `LogTextDeterministicTest` on the neighbours of the replaced characters also holds the two beside the surrogate range, U+D7FF and U+E000: both stay as they are.",
+            "why": "A surrogate range one character too wide would otherwise pass.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#the-treatment-of-a-text-is-tested-on-every-character-it-replaces"
+          },
+          {
+            "what": "`EventLogGatingTest` has a further case beyond the plan's: an id, a flag and a duration in whole milliseconds are recorded, and a field whose key clashes with the id's is left out and reported by its position.",
+            "why": "The gating set runs before every push. Without these cases, a break in the levels, in the typed fields or in the key rule would pass it.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#the-gating-set-has-three-more-cases"
+          }
+        ]
       }
     },
     {
@@ -2456,20 +3289,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../research/logging-events.md#f4-naming-conventions-for-the-key"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`EventLog` put the name first in the record, under the public constant `EventName.KEY`, `event.name`, before the fields in the order the block added them. `EventLogTest` asserted that order and `LoggingSurfaceTest` the constant.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`EventFields` counted `event.name` as taken from the start, so no field took it: `EventFieldKeysDeterministicTest` saw `event`, `event.name` and `event.name.first` refused.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2535,6 +3354,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.2, §5.2, §5.3, §8.2",
         "link": "plan.md#52-how-an-event-is-logged"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`EventLog` put the name first in the record, under the public constant `EventName.KEY`, `event.name`, before the fields in the order the block added them. `EventLogTest` asserted that order and `LoggingSurfaceTest` the constant.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`EventFields` counted `event.name` as taken from the start, so no field took it: `EventFieldKeysDeterministicTest` saw `event`, `event.name` and `event.name.first` refused.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2563,20 +3396,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#54-third-party-libraries"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The version catalog held kotlin-logging 8.0.7 and slf4j-api 2.0.19, and `bottools-core` declared both as `implementation` dependencies. `RootScriptsAgreementGatingTest` pinned the two versions.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`LoggingSurfaceTest` read every public and protected signature and every supertype of the package by reflection, and found no type of kotlin-logging, slf4j or logback.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2643,6 +3462,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.1, §2.2, §5.1, §8.2, §9",
         "link": "plan.md#61-the-build"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The version catalog held kotlin-logging 8.0.7 and slf4j-api 2.0.19, and `bottools-core` declared both as `implementation` dependencies. `RootScriptsAgreementGatingTest` pinned the two versions.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`LoggingSurfaceTest` read every public and protected signature and every supertype of the package by reflection, and found no type of kotlin-logging, slf4j or logback.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2696,20 +3529,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The library convention declared logback as `testImplementation`, where it was `testRuntimeOnly`. `KotlinLibraryConventionIntegrationTest` found it on the test compile and test runtime classpaths and not on the runtime classpath.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`captureEvents` was built in core's test sources, in `CaptureEvents.kt`. It returned the records a block logged and restored the logger afterwards, and the tests of the emitter used it.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2772,6 +3591,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.1, §8.1, §4, §9",
         "link": "plan.md#81-shared-support"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The library convention declared logback as `testImplementation`, where it was `testRuntimeOnly`. `KotlinLibraryConventionIntegrationTest` found it on the test compile and test runtime classpaths and not on the runtime classpath.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`captureEvents` was built in core's test sources, in `CaptureEvents.kt`. It returned the records a block logged and restored the logger afterwards, and the tests of the emitter used it.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2809,20 +3642,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#no-cross-module-test"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`EventLogTest` asserted the captured record: its level, the logger named after the test's own file, its message, the same cause and every key-value in order.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`EventLogOutputIntegrationTest` rendered one record through logback's default layout, a pattern with and without `%kvp`, and its JSON encoder. The key-values stood on one line, none were printed without `%kvp`, and JSON kept each value one string.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2878,6 +3697,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §8.2, §8.5, §3, §8.8",
         "link": "plan.md#85-integration-set"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`EventLogTest` asserted the captured record: its level, the logger named after the test's own file, its message, the same cause and every key-value in order.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`EventLogOutputIntegrationTest` rendered one record through logback's default layout, a pattern with and without `%kvp`, and its JSON encoder. The key-values stood on one line, none were printed without `%kvp`, and JSON kept each value one string.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2914,20 +3747,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../research/logging-events.md#5-pitfalls-and-regrets"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`README.md` gained the events in its list of what `bottools-core` holds, and a Logging section: the backend an application brings, `%kvp` in a pattern of its own, how to turn off the startup line, and an example.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`CHANGELOG.md` gained one bullet under Added. `CONTRIBUTING.md` gained the events and the two libraries in the module's row, and the rule on named events and plain log lines.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2986,6 +3805,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.7, §8.8",
         "link": "plan.md#67-readme-changelog-and-contributing"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`README.md` gained the events in its list of what `bottools-core` holds, and a Logging section: the backend an application brings, `%kvp` in a pattern of its own, how to turn off the startup line, and an example.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`CHANGELOG.md` gained one bullet under Added. `CONTRIBUTING.md` gained the events and the two libraries in the module's row, and the rule on named events and plain log lines.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3023,24 +3856,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#68-the-abi-dump-and-the-version"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`bottools-core.api` was left as it was, at 261 lines: every public class of the package carried `@ExperimentalBotToolsApi`, the companion of `EventName` included.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`apiCheck` passed on the unchanged dump, in a module check of 311 tests with no failure and no skip. `LoggingSurfaceTest` pinned the public and protected methods of `EventCatalogue`, `EventLog` and `EventFields`, their modifiers and constructors.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The version stayed `1.0.0-SNAPSHOT`, and nothing was published.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3105,6 +3920,24 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.8, §8.2, §8.8, §11",
         "link": "plan.md#68-the-abi-dump-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`bottools-core.api` was left as it was, at 261 lines: every public class of the package carried `@ExperimentalBotToolsApi`, the companion of `EventName` included.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`apiCheck` passed on the unchanged dump, in a module check of 311 tests with no failure and no skip. `LoggingSurfaceTest` pinned the public and protected methods of `EventCatalogue`, `EventLog` and `EventFields`, their modifiers and constructors.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The version stayed `1.0.0-SNAPSHOT`, and nothing was published.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3133,9 +3966,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#710-logging-events"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3158,6 +3988,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §4, §11; consequences.md §4",
         "link": "plan.md#no-catalogue-for-core"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No `CoreEvents`, operator's table or canary test was added: the only catalogues in `bottools-core` are those of its tests, and the library logs no event of its own yet. They stay with #72, which finds the catalogue, the emitter and `captureEvents` in place.",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Left by this change (plan §4 and §12), each open, with its owner:",
+              "hash": "0656a09c9e73"
+            }
+          }
+        ]
       }
     },
     {
@@ -3185,9 +4031,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3208,11 +4051,27 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md §4, §11",
         "link": "plan.md#no-runtime-event-names"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No runtime event name was added. They stay with #7; `EventFields` already takes the `plugin` and `job` ids the runtime's events carry.",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Left by this change (plan §4 and §12), each open, with its owner:",
+              "hash": "0656a09c9e73"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.logging`, all of it Experimental: `EventName`, `EventCatalogue`, `EventLog` and `EventFields`. Its runtime dependencies gain kotlin-logging and slf4j-api, neither on a consumer's compile classpath, and the ABI dump does not change. In the build, every Kotlin module's tests can name logback's types. Nothing is published and the version stays at `1.0.0-SNAPSHOT`.",
     "release": {
       "bump": "none",
@@ -3259,7 +4118,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "system": null,
         "effect": "additive",
-        "summary": "The build job runs the new tests, 200,000 generated texts and eight threads of events among them, and checks the unchanged dump; the build-logic job runs the two changed build tests, and the Dokka job renders the `logging` package page.",
+        "summary": "The build job runs the new tests, 200,000 generated texts and eight threads of events among them, and checks the unchanged dump; the build-logic job runs the two changed build tests, and the Dokka job renders the `logging` package page. The timing case on a text of a million code points is to be watched there: it ended once in an `InternalError` of the JDK, whose cause is not established.",
         "link": "consequences.md#22-github"
       },
       {
@@ -3341,7 +4200,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "tier": "experimental",
         "extendTier": "closed",
         "system": "logging-events",
-        "summary": "A final class created from the calling file's own empty lambda, with `debug`, `info`, `warn` and `error`. Each takes an event, a constant message, an optional cause and a block that adds the fields, and never throws an exception to its caller.",
+        "summary": "A final class created from the calling file's own empty lambda, with `debug`, `info`, `warn` and `error`. Each takes an event, a constant message, an optional cause and a block that adds the fields, and lets no `Exception` reach its caller; an `Error` passes through.",
         "link": "plan.md#66-eventlogkt"
       },
       {
@@ -3350,13 +4209,197 @@ window.dashboardLive&&window.dashboardLive("plan",
         "tier": "experimental",
         "extendTier": "closed",
         "system": "logging-events",
-        "summary": "The receiver of that block, which only the emitter creates: `guild`, `user`, `channel`, `role`, `message`, `plugin` and `job`, each with a default key, and `count`, `flag`, `duration` and `text`. A field under a wrong key is left out and reported as a warning.",
+        "summary": "The receiver of that block, which only the emitter creates: `guild`, `user`, `channel`, `role`, `message`, `plugin` and `job`, each with a default key, and `count`, `flag`, `duration` and `text`. A field under a wrong key is left out and reported as a warning. A text is one line; the direction marks U+200E, U+200F and U+061C stay in it.",
         "link": "plan.md#53-fields-and-keys"
       }
     ],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "a782ccc",
+        "merge": "685a367",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": false,
+          "before": {
+            "lines": 261,
+            "classes": 27,
+            "members": 180
+          },
+          "after": {
+            "lines": 261,
+            "classes": 27,
+            "members": 180
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    },
+    "changes": [
+      {
+        "what": "The API documentation and the changelog promise that no `Exception` reaches the caller of a logging call. An `Error` passes through, and one thrown by the block leaves the event unlogged.",
+        "why": "The plan's changelog text said that logging an event never fails the caller, while its own design lets an `Error` through. The code is the plan's; its documentation states what it does.",
+        "when": "#68 landing",
+        "entry": "api.2",
+        "system": "logging-events",
+        "ref": "final-implementation.md#the-documentation-comments-and-the-changelog-say-more-than-the-plans-text"
+      },
+      {
+        "what": "The direction marks U+200E, U+200F and U+061C stay in a text, so in a viewer that applies the bidirectional algorithm a text can still move the punctuation beside it. The embeddings, overrides and isolates are replaced, as planned.",
+        "why": "The plan's goal was that a text cannot reorder the rest of its line. An ordinary Arabic or Hebrew letter has the same effect, so replacing the marks would protect from nothing more and would damage such text.",
+        "when": "#68 landing",
+        "entry": "api.3",
+        "system": "logging-events",
+        "ref": "consequences.md#5-known-gaps"
+      },
+      {
+        "what": "The timing case on a text of a million code points is to be watched in the build job: it ended once in an `InternalError` thrown inside the JDK's string concatenation, and passed in 31 runs of its class on the same code.",
+        "why": "The cause is not established. In an application such an error would reach the caller, as every `Error` does.",
+        "when": "#68 landing",
+        "entry": "downstream.4",
+        "ref": "final-implementation.md#33-what-the-heavier-cases-cost"
+      }
+    ]
   },
   "tests": {
     "updated": "2026-12-23T19:53:45Z",
@@ -3771,7 +4814,28 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ]
   },
-  "followUps": [],
+  "followUps": [
+    {
+      "issue": 72,
+      "note": "`CoreEvents` with its first two names, the operator's table with its drift test, and the canary test"
+    },
+    {
+      "issue": 7,
+      "note": "the runtime's names join `CoreEvents` with the code that logs them"
+    },
+    {
+      "issue": 6,
+      "note": "the test that names are unique across catalogues comes with the second catalogue, and the capture helper moves to core's test fixtures with the first module outside core that asserts an event: this one or #9"
+    },
+    {
+      "name": "The move to Kotlin 2.5.0",
+      "note": "runs the case that asserts the logger's name again, since the name comes from how the compiler compiles `EventLog {}`"
+    },
+    {
+      "name": "The graduation of the events from Experimental",
+      "note": "once a consumer has built against them; it adds the package to the ABI dump"
+    }
+  ],
   "documents": [],
   "notes": {
     "corrections": [
@@ -3806,7 +4870,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "64": "../64-failure-foundations/dashboard.html",
     "65": "../65-test-fixtures-packaging/dashboard.html",
     "66": "../66-ids-and-names/dashboard.html",
-    "67": "../67-text-codecs/dashboard.html"
+    "67": "../67-text-codecs/dashboard.html",
+    "69": "../69-storage-keyed-stores/dashboard.html"
   },
   "links": {
     "workBoard": "../../../index.html",

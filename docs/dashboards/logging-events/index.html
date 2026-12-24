@@ -797,7 +797,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"key": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
     {"key": "contracts", "label": "Contracts", "value": "4 levels", "note": "debug, info, warn, error · no Exception reaches the caller"},
     {"key": "tests", "label": "Tests", "value": "9 classes", "note": "49 tests across 5 test sets"},
-    {"key": "open-issues", "label": "Open issues", "value": "4", "note": "0 bugs · 2 features · 2 untyped"}
+    {"key": "open-issues", "label": "Open issues", "value": "3", "note": "0 bugs · 1 feature · 2 untyped"}
   ],
   "sides": {
     "server": "the event names",
@@ -1979,15 +1979,15 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "board": true,
               "badges": [{"key": "open", "text": "open"}],
               "chain": {
-                "landed": 4,
+                "landed": 5,
                 "total": 9,
                 "units": [
                   {"name": "failure-foundations", "state": "done"},
                   {"name": "test-fixtures-packaging", "state": "done"},
                   {"name": "ids-and-names", "state": "done"},
                   {"name": "text-codecs", "state": "done"},
-                  {"name": "logging-events", "state": "current"},
-                  {"name": "storage-keyed-stores", "state": "todo"},
+                  {"name": "logging-events", "state": "done"},
+                  {"name": "storage-keyed-stores", "state": "current"},
                   {"name": "typed-settings", "state": "todo"},
                   {"name": "storage-subscriptions-and-erasure", "state": "todo"},
                   {"name": "configuration", "state": "todo"}
@@ -2002,10 +2002,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "key": "kotlinbottools-68",
                       "issue": 68,
                       "repo": "SpartanLaboratories/KotlinBottools",
-                      "note": "its branch is what this board shows",
+                      "note": "landed",
                       "title": "Phase 2 · 5 — Named logging events and their emitter",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"key": "closed", "text": "closed"}]
                     },
                     {
                       "key": "kotlinbottools-72",
@@ -2456,7 +2456,9 @@ function parts(C,dir){
     sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
     ...(C.words?{words:C.words}:{})};
   const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
-  return {title:plainOf(C.header.name),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
+  /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
+  const repoName=one&&K.repository?K.repository.split("/").pop():"";
+  return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
     links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
 }
 return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};

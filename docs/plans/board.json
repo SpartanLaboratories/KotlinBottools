@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-23T21:05:23Z",
-  "asOf": "2026-12-23",
+  "generated": "2026-12-24T03:56:53Z",
+  "asOf": "2026-12-24",
   "tree": {
     "ref": "main",
-    "sha": "3236932"
+    "sha": "b52bade"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -32,8 +32,8 @@
       "name": "Storage",
       "slot": 3,
       "top": "Storage",
-      "status": "planned",
-      "board": null
+      "status": "built",
+      "board": "docs/dashboards/storage/index.html"
     },
     {
       "slug": "bot-runtime",
@@ -1626,9 +1626,9 @@
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "4 of 9 units landed; #68 in progress; #69 up next.",
+      "detail": "5 of 9 units landed; #69 in progress; #70 up next.",
       "since": "2026-12-07T00:33:53Z",
-      "updated": "2026-12-23T13:10:14Z",
+      "updated": "2026-12-24T00:15:57Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -1636,13 +1636,13 @@
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 4,
+        "landed": 5,
         "total": 9
       },
       "active": false,
       "chain": {
         "total": 9,
-        "landed": 4,
+        "landed": 5,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -1650,15 +1650,19 @@
         "done": false,
         "current": [
           {
-            "issue": 68,
-            "slug": "logging-events",
+            "issue": 69,
+            "slug": "storage-keyed-stores",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 69,
-          "slug": "storage-keyed-stores",
-          "blockedBy": []
+          "issue": 70,
+          "slug": "typed-settings",
+          "blockedBy": [
+            {
+              "issue": 69
+            }
+          ]
         },
         "units": [
           {
@@ -1689,13 +1693,13 @@
             "n": 5,
             "issue": 68,
             "name": "Logging events",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 6,
             "issue": 69,
             "name": "Keyed stores",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 7,
@@ -1731,8 +1735,10 @@
       "waitsOn": [
         {
           "issue": 68,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T21:20:11Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1783,9 +1789,6 @@
           "issue": 4
         },
         {
-          "issue": 68
-        },
-        {
           "issue": 70
         }
       ],
@@ -1803,8 +1806,10 @@
       "waitsOn": [
         {
           "issue": 68,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T21:20:11Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -3301,7 +3306,9 @@
         },
         {
           "issue": 68,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T21:20:11Z",
           "hold": "enables"
         },
         {
@@ -3737,7 +3744,8 @@
     {
       "issue": 68,
       "title": "Phase 2 · 5 — Named logging events and their emitter",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 4,
       "waitsOn": [
@@ -3754,27 +3762,27 @@
         {
           "issue": 6,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 5,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 72,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html",
       "folder": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/",
-      "branch": "feat/issue-68-logging-events",
+      "branch": null,
       "system": "logging-events",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
-      "since": "2026-12-23T20:27:12Z",
-      "updated": "2026-12-23T20:58:28Z",
+      "step": "landed",
+      "detail": "Landed in PR #80.",
+      "since": "2026-12-23T21:42:06Z",
+      "updated": "2026-12-23T21:42:06Z",
       "qa": [
         {
           "pass": 1,
@@ -3833,15 +3841,20 @@
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 80,
+        "merge": "685a367e103163bb9b69908a9f488fcdf9249663",
+        "version": null,
+        "date": "2026-12-23"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Logging events",
       "run": {
         "visits": [
@@ -3966,18 +3979,44 @@
             "step": "document",
             "label": "Document · visit 1",
             "family": "landing",
-            "shade": 50,
+            "shade": 0,
             "from": "2026-12-23T19:56:09Z",
             "to": "2026-12-23T20:12:30Z",
             "ms": 981000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-23T20:27:12Z",
+            "to": "2026-12-23T21:09:59Z",
+            "ms": 2567000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-23T21:09:59Z",
+            "to": "2026-12-23T21:10:43Z",
+            "ms": 44000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-23T21:10:43Z",
+            "to": "2026-12-23T21:20:10Z",
+            "ms": 567000
           }
         ],
-        "activeMs": 10610000,
+        "activeMs": 13788000,
         "untimed": 1,
         "rows": 12,
         "asBuilt": {
-          "as-planned": 10,
-          "pending": 2
+          "as-planned": 12
         },
         "qa": [
           {
@@ -4012,7 +4051,7 @@
           }
         ],
         "sized": "2026-12-23T13:10:14Z",
-        "merged": null
+        "merged": "2026-12-23T21:20:10Z"
       },
       "group": "4",
       "order": 5
@@ -4053,22 +4092,229 @@
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/",
+      "branch": "feat/issue-69-keyed-stores",
       "system": "storage",
-      "step": null,
-      "detail": "Filed as #69; its run has not started. It starts once #65 and #66 have landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "since": "2026-12-24T02:58:55Z",
+      "updated": "2026-12-24T03:46:38Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T02:37:58Z",
+          "findings": {
+            "test": 4,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 4
+          },
+          "route": "remediation",
+          "note": "The code has no finding. All 457 tests of `bottools-core` ran in this review and passed. Asked for: four places where the tests are thin made stronger. The findings touch the contract suite, the in-memory store, the paging contract and the names of datasets."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T02:46:11Z",
+          "findings": {
+            "test": 1,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 1
+          },
+          "route": "remediation",
+          "note": "The code has no finding. The six test classes this review reports ran and passed, 46 cases. Asked for: the gating set made to cover more. Of the six kinds of `StorageException` it builds only `NotFound` and `Busy`, and it checks none of three refusals: a `Conflict` with a blank reason, a `Corrupt` with a blank detail and a `JobState` with a negative count of failures. The finding touches the storage failures and the job state store."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T02:53:07Z",
+          "findings": {
+            "test": 4,
+            "code": 1
+          },
+          "severity": {
+            "minor": 1,
+            "other": 4
+          },
+          "note": "No defect was found in the code. All 480 tests of `bottools-core` ran in this review and passed. Asked for: four gaps in the tests closed, chiefly in the gating set, and one sentence of the as-built record, which claims too much, narrowed. Gaps in the tests of paging, of a job's times and of the scan of a guild's entries are among them. The findings touch the storage failures, the contract suite, the paging contract and the job state store.",
+          "route": "remediation"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Storage",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T00:15:57Z",
+            "to": "2026-12-24T00:39:01Z",
+            "ms": 1384000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T01:02:07Z",
+            "to": "2026-12-24T01:02:50Z",
+            "ms": 43000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-24T01:02:50Z",
+            "to": "2026-12-24T01:02:50Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-24T01:02:50Z",
+            "to": "2026-12-24T02:11:56Z",
+            "ms": 4146000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-24T02:11:56Z",
+            "to": "2026-12-24T02:13:11Z",
+            "ms": 75000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-24T02:13:11Z",
+            "to": "2026-12-24T02:29:34Z",
+            "ms": 983000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T02:29:34Z",
+            "to": "2026-12-24T02:37:58Z",
+            "ms": 504000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T02:37:58Z",
+            "to": "2026-12-24T02:40:58Z",
+            "ms": 180000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T02:40:58Z",
+            "to": "2026-12-24T02:46:11Z",
+            "ms": 313000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T02:46:11Z",
+            "to": "2026-12-24T02:47:27Z",
+            "ms": 76000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T02:47:27Z",
+            "to": "2026-12-24T02:53:07Z",
+            "ms": 340000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T02:56:21Z",
+            "to": "2026-12-24T02:58:55Z",
+            "ms": 154000
+          }
+        ],
+        "activeMs": 8198000,
+        "untimed": 1,
+        "rows": 13,
+        "asBuilt": {
+          "as-planned": 11,
+          "amended": 1,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T02:37:58Z",
+            "findings": {
+              "test": 4,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T02:46:11Z",
+            "findings": {
+              "test": 1,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T02:53:07Z",
+            "findings": {
+              "test": 4,
+              "code": 1
+            },
+            "route": "remediation"
+          }
+        ],
+        "sized": "2026-12-24T00:15:57Z",
+        "merged": null
+      },
       "group": "4",
       "order": 6
     },
@@ -4114,10 +4360,16 @@
       "detail": "Filed as #70; its run has not started. It starts once #67 and #69 have landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 69
+        }
+      ],
       "systemName": "KotlinBottools",
       "run": null,
       "group": "4",
@@ -4175,8 +4427,10 @@
       "waitsOn": [
         {
           "issue": 68,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T21:20:11Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -7106,7 +7360,8 @@
         {
           "issue": 68,
           "title": "Phase 2 · 5 — Named logging events and their emitter",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 69,
@@ -7132,6 +7387,13 @@
     }
   ],
   "unscheduled": [
+    {
+      "issue": 83,
+      "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+      "labels": [],
+      "created": "2026-12-24",
+      "system": "build-and-ci-skeleton"
+    },
     {
       "issue": 79,
       "title": "The published POM's SCM connection uses git://, which GitHub no longer serves",

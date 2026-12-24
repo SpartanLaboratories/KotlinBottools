@@ -143,6 +143,12 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
     `Comparable`, and names by their natural order, which is the UTF-8 byte order the ports pin;
   - a store builds a stored name through `parse` and reports a failure as `Corrupt`, and maps a stored `0` to the port's
     sealed absence before it constructs any id.
+
+  > **Dated note, 2026-12-23.** The first three are closed by `storage-keyed-stores` (#69): its stores take the ids and the
+  > names, `DataSetName` has the bound 67 in its constructor and its `parse`, and `InMemoryStorage` has the two orders
+  > ([its as-built record, §1](../69-storage-keyed-stores/final-implementation.md#1-what-was-built)).
+  > The fourth falls to a store that reads rows back, first the SQLite storage (#6): `InMemoryStorage` has no rows
+  > ([its consequences, §6](../69-storage-keyed-stores/consequences.md#6-follow-ups)).
 - **#70 `typed-settings`:** `Setting<T>` holds a `SettingKey`; setting constants are extension properties on
   `SettingKey.Companion` in the module that owns them; a key read from text goes through `SettingKey.parse`, which neither
   trims nor folds case.
@@ -184,6 +190,10 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   dump. Data enters through `parse` by contract: the names' KDoc says that data enters only through it and that a value
   made around the constructor and `parse` is unchecked, and the storage units' contract suite is to hold the adapters to
   it (#69). No test of this change asserts the bypass ([plan §9](plan.md#9-risks-and-edge-cases)).
+
+  > **Dated note, 2026-12-23.** The contract suite of `storage-keyed-stores` (#69) does not hold an adapter to `parse`: it
+  > writes only through the stores, so it cannot make a stored row with a refused name. The SQLite storage's own tests (#6)
+  > take that over ([its consequences, §5](../69-storage-keyed-stores/consequences.md#5-known-gaps)).
 - **An id's print and its order disagree once the sign bit is set.** `toString()` is unsigned and the ports order by the
   signed `value`. The two agree for every snowflake until its timestamp sets the sign bit, around 2084.
 - **A name's natural order equals the UTF-8 byte order only while the grammar is ASCII.** A loosening beyond ASCII changes
@@ -227,6 +237,11 @@ Each with its owner:
 - **`EventName`** on the validator: #68.
 - **`DataSetName`** with its bound, the ports that take the ids and the names, the ids' sealed absences and their comparators:
   #69 and #71.
+
+  > **Dated note, 2026-12-23.** The part of #69 is closed by `storage-keyed-stores`: `DataSetName`, four ports, `KvOwner` in
+  > place of an absent id, and the orders of `InMemoryStorage`
+  > ([its as-built record, §1](../69-storage-keyed-stores/final-implementation.md#1-what-was-built)).
+  > The part of #71 stays open.
 - **The owner constants,** each with a test in its module that reads it: the stats provider framework (#10) for `GameId` and
   `AccountKind`; the bot runtime (#7), whose plugin host and jobs give `PluginId` and `JobId` their values; the module that
   polls a kind for its `SubscriptionKind`; the module that owns a setting for its `SettingKey`, the reaction-roles plugin's

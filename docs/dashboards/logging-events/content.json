@@ -19,7 +19,7 @@
     {"key": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
     {"key": "contracts", "label": "Contracts", "value": "4 levels", "note": "debug, info, warn, error · no Exception reaches the caller"},
     {"key": "tests", "label": "Tests", "value": "9 classes", "note": "49 tests across 5 test sets"},
-    {"key": "open-issues", "label": "Open issues", "value": "4", "note": "0 bugs · 2 features · 2 untyped"}
+    {"key": "open-issues", "label": "Open issues", "value": "3", "note": "0 bugs · 1 feature · 2 untyped"}
   ],
   "sides": {
     "server": "the event names",
@@ -1201,15 +1201,15 @@
               "board": true,
               "badges": [{"key": "open", "text": "open"}],
               "chain": {
-                "landed": 4,
+                "landed": 5,
                 "total": 9,
                 "units": [
                   {"name": "failure-foundations", "state": "done"},
                   {"name": "test-fixtures-packaging", "state": "done"},
                   {"name": "ids-and-names", "state": "done"},
                   {"name": "text-codecs", "state": "done"},
-                  {"name": "logging-events", "state": "current"},
-                  {"name": "storage-keyed-stores", "state": "todo"},
+                  {"name": "logging-events", "state": "done"},
+                  {"name": "storage-keyed-stores", "state": "current"},
                   {"name": "typed-settings", "state": "todo"},
                   {"name": "storage-subscriptions-and-erasure", "state": "todo"},
                   {"name": "configuration", "state": "todo"}
@@ -1224,10 +1224,10 @@
                       "key": "kotlinbottools-68",
                       "issue": 68,
                       "repo": "SpartanLaboratories/KotlinBottools",
-                      "note": "its branch is what this board shows",
+                      "note": "landed",
                       "title": "Phase 2 · 5 — Named logging events and their emitter",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"key": "closed", "text": "closed"}]
                     },
                     {
                       "key": "kotlinbottools-72",

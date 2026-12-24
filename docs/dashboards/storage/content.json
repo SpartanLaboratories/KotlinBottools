@@ -1,0 +1,1614 @@
+{
+  "schema": "state-board/1",
+  "kind": "system",
+  "key": "storage",
+  "header": {
+    "trail": "[KotlinBottools](at:docs/dashboards) › storage",
+    "name": "storage",
+    "function": "Defines the stores a bot keeps its data in and ships one that keeps it in memory. Four keyed stores are built: the game accounts users link, the settings of guilds, where each background job stands, and the entries of plugins. Every operation is a suspend function that is one unit of work and returns a Result, and every failure in it is one of six kinds. InMemoryStorage implements the four, and an unpublished suite of tests states what any implementation keeps to. The subscriptions, the erasure of a user's or a guild's data and the durable SQLite storage are planned. Part of the artifact bottools-core, in the package com.spartanlabs.bottools.storage; nothing is published yet.",
+    "chips": [
+      {"from": "version"},
+      {"key": "platform", "label": "platform", "value": "**Kotlin/JVM · bottools-core**"},
+      {"key": "visibility", "label": "visibility", "value": "**public**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"key": "threads", "label": "Threads", "value": "0 of its own", "note": "every call of `InMemoryStorage` runs on the caller's thread"},
+    {"key": "contracts", "label": "Contracts", "value": "4 stores", "note": "6 failure kinds · 65 contract cases"},
+    {"key": "tests", "label": "Tests", "value": "19 classes", "note": "181 tests across 4 test sets"},
+    {"key": "open-issues", "label": "Open issues", "value": "4", "note": "0 bugs · 3 features · 1 untyped"}
+  ],
+  "sides": {
+    "server": "the stores",
+    "client": "the implementations and their tests",
+    "wire": "names, values, failures and shared rules",
+    "consumer": "the code that stores",
+    "external": "outside the system"
+  },
+  "tabs": [
+    {
+      "key": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of storage",
+      "map": {
+        "h": 812,
+        "lanes": [
+          {"key": "stores", "text": "THE STORES", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"key": "implementations", "text": "THE IMPLEMENTATIONS", "at": {"x": 40, "y": 360}, "align": "start"},
+          {"key": "values", "text": "NAMES, KEYS AND VALUES", "at": {"x": 40, "y": 468}, "align": "start"},
+          {"key": "failures", "text": "THE FAILURES", "at": {"x": 40, "y": 566}, "align": "start"},
+          {"key": "rules", "text": "SHARED RULES", "at": {"x": 660, "y": 566}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "links",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 40,
+            "y": 56,
+            "w": 215,
+            "h": 200,
+            "t": "AccountLinkStore",
+            "s": "by user and game",
+            "d": {
+              "role": "Keeps the game accounts users linked, at most one for each user and game. Two users may link one account: a link is a claim, not proof of ownership.",
+              "vis": "public interface · Stable Core to call, Experimental to implement",
+              "files": ["AccountLinkStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "linksWrite",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 98,
+            "w": 195,
+            "h": 46,
+            "t": "link · unlink",
+            "s": "replace, or true / false",
+            "d": {
+              "role": "link stores a link in place of the one its user has for its game. unlink removes it and says whether there was one.",
+              "vis": "public · member of AccountLinkStore",
+              "files": ["AccountLinkStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "linksRead",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 149,
+            "w": 195,
+            "h": 46,
+            "t": "read · linksOf",
+            "s": "one, or all of a user",
+            "d": {
+              "role": "read returns the link of a user for a game, or NotFound. linksOf returns every link of a user, ordered by game.",
+              "vis": "public · member of AccountLinkStore",
+              "files": ["AccountLinkStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "linksFor",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 200,
+            "w": 195,
+            "h": 46,
+            "t": "linksFor",
+            "s": "a set of users, one game",
+            "d": {
+              "role": "The links the given users have for one game, ordered by user id as a signed Long. A user without a link is left out.",
+              "vis": "public · member of AccountLinkStore",
+              "files": ["AccountLinkStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "settings",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 275,
+            "y": 56,
+            "w": 215,
+            "h": 200,
+            "t": "GuildSettingStore",
+            "s": "by guild and SettingKey",
+            "d": {
+              "role": "Keeps the settings of guilds, one text for each guild and key. What a text means is its reader's to say.",
+              "vis": "public interface · Stable Core to call, Experimental to implement",
+              "files": ["GuildSettingStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "settingsWrite",
+            "side": "server",
+            "vis": "pub",
+            "x": 285,
+            "y": 98,
+            "w": 195,
+            "h": 46,
+            "t": "set · clear",
+            "s": "replace, or true / false",
+            "d": {
+              "role": "set stores a text in place of the one the guild has. clear removes it and says whether there was one.",
+              "vis": "public · member of GuildSettingStore",
+              "files": ["GuildSettingStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "settingsRead",
+            "side": "server",
+            "vis": "pub",
+            "x": 285,
+            "y": 149,
+            "w": 195,
+            "h": 46,
+            "t": "read",
+            "s": "the text, or NotFound",
+            "d": {
+              "role": "The value of one setting as it was given, the empty text included.",
+              "vis": "public · member of GuildSettingStore",
+              "files": ["GuildSettingStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "settingsAll",
+            "side": "server",
+            "vis": "pub",
+            "x": 285,
+            "y": 200,
+            "w": 195,
+            "h": 46,
+            "t": "settingsOf",
+            "s": "all of a guild, by key",
+            "d": {
+              "role": "Every setting the guild has a value for, ordered by key.",
+              "vis": "public · member of GuildSettingStore",
+              "files": ["GuildSettingStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "jobs",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 510,
+            "y": 56,
+            "w": 215,
+            "h": 200,
+            "t": "JobStateStore",
+            "s": "by JobId",
+            "d": {
+              "role": "Keeps where each background job stands. A job's state is made by the first record of it, and each record changes only what it says.",
+              "vis": "public interface · Stable Core to call, Experimental to implement",
+              "files": ["JobStateStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "jobStart",
+            "side": "server",
+            "vis": "pub",
+            "x": 520,
+            "y": 98,
+            "w": 195,
+            "h": 46,
+            "t": "recordStart",
+            "s": "the last start",
+            "d": {
+              "role": "Only the last start changes.",
+              "vis": "public · member of JobStateStore",
+              "files": ["JobStateStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "jobEnd",
+            "side": "server",
+            "vis": "pub",
+            "x": 520,
+            "y": 149,
+            "w": 195,
+            "h": 46,
+            "t": "success · failure",
+            "s": "recordSuccess, recordFailure",
+            "d": {
+              "role": "recordSuccess stores the time, the next due time and the cursor, and sets the failures to 0. recordFailure adds one failure and stores the next due time in one step, and returns the updated state.",
+              "vis": "public · member of JobStateStore",
+              "files": ["JobStateStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "jobRead",
+            "side": "server",
+            "vis": "pub",
+            "x": 520,
+            "y": 200,
+            "w": 195,
+            "h": 46,
+            "t": "read · clear",
+            "s": "the state, or true / false",
+            "d": {
+              "role": "read returns the state, or NotFound for a job nothing was recorded for. clear removes it; the next record starts from nothing.",
+              "vis": "public · member of JobStateStore",
+              "files": ["JobStateStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "kv",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 745,
+            "y": 56,
+            "w": 215,
+            "h": 200,
+            "t": "PluginKvStore",
+            "s": "by plugin, owner and text",
+            "d": {
+              "role": "Keeps the entries of plugins, one text for each key.",
+              "vis": "public interface · Stable Core to call, Experimental to implement",
+              "files": ["PluginKvStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "kvEntry",
+            "side": "server",
+            "vis": "pub",
+            "x": 755,
+            "y": 98,
+            "w": 195,
+            "h": 46,
+            "t": "read · put · remove",
+            "s": "one entry",
+            "d": {
+              "role": "read returns the text or NotFound, put stores it in place of the one there, remove says whether there was one.",
+              "vis": "public · member of PluginKvStore",
+              "files": ["PluginKvStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "kvUpdate",
+            "side": "server",
+            "vis": "pub",
+            "x": 755,
+            "y": 149,
+            "w": 195,
+            "h": 46,
+            "t": "update(key, transform)",
+            "s": "read and write, one step",
+            "d": {
+              "role": "Gives the transform the stored value or null, stores what it returns and returns that. No other call comes between. The transform is not suspend, runs at most once and is never retried; one that throws writes nothing.",
+              "vis": "public · member of PluginKvStore",
+              "files": ["PluginKvStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "kvScan",
+            "side": "server",
+            "vis": "pub",
+            "x": 755,
+            "y": 200,
+            "w": 195,
+            "h": 46,
+            "t": "two paged scans",
+            "s": "of a plugin, of a guild",
+            "d": {
+              "role": "entriesOfPlugin and entriesOfGuild return one page after a position, at most limit entries. A page shorter than the limit is the last.",
+              "vis": "public · member of PluginKvStore",
+              "files": ["PluginKvStore.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "subscriptions",
+            "side": "server",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 40,
+            "y": 276,
+            "w": 450,
+            "h": 56,
+            "t": "SubscriptionStore",
+            "s": "planned · guild, channel, kind and target",
+            "d": {
+              "role": "Which guild channel follows which source, each with its cursor and its health, read when due. Nothing of it is built.",
+              "vis": "planned · public interface"
+            }
+          },
+          {
+            "id": "eraser",
+            "side": "server",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 510,
+            "y": 276,
+            "w": 450,
+            "h": 56,
+            "t": "UserDataEraser",
+            "s": "planned · one user or one guild, across every store",
+            "d": {
+              "role": "Erases what every store holds of a user or of a guild in one atomic operation, and reports the counts. Nothing of it is built.",
+              "vis": "planned · public interface"
+            }
+          },
+          {
+            "id": "memory",
+            "side": "client",
+            "vis": "pub",
+            "x": 40,
+            "y": 372,
+            "w": 600,
+            "h": 66,
+            "t": "InMemoryStorage",
+            "s": "final class · the four stores over sorted maps and one lock · nothing outlives the process",
+            "d": {
+              "role": "Implements the four stores for tests and for a bot that needs no durability. It checks the caller's cancellation, takes its one lock, and never suspends while it holds it. NotFound is the only failure it returns. Making one and calling it needs no opt-in.",
+              "vis": "public final class",
+              "files": ["InMemoryStorage.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "sqlite",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 660,
+            "y": 372,
+            "w": 300,
+            "h": 66,
+            "t": "SqliteStorage",
+            "s": "planned · bottools-data-sqlite",
+            "d": {
+              "role": "The durable implementation over SQLite, with migrations and backups, in an artifact of its own. Nothing of it is built.",
+              "vis": "planned · public class"
+            }
+          },
+          {
+            "id": "dataSet",
+            "side": "wire",
+            "vis": "pub",
+            "x": 40,
+            "y": 480,
+            "w": 215,
+            "h": 60,
+            "t": "DataSetName",
+            "s": "a name, 67 characters at most",
+            "d": {
+              "role": "The logical name of a set of stored data, never a table's: core.account_links, core.guild_settings, core.job_states, and kv. before a plugin's id. The constructor serves literals and throws; parse reads data and returns a Result.",
+              "vis": "public value class",
+              "files": ["DataSetName.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "rows",
+            "side": "wire",
+            "vis": "pub",
+            "x": 275,
+            "y": 480,
+            "w": 215,
+            "h": 60,
+            "t": "AccountLink · GuildSetting",
+            "s": "one stored row each",
+            "d": {
+              "role": "What the account and setting stores take and return. Final plain classes, compared by every property; their printed form leaves out the account and the value.",
+              "vis": "public final classes",
+              "files": ["AccountLink.kt", "GuildSetting.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "jobState",
+            "side": "wire",
+            "vis": "pub",
+            "x": 510,
+            "y": 480,
+            "w": 215,
+            "h": 60,
+            "t": "JobState · RecordedTime",
+            "s": "NotYet, or At a time",
+            "d": {
+              "role": "A job's next due time, last start, last success, failures in a row and cursor. A time that may not have happened is NotYet or At, never null, and is kept in whole milliseconds.",
+              "vis": "public final class · public sealed interface",
+              "files": ["JobState.kt", "RecordedTime.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "kvTypes",
+            "side": "wire",
+            "vis": "pub",
+            "x": 745,
+            "y": 480,
+            "w": 215,
+            "h": 60,
+            "t": "KvKey · KvOwner · KvEntry",
+            "s": "global, guild, user or member",
+            "d": {
+              "role": "A key is a plugin, an owner and the plugin's own text. The owner is one of four cases. The printed forms leave out the key's text and the value.",
+              "vis": "public final classes · public sealed interface",
+              "files": ["KvKey.kt", "KvOwner.kt", "KvEntry.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "failures",
+            "side": "wire",
+            "vis": "pub",
+            "container": true,
+            "x": 40,
+            "y": 578,
+            "w": 600,
+            "h": 152,
+            "t": "StorageException",
+            "s": "abstract · six open kinds · a caller branches with an else",
+            "d": {
+              "role": "The base of every failure a store returns in a Result. Only this library adds a kind under it; a store with more to say extends one of the six. No message and no property holds a stored text.",
+              "vis": "public abstract class · internal constructor",
+              "files": ["StorageException.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fNotFound",
+            "side": "wire",
+            "vis": "pub",
+            "x": 50,
+            "y": 620,
+            "w": 188,
+            "h": 46,
+            "t": "NotFound",
+            "s": "nothing under the key",
+            "d": {
+              "role": "Only a read of one thing returns it. It names the set of data, never the key.",
+              "vis": "public open class · nested in StorageException",
+              "files": ["StorageException.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fConflict",
+            "side": "wire",
+            "vis": "pub",
+            "x": 246,
+            "y": 620,
+            "w": 188,
+            "h": 46,
+            "t": "Conflict",
+            "s": "a constraint, not applied",
+            "d": {
+              "role": "For a store that enforces more than its key; the supplied store has no such rule. It holds the set of data and a reason.",
+              "vis": "public open class · nested in StorageException",
+              "files": ["StorageException.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fBusy",
+            "side": "wire",
+            "vis": "pub",
+            "x": 442,
+            "y": 620,
+            "w": 188,
+            "h": 46,
+            "t": "Busy",
+            "s": "held too long, may pass",
+            "d": {
+              "role": "The one kind that can pass on its own, so the same call can succeed later. It holds how long the call waited.",
+              "vis": "public open class · nested in StorageException",
+              "files": ["StorageException.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fSchema",
+            "side": "wire",
+            "vis": "pub",
+            "x": 50,
+            "y": 671,
+            "w": 188,
+            "h": 46,
+            "t": "SchemaTooNew",
+            "s": "written by a newer release",
+            "d": {
+              "role": "The stored data is from a newer release of the library. It holds both versions.",
+              "vis": "public open class · nested in StorageException",
+              "files": ["StorageException.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fCorrupt",
+            "side": "wire",
+            "vis": "pub",
+            "x": 246,
+            "y": 671,
+            "w": 188,
+            "h": 46,
+            "t": "Corrupt",
+            "s": "stored, and unreadable",
+            "d": {
+              "role": "Something is stored that cannot be read as what it should be. It holds what could not be read, never the text.",
+              "vis": "public open class · nested in StorageException",
+              "files": ["StorageException.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fUnexpected",
+            "side": "wire",
+            "vis": "pub",
+            "x": 442,
+            "y": 671,
+            "w": 188,
+            "h": 46,
+            "t": "Unexpected",
+            "s": "anything else, with cause",
+            "d": {
+              "role": "Any other failure of the store; its cause says what happened.",
+              "vis": "public open class · nested in StorageException",
+              "files": ["StorageException.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "textRule",
+            "side": "wire",
+            "vis": "int",
+            "x": 660,
+            "y": 578,
+            "w": 300,
+            "h": 70,
+            "t": "StoredText",
+            "s": ["no U+0000, no unpaired surrogate", "a key or an account: 1 to 256 characters"],
+            "d": {
+              "role": "The rule every stored text passes as its value type is built: a text a store could not return as it was given is refused with IllegalArgumentException, whose message never holds it. Characters are Unicode code points.",
+              "vis": "internal object",
+              "files": ["StoredText.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "paging",
+            "side": "wire",
+            "vis": "pub",
+            "x": 660,
+            "y": 660,
+            "w": 300,
+            "h": 70,
+            "t": "MAX_PAGE_LIMIT",
+            "s": ["a page: 1 to 1000 entries", "checked before anything is read"],
+            "d": {
+              "role": "The most entries one page may ask for. An internal function refuses a limit outside 1 to 1000 with IllegalArgumentException.",
+              "vis": "public constant · its check internal",
+              "files": ["Paging.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "contract",
+            "side": "client",
+            "vis": "int",
+            "kind": "standalone",
+            "x": 40,
+            "y": 750,
+            "w": 920,
+            "h": 50,
+            "t": "The contract suite",
+            "s": "unpublished test fixtures · 4 abstract classes, 65 cases, one class a store · run over InMemoryStorage and over a store that suspends",
+            "d": {
+              "role": "States the four stores' contract as tests, for any implementation: a subclass supplies the store. It is in bottools-core's test fixtures, which no publication carries.",
+              "vis": "test fixtures · unpublished",
+              "files": ["AccountLinkStoreContract.kt", "GuildSettingStoreContract.kt", "JobStateStoreContract.kt", "PluginKvStoreContract.kt", "ContractSupport.kt"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"key": "stores", "mark": {"side": "server", "visibility": "public"}, "text": "public · the stores"},
+        {"key": "memory", "mark": {"side": "client", "visibility": "public"}, "text": "public · the implementation"},
+        {"key": "values", "mark": {"side": "wire", "visibility": "public"}, "text": "public · names, values and failures"},
+        {"key": "rule", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the rule for stored texts"},
+        {"key": "suite", "mark": {"shape": "standalone"}, "text": "unpublished · the contract suite"},
+        {"key": "planned", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "key": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "links": "kbt.storage.links",
+        "linksWrite": "kbt.storage.links",
+        "linksRead": "kbt.storage.links",
+        "linksFor": "kbt.storage.links",
+        "settings": "kbt.storage.guildSettings",
+        "settingsWrite": "kbt.storage.guildSettings",
+        "settingsRead": "kbt.storage.guildSettings",
+        "settingsAll": "kbt.storage.guildSettings",
+        "jobs": "kbt.storage.jobStates",
+        "jobStart": "kbt.storage.jobStates",
+        "jobEnd": "kbt.storage.jobStates",
+        "jobRead": "kbt.storage.jobStates",
+        "kv": "kbt.storage.pluginKv",
+        "kvEntry": "kbt.storage.pluginKv",
+        "kvUpdate": "kbt.storage.pluginKv",
+        "kvScan": "kbt.storage.pluginKv",
+        "subscriptions": "kbt.storage.subscriptions",
+        "eraser": "kbt.storage.eraser",
+        "memory": "kbt.storage.memory",
+        "sqlite": "kbt.storage.sqlite",
+        "dataSet": "kbt.storage.dataSet",
+        "rows": "kbt.storage.values",
+        "jobState": "kbt.storage.values",
+        "kvTypes": "kbt.storage.values",
+        "failures": "kbt.storage.failures",
+        "fNotFound": "kbt.storage.failures",
+        "fConflict": "kbt.storage.failures",
+        "fBusy": "kbt.storage.failures",
+        "fSchema": "kbt.storage.failures",
+        "fCorrupt": "kbt.storage.failures",
+        "fUnexpected": "kbt.storage.failures",
+        "textRule": "kbt.storage.textRule",
+        "paging": "kbt.storage.paging",
+        "contract": "kbt.storage.contract"
+      }
+    },
+    {
+      "key": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The system starts no thread. Click the row for what runs there.",
+      "groups": [{"key": "where", "title": "Where its code runs", "threads": ["the caller's thread"]}],
+      "threads": [
+        {
+          "name": "the caller's thread",
+          "side": "client",
+          "created": "never by the system: a call of InMemoryStorage runs where the caller makes it",
+          "runs": "the checks, the wait for the lock, the work on the maps, and the transform of an update.",
+          "start": {"kind": "eager", "word": "the caller's"},
+          "short": "the whole call, the wait for the lock and a transform included",
+          "note": "InMemoryStorage never suspends: a call that waits for the lock blocks its thread. Another implementation may run a call on another dispatcher."
+        }
+      ],
+      "after": [
+        {
+          "key": "what-runs-there",
+          "title": "What runs there",
+          "lede": "One lock serves every call on one `InMemoryStorage`.",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "matrix",
+              "columns": [{"key": "work", "text": "Work"}, {"key": "caller", "text": "The caller's thread"}, {"key": "lock", "text": "With the lock held"}],
+              "rows": [
+                {"key": "cancel", "cells": ["The check that the caller is active", "{dot}", ""]},
+                {"key": "page-checks", "cells": ["A page's limit and position checked", "{dot}", ""]},
+                {"key": "maps", "cells": ["The read or the write of the maps", "{dot}", "{dot}"]},
+                {"key": "text", "cells": ["A setting's, a cursor's or an entry's text checked, as its value is built", "{dot}", "{dot}"]},
+                {"key": "transform", "cells": ["An update's transform", "{dot}", "{dot}"]},
+                {"key": "copy", "cells": ["A list copied, so that it never changes", "{dot}", "{dot}"]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"key": "store", "mark": {"thread": "client"}, "text": "the in-memory store"},
+        {"key": "callers", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where the caller calls"},
+        {"key": "does-the-work", "mark": {"shape": "dot"}, "text": "does the work, or holds the lock (table below)"}
+      ]
+    },
+    {
+      "key": "datagrams",
+      "label": "Decision path",
+      "title": "What does a call answer?",
+      "lede": "Pick how a call goes, an update or a page of a scan; the path it takes lights up.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "key": "call",
+          "label": "one call",
+          "kicker": "ONE CALL ON A STORE",
+          "runsOn": "the caller's thread, with InMemoryStorage",
+          "foot": "the four stores · as InMemoryStorage answers",
+          "controls": [
+            {
+              "key": "op",
+              "label": "The call",
+              "def": "read",
+              "options": [["read", "reads one thing"], ["list", "lists"], ["write", "writes a text"], ["remove", "removes"]]
+            },
+            {"key": "caller", "label": "The caller", "def": "active", "options": [["active", "is active"], ["cancelled", "is cancelled"]]},
+            {"key": "row", "label": "The store", "def": "has", "options": [["has", "holds it"], ["none", "holds nothing"]]},
+            {"key": "text", "label": "The text", "def": "fine", "options": [["fine", "can be stored"], ["bad", "holds U+0000"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a call", "on a store"]},
+            "CANCEL": {"c": 1, "r": 0, "k": "d", "t": ["is the caller", "cancelled?"]},
+            "STOPPED": {"c": 1, "r": 2, "k": "t", "lvl": "THROWN", "status": "neutral", "t": ["cancellation;", "nothing applied"]},
+            "OP": {"c": 2, "r": 0, "k": "d", "t": ["what does", "it ask?"]},
+            "LIST": {"c": 2, "r": 2, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["a list, empty", "when none match"]},
+            "TEXT": {"c": 3, "r": 0, "k": "d", "t": ["can the text", "be stored?"]},
+            "WRITTEN": {"c": 4, "r": 0, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["written, in place", "of the one there"]},
+            "REFUSED": {"c": 4, "r": 1, "k": "t", "lvl": "THROWN", "status": "critical", "t": ["bad argument;", "nothing written"]},
+            "ROW": {"c": 3, "r": 2, "k": "d", "t": ["is it", "there?"]},
+            "GIVEN": {"c": 4, "r": 2, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["the value, or", "true: removed"]},
+            "FALSE": {"c": 4, "r": 3, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["false: nothing", "was there"]},
+            "MISS": {"c": 3, "r": 3, "k": "t", "lvl": "FAILURE", "status": "warning", "t": ["NotFound, with", "the set's name"]}
+          },
+          "edges": [
+            ["IN", "CANCEL"],
+            ["CANCEL", "STOPPED", "yes"],
+            ["CANCEL", "OP", "no"],
+            ["OP", "LIST", "a list"],
+            ["OP", "TEXT", "a write"],
+            ["TEXT", "WRITTEN", "yes"],
+            ["TEXT", "REFUSED", "no"],
+            ["OP", "ROW", "one thing"],
+            ["ROW", "GIVEN", "yes"],
+            ["ROW", "FALSE", "a removal"],
+            ["ROW", "MISS", "a read"]
+          ],
+          "paths": [
+            {
+              "key": "cancelled",
+              "when": {"caller": "cancelled"},
+              "path": ["IN", "CANCEL", "STOPPED"],
+              "outcome": "The call throws the coroutine's CancellationException and applies nothing, a read included.",
+              "irrelevant": ["op", "row", "text"]
+            },
+            {
+              "key": "list",
+              "when": {"op": "list"},
+              "path": ["IN", "CANCEL", "OP", "LIST"],
+              "outcome": "A list with nothing in it is an empty list and a success, never NotFound. The list returned never changes.",
+              "irrelevant": ["row", "text"]
+            },
+            {
+              "key": "write",
+              "when": {"op": "write", "text": "fine"},
+              "path": ["IN", "CANCEL", "OP", "TEXT", "WRITTEN"],
+              "outcome": "The text is stored in place of the one there, if there is one, and read back as it was given.",
+              "irrelevant": ["row"]
+            },
+            {
+              "key": "write-bad",
+              "when": {"op": "write", "text": "bad"},
+              "path": ["IN", "CANCEL", "OP", "TEXT", "REFUSED"],
+              "outcome": "IllegalArgumentException is thrown, never put in the Result; its message does not hold the text, and nothing is written.",
+              "irrelevant": ["row"]
+            },
+            {
+              "key": "read-has",
+              "when": {"op": "read", "row": "has"},
+              "path": ["IN", "CANCEL", "OP", "ROW", "GIVEN"],
+              "outcome": "The read returns the stored value as a success.",
+              "irrelevant": ["text"]
+            },
+            {
+              "key": "read-none",
+              "when": {"op": "read", "row": "none"},
+              "path": ["IN", "CANCEL", "OP", "ROW", "MISS"],
+              "outcome": "The read returns a failure holding StorageException.NotFound, which names the set of data and never the key.",
+              "irrelevant": ["text"]
+            },
+            {
+              "key": "remove-has",
+              "when": {"op": "remove", "row": "has"},
+              "path": ["IN", "CANCEL", "OP", "ROW", "GIVEN"],
+              "outcome": "The removal returns true: something was removed.",
+              "irrelevant": ["text"]
+            },
+            {
+              "key": "remove-none",
+              "when": {"op": "remove", "row": "none"},
+              "path": ["IN", "CANCEL", "OP", "ROW", "FALSE"],
+              "outcome": "The removal returns false, and that is a success.",
+              "irrelevant": ["text"]
+            }
+          ]
+        },
+        {
+          "key": "update",
+          "label": "update",
+          "kicker": "ONE ENTRY UPDATED",
+          "runsOn": "the caller's thread, with InMemoryStorage",
+          "foot": "PluginKvStore.update(key, transform)",
+          "controls": [
+            {"key": "caller", "label": "The caller", "def": "active", "options": [["active", "is active"], ["cancelled", "is cancelled"]]},
+            {
+              "key": "transform",
+              "label": "The transform",
+              "def": "returns",
+              "options": [["returns", "returns a text"], ["bad", "returns one with U+0000"], ["throws", "throws"]]
+            }
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["update(key)", "{ transform }"]},
+            "CANCEL": {"c": 1, "r": 0, "k": "d", "t": ["is the caller", "cancelled?"]},
+            "STOPPED": {"c": 1, "r": 2, "k": "t", "lvl": "THROWN", "status": "neutral", "t": ["cancellation; the", "transform never ran"]},
+            "RUN": {"c": 2, "r": 0, "k": "p", "t": ["it runs once, on", "the value or null"]},
+            "THROWS": {"c": 3, "r": 0, "k": "d", "t": ["does it", "throw?"]},
+            "OWN": {"c": 3, "r": 2, "k": "t", "lvl": "THROWN", "status": "critical", "t": ["its own exception;", "nothing written"]},
+            "TEXT": {"c": 4, "r": 0, "k": "d", "t": ["can the text", "be stored?"]},
+            "REFUSED": {"c": 4, "r": 2, "k": "t", "lvl": "THROWN", "status": "critical", "t": ["bad argument;", "nothing written"]},
+            "STORED": {"c": 5, "r": 0, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["the value", "now stored"]}
+          },
+          "edges": [
+            ["IN", "CANCEL"],
+            ["CANCEL", "STOPPED", "yes"],
+            ["CANCEL", "RUN", "no"],
+            ["RUN", "THROWS"],
+            ["THROWS", "OWN", "yes"],
+            ["THROWS", "TEXT", "no"],
+            ["TEXT", "REFUSED", "no"],
+            ["TEXT", "STORED", "yes"]
+          ],
+          "paths": [
+            {
+              "key": "cancelled",
+              "when": {"caller": "cancelled"},
+              "path": ["IN", "CANCEL", "STOPPED"],
+              "outcome": "The CancellationException is thrown before the transform runs, and nothing is written.",
+              "irrelevant": ["transform"]
+            },
+            {
+              "key": "returns",
+              "when": {"transform": "returns"},
+              "path": ["IN", "CANCEL", "RUN", "THROWS", "TEXT", "STORED"],
+              "outcome": "What the transform returned is stored and returned as a success. No other call came between the read and the write.",
+              "irrelevant": []
+            },
+            {
+              "key": "bad",
+              "when": {"transform": "bad"},
+              "path": ["IN", "CANCEL", "RUN", "THROWS", "TEXT", "REFUSED"],
+              "outcome": "IllegalArgumentException is thrown without the text, and the entry stays as it was.",
+              "irrelevant": []
+            },
+            {
+              "key": "throws",
+              "when": {"transform": "throws"},
+              "path": ["IN", "CANCEL", "RUN", "THROWS", "OWN"],
+              "outcome": "The exception reaches the caller as a throw, never wrapped and never in the Result. The entry stays as it was, and the transform is not run again.",
+              "irrelevant": []
+            }
+          ]
+        },
+        {
+          "key": "page",
+          "label": "one page",
+          "kicker": "ONE PAGE OF A SCAN",
+          "runsOn": "the caller's thread, with InMemoryStorage",
+          "foot": "PluginKvStore.entriesOfPlugin and entriesOfGuild",
+          "controls": [
+            {"key": "limit", "label": "The limit", "def": "fine", "options": [["fine", "1 to 1000"], ["bad", "0, or over 1000"]]},
+            {
+              "key": "after",
+              "label": "The position",
+              "def": "none",
+              "options": [["none", "none: the first page"], ["own", "a key of this scan"], ["other", "a key of another"]]
+            },
+            {"key": "left", "label": "Entries after it", "def": "more", "options": [["more", "as many as the limit, or more"], ["fewer", "fewer"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a page: after", "and limit"]},
+            "LIMIT": {"c": 1, "r": 0, "k": "d", "t": ["limit in", "1 to 1000?"]},
+            "AFTER": {"c": 2, "r": 0, "k": "d", "t": ["position of", "another scan?"]},
+            "REFUSED": {"c": 2, "r": 2, "k": "t", "lvl": "THROWN", "status": "critical", "t": ["bad argument;", "nothing read"]},
+            "READ": {"c": 3, "r": 0, "k": "p", "t": ["the entries after", "it, in order"]},
+            "MORE": {"c": 4, "r": 0, "k": "d", "t": ["as many as", "the limit?"]},
+            "FULL": {"c": 5, "r": 0, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["a full page:", "ask for the next"]},
+            "LAST": {"c": 5, "r": 2, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["a shorter page:", "the last"]}
+          },
+          "edges": [
+            ["IN", "LIMIT"],
+            ["LIMIT", "REFUSED", "no"],
+            ["LIMIT", "AFTER", "yes"],
+            ["AFTER", "REFUSED", "yes"],
+            ["AFTER", "READ", "no"],
+            ["READ", "MORE"],
+            ["MORE", "FULL", "yes"],
+            ["MORE", "LAST", "no"]
+          ],
+          "paths": [
+            {
+              "key": "limit",
+              "when": {"limit": "bad"},
+              "path": ["IN", "LIMIT", "REFUSED"],
+              "outcome": "IllegalArgumentException is thrown before anything is read.",
+              "irrelevant": ["after", "left"]
+            },
+            {
+              "key": "other",
+              "when": {"after": "other"},
+              "path": ["IN", "LIMIT", "AFTER", "REFUSED"],
+              "outcome": "A position from the scan of another plugin or another guild is refused with IllegalArgumentException.",
+              "irrelevant": ["left"]
+            },
+            {
+              "key": "full",
+              "when": {"left": "more"},
+              "path": ["IN", "LIMIT", "AFTER", "READ", "MORE", "FULL"],
+              "outcome": "A full page. The next one is read after the key of its last entry; when none are left, that page is empty and is the last.",
+              "irrelevant": ["after"]
+            },
+            {
+              "key": "last",
+              "when": {"left": "fewer"},
+              "path": ["IN", "LIMIT", "AFTER", "READ", "MORE", "LAST"],
+              "outcome": "A page shorter than the limit, an empty one included, is the last.",
+              "irrelevant": ["after"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reliable",
+      "label": "Sequence",
+      "title": "A plugin counts a vote in one step",
+      "lede": "The first vote of a guild, then a read of it: step through it, or click any message.",
+      "alt": "Sequence diagram of an update and a read",
+      "sequence": {
+        "kicker": "UPDATE SEQUENCE",
+        "lifelines": [
+          {"key": "plugin", "n": "a plugin's code", "side": "consumer"},
+          {"key": "key", "n": "KvKey", "side": "wire"},
+          {"key": "store", "n": "InMemoryStorage", "side": "client"},
+          {"key": "entry", "n": "KvEntry", "side": "wire"},
+          {"key": "text", "n": "StoredText", "side": "wire"}
+        ],
+        "steps": [
+          {
+            "key": "make-key",
+            "from": "plugin",
+            "to": "key",
+            "label": "KvKey(plugin, KvOwner.Guild(guild), \"votes\")",
+            "n": "The plugin names itself, who the entry belongs to and its own text."
+          },
+          {
+            "key": "check-key",
+            "from": "key",
+            "to": "text",
+            "label": "requireKey: 1 to 256 characters",
+            "n": "A text outside the rule throws IllegalArgumentException, and there is no key."
+          },
+          {
+            "key": "update",
+            "from": "plugin",
+            "to": "store",
+            "label": "update(key) { … + 1 }",
+            "n": "The call is made on PluginKvStore; the plugin does not name the implementation."
+          },
+          {
+            "key": "active",
+            "from": "store",
+            "to": "store",
+            "label": "is the caller active?",
+            "self": true,
+            "n": "A cancelled caller's call ends here, by throwing."
+          },
+          {
+            "key": "lock",
+            "from": "store",
+            "to": "store",
+            "label": "takes the one lock",
+            "self": true,
+            "n": "Every other call on the store waits until it is released."
+          },
+          {
+            "key": "transform",
+            "from": "store",
+            "to": "plugin",
+            "label": "transform(null)",
+            "n": "There is no entry yet, so the transform gets null. It runs once, on the caller's thread, while the lock is held."
+          },
+          {
+            "key": "returned",
+            "from": "plugin",
+            "to": "store",
+            "label": "\"1\"",
+            "ret": true,
+            "n": "A transform that throws ends the call here, with nothing written."
+          },
+          {"key": "new-entry", "from": "store", "to": "entry", "label": "KvEntry(key, \"1\")", "n": "The entry is built before anything is written."},
+          {
+            "key": "check-value",
+            "from": "entry",
+            "to": "text",
+            "label": "requireStorable: no U+0000, no half pair",
+            "n": "A value has any length. One that could not be read back as given is refused here."
+          },
+          {
+            "key": "put",
+            "from": "store",
+            "to": "store",
+            "label": "stores the entry, releases the lock",
+            "self": true,
+            "n": "The entry takes its place in the scan's order: guild, then user, then the text's bytes."
+          },
+          {"key": "result", "from": "store", "to": "plugin", "label": "Result.success(\"1\")", "ret": true, "n": "The value now stored."},
+          {"key": "read", "from": "plugin", "to": "store", "label": "read(key)", "n": "Another call, one unit of work of its own."},
+          {
+            "key": "value",
+            "from": "store",
+            "to": "plugin",
+            "label": "Result.success(\"1\")",
+            "ret": true,
+            "n": "For a key with no entry it is a failure holding NotFound, with the name kv. and the plugin's id."
+          }
+        ],
+        "phases": [
+          {"key": "key", "label": "KEY", "from": "make-key", "to": "check-key"},
+          {"key": "update", "label": "UPDATE", "from": "update", "to": "result"},
+          {"key": "read", "label": "READ", "from": "read", "to": "value"}
+        ]
+      }
+    },
+    {
+      "key": "lifecycles",
+      "label": "Lifecycles",
+      "title": "What is kept, in what order, and what changes it",
+      "lede": "A store has no start-up and no shutdown of its own; a row lives until it is replaced or removed.",
+      "cards": [
+        {
+          "key": "using-a-store",
+          "title": "Using a store",
+          "sub": "the supplied one",
+          "phase": "start",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {"key": "make", "text": "make one `InMemoryStorage()` and keep it for as long as the bot runs"},
+                {"key": "pass", "text": "pass it on as the store each part needs, such as `PluginKvStore`"},
+                {"key": "call", "text": "call it from a coroutine, and branch on the `Result`"},
+                {"key": "drop", "text": "drop it: there is nothing to close"}
+              ]
+            },
+            {"key": "nothing-stays", "kind": "note", "text": "**Nothing outlives the process:** a restarted bot starts with empty stores."}
+          ]
+        },
+        {
+          "key": "writing-a-store",
+          "title": "Writing a store",
+          "sub": "an implementation of one's own",
+          "phase": "start",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {"key": "opt-in", "text": "opt in with `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`"},
+                {"key": "check", "text": "build the value type before anything is written: it holds the text rule"},
+                {"key": "parse", "text": "read a stored name back through its `parse`"},
+                {"key": "report", "text": "return one of the six kinds, `Corrupt` for a row that cannot be read"}
+              ]
+            },
+            {"key": "suite", "kind": "note", "text": "**The contract suite is not published:** a store outside this build cannot run it."}
+          ]
+        },
+        {
+          "key": "what-each-store-keeps",
+          "title": "What each store keeps",
+          "sub": "and the order of its lists",
+          "phase": "run",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "facts",
+              "wide": true,
+              "columns": [
+                {"key": "store", "text": "Store"},
+                {"key": "key", "text": "One row for each"},
+                {"key": "data-set", "text": "Set of data"},
+                {"key": "order", "text": "A list is ordered by"}
+              ],
+              "rows": [
+                {"key": "links", "cells": ["`AccountLinkStore`", "user and game", "`core.account_links`", "game; or user id"]},
+                {"key": "settings", "cells": ["`GuildSettingStore`", "guild and setting key", "`core.guild_settings`", "key"]},
+                {"key": "jobs", "cells": ["`JobStateStore`", "job", "`core.job_states`", "no list"]},
+                {
+                  "key": "kv",
+                  "cells": ["`PluginKvStore`", "plugin, owner and text", "`kv.` and the plugin's id", "guild id, user id, then the text's UTF-8 bytes"]
+                }
+              ]
+            },
+            {"key": "ids", "kind": "note", "text": "**An id is ordered as a signed `Long`,** and one the owner lacks counts as 0."}
+          ]
+        },
+        {
+          "key": "a-job-s-state",
+          "title": "A job's state",
+          "sub": "what each record changes",
+          "phase": "run",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "facts",
+              "wide": true,
+              "columns": [{"key": "call", "text": "Call"}, {"key": "changes", "text": "Changes"}, {"key": "stays", "text": "Stays"}],
+              "rows": [
+                {"key": "start", "cells": ["`recordStart`", "the last start", "all else"]},
+                {"key": "success", "cells": ["`recordSuccess`", "the last success, the next due time, the cursor; the failures are 0", "the last start"]},
+                {"key": "failure", "cells": ["`recordFailure`", "one failure more, the next due time", "the last start, the last success, the cursor"]},
+                {"key": "clear", "cells": ["`clear`", "all of it is removed", "nothing"]}
+              ]
+            },
+            {
+              "key": "first",
+              "kind": "note",
+              "text": "**Before its first record a job has no state:** `read` returns `NotFound`, and the first record starts from no times, no failures and an empty cursor."
+            }
+          ]
+        },
+        {
+          "key": "a-scan",
+          "title": "A scan, page by page",
+          "sub": "of a plugin, or of one guild in it",
+          "phase": "run",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {"key": "first", "text": "ask for the first page with no position"},
+                {"key": "next", "text": "ask for each further one after the key of the last entry received"},
+                {"key": "end", "text": "stop at a page shorter than the limit"}
+              ]
+            },
+            {
+              "key": "no-snapshot",
+              "kind": "note",
+              "text": "**A scan is no snapshot:** each page is one step. An entry that stays is met exactly once, and one written meanwhile when it comes after the position."
+            }
+          ]
+        },
+        {
+          "key": "what-a-failure-asks",
+          "title": "What a failure tells the caller",
+          "sub": "by kind",
+          "phase": "run",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "facts",
+              "wide": true,
+              "columns": [{"key": "kind", "text": "Kind"}, {"key": "holds", "text": "Holds"}, {"key": "supplied", "text": "From `InMemoryStorage`"}],
+              "rows": [
+                {"key": "not-found", "cells": ["`NotFound`", "the set of data", "yes, from `read` alone"]},
+                {"key": "conflict", "cells": ["`Conflict`", "the set of data, a reason", "never"]},
+                {"key": "busy", "cells": ["`Busy`", "how long the call waited; it can pass on its own", "never"]},
+                {"key": "schema", "cells": ["`SchemaTooNew`", "the version found, the newest supported", "never"]},
+                {"key": "corrupt", "cells": ["`Corrupt`", "what could not be read", "never"]},
+                {"key": "unexpected", "cells": ["`Unexpected`", "the cause", "never"]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"key": "setup", "mark": {"phase": "start"}, "text": "using and writing a store"},
+        {"key": "calls", "mark": {"phase": "run"}, "text": "each call, and what holds for it"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "key": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "returned",
+              "text": "Returned: a failure of the store is in the `Result` and is a `StorageException` of one of six kinds. Only `read` returns `NotFound`; an empty list and a removal of nothing are successes."
+            },
+            {
+              "key": "thrown",
+              "text": "Thrown, never in the `Result`: `IllegalArgumentException` for a bad text, limit or position; the exception of an `update`'s transform, unwrapped; the caller's `CancellationException`."
+            },
+            {"key": "no-text", "text": "No failure of the system holds a stored text. A cause's own message is the layer's below."},
+            {"key": "branch", "text": "A caller branches with an `else`: a later release can add a kind. Nothing is retried."},
+            {"key": "ignored", "text": "{gap|An ignored `Result` goes unnoticed: no operation is marked so that the compiler warns.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "stores",
+              "text": "`AccountLinkStore`, `GuildSettingStore`, `JobStateStore`, `PluginKvStore` {tier|call · Stable Core} {tier|implement · Experimental}"
+            },
+            {
+              "key": "gate",
+              "text": "Implementing or delegating to a store needs `@OptIn(ExperimentalForInheritanceBotToolsApi::class)`; calling one or passing one on does not, nor does `InMemoryStorage`."
+            },
+            {
+              "key": "kinds",
+              "text": "Each of the six kinds is open, so a store refines one by extending it; the base has an internal constructor {tier|closed}"
+            },
+            {"key": "tiers", "text": "{gap|Tiers: ? not marked on `InMemoryStorage`, the failures, the names and the values.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "test-sets",
+      "title": "Test sets",
+      "sub": "19 classes · 181 tests",
+      "body": [
+        {
+          "key": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"key": "gating", "name": "gating", "count": 1, "text": "1"},
+            {"key": "component", "name": "component", "count": 12, "text": "12"},
+            {"key": "deterministic", "name": "deterministic", "count": 4, "text": "4"},
+            {"key": "nonfunctional", "name": "nonfunctional", "count": 2, "text": "2"}
+          ]
+        },
+        {
+          "key": "suite",
+          "kind": "text",
+          "text": "130 of them are the contract suite's 65 cases, run over `InMemoryStorage` and over a test store that runs each call on another dispatcher."
+        },
+        {
+          "key": "packages",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>.bottools.storage`; run one set with `./gradlew :bottools-core:gatingTest`, `componentTest`, … {gap|No test report is committed. The suite cannot show how a store reads a row it cannot parse, and no test compiles an implementation without the opt-in.}"
+        }
+      ]
+    },
+    {
+      "key": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "version", "text": "`1.0.0-SNAPSHOT`, in `bottools-core`; nothing is published."},
+            {
+              "key": "dump",
+              "text": "Checked: `apiCheck` fails the build on any change to the ABI dump, which holds the package's public types. {gap|The dump does not show the opt-in gate; `StoragePortsGateTest` reads it from the class files.}"
+            },
+            {
+              "key": "grow",
+              "text": "The value types are plain classes and not data classes, so each can gain a property. A dataset name's grammar may loosen and never tighten."
+            },
+            {"key": "floor", "text": "Java floor 21; a consumer compiles with Kotlin 2.4.0 or newer."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "any",
+              "text": "Any store may be called from any thread concurrently. Each call is applied whole or not at all, so failures or updates at once are each counted."
+            },
+            {"key": "blocks", "text": "`InMemoryStorage` holds one lock for all four stores: a waiting call blocks its thread and never suspends."},
+            {
+              "key": "callback",
+              "text": "Callback: an `update`'s transform, once at most, while every other call waits. It is short, does no I/O and does not call the store. {gap|A call to the store from inside it is not detected.}"
+            },
+            {"key": "cancelled", "text": "A call cancelled while it runs may or may not have been applied: a caller that must know reads again."},
+            {"key": "values", "text": "The values and the lists returned never change."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "nothing", "text": "Nothing to close: `InMemoryStorage` holds no thread and no file."},
+            {
+              "key": "memory",
+              "text": "What it stores stays in memory until it is removed or the store is dropped. {gap|The empty map of a user, a guild or a plugin whose entries are all gone stays.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "own",
+              "text": "Nothing of its own: the package uses the Kotlin and Java standard libraries, kotlinx-coroutines, the ids and names and the failure model, and no JDA type."
+            },
+            {"key": "api", "text": "With `bottools-core` come, as `api`, `net.dv8tion:JDA:6.7.0` and `org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0`."},
+            {"key": "fixtures", "text": "The contract suite and its test libraries are in no publication: neither the POM nor the module metadata names them."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "what-is-stored-of-a-person",
+      "title": "What is stored of a person",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "account",
+              "text": "An account link ties a Discord user to a game account: data about a person. A plugin's entry can belong to a user or a member."
+            },
+            {
+              "key": "printed",
+              "text": "The printed form of a value leaves out the account, the key's text, the value and the cursor, so a log of one shows none of them."
+            },
+            {"key": "plain", "text": "{gap|Nothing stored is encrypted, and a value can hold a secret its writer put there.}"},
+            {"key": "erase", "text": "{gap|No operation erases all of a user's or a guild's data yet: the erasure is planned.}", "part": "kbt.storage.eraser"}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "key": "roadmap",
+      "title": "Roadmap",
+      "sub": "2 items · 2026-12-23",
+      "body": [
+        {
+          "key": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "key": "kotlinbottools-4",
+              "issue": 4,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "note": "tracking issue · its units in landing order",
+              "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
+              "board": true,
+              "badges": [{"key": "open", "text": "open"}],
+              "chain": {
+                "landed": 5,
+                "total": 9,
+                "units": [
+                  {"name": "failure-foundations", "state": "done"},
+                  {"name": "test-fixtures-packaging", "state": "done"},
+                  {"name": "ids-and-names", "state": "done"},
+                  {"name": "text-codecs", "state": "done"},
+                  {"name": "logging-events", "state": "done"},
+                  {"name": "storage-keyed-stores", "state": "current"},
+                  {"name": "typed-settings", "state": "todo"},
+                  {"name": "storage-subscriptions-and-erasure", "state": "todo"},
+                  {"name": "configuration", "state": "todo"}
+                ]
+              },
+              "holds": [
+                {
+                  "key": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "key": "kotlinbottools-69",
+                      "issue": 69,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "note": "its branch is what this board shows",
+                      "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
+                      "board": true,
+                      "badges": [{"key": "open", "text": "open"}]
+                    },
+                    {
+                      "key": "kotlinbottools-71",
+                      "issue": 71,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "note": "the two stores drawn dashed",
+                      "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
+                      "board": true,
+                      "badges": [{"key": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "key": "other-units",
+                  "kind": "text",
+                  "role": "more",
+                  "text": "The typed settings ([#70](issue:70)) read and write the guild settings through this system and do not change it. The six other units touch other systems."
+                }
+              ]
+            },
+            {
+              "key": "kotlinbottools-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "note": "tracking issue · its phases in landing order",
+              "title": "BotTools consolidation & MagicBot (tracking)",
+              "board": true,
+              "badges": [{"key": "open", "text": "open"}],
+              "chain": {
+                "landed": 2,
+                "total": 18,
+                "units": [
+                  {"name": "History rewrite", "state": "done"},
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Core foundation", "state": "current"},
+                  {"name": "Command model", "state": "todo"},
+                  {"name": "SQLite storage", "state": "todo"},
+                  {"name": "Bot runtime", "state": "todo"},
+                  {"name": "HTTP call surface", "state": "todo"},
+                  {"name": "WebTools adapter", "state": "todo"},
+                  {"name": "Stats provider framework", "state": "todo"},
+                  {"name": "Reaction-roles plugin", "state": "todo"},
+                  {"name": "Math plugin", "state": "todo"},
+                  {"name": "Admin plugin", "state": "todo"},
+                  {"name": "Weather plugin", "state": "todo"},
+                  {"name": "Feeds plugin", "state": "todo"},
+                  {"name": "Release 1.0.0 and archive the predecessors", "state": "todo"},
+                  {"name": "Published test fixtures", "state": "todo"},
+                  {"name": "Poker plugin", "state": "todo"},
+                  {"name": "Desktop manager", "state": "todo"}
+                ]
+              },
+              "holds": [
+                {
+                  "key": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "key": "kotlinbottools-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "note": "the item above",
+                      "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
+                      "board": true,
+                      "badges": [{"key": "open", "text": "open"}]
+                    },
+                    {
+                      "key": "kotlinbottools-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "note": "`SqliteStorage`, drawn dashed",
+                      "title": "Phase 4 — SQLite storage: migrations, erasure and backups",
+                      "board": true,
+                      "badges": [{"key": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "key": "other-phases",
+                  "kind": "text",
+                  "role": "more",
+                  "text": "Its other phases touch other systems. The command model ([#5](issue:5)), the bot runtime ([#7](issue:7)) and the stats framework ([#10](issue:10)) will store through this one, and [#17](issue:17) publishes test fixtures for plugin and provider authors."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "1 open · 2026-12-23",
+      "body": [
+        {
+          "key": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "key": "kotlinbottools-74",
+              "issue": 74,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Record the system type and adoption state of each system",
+              "board": true,
+              "badges": [{"key": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "key": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "key": "design",
+              "text": "[#4 design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) — the core foundation's systems design; the stores are its §7.6, the in-memory storage its §7.7 and the contract suite its §7.8"
+            },
+            {
+              "key": "plan",
+              "text": "[#69 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/consequences.md) — the change file by file, what it built and measured, the known gaps and the follow-ups"
+            },
+            {
+              "key": "research",
+              "text": "Research: [the shape of the stores](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/research/storage-port-shapes.md) · [the contract suite's packaging](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/research/contract-suite-packaging.md) · [the opt-in on an implementation](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/research/implementation-opt-in-and-binary-surface.md)"
+            },
+            {
+              "key": "parent",
+              "text": "[#1 architecture](file:docs/plans/1-bottools-consolidation/architecture.md) — the whole of storage, the SQLite half included, is its §7.3"
+            },
+            {"key": "dsl", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "key": "boards",
+              "text": "Issue board that shaped the system: [#69](issue:69) · the system whose ids and names key its rows: [ids-and-names](at:docs/dashboards/ids-and-names)"
+            },
+            {"key": "work-board", "text": "[Repository work board](work-board:) — every planning and development run in the repository"}
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "hints": {
+    "structure": "Click a component for its role, source file and threads, and its place in the C4 model.",
+    "threads": "Click the thread for what runs on it.",
+    "lifecycles": "The lifecycle facts are on the cards themselves."
+  },
+  "links": {
+    "workBoard": "at:docs/plans",
+    "repository": "https://github.com/SpartanLaboratories/KotlinBottools",
+    "source": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/",
+    "boards": {
+      "1": "at:docs/plans/1-bottools-consolidation",
+      "4": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation",
+      "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores"
+    }
+  }
+}

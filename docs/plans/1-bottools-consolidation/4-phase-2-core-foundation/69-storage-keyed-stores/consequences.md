@@ -16,6 +16,7 @@
   It is written with the plan and brought up to date once the change is built.
 - **Related:**
   - [`plan.md`](plan.md): the change, file by file;
+  - [`final-implementation.md`](final-implementation.md): the change as built, and what it measured;
   - the phase design, [`../architecture.md`](../architecture.md#131-the-units), unit `storage-keyed-stores` (§13.1, row 6),
     with the systems it implements in [§7.6](../architecture.md#76-storage-ports),
     [§7.7](../architecture.md#77-inmemorystorage) and [§7.8](../architecture.md#78-the-port-contract-suite);
@@ -72,7 +73,8 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   - five existing tests, which read class files through one of those helpers in place of their own copies.
 - **What `:bottools-core:check` gains.** It compiles the fixtures and runs `detektTestFixtures` over them, and
   `verifyNoPublishedTestFixtures` has fixtures to keep out for the first time. The module's `test` task runs every set, so
-  the suite's two runs, a case of eight threads with 200 rounds each and a timing comparison run on every `check`.
+  the suite's two runs, a case of eight threads with 200 rounds each and a timing comparison run on every `check`
+  ([`final-implementation.md` §3.3](final-implementation.md#33-what-the-heavier-cases-cost) has what they cost).
 - **The build conventions are unchanged:** no build-logic file, catalog entry or detekt configuration moves, so `build-logic`
   and its tests are untouched.
 - **No other module changes.** The root API reference gains the `storage` package page.
@@ -95,8 +97,10 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   a paging position from another scan.
 - **The phase design's [§14](../architecture.md#14-risks-at-the-systems-level) and
   [#66's known gaps](../66-ids-and-names/consequences.md#5-known-gaps)** say that the contract suite holds a store to
-  building stored names through `parse`. The suite cannot ([§5](#5-known-gaps)). Both stay as written, and the SQLite
-  storage's own tests take it over ([§6](#6-follow-ups)).
+  building stored names through `parse`. The suite cannot ([§5](#5-known-gaps)), and the SQLite storage's own tests take it
+  over ([§6](#6-follow-ups)). The design stays as written, and #66's gap carries a dated note.
+- **The consequences of #64, #65 and #66** carry dated notes of 2026-12-23 on what each left to this change: what is closed,
+  and what falls to a later unit.
 - **The phase research's sketch of the stores**
   ([`storage-port-shapes.md` §6](../research/storage-port-shapes.md#6-recommendation-for-this-repo)) is an illustration. The
   plan's shape differs from it:
@@ -142,7 +146,8 @@ What the change provides to other units, and what each of them must honour, is i
   [its consequences, §6](../64-failure-foundations/consequences.md#6-follow-ups) leave to this unit: the test of the gate
   over class files, and `kotlinx-coroutines-test` in core's test fixtures. It has no use for a `mapFailure`.
 - **#65 `test-fixtures-packaging`** (landed). `bottools-core` is the first module under its conventions, and none of them
-  changes. Its assumption that a contract suite trips no other active detekt rule is met here first ([§5](#5-known-gaps)).
+  changes. Its assumption that a contract suite trips no other active detekt rule is met here first, and held
+  ([§5](#5-known-gaps)).
 - **#66 `ids-and-names`** (landed). `DataSetName` uses the names' grammar at a bound of 67, and the stores order ids by
   `value` and names by their own order, as
   [its consequences, §4](../66-ids-and-names/consequences.md#4-sibling-units-and-neighbouring-issues) ask.
@@ -150,8 +155,8 @@ What the change provides to other units, and what each of them must honour, is i
 - **#70 `typed-settings`** builds on `GuildSettingStore`. `TextCodecs.text` accepts texts that a store refuses, so that unit
   settles how `writeParsed` reports such an input.
 - **#71 `storage-subscriptions-and-erasure`** extends `InMemoryStorage`, the second test store, the suite and the gate test
-  in place. Its own store keeps the rules that hold for every store ([plan §5.2](plan.md#52-rules-that-hold-for-every-store)),
-  and it gives a subscription's target a length limit of its own.
+  in place. Its own store keeps the rules that hold for every store
+  ([plan §5.2](plan.md#52-rules-that-hold-for-every-store)), and it gives a subscription's target a length limit of its own.
 - **#72 `configuration`** takes nothing from `storage`.
 - **The dump.** This change regenerates `bottools-core/api/bottools-core.api` on top of #67's. #70, #71 and #72 regenerate it
   after this one.
@@ -159,7 +164,8 @@ What the change provides to other units, and what each of them must honour, is i
 **Neighbouring issues:**
 
 - **The SQLite storage (#6)** is the second implementation. It runs the suite in its integration set, and tests what the
-  suite cannot: broken stored rows, and the failure kinds only a durable store raises.
+  suite cannot: broken stored rows, and the failure kinds only a durable store raises. Running the suite from its module was
+  tried by hand ([`final-implementation.md` §3.4](final-implementation.md#34-what-was-tried-by-hand)).
 - **The bot runtime (#7)** records its jobs through `JobStateStore`. It computes the next due time after a failure, and
   passes it to `recordFailure`.
 - **The command model (#5)** takes `GuildSettingStore` and `PluginKvStore`, and `InMemoryStorage` for its tests.
@@ -182,53 +188,69 @@ What the change provides to other units, and what each of them must honour, is i
 - **A call on the store from inside `update`'s transform** is unsupported, and nothing detects it
   ([plan §5.7](plan.md#57-update)).
 - **No test compiles an implementation that lacks the opt-in.** The gate test reads the interfaces' class files instead
-  ([plan §8.8](plan.md#88-what-to-run-r-1025)).
-- **The gating set covers few of the refusals:** a value that holds U+0000, an empty key text, a page limit of 0, a blank
-  reason or detail, a negative count of failures and a dataset name outside the grammar. The component set covers these and
-  the others, such as a position from another scan.
-- **The exact printed form of the value types** is checked in the component set only. The gating and nonfunctional sets check
-  that it holds no stored text.
+  ([plan §8.8](plan.md#88-what-to-run-r-1025)). The compiler's refusal was tried by hand
+  ([`final-implementation.md` §3.4](final-implementation.md#34-what-was-tried-by-hand)).
+- **The gating set leaves some behaviour to the component set,** which covers all of it:
+  - the value that `PluginKvStore.read` finds. The gating set reads a stored entry back through `update` and the scans only;
+  - that a job is gone after `clear`. The gating set checks what `clear` returns and does not read the job again;
+  - most of the refusals. The gating set covers a value that holds U+0000, an empty key text, a page limit of 0, a blank
+    reason or detail, a negative count of failures and a dataset name outside the grammar. It does not cover the others, such
+    as a position from another scan;
+  - the exact printed form of the value types. The gating and nonfunctional sets check that it holds no stored text.
+- **The tests have not been searched again for behaviour without a case since their last nine cases were written,** six in
+  the gating set and three in `PluginKvStoreContract`. The module's `check` passes with them.
 - **The cost case compares times,** so a machine under heavy load could fail it with no defect
   ([plan §3](plan.md#3-assumptions)).
 - **The in-memory store keeps the empty map** of a user, guild or plugin whose entries are all gone, for as long as the store
   lives.
+- **The API pages print the sequence diagram of `PluginKvStore` as its Mermaid source,** in a code block, because nothing in
+  the Dokka setup renders Mermaid. It is the only Mermaid diagram in the KDoc so far. The list above it states the same rules
+  in words.
 - **How the API reference and the README read** is not tested.
 - **The phase's known gaps** hold for this change too: the suite runs only inside this build, the ABI dump does not show the
   gate, and one lock serves every call of the in-memory store
   ([the phase's consequences, §5](../consequences.md#5-known-gaps)).
 
-**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), each with what settles it:
+**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them, each with what settles it:
 
 | Assumption | Outcome |
 |---|---|
 | A SQLite store can keep the contract as it stands | Open: no SQLite store exists. It is settled when the SQLite storage (#6) runs the suite |
 | 256 code points are enough for a plugin's keys and for an account in its provider's own form | Open: no plugin and no provider stores one yet. It is settled as the provider framework (#10) and the first plugins store theirs |
-| Kotlin 2.5.0 writes the gate into a class file as the 2.5.0-RC compiler does | Open: the build is on 2.5.0-RC. The move to 2.5.0 runs the gate test again ([§6](#6-follow-ups)) |
-| The cost case's bound of 10 separates a right page from a wrong one on other machines too | Open until the case has run on the CI machines |
+| Kotlin 2.5.0 writes the gate into a class file as the 2.5.0-RC compiler does | Open: the build is on 2.5.0-RC, where the gate test passes. The move to 2.5.0 runs it again ([§6](#6-follow-ups)) |
+| The cost case's bound of 10 separates a right page from a wrong one on other machines too | Open until the case has run on the CI machines. On the machine it was written on it passes, in the `test` task and in its set's own task |
 
 **An assumption of #65** ([its consequences, §5](../65-test-fixtures-packaging/consequences.md#5-known-gaps)): that a
 contract suite trips no active detekt rule beyond the ten that exempt test fixtures, or that its trips are fixed in the
-suite's code. It held: `detektTestFixtures` has run over the suite and passed.
+suite's code. It held: `detektTestFixtures` passes over the suite, which has no suppression.
 
 **The phase design's assumptions** ([architecture §3](../architecture.md#3-assumptions)): one bears on this unit, that
 KT-92303's trigger is limited to `suspend inline` functions that return `Result` and that the library publishes none. The
 change publishes none: every operation of a store is `suspend` and returns a `Result`, and no public function of the package
-is `inline`.
+is `inline`. Called from another module by hand, the four stores returned what the suite expects
+([`final-implementation.md` §3.4](final-implementation.md#34-what-was-tried-by-hand)).
 
 ---
 
 ## 6. Follow-ups
 
-**Left by this change** ([plan §4](plan.md#4-non-goals) and [§12](plan.md#12-sequencing-and-follow-ups)), each open, with its
-owner:
+**Left by this change** ([plan §4](plan.md#4-non-goals), [§12](plan.md#12-sequencing-and-follow-ups) and the build), each
+open, with its owner:
 
 - **Typed access to settings:** #70.
 - **The subscriptions, the erasure, the `Flow` page helpers and the completed suite:** #71.
-- **The durable store:** #6. With it come the tests of the failure kinds that only a durable store raises, and of a stored
-  row that a name, an id or a value type refuses.
+- **The durable store:** #6. It builds a stored name through `parse`, reports a row that a name, an id or a value type
+  refuses as `Corrupt`, and reads a stored `0` as an id that the entry's `KvOwner` lacks. With it come the tests of that, and
+  of the failure kinds that only a durable store raises.
 - **The graduation of the four stores** from the gate to `@SupportedExtension`, once the SQLite storage and an application
   have built against them, recorded in the changelog: a follow-up of [the phase](../consequences.md#6-follow-ups).
 - **A warning for an ignored `Result`.** Whether the library marks its operations with `@MustUseReturnValues` is a choice for
   the whole library. No issue holds it yet.
 - **The gate test runs again on Kotlin 2.5.0,** because it searches for what the compiler writes. The move is a follow-up of
   [the build skeleton](../../3-phase-1-build-skeleton/consequences.md#6-follow-ups), due before the first release.
+- **Rendering Mermaid on the API pages,** so that the diagram in `PluginKvStore`'s KDoc shows as a diagram
+  ([§5](#5-known-gaps)): a change to the build's Dokka setup. No issue holds it yet.
+- **One place for the reason of a `@Suppress`.** `StorageException.kt` and `InMemoryStorage.kt` have it above the KDoc, and
+  `BotToolsException.kt`, `EventCatalogue.kt`, `EventFields.kt` and `Results.kt` between the KDoc and the annotation
+  ([`final-implementation.md`](final-implementation.md#the-comments-say-more-than-the-plans-text-and-two-stand-above-the-kdoc)).
+  It is a move of comments alone, for the next change to one of those files.
