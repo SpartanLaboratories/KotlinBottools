@@ -1,25 +1,25 @@
 {
-  "schema": "state-board/1",
+  "schema": "state-board/2",
   "kind": "system",
-  "key": "logging-events",
+  "slug": "logging-events",
   "header": {
     "trail": "[KotlinBottools](at:docs/dashboards) › logging-events",
     "name": "logging-events",
     "function": "Logs a named event with typed fields, so that log output can be searched by event and field and not by message text. A module lists its event names in an EventCatalogue, each an EventName, and logs them through an EventLog with the ids, counts, flags, durations and texts EventFields admits. No exception of the block or of the logging backend reaches the caller. Every type is Experimental, and no module of the library logs an event through it yet. Part of the artifact bottools-core, in the package com.spartanlabs.bottools.logging; nothing is published yet.",
     "chips": [
       {"from": "version"},
-      {"key": "platform", "label": "platform", "value": "**Kotlin/JVM · bottools-core**"},
-      {"key": "visibility", "label": "visibility", "value": "**public**"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin/JVM · bottools-core**"},
+      {"id": "visibility", "label": "visibility", "value": "**public**"},
       {"from": "asis"},
       {"from": "written"},
       {"from": "model"}
     ]
   },
   "figures": [
-    {"key": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
-    {"key": "contracts", "label": "Contracts", "value": "4 levels", "note": "debug, info, warn, error · no Exception reaches the caller"},
-    {"key": "tests", "label": "Tests", "value": "9 classes", "note": "49 tests across 5 test sets"},
-    {"key": "open-issues", "label": "Open issues", "value": "3", "note": "0 bugs · 1 feature · 2 untyped"}
+    {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
+    {"id": "contracts", "label": "Contracts", "value": "4 levels", "note": "debug, info, warn, error · no Exception reaches the caller"},
+    {"id": "tests", "label": "Tests", "value": "9 classes", "note": "49 tests across 5 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "0 bugs · 1 feature · 2 untyped"}
   ],
   "sides": {
     "server": "the event names",
@@ -30,7 +30,7 @@
   },
   "tabs": [
     {
-      "key": "structure",
+      "id": "structure",
       "label": "Structure",
       "title": "Component map",
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
@@ -38,14 +38,14 @@
       "map": {
         "h": 570,
         "lanes": [
-          {"key": "names", "text": "THE EVENT NAMES", "at": {"x": 40, "y": 44}, "align": "start"},
-          {"key": "emitter", "text": "THE EMITTER", "at": {"x": 335, "y": 44}, "align": "start"},
-          {"key": "fields", "text": "ONE EVENT'S FIELDS", "at": {"x": 650, "y": 44}, "align": "start"},
-          {"key": "treatment", "text": "THE SHARED TEXT TREATMENT", "at": {"x": 40, "y": 464}, "align": "start"}
+          {"id": "names", "text": "THE EVENT NAMES", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "emitter", "text": "THE EMITTER", "at": {"x": 335, "y": 44}, "align": "start"},
+          {"id": "fields", "text": "ONE EVENT'S FIELDS", "at": {"x": 650, "y": 44}, "align": "start"},
+          {"id": "treatment", "text": "THE SHARED TEXT TREATMENT", "at": {"x": 40, "y": 464}, "align": "start"}
         ],
         "notes": [
           {
-            "key": "record",
+            "id": "record",
             "at": {"x": 345, "y": 442},
             "lines": ["Every record goes on through kotlin-logging and slf4j to the logging backend", "the application chooses, both outside this system."]
           }
@@ -384,14 +384,14 @@
         ]
       },
       "legend": [
-        {"key": "public-names", "mark": {"side": "server", "visibility": "public"}, "text": "public · the event names"},
-        {"key": "public-emitter", "mark": {"side": "client", "visibility": "public"}, "text": "public · the emitter and its fields"},
-        {"key": "private-emitter", "mark": {"side": "client", "visibility": "internal"}, "text": "private · inside the emitter and its fields"},
-        {"key": "internal-treatment", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the shared text treatment"}
+        {"id": "public-names", "mark": {"side": "server", "visibility": "public"}, "text": "public · the event names"},
+        {"id": "public-emitter", "mark": {"side": "client", "visibility": "public"}, "text": "public · the emitter and its fields"},
+        {"id": "private-emitter", "mark": {"side": "client", "visibility": "internal"}, "text": "private · inside the emitter and its fields"},
+        {"id": "internal-treatment", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the shared text treatment"}
       ]
     },
     {
-      "key": "c4",
+      "id": "c4",
       "label": "C4 model",
       "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
       "elements": {
@@ -417,11 +417,11 @@
       }
     },
     {
-      "key": "threads",
+      "id": "threads",
       "label": "Threads",
       "title": "Thread inventory",
       "lede": "The system starts no thread. Click the row for what runs there.",
-      "groups": [{"key": "where", "title": "Where its code runs", "threads": ["the caller's thread"]}],
+      "groups": [{"id": "where", "title": "Where its code runs", "threads": ["the caller's thread"]}],
       "threads": [
         {
           "name": "the caller's thread",
@@ -436,55 +436,55 @@
       ],
       "after": [
         {
-          "key": "what-runs-there",
+          "id": "what-runs-there",
           "title": "What runs there",
           "lede": "A backend that writes before it returns holds the caller for that long.",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "matrix",
-              "columns": [{"key": "work", "text": "Work"}, {"key": "caller", "text": "The caller's thread"}],
+              "columns": [{"id": "work", "text": "Work"}, {"id": "caller", "text": "The caller's thread"}],
               "rows": [
-                {"key": "a-catalogue-s-names-registered-as-its-object", "cells": ["A catalogue's names, registered as its object is initialised", "{dot}"]},
-                {"key": "the-level-check", "cells": ["The level check", "{dot}"]},
-                {"key": "the-block-once-when-the-level-is-on", "cells": ["The block, once, when the level is on", "{dot}"]},
-                {"key": "the-message-and-each-text-field-kept-to-one", "cells": ["The message and each text field, kept to one line", "{dot}"]},
-                {"key": "the-record-handed-to-the-backend", "cells": ["The record, handed to the backend", "{dot}"]},
-                {"key": "the-reports-of-what-went-wrong", "cells": ["The reports of what went wrong", "{dot}"]}
+                {"id": "a-catalogue-s-names-registered-as-its-object", "cells": ["A catalogue's names, registered as its object is initialised", "{dot}"]},
+                {"id": "the-level-check", "cells": ["The level check", "{dot}"]},
+                {"id": "the-block-once-when-the-level-is-on", "cells": ["The block, once, when the level is on", "{dot}"]},
+                {"id": "the-message-and-each-text-field-kept-to-one", "cells": ["The message and each text field, kept to one line", "{dot}"]},
+                {"id": "the-record-handed-to-the-backend", "cells": ["The record, handed to the backend", "{dot}"]},
+                {"id": "the-reports-of-what-went-wrong", "cells": ["The reports of what went wrong", "{dot}"]}
               ]
             }
           ]
         }
       ],
       "legend": [
-        {"key": "emitter", "mark": {"thread": "client"}, "text": "the emitter and its fields"},
-        {"key": "callers", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where the caller calls"},
-        {"key": "does-the-work", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+        {"id": "emitter", "mark": {"thread": "client"}, "text": "the emitter and its fields"},
+        {"id": "callers", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where the caller calls"},
+        {"id": "does-the-work", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
       ]
     },
     {
-      "key": "datagrams",
+      "id": "datagrams",
       "label": "Decision path",
       "title": "Is this event logged, is this field kept?",
       "lede": "Pick how a call goes, a field's key, or a character of a text; the path it takes lights up.",
       "alt": "Decision path",
       "flows": [
         {
-          "key": "call",
+          "id": "call",
           "label": "one event",
           "kicker": "ONE EVENT'S CALL",
           "runsOn": "the caller's thread",
           "foot": "EventLog.info · the other three levels take the same path",
           "controls": [
-            {"key": "level", "label": "Level", "def": "on", "options": [["on", "on"], ["off", "off"]]},
+            {"id": "level", "label": "Level", "def": "on", "options": [["on", "on"], ["off", "off"]]},
             {
-              "key": "block",
+              "id": "block",
               "label": "The block",
               "def": "adds",
               "options": [["adds", "adds its fields"], ["key", "one wrong key"], ["throws", "throws an Exception"], ["error", "throws an Error"]]
             },
-            {"key": "backend", "label": "The backend", "def": "works", "options": [["works", "takes the record"], ["fails", "throws an Exception"]]}
+            {"id": "backend", "label": "The backend", "def": "works", "options": [["works", "takes the record"], ["fails", "throws an Exception"]]}
           ],
           "nodes": {
             "IN": {"c": 0, "r": 0, "k": "p", "t": ["events.info(", "name, message) {…}"]},
@@ -513,42 +513,42 @@
           ],
           "paths": [
             {
-              "key": "off",
+              "id": "off",
               "when": {"level": "off"},
               "path": ["IN", "LEVEL", "NOTHING"],
               "outcome": "The level is off: the block does not run and nothing is logged.",
               "irrelevant": ["block", "backend"]
             },
             {
-              "key": "error",
+              "id": "error",
               "when": {"level": "on", "block": "error"},
               "path": ["IN", "LEVEL", "BLOCK", "ERROR"],
               "outcome": "An Error is no failure of an event: it passes through to the caller, and the event is not logged.",
               "irrelevant": ["backend"]
             },
             {
-              "key": "fails",
+              "id": "fails",
               "when": {"level": "on", "backend": "fails"},
               "path": ["IN", "LEVEL", "BLOCK", "RECORD", "BACK", "LOST"],
               "outcome": "The backend's exception is caught. One line at WARN says that the event could not be logged, in place of any other report; if that line fails too, nothing is reported. The call returns.",
               "irrelevant": ["block"]
             },
             {
-              "key": "adds",
+              "id": "adds",
               "when": {"level": "on", "block": "adds", "backend": "works"},
               "path": ["IN", "LEVEL", "BLOCK", "RECORD", "BACK", "CLEAN", "LOGGED"],
               "outcome": "The event is logged at its level: its name first, then the fields in the order the block added them.",
               "irrelevant": []
             },
             {
-              "key": "key",
+              "id": "key",
               "when": {"level": "on", "block": "key", "backend": "works"},
               "path": ["IN", "LEVEL", "BLOCK", "RECORD", "BACK", "CLEAN", "PART"],
               "outcome": "The field is left out and the event is logged with the others; one line at WARN names the field by its position, never its key or value.",
               "irrelevant": []
             },
             {
-              "key": "throws",
+              "id": "throws",
               "when": {"level": "on", "block": "throws", "backend": "works"},
               "path": ["IN", "LEVEL", "BLOCK", "RECORD", "BACK", "CLEAN", "PART"],
               "outcome": "The event is logged with the fields added so far, and one line at WARN carries the block's exception as its cause.",
@@ -557,19 +557,19 @@
           ]
         },
         {
-          "key": "key",
+          "id": "key",
           "label": "a field's key",
           "kicker": "A FIELD'S KEY",
           "runsOn": "the caller's thread",
           "foot": "EventFields · every function that adds a field checks its key",
           "controls": [
             {
-              "key": "key",
+              "id": "key",
               "label": "Key",
               "def": "votes",
               "options": [["votes", "poll.votes"], ["parent", "poll"], ["child", "poll.id.kind"], ["message", "message"], ["upper", "pollVotes"]]
             },
-            {"key": "had", "label": "The event has", "def": "id", "options": [["none", "no field yet"], ["id", "poll.id"]]}
+            {"id": "had", "label": "The event has", "def": "id", "options": [["none", "no field yet"], ["id", "poll.id"]]}
           ],
           "names": {"votes": "poll.votes", "parent": "poll", "child": "poll.id.kind", "message": "message", "upper": "pollVotes"},
           "nodes": {
@@ -591,49 +591,49 @@
           ],
           "paths": [
             {
-              "key": "upper",
+              "id": "upper",
               "when": {"key": "upper"},
               "path": ["IN", "GRAMMAR", "OUT"],
               "outcome": "An upper-case letter is outside the grammar: the field is left out.",
               "irrelevant": ["had"]
             },
             {
-              "key": "message",
+              "id": "message",
               "when": {"key": "message"},
               "path": ["IN", "GRAMMAR", "SAME", "OUT"],
               "outcome": "message is taken from the start, as event.name is: the field is left out.",
               "irrelevant": ["had"]
             },
             {
-              "key": "votes",
+              "id": "votes",
               "when": {"key": "votes"},
               "path": ["IN", "GRAMMAR", "SAME", "DOT", "KEPT"],
               "outcome": "poll.votes stands beside poll.id: the field is added.",
               "irrelevant": ["had"]
             },
             {
-              "key": "parent-id",
+              "id": "parent-id",
               "when": {"key": "parent", "had": "id"},
               "path": ["IN", "GRAMMAR", "SAME", "DOT", "OUT"],
               "outcome": "poll is the start of poll.id up to a dot: the field is left out. The first use wins.",
               "irrelevant": []
             },
             {
-              "key": "child-id",
+              "id": "child-id",
               "when": {"key": "child", "had": "id"},
               "path": ["IN", "GRAMMAR", "SAME", "DOT", "OUT"],
               "outcome": "poll.id.kind continues poll.id at a dot: the field is left out. The first use wins.",
               "irrelevant": []
             },
             {
-              "key": "parent-none",
+              "id": "parent-none",
               "when": {"key": "parent", "had": "none"},
               "path": ["IN", "GRAMMAR", "SAME", "DOT", "KEPT"],
               "outcome": "Nothing the event has starts with poll: the field is added.",
               "irrelevant": []
             },
             {
-              "key": "child-none",
+              "id": "child-none",
               "when": {"key": "child", "had": "none"},
               "path": ["IN", "GRAMMAR", "SAME", "DOT", "KEPT"],
               "outcome": "The event has no poll.id: the field is added.",
@@ -642,14 +642,14 @@
           ]
         },
         {
-          "key": "text",
+          "id": "text",
           "label": "a text",
           "kicker": "A TEXT'S CHARACTER",
           "runsOn": "the caller's thread",
           "foot": "logText · a text field at its limit, the message with none",
           "controls": [
             {
-              "key": "char",
+              "id": "char",
               "label": "Character",
               "def": "feed",
               "options": [
@@ -662,7 +662,7 @@
                 ["half", "an unpaired surrogate"]
               ]
             },
-            {"key": "fits", "label": "The result", "def": "yes", "options": [["yes", "within the limit"], ["no", "past the limit"]]}
+            {"id": "fits", "label": "The result", "def": "yes", "options": [["yes", "within the limit"], ["no", "past the limit"]]}
           ],
           "names": {
             "letter": "a letter",
@@ -696,42 +696,42 @@
           ],
           "paths": [
             {
-              "key": "stays-fits",
+              "id": "stays-fits",
               "when": {"char": ["letter", "quote", "mark"], "fits": "yes"},
               "path": ["IN", "REPLACED", "STAYS", "LIMIT", "WHOLE"],
               "outcome": "The character stays as it is. The text is recorded whole.",
               "irrelevant": []
             },
             {
-              "key": "stays-cut",
+              "id": "stays-cut",
               "when": {"char": ["letter", "quote", "mark"], "fits": "no"},
               "path": ["IN", "REPLACED", "STAYS", "LIMIT", "CUT"],
               "outcome": "The character stays as it is. The result is cut to end in a backslash and an ellipsis, and no replacement or surrogate pair is split.",
               "irrelevant": []
             },
             {
-              "key": "short-fits",
+              "id": "short-fits",
               "when": {"char": "feed", "fits": "yes"},
               "path": ["IN", "REPLACED", "SHORT", "LIMIT", "WHOLE"],
               "outcome": "The line feed becomes a backslash and an n, so the text starts no new line. The text is recorded whole.",
               "irrelevant": []
             },
             {
-              "key": "short-cut",
+              "id": "short-cut",
               "when": {"char": "feed", "fits": "no"},
               "path": ["IN", "REPLACED", "SHORT", "LIMIT", "CUT"],
               "outcome": "The line feed becomes a backslash and an n, so the text starts no new line. The result is cut to end in a backslash and an ellipsis, and no replacement or surrogate pair is split.",
               "irrelevant": []
             },
             {
-              "key": "hex-fits",
+              "id": "hex-fits",
               "when": {"char": ["escape", "override", "half"], "fits": "yes"},
               "path": ["IN", "REPLACED", "HEX", "LIMIT", "WHOLE"],
               "outcome": "The character becomes a backslash, a u and four lower-case hexadecimal digits. The text is recorded whole.",
               "irrelevant": []
             },
             {
-              "key": "hex-cut",
+              "id": "hex-cut",
               "when": {"char": ["escape", "override", "half"], "fits": "no"},
               "path": ["IN", "REPLACED", "HEX", "LIMIT", "CUT"],
               "outcome": "The character becomes a backslash, a u and four lower-case hexadecimal digits. The result is cut to end in a backslash and an ellipsis, and no replacement or surrogate pair is split.",
@@ -742,7 +742,7 @@
       ]
     },
     {
-      "key": "reliable",
+      "id": "reliable",
       "label": "Sequence",
       "title": "One event logged at INFO",
       "lede": "The README's example, at a level that is on: step through it, or click any message.",
@@ -750,45 +750,38 @@
       "sequence": {
         "kicker": "EVENT SEQUENCE",
         "lifelines": [
-          {"key": "module", "n": "the module", "side": "consumer"},
-          {"key": "log", "n": "EventLog", "side": "client"},
-          {"key": "fields", "n": "EventFields", "side": "client"},
-          {"key": "text", "n": "logText", "side": "wire"},
-          {"key": "klog", "n": "kotlin-logging", "side": "external"},
-          {"key": "backend", "n": "the backend", "side": "external"}
+          {"id": "module", "n": "the module", "side": "consumer"},
+          {"id": "log", "n": "EventLog", "side": "client"},
+          {"id": "fields", "n": "EventFields", "side": "client"},
+          {"id": "text", "n": "logText", "side": "wire"},
+          {"id": "klog", "n": "kotlin-logging", "side": "external"},
+          {"id": "backend", "n": "the backend", "side": "external"}
         ],
         "steps": [
           {
-            "key": "call",
+            "id": "call",
             "from": "module",
             "to": "log",
             "label": "info(PollEvents.CLOSED, \"A poll closed\") { … }",
             "n": "The module logs a name from its own catalogue with a constant message; the values go into the block."
           },
           {
-            "key": "level",
+            "id": "level",
             "from": "log",
             "to": "klog",
             "label": "is INFO on?",
             "n": "A backend that throws here is caught, and reported as an event that could not be logged."
           },
+          {"id": "on", "from": "klog", "to": "log", "label": "yes", "ret": true, "n": "For a level that is off, the call ends here and the block does not run."},
           {
-            "key": "on",
-            "from": "klog",
-            "to": "log",
-            "label": "yes",
-            "ret": true,
-            "n": "For a level that is off, the call ends here and the block does not run."
-          },
-          {
-            "key": "new-fields",
+            "id": "new-fields",
             "from": "log",
             "to": "fields",
             "label": "a new EventFields, the block run on it",
             "n": "The block runs once, on the calling thread, on a field set that serves this call alone."
           },
           {
-            "key": "guild",
+            "id": "guild",
             "from": "fields",
             "to": "fields",
             "label": "guild(guild): guild.id",
@@ -796,7 +789,7 @@
             "n": "The key is checked, then the id is kept as unsigned decimal text."
           },
           {
-            "key": "votes",
+            "id": "votes",
             "from": "fields",
             "to": "fields",
             "label": "count(\"poll.votes\", votes)",
@@ -804,36 +797,36 @@
             "n": "The key is in the grammar and clashes with none the event has: the count is kept as a Long."
           },
           {
-            "key": "treat",
+            "id": "treat",
             "from": "log",
             "to": "text",
             "label": "logText(message)",
             "n": "The message is kept to one line and never cut. A text field goes through the same function as the block adds it, with its limit."
           },
-          {"key": "treated", "from": "text", "to": "log", "label": "one safe line", "ret": true, "n": "It never throws, for any text."},
+          {"id": "treated", "from": "text", "to": "log", "label": "one safe line", "ret": true, "n": "It never throws, for any text."},
           {
-            "key": "emit",
+            "id": "emit",
             "from": "log",
             "to": "klog",
             "label": "message, cause, event.name, then the fields",
             "n": "The name and the fields travel as slf4j key-value pairs."
           },
           {
-            "key": "append",
+            "id": "append",
             "from": "klog",
             "to": "backend",
             "label": "the record",
             "n": "On the calling thread: a backend that writes before it returns holds the caller for that long."
           },
           {
-            "key": "reports",
+            "id": "reports",
             "from": "log",
             "to": "klog",
             "label": "WARN: what went wrong, if anything did",
             "n": "One line for each field left out, then one for a block that threw. In this call there is nothing to report."
           },
           {
-            "key": "returns",
+            "id": "returns",
             "from": "log",
             "to": "module",
             "label": "returns",
@@ -842,143 +835,143 @@
           }
         ],
         "phases": [
-          {"key": "check", "label": "LEVEL", "from": "call", "to": "on"},
-          {"key": "block", "label": "BLOCK", "from": "new-fields", "to": "votes"},
-          {"key": "record", "label": "RECORD", "from": "treat", "to": "append"},
-          {"key": "after", "label": "AFTER", "from": "reports", "to": "returns"}
+          {"id": "check", "label": "LEVEL", "from": "call", "to": "on"},
+          {"id": "block", "label": "BLOCK", "from": "new-fields", "to": "votes"},
+          {"id": "record", "label": "RECORD", "from": "treat", "to": "append"},
+          {"id": "after", "label": "AFTER", "from": "reports", "to": "returns"}
         ]
       }
     },
     {
-      "key": "lifecycles",
+      "id": "lifecycles",
       "label": "Lifecycles",
       "title": "From a declared name to a printed record",
       "lede": "The emitter has no start-up and no shutdown; a field set lives for one call.",
       "cards": [
         {
-          "key": "logging-from-a-module",
+          "id": "logging-from-a-module",
           "title": "Logging from a module",
           "sub": "once a module, once a file",
           "phase": "start",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "opt-in", "text": "opt in with `@OptIn(ExperimentalBotToolsApi::class)`"},
-                {"key": "catalogue", "text": "declare one `object` that extends `EventCatalogue`, each event a constant set with `event(\"…\")`"},
-                {"key": "emitter", "text": "hold `private val events = EventLog {}` at the top of the file that logs"},
-                {"key": "log", "text": "log a name of the catalogue with a constant message, and the values as fields"}
+                {"id": "opt-in", "text": "opt in with `@OptIn(ExperimentalBotToolsApi::class)`"},
+                {"id": "catalogue", "text": "declare one `object` that extends `EventCatalogue`, each event a constant set with `event(\"…\")`"},
+                {"id": "emitter", "text": "hold `private val events = EventLog {}` at the top of the file that logs"},
+                {"id": "log", "text": "log a name of the catalogue with a constant message, and the values as fields"}
               ]
             },
             {
-              "key": "a-set-of-fields-used-twice-is-an-extension-f",
+              "id": "a-set-of-fields-used-twice-is-an-extension-f",
               "kind": "note",
               "text": "**A set of fields used twice** is an extension function of the module on `EventFields`."
             }
           ]
         },
         {
-          "key": "a-catalogue-s-names",
+          "id": "a-catalogue-s-names",
           "title": "A catalogue's names",
           "sub": "registered as the object is initialised",
           "phase": "start",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "first-use", "text": "the first use of the `object` initialises it"},
-                {"key": "each-constant", "text": "each constant builds its `EventName` and joins the list"},
-                {"key": "read", "text": "`events` gives a new read-only copy at each read"}
+                {"id": "first-use", "text": "the first use of the `object` initialises it"},
+                {"id": "each-constant", "text": "each constant builds its `EventName` and joins the list"},
+                {"id": "read", "text": "`events` gives a new read-only copy at each read"}
               ]
             },
             {
-              "key": "a-bad-or-repeated-name-fails-at-the-first-us",
+              "id": "a-bad-or-repeated-name-fails-at-the-first-us",
               "kind": "note",
               "text": "**A bad or repeated name fails at the first use:** an `ExceptionInInitializerError` with the `IllegalArgumentException` as its cause, then a `NoClassDefFoundError` at every later use."
             }
           ]
         },
         {
-          "key": "what-each-field-records",
+          "id": "what-each-field-records",
           "title": "What each field records",
           "sub": "by function",
           "phase": "run",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "facts",
-              "columns": [{"key": "function", "text": "Function"}, {"key": "key-unless-given", "text": "Key, unless given"}, {"key": "recorded-as", "text": "Recorded as"}],
+              "columns": [{"id": "function", "text": "Function"}, {"id": "key-unless-given", "text": "Key, unless given"}, {"id": "recorded-as", "text": "Recorded as"}],
               "rows": [
                 {
-                  "key": "guild-user-channel-role",
+                  "id": "guild-user-channel-role",
                   "cells": ["`guild`, `user`, `channel`, `role`", "`guild.id`, `user.id`, `channel.id`, `role.id`", "unsigned decimal text"]
                 },
-                {"key": "message", "cells": ["`message`", "`message_id`", "unsigned decimal text"]},
-                {"key": "plugin-job", "cells": ["`plugin`, `job`", "`plugin.id`, `job.id`", "the id's text"]},
-                {"key": "count", "cells": ["`count`", "always given", "a `Long`"]},
-                {"key": "flag", "cells": ["`flag`", "always given", "a `Boolean`"]},
-                {"key": "duration", "cells": ["`duration`", "always given, ends in `_ms`", "whole milliseconds, a `Long`"]},
-                {"key": "text", "cells": ["`text`", "always given", "one safe line, at most 512 code points unless the call says otherwise"]}
+                {"id": "message", "cells": ["`message`", "`message_id`", "unsigned decimal text"]},
+                {"id": "plugin-job", "cells": ["`plugin`, `job`", "`plugin.id`, `job.id`", "the id's text"]},
+                {"id": "count", "cells": ["`count`", "always given", "a `Long`"]},
+                {"id": "flag", "cells": ["`flag`", "always given", "a `Boolean`"]},
+                {"id": "duration", "cells": ["`duration`", "always given, ends in `_ms`", "whole milliseconds, a `Long`"]},
+                {"id": "text", "cells": ["`text`", "always given", "one safe line, at most 512 code points unless the call says otherwise"]}
               ],
               "wide": true
             }
           ]
         },
         {
-          "key": "what-a-failure-leaves",
+          "id": "what-a-failure-leaves",
           "title": "What a failure leaves",
           "sub": "the level is on",
           "phase": "run",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "facts",
               "columns": [
-                {"key": "what-went-wrong", "text": "What went wrong"},
-                {"key": "the-event", "text": "The event"},
-                {"key": "reported-at-warn", "text": "Reported at WARN"}
+                {"id": "what-went-wrong", "text": "What went wrong"},
+                {"id": "the-event", "text": "The event"},
+                {"id": "reported-at-warn", "text": "Reported at WARN"}
               ],
               "rows": [
-                {"key": "a-field-s-key", "cells": ["a field's key", "logged without that field", "one line a field, by its position"]},
+                {"id": "a-field-s-key", "cells": ["a field's key", "logged without that field", "one line a field, by its position"]},
                 {
-                  "key": "the-block-threw-an-exception",
+                  "id": "the-block-threw-an-exception",
                   "cells": ["the block threw an `Exception`", "logged with the fields so far", "one line, with the exception as its cause"]
                 },
                 {
-                  "key": "the-backend-threw-an-exception",
+                  "id": "the-backend-threw-an-exception",
                   "cells": ["the backend threw an `Exception`", "not logged", "one line, with the exception as its cause, in place of the others"]
                 },
-                {"key": "that-line-failed-too", "cells": ["that line failed too", "not logged", "nothing"]},
-                {"key": "the-block-threw-an-error", "cells": ["the block threw an `Error`", "not logged", "nothing: the `Error` reaches the caller"]}
+                {"id": "that-line-failed-too", "cells": ["that line failed too", "not logged", "nothing"]},
+                {"id": "the-block-threw-an-error", "cells": ["the block threw an `Error`", "not logged", "nothing: the `Error` reaches the caller"]}
               ],
               "wide": true
             }
           ]
         },
         {
-          "key": "how-a-record-is-printed",
+          "id": "how-a-record-is-printed",
           "title": "How a record is printed",
           "sub": "by the application's backend, as tested on Logback",
           "phase": "run",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "facts",
-              "columns": [{"key": "output", "text": "Output"}, {"key": "the-name-and-the-fields", "text": "The name and the fields"}],
+              "columns": [{"id": "output", "text": "Output"}, {"id": "the-name-and-the-fields", "text": "The name and the fields"}],
               "rows": [
-                {"key": "the-default-layout", "cells": ["the default layout", "printed"]},
-                {"key": "a-pattern-with-kvp", "cells": ["a pattern with `%kvp`", "printed"]},
-                {"key": "a-pattern-without-kvp", "cells": ["a pattern without `%kvp`", "not printed"]},
-                {"key": "jsonencoder", "cells": ["`JsonEncoder`", "printed, each value one string"]}
+                {"id": "the-default-layout", "cells": ["the default layout", "printed"]},
+                {"id": "a-pattern-with-kvp", "cells": ["a pattern with `%kvp`", "printed"]},
+                {"id": "a-pattern-without-kvp", "cells": ["a pattern without `%kvp`", "not printed"]},
+                {"id": "jsonencoder", "cells": ["`JsonEncoder`", "printed, each value one string"]}
               ]
             },
             {
-              "key": "on-a-plain-text-layout-a-inside-a-value-can",
+              "id": "on-a-plain-text-layout-a-inside-a-value-can",
               "kind": "note",
               "text": "**On a plain text layout a `\"` inside a value can look like the start of a further field;** a JSON encoder keeps the value one string."
             }
@@ -986,31 +979,31 @@
         }
       ],
       "legend": [
-        {"key": "creation", "mark": {"phase": "start"}, "text": "creation"},
-        {"key": "each-event", "mark": {"phase": "run"}, "text": "each event, and what holds for it"}
+        {"id": "creation", "mark": {"phase": "start"}, "text": "creation"},
+        {"id": "each-event", "mark": {"phase": "run"}, "text": "each event, and what holds for it"}
       ]
     }
   ],
   "guarantees": [
     {
-      "key": "failure-model",
+      "id": "failure-model",
       "title": "Failure model",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "caught-an-exception-of-the-block-or-of-the-l",
+              "id": "caught-an-exception-of-the-block-or-of-the-l",
               "text": "Caught: an `Exception` of the block or of the logging backend never reaches the caller; plain lines at WARN report it, and hold no key and no value of a field."
             },
-            {"key": "passed-through-an-error-one-thrown-by-the-bl", "text": "Passed through: an `Error`. One thrown by the block leaves the event unlogged."},
+            {"id": "passed-through-an-error-one-thrown-by-the-bl", "text": "Passed through: an `Error`. One thrown by the block leaves the event unlogged."},
             {
-              "key": "thrown-illegalargumentexception-by-eventname",
+              "id": "thrown-illegalargumentexception-by-eventname",
               "text": "Thrown: `IllegalArgumentException` by `EventName(…)` and `event(…)` for a bad literal. Returned: `EventName.parse` gives `Result.failure` of a `ValueFormatException` for any text it refuses."
             },
             {
-              "key": "nothing-is-retried-gap-an-interruptedexcepti",
+              "id": "nothing-is-retried-gap-an-interruptedexcepti",
               "text": "Nothing is retried. {gap|An `InterruptedException` in a block is reported and the thread's interrupt status stays cleared.}"
             }
           ]
@@ -1018,27 +1011,27 @@
       ]
     },
     {
-      "key": "extension-points",
+      "id": "extension-points",
       "title": "Extension points",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "eventcatalogue-abstract-one-object-a-module",
+              "id": "eventcatalogue-abstract-one-object-a-module",
               "text": "`EventCatalogue`, abstract, one object a module: it overrides nothing and adds its constants {tier|call · Experimental} {tier|subclass · Experimental}"
             },
             {
-              "key": "eventlog-eventfields-and-eventname-tier-call",
+              "id": "eventlog-eventfields-and-eventname-tier-call",
               "text": "`EventLog`, `EventFields` and `EventName` {tier|call · Experimental} {tier|closed}. A module's own set of fields is an extension function on `EventFields`."
             },
             {
-              "key": "the-opt-in-marker-is-experimentalbottoolsapi",
+              "id": "the-opt-in-marker-is-experimentalbottoolsapi",
               "text": "The opt-in marker is `@ExperimentalBotToolsApi`, on all four types: using one without the opt-in is a compile error."
             },
             {
-              "key": "gap-nothing-checks-that-a-logged-name-is-in",
+              "id": "gap-nothing-checks-that-a-logged-name-is-in",
               "text": "{gap|Nothing checks that a logged name is in a catalogue, or that names are unique across catalogues.}"
             }
           ]
@@ -1046,66 +1039,66 @@
       ]
     },
     {
-      "key": "test-sets",
+      "id": "test-sets",
       "title": "Test sets",
       "sub": "9 classes · 49 tests",
       "body": [
         {
-          "key": "bars",
+          "id": "bars",
           "kind": "bars",
           "label": "Test classes per test set",
           "rows": [
-            {"key": "gating", "name": "gating", "count": 1, "text": "1"},
-            {"key": "component", "name": "component", "count": 4, "text": "4"},
-            {"key": "integration", "name": "integration", "count": 1, "text": "1"},
-            {"key": "deterministic", "name": "deterministic", "count": 2, "text": "2"},
-            {"key": "nonfunctional", "name": "nonfunctional", "count": 1, "text": "1"}
+            {"id": "gating", "name": "gating", "count": 1, "text": "1"},
+            {"id": "component", "name": "component", "count": 4, "text": "4"},
+            {"id": "integration", "name": "integration", "count": 1, "text": "1"},
+            {"id": "deterministic", "name": "deterministic", "count": 2, "text": "2"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 1, "text": "1"}
           ]
         },
         {
-          "key": "packages",
+          "id": "packages",
           "kind": "text",
           "text": "Packages `com.spartanlabs.testing.<set>.bottools.logging`; run one set with `./gradlew :bottools-core:gatingTest`, `componentTest`, … The names' own tests cover `EventName` too, as a seventh name. {gap|No test report is committed.}"
         }
       ]
     },
     {
-      "key": "compatibility-versioning",
+      "id": "compatibility-versioning",
       "title": "Compatibility & versioning",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
-            {"key": "1-0-0-snapshot-in-bottools-core-nothing-is-p", "text": "`1.0.0-SNAPSHOT`, in `bottools-core`; nothing is published."},
+            {"id": "1-0-0-snapshot-in-bottools-core-nothing-is-p", "text": "`1.0.0-SNAPSHOT`, in `bottools-core`; nothing is published."},
             {
-              "key": "every-type-may-change-incompatibly-in-a-feat",
+              "id": "every-type-may-change-incompatibly-in-a-feat",
               "text": "Every type may change incompatibly in a feature release until it graduates from Experimental, the key `event.name` and the default keys included."
             },
             {
-              "key": "not-in-the-abi-dump-the-validator-leaves-out",
+              "id": "not-in-the-abi-dump-the-validator-leaves-out",
               "text": "Not in the ABI dump: the validator leaves out a type that carries the marker. `LoggingSurfaceTest` holds the public methods, and that no logging library's type is in a signature."
             },
-            {"key": "java-floor-21-a-consumer-compiles-with-kotli", "text": "Java floor 21; a consumer compiles with Kotlin 2.4.0 or newer."}
+            {"id": "java-floor-21-a-consumer-compiles-with-kotli", "text": "Java floor 21; a consumer compiles with Kotlin 2.4.0 or newer."}
           ]
         }
       ]
     },
     {
-      "key": "thread-safety",
+      "id": "thread-safety",
       "title": "Thread safety",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "safe-to-share-eventlog-which-holds-no-state",
+              "id": "safe-to-share-eventlog-which-holds-no-state",
               "text": "Safe to share: `EventLog`, which holds no state but its logger; `EventName`, which is immutable; the `events` of a catalogue that is an `object`."
             },
-            {"key": "confined-an-eventfields-to-the-one-call-that", "text": "Confined: an `EventFields`, to the one call that made it and its thread."},
+            {"id": "confined-an-eventfields-to-the-one-call-that", "text": "Confined: an `EventFields`, to the one call that made it and its thread."},
             {
-              "key": "callbacks-the-block-on-the-calling-thread-on",
+              "id": "callbacks-the-block-on-the-calling-thread-on",
               "text": "Callbacks: the block, on the calling thread, once, only when the level is on. It only adds fields and never waits."
             }
           ]
@@ -1113,15 +1106,15 @@
       ]
     },
     {
-      "key": "resources-to-close",
+      "id": "resources-to-close",
       "title": "Resources to close",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "nothing-to-close-no-type-holds-a-thread-or-a",
+              "id": "nothing-to-close-no-type-holds-a-thread-or-a",
               "text": "Nothing to close: no type holds a thread or a file. The logging backend is the application's to configure and stop."
             }
           ]
@@ -1129,27 +1122,27 @@
       ]
     },
     {
-      "key": "on-your-classpath",
+      "id": "on-your-classpath",
       "title": "On your classpath",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "at-run-time-only-as-implementation-io-github",
+              "id": "at-run-time-only-as-implementation-io-github",
               "text": "At run time only, as `implementation`: `io.github.oshai:kotlin-logging-jvm:8.0.7` and `org.slf4j:slf4j-api:2.0.19`. A module logs an event with neither on its compile classpath."
             },
             {
-              "key": "no-logging-backend-the-application-brings-on",
+              "id": "no-logging-backend-the-application-brings-on",
               "text": "No logging backend: the application brings one made for slf4j 2. Without one the events are discarded and nothing fails."
             },
             {
-              "key": "with-bottools-core-come-as-api-net-dv8tion-j",
+              "id": "with-bottools-core-come-as-api-net-dv8tion-j",
               "text": "With `bottools-core` come, as `api`, `net.dv8tion:JDA:6.7.0` and `org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0`."
             },
             {
-              "key": "kotlin-logging-prints-one-line-to-standard-o",
+              "id": "kotlin-logging-prints-one-line-to-standard-o",
               "text": "kotlin-logging prints one line to standard output at first use; a system property or an environment variable turns it off."
             }
           ]
@@ -1157,24 +1150,24 @@
       ]
     },
     {
-      "key": "what-a-record-says-of-a-person",
+      "id": "what-a-record-says-of-a-person",
       "title": "What a record says of a person",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "fields-admit-ids-counts-flags-durations-and",
+              "id": "fields-admit-ids-counts-flags-durations-and",
               "text": "Fields admit ids, counts, flags, durations and texts: no function takes a JDA entity or any other object."
             },
-            {"key": "a-record-with-a-user-s-or-a-message-s-id-is", "text": "A record with a user's or a message's id is data about a person."},
+            {"id": "a-record-with-a-user-s-or-a-message-s-id-is", "text": "A record with a user's or a message's id is data about a person."},
             {
-              "key": "no-field-may-carry-a-secret-gap-text-takes-a",
+              "id": "no-field-may-carry-a-secret-gap-text-takes-a",
               "text": "No field may carry a secret. {gap|`text` takes any string and cannot tell a secret or a person's name.}"
             },
             {
-              "key": "gap-a-cause-prints-its-own-message-as-it-is",
+              "id": "gap-a-cause-prints-its-own-message-as-it-is",
               "text": "{gap|A cause prints its own message as it is, line breaks included: the backend prints it.}"
             }
           ]
@@ -1184,22 +1177,22 @@
   ],
   "context": [
     {
-      "key": "roadmap",
+      "id": "roadmap",
       "title": "Roadmap",
       "sub": "2 items · 2026-12-23",
       "body": [
         {
-          "key": "roadmap",
+          "id": "roadmap",
           "kind": "roadmap",
           "rows": [
             {
-              "key": "kotlinbottools-4",
+              "id": "kotlinbottools-4",
               "issue": 4,
               "repo": "SpartanLaboratories/KotlinBottools",
               "note": "tracking issue · its units in landing order",
               "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
               "board": true,
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "chain": {
                 "landed": 5,
                 "total": 9,
@@ -1217,31 +1210,31 @@
               },
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "kotlinbottools-68",
+                      "id": "kotlinbottools-68",
                       "issue": 68,
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "note": "landed",
                       "title": "Phase 2 · 5 — Named logging events and their emitter",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "kotlinbottools-72",
+                      "id": "kotlinbottools-72",
                       "issue": 72,
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "note": "declares the library's first catalogue",
                       "title": "Phase 2 · 9 — Configuration reader, Secret and BotConfig",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "other-units",
+                  "id": "other-units",
                   "kind": "text",
                   "role": "more",
                   "text": "Its seven other units touch other systems. The configuration ([#72](issue:72)) declares `CoreEvents`, the library's own catalogue, and logs its first two events, `config.loaded` and `config.unknown_key`."
@@ -1249,13 +1242,13 @@
               ]
             },
             {
-              "key": "kotlinbottools-1",
+              "id": "kotlinbottools-1",
               "issue": 1,
               "repo": "SpartanLaboratories/KotlinBottools",
               "note": "tracking issue · its phases in landing order",
               "title": "BotTools consolidation & MagicBot (tracking)",
               "board": true,
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "chain": {
                 "landed": 2,
                 "total": 18,
@@ -1282,22 +1275,22 @@
               },
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "kotlinbottools-4",
+                      "id": "kotlinbottools-4",
                       "issue": 4,
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "note": "the item above",
                       "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "other-phases",
+                  "id": "other-phases",
                   "kind": "text",
                   "role": "more",
                   "text": "Its other phases touch other systems. The bot runtime ([#7](issue:7)) adds its event names to `CoreEvents`; the SQLite storage ([#6](issue:6)) and the WebTools adapter ([#9](issue:9)) are the first modules outside core that may declare a catalogue."
@@ -1309,62 +1302,62 @@
       ]
     },
     {
-      "key": "unscheduled-issues",
+      "id": "unscheduled-issues",
       "title": "Unscheduled issues",
       "sub": "2 open · 2026-12-23",
       "body": [
         {
-          "key": "issues",
+          "id": "issues",
           "kind": "issues",
           "rows": [
             {
-              "key": "kotlinbottools-74",
+              "id": "kotlinbottools-74",
               "issue": 74,
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "Record the system type and adoption state of each system",
               "board": true,
-              "badges": [{"key": "open", "text": "open"}]
+              "badges": [{"id": "open", "text": "open"}]
             },
             {
-              "key": "kotlinbottools-56",
+              "id": "kotlinbottools-56",
               "issue": 56,
               "repo": "SpartanLaboratories/KotlinBottools",
               "note": "these events log through kotlin-logging; the old call sites are in the unbuilt legacy sources",
               "title": "Log through kotlin-logging instead of slf4j directly",
               "board": true,
-              "badges": [{"key": "open", "text": "open"}]
+              "badges": [{"id": "open", "text": "open"}]
             }
           ]
         }
       ]
     },
     {
-      "key": "plans-documents",
+      "id": "plans-documents",
       "title": "Plans and documents",
       "body": [
         {
-          "key": "documents",
+          "id": "documents",
           "kind": "documents",
           "items": [
             {
-              "key": "design",
+              "id": "design",
               "text": "[#4 design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) — the core foundation's systems design; the logging events are its §7.10"
             },
             {
-              "key": "plan",
+              "id": "plan",
               "text": "[#68 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/consequences.md) — the change file by file, what it built and measured, the known gaps and the follow-ups"
             },
             {
-              "key": "research",
+              "id": "research",
               "text": "[#68 research](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/research/README.md) — which field keys the log formats and stores take, and which characters of a text are replaced"
             },
-            {"key": "readme", "text": "[README, Logging](file:README.md) — what an application configures, and an example of a module that logs an event"},
-            {"key": "dsl", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "readme", "text": "[README, Logging](file:README.md) — what an application configures, and an example of a module that logs an event"},
+            {"id": "dsl", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
             {
-              "key": "boards",
+              "id": "boards",
               "text": "Issue board that shaped the system: [#68](issue:68) · the system whose grammar its names and keys follow: [ids-and-names](at:docs/dashboards/ids-and-names)"
             },
-            {"key": "work-board", "text": "[Repository work board](work-board:) — every planning and development run in the repository"}
+            {"id": "work-board", "text": "[Repository work board](work-board:) — every planning and development run in the repository"}
           ]
         }
       ]
