@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="template" content="templates/state/system.html">
-<title>ids-and-names · KotlinBottools</title>
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -689,50 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">KotlinBottools</a> › ids-and-names</div>
-  <h1>ids-and-names</h1>
-  <p class="function">Gives every Discord snowflake and every string-keyed name the library stores a type of its own, so one kind of id or name cannot be passed where another is expected. The five ids hold a Long that is never 0; the six names hold text in one grammar, built from a literal by the constructor or read from data by parse, which returns a Result and never throws. Part of the artifact bottools-core, in the package com.spartanlabs.bottools.id; nothing is published yet.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">platform</span> <b>Kotlin/JVM · bottools-core</b></span>
-    <span class="chip"><span class="ck">visibility</span> <b>public</b></span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">12 files</div><div class="s">780 lines · com.spartanlabs.bottools.id</div></div>
-  <div class="kpi-tile"><div class="l">Types</div><div class="v">11 public</div><div class="s">1 internal: the grammar</div></div>
-  <div class="kpi-tile"><div class="l">Threads</div><div class="v">0 of its own</div><div class="s">every call runs on the caller's thread</div></div>
-  <div class="kpi-tile"><div class="l">Contracts</div><div class="v">1 grammar</div><div class="s">the six names' · an id's one rule: never 0</div></div>
-  <div class="kpi-tile"><div class="l">Tests</div><div class="v">12 classes</div><div class="s">49 tests across 5 test sets</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">2</div><div class="s">0 bugs · 1 feature · 1 untyped</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Threads</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Decision path</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Sequence</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of ids-and-names"></svg>
-    <div class="legend"><span><i class="pub srv"></i>public · snowflake ids</span><span><i class="pub cli"></i>public · validated names</span><span><i class="wir"></i>internal · the grammar</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -745,86 +717,41 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>Thread inventory</h2>
-    <p class="lede">The system starts no thread. Click the row for what runs there.</p>
-    <div class="threads">
-      <div class="tside"><h3>Where its code runs</h3>
-        <div class="thread wire" data-t="the caller's thread" tabindex="0" role="button"><span class="n">the caller's thread</span><span class="pill eager">the caller's</span><span class="r">every constructor, <code>parse</code>, <code>toString</code> and comparison</span></div>
-      </div>
-      <div class="tside"><h3>Threads of its own</h3>
-        <p>None: no thread, coroutine, scope or timer, and no callback into the caller's code.</p>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bw"></i>the grammar and the types it serves</span><span><span class="pill eager">the caller's</span>runs where the caller calls</span><span><i class="dot"></i>does the work (table below)</span></div>
-    <h2 style="margin-top:16px">What runs there</h2>
-    <p class="lede">Nothing here suspends, blocks or does I/O.</p>
-    <div class="scroll"><table class="matrix">
-      <thead><tr><th>Work</th><th>The caller's thread</th></tr></thead>
-      <tbody>
-        <tr><td>An id's constructor: the test for <code>0</code></td><td><span class="dot"></span></td></tr>
-        <tr><td>An id's <code>toString</code>: the unsigned decimal</td><td><span class="dot"></span></td></tr>
-        <tr><td>A name's constructor: <code>NameSyntax.requireValid</code></td><td><span class="dot"></span></td></tr>
-        <tr><td>A name's <code>parse</code>: the length, then one pass over at most 64 characters</td><td><span class="dot"></span></td></tr>
-        <tr><td>A name's <code>compareTo</code> and <code>toString</code>: its text</td><td><span class="dot"></span></td></tr>
-      </tbody>
-    </table></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>Is this value accepted?</h2>
-    <p class="lede">Pick a name's text and the way in, or an id's value; the path it takes lights up.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Decision path"></svg>
+    <template data-content="datagrams-path"></template>
     <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>A stored text read into a name</h2>
-    <p class="lede">Shown for <code>GameId</code>, the same for all six names: step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
     <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>How a value is made, and the rules it keeps</h2>
-    <p class="lede">A value has no start-up and no shutdown: it is made, checked once, and never changes.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>Making an id <small>from JDA or a stored Long, in order</small></h3>
-        <ol class="steps"><li>read the Long: <code>guild.idLong</code>, a stored value</li><li>test for 0 and decide what the absence means</li><li><code>GuildId(long)</code>, which throws for 0 alone</li></ol>
-        <div class="callout"><b>0 is never an id.</b> JDA and the stored data use it for "no such id"; the constructor accepts every other Long, a negative one included, and the way back is <code>guildId.value</code>.</div></div>
-      <div class="card ph1"><h3>Making a name <small>two ways in</small></h3>
-        <table class="tbl"><thead><tr><th>Way in</th><th>For</th><th>Text outside the grammar</th></tr></thead><tbody>
-          <tr><td><code>GameId("dota2")</code></td><td>literals in code</td><td>throws <code>IllegalArgumentException</code></td></tr>
-          <tr><td><code>GameId.parse(text)</code></td><td>stored rows, typed commands, imports, names derived from others</td><td><code>Result.failure</code> of a <code>ValueFormatException</code></td></tr>
-        </tbody></table>
-        <div class="callout"><b>parse neither trims nor folds case.</b> <code>" dota2"</code> and <code>"Dota2"</code> fail.</div></div>
-      <div class="card ph1"><h3>An owner's constant <small>core defines none</small></h3>
-        <ol class="steps"><li>the owning module writes an extension property on the name's companion, with a getter</li><li>the literal is checked each time the constant is read</li><li>the owning module's test reads every constant</li></ol></div>
-      <div class="card ph2"><h3>The scan's states <small>one character at a time, after the length</small></h3>
-        <table class="tbl"><thead><tr><th>State</th><th>Reads</th><th>Goes to</th></tr></thead><tbody>
-          <tr><td>SegmentStart <small>where it begins</small></td><td>a to z</td><td>InSegment</td></tr>
-          <tr><td>InSegment <small>the only accepting state</small></td><td>a to z, 0 to 9</td><td>InSegment</td></tr>
-          <tr><td>InSegment</td><td><code>_</code></td><td>AfterUnderscore</td></tr>
-          <tr><td>InSegment</td><td><code>.</code></td><td>SegmentStart</td></tr>
-          <tr><td>AfterUnderscore</td><td>a to z, 0 to 9</td><td>InSegment</td></tr>
-          <tr><td>any</td><td>anything else</td><td>Rejected, for good</td></tr>
-        </tbody></table></div>
-      <div class="card ph2"><h3>Rules</h3>
-        <div class="callout"><b>The grammar may loosen in a later release and never tighten:</b> a stored name that no longer parses is unreadable.</div>
-        <div class="callout"><b>No failure holds the text it rejected:</b> the message and <code>expected</code> carry one constant phrase, the same for all six names.</div>
-        <div class="callout"><b>A name sorts by its text,</b> which for the grammar's ASCII is also the order of its UTF-8 bytes. An id is not <code>Comparable</code>.</div></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>creation</span><span><i class="ph2"></i>the rules a value keeps</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
@@ -835,67 +762,1320 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>Returned: <code>parse</code> gives <code>Result.failure</code> of a <code>ValueFormatException</code> for any text outside the grammar, and never throws.</li><li>Thrown: <code>IllegalArgumentException</code> by an id's constructor for <code>0</code>, and by a name's for a text outside the grammar.</li><li>No message holds the rejected text. Nothing is retried or logged.</li><li><span class="gap">Unchecked: a value made around the constructor and <code>parse</code>, by reflection, a mock or generated code.</span></li></ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li>No seam to implement or subclass: the eleven types are final value classes <span class="tier-badge">closed</span></li><li>Each name's public companion is where the module that owns a value adds its constant, as an extension property.</li><li><span class="gap">Tiers: ? not marked. No declaration carries a tier sentence or a marker.</span></li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>12 classes · 49 tests</small></h3>
-      <div class="bars" role="table" aria-label="Test classes per test set">
-        <span class="lbl">gating</span><span class="trk"><span class="fil" style="width:40%"></span></span><span class="val">2</span>
-        <span class="lbl">component</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">5</span>
-        <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:20%"></span></span><span class="val">1</span>
-        <span class="lbl">deterministic</span><span class="trk"><span class="fil" style="width:60%"></span></span><span class="val">3</span>
-        <span class="lbl">nonfunctional</span><span class="trk"><span class="fil" style="width:20%"></span></span><span class="val">1</span>
-      </div>
-      <p>Packages <code>com.spartanlabs.testing.&lt;set&gt;.bottools.id</code>; run one set with <code>./gradlew :bottools-core:gatingTest</code>, <code>componentTest</code>, … <span class="gap">No test report is committed.</span></p></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li><code>1.0.0-SNAPSHOT</code>, in <code>bottools-core</code>; nothing is published.</li><li>Checked: <code>apiCheck</code> fails the build on any change to the ABI dump, which holds the eleven classes and the six companions; the grammar's validator has no line in it.</li><li>Fixed for good: the package and the class names, which the JVM name of every function that takes one embeds; <code>value</code> as the stored form; a grammar that never tightens.</li><li>Java floor 21; a consumer compiles with Kotlin 2.4.0 or newer.</li></ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul><li>Safe to share: every id and name holds one immutable value.</li><li><code>parse</code> holds no state and may be called from any thread concurrently, as its KDoc says.</li><li>Confined: nothing. Callbacks: none.</li></ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Nothing to close: no type holds a resource, a thread or a file.</li></ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li>Nothing of its own: it uses the Kotlin standard library and <code>ValueFormatException</code> from the same artifact, and no JDA type.</li><li>With <code>bottools-core</code> come, as <code>api</code>, <code>net.dv8tion:JDA:6.7.0</code> and <code>org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0</code>.</li></ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>2 items · 2026-12-23</small></h3>
-      <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/KotlinBottools/issues/4" target="_blank" rel="noopener">#4</a><span><a data-board="4">Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration</a> <small>tracking issue · its units in landing order</small> <span class="chainprog" data-landed="5" data-total="9"><span data-unit="done">failure-foundations</span><span data-unit="done">test-fixtures-packaging</span><span data-unit="done">ids-and-names</span><span data-unit="done">text-codecs</span><span data-unit="done">logging-events</span><span data-unit="current">storage-keyed-stores</span><span data-unit="todo">typed-settings</span><span data-unit="todo">storage-subscriptions-and-erasure</span><span data-unit="todo">configuration</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/KotlinBottools/issues/66" target="_blank" rel="noopener">#66</a><span><a data-board="66">Phase 2 · 3 — Ids and validated names</a> <small>landed</small></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/KotlinBottools/issues/67" target="_blank" rel="noopener">#67</a><span><a data-board="67">Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs</a> <small>landed</small></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/KotlinBottools/issues/68" target="_blank" rel="noopener">#68</a><span><a data-board="68">Phase 2 · 5 — Named logging events and their emitter</a> <small>landed</small></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/KotlinBottools/issues/69" target="_blank" rel="noopener">#69</a><span><a data-board="69">Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite</a> <small>its branch is what this board shows</small></span><span class="tags"><span class="badge">open</span></span></li>
-          </ul>
-          <p class="more"><a data-issue="67">#67</a> built the codecs that read an id from text and print it, <a data-issue="68">#68</a> the logging events, whose names and field keys follow the names' grammar and whose fields record the ids, and <a data-issue="69">#69</a> builds the keyed stores, whose rows are keyed by the ids and names and whose dataset names follow the grammar at a bound of their own; none changes the code of the ids and names. The five other units touch other systems, and three of them build on the ids and names: the typed settings (<a data-issue="70">#70</a>), the subscriptions and erasure (<a data-issue="71">#71</a>) and the configuration (<a data-issue="72">#72</a>).</p></li>
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/KotlinBottools/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">BotTools consolidation &amp; MagicBot (tracking)</a> <small>tracking issue · its phases in landing order</small> <span class="chainprog" data-landed="2" data-total="18"><span data-unit="done">History rewrite</span><span data-unit="done">Build skeleton</span><span data-unit="current">Core foundation</span><span data-unit="todo">Command model</span><span data-unit="todo">SQLite storage</span><span data-unit="todo">Bot runtime</span><span data-unit="todo">HTTP call surface</span><span data-unit="todo">WebTools adapter</span><span data-unit="todo">Stats provider framework</span><span data-unit="todo">Reaction-roles plugin</span><span data-unit="todo">Math plugin</span><span data-unit="todo">Admin plugin</span><span data-unit="todo">Weather plugin</span><span data-unit="todo">Feeds plugin</span><span data-unit="todo">Release 1.0.0 and archive the predecessors</span><span data-unit="todo">Published test fixtures</span><span data-unit="todo">Poker plugin</span><span data-unit="todo">Desktop manager</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/KotlinBottools/issues/4" target="_blank" rel="noopener">#4</a><span><a data-board="4">Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration</a> <small>the item above</small></span><span class="tags"><span class="badge">open</span></span></li>
-          </ul>
-          <p class="more">Its other phases touch other systems; the modules they build define the names' constants.</p></li>
-      </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>1 open · 2026-12-23</small></h3>
-      <ul class="issues">
-        <li><a href="https://github.com/SpartanLaboratories/KotlinBottools/issues/74" target="_blank" rel="noopener">#74</a><span><a data-board="74">Record the system type and adoption state of each system</a></span><span class="tags"><span class="badge">open</span></span></li>
-      </ul></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="../../plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md">#4 design</a> — the core foundation's systems design; the ids and names are its §7.3, with the dated note on an id's refusal of 0 and on when an owner's constant fails</li>
-        <li><a href="../../plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/plan.md">#66 plan</a> · <a href="../../plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/final-implementation.md">as built</a> · <a href="../../plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/consequences.md">consequences</a> — the change file by file, what it built and measured, the known gaps and the follow-ups</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>Issue board that shaped the system: <a data-issue="66">#66</a> · the systems that use it have boards of their own, <a href="../text-codecs/index.html">text-codecs</a> (<a data-issue="67">#67</a>), <a href="../logging-events/index.html">logging-events</a> (<a data-issue="68">#68</a>) and <a href="../storage/index.html">storage</a> (<a data-issue="69">#69</a>)</li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.<!-- divergences from the template: none --></footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/1",
+  "kind": "system",
+  "key": "ids-and-names",
+  "header": {
+    "trail": "[KotlinBottools](at:docs/dashboards) › ids-and-names",
+    "name": "ids-and-names",
+    "function": "Gives every Discord snowflake and every string-keyed name the library stores a type of its own, so one kind of id or name cannot be passed where another is expected. The five ids hold a Long that is never 0; the six names hold text in one grammar, built from a literal by the constructor or read from data by parse, which returns a Result and never throws. Part of the artifact bottools-core, in the package com.spartanlabs.bottools.id; nothing is published yet.",
+    "chips": [
+      {"from": "version"},
+      {"key": "platform", "label": "platform", "value": "**Kotlin/JVM · bottools-core**"},
+      {"key": "visibility", "label": "visibility", "value": "**public**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"key": "source", "label": "Source", "value": "12 files", "note": "780 lines · com.spartanlabs.bottools.id"},
+    {"key": "types", "label": "Types", "value": "11 public", "note": "1 internal: the grammar"},
+    {"key": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
+    {"key": "contracts", "label": "Contracts", "value": "1 grammar", "note": "the six names' · an id's one rule: never 0"},
+    {"key": "tests", "label": "Tests", "value": "12 classes", "note": "49 tests across 5 test sets"},
+    {"key": "open-issues", "label": "Open issues", "value": "2", "note": "0 bugs · 1 feature · 1 untyped"}
+  ],
+  "sides": {
+    "server": "snowflake ids",
+    "client": "validated names",
+    "wire": "the grammar",
+    "consumer": "the caller's code",
+    "external": "the failure model, another system"
+  },
+  "tabs": [
+    {
+      "key": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of ids-and-names",
+      "map": {
+        "h": 612,
+        "lanes": [
+          {"key": "snowflake-ids", "text": "SNOWFLAKE IDS", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"key": "validated-names", "text": "VALIDATED NAMES", "at": {"x": 320, "y": 44}, "align": "start"},
+          {"key": "grammar", "text": "THE GRAMMAR", "at": {"x": 40, "y": 410}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "key": "ids-share-no-code-each",
+            "at": {"x": 40, "y": 592},
+            "lines": [
+              "The ids share no code: each holds its own check of 0. The names share all of theirs: every constructor and every parse goes through NameSyntax, at the bound of 64."
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "guild",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 56,
+            "w": 240,
+            "h": 56,
+            "t": "GuildId",
+            "s": ["a guild's snowflake", "never 0 · printed unsigned"],
+            "d": {
+              "role": "A Discord guild's id: the snowflake JDA returns from Guild.getIdLong(). The constructor throws for 0 and accepts every other Long, a negative one included; toString() prints the unsigned decimal JDA's getId() prints. GuildId(guild.idLong) in, guildId.value out. It reads no text and has no natural order.",
+              "vis": "public · value class over Long",
+              "files": ["GuildId.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "user",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 122,
+            "w": 240,
+            "h": 56,
+            "t": "UserId",
+            "s": ["a user's snowflake", "never 0 · printed unsigned"],
+            "d": {
+              "role": "A Discord user's id: the snowflake JDA returns from User.getIdLong(). The same rule and the same print as every id.",
+              "vis": "public · value class over Long",
+              "files": ["UserId.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "channel",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 188,
+            "w": 240,
+            "h": 56,
+            "t": "ChannelId",
+            "s": ["a channel's snowflake", "never 0 · printed unsigned"],
+            "d": {
+              "role": "A Discord channel's id: the snowflake JDA returns from Channel.getIdLong(). A channel with no parent category reports a parent id of 0, which is an absence and no id: test for it before constructing one.",
+              "vis": "public · value class over Long",
+              "files": ["ChannelId.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "role",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 254,
+            "w": 240,
+            "h": 56,
+            "t": "RoleId",
+            "s": ["a role's snowflake", "never 0 · printed unsigned"],
+            "d": {
+              "role": "A Discord role's id: the snowflake JDA returns from Role.getIdLong(). The same rule and the same print as every id.",
+              "vis": "public · value class over Long",
+              "files": ["RoleId.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "message",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 320,
+            "w": 240,
+            "h": 56,
+            "t": "MessageId",
+            "s": ["a message's snowflake", "never 0 · printed unsigned"],
+            "d": {
+              "role": "A Discord message's id: the snowflake JDA returns from Message.getIdLong(). The same rule and the same print as every id.",
+              "vis": "public · value class over Long",
+              "files": ["MessageId.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "subscription",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 320,
+            "y": 56,
+            "w": 315,
+            "h": 100,
+            "t": "SubscriptionKind",
+            "s": "such as dota2.matches · Comparable",
+            "d": {
+              "role": "The kind of a subscription, such as dota2.matches. The module that polls a kind defines its constant. By convention its first segment is the owner's, which the grammar does not check. The constructor serves literals and throws for a text outside the grammar; toString() is the text, and names sort by it.",
+              "vis": "public · value class over String",
+              "files": ["SubscriptionKind.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "subscriptionC",
+            "side": "client",
+            "vis": "pub",
+            "x": 330,
+            "y": 98,
+            "w": 295,
+            "h": 48,
+            "t": "Companion",
+            "s": "parse(text): Result<SubscriptionKind>",
+            "d": {
+              "role": "SubscriptionKind.parse is the only way in for stored or typed text: it returns a Result and never throws. The module that owns a value defines its constant as an extension property here; core defines none.",
+              "vis": "public · companion object of SubscriptionKind",
+              "files": ["SubscriptionKind.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "game",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 645,
+            "y": 56,
+            "w": 315,
+            "h": 100,
+            "t": "GameId",
+            "s": "such as dota2 · Comparable",
+            "d": {
+              "role": "A game's id, such as dota2. Whichever module keeps stats by game gives games their values. The constructor serves literals and throws for a text outside the grammar; toString() is the text, and names sort by it.",
+              "vis": "public · value class over String",
+              "files": ["GameId.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "gameC",
+            "side": "client",
+            "vis": "pub",
+            "x": 655,
+            "y": 98,
+            "w": 295,
+            "h": 48,
+            "t": "Companion",
+            "s": "parse(text): Result<GameId>",
+            "d": {
+              "role": "GameId.parse is the only way in for stored or typed text: it returns a Result and never throws. The module that owns a value defines its constant as an extension property here; core defines none.",
+              "vis": "public · companion object of GameId",
+              "files": ["GameId.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "account",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 320,
+            "y": 166,
+            "w": 315,
+            "h": 100,
+            "t": "AccountKind",
+            "s": "such as steam · Comparable",
+            "d": {
+              "role": "The kind of a linked account, such as steam. Whichever module keeps stats by account gives account kinds their values. The constructor serves literals and throws for a text outside the grammar; toString() is the text, and names sort by it.",
+              "vis": "public · value class over String",
+              "files": ["AccountKind.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "accountC",
+            "side": "client",
+            "vis": "pub",
+            "x": 330,
+            "y": 208,
+            "w": 295,
+            "h": 48,
+            "t": "Companion",
+            "s": "parse(text): Result<AccountKind>",
+            "d": {
+              "role": "AccountKind.parse is the only way in for stored or typed text: it returns a Result and never throws. The module that owns a value defines its constant as an extension property here; core defines none.",
+              "vis": "public · companion object of AccountKind",
+              "files": ["AccountKind.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "plugin",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 645,
+            "y": 166,
+            "w": 315,
+            "h": 100,
+            "t": "PluginId",
+            "s": "such as reactionroles · Comparable",
+            "d": {
+              "role": "A plugin's id, such as reactionroles. Whichever module hosts plugins gives plugin ids their values. The constructor serves literals and throws for a text outside the grammar; toString() is the text, and names sort by it.",
+              "vis": "public · value class over String",
+              "files": ["PluginId.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "pluginC",
+            "side": "client",
+            "vis": "pub",
+            "x": 655,
+            "y": 208,
+            "w": 295,
+            "h": 48,
+            "t": "Companion",
+            "s": "parse(text): Result<PluginId>",
+            "d": {
+              "role": "PluginId.parse is the only way in for stored or typed text: it returns a Result and never throws. The module that owns a value defines its constant as an extension property here; core defines none.",
+              "vis": "public · companion object of PluginId",
+              "files": ["PluginId.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "job",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 320,
+            "y": 276,
+            "w": 315,
+            "h": 100,
+            "t": "JobId",
+            "s": "such as dota2.poll_matches · Comparable",
+            "d": {
+              "role": "A scheduled job's id, such as dota2.poll_matches. Whichever module schedules jobs gives job ids their values. By convention its first segment is the owner's, which the grammar does not check. The constructor serves literals and throws for a text outside the grammar; toString() is the text, and names sort by it.",
+              "vis": "public · value class over String",
+              "files": ["JobId.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "jobC",
+            "side": "client",
+            "vis": "pub",
+            "x": 330,
+            "y": 318,
+            "w": 295,
+            "h": 48,
+            "t": "Companion",
+            "s": "parse(text): Result<JobId>",
+            "d": {
+              "role": "JobId.parse is the only way in for stored or typed text: it returns a Result and never throws. The module that owns a value defines its constant as an extension property here; core defines none.",
+              "vis": "public · companion object of JobId",
+              "files": ["JobId.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "setting",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 645,
+            "y": 276,
+            "w": 315,
+            "h": 100,
+            "t": "SettingKey",
+            "s": "such as reactionroles.default_role · Comparable",
+            "d": {
+              "role": "A setting's key, such as reactionroles.default_role. The module that owns a setting defines its key's constant. By convention its first segment is the owner's, which the grammar does not check. The constructor serves literals and throws for a text outside the grammar; toString() is the text, and names sort by it.",
+              "vis": "public · value class over String",
+              "files": ["SettingKey.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "settingC",
+            "side": "client",
+            "vis": "pub",
+            "x": 655,
+            "y": 318,
+            "w": 295,
+            "h": 48,
+            "t": "Companion",
+            "s": "parse(text): Result<SettingKey>",
+            "d": {
+              "role": "SettingKey.parse is the only way in for stored or typed text: it returns a Result and never throws. The module that owns a value defines its constant as an extension property here; core defines none.",
+              "vis": "public · companion object of SettingKey",
+              "files": ["SettingKey.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "syntax",
+            "side": "wire",
+            "vis": "int",
+            "container": true,
+            "x": 40,
+            "y": 422,
+            "w": 920,
+            "h": 142,
+            "t": "NameSyntax",
+            "s": "segments of [a-z][a-z0-9]*(_[a-z0-9]+)* joined by '.', at most 64 characters in all · holds no state",
+            "d": {
+              "role": "The one grammar every name is checked by, at the bound of 64 characters, or at a bound a caller passes. Only ASCII is admitted, and the work done for any input is bounded by the length bound. No failure message built here holds the text.",
+              "vis": "internal · object",
+              "files": ["NameSyntax.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "isValid",
+            "side": "wire",
+            "vis": "int",
+            "x": 56,
+            "y": 474,
+            "w": 168,
+            "h": 74,
+            "t": "isValid",
+            "s": ["the length first,", "then one fold of", "the scan's states"],
+            "d": {
+              "role": "Whether a text is in the grammar and at most the bound long. The length is tested first, so a text over the bound is refused before it is scanned.",
+              "vis": "internal · member of NameSyntax",
+              "files": ["NameSyntax.kt"]
+            }
+          },
+          {
+            "id": "state",
+            "side": "wire",
+            "vis": "int",
+            "x": 236,
+            "y": 474,
+            "w": 168,
+            "h": 74,
+            "t": "State · step",
+            "s": ["SegmentStart · InSegment", "AfterUnderscore · Rejected"],
+            "d": {
+              "role": "Where the scan stands, and the state after one more character. InSegment is the only accepting state; Rejected is never left.",
+              "vis": "private enum · private function",
+              "files": ["NameSyntax.kt"]
+            }
+          },
+          {
+            "id": "expected",
+            "side": "wire",
+            "vis": "int",
+            "x": 416,
+            "y": 474,
+            "w": 168,
+            "h": 74,
+            "t": "expected",
+            "s": ["the constant phrase", "in every failure"],
+            "d": {
+              "role": "What a name looks like, in words, for the person who typed the text: constant for each bound, never the text.",
+              "vis": "internal · member of NameSyntax",
+              "files": ["NameSyntax.kt"]
+            }
+          },
+          {
+            "id": "requireValid",
+            "side": "wire",
+            "vis": "int",
+            "x": 596,
+            "y": 474,
+            "w": 168,
+            "h": 74,
+            "t": "requireValid",
+            "s": ["the constructors' check", "throws"],
+            "d": {
+              "role": "Throws IllegalArgumentException with the constant phrase for a text that is not valid. Each name's constructor calls it.",
+              "vis": "internal · member of NameSyntax",
+              "files": ["NameSyntax.kt"]
+            }
+          },
+          {
+            "id": "parse",
+            "side": "wire",
+            "vis": "int",
+            "x": 776,
+            "y": 474,
+            "w": 168,
+            "h": 74,
+            "t": "parse",
+            "s": ["the companions' way in", "returns a Result"],
+            "d": {
+              "role": "Builds the value from a valid text, else returns the failure of a ValueFormatException with the constant phrase. Inline, so it is compiled into each companion's parse.",
+              "vis": "internal · inline member of NameSyntax",
+              "files": ["NameSyntax.kt"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"key": "public-snowflake-ids", "mark": {"side": "server", "visibility": "public"}, "text": "public · snowflake ids"},
+        {"key": "public-validated-names", "mark": {"side": "client", "visibility": "public"}, "text": "public · validated names"},
+        {"key": "internal-grammar", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the grammar"}
+      ]
+    },
+    {
+      "key": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "guild": "kbt.ids.snowflakes",
+        "user": "kbt.ids.snowflakes",
+        "channel": "kbt.ids.snowflakes",
+        "role": "kbt.ids.snowflakes",
+        "message": "kbt.ids.snowflakes",
+        "subscription": "kbt.ids.names",
+        "game": "kbt.ids.names",
+        "account": "kbt.ids.names",
+        "plugin": "kbt.ids.names",
+        "job": "kbt.ids.names",
+        "setting": "kbt.ids.names",
+        "subscriptionC": "kbt.ids.companions",
+        "gameC": "kbt.ids.companions",
+        "accountC": "kbt.ids.companions",
+        "pluginC": "kbt.ids.companions",
+        "jobC": "kbt.ids.companions",
+        "settingC": "kbt.ids.companions",
+        "syntax": "kbt.ids.syntax",
+        "isValid": "kbt.ids.syntax",
+        "expected": "kbt.ids.syntax",
+        "requireValid": "kbt.ids.syntax",
+        "parse": "kbt.ids.syntax",
+        "state": "kbt.ids.syntax"
+      }
+    },
+    {
+      "key": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The system starts no thread. Click the row for what runs there.",
+      "groups": [
+        {"key": "where-its-code-runs", "title": "Where its code runs", "threads": ["the caller's thread"]},
+        {
+          "key": "threads-its-own",
+          "title": "Threads of its own",
+          "body": [
+            {
+              "key": "none-no-thread-coroutine-scope",
+              "kind": "text",
+              "text": "None: no thread, coroutine, scope or timer, and no callback into the caller's code."
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "name": "the caller's thread",
+          "side": "wire",
+          "kind": "the caller's",
+          "daemon": false,
+          "created": "never by the system: every call runs where the caller makes it",
+          "runs": "an id's constructor and print, a name's constructor, parse, comparison and print. Nothing suspends, blocks or does I/O.",
+          "sends": [],
+          "note": "parse is pure and may be called from any thread concurrently, as its KDoc says.",
+          "start": {"kind": "eager", "word": "the caller's"},
+          "short": "every constructor, `parse`, `toString` and comparison"
+        }
+      ],
+      "after": [
+        {
+          "key": "what-runs-there",
+          "title": "What runs there",
+          "lede": "Nothing here suspends, blocks or does I/O.",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "matrix",
+              "wide": true,
+              "columns": [{"key": "work", "text": "Work"}, {"key": "caller-s-thread", "text": "The caller's thread"}],
+              "rows": [
+                {"key": "id-s-constructor-test-for", "cells": ["An id's constructor: the test for `0`", "{dot}"]},
+                {"key": "id-s-tostring-unsigned-decimal", "cells": ["An id's `toString`: the unsigned decimal", "{dot}"]},
+                {"key": "name-s-constructor-namesyntax-requirevalid", "cells": ["A name's constructor: `NameSyntax.requireValid`", "{dot}"]},
+                {"key": "name-s-parse-length-then", "cells": ["A name's `parse`: the length, then one pass over at most 64 characters", "{dot}"]},
+                {"key": "name-s-compareto-tostring-its", "cells": ["A name's `compareTo` and `toString`: its text", "{dot}"]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"key": "grammar-types-it-serves", "mark": {"thread": "wire"}, "text": "the grammar and the types it serves"},
+        {"key": "runs-where-caller-calls", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where the caller calls"},
+        {"key": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+      ]
+    },
+    {
+      "key": "datagrams",
+      "label": "Decision path",
+      "title": "Is this value accepted?",
+      "lede": "Pick a name's text and the way in, or an id's value; the path it takes lights up.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "key": "name",
+          "label": "a name",
+          "kicker": "A NAME'S TEXT",
+          "runsOn": "the caller's thread",
+          "foot": "NameSyntax, the same for all six names · runs on the caller's thread",
+          "controls": [
+            {
+              "key": "text",
+              "label": "Text",
+              "def": "ok",
+              "options": [
+                ["ok", "dota2.matches"],
+                ["upper", "Dota2"],
+                ["digit", "2fast"],
+                ["dots", "a..b"],
+                ["under", "a_"],
+                ["empty", "empty"],
+                ["long", "65 characters"]
+              ]
+            },
+            {"key": "way", "label": "Way in", "def": "parse", "options": [["parse", "parse"], ["ctor", "constructor"]]}
+          ],
+          "names": {
+            "ok": "dota2.matches",
+            "upper": "Dota2",
+            "digit": "2fast",
+            "dots": "a..b",
+            "under": "a_",
+            "empty": "the empty text",
+            "long": "a text of 65 characters",
+            "parse": "parse",
+            "ctor": "the constructor"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a text", "literal or data"]},
+            "LEN": {"c": 1, "r": 0, "k": "d", "t": ["at most 64", "characters?"]},
+            "SCAN": {"c": 2, "r": 0, "k": "d", "t": ["the scan ends", "InSegment?"]},
+            "WAY": {"c": 3, "r": 0, "k": "d", "t": ["which", "way in?"]},
+            "NAME": {"c": 4, "r": 0, "k": "t", "lvl": "BUILT", "status": "good", "t": ["the name"]},
+            "SUCCESS": {"c": 4, "r": 1, "k": "t", "lvl": "BUILT", "status": "good", "t": ["Result.success", "of the name"]},
+            "NOWAY": {"c": 3, "r": 2, "k": "d", "t": ["which", "way in?"]},
+            "THROWS": {"c": 4, "r": 2, "k": "t", "lvl": "THROWN", "status": "critical", "t": ["Illegal-", "ArgumentException"]},
+            "FAILURE": {"c": 4, "r": 3, "k": "t", "lvl": "RETURNED", "status": "warning", "t": ["ValueFormat-", "Exception"]}
+          },
+          "edges": [
+            ["IN", "LEN"],
+            ["LEN", "SCAN", "yes"],
+            ["LEN", "NOWAY", "no"],
+            ["SCAN", "WAY", "yes"],
+            ["SCAN", "NOWAY", "no"],
+            ["WAY", "NAME", "ctor"],
+            ["WAY", "SUCCESS", "parse"],
+            ["NOWAY", "THROWS", "ctor"],
+            ["NOWAY", "FAILURE", "parse"]
+          ],
+          "paths": [
+            {
+              "key": "ok-parse",
+              "when": {"text": "ok", "way": "parse"},
+              "path": ["IN", "LEN", "SCAN", "WAY", "SUCCESS"],
+              "outcome": "In the grammar: parse returns Result.success of the name.",
+              "irrelevant": []
+            },
+            {
+              "key": "ok-ctor",
+              "when": {"text": "ok", "way": "ctor"},
+              "path": ["IN", "LEN", "SCAN", "WAY", "NAME"],
+              "outcome": "In the grammar: the constructor returns the name.",
+              "irrelevant": []
+            },
+            {
+              "key": "upper-parse",
+              "when": {"text": "upper", "way": "parse"},
+              "path": ["IN", "LEN", "SCAN", "NOWAY", "FAILURE"],
+              "outcome": "Not a name, D is no lowercase letter: parse returns the failure of a ValueFormatException with the constant phrase, never the text.",
+              "irrelevant": []
+            },
+            {
+              "key": "upper-ctor",
+              "when": {"text": "upper", "way": "ctor"},
+              "path": ["IN", "LEN", "SCAN", "NOWAY", "THROWS"],
+              "outcome": "Not a name, D is no lowercase letter: the constructor throws IllegalArgumentException with the constant phrase, never the text.",
+              "irrelevant": []
+            },
+            {
+              "key": "digit-parse",
+              "when": {"text": "digit", "way": "parse"},
+              "path": ["IN", "LEN", "SCAN", "NOWAY", "FAILURE"],
+              "outcome": "Not a name, a segment starts with a letter: parse returns the failure of a ValueFormatException with the constant phrase, never the text.",
+              "irrelevant": []
+            },
+            {
+              "key": "digit-ctor",
+              "when": {"text": "digit", "way": "ctor"},
+              "path": ["IN", "LEN", "SCAN", "NOWAY", "THROWS"],
+              "outcome": "Not a name, a segment starts with a letter: the constructor throws IllegalArgumentException with the constant phrase, never the text.",
+              "irrelevant": []
+            },
+            {
+              "key": "dots-parse",
+              "when": {"text": "dots", "way": "parse"},
+              "path": ["IN", "LEN", "SCAN", "NOWAY", "FAILURE"],
+              "outcome": "Not a name, the segment between the dots is empty: parse returns the failure of a ValueFormatException with the constant phrase, never the text.",
+              "irrelevant": []
+            },
+            {
+              "key": "dots-ctor",
+              "when": {"text": "dots", "way": "ctor"},
+              "path": ["IN", "LEN", "SCAN", "NOWAY", "THROWS"],
+              "outcome": "Not a name, the segment between the dots is empty: the constructor throws IllegalArgumentException with the constant phrase, never the text.",
+              "irrelevant": []
+            },
+            {
+              "key": "under-parse",
+              "when": {"text": "under", "way": "parse"},
+              "path": ["IN", "LEN", "SCAN", "NOWAY", "FAILURE"],
+              "outcome": "Not a name, the scan ends after an underscore: parse returns the failure of a ValueFormatException with the constant phrase, never the text.",
+              "irrelevant": []
+            },
+            {
+              "key": "under-ctor",
+              "when": {"text": "under", "way": "ctor"},
+              "path": ["IN", "LEN", "SCAN", "NOWAY", "THROWS"],
+              "outcome": "Not a name, the scan ends after an underscore: the constructor throws IllegalArgumentException with the constant phrase, never the text.",
+              "irrelevant": []
+            },
+            {
+              "key": "empty-parse",
+              "when": {"text": "empty", "way": "parse"},
+              "path": ["IN", "LEN", "SCAN", "NOWAY", "FAILURE"],
+              "outcome": "Not a name, there is no segment: parse returns the failure of a ValueFormatException with the constant phrase, never the text.",
+              "irrelevant": []
+            },
+            {
+              "key": "empty-ctor",
+              "when": {"text": "empty", "way": "ctor"},
+              "path": ["IN", "LEN", "SCAN", "NOWAY", "THROWS"],
+              "outcome": "Not a name, there is no segment: the constructor throws IllegalArgumentException with the constant phrase, never the text.",
+              "irrelevant": []
+            },
+            {
+              "key": "long-parse",
+              "when": {"text": "long", "way": "parse"},
+              "path": ["IN", "LEN", "NOWAY", "FAILURE"],
+              "outcome": "Not a name, one over the bound, refused before it is scanned: parse returns the failure of a ValueFormatException with the constant phrase, never the text.",
+              "irrelevant": []
+            },
+            {
+              "key": "long-ctor",
+              "when": {"text": "long", "way": "ctor"},
+              "path": ["IN", "LEN", "NOWAY", "THROWS"],
+              "outcome": "Not a name, one over the bound, refused before it is scanned: the constructor throws IllegalArgumentException with the constant phrase, never the text.",
+              "irrelevant": []
+            }
+          ]
+        },
+        {
+          "key": "id",
+          "label": "an id",
+          "kicker": "AN ID'S VALUE",
+          "runsOn": "the caller's thread",
+          "foot": "each id's own constructor and toString, the same rule in all five · runs on the caller's thread",
+          "controls": [{"key": "value", "label": "Long", "def": "pos", "options": [["pos", "1"], ["neg", "-1"], ["zero", "0"]]}],
+          "names": {"pos": "1", "neg": "-1, the sign bit set", "zero": "0"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a Long", "from JDA or a store"]},
+            "ZERO": {"c": 1, "r": 0, "k": "d", "t": ["is it 0?"]},
+            "ID": {"c": 2, "r": 0, "k": "p", "t": ["the id", "value unchanged"]},
+            "PRINT": {"c": 3, "r": 0, "k": "t", "lvl": "PRINTED", "status": "neutral", "t": ["toString:", "unsigned decimal"]},
+            "THROWS": {"c": 2, "r": 1, "k": "t", "lvl": "THROWN", "status": "critical", "t": ["Illegal-", "ArgumentException"]}
+          },
+          "edges": [["IN", "ZERO"], ["ZERO", "ID", "no"], ["ID", "PRINT"], ["ZERO", "THROWS", "yes"]],
+          "paths": [
+            {"key": "pos", "when": {"value": "pos"}, "path": ["IN", "ZERO", "ID", "PRINT"], "outcome": "An id; it prints 1.", "irrelevant": []},
+            {
+              "key": "neg",
+              "when": {"value": "neg"},
+              "path": ["IN", "ZERO", "ID", "PRINT"],
+              "outcome": "An id: a snowflake with the sign bit set is a negative Long. It prints 18446744073709551615, as JDA's getId() does.",
+              "irrelevant": []
+            },
+            {
+              "key": "zero",
+              "when": {"value": "zero"},
+              "path": ["IN", "ZERO", "THROWS"],
+              "outcome": "0 marks an absent id, never an id: the constructor throws, its message naming the type.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reliable",
+      "label": "Sequence",
+      "title": "A stored text read into a name",
+      "lede": "Shown for `GameId`, the same for all six names: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "PARSE SEQUENCE",
+        "lifelines": [
+          {"key": "caller", "n": "caller", "side": "consumer"},
+          {"key": "gameid-companion", "n": "GameId.Companion", "side": "client"},
+          {"key": "namesyntax", "n": "NameSyntax", "side": "wire"},
+          {"key": "gameid", "n": "GameId", "side": "client"},
+          {"key": "valueformatexc", "n": "ValueFormatExc…", "side": "external"}
+        ],
+        "steps": [
+          {
+            "key": "parse-text",
+            "from": "caller",
+            "to": "gameid-companion",
+            "label": "parse(text)",
+            "n": "The caller hands in a stored row's text, a typed command's or an import's, as it is: parse neither trims it nor folds its case."
+          },
+          {
+            "key": "parse-text-64-make",
+            "from": "gameid-companion",
+            "to": "namesyntax",
+            "label": "parse(text, 64, make)",
+            "n": "The companion passes the names' bound and a function that builds the GameId. NameSyntax.parse is inline, so this runs inside the companion's own parse."
+          },
+          {
+            "key": "isvalid-length-then-scan",
+            "from": "namesyntax",
+            "to": "namesyntax",
+            "label": "isValid: length, then scan",
+            "self": true,
+            "n": "The length is compared with the bound first, so a text over it is refused before it is read; then one pass over the characters must end InSegment."
+          },
+          {
+            "key": "gameid-text",
+            "from": "namesyntax",
+            "to": "gameid",
+            "label": "GameId(text)",
+            "n": "For a valid text only: the public constructor builds the value."
+          },
+          {
+            "key": "requirevalid-text-64",
+            "from": "gameid",
+            "to": "namesyntax",
+            "label": "requireValid(text, 64)",
+            "n": "The constructor checks its text whoever calls it, so a parsed text is checked a second time. It passes: the check is the same one."
+          },
+          {"key": "success-name", "from": "namesyntax", "to": "gameid-companion", "label": "success(name)", "ret": true, "n": "Result.success of the name."},
+          {
+            "key": "constant-phrase-never-text",
+            "from": "namesyntax",
+            "to": "valueformatexc",
+            "label": "the constant phrase, never the text",
+            "n": "For a text that is not valid: a ValueFormatException whose expected is the grammar's phrase. It belongs to the failure model, in the same artifact."
+          },
+          {
+            "key": "failure-exception",
+            "from": "namesyntax",
+            "to": "gameid-companion",
+            "label": "failure(exception)",
+            "ret": true,
+            "n": "Result.failure of that exception. Nothing is thrown."
+          },
+          {
+            "key": "result-gameid",
+            "from": "gameid-companion",
+            "to": "caller",
+            "label": "Result<GameId>",
+            "ret": true,
+            "n": "The caller handles both outcomes as a value; parse throws for no text."
+          }
+        ],
+        "phases": [
+          {"key": "check", "label": "CHECK", "from": "parse-text", "to": "isvalid-length-then-scan"},
+          {"key": "valid", "label": "VALID", "from": "gameid-text", "to": "success-name"},
+          {"key": "not-valid", "label": "NOT VALID", "from": "constant-phrase-never-text", "to": "failure-exception"},
+          {"key": "answer", "label": "ANSWER", "from": "result-gameid", "to": "result-gameid"}
+        ]
+      }
+    },
+    {
+      "key": "lifecycles",
+      "label": "Lifecycles",
+      "title": "How a value is made, and the rules it keeps",
+      "lede": "A value has no start-up and no shutdown: it is made, checked once, and never changes.",
+      "cards": [
+        {
+          "key": "making-id",
+          "title": "Making an id",
+          "sub": "from JDA or a stored Long, in order",
+          "phase": "start",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {"key": "read-long-guild-idlong-stored", "text": "read the Long: `guild.idLong`, a stored value"},
+                {"key": "test-for-0-decide-what", "text": "test for 0 and decide what the absence means"},
+                {"key": "guildid-long-which-throws-for", "text": "`GuildId(long)`, which throws for 0 alone"}
+              ]
+            },
+            {
+              "key": "0-is-never-id-jda",
+              "kind": "note",
+              "text": "**0 is never an id.** JDA and the stored data use it for \"no such id\"; the constructor accepts every other Long, a negative one included, and the way back is `guildId.value`."
+            }
+          ]
+        },
+        {
+          "key": "making-name",
+          "title": "Making a name",
+          "sub": "two ways in",
+          "phase": "start",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"key": "way-in", "text": "Way in"}, {"key": "for", "text": "For"}, {"key": "text-outside-grammar", "text": "Text outside the grammar"}],
+              "rows": [
+                {"key": "gameid-dota2", "cells": ["`GameId(\"dota2\")`", "literals in code", "throws `IllegalArgumentException`"]},
+                {
+                  "key": "gameid-parse-text",
+                  "cells": ["`GameId.parse(text)`", "stored rows, typed commands, imports, names derived from others", "`Result.failure` of a `ValueFormatException`"]
+                }
+              ]
+            },
+            {"key": "parse-neither-trims-nor-folds", "kind": "note", "text": "**parse neither trims nor folds case.** `\" dota2\"` and `\"Dota2\"` fail."}
+          ]
+        },
+        {
+          "key": "owner-s-constant",
+          "title": "An owner's constant",
+          "sub": "core defines none",
+          "phase": "start",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {
+                  "key": "owning-module-writes-extension-property",
+                  "text": "the owning module writes an extension property on the name's companion, with a getter"
+                },
+                {"key": "literal-is-checked-each-time", "text": "the literal is checked each time the constant is read"},
+                {"key": "owning-module-s-test-reads", "text": "the owning module's test reads every constant"}
+              ]
+            }
+          ]
+        },
+        {
+          "key": "scan-s-states",
+          "title": "The scan's states",
+          "sub": "one character at a time, after the length",
+          "phase": "run",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"key": "state", "text": "State"}, {"key": "reads", "text": "Reads"}, {"key": "goes-to", "text": "Goes to"}],
+              "rows": [
+                {"key": "segmentstart-where-it-begins", "cells": ["SegmentStart {small|where it begins}", "a to z", "InSegment"]},
+                {"key": "insegment-only-accepting-state", "cells": ["InSegment {small|the only accepting state}", "a to z, 0 to 9", "InSegment"]},
+                {"key": "insegment", "cells": ["InSegment", "`_`", "AfterUnderscore"]},
+                {"key": "insegment-2", "cells": ["InSegment", "`.`", "SegmentStart"]},
+                {"key": "afterunderscore", "cells": ["AfterUnderscore", "a to z, 0 to 9", "InSegment"]},
+                {"key": "any", "cells": ["any", "anything else", "Rejected, for good"]}
+              ]
+            }
+          ]
+        },
+        {
+          "key": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "key": "grammar-may-loosen-in-later",
+              "kind": "note",
+              "text": "**The grammar may loosen in a later release and never tighten:** a stored name that no longer parses is unreadable."
+            },
+            {
+              "key": "no-failure-holds-text-it",
+              "kind": "note",
+              "text": "**No failure holds the text it rejected:** the message and `expected` carry one constant phrase, the same for all six names."
+            },
+            {
+              "key": "name-sorts-by-its-text",
+              "kind": "note",
+              "text": "**A name sorts by its text,** which for the grammar's ASCII is also the order of its UTF-8 bytes. An id is not `Comparable`."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"key": "creation", "mark": {"phase": "start"}, "text": "creation"},
+        {"key": "rules-value-keeps", "mark": {"phase": "run"}, "text": "the rules a value keeps"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "key": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "returned-parse-gives-result-failure",
+              "text": "Returned: `parse` gives `Result.failure` of a `ValueFormatException` for any text outside the grammar, and never throws."
+            },
+            {
+              "key": "thrown-illegalargumentexception-by-id-s",
+              "text": "Thrown: `IllegalArgumentException` by an id's constructor for `0`, and by a name's for a text outside the grammar."
+            },
+            {"key": "no-message-holds-rejected-text", "text": "No message holds the rejected text. Nothing is retried or logged."},
+            {
+              "key": "unchecked-value-made-around-constructor",
+              "text": "{gap|Unchecked: a value made around the constructor and `parse`, by reflection, a mock or generated code.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "no-seam-to-implement-or", "text": "No seam to implement or subclass: the eleven types are final value classes {tier|closed}"},
+            {
+              "key": "each-name-s-public-companion",
+              "text": "Each name's public companion is where the module that owns a value adds its constant, as an extension property."
+            },
+            {"key": "tiers-not-marked-no-declaration", "text": "{gap|Tiers: ? not marked. No declaration carries a tier sentence or a marker.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "test-sets",
+      "title": "Test sets",
+      "sub": "12 classes · 49 tests",
+      "body": [
+        {
+          "key": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"key": "gating", "name": "gating", "count": 2, "text": "2"},
+            {"key": "component", "name": "component", "count": 5, "text": "5"},
+            {"key": "integration", "name": "integration", "count": 1, "text": "1"},
+            {"key": "deterministic", "name": "deterministic", "count": 3, "text": "3"},
+            {"key": "nonfunctional", "name": "nonfunctional", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "key": "packages-com-spartanlabs-testing-set",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>.bottools.id`; run one set with `./gradlew :bottools-core:gatingTest`, `componentTest`, … {gap|No test report is committed.}"
+        }
+      ]
+    },
+    {
+      "key": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "1-0-0-snapshot-in", "text": "`1.0.0-SNAPSHOT`, in `bottools-core`; nothing is published."},
+            {
+              "key": "checked-apicheck-fails-build-on",
+              "text": "Checked: `apiCheck` fails the build on any change to the ABI dump, which holds the eleven classes and the six companions; the grammar's validator has no line in it."
+            },
+            {
+              "key": "fixed-for-good-package-class",
+              "text": "Fixed for good: the package and the class names, which the JVM name of every function that takes one embeds; `value` as the stored form; a grammar that never tightens."
+            },
+            {"key": "java-floor-21-consumer-compiles", "text": "Java floor 21; a consumer compiles with Kotlin 2.4.0 or newer."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "safe-to-share-every-id", "text": "Safe to share: every id and name holds one immutable value."},
+            {"key": "parse-holds-no-state-may", "text": "`parse` holds no state and may be called from any thread concurrently, as its KDoc says."},
+            {"key": "confined-nothing-callbacks-none", "text": "Confined: nothing. Callbacks: none."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [{"key": "nothing-to-close-no-type", "text": "Nothing to close: no type holds a resource, a thread or a file."}]
+        }
+      ]
+    },
+    {
+      "key": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "nothing-its-own-it-uses",
+              "text": "Nothing of its own: it uses the Kotlin standard library and `ValueFormatException` from the same artifact, and no JDA type."
+            },
+            {
+              "key": "with-bottools-core-come-as",
+              "text": "With `bottools-core` come, as `api`, `net.dv8tion:JDA:6.7.0` and `org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0`."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "key": "roadmap",
+      "title": "Roadmap",
+      "sub": "2 items · 2026-12-23",
+      "body": [
+        {
+          "key": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "key": "kotlinbottools-4",
+              "issue": 4,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "[Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration](board:4) {small|tracking issue · its units in landing order}",
+              "chain": {
+                "landed": 5,
+                "total": 9,
+                "units": [
+                  {"name": "failure-foundations", "state": "done"},
+                  {"name": "test-fixtures-packaging", "state": "done"},
+                  {"name": "ids-and-names", "state": "done"},
+                  {"name": "text-codecs", "state": "done"},
+                  {"name": "logging-events", "state": "done"},
+                  {"name": "storage-keyed-stores", "state": "current"},
+                  {"name": "typed-settings", "state": "todo"},
+                  {"name": "storage-subscriptions-and-erasure", "state": "todo"},
+                  {"name": "configuration", "state": "todo"}
+                ]
+              },
+              "badges": [{"key": "open", "text": "open"}],
+              "holds": [
+                {
+                  "key": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "key": "kotlinbottools-66",
+                      "issue": 66,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 3 — Ids and validated names",
+                      "board": true,
+                      "note": "landed",
+                      "badges": [{"key": "closed", "text": "closed"}]
+                    },
+                    {
+                      "key": "kotlinbottools-67",
+                      "issue": 67,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
+                      "board": true,
+                      "note": "landed",
+                      "badges": [{"key": "closed", "text": "closed"}]
+                    },
+                    {
+                      "key": "kotlinbottools-68",
+                      "issue": 68,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 5 — Named logging events and their emitter",
+                      "board": true,
+                      "note": "landed",
+                      "badges": [{"key": "closed", "text": "closed"}]
+                    },
+                    {
+                      "key": "kotlinbottools-69",
+                      "issue": 69,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
+                      "board": true,
+                      "note": "its branch is what this board shows",
+                      "badges": [{"key": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "key": "67-built-codecs-that-read",
+                  "kind": "text",
+                  "text": "[#67](issue:67) built the codecs that read an id from text and print it, [#68](issue:68) the logging events, whose names and field keys follow the names' grammar and whose fields record the ids, and [#69](issue:69) builds the keyed stores, whose rows are keyed by the ids and names and whose dataset names follow the grammar at a bound of their own; none changes the code of the ids and names. The five other units touch other systems, and three of them build on the ids and names: the typed settings ([#70](issue:70)), the subscriptions and erasure ([#71](issue:71)) and the configuration ([#72](issue:72)).",
+                  "role": "more"
+                }
+              ]
+            },
+            {
+              "key": "kotlinbottools-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "[BotTools consolidation & MagicBot (tracking)](board:1) {small|tracking issue · its phases in landing order}",
+              "chain": {
+                "landed": 2,
+                "total": 18,
+                "units": [
+                  {"name": "History rewrite", "state": "done"},
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Core foundation", "state": "current"},
+                  {"name": "Command model", "state": "todo"},
+                  {"name": "SQLite storage", "state": "todo"},
+                  {"name": "Bot runtime", "state": "todo"},
+                  {"name": "HTTP call surface", "state": "todo"},
+                  {"name": "WebTools adapter", "state": "todo"},
+                  {"name": "Stats provider framework", "state": "todo"},
+                  {"name": "Reaction-roles plugin", "state": "todo"},
+                  {"name": "Math plugin", "state": "todo"},
+                  {"name": "Admin plugin", "state": "todo"},
+                  {"name": "Weather plugin", "state": "todo"},
+                  {"name": "Feeds plugin", "state": "todo"},
+                  {"name": "Release 1.0.0 and archive the predecessors", "state": "todo"},
+                  {"name": "Published test fixtures", "state": "todo"},
+                  {"name": "Poker plugin", "state": "todo"},
+                  {"name": "Desktop manager", "state": "todo"}
+                ]
+              },
+              "badges": [{"key": "open", "text": "open"}],
+              "holds": [
+                {
+                  "key": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "key": "kotlinbottools-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
+                      "board": true,
+                      "note": "the item above",
+                      "badges": [{"key": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "key": "its-other-phases-touch-other",
+                  "kind": "text",
+                  "text": "Its other phases touch other systems; the modules they build define the names' constants.",
+                  "role": "more"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "1 open · 2026-12-23",
+      "body": [
+        {
+          "key": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "key": "kotlinbottools-74",
+              "issue": 74,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Record the system type and adoption state of each system",
+              "board": true,
+              "badges": [{"key": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "key": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "key": "4-design-core-foundation-s",
+              "text": "[#4 design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) — the core foundation's systems design; the ids and names are its §7.3, with the dated note on an id's refusal of 0 and on when an owner's constant fails"
+            },
+            {
+              "key": "66-plan-as-built-consequences",
+              "text": "[#66 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/consequences.md) — the change file by file, what it built and measured, the known gaps and the follow-ups"
+            },
+            {"key": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "key": "issue-board-that-shaped-system",
+              "text": "Issue board that shaped the system: [#66](issue:66) · the systems that use it have boards of their own, [text-codecs](at:docs/dashboards/text-codecs) ([#67](issue:67)), [logging-events](at:docs/dashboards/logging-events) ([#68](issue:68)) and [storage](at:docs/dashboards/storage) ([#69](issue:69))"
+            },
+            {
+              "key": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/KotlinBottools",
+    "source": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-bottools-consolidation",
+      "4": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation",
+      "66": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names",
+      "67": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs",
+      "68": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events",
+      "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores"
+    }
+  },
+  "record": ["divergences from the template: none"]
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -1198,8 +2378,8 @@ const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLaboratories/KotlinBottools";
-const SRC=REPO+"/blob/main/bottools-core/src/main/kotlin/com/spartanlabs/bottools/id/";
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
@@ -1213,7 +2393,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"1":"../../plans/1-bottools-consolidation/dashboard.html","4":"../../plans/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html","66":"../../plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/dashboard.html","67":"../../plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html","68":"../../plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html","69":"../../plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html"};
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1224,7 +2404,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":"../../plans/index.html","live":"../../plans/.live/index.js"};
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1266,123 +2446,7 @@ function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker"
    What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
    words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  sides:{server:"snowflake ids",client:"validated names",wire:"the grammar",consumer:"the caller's code",external:"the failure model, another system"},
-  c4:{guild:"kbt.ids.snowflakes",user:"kbt.ids.snowflakes",channel:"kbt.ids.snowflakes",role:"kbt.ids.snowflakes",message:"kbt.ids.snowflakes",
-    subscription:"kbt.ids.names",game:"kbt.ids.names",account:"kbt.ids.names",plugin:"kbt.ids.names",job:"kbt.ids.names",setting:"kbt.ids.names",
-    subscriptionC:"kbt.ids.companions",gameC:"kbt.ids.companions",accountC:"kbt.ids.companions",pluginC:"kbt.ids.companions",jobC:"kbt.ids.companions",settingC:"kbt.ids.companions",
-    syntax:"kbt.ids.syntax",isValid:"kbt.ids.syntax",expected:"kbt.ids.syntax",requireValid:"kbt.ids.syntax",parse:"kbt.ids.syntax",state:"kbt.ids.syntax"},
-  structure: {
-    h:612,
-    lanes:[["SNOWFLAKE IDS",40,44,"start"],["VALIDATED NAMES",320,44,"start"],["THE GRAMMAR",40,410,"start"]],
-    notes:[{x:40,y:592,lines:["The ids share no code: each holds its own check of 0. The names share all of theirs: every constructor and every parse goes through NameSyntax, at the bound of 64."]}],
-    nodes:[
-      {id:"guild",side:"server",vis:"pub",x:40,y:56,w:240,h:56,t:"GuildId",s:["a guild's snowflake","never 0 · printed unsigned"],
-        d:{role:"A Discord guild's id: the snowflake JDA returns from Guild.getIdLong(). The constructor throws for 0 and accepts every other Long, a negative one included; toString() prints the unsigned decimal JDA's getId() prints. GuildId(guild.idLong) in, guildId.value out. It reads no text and has no natural order.",vis:"public · value class over Long",files:["GuildId.kt"],threads:["the caller's thread"]}},
-      {id:"user",side:"server",vis:"pub",x:40,y:122,w:240,h:56,t:"UserId",s:["a user's snowflake","never 0 · printed unsigned"],
-        d:{role:"A Discord user's id: the snowflake JDA returns from User.getIdLong(). The same rule and the same print as every id.",vis:"public · value class over Long",files:["UserId.kt"],threads:["the caller's thread"]}},
-      {id:"channel",side:"server",vis:"pub",x:40,y:188,w:240,h:56,t:"ChannelId",s:["a channel's snowflake","never 0 · printed unsigned"],
-        d:{role:"A Discord channel's id: the snowflake JDA returns from Channel.getIdLong(). A channel with no parent category reports a parent id of 0, which is an absence and no id: test for it before constructing one.",vis:"public · value class over Long",files:["ChannelId.kt"],threads:["the caller's thread"]}},
-      {id:"role",side:"server",vis:"pub",x:40,y:254,w:240,h:56,t:"RoleId",s:["a role's snowflake","never 0 · printed unsigned"],
-        d:{role:"A Discord role's id: the snowflake JDA returns from Role.getIdLong(). The same rule and the same print as every id.",vis:"public · value class over Long",files:["RoleId.kt"],threads:["the caller's thread"]}},
-      {id:"message",side:"server",vis:"pub",x:40,y:320,w:240,h:56,t:"MessageId",s:["a message's snowflake","never 0 · printed unsigned"],
-        d:{role:"A Discord message's id: the snowflake JDA returns from Message.getIdLong(). The same rule and the same print as every id.",vis:"public · value class over Long",files:["MessageId.kt"],threads:["the caller's thread"]}},
-      {id:"subscription",side:"client",vis:"pub",container:true,x:320,y:56,w:315,h:100,t:"SubscriptionKind",s:"such as dota2.matches · Comparable",
-        d:{role:"The kind of a subscription, such as dota2.matches. The module that polls a kind defines its constant. By convention its first segment is the owner's, which the grammar does not check. The constructor serves literals and throws for a text outside the grammar; toString() is the text, and names sort by it.",vis:"public · value class over String",files:["SubscriptionKind.kt"],threads:["the caller's thread"]}},
-      {id:"subscriptionC",side:"client",vis:"pub",x:330,y:98,w:295,h:48,t:"Companion",s:"parse(text): Result<SubscriptionKind>",
-        d:{role:"SubscriptionKind.parse is the only way in for stored or typed text: it returns a Result and never throws. The module that owns a value defines its constant as an extension property here; core defines none.",vis:"public · companion object of SubscriptionKind",files:["SubscriptionKind.kt"],threads:["the caller's thread"]}},
-      {id:"game",side:"client",vis:"pub",container:true,x:645,y:56,w:315,h:100,t:"GameId",s:"such as dota2 · Comparable",
-        d:{role:"A game's id, such as dota2. Whichever module keeps stats by game gives games their values. The constructor serves literals and throws for a text outside the grammar; toString() is the text, and names sort by it.",vis:"public · value class over String",files:["GameId.kt"],threads:["the caller's thread"]}},
-      {id:"gameC",side:"client",vis:"pub",x:655,y:98,w:295,h:48,t:"Companion",s:"parse(text): Result<GameId>",
-        d:{role:"GameId.parse is the only way in for stored or typed text: it returns a Result and never throws. The module that owns a value defines its constant as an extension property here; core defines none.",vis:"public · companion object of GameId",files:["GameId.kt"],threads:["the caller's thread"]}},
-      {id:"account",side:"client",vis:"pub",container:true,x:320,y:166,w:315,h:100,t:"AccountKind",s:"such as steam · Comparable",
-        d:{role:"The kind of a linked account, such as steam. Whichever module keeps stats by account gives account kinds their values. The constructor serves literals and throws for a text outside the grammar; toString() is the text, and names sort by it.",vis:"public · value class over String",files:["AccountKind.kt"],threads:["the caller's thread"]}},
-      {id:"accountC",side:"client",vis:"pub",x:330,y:208,w:295,h:48,t:"Companion",s:"parse(text): Result<AccountKind>",
-        d:{role:"AccountKind.parse is the only way in for stored or typed text: it returns a Result and never throws. The module that owns a value defines its constant as an extension property here; core defines none.",vis:"public · companion object of AccountKind",files:["AccountKind.kt"],threads:["the caller's thread"]}},
-      {id:"plugin",side:"client",vis:"pub",container:true,x:645,y:166,w:315,h:100,t:"PluginId",s:"such as reactionroles · Comparable",
-        d:{role:"A plugin's id, such as reactionroles. Whichever module hosts plugins gives plugin ids their values. The constructor serves literals and throws for a text outside the grammar; toString() is the text, and names sort by it.",vis:"public · value class over String",files:["PluginId.kt"],threads:["the caller's thread"]}},
-      {id:"pluginC",side:"client",vis:"pub",x:655,y:208,w:295,h:48,t:"Companion",s:"parse(text): Result<PluginId>",
-        d:{role:"PluginId.parse is the only way in for stored or typed text: it returns a Result and never throws. The module that owns a value defines its constant as an extension property here; core defines none.",vis:"public · companion object of PluginId",files:["PluginId.kt"],threads:["the caller's thread"]}},
-      {id:"job",side:"client",vis:"pub",container:true,x:320,y:276,w:315,h:100,t:"JobId",s:"such as dota2.poll_matches · Comparable",
-        d:{role:"A scheduled job's id, such as dota2.poll_matches. Whichever module schedules jobs gives job ids their values. By convention its first segment is the owner's, which the grammar does not check. The constructor serves literals and throws for a text outside the grammar; toString() is the text, and names sort by it.",vis:"public · value class over String",files:["JobId.kt"],threads:["the caller's thread"]}},
-      {id:"jobC",side:"client",vis:"pub",x:330,y:318,w:295,h:48,t:"Companion",s:"parse(text): Result<JobId>",
-        d:{role:"JobId.parse is the only way in for stored or typed text: it returns a Result and never throws. The module that owns a value defines its constant as an extension property here; core defines none.",vis:"public · companion object of JobId",files:["JobId.kt"],threads:["the caller's thread"]}},
-      {id:"setting",side:"client",vis:"pub",container:true,x:645,y:276,w:315,h:100,t:"SettingKey",s:"such as reactionroles.default_role · Comparable",
-        d:{role:"A setting's key, such as reactionroles.default_role. The module that owns a setting defines its key's constant. By convention its first segment is the owner's, which the grammar does not check. The constructor serves literals and throws for a text outside the grammar; toString() is the text, and names sort by it.",vis:"public · value class over String",files:["SettingKey.kt"],threads:["the caller's thread"]}},
-      {id:"settingC",side:"client",vis:"pub",x:655,y:318,w:295,h:48,t:"Companion",s:"parse(text): Result<SettingKey>",
-        d:{role:"SettingKey.parse is the only way in for stored or typed text: it returns a Result and never throws. The module that owns a value defines its constant as an extension property here; core defines none.",vis:"public · companion object of SettingKey",files:["SettingKey.kt"],threads:["the caller's thread"]}},
-      {id:"syntax",side:"wire",vis:"int",container:true,x:40,y:422,w:920,h:142,t:"NameSyntax",s:"segments of [a-z][a-z0-9]*(_[a-z0-9]+)* joined by '.', at most 64 characters in all · holds no state",
-        d:{role:"The one grammar every name is checked by, at the bound of 64 characters, or at a bound a caller passes. Only ASCII is admitted, and the work done for any input is bounded by the length bound. No failure message built here holds the text.",vis:"internal · object",files:["NameSyntax.kt"],threads:["the caller's thread"]}},
-      {id:"isValid",side:"wire",vis:"int",x:56,y:474,w:168,h:74,t:"isValid",s:["the length first,","then one fold of","the scan's states"],
-        d:{role:"Whether a text is in the grammar and at most the bound long. The length is tested first, so a text over the bound is refused before it is scanned.",vis:"internal · member of NameSyntax",files:["NameSyntax.kt"]}},
-      {id:"state",side:"wire",vis:"int",x:236,y:474,w:168,h:74,t:"State · step",s:["SegmentStart · InSegment","AfterUnderscore · Rejected"],
-        d:{role:"Where the scan stands, and the state after one more character. InSegment is the only accepting state; Rejected is never left.",vis:"private enum · private function",files:["NameSyntax.kt"]}},
-      {id:"expected",side:"wire",vis:"int",x:416,y:474,w:168,h:74,t:"expected",s:["the constant phrase","in every failure"],
-        d:{role:"What a name looks like, in words, for the person who typed the text: constant for each bound, never the text.",vis:"internal · member of NameSyntax",files:["NameSyntax.kt"]}},
-      {id:"requireValid",side:"wire",vis:"int",x:596,y:474,w:168,h:74,t:"requireValid",s:["the constructors' check","throws"],
-        d:{role:"Throws IllegalArgumentException with the constant phrase for a text that is not valid. Each name's constructor calls it.",vis:"internal · member of NameSyntax",files:["NameSyntax.kt"]}},
-      {id:"parse",side:"wire",vis:"int",x:776,y:474,w:168,h:74,t:"parse",s:["the companions' way in","returns a Result"],
-        d:{role:"Builds the value from a valid text, else returns the failure of a ValueFormatException with the constant phrase. Inline, so it is compiled into each companion's parse.",vis:"internal · inline member of NameSyntax",files:["NameSyntax.kt"]}}
-    ]
-  },
-  threads:{
-    "the caller's thread":{side:"wire",kind:"the caller's",daemon:false,created:"never by the system: every call runs where the caller makes it",runs:"an id's constructor and print, a name's constructor, parse, comparison and print. Nothing suspends, blocks or does I/O.",sends:[],note:"parse is pure and may be called from any thread concurrently, as its KDoc says."}
-  },
-  flows:[
-    {id:"name",label:"a name",kicker:"A NAME'S TEXT",runsOn:"the caller's thread",foot:"NameSyntax, the same for all six names · runs on the caller's thread",
-     controls:[
-       {key:"text",label:"Text",def:"ok",options:[["ok","dota2.matches"],["upper","Dota2"],["digit","2fast"],["dots","a..b"],["under","a_"],["empty","empty"],["long","65 characters"]]},
-       {key:"way",label:"Way in",def:"parse",options:[["parse","parse"],["ctor","constructor"]]}],
-     names:{ok:"dota2.matches",upper:"Dota2",digit:"2fast",dots:"a..b",under:"a_",empty:"the empty text",long:"a text of 65 characters",parse:"parse",ctor:"the constructor"},
-     nodes:{
-       IN:{c:0,r:0,k:"p",t:["a text","literal or data"]},
-       LEN:{c:1,r:0,k:"d",t:["at most 64","characters?"]},
-       SCAN:{c:2,r:0,k:"d",t:["the scan ends","InSegment?"]},
-       WAY:{c:3,r:0,k:"d",t:["which","way in?"]},
-       NAME:{c:4,r:0,k:"t",lvl:"BUILT",status:"good",t:["the name"]},
-       SUCCESS:{c:4,r:1,k:"t",lvl:"BUILT",status:"good",t:["Result.success","of the name"]},
-       NOWAY:{c:3,r:2,k:"d",t:["which","way in?"]},
-       THROWS:{c:4,r:2,k:"t",lvl:"THROWN",status:"critical",t:["Illegal-","ArgumentException"]},
-       FAILURE:{c:4,r:3,k:"t",lvl:"RETURNED",status:"warning",t:["ValueFormat-","Exception"]}},
-     edges:[["IN","LEN"],["LEN","SCAN","yes"],["LEN","NOWAY","no"],["SCAN","WAY","yes"],["SCAN","NOWAY","no"],["WAY","NAME","ctor"],["WAY","SUCCESS","parse"],["NOWAY","THROWS","ctor"],["NOWAY","FAILURE","parse"]],
-     rules(s){
-       const p=["IN","LEN"], ctor=s.way==="ctor";
-       const why={upper:"D is no lowercase letter",digit:"a segment starts with a letter",dots:"the segment between the dots is empty",under:"the scan ends after an underscore",empty:"there is no segment",long:"one over the bound, refused before it is scanned"}[s.text];
-       if(s.text==="ok"){ p.push("SCAN","WAY",ctor?"NAME":"SUCCESS"); return {path:p,outcome:ctor?"In the grammar: the constructor returns the name.":"In the grammar: parse returns Result.success of the name.",irrelevant:[]}; }
-       if(s.text!=="long") p.push("SCAN");
-       p.push("NOWAY",ctor?"THROWS":"FAILURE");
-       return {path:p,outcome:`Not a name, ${why}: ${ctor?"the constructor throws IllegalArgumentException":"parse returns the failure of a ValueFormatException"} with the constant phrase, never the text.`,irrelevant:[]};
-     }},
-    {id:"id",label:"an id",kicker:"AN ID'S VALUE",runsOn:"the caller's thread",foot:"each id's own constructor and toString, the same rule in all five · runs on the caller's thread",
-     controls:[{key:"value",label:"Long",def:"pos",options:[["pos","1"],["neg","-1"],["zero","0"]]}],
-     names:{pos:"1",neg:"-1, the sign bit set",zero:"0"},
-     nodes:{
-       IN:{c:0,r:0,k:"p",t:["a Long","from JDA or a store"]},
-       ZERO:{c:1,r:0,k:"d",t:["is it 0?"]},
-       ID:{c:2,r:0,k:"p",t:["the id","value unchanged"]},
-       PRINT:{c:3,r:0,k:"t",lvl:"PRINTED",status:"neutral",t:["toString:","unsigned decimal"]},
-       THROWS:{c:2,r:1,k:"t",lvl:"THROWN",status:"critical",t:["Illegal-","ArgumentException"]}},
-     edges:[["IN","ZERO"],["ZERO","ID","no"],["ID","PRINT"],["ZERO","THROWS","yes"]],
-     rules(s){
-       if(s.value==="zero") return {path:["IN","ZERO","THROWS"],outcome:"0 marks an absent id, never an id: the constructor throws, its message naming the type.",irrelevant:[]};
-       return {path:["IN","ZERO","ID","PRINT"],outcome:s.value==="pos"?"An id; it prints 1.":"An id: a snowflake with the sign bit set is a negative Long. It prints 18446744073709551615, as JDA's getId() does.",irrelevant:[]};
-     }}
-  ],
-  sequence:{
-    kicker:"PARSE SEQUENCE",
-    lifelines:[{n:"caller",side:"consumer"},{n:"GameId.Companion",side:"client"},{n:"NameSyntax",side:"wire"},{n:"GameId",side:"client"},{n:"ValueFormatExc…",side:"external"}],
-    phases:[["CHECK",0,2],["VALID",3,5],["NOT VALID",6,7],["ANSWER",8,8]],
-    steps:[
-      {f:0,t:1,l:"parse(text)",n:"The caller hands in a stored row's text, a typed command's or an import's, as it is: parse neither trims it nor folds its case."},
-      {f:1,t:2,l:"parse(text, 64, make)",n:"The companion passes the names' bound and a function that builds the GameId. NameSyntax.parse is inline, so this runs inside the companion's own parse."},
-      {f:2,t:2,l:"isValid: length, then scan",self:true,n:"The length is compared with the bound first, so a text over it is refused before it is read; then one pass over the characters must end InSegment."},
-      {f:2,t:3,l:"GameId(text)",n:"For a valid text only: the public constructor builds the value."},
-      {f:3,t:2,l:"requireValid(text, 64)",n:"The constructor checks its text whoever calls it, so a parsed text is checked a second time. It passes: the check is the same one."},
-      {f:2,t:1,l:"success(name)",ret:true,n:"Result.success of the name."},
-      {f:2,t:4,l:"the constant phrase, never the text",n:"For a text that is not valid: a ValueFormatException whose expected is the grammar's phrase. It belongs to the failure model, in the same artifact."},
-      {f:2,t:1,l:"failure(exception)",ret:true,n:"Result.failure of that exception. Nothing is thrown."},
-      {f:1,t:0,l:"Result<GameId>",ret:true,n:"The caller handles both outcomes as a value; parse throws for no text."}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -2606,7 +3670,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });
