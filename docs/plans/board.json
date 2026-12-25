@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-24T15:10:40Z",
-  "asOf": "2026-12-24",
+  "generated": "2026-12-25T03:20:10Z",
+  "asOf": "2026-12-25",
   "tree": {
-    "ref": "main",
-    "sha": "07f6818"
+    "ref": "feat/issue-70-typed-settings",
+    "sha": "1b36133"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -106,6 +106,14 @@
       "top": "Logging events",
       "status": "built",
       "board": "docs/dashboards/logging-events/index.html"
+    },
+    {
+      "slug": "settings",
+      "name": "Settings",
+      "slot": 11,
+      "top": "Settings",
+      "status": "built",
+      "board": "docs/dashboards/settings/index.html"
     },
     {
       "slug": "repository-swap",
@@ -1626,9 +1634,9 @@
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "6 of 9 units landed; #71 in progress; #70 up next.",
+      "detail": "7 of 9 units landed; #70 complete, awaiting its landing; #72 up next.",
       "since": "2026-12-07T00:33:53Z",
-      "updated": "2026-12-24T04:24:45Z",
+      "updated": "2026-12-25T02:33:09Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -1636,13 +1644,13 @@
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 6,
+        "landed": 7,
         "total": 9
       },
       "active": false,
       "chain": {
         "total": 9,
-        "landed": 6,
+        "landed": 7,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -1650,14 +1658,14 @@
         "done": false,
         "current": [
           {
-            "issue": 71,
-            "slug": "storage-subscriptions-and-erasure",
+            "issue": 70,
+            "slug": "typed-settings",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 70,
-          "slug": "typed-settings",
+          "issue": 72,
+          "slug": "configuration",
           "blockedBy": []
         },
         "units": [
@@ -1701,13 +1709,13 @@
             "n": 7,
             "issue": 70,
             "name": "Typed settings",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 8,
             "issue": 71,
             "name": "Subscriptions and erasure",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 9,
@@ -1810,8 +1818,10 @@
         },
         {
           "issue": 71,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T15:34:42Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1878,8 +1888,10 @@
         },
         {
           "issue": 71,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T15:34:42Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -4084,7 +4096,9 @@
       "blocks": [
         {
           "issue": 71,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T15:34:42Z",
           "hold": "enables"
         },
         {
@@ -4386,29 +4400,179 @@
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
-      "system": "kotlinbottools",
-      "step": null,
-      "detail": "Filed as #70; its run has not started. It starts once #67 and #69 have landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/",
+      "branch": "feat/issue-70-typed-settings",
+      "system": "settings",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-25T02:33:09Z",
+      "updated": "2026-12-25T03:19:48Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T02:26:22Z",
+          "findings": {},
+          "severity": {
+            "minor": 2,
+            "other": 1
+          },
+          "route": "remediation",
+          "note": "The code has no finding. All 722 tests of the three modules this review ran passed, and none was skipped. Asked for: three gaps in the tests closed. They are the refusals given to a caller that is already cancelled, the refusals in the gating set, and the message of a refused write. The findings touch the tests against `InMemoryStorage`."
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "date": "2026-12-25",
+          "at": "2026-12-25T02:33:09Z",
+          "findings": {},
+          "severity": {
+            "minor": 0,
+            "other": 0
+          }
+        }
+      ],
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
-      "systemName": "KotlinBottools",
-      "run": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Settings",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T16:27:52Z",
+            "to": "2026-12-24T16:45:30Z",
+            "ms": 1058000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-24T16:45:30Z",
+            "to": "2026-12-24T16:45:30Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-24T16:45:30Z",
+            "to": "2026-12-24T16:51:53Z",
+            "ms": 383000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-25T01:36:30Z",
+            "to": "2026-12-25T02:07:24Z",
+            "ms": 1854000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-25T02:09:04Z",
+            "to": "2026-12-25T02:11:37Z",
+            "ms": 153000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-25T02:11:37Z",
+            "to": "2026-12-25T02:13:30Z",
+            "ms": 113000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-25T02:13:30Z",
+            "to": "2026-12-25T02:21:17Z",
+            "ms": 467000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T02:21:17Z",
+            "to": "2026-12-25T02:26:22Z",
+            "ms": 305000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T02:26:22Z",
+            "to": "2026-12-25T02:28:45Z",
+            "ms": 143000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T02:28:45Z",
+            "to": "2026-12-25T02:33:09Z",
+            "ms": 264000
+          }
+        ],
+        "activeMs": 4740000,
+        "untimed": 1,
+        "rows": 8,
+        "asBuilt": {
+          "as-planned": 6,
+          "amended": 1,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T02:26:22Z",
+            "findings": {},
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-12-25T02:33:09Z",
+            "findings": {},
+            "route": null
+          }
+        ],
+        "sized": "2026-12-24T16:27:52Z",
+        "merged": null
+      },
       "group": "4",
       "order": 7
     },
     {
       "issue": 71,
       "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 4,
       "waitsOn": [
@@ -4425,22 +4589,22 @@
         {
           "issue": 7,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 6,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dashboard.html",
       "folder": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/",
-      "branch": "feat/issue-71-subscriptions-and-erasure",
+      "branch": null,
       "system": "storage",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-24T14:16:28Z",
-      "updated": "2026-12-24T15:10:28Z",
+      "step": "landed",
+      "detail": "Landed in PR #90.",
+      "since": "2026-12-24T15:39:37Z",
+      "updated": "2026-12-24T15:39:37Z",
       "qa": [
         {
           "pass": 1,
@@ -4498,15 +4662,20 @@
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 90,
+        "merge": "8224a777693f7773dc284231bf987d31f00798c0",
+        "version": null,
+        "date": "2026-12-24"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Storage",
       "run": {
         "visits": [
@@ -4626,14 +4795,40 @@
             "from": "2026-12-24T14:13:14Z",
             "to": "2026-12-24T14:16:28Z",
             "ms": 194000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-24T14:16:28Z",
+            "to": "2026-12-24T15:21:41Z",
+            "ms": 3913000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-24T15:21:41Z",
+            "to": "2026-12-24T15:22:32Z",
+            "ms": 51000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-24T15:22:32Z",
+            "to": "2026-12-24T15:34:41Z",
+            "ms": 729000
           }
         ],
-        "activeMs": 9294000,
+        "activeMs": 13987000,
         "untimed": 1,
         "rows": 13,
         "asBuilt": {
-          "as-planned": 12,
-          "pending": 1
+          "as-planned": 13
         },
         "qa": [
           {
@@ -4668,7 +4863,7 @@
           }
         ],
         "sized": "2026-12-24T04:24:45Z",
-        "merged": null
+        "merged": "2026-12-24T15:34:41Z"
       },
       "group": "4",
       "order": 8
@@ -4712,10 +4907,12 @@
       "detail": "Filed as #72; its run has not started. It starts once #67 and #68 have landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "Bot runtime",
       "run": null,
       "group": "4",
@@ -7632,7 +7829,8 @@
         {
           "issue": 71,
           "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 72,
@@ -7643,6 +7841,13 @@
     }
   ],
   "unscheduled": [
+    {
+      "issue": 91,
+      "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
+      "labels": [],
+      "created": "2026-12-25",
+      "system": "text-codecs"
+    },
     {
       "issue": 89,
       "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",

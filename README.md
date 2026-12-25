@@ -26,7 +26,9 @@ durations, enums and lists); the named logging events: `EventName`, `EventCatalo
 stores: `AccountLinkStore`, `GuildSettingStore`, `JobStateStore`, `PluginKvStore` and `SubscriptionStore`, the failures they return
 (`StorageException`), the names of their data (`DataSetName`), `UserDataEraser`, which removes everything the stores hold of a person
 or a guild and reports what went (`ErasureReport`), and `InMemoryStorage`, which implements them all in memory. Extension functions
-read the paged lists as a `Flow` and are Experimental.
+read the paged lists as a `Flow` and are Experimental. Typed settings work over `GuildSettingStore`: a `Setting` holds a key, a
+`TextCodec` and an optional default, and `read`, `write`, `readFormatted` and `writeParsed` read and change a guild's value in the
+setting's type or as a person's text.
 
 ## What a consumer needs
 

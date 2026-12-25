@@ -242,6 +242,10 @@ Each with its owner:
   > `StoragePortsGateTest` reads the gate from their class files
   > ([its as-built record, §1](../69-storage-keyed-stores/final-implementation.md#1-what-was-built)).
 - **`mapFailure`:** the first unit with a second call site ([architecture §4](../architecture.md#4-non-goals)).
+
+  > **Dated note, 2026-12-24.** `typed-settings` (#70) has the first call site in `bottools-core`: its `read` passes a
+  > codec's failure on as the cause of a `Corrupt` ([its plan, §4](../70-typed-settings/plan.md#no-mapfailure-helper)). The
+  > helper waits for the second.
 - **A `detektTestFixtures` seed for the two guards:** whichever change first applies `java-test-fixtures` to a sample
   project (#65) or to `bottools-core` (#69).
 

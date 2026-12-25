@@ -1,5 +1,5 @@
 // text-codecs — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/text-codecs/index.html.
-// As-is at KotlinBottools feat/issue-67-text-codecs 1299c1c (2026-12-22), the text parsing vocabulary inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): the interfaces TextParser and TextCodec, the object TextCodecs that supplies the codecs, their seven internal classes and the internal helpers they share. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-70-typed-settings 1b36133 (2026-12-25), the text parsing vocabulary inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): the interfaces TextParser and TextCodec, the object TextCodecs that supplies the codecs, their seven internal classes and the internal helpers they share. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -19,8 +19,8 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             }
             failure  = container "Failure model and Result helpers" "BotToolsException, the stackless base of every expected failure, and ValueFormatException; foldFailure, flatMap, recoverFailure and suspendCatching." "bottools-core · com.spartanlabs.bottools.failure, .result" "Public"
             ids      = container "Ids and names" "GuildId, UserId, ChannelId, RoleId and MessageId over a snowflake; the six stored names SubscriptionKind, GameId, AccountKind, PluginId, JobId and SettingKey under one grammar." "bottools-core · com.spartanlabs.bottools.id" "Public"
-            // ---- planned, not built: the systems that will read and write text through the vocabulary ----
-            settings = container "Settings" "Setting<T>, a setting key with its codec and an optional default, and typed access to the settings port." "planned · bottools-core" "Public,Planned"
+            settings = container "Settings" "Setting<T>, a setting key with its codec and an optional default, and typed access to the settings a store keeps as text." "bottools-core · com.spartanlabs.bottools.setting" "Public"
+            // ---- planned, not built: the system that will read text through the vocabulary ----
             runtime  = container "Bot runtime" "Start-up and shutdown, the coroutine scope, the gateway and shard manager, the event registry and router, the plugin host, jobs, configuration and the built-in help and privacy commands." "planned · bottools-core" "Public,Planned"
         }
 
@@ -33,8 +33,9 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.text.classes -> kbt.text.codec "Implement"
         kbt.text.classes -> kbt.text.support "Build failures and read digits and case"
         kbt.text.support -> kbt.failure "Fails a read with ValueFormatException"
-        // ---- planned: every relationship below has a planned end ----
         kbt.settings -> kbt.text.codec "Decodes and encodes each setting with its TextCodec"
+        kbt.settings -> kbt.text.support "Words the refusal of a value"
+        // ---- planned: every relationship below has a planned end ----
         kbt.runtime -> kbt.text.parser "Configuration parses each key with a TextParser"
     }
 
@@ -43,11 +44,11 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        container kbt "Containers" "The text parsing vocabulary, the failure model it fails with and the ids it reads, and the planned systems that will build on it, dashed." {
+        container kbt "Containers" "The text parsing vocabulary, the failure model it fails with and the ids it reads, and the settings that store through it, and the planned system that will build on it, dashed." {
             include *
             autoLayout lr
         }
-        component kbt.text "Components" "The text parsing vocabulary as built at 1299c1c; the planned systems that will use it are drawn dashed." {
+        component kbt.text "Components" "The text parsing vocabulary as built at 1b36133; the planned system that will use it is drawn dashed." {
             include *
             autoLayout tb
         }

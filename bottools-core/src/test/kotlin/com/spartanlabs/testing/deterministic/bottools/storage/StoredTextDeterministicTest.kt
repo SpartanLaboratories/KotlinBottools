@@ -10,6 +10,7 @@ import com.spartanlabs.bottools.storage.StoredText
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 //endregion
 
@@ -40,6 +41,12 @@ class StoredTextDeterministicTest {
 
             assertEquals("It must not hold U+0000 or an unpaired surrogate", thrown.message)
         }
+    }
+
+    @Test
+    fun `isStorable answers true for exactly the storable texts`() {
+        storable.forEach { assertTrue(StoredText.isStorable(it)) }
+        broken.forEach { assertFalse(StoredText.isStorable(it)) }
     }
 
     @Test

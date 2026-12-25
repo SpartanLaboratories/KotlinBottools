@@ -151,6 +151,17 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   - `readFormatted` and `writeParsed` use `format` and `parse`; `writeParsed` stores `encode(parse(input))`, which is never
     refused, since a parsed value is held; `expects` is the phrase for an administrator's help;
   - the codecs define no `equals`, and a `Setting` compares by identity.
+
+  > **Dated note, 2026-12-24.** Closed by `typed-settings` (#70)
+  > ([its as-built record, §1](../70-typed-settings/final-implementation.md#1-what-was-built)). It goes further than this
+  > entry in two points, and one statement of the entry is untrue in one case:
+  > - the check of `decode(encode(value))` is made for every codec, at every typed write and for a default
+  >   ([its plan, §5.3](../70-typed-settings/plan.md#53-the-check-of-a-typed-value));
+  > - no store takes the stored text of a parsed value when it holds U+0000 or an unpaired surrogate, and `writeParsed`
+  >   returns a failure for it ([its plan, §5.6](../70-typed-settings/plan.md#56-a-persons-text));
+  > - a parsed value is not always held, although [§1](#1-published-artifacts) and this entry say so. The list codec's
+  >   `parse` accepts an item that its element codec parses to a value with an empty stored form, and its `encode` refuses
+  >   that list ([the consequences of #70, §5](../70-typed-settings/consequences.md#5-known-gaps)). #91 is to correct it.
 - **#71 `storage-subscriptions-and-erasure`** uses nothing of this change.
 - **#72 `configuration`:**
   - `ConfigKey<T>` holds a `TextParser<T>`, so a key and a setting of one type read the same spellings;
@@ -190,6 +201,9 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 - **A codec the library does not supply may not keep the contract.** The interface's KDoc asks for a strict `decode` and
   allows `encode` to refuse; nothing enforces either. A store that relies on one stored text per value relies on the codec,
   and the typed settings check `decode(encode(value))` for a codec that is not one of `TextCodecs` (#70).
+
+  > **Dated note, 2026-12-24.** The typed settings (#70) check it for every codec, those of `TextCodecs` included
+  > ([its plan, §5.3](../70-typed-settings/plan.md#53-the-check-of-a-typed-value)).
 - **The stored duration is the standard library's text.** A Kotlin release that changed `Duration.toIsoString()` would make
   stored durations undecodable under the strict `decode`; the deterministic table fails on that move, and the remedy is the
   codec's own formatter ([plan §3](plan.md#3-assumptions)).
@@ -248,6 +262,9 @@ Each with its owner:
 
 - **The typed settings,** which hold a `TextCodec<T>`, rely on a supplied codec's `encode` refusing an unheld value, and check
   `decode(encode(value))` for a codec the library does not supply: #70.
+
+  > **Dated note, 2026-12-24.** Closed by `typed-settings` (#70)
+  > ([its as-built record, §1](../70-typed-settings/final-implementation.md#1-what-was-built)).
 - **The configuration reader** and `BotConfig`'s value types, which hold a `TextParser<T>`: #72.
 - **The legacy property commands,** replaced by `property<T>(setting)`: the command model (#5); the files leave with
   `legacy/` in Phase 17 (#16).

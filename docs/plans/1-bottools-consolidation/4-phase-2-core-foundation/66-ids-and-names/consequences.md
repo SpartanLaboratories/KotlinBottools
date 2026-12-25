@@ -152,6 +152,11 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 - **#70 `typed-settings`:** `Setting<T>` holds a `SettingKey`; setting constants are extension properties on
   `SettingKey.Companion` in the module that owns them; a key read from text goes through `SettingKey.parse`, which neither
   trims nor folds case.
+
+  > **Dated note, 2026-12-24.** Closed by `typed-settings` (#70): a `Setting` holds a `SettingKey`
+  > ([its as-built record, §1](../70-typed-settings/final-implementation.md#1-what-was-built)). A `Setting` itself is no
+  > extension property: it is a `val` with an initializer in the module that owns it
+  > ([its plan, §5.2](../70-typed-settings/plan.md#52-settingt)).
 - **#71 `storage-subscriptions-and-erasure`:** `SubscriptionKind` is the subscription key's kind; `UserId` is the subject's
   id, with `Nobody` the sealed absence and never `UserId(0)`; the dataset name `kv.<pluginId>` is checked at `DataSetName`'s
   bound.

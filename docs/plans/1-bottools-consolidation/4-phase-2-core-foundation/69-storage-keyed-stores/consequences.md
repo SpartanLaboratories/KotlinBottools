@@ -154,6 +154,9 @@ What the change provides to other units, and what each of them must honour, is i
 - **#67 `text-codecs`** and **#68 `logging-events`** (landed) provide nothing to this change.
 - **#70 `typed-settings`** builds on `GuildSettingStore`. `TextCodecs.text` accepts texts that a store refuses, so that unit
   settles how `writeParsed` reports such an input.
+
+  > **Dated note, 2026-12-24.** Closed by `typed-settings` (#70): `writeParsed` returns a `ValueFormatException` for such
+  > an input, and does not call the store ([its plan, §5.6](../70-typed-settings/plan.md#56-a-persons-text)).
 - **#71 `storage-subscriptions-and-erasure`** extends `InMemoryStorage`, the second test store, the suite and the gate test
   in place. Its own store keeps the rules that hold for every store
   ([plan §5.2](plan.md#52-rules-that-hold-for-every-store)), and it gives a subscription's target a length limit of its own.
@@ -245,6 +248,9 @@ is `inline`. Called from another module by hand, the four stores returned what t
 open, with its owner:
 
 - **Typed access to settings:** #70.
+
+  > **Dated note, 2026-12-24.** Closed by `typed-settings` (#70)
+  > ([its as-built record, §1](../70-typed-settings/final-implementation.md#1-what-was-built)).
 - **The subscriptions, the erasure, the `Flow` page helpers and the completed suite:** #71.
 
   > **Dated note, 2026-12-24.** Closed by `storage-subscriptions-and-erasure` (#71)

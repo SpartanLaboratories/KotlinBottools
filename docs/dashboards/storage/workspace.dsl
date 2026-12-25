@@ -1,5 +1,5 @@
 // storage — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/storage/index.html.
-// As-is at KotlinBottools feat/issue-71-subscriptions-and-erasure 07f6818 (2026-12-24), the stores inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): four keyed stores, the subscriptions and the erasure of a user's or a guild's data, each behind an opt-in for its implementers, the failures they return, the names and values they take, the page helpers, the in-memory storage and the unpublished contract suite. The SQLite storage is planned. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-70-typed-settings 1b36133 (2026-12-25), the stores inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): four keyed stores, the subscriptions and the erasure of a user's or a guild's data, each behind an opt-in for its implementers, the failures they return, the names and values they take, the page helpers, the in-memory storage and the unpublished contract suite. The SQLite storage is planned. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -25,7 +25,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
                 report        = component "ErasureReport" "How much an erasure removed, by the name of the set of data; two reports add up." "final class" "Public"
                 paging        = component "MAX_PAGE_LIMIT" "The most entries one page may ask for, 1000; its check is internal." "constant" "Public"
                 // ---- internals ----
-                textRule      = component "StoredText" "Refuses a text a store could not return as it was given: U+0000 or an unpaired surrogate, a key or an account outside 1 to 256 characters, and a target outside 1 to 2048. It holds the order of texts too, by their UTF-8 bytes." "internal object" "Internal"
+                textRule      = component "StoredText" "Refuses a text a store could not return as it was given: U+0000 or an unpaired surrogate, a key or an account outside 1 to 256 characters, and a target outside 1 to 2048. It answers the first as a question too, and holds the order of texts, by their UTF-8 bytes." "internal object" "Internal"
                 rowIndex      = component "SubscriptionRows" "The subscriptions in memory: all of them by guild, and the unpaused ones by kind in due order." "internal class" "Internal"
                 // ---- unpublished: the test fixtures ----
                 contract      = component "The contract suite" "One abstract test class for each store and one for the eraser, 113 cases in all, run over any implementation a subclass supplies. No publication carries it." "test fixtures · unpublished" "Standalone"
@@ -34,8 +34,8 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             }
             ids      = container "Ids and names" "GuildId, UserId, ChannelId, RoleId and MessageId over a snowflake; the six stored names SubscriptionKind, GameId, AccountKind, PluginId, JobId and SettingKey under one grammar." "bottools-core · com.spartanlabs.bottools.id" "Public"
             failure  = container "Failure model and Result" "BotToolsException, the stackless base of every expected failure, and the helpers over kotlin.Result." "bottools-core · com.spartanlabs.bottools.failure, .result" "Public"
+            settings     = container "Settings" "Setting<T>, a setting key with its codec and an optional default, and typed access to the settings a store keeps as text." "bottools-core · com.spartanlabs.bottools.setting" "Public"
             // ---- planned, not built: the systems that will store through it ----
-            settings     = container "Settings" "Typed access to guild settings: a setting key with its codec and an optional default." "planned · bottools-core" "Public,Planned"
             commandModel = container "Command model" "One immutable command definition turned into a slash registration, a typed parser and generated help." "planned · bottools-core" "Public,Planned"
             runtime      = container "Bot runtime" "Start-up and shutdown, the coroutine scope, the gateway, the event router, the plugin host, jobs and configuration." "planned · bottools-core" "Public,Planned"
             stats        = container "Stats framework" "The provider SPI, account links, the match tracker and game news." "planned · bottools-stats" "Public,Planned"
@@ -78,10 +78,12 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.storage.subValues -> kbt.ids "Hold ids and a kind"
         kbt.storage.dataSet -> kbt.ids "Uses the names' grammar"
         kbt.storage.failures -> kbt.failure "Extends BotToolsException"
+        kbt.settings -> kbt.storage.guildSettings "Reads and sets one text for each typed call"
+        kbt.settings -> kbt.storage.textRule "Asks whether a typed text can be stored"
+        kbt.settings -> kbt.storage.failures "Reports a text that does not decode as Corrupt"
         // ---- planned: every relationship below has a planned end ----
         kbt.storage.sqlite -> kbt.storage.links "Will implement, with the other stores and the eraser"
         kbt.storage.contract -> kbt.storage.sqlite "Will run its cases over it"
-        kbt.settings -> kbt.storage.guildSettings "Typed reads and writes of a guild's settings"
         kbt.commandModel -> kbt.storage "Guild settings and a command's entries"
         kbt.runtime -> kbt.storage "Job states, a plugin's entries and erasure"
         kbt.stats -> kbt.storage "Account links and subscriptions"
@@ -92,11 +94,11 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        container kbt "Containers" "Storage, the ids and names that key its rows, the failure model its failures extend, and the planned systems that will store through it, dashed." {
+        container kbt "Containers" "Storage, the ids and names that key its rows, the failure model its failures extend, the settings that read and write through it, and the planned systems that will store through it, dashed." {
             include *
             autoLayout lr
         }
-        component kbt.storage "Components" "The stores, the eraser and the in-memory storage as built at 07f6818; the SQLite storage and the systems that will use them are drawn dashed." {
+        component kbt.storage "Components" "The stores, the eraser and the in-memory storage as built at 1b36133; the SQLite storage and the systems that will use them are drawn dashed." {
             include *
             autoLayout tb
         }

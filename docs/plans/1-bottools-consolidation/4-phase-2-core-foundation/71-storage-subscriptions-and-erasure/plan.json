@@ -8,7 +8,7 @@
   "title": "Subscriptions and erasure",
   "issueTitle": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
   "function": "`bottools-core` can store a person's game accounts, a guild's settings, a job's state and a plugin's entries, but not what a bot polls, and it cannot erase a person's data in one step. This run adds the last two of the six storage ports. `SubscriptionStore` records which channel follows which source, how far each poll came and whether it still works, and returns the most overdue subscriptions first. `UserDataEraser` erases what every store holds of a person or a guild in one atomic operation and reports the counts. `InMemoryStorage` then implements all six ports, `Flow` helpers read the paged lists, and the contract suite covers every port, which meets the first acceptance criterion of #4. The durable store follows in #6. Unit 8 of #4, with the version kept at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-24T04:24:45Z",
   "parent": {
     "issue": 4,
@@ -21,7 +21,668 @@
     "sha": "beedfda1add0302d131269eed6a24b318e115ba7",
     "date": "2026-12-23"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "8224a777693f7773dc284231bf987d31f00798c0",
+    "merge": "8224a777693f7773dc284231bf987d31f00798c0",
+    "pr": 90,
+    "date": "2026-12-24",
+    "at": "2026-12-24T15:34:41Z",
+    "footprint": {
+      "computed": {
+        "base": "2dd937d",
+        "merge": "8224a77",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 85,
+        "add": 44410,
+        "del": 10123,
+        "byKind": {
+          "code": {
+            "files": 24,
+            "add": 2319,
+            "del": 51
+          },
+          "tests": {
+            "files": 16,
+            "add": 1263,
+            "del": 39
+          },
+          "dump": {
+            "files": 1,
+            "add": 116,
+            "del": 1
+          },
+          "documents": {
+            "files": 12,
+            "add": 3419,
+            "del": 4
+          },
+          "boards": {
+            "files": 32,
+            "add": 37293,
+            "del": 10028
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 41,
+          "add": 40694,
+          "del": 10028,
+          "kinds": {
+            "documents": 3401,
+            "boards": 47321
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 24,
+              "add": 39066,
+              "del": 9452,
+              "kinds": {
+                "documents": 3401,
+                "boards": 45117
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 21,
+                  "add": 38091,
+                  "del": 9287,
+                  "kinds": {
+                    "documents": 3401,
+                    "boards": 43977
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/",
+                      "files": 18,
+                      "add": 37462,
+                      "del": 9231,
+                      "kinds": {
+                        "documents": 3401,
+                        "boards": 43292
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 17,
+              "add": 1628,
+              "del": 576,
+              "kinds": {
+                "boards": 2204
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/storage/",
+                  "files": 4,
+                  "add": 1342,
+                  "del": 354,
+                  "kinds": {
+                    "boards": 1696
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/ids-and-names/",
+                  "files": 4,
+                  "add": 76,
+                  "del": 56,
+                  "kinds": {
+                    "boards": 132
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/logging-events/",
+                  "files": 2,
+                  "add": 28,
+                  "del": 28,
+                  "kinds": {
+                    "boards": 56
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/text-codecs/",
+                  "files": 2,
+                  "add": 28,
+                  "del": 28,
+                  "kinds": {
+                    "boards": 56
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 41,
+          "add": 3698,
+          "del": 91,
+          "kinds": {
+            "code": 2370,
+            "tests": 1302,
+            "dump": 117
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 40,
+              "add": 3582,
+              "del": 90,
+              "kinds": {
+                "code": 2370,
+                "tests": 1302
+              },
+              "system": null,
+              "systems": 1,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 16,
+                  "add": 1263,
+                  "del": 39,
+                  "kinds": {
+                    "tests": 1302
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 16,
+                      "add": 1263,
+                      "del": 39,
+                      "kinds": {
+                        "tests": 1302
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 19,
+                  "add": 1251,
+                  "del": 35,
+                  "kinds": {
+                    "code": 1286
+                  },
+                  "system": "storage",
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 19,
+                      "add": 1251,
+                      "del": 35,
+                      "kinds": {
+                        "code": 1286
+                      },
+                      "system": "storage"
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/testFixtures/",
+                  "files": 5,
+                  "add": 1068,
+                  "del": 16,
+                  "kinds": {
+                    "code": 1084
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/testFixtures/kotlin/",
+                      "files": 5,
+                      "add": 1068,
+                      "del": 16,
+                      "kinds": {
+                        "code": 1084
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "bottools-core/api/",
+              "files": 1,
+              "add": 116,
+              "del": 1,
+              "kinds": {
+                "dump": 117
+              },
+              "system": null
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dashboard.html",
+          "add": 9958,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+          "add": 3293,
+          "del": 2425,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.js",
+          "add": 3258,
+          "del": 2390,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.json",
+          "add": 3258,
+          "del": 2390,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/plan.js",
+          "add": 4304,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/plan.json",
+          "add": 4301,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/plan.md",
+          "add": 2846,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
+          "add": 1897,
+          "del": 676,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/plan.js",
+          "add": 1896,
+          "del": 675,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/plan.json",
+          "add": 1896,
+          "del": 675,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/storage/index.html",
+          "add": 680,
+          "del": 186,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/storage/content.json",
+          "add": 625,
+          "del": 149,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/SubscriptionStoreContract.kt",
+          "add": 655,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 325,
+          "del": 55,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 325,
+          "del": 55,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 325,
+          "del": 55,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/UserDataEraserContract.kt",
+          "add": 354,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt",
+          "add": 336,
+          "del": 7,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePagesTest.kt",
+          "add": 296,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 233,
+          "del": 42,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/consequences.md",
+          "add": 260,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionStore.kt",
+          "add": 257,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/final-implementation.md",
+          "add": 230,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt",
+          "add": 188,
+          "del": 17,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 198,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 198,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoragePages.kt",
+          "add": 177,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 86,
+          "del": 64,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/InMemoryStorageNonFunctionalTest.kt",
+          "add": 124,
+          "del": 19,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionRows.kt",
+          "add": 135,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
+          "add": 122,
+          "del": 3,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "add": 116,
+          "del": 1,
+          "bin": false,
+          "kind": "dump",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 55,
+          "del": 33,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/ErasureReportTest.kt",
+          "add": 84,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/ids-and-names/index.html",
+          "add": 47,
+          "del": 37,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionHealth.kt",
+          "add": 75,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/ErasureReport.kt",
+          "add": 69,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/Subscription.kt",
+          "add": 68,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/UserDataEraser.kt",
+          "add": 68,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/storage/SuspendingStorage.kt",
+          "add": 65,
+          "del": 3,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionKey.kt",
+          "add": 66,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/ErasureReportDeterministicTest.kt",
+          "add": 62,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/StoredValuesNonFunctionalTest.kt",
+          "add": 58,
+          "del": 3,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionSubject.kt",
+          "add": 48,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/DuePosition.kt",
+          "add": 47,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "docs/dashboards/logging-events/index.html",
+          "add": 23,
+          "del": 23,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/text-codecs/index.html",
+          "add": 23,
+          "del": 23,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/storage/workspace.dsl",
+          "add": 30,
+          "del": 12,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/StorageUnderTest.kt",
+          "add": 31,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoredText.kt",
+          "add": 22,
+          "del": 6,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        }
+      ],
+      "rest": {
+        "files": 35,
+        "add": 317,
+        "del": 85
+      }
+    }
+  },
   "systems": [
     {
       "slug": "storage",
@@ -33,10 +694,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-24T14:16:28Z",
-    "updated": "2026-12-24T15:19:54Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-24T15:39:37Z",
+    "updated": "2026-12-24T15:39:37Z",
+    "detail": "Landed in PR #90.",
     "steps": [
       "sizing",
       "interview",
@@ -51,9 +712,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -385,9 +1044,8 @@
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-24T15:19:54Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-24T15:39:37Z"
     },
     "history": {
       "sizing": [
@@ -1146,6 +1804,99 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-24T14:16:28Z",
+          "ended": "2026-12-24T15:21:41Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-24T15:19:54Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-24T14:16:28Z",
+                "finished": "2026-12-24T14:31:34Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-24T14:31:34Z",
+                "finished": "2026-12-24T14:46:45Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-24T14:46:45Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-24T14:46:45Z",
+                "finished": "2026-12-24T15:03:04Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-24T15:03:04Z",
+                "finished": "2026-12-24T15:03:04Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-24T15:03:04Z",
+                "finished": "2026-12-24T15:10:28Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-24T15:10:28Z",
+                "finished": "2026-12-24T15:19:54Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-24T15:21:41Z",
+          "ended": "2026-12-24T15:22:32Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-24T15:21:41Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-24T15:22:32Z",
+          "ended": "2026-12-24T15:39:37Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-24T15:35:38Z"
+          },
+          "detail": "Landed in PR #90."
+        }
       ]
     },
     "next": null,
@@ -1322,6 +2073,13 @@
       "date": "2026-12-24",
       "ref": "plan.md",
       "note": "seven stages, from the shared rules and the values to a last one that proves the module, what it publishes and the API reference, with the consequences; the plan adds the options it weighed on the starting cursor, a change to a missing row, the next poll time after a resume, the last error, the order of a key, a total in the report and the place of a `@Suppress` reason, and the phase design carries a dated note on the points this unit settles"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-24",
+      "ref": "PR #90",
+      "note": "merged as 8224a77"
     }
   ],
   "trail": [
@@ -1505,6 +2263,22 @@
       "date": "2026-12-24",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "Landed in PR #90, merge 8224a77",
+      "ref": "PR #90"
     }
   ],
   "rows": [
@@ -1591,65 +2365,6 @@
           "link": "plan.md#1-requirements"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`SubscriptionStore` was built over `SubscriptionKey`, which holds the guild, the channel, the kind and the target. One target under each guild, channel and kind was stored as a subscription of its own.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The person was stored in the row as its `SubscriptionSubject`, `Nobody` or a `User`, outside the key. No later call changes it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`subscribe` was built to return the row that is there, whatever the other arguments are. A test gives it another person, time and cursor for a paused row, and nothing of the row changes.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`subscribe` was given a `cursor` that is the empty text unless the caller passes one, and a new row starts from it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`recordSuccess`, `recordFailure`, `pause` and `resume` were built to return `NotFound` of `core.subscriptions` for a row that is not there, and a read after each still finds none.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A target of no characters or of more than 2048 was refused as the key was made. The longest one, 2048 characters of two UTF-16 units each, was stored and returned as it was given.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionStore.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionKey.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionSubject.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/Subscription.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/DataSetName.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoredText.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/SubscriptionStoreContract.kt"
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of `StoredTextDeterministicTest` names the order of texts, which the plan gives no text for.",
-            "why": "The class gained cases that its KDoc did not cover.",
-            "when": "recorded at stage s6, Documents and comments",
-            "ref": "final-implementation.md#some-tests-are-arranged-and-described-otherwise"
-          },
-          {
-            "what": "The KDoc of each of the six ports also says where the work of a call runs: that is the implementation's choice, and the caller resumes in its own coroutine context. For it `AccountLinkStore.kt`, `GuildSettingStore.kt` and `JobStateStore.kt` change too, by their KDoc alone, so nine landed main files change and not six. `AccountLinkStore` also says that a linked account can identify a person and that nothing there encrypts it.",
-            "why": "A consumer reads the API reference without the plan, so what a caller relies on stands there.",
-            "when": "at the Document step, as the documentation was reconciled",
-            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
-          },
-          {
-            "what": "The KDoc of `SubscriptionSubject` says what an erasure of the person does, where the plan's text says where the subject is stored. The operations of `SubscriptionStore` stand in three regions, and `StoredText` has a line comment that its listing lacks.",
-            "why": "A KDoc states what a type guarantees, and stays true when the way the rows are kept changes.",
-            "when": "at the Document step, as the documentation was reconciled",
-            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1761,6 +2476,65 @@
         ],
         "source": "plan.md §5.2 to §5.4, §6.1 to §6.3, §8.2, §9",
         "link": "plan.md#53-the-values"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`SubscriptionStore` was built over `SubscriptionKey`, which holds the guild, the channel, the kind and the target. One target under each guild, channel and kind was stored as a subscription of its own.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The person was stored in the row as its `SubscriptionSubject`, `Nobody` or a `User`, outside the key. No later call changes it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`subscribe` was built to return the row that is there, whatever the other arguments are. A test gives it another person, time and cursor for a paused row, and nothing of the row changes.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`subscribe` was given a `cursor` that is the empty text unless the caller passes one, and a new row starts from it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`recordSuccess`, `recordFailure`, `pause` and `resume` were built to return `NotFound` of `core.subscriptions` for a row that is not there, and a read after each still finds none.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A target of no characters or of more than 2048 was refused as the key was made. The longest one, 2048 characters of two UTF-16 units each, was stored and returned as it was given.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionStore.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionKey.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionSubject.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/Subscription.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/DataSetName.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoredText.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/SubscriptionStoreContract.kt"
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of `StoredTextDeterministicTest` names the order of texts, which the plan gives no text for.",
+            "why": "The class gained cases that its KDoc did not cover.",
+            "when": "recorded at stage s6, Documents and comments",
+            "ref": "final-implementation.md#some-tests-are-arranged-and-described-otherwise"
+          },
+          {
+            "what": "The KDoc of each of the six ports also says where the work of a call runs: that is the implementation's choice, and the caller resumes in its own coroutine context. For it `AccountLinkStore.kt`, `GuildSettingStore.kt` and `JobStateStore.kt` change too, by their KDoc alone, so nine landed main files change and not six. `AccountLinkStore` also says that a linked account can identify a person and that nothing there encrypts it.",
+            "why": "A consumer reads the API reference without the plan, so what a caller relies on stands there.",
+            "when": "at the Document step, as the documentation was reconciled",
+            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
+          },
+          {
+            "what": "The KDoc of `SubscriptionSubject` says what an erasure of the person does, where the plan's text says where the subject is stored. The operations of `SubscriptionStore` stand in three regions, and `StoredText` has a line comment that its listing lacks.",
+            "why": "A KDoc states what a type guarantees, and stays true when the way the rows are kept changes.",
+            "when": "at the Document step, as the documentation was reconciled",
+            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
+          }
+        ]
       }
     },
     {
@@ -1838,56 +2612,6 @@
           "link": "plan.md#53-the-values"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`SubscriptionHealth` was built with the six: the last poll, the last success, the next poll, the failures in a row, the last error and whether the row is paused. It refuses a negative count, and each time is kept in whole milliseconds.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`recordFailure` was built to count the failure and pause the row at `pauseAfter`, or past it, in one step, and to return the updated row. Failures recorded at once were each counted, and each call returned its own count.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`resume` was made the one call that ends a pause: a success or a failure recorded for a paused row left it paused.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`resume` was given the time of the next poll as `nextPollAt`, and it sets the count of failures back to 0.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`recordSuccess` and `resume` were built to leave the last error empty, `recordSuccess` on a paused row too.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`pause` was built to store its reason as the last error and to change nothing else but the pause. Pausing again replaces the reason.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionHealth.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionStore.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/RecordedTime.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/SubscriptionStoreContract.kt"
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of `RecordedTimeDeterministicTest` names the time before the epoch, which the plan gives no text for.",
-            "why": "The class gained cases that its KDoc did not cover.",
-            "when": "recorded at stage s6, Documents and comments",
-            "ref": "final-implementation.md#some-tests-are-arranged-and-described-otherwise"
-          },
-          {
-            "what": "The gating set also checks that a paused subscription stays paused and listed whatever is recorded for it, and that a stored time holds the whole millisecond it is in.",
-            "why": "The smoke set then holds the pause and the cut of a time by itself.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-gating-set-has-three-more-cases"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1995,6 +2719,56 @@
         ],
         "source": "plan.md §5.3, §5.4, §6.2, §6.5, §8.2, §9",
         "link": "plan.md#54-transitions"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`SubscriptionHealth` was built with the six: the last poll, the last success, the next poll, the failures in a row, the last error and whether the row is paused. It refuses a negative count, and each time is kept in whole milliseconds.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`recordFailure` was built to count the failure and pause the row at `pauseAfter`, or past it, in one step, and to return the updated row. Failures recorded at once were each counted, and each call returned its own count.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`resume` was made the one call that ends a pause: a success or a failure recorded for a paused row left it paused.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`resume` was given the time of the next poll as `nextPollAt`, and it sets the count of failures back to 0.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`recordSuccess` and `resume` were built to leave the last error empty, `recordSuccess` on a paused row too.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`pause` was built to store its reason as the last error and to change nothing else but the pause. Pausing again replaces the reason.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionHealth.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionStore.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/RecordedTime.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/SubscriptionStoreContract.kt"
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of `RecordedTimeDeterministicTest` names the time before the epoch, which the plan gives no text for.",
+            "why": "The class gained cases that its KDoc did not cover.",
+            "when": "recorded at stage s6, Documents and comments",
+            "ref": "final-implementation.md#some-tests-are-arranged-and-described-otherwise"
+          },
+          {
+            "what": "The gating set also checks that a paused subscription stays paused and listed whatever is recorded for it, and that a stored time holds the whole millisecond it is in.",
+            "why": "The smoke set then holds the pause and the cut of a time by itself.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-gating-set-has-three-more-cases"
+          }
+        ]
       }
     },
     {
@@ -2073,61 +2847,6 @@
           "link": "consequences.md#23-documents-and-boards"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`subscriptionsDue` was built to return the rows of one kind that are not paused and whose next poll time is at or before `now`, the most overdue first.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Rows due at the same time were ordered by guild and channel, each by its id, and then by target, in the order of its UTF-8 bytes.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A page was built to go on after a `DuePosition`, the next poll time and the key of the last row received. A scan that recorded each row as it went met every row once, and one went on after a row that was gone. A position of another kind is refused.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`subscriptionsOf` was built to list a guild's rows by channel, kind and target, the paused ones included. A position of another guild is refused.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionStore.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/DuePosition.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionRows.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoredText.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/SubscriptionStoreContract.kt"
-        ],
-        "changes": [
-          {
-            "what": "In `StoredValuesTest`, the region of the recorded times is named \"Stored times and positions\".",
-            "why": "Each region holds the cases of one behaviour, as in the other classes of the set. The cases are the plan's.",
-            "when": "recorded at stage s6, Documents and comments",
-            "ref": "final-implementation.md#some-tests-are-arranged-and-described-otherwise"
-          },
-          {
-            "what": "The gating set also checks that entries and subscriptions are listed by the UTF-8 bytes of their texts, in a guild's list and in a due read, and the load case also times a due page and a guild's page read after a position.",
-            "why": "The smoke set then holds the order of texts by itself, and the load case holds the cost of the later pages of a scan and not only of the first.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-gating-set-has-three-more-cases"
-          },
-          {
-            "what": "The load tests were given a case that also times a page of due subscriptions and one of a guild's subscriptions after a position deep in the data: with 100,000 rows before it, a page has to stay within ten times its cost with 1,000.",
-            "why": "A read that walks from the first row up to its position is found only by a page that lies deep in the data.",
-            "when": "at the Correction of Quality Review 2",
-            "ref": "final-implementation.md#the-cost-of-a-page-is-measured-deep-in-the-data-and-beside-paused-subscriptions-too"
-          },
-          {
-            "what": "The load tests were given a case on the paused subscriptions a due read leaves out: with 100,000 of them that would come before its page, the page has to stay within ten times its cost with 1,000.",
-            "why": "A read that kept paused rows in the due order and skipped them would grow slower with each one. Tried so, the case fails at 375 times the cost.",
-            "when": "at the Correction of Quality Review 3",
-            "ref": "final-implementation.md#the-cost-of-a-page-is-measured-deep-in-the-data-and-beside-paused-subscriptions-too"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2226,6 +2945,61 @@
         ],
         "source": "plan.md §5.2, §5.5, §6.1 to §6.5, §8.2, §9",
         "link": "plan.md#55-order-and-pages"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`subscriptionsDue` was built to return the rows of one kind that are not paused and whose next poll time is at or before `now`, the most overdue first.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Rows due at the same time were ordered by guild and channel, each by its id, and then by target, in the order of its UTF-8 bytes.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A page was built to go on after a `DuePosition`, the next poll time and the key of the last row received. A scan that recorded each row as it went met every row once, and one went on after a row that was gone. A position of another kind is refused.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`subscriptionsOf` was built to list a guild's rows by channel, kind and target, the paused ones included. A position of another guild is refused.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionStore.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/DuePosition.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionRows.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoredText.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/SubscriptionStoreContract.kt"
+        ],
+        "changes": [
+          {
+            "what": "In `StoredValuesTest`, the region of the recorded times is named \"Stored times and positions\".",
+            "why": "Each region holds the cases of one behaviour, as in the other classes of the set. The cases are the plan's.",
+            "when": "recorded at stage s6, Documents and comments",
+            "ref": "final-implementation.md#some-tests-are-arranged-and-described-otherwise"
+          },
+          {
+            "what": "The gating set also checks that entries and subscriptions are listed by the UTF-8 bytes of their texts, in a guild's list and in a due read, and the load case also times a due page and a guild's page read after a position.",
+            "why": "The smoke set then holds the order of texts by itself, and the load case holds the cost of the later pages of a scan and not only of the first.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-gating-set-has-three-more-cases"
+          },
+          {
+            "what": "The load tests were given a case that also times a page of due subscriptions and one of a guild's subscriptions after a position deep in the data: with 100,000 rows before it, a page has to stay within ten times its cost with 1,000.",
+            "why": "A read that walks from the first row up to its position is found only by a page that lies deep in the data.",
+            "when": "at the Correction of Quality Review 2",
+            "ref": "final-implementation.md#the-cost-of-a-page-is-measured-deep-in-the-data-and-beside-paused-subscriptions-too"
+          },
+          {
+            "what": "The load tests were given a case on the paused subscriptions a due read leaves out: with 100,000 of them that would come before its page, the page has to stay within ten times its cost with 1,000.",
+            "why": "A read that kept paused rows in the due order and skipped them would grow slower with each one. Tried so, the case fails at 375 times the cost.",
+            "when": "at the Correction of Quality Review 3",
+            "ref": "final-implementation.md#the-cost-of-a-page-is-measured-deep-in-the-data-and-beside-paused-subscriptions-too"
+          }
+        ]
       }
     },
     {
@@ -2263,43 +3037,6 @@
           "link": "../architecture.md#76-storage-ports"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`UserDataEraser` was built as a port of its own, and each of its two erasures runs as one step over every store. Readers on real threads found all of the data or none of it, and of four erasures at once one removed everything.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`eraseUser` was built to remove the person's account links, the subscriptions whose subject they are in any guild, and the plugin entries they own, alone or as a member of a guild.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`eraseGuild` was built to remove the guild's subscriptions, its settings, and the plugin entries of the guild and of its members.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`eraseGuild` was built to leave account links alone, and a test finds the links of a guild's members still there after it.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/UserDataEraser.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionRows.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/UserDataEraserContract.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/StorageUnderTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of `UserDataEraser` also says that no call undoes an erasure.",
-            "why": "A consumer reads the API reference without the plan, so what cannot be undone stands there.",
-            "when": "at the Document step, as the documentation was reconciled",
-            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2385,6 +3122,43 @@
         ],
         "source": "plan.md §5.6, §6.5, §6.6, §8.2, §9",
         "link": "plan.md#56-erasure"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`UserDataEraser` was built as a port of its own, and each of its two erasures runs as one step over every store. Readers on real threads found all of the data or none of it, and of four erasures at once one removed everything.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`eraseUser` was built to remove the person's account links, the subscriptions whose subject they are in any guild, and the plugin entries they own, alone or as a member of a guild.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`eraseGuild` was built to remove the guild's subscriptions, its settings, and the plugin entries of the guild and of its members.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`eraseGuild` was built to leave account links alone, and a test finds the links of a guild's members still there after it.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/UserDataEraser.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionRows.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/UserDataEraserContract.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/StorageUnderTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of `UserDataEraser` also says that no call undoes an erasure.",
+            "why": "A consumer reads the API reference without the plan, so what cannot be undone stands there.",
+            "when": "at the Document step, as the documentation was reconciled",
+            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
+          }
+        ]
       }
     },
     {
@@ -2430,43 +3204,6 @@
           "link": "plan.md#no-total-in-the-report"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`ErasureReport` was built over a sorted copy of its counts, one for each dataset, that nobody can change. A negative count is refused.",
-            "state": "as-planned"
-          },
-          {
-            "text": "An erasure of a person was built to always name `core.account_links` and `core.subscriptions`, and one of a guild `core.subscriptions` and `core.guild_settings`, with 0 where nothing was found.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A plugin's dataset was named only when an entry of that plugin was removed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`plus` was built to add the counts name by name and to keep the names of both reports. A sum past an `Int` is refused with `ArithmeticException`, and `ErasureReport.Empty` changes nothing it is added to.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/ErasureReport.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/ErasureReportTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/ErasureReportDeterministicTest.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/UserDataEraserContract.kt"
-        ],
-        "changes": [
-          {
-            "what": "The cases of `ErasureReportTest` stand in regions, some of them in another order than the plan's table.",
-            "why": "Each region holds the cases of one behaviour, as in the other classes of the set. The cases are the plan's.",
-            "when": "recorded at stage s6, Documents and comments",
-            "ref": "final-implementation.md#some-tests-are-arranged-and-described-otherwise"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2545,6 +3282,43 @@
         ],
         "source": "plan.md §5.6, §5.7, §6.6, §8.3, §8.4",
         "link": "plan.md#57-the-report"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`ErasureReport` was built over a sorted copy of its counts, one for each dataset, that nobody can change. A negative count is refused.",
+            "state": "as-planned"
+          },
+          {
+            "text": "An erasure of a person was built to always name `core.account_links` and `core.subscriptions`, and one of a guild `core.subscriptions` and `core.guild_settings`, with 0 where nothing was found.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A plugin's dataset was named only when an entry of that plugin was removed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`plus` was built to add the counts name by name and to keep the names of both reports. A sum past an `Int` is refused with `ArithmeticException`, and `ErasureReport.Empty` changes nothing it is added to.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/ErasureReport.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/ErasureReportTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/ErasureReportDeterministicTest.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/UserDataEraserContract.kt"
+        ],
+        "changes": [
+          {
+            "what": "The cases of `ErasureReportTest` stand in regions, some of them in another order than the plan's table.",
+            "why": "Each region holds the cases of one behaviour, as in the other classes of the set. The cases are the plan's.",
+            "when": "recorded at stage s6, Documents and comments",
+            "ref": "final-implementation.md#some-tests-are-arranged-and-described-otherwise"
+          }
+        ]
       }
     },
     {
@@ -2598,52 +3372,6 @@
           "link": "plan.md#no-helpers-for-the-lists-that-are-not-paged"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`dueSubscriptionPages`, `guildSubscriptionPages`, `pluginEntryPages` and `guildEntryPages` were built as extension functions on the two ports, over one private function. Each returns its pages as a `Flow`, 100 elements a page unless a size is given, and a size out of range is refused at the call.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A failure was made to be emitted once and to end the flow, on the first page or on a later one. A page shorter than the size ends it too, and no empty page is emitted.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The next position is taken from a page before the page is emitted. A collector that recorded each row as it came met every row once.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The four were marked Experimental, so the API dump does not list them and stayed at 614 lines.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoragePages.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePagesTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "The cases of `StoragePagesTest` stand in regions, some of them in another order than the plan's table.",
-            "why": "Each region holds the cases of one behaviour, as in the other classes of the set. The cases are the plan's.",
-            "when": "recorded at stage s6, Documents and comments",
-            "ref": "final-implementation.md#some-tests-are-arranged-and-described-otherwise"
-          },
-          {
-            "what": "`StoragePagesTest` was given two cases beyond the plan's, 12 in all: what the store throws, a cancellation or another exception, reaches the collector after the pages before it, and a buffered collector that records each row meets every row once.",
-            "why": "The helpers promise that a store's exception is thrown to the collector and that a buffered flow keeps its positions right, and the two cases hold them to it.",
-            "when": "at the Correction of Quality Review 3",
-            "ref": "final-implementation.md#the-page-helpers-have-two-more-cases"
-          },
-          {
-            "what": "The KDoc of `dueSubscriptionPages` shows one collection as a Mermaid sequence diagram. That of all four helpers says that the flow runs in the coroutine context of its collector, and names the store whose KDoc draws the scan. `StoragePages.kt` has a line comment that its listing lacks.",
-            "why": "The organisation's documentation levels ask for a sequence diagram in the source of a coroutine flow that is not trivial, and a caller relies on where the flow runs.",
-            "when": "at the Document step, as the documentation was reconciled",
-            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2719,6 +3447,52 @@
         ],
         "source": "plan.md §5.8, §6.7, §8.3, §9",
         "link": "plan.md#58-the-page-helpers"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`dueSubscriptionPages`, `guildSubscriptionPages`, `pluginEntryPages` and `guildEntryPages` were built as extension functions on the two ports, over one private function. Each returns its pages as a `Flow`, 100 elements a page unless a size is given, and a size out of range is refused at the call.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A failure was made to be emitted once and to end the flow, on the first page or on a later one. A page shorter than the size ends it too, and no empty page is emitted.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The next position is taken from a page before the page is emitted. A collector that recorded each row as it came met every row once.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The four were marked Experimental, so the API dump does not list them and stayed at 614 lines.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoragePages.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePagesTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "The cases of `StoragePagesTest` stand in regions, some of them in another order than the plan's table.",
+            "why": "Each region holds the cases of one behaviour, as in the other classes of the set. The cases are the plan's.",
+            "when": "recorded at stage s6, Documents and comments",
+            "ref": "final-implementation.md#some-tests-are-arranged-and-described-otherwise"
+          },
+          {
+            "what": "`StoragePagesTest` was given two cases beyond the plan's, 12 in all: what the store throws, a cancellation or another exception, reaches the collector after the pages before it, and a buffered collector that records each row meets every row once.",
+            "why": "The helpers promise that a store's exception is thrown to the collector and that a buffered flow keeps its positions right, and the two cases hold them to it.",
+            "when": "at the Correction of Quality Review 3",
+            "ref": "final-implementation.md#the-page-helpers-have-two-more-cases"
+          },
+          {
+            "what": "The KDoc of `dueSubscriptionPages` shows one collection as a Mermaid sequence diagram. That of all four helpers says that the flow runs in the coroutine context of its collector, and names the store whose KDoc draws the scan. `StoragePages.kt` has a line comment that its listing lacks.",
+            "why": "The organisation's documentation levels ask for a sequence diagram in the source of a coroutine flow that is not trivial, and a caller relies on where the flow runs.",
+            "when": "at the Document step, as the documentation was reconciled",
+            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
+          }
+        ]
       }
     },
     {
@@ -2764,57 +3538,6 @@
           "link": "../research/storage-port-shapes.md#5-pitfalls-and-regrets"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`InMemoryStorage` was built to implement all six ports. Fifteen new smoke cases cover the subscriptions, the erasure and the page helpers.",
-            "state": "as-planned"
-          },
-          {
-            "text": "One lock serves every call, so an erasure is one step for every other call. Eight threads that recorded, read and removed at once lost nothing, and no page they read was torn.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No index from a person to their rows was made: an erasure of a person looks through every subscription and every plugin entry. The subscriptions are kept sorted in both orders they are read in, and a page with a hundred times as many rows after it stayed within the bound of ten times the cost.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionRows.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/InMemoryStorageNonFunctionalTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/StoredValuesNonFunctionalTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "The companion object of `InMemoryStorageGatingTest` also holds `NEVER`, `OTHER_KIND`, `LINK` and `ROWS`, four constants the plan does not list.",
-            "why": "Several of the new cases use the same rows, the same account link and the same key of another kind. No case and no assertion differs.",
-            "when": "recorded at stage s6, Documents and comments",
-            "ref": "final-implementation.md#some-tests-are-arranged-and-described-otherwise"
-          },
-          {
-            "what": "`InMemoryStorageGatingTest` was given three cases beyond the plan's, 36 in all: the order of texts, a pause that holds, and the cut of a time. The load case for the cost of a page also times a page of due subscriptions and one of a guild's subscriptions, each read after a position.",
-            "why": "The smoke set then holds these three rules by itself, and the load case holds the cost of the later pages of a scan and not only of the first.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#the-gating-set-has-three-more-cases"
-          },
-          {
-            "what": "`InMemoryStorageNonFunctionalTest` was given two cases beyond the plan's, four in all: a page costs the same however many rows come before it, for each of the four paged reads, and a due page costs the same however many paused subscriptions it leaves out. No code changed.",
-            "why": "With a walk from the first row put in the place of the lookup, the first case fails for each of the four reads, at 127 to 212 times the cost. With paused rows kept in the due order, the second fails at 375 times.",
-            "when": "at the Corrections of Quality Review 2 and Quality Review 3",
-            "ref": "final-implementation.md#the-cost-of-a-page-is-measured-deep-in-the-data-and-beside-paused-subscriptions-too"
-          },
-          {
-            "what": "The KDoc of `InMemoryStorage` says what a caller meets: a call can be delayed by another one, noticeably by an erasure or by an `update` with a slow transform, and it blocks its thread while it waits. The plan's text also says that one call runs at a time, and what an erasure looks through. The KDoc of the internal `SubscriptionRows` says what its two reads return, where the plan's says how the rows are grouped, and the class has two line comments that its listing lacks.",
-            "why": "A KDoc states what a type guarantees, and stays true when the way the rows are kept changes. No code changed.",
-            "when": "at the Document step, as the documentation was reconciled",
-            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2902,6 +3625,57 @@
         ],
         "source": "plan.md §5.9, §6.4, §6.5, §8.5, §8.6, §9",
         "link": "plan.md#59-the-in-memory-store"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`InMemoryStorage` was built to implement all six ports. Fifteen new smoke cases cover the subscriptions, the erasure and the page helpers.",
+            "state": "as-planned"
+          },
+          {
+            "text": "One lock serves every call, so an erasure is one step for every other call. Eight threads that recorded, read and removed at once lost nothing, and no page they read was torn.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No index from a person to their rows was made: an erasure of a person looks through every subscription and every plugin entry. The subscriptions are kept sorted in both orders they are read in, and a page with a hundred times as many rows after it stayed within the bound of ten times the cost.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionRows.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/InMemoryStorageNonFunctionalTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/StoredValuesNonFunctionalTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "The companion object of `InMemoryStorageGatingTest` also holds `NEVER`, `OTHER_KIND`, `LINK` and `ROWS`, four constants the plan does not list.",
+            "why": "Several of the new cases use the same rows, the same account link and the same key of another kind. No case and no assertion differs.",
+            "when": "recorded at stage s6, Documents and comments",
+            "ref": "final-implementation.md#some-tests-are-arranged-and-described-otherwise"
+          },
+          {
+            "what": "`InMemoryStorageGatingTest` was given three cases beyond the plan's, 36 in all: the order of texts, a pause that holds, and the cut of a time. The load case for the cost of a page also times a page of due subscriptions and one of a guild's subscriptions, each read after a position.",
+            "why": "The smoke set then holds these three rules by itself, and the load case holds the cost of the later pages of a scan and not only of the first.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#the-gating-set-has-three-more-cases"
+          },
+          {
+            "what": "`InMemoryStorageNonFunctionalTest` was given two cases beyond the plan's, four in all: a page costs the same however many rows come before it, for each of the four paged reads, and a due page costs the same however many paused subscriptions it leaves out. No code changed.",
+            "why": "With a walk from the first row put in the place of the lookup, the first case fails for each of the four reads, at 127 to 212 times the cost. With paused rows kept in the due order, the second fails at 375 times.",
+            "when": "at the Corrections of Quality Review 2 and Quality Review 3",
+            "ref": "final-implementation.md#the-cost-of-a-page-is-measured-deep-in-the-data-and-beside-paused-subscriptions-too"
+          },
+          {
+            "what": "The KDoc of `InMemoryStorage` says what a caller meets: a call can be delayed by another one, noticeably by an erasure or by an `update` with a slow transform, and it blocks its thread while it waits. The plan's text also says that one call runs at a time, and what an erasure looks through. The KDoc of the internal `SubscriptionRows` says what its two reads return, where the plan's says how the rows are grouped, and the class has two line comments that its listing lacks.",
+            "why": "A KDoc states what a type guarantees, and stays true when the way the rows are kept changes. No code changed.",
+            "when": "at the Document step, as the documentation was reconciled",
+            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
+          }
+        ]
       }
     },
     {
@@ -2939,24 +3713,6 @@
           "link": "plan.md#21-baseline"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The reason of each `@Suppress` in the main sources stands directly above the annotation, and below the KDoc where there is one.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Two reasons were moved, those of `StorageException` and `InMemoryStorage`. The other files kept theirs where they were.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StorageException.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3000,6 +3756,24 @@
         ],
         "source": "plan.md §2.1, §6.8",
         "link": "plan.md#68-landed-texts-that-change"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The reason of each `@Suppress` in the main sources stands directly above the annotation, and below the KDoc where there is one.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Two reasons were moved, those of `StorageException` and `InMemoryStorage`. The other files kept theirs where they were.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StorageException.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/InMemoryStorage.kt"
+        ]
       }
     },
     {
@@ -3045,36 +3819,6 @@
           "link": "../architecture.md#12-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The suite was given `SubscriptionStoreContract` with 39 cases and `UserDataEraserContract` with 9, so each of the six ports has a class.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Both classes pass over `InMemoryStorage` and over the store that runs each call on another dispatcher. Each test set was also run by its own task, and each passes.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Two cases on real threads were built for the erasure: readers that look while the data goes, and callers that erase the same data at once.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/SubscriptionStoreContract.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/UserDataEraserContract.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/StorageUnderTest.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/ContractSupport.kt",
-          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/PluginKvStoreContract.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/storage/SuspendingStorage.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemorySubscriptionStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingSubscriptionStoreTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryUserDataEraserTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingUserDataEraserTest.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3166,6 +3910,36 @@
         ],
         "source": "plan.md §5.11, §8.1 to §8.3, §8.8",
         "link": "plan.md#511-the-contract-suite"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The suite was given `SubscriptionStoreContract` with 39 cases and `UserDataEraserContract` with 9, so each of the six ports has a class.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Both classes pass over `InMemoryStorage` and over the store that runs each call on another dispatcher. Each test set was also run by its own task, and each passes.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Two cases on real threads were built for the erasure: readers that look while the data goes, and callers that erase the same data at once.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/SubscriptionStoreContract.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/UserDataEraserContract.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/StorageUnderTest.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/ContractSupport.kt",
+          "bottools-core/src/testFixtures/kotlin/com/spartanlabs/testing/support/bottools/storage/PluginKvStoreContract.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/storage/SuspendingStorage.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemorySubscriptionStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingSubscriptionStoreTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryUserDataEraserTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingUserDataEraserTest.kt"
+        ]
       }
     },
     {
@@ -3202,25 +3976,6 @@
           "link": "../architecture.md#10-extension-and-stability"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`SubscriptionStore` and `UserDataEraser` were both built with the gate: implementing either needs the opt-in for inheritance, and calling one needs none.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Both were added to the list of `StoragePortsGateTest`, which now reads the class files of all six ports. It also holds that `InMemoryStorage` carries no gate.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionStore.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/UserDataEraser.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePortsGateTest.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3284,6 +4039,25 @@
         ],
         "source": "plan.md §5.10, §8.3, §8.8, §9",
         "link": "plan.md#510-the-gate"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`SubscriptionStore` and `UserDataEraser` were both built with the gate: implementing either needs the opt-in for inheritance, and calling one needs none.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Both were added to the list of `StoragePortsGateTest`, which now reads the class files of all six ports. It also holds that `InMemoryStorage` carries no gate.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/SubscriptionStore.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/UserDataEraser.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePortsGateTest.kt"
+        ]
       }
     },
     {
@@ -3312,29 +4086,6 @@
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The README's list of what `bottools-core` holds was given `SubscriptionStore`, `UserDataEraser` with its `ErasureReport`, and the page helpers. It says that `InMemoryStorage` implements all the stores.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The changelog was given one entry under Unreleased, for the subscriptions, the erasure and the page helpers. The entry before it no longer gives the number of stores.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The `bottools-core` row of CONTRIBUTING's module table was made to name the erasure of a person's or a guild's data.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "README.md",
-          "CHANGELOG.md",
-          "CONTRIBUTING.md"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3402,6 +4153,29 @@
         ],
         "source": "plan.md §6.9, §6.10, §8.8",
         "link": "plan.md#69-readme-changelog-and-contributing"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The README's list of what `bottools-core` holds was given `SubscriptionStore`, `UserDataEraser` with its `ErasureReport`, and the page helpers. It says that `InMemoryStorage` implements all the stores.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The changelog was given one entry under Unreleased, for the subscriptions, the erasure and the page helpers. The entry before it no longer gives the number of stores.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The `bottools-core` row of CONTRIBUTING's module table was made to name the erasure of a person's or a guild's data.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "README.md",
+          "CHANGELOG.md",
+          "CONTRIBUTING.md"
+        ]
       }
     },
     {
@@ -3430,31 +4204,6 @@
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The dump was regenerated after each of the first three stages, from 499 lines to 562, 593 and then 614. One line was changed, the header of `InMemoryStorage`, which names the two ports it gained; every other difference is an added line.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The version stayed `1.0.0-SNAPSHOT`, and no build file was changed. The generated POM and module metadata name no test fixtures and no test library.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/api/bottools-core.api"
-        ],
-        "changes": [
-          {
-            "what": "The commit's subject is `feat(core): add subscription storage and user-data erasure`, where the plan's is `feat(core): add subscriptions, user-data erasure and page helpers`.",
-            "why": "The difference is one of wording: the commit holds all that the plan puts into it, the page helpers among it, and the changelog's entry names them.",
-            "when": "at the code's commit, `419d5bf`",
-            "ref": "final-implementation.md#the-commit-has-another-subject"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3525,6 +4274,31 @@
         ],
         "source": "plan.md §6.11, §5.12, §8.8, §11",
         "link": "plan.md#611-the-abi-dump-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The dump was regenerated after each of the first three stages, from 499 lines to 562, 593 and then 614. One line was changed, the header of `InMemoryStorage`, which names the two ports it gained; every other difference is an added line.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The version stayed `1.0.0-SNAPSHOT`, and no build file was changed. The generated POM and module metadata name no test fixtures and no test library.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/api/bottools-core.api"
+        ],
+        "changes": [
+          {
+            "what": "The commit's subject is `feat(core): add subscription storage and user-data erasure`, where the plan's is `feat(core): add subscriptions, user-data erasure and page helpers`.",
+            "why": "The difference is one of wording: the commit holds all that the plan puts into it, the page helpers among it, and the changelog's entry names them.",
+            "when": "at the code's commit, `419d5bf`",
+            "ref": "final-implementation.md#the-commit-has-another-subject"
+          }
+        ]
       }
     },
     {
@@ -3553,9 +4327,6 @@
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3588,11 +4359,38 @@
         ],
         "source": "plan.md §4, §12",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "Core was given no list of kinds: a `SubscriptionKind` stays an open name, and the modules that poll are left to define theirs (#10, #15).",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Left by this change (plan §4 and §12), each open, with its owner:",
+              "hash": "41497292689c"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "No durable store was added: `InMemoryStorage` is the only store, and `bottools-data-sqlite` has no main code. The durable one stays with #6, which has the completed suite to run.",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Left by this change (plan §4 and §12), each open, with its owner:",
+              "hash": "41497292689c"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "`bottools-core` gains `SubscriptionStore`, `UserDataEraser` and their value types, at Stable Core to call, and four `Flow` page helpers that are Experimental. `InMemoryStorage` then implements all six ports, and the contract suite covers each of them. The change only adds: no dependency, no build file and no other module changes, and the landed stores behave as they did. Nothing is published and the version stays at `1.0.0-SNAPSHOT`.",
     "release": {
       "bump": "none",
@@ -3607,7 +4405,7 @@
         "kind": "artifact",
         "system": "storage",
         "effect": "additive",
-        "summary": "Its public API gains two ports, six value types, one dataset name and four page helpers. Its ABI dump grows from 499 to 614 lines, with one line changed, the header of `InMemoryStorage`. It gains no dependency.",
+        "summary": "Its public API gains two ports, six value types, one dataset name and four page helpers. Its ABI dump grows from 499 to 614 lines, with one line changed, the header of `InMemoryStorage`. It gains no dependency. The KDoc of the landed stores says more, and they behave as they did.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -3615,7 +4413,7 @@
         "kind": "artifact",
         "system": "storage",
         "effect": "additive",
-        "summary": "The umbrella's sources and javadoc jars and the aggregated reference gain the new declarations. The API pages print the sequence diagram of `SubscriptionStore` as its source text, since nothing in the documentation build draws it.",
+        "summary": "The umbrella's sources and javadoc jars and the aggregated reference gain the new declarations. The API pages print the sequence diagrams of `SubscriptionStore` and `dueSubscriptionPages` as their source text, since nothing in the documentation build draws them.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -3731,7 +4529,7 @@
         "tier": "stable-core",
         "extendTier": "experimental",
         "system": "storage",
-        "summary": "What the channels of guilds follow: `subscribe`, `unsubscribe`, `read`, two paged lists, `recordSuccess`, `recordFailure`, which returns the updated row, `pause` and `resume`. Implementing it needs `ExperimentalForInheritanceBotToolsApi`.",
+        "summary": "What the channels of guilds follow: `subscribe`, `unsubscribe`, `read`, two paged lists, `recordSuccess`, `recordFailure`, which returns the updated row, `pause` and `resume`. Implementing it needs `ExperimentalForInheritanceBotToolsApi`. Where the work of a call runs is the implementation's choice.",
         "link": "plan.md#54-transitions"
       },
       {
@@ -3740,7 +4538,7 @@
         "tier": "stable-core",
         "extendTier": "experimental",
         "system": "storage",
-        "summary": "`eraseUser` and `eraseGuild`, each one step over every store of the same storage, which return a report. Implementing it needs `ExperimentalForInheritanceBotToolsApi`.",
+        "summary": "`eraseUser` and `eraseGuild`, each one step over every store of the same storage, which return a report. Implementing it needs `ExperimentalForInheritanceBotToolsApi`. No call undoes an erasure.",
         "link": "plan.md#56-erasure"
       },
       {
@@ -3785,7 +4583,7 @@
         "tier": "experimental",
         "extendTier": "closed",
         "system": "storage",
-        "summary": "Extension functions on the stores that read a paged list as a `Flow` of pages, 100 elements each unless a size is given. A failure is emitted once and ends the flow. Calling one needs `ExperimentalBotToolsApi`.",
+        "summary": "Extension functions on the stores that read a paged list as a `Flow` of pages, 100 elements each unless a size is given. A failure is emitted once and ends the flow. Calling one needs `ExperimentalBotToolsApi`. The flow runs in the coroutine context of its collector.",
         "link": "plan.md#58-the-page-helpers"
       },
       {
@@ -3809,8 +4607,279 @@
         "ref": "final-implementation.md#deviations",
         "entry": "downstream.2",
         "system": null
+      },
+      {
+        "what": "The API pages print the sequence diagram of `dueSubscriptionPages` as its source text too, as they do that of `SubscriptionStore`.",
+        "why": "The diagram was added beyond the plan, because the organisation's documentation levels ask for one in the source of a coroutine flow that is not trivial. Nothing in the documentation build draws it; the text above it says the same in words.",
+        "when": "#71 landing",
+        "entry": "downstream.1",
+        "system": "storage",
+        "ref": "consequences.md#5-known-gaps"
+      },
+      {
+        "what": "Three more landed stores change, by their KDoc alone: `AccountLinkStore`, `GuildSettingStore` and `JobStateStore`. `AccountLinkStore` also says that a linked account can identify a person and that nothing there encrypts it.",
+        "why": "A consumer reads the API reference without the plan, so what stored data can reveal stands there.",
+        "when": "#71 landing",
+        "entry": "downstream.0",
+        "system": "storage",
+        "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
+      },
+      {
+        "what": "The API reference of each of the six ports says that where the work of a call runs is the implementation's choice, and that the caller resumes in its own coroutine context.",
+        "why": "A caller relies on it, and no signature shows it.",
+        "when": "#71 landing",
+        "entry": "api.0",
+        "system": "storage",
+        "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
+      },
+      {
+        "what": "The API reference of `UserDataEraser` says that no call undoes an erasure.",
+        "why": "What cannot be undone stands where a consumer reads it.",
+        "when": "#71 landing",
+        "entry": "api.1",
+        "system": "storage",
+        "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
+      },
+      {
+        "what": "The API reference of the four page helpers says that the flow runs in the coroutine context of its collector.",
+        "why": "A caller relies on where the flow runs, and no signature shows it.",
+        "when": "#71 landing",
+        "entry": "api.6",
+        "system": "storage",
+        "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "2dd937d",
+        "merge": "8224a77",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": true,
+          "before": {
+            "lines": 499,
+            "classes": 56,
+            "members": 331
+          },
+          "after": {
+            "lines": 614,
+            "classes": 68,
+            "members": 410
+          },
+          "classes": {
+            "added": [
+              "DuePosition",
+              "ErasureReport",
+              "ErasureReport$Companion",
+              "Subscription",
+              "SubscriptionHealth",
+              "SubscriptionKey",
+              "SubscriptionStore",
+              "SubscriptionStore$DefaultImpls",
+              "SubscriptionSubject",
+              "SubscriptionSubject$Nobody",
+              "SubscriptionSubject$User",
+              "UserDataEraser"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 79,
+            "removed": []
+          },
+          "addedKinds": {
+            "final": 5,
+            "nested": 4,
+            "interface": 3
+          },
+          "seams": [
+            {
+              "name": "SubscriptionStore",
+              "kind": "interface",
+              "members": 12,
+              "implementations": [
+                {
+                  "name": "InMemoryStorage",
+                  "nested": false,
+                  "isNew": false
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "SubscriptionSubject",
+              "kind": "interface",
+              "members": 0,
+              "implementations": [
+                {
+                  "name": "SubscriptionSubject.Nobody",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "SubscriptionSubject.User",
+                  "nested": true,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [
+                "InMemoryStorage.subscribe",
+                "Subscription(…)",
+                "SubscriptionStore.subscribe",
+                "SubscriptionStore.DefaultImpls.subscribe"
+              ],
+              "returnedBy": [
+                "Subscription.getSubject"
+              ]
+            },
+            {
+              "name": "UserDataEraser",
+              "kind": "interface",
+              "members": 2,
+              "implementations": [
+                {
+                  "name": "InMemoryStorage",
+                  "nested": false,
+                  "isNew": false
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": []
+            }
+          ]
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-24T14:16:28Z",
@@ -4289,7 +5358,8 @@
     "66": "../66-ids-and-names/dashboard.html",
     "67": "../67-text-codecs/dashboard.html",
     "68": "../68-logging-events/dashboard.html",
-    "69": "../69-storage-keyed-stores/dashboard.html"
+    "69": "../69-storage-keyed-stores/dashboard.html",
+    "70": "../70-typed-settings/dashboard.html"
   },
   "links": {
     "workBoard": "../../../index.html",

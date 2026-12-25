@@ -1100,7 +1100,7 @@
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "[Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration](board:4) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 6,
+                "landed": 7,
                 "total": 9,
                 "units": [
                   {"name": "failure-foundations", "state": "done"},
@@ -1109,8 +1109,8 @@
                   {"name": "text-codecs", "state": "done"},
                   {"name": "logging-events", "state": "done"},
                   {"name": "storage-keyed-stores", "state": "done"},
-                  {"name": "typed-settings", "state": "todo"},
-                  {"name": "storage-subscriptions-and-erasure", "state": "current"},
+                  {"name": "typed-settings", "state": "current"},
+                  {"name": "storage-subscriptions-and-erasure", "state": "done"},
                   {"name": "configuration", "state": "todo"}
                 ]
               },
@@ -1157,20 +1157,29 @@
                       "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
+                      "id": "kotlinbottools-70",
+                      "issue": 70,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
+                      "board": true,
+                      "note": "names each setting by a `SettingKey`",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
                       "id": "kotlinbottools-71",
                       "issue": 71,
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
                       "board": true,
-                      "note": "keys its rows by the ids and a kind",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "note": "landed · keys its rows by the ids and a kind",
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
                 {
                   "id": "67-built-codecs-that-read",
                   "kind": "text",
-                  "text": "[#67](issue:67) built the codecs that read an id from text and print it, [#68](issue:68) the logging events, whose names and field keys follow the names' grammar and whose fields record the ids, [#69](issue:69) the keyed stores, whose rows are keyed by the ids and names and whose dataset names follow the grammar at a bound of their own, and [#71](issue:71) builds the subscriptions, keyed by a guild, a channel and a `SubscriptionKind`, and the erasure, by a user or a guild; none changes the code of the ids and names. The four other units touch other systems, and two of them build on the ids and names: the typed settings ([#70](issue:70)) and the configuration ([#72](issue:72)).",
+                  "text": "[#67](issue:67) built the codecs that read an id from text and print it, [#68](issue:68) the logging events, whose names and field keys follow the names' grammar and whose fields record the ids, [#69](issue:69) the keyed stores, whose rows are keyed by the ids and names and whose dataset names follow the grammar at a bound of their own, [#71](issue:71) the subscriptions, keyed by a guild, a channel and a `SubscriptionKind`, and the erasure, by a user or a guild, and [#70](issue:70) builds the typed settings, each named by a `SettingKey` and read for a `GuildId`; none changes the code of the ids and names. The three other units touch other systems, and one of them builds on the ids and names: the configuration ([#72](issue:72)).",
                   "role": "more"
                 }
               ]
@@ -1296,6 +1305,7 @@
       "67": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs",
       "68": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events",
       "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores",
+      "70": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings",
       "71": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure"
     }
   },

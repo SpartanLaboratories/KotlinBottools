@@ -8,10 +8,9 @@ import java.util.Arrays
 /**
  * The one rule for a text that a store keeps, checked by the value type that carries it, and the one order of texts.
  *
- * A store has to return a text as it was given. One that holds U+0000 or an unpaired surrogate can come back changed
- * from a database, so it is refused before it is stored. A key's text, an account and a subscription's target also have
- * a length bound. Every store lists texts by their UTF-8 bytes, an order that a database that compares bytes and a
- * store in memory can both keep.
+ * A store returns a text as it was given. One that holds U+0000 or an unpaired surrogate is refused before it is
+ * stored. A key's text, an account and a subscription's target also have a length bound. Every store lists texts by
+ * their UTF-8 bytes, each taken as unsigned.
  *
  * No message built here holds the text.
  */
@@ -36,11 +35,18 @@ internal object StoredText {
      * @throws IllegalArgumentException if [text] breaks the rule; the message holds [what], never [text].
      */
     fun requireStorable(text: String, what: String) {
-        // codePoints joins a surrogate pair into one code point, so a surrogate it returns is unpaired.
-        require(text.codePoints().noneMatch { it == 0 || it in SURROGATES }) {
-            "$what must not hold U+0000 or an unpaired surrogate"
-        }
+        require(isStorable(text)) { "$what must not hold U+0000 or an unpaired surrogate" }
     }
+
+    /**
+     * Whether a store returns [text] as it was given: `false` when it holds U+0000 or an unpaired surrogate.
+     *
+     * @param text the text to ask about, of any length.
+     * @return `true` for a text that [requireStorable] accepts, else `false`.
+     */
+    fun isStorable(text: String): Boolean =
+        // codePoints joins a surrogate pair into one code point, so a surrogate it returns is unpaired.
+        text.codePoints().noneMatch { it == 0 || it in SURROGATES }
 
     /**
      * Throws [IllegalArgumentException] when [text] is not storable, is empty or is longer than [maxLength] code
