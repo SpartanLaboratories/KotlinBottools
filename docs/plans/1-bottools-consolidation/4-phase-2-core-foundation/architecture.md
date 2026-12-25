@@ -553,6 +553,21 @@ their text (the port's).
 **Failure model.** `NotFound` (no stored value and no default), `Corrupt` (stored text that does not decode),
 `ValueFormatException` (typed text that does not parse), and whatever the port returns, unchanged.
 
+> **Dated note, 2026-12-24 — what a typed write checks, what a typed read reports, and typed text that no store takes**
+> ([`70-typed-settings/plan.md`](70-typed-settings/plan.md#53-the-check-of-a-typed-value) §5.3,
+> [§5.4](70-typed-settings/plan.md#54-reading),
+> [§5.6](70-typed-settings/plan.md#56-a-persons-text)).
+>
+> - **Every typed write, and the constructor of a `Setting` with a default, checks that the encoded value decodes
+>   again,** for every codec. That goes further than [the note in §7.4](#74-text-parsing-and-codecs), by which a write
+>   through a supplied codec needs no check of its own. One rule for every codec needs no mark on the supplied ones, and
+>   a supplied list can hold a consumer's element codec.
+> - **A `Corrupt` of the typed read** names the setting's key and carries the codec's failure as its cause.
+> - **Typed text whose stored text no store takes,** one that holds U+0000 or an unpaired surrogate, is a
+>   `ValueFormatException` of `writeParsed`. The same value given to `write` throws `IllegalArgumentException`.
+> - **The package `setting` also uses `failure` and `result`,** two edges that the diagram of
+>   [§5.2](#52-dependency-direction) does not show. Neither closes a cycle.
+
 ### 7.6 Storage ports
 
 **Owns.** Six ports, their value types, their failure kinds, and the contract every implementation meets.

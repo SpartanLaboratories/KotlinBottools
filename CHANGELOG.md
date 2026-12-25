@@ -94,6 +94,15 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   functions `dueSubscriptionPages`, `guildSubscriptionPages`, `pluginEntryPages` and `guildEntryPages` read the paged
   lists as a `Flow` and are Experimental. Calling the two interfaces is Stable Core; implementing one is Experimental,
   behind `ExperimentalForInheritanceBotToolsApi`. The contract suite covers both.
+- Typed settings in `bottools-core`, in `com.spartanlabs.bottools.setting`: a `Setting` names one guild setting by its
+  `SettingKey`, its `TextCodec` and an optional default. Four extension functions on `GuildSettingStore` use it. `read`
+  gives the stored value, else the default, else `NotFound`; a stored text that does not decode is `Corrupt` and is
+  never replaced by the default. `write` stores a value; one that the codec cannot hold or could not read back, or whose
+  stored text holds U+0000 or an unpaired surrogate, throws `IllegalArgumentException` and stores nothing.
+  `readFormatted` gives the value as a person sees it, the default of an unset setting included. `writeParsed` stores
+  what a person typed and answers with its shown form; text that does not parse, or that no store takes, is a
+  `ValueFormatException`. A default is checked when its setting is made. `Setting` and the four functions are Stable
+  Core.
 
 ### Changed
 

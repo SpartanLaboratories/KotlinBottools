@@ -36,11 +36,18 @@ internal object StoredText {
      * @throws IllegalArgumentException if [text] breaks the rule; the message holds [what], never [text].
      */
     fun requireStorable(text: String, what: String) {
-        // codePoints joins a surrogate pair into one code point, so a surrogate it returns is unpaired.
-        require(text.codePoints().noneMatch { it == 0 || it in SURROGATES }) {
-            "$what must not hold U+0000 or an unpaired surrogate"
-        }
+        require(isStorable(text)) { "$what must not hold U+0000 or an unpaired surrogate" }
     }
+
+    /**
+     * Whether a store returns [text] as it was given: `false` when it holds U+0000 or an unpaired surrogate.
+     *
+     * @param text the text to ask about, of any length.
+     * @return `true` for a text that [requireStorable] accepts, else `false`.
+     */
+    fun isStorable(text: String): Boolean =
+        // codePoints joins a surrogate pair into one code point, so a surrogate it returns is unpaired.
+        text.codePoints().noneMatch { it == 0 || it in SURROGATES }
 
     /**
      * Throws [IllegalArgumentException] when [text] is not storable, is empty or is longer than [maxLength] code

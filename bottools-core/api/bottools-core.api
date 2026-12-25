@@ -225,6 +225,23 @@ public final class com/spartanlabs/bottools/result/ResultsKt {
 	public static final fun suspendCatching (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
+public final class com/spartanlabs/bottools/setting/Setting {
+	public synthetic fun <init> (Ljava/lang/String;Lcom/spartanlabs/bottools/text/TextCodec;Ljava/lang/Object;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/spartanlabs/bottools/text/TextCodec;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun defaultValue-d1pmJ48 ()Ljava/lang/Object;
+	public final fun getCodec ()Lcom/spartanlabs/bottools/text/TextCodec;
+	public final fun getHasDefault ()Z
+	public final fun getKey-K3aUTBQ ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/setting/SettingAccessKt {
+	public static final fun read-KOwlKlI (Lcom/spartanlabs/bottools/storage/GuildSettingStore;JLcom/spartanlabs/bottools/setting/Setting;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun readFormatted-KOwlKlI (Lcom/spartanlabs/bottools/storage/GuildSettingStore;JLcom/spartanlabs/bottools/setting/Setting;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun write-WOdX_Go (Lcom/spartanlabs/bottools/storage/GuildSettingStore;JLcom/spartanlabs/bottools/setting/Setting;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun writeParsed-WOdX_Go (Lcom/spartanlabs/bottools/storage/GuildSettingStore;JLcom/spartanlabs/bottools/setting/Setting;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
 public final class com/spartanlabs/bottools/storage/AccountLink {
 	public synthetic fun <init> (JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
