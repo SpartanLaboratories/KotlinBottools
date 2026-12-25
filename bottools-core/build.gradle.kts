@@ -26,3 +26,14 @@ mavenPublishing {
         )
     }
 }
+
+// What two tests meet outside the module: the operator's table of logging events, which is in the root project's docs/,
+// and a variable of the process's own environment.
+tasks.withType<Test>().configureEach {
+    val root = isolated.rootProject.projectDirectory
+    systemProperty("bottools.root.dir", root.asFile.path)
+    inputs.file(root.file("docs/logging-events.md"))
+        .withPropertyName("loggingEventsTable")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    environment("BOTTOOLS_TEST_TOKEN", "process.token")
+}
