@@ -492,7 +492,7 @@ does not resolve, runs in s7.
 | s3 | The bot's configuration | Twelve keys, their defaults and their rules make one configuration, loaded or built in code | work | values: the shard, registration and intent values; rules: BotConfigRules and BotConfigKeys; config: BotConfig with its builder and load; tests: the component and deterministic classes of the bot's configuration; dump: the ABI dump |
 | s4 | Files | A properties file and real secret files feed a read | work | properties: ConfigProperties; build: the variable the tests' process holds; tests: ConfigPropertiesTest and the integration class |
 | s5 | The events table, smoke and privacy | The operator's table matches the code, each promise has a smoke case and no value is shown | work | table: docs/logging-events.md and the test that holds it to the code; smoke: ConfigGatingTest; privacy: ConfigPrivacyNonFunctionalTest |
-| s6 | Documents | The repository's documents describe the configuration and its events | work | documents: README.md, CHANGELOG.md and CONTRIBUTING.md |
+| s6 | Documents | The repository's documents describe the configuration and its events | work | documents: README.md, CHANGELOG.md and CONTRIBUTING.md; |
 | s7 | Proof | The module, the root scripts' agreement and the API reference pass with the change | check | core: check bottools-core; sets: run each set's task; scripts: the root scripts' agreement test; reference: the umbrella's jars and the aggregated reference |
 
 What each file that changes in more than one stage gains in each:

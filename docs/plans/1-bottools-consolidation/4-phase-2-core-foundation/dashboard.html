@@ -10295,10 +10295,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "board": "72-configuration/dashboard.html",
         "folder": "72-configuration/",
         "live": {
-          "step": "branch",
-          "since": "2026-12-25T18:24:08Z",
-          "updated": "2026-12-25T18:24:08Z",
-          "detail": "The plan is accepted, with seven stages and nothing left open.",
+          "step": "qa",
+          "since": "2026-12-25T18:46:15Z",
+          "updated": "2026-12-25T18:46:15Z",
+          "detail": "Quality Review 1 running.",
           "steps": [
             "sizing",
             "interview",
@@ -10315,13 +10315,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           ],
           "waitingOn": null,
           "resume": null,
-          "qa": [],
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "running",
+              "date": "2026-12-25",
+              "at": "2026-12-25T18:46:15Z",
+              "findings": {}
+            }
+          ],
           "qaMax": 3,
-          "status": "planned",
-          "branch": null,
+          "status": "building",
+          "branch": "feat/issue-72-configuration",
           "event": {
-            "name": "plan-accepted",
-            "at": "2026-12-25T18:24:08Z"
+            "name": "qa-pass",
+            "at": "2026-12-25T18:46:15Z",
+            "note": "Quality Review 1: running"
           },
           "interview": [
             {
@@ -10355,6 +10364,273 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "answer": "Yes: this change adds a dated note to section 7.9",
               "asked": "2026-12-25T17:06:14Z",
               "answered": "2026-12-25T17:11:02Z"
+            }
+          ],
+          "stages": [
+            {
+              "id": "s1",
+              "name": "The secret and the failure",
+              "state": "done",
+              "rows": [
+                "secret",
+                "config-failure",
+                "abi-dump-and-version"
+              ],
+              "brief": "A secret never shows its text, and a failed configuration lists every problem",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "values",
+                  "name": "Secret, ConfigProblem and ConfigFailure",
+                  "state": "done",
+                  "finished": "2026-12-25T18:30:52Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "SecretTest and ConfigFailureTest",
+                  "state": "done",
+                  "finished": "2026-12-25T18:31:15Z"
+                },
+                {
+                  "id": "dump",
+                  "name": "the ABI dump",
+                  "state": "done",
+                  "finished": "2026-12-25T18:31:24Z"
+                }
+              ],
+              "started": "2026-12-25T18:29:50Z",
+              "finished": "2026-12-25T18:31:25Z",
+              "report": "Secret, ConfigProblem and ConfigFailure are in place with their documentation. Their 8 component cases pass. The ABI dump grew by 22 lines, from 631 to 653, exactly the lines the plan lists, and no landed line changed."
+            },
+            {
+              "id": "s2",
+              "name": "The reader",
+              "state": "done",
+              "rows": [
+                "declared-keys",
+                "names-and-sources",
+                "unknown-keys",
+                "core-events",
+                "configuration-tests"
+              ],
+              "brief": "Declared keys are read in one pass from the environment, a properties file and their defaults",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "names",
+                  "name": "ConfigNames and ConfigKey",
+                  "state": "done",
+                  "finished": "2026-12-25T18:32:04Z"
+                },
+                {
+                  "id": "inputs",
+                  "name": "ConfigInputs, SecretFiles and ConfigValues",
+                  "state": "done",
+                  "finished": "2026-12-25T18:32:25Z"
+                },
+                {
+                  "id": "resolving",
+                  "name": "KeyResolver, ConfigCheck and ConfigReport",
+                  "state": "done",
+                  "finished": "2026-12-25T18:32:50Z"
+                },
+                {
+                  "id": "schema",
+                  "name": "ConfigSchema, the unknown names and CoreEvents",
+                  "state": "done",
+                  "finished": "2026-12-25T18:33:37Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "the reader's component and deterministic classes",
+                  "state": "done",
+                  "finished": "2026-12-25T18:35:50Z"
+                }
+              ],
+              "started": "2026-12-25T18:31:25Z",
+              "finished": "2026-12-25T18:35:51Z",
+              "report": "The reader is in place: names, keys, inputs, resolving, checks, unknown names, the schema and the two events of CoreEvents. Its code is the plan's listings. The 27 component cases and 3 deterministic cases pass, the logging surface test covers CoreEvents, detekt reports nothing and the ABI dump is unchanged, because the reader is Experimental."
+            },
+            {
+              "id": "s3",
+              "name": "The bot's configuration",
+              "state": "done",
+              "rows": [
+                "bot-config",
+                "fields-and-rules",
+                "abi-dump-and-version"
+              ],
+              "brief": "Twelve keys, their defaults and their rules make one configuration, loaded or built in code",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "values",
+                  "name": "the shard, registration and intent values",
+                  "state": "done",
+                  "finished": "2026-12-25T18:36:17Z"
+                },
+                {
+                  "id": "rules",
+                  "name": "BotConfigRules and BotConfigKeys",
+                  "state": "done",
+                  "finished": "2026-12-25T18:36:51Z"
+                },
+                {
+                  "id": "config",
+                  "name": "BotConfig with its builder and load",
+                  "state": "done",
+                  "finished": "2026-12-25T18:37:24Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "the component and deterministic classes of the bot's configuration",
+                  "state": "done",
+                  "finished": "2026-12-25T18:39:14Z"
+                },
+                {
+                  "id": "dump",
+                  "name": "the ABI dump",
+                  "state": "done",
+                  "finished": "2026-12-25T18:39:29Z"
+                }
+              ],
+              "started": "2026-12-25T18:35:51Z",
+              "finished": "2026-12-25T18:39:30Z",
+              "report": "BotConfig is in place with its builder, load, the twelve keys and the rules both share, beside the shard, registration and intent values. The 15 component cases and 3 deterministic cases pass and detekt reports nothing. The ABI dump grew by 116 lines, from 653 to 769: the added classes are exactly those the plan lists, and no landed line changed."
+            },
+            {
+              "id": "s4",
+              "name": "Files",
+              "state": "done",
+              "rows": [
+                "names-and-sources",
+                "configuration-tests"
+              ],
+              "brief": "A properties file and real secret files feed a read",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "properties",
+                  "name": "ConfigProperties",
+                  "state": "done",
+                  "finished": "2026-12-25T18:39:51Z"
+                },
+                {
+                  "id": "build",
+                  "name": "the variable the tests' process holds",
+                  "state": "done",
+                  "finished": "2026-12-25T18:40:10Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "ConfigPropertiesTest and the integration class",
+                  "state": "done",
+                  "finished": "2026-12-25T18:40:55Z"
+                }
+              ],
+              "started": "2026-12-25T18:39:30Z",
+              "finished": "2026-12-25T18:40:56Z",
+              "report": "ConfigProperties reads a properties text or file, and the module's test tasks hold the variable that one test reads from the process's own environment. The 3 component cases and the 5 integration cases with real files pass, and detekt reports nothing."
+            },
+            {
+              "id": "s5",
+              "name": "The events table, smoke and privacy",
+              "state": "done",
+              "rows": [
+                "secret",
+                "config-failure",
+                "bot-config",
+                "configuration-tests",
+                "events-table"
+              ],
+              "brief": "The operator's table matches the code, each promise has a smoke case and no value is shown",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "table",
+                  "name": "docs/logging-events.md and the test that holds it to the code",
+                  "state": "done",
+                  "finished": "2026-12-25T18:41:24Z"
+                },
+                {
+                  "id": "smoke",
+                  "name": "ConfigGatingTest",
+                  "state": "done",
+                  "finished": "2026-12-25T18:41:43Z"
+                },
+                {
+                  "id": "privacy",
+                  "name": "ConfigPrivacyNonFunctionalTest",
+                  "state": "done",
+                  "finished": "2026-12-25T18:42:33Z"
+                }
+              ],
+              "started": "2026-12-25T18:40:56Z",
+              "finished": "2026-12-25T18:42:34Z",
+              "report": "The operator's table docs/logging-events.md is written, and a gating test keeps it equal to the code. The 10 gating cases and the 3 privacy cases pass, over 14 reads that are each given a secret or a value nothing may show, and detekt reports nothing."
+            },
+            {
+              "id": "s6",
+              "name": "Documents",
+              "state": "done",
+              "rows": [
+                "readme-changelog"
+              ],
+              "brief": "The repository's documents describe the configuration and its events",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "documents",
+                  "name": "README.md, CHANGELOG.md and CONTRIBUTING.md",
+                  "state": "done",
+                  "finished": "2026-12-25T18:43:00Z"
+                }
+              ],
+              "started": "2026-12-25T18:42:34Z",
+              "finished": "2026-12-25T18:43:01Z",
+              "report": "The README has the section on configuring a bot with its twelve keys, the changelog has two new entries, and the contributing guide has the rule on the events table. The text is the plan's. Both README examples compile against the module."
+            },
+            {
+              "id": "s7",
+              "name": "Proof",
+              "state": "done",
+              "rows": [
+                "configuration-tests",
+                "events-table",
+                "abi-dump-and-version"
+              ],
+              "brief": "The module, the root scripts' agreement and the API reference pass with the change",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "core",
+                  "name": "check bottools-core",
+                  "state": "done",
+                  "finished": "2026-12-25T18:43:58Z"
+                },
+                {
+                  "id": "sets",
+                  "name": "run each set's task",
+                  "state": "done",
+                  "finished": "2026-12-25T18:44:18Z"
+                },
+                {
+                  "id": "scripts",
+                  "name": "the root scripts' agreement test",
+                  "state": "done",
+                  "finished": "2026-12-25T18:44:29Z"
+                },
+                {
+                  "id": "reference",
+                  "name": "the umbrella's jars and the aggregated reference",
+                  "state": "done",
+                  "finished": "2026-12-25T18:45:08Z"
+                }
+              ],
+              "started": "2026-12-25T18:43:01Z",
+              "finished": "2026-12-25T18:45:21Z",
+              "report": "Everything passes. The check of bottools-core ran 763 tests in 109 classes with none failed or skipped: gating 64, component 558, deterministic 94, integration 20, nonfunctional 27. Those are the plan's counts. Each new class has a result under its own set's task. The root scripts' agreement test passes with 17 cases. The umbrella's jars and the aggregated API reference build and verify, and the reference has the pages of the config package.",
+              "result": "passed"
             }
           ],
           "history": {
@@ -10530,7 +10806,316 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                   ]
                 }
               }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-25T18:24:08Z",
+                "ended": "2026-12-25T18:29:50Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-25T18:24:08Z"
+                },
+                "detail": "The plan is accepted, with seven stages and nothing left open.",
+                "branch": "feat/issue-72-configuration"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-25T18:29:50Z",
+                "ended": "2026-12-25T18:46:15Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-25T18:45:21Z",
+                  "note": "s7 reported done; Quality Review next"
+                },
+                "detail": "Everything passes. The check of bottools-core ran 763 tests in 109 classes with none failed or skipped: gating 64, component 558, deterministic 94, integration 20, nonfunctional 27. Those are the plan's counts. Each new class has a result under its own set's task. The root scripts' agreement test passes with 17 cases. The umbrella's jars and the aggregated API reference build and verify, and the reference has the pages of the config package.",
+                "stages": [
+                  {
+                    "id": "s1",
+                    "name": "The secret and the failure",
+                    "state": "done",
+                    "rows": [
+                      "secret",
+                      "config-failure",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "A secret never shows its text, and a failed configuration lists every problem",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "values",
+                        "name": "Secret, ConfigProblem and ConfigFailure",
+                        "state": "done",
+                        "finished": "2026-12-25T18:30:52Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "SecretTest and ConfigFailureTest",
+                        "state": "done",
+                        "finished": "2026-12-25T18:31:15Z"
+                      },
+                      {
+                        "id": "dump",
+                        "name": "the ABI dump",
+                        "state": "done",
+                        "finished": "2026-12-25T18:31:24Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:29:50Z",
+                    "finished": "2026-12-25T18:31:25Z",
+                    "report": "Secret, ConfigProblem and ConfigFailure are in place with their documentation. Their 8 component cases pass. The ABI dump grew by 22 lines, from 631 to 653, exactly the lines the plan lists, and no landed line changed."
+                  },
+                  {
+                    "id": "s2",
+                    "name": "The reader",
+                    "state": "done",
+                    "rows": [
+                      "declared-keys",
+                      "names-and-sources",
+                      "unknown-keys",
+                      "core-events",
+                      "configuration-tests"
+                    ],
+                    "brief": "Declared keys are read in one pass from the environment, a properties file and their defaults",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "names",
+                        "name": "ConfigNames and ConfigKey",
+                        "state": "done",
+                        "finished": "2026-12-25T18:32:04Z"
+                      },
+                      {
+                        "id": "inputs",
+                        "name": "ConfigInputs, SecretFiles and ConfigValues",
+                        "state": "done",
+                        "finished": "2026-12-25T18:32:25Z"
+                      },
+                      {
+                        "id": "resolving",
+                        "name": "KeyResolver, ConfigCheck and ConfigReport",
+                        "state": "done",
+                        "finished": "2026-12-25T18:32:50Z"
+                      },
+                      {
+                        "id": "schema",
+                        "name": "ConfigSchema, the unknown names and CoreEvents",
+                        "state": "done",
+                        "finished": "2026-12-25T18:33:37Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the reader's component and deterministic classes",
+                        "state": "done",
+                        "finished": "2026-12-25T18:35:50Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:31:25Z",
+                    "finished": "2026-12-25T18:35:51Z",
+                    "report": "The reader is in place: names, keys, inputs, resolving, checks, unknown names, the schema and the two events of CoreEvents. Its code is the plan's listings. The 27 component cases and 3 deterministic cases pass, the logging surface test covers CoreEvents, detekt reports nothing and the ABI dump is unchanged, because the reader is Experimental."
+                  },
+                  {
+                    "id": "s3",
+                    "name": "The bot's configuration",
+                    "state": "done",
+                    "rows": [
+                      "bot-config",
+                      "fields-and-rules",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "Twelve keys, their defaults and their rules make one configuration, loaded or built in code",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "values",
+                        "name": "the shard, registration and intent values",
+                        "state": "done",
+                        "finished": "2026-12-25T18:36:17Z"
+                      },
+                      {
+                        "id": "rules",
+                        "name": "BotConfigRules and BotConfigKeys",
+                        "state": "done",
+                        "finished": "2026-12-25T18:36:51Z"
+                      },
+                      {
+                        "id": "config",
+                        "name": "BotConfig with its builder and load",
+                        "state": "done",
+                        "finished": "2026-12-25T18:37:24Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the component and deterministic classes of the bot's configuration",
+                        "state": "done",
+                        "finished": "2026-12-25T18:39:14Z"
+                      },
+                      {
+                        "id": "dump",
+                        "name": "the ABI dump",
+                        "state": "done",
+                        "finished": "2026-12-25T18:39:29Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:35:51Z",
+                    "finished": "2026-12-25T18:39:30Z",
+                    "report": "BotConfig is in place with its builder, load, the twelve keys and the rules both share, beside the shard, registration and intent values. The 15 component cases and 3 deterministic cases pass and detekt reports nothing. The ABI dump grew by 116 lines, from 653 to 769: the added classes are exactly those the plan lists, and no landed line changed."
+                  },
+                  {
+                    "id": "s4",
+                    "name": "Files",
+                    "state": "done",
+                    "rows": [
+                      "names-and-sources",
+                      "configuration-tests"
+                    ],
+                    "brief": "A properties file and real secret files feed a read",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "properties",
+                        "name": "ConfigProperties",
+                        "state": "done",
+                        "finished": "2026-12-25T18:39:51Z"
+                      },
+                      {
+                        "id": "build",
+                        "name": "the variable the tests' process holds",
+                        "state": "done",
+                        "finished": "2026-12-25T18:40:10Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "ConfigPropertiesTest and the integration class",
+                        "state": "done",
+                        "finished": "2026-12-25T18:40:55Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:39:30Z",
+                    "finished": "2026-12-25T18:40:56Z",
+                    "report": "ConfigProperties reads a properties text or file, and the module's test tasks hold the variable that one test reads from the process's own environment. The 3 component cases and the 5 integration cases with real files pass, and detekt reports nothing."
+                  },
+                  {
+                    "id": "s5",
+                    "name": "The events table, smoke and privacy",
+                    "state": "done",
+                    "rows": [
+                      "secret",
+                      "config-failure",
+                      "bot-config",
+                      "configuration-tests",
+                      "events-table"
+                    ],
+                    "brief": "The operator's table matches the code, each promise has a smoke case and no value is shown",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "table",
+                        "name": "docs/logging-events.md and the test that holds it to the code",
+                        "state": "done",
+                        "finished": "2026-12-25T18:41:24Z"
+                      },
+                      {
+                        "id": "smoke",
+                        "name": "ConfigGatingTest",
+                        "state": "done",
+                        "finished": "2026-12-25T18:41:43Z"
+                      },
+                      {
+                        "id": "privacy",
+                        "name": "ConfigPrivacyNonFunctionalTest",
+                        "state": "done",
+                        "finished": "2026-12-25T18:42:33Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:40:56Z",
+                    "finished": "2026-12-25T18:42:34Z",
+                    "report": "The operator's table docs/logging-events.md is written, and a gating test keeps it equal to the code. The 10 gating cases and the 3 privacy cases pass, over 14 reads that are each given a secret or a value nothing may show, and detekt reports nothing."
+                  },
+                  {
+                    "id": "s6",
+                    "name": "Documents",
+                    "state": "done",
+                    "rows": [
+                      "readme-changelog"
+                    ],
+                    "brief": "The repository's documents describe the configuration and its events",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "documents",
+                        "name": "README.md, CHANGELOG.md and CONTRIBUTING.md",
+                        "state": "done",
+                        "finished": "2026-12-25T18:43:00Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:42:34Z",
+                    "finished": "2026-12-25T18:43:01Z",
+                    "report": "The README has the section on configuring a bot with its twelve keys, the changelog has two new entries, and the contributing guide has the rule on the events table. The text is the plan's. Both README examples compile against the module."
+                  },
+                  {
+                    "id": "s7",
+                    "name": "Proof",
+                    "state": "done",
+                    "rows": [
+                      "configuration-tests",
+                      "events-table",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "The module, the root scripts' agreement and the API reference pass with the change",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "core",
+                        "name": "check bottools-core",
+                        "state": "done",
+                        "finished": "2026-12-25T18:43:58Z"
+                      },
+                      {
+                        "id": "sets",
+                        "name": "run each set's task",
+                        "state": "done",
+                        "finished": "2026-12-25T18:44:18Z"
+                      },
+                      {
+                        "id": "scripts",
+                        "name": "the root scripts' agreement test",
+                        "state": "done",
+                        "finished": "2026-12-25T18:44:29Z"
+                      },
+                      {
+                        "id": "reference",
+                        "name": "the umbrella's jars and the aggregated reference",
+                        "state": "done",
+                        "finished": "2026-12-25T18:45:08Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:43:01Z",
+                    "finished": "2026-12-25T18:45:21Z",
+                    "report": "Everything passes. The check of bottools-core ran 763 tests in 109 classes with none failed or skipped: gating 64, component 558, deterministic 94, integration 20, nonfunctional 27. Those are the plan's counts. Each new class has a result under its own set's task. The root scripts' agreement test passes with 17 cases. The umbrella's jars and the aggregated API reference build and verify, and the reference has the pages of the config package.",
+                    "result": "passed"
+                  }
+                ]
+              }
             ]
+          },
+          "rowNames": {
+            "secret": "`Secret`, the value that never prints itself",
+            "config-failure": "`ConfigFailure` and `ConfigProblem`, every problem at once",
+            "declared-keys": "The reader: declared keys, one pass",
+            "names-and-sources": "Where a value comes from, and under which name",
+            "unknown-keys": "Unknown keys under the prefix",
+            "bot-config": "`BotConfig`, its builder and `load`",
+            "fields-and-rules": "The twelve fields, their keys and the start-up rules",
+            "core-events": "`CoreEvents`, with `config.loaded` and `config.unknown_key`",
+            "configuration-tests": "The configuration tests and the canary",
+            "events-table": "The operator's table of events",
+            "readme-changelog": "The README and the changelog",
+            "abi-dump-and-version": "The ABI dump and the version"
           },
           "recon": {
             "research": {
@@ -10551,6 +11136,225 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                 }
               ]
             }
+          }
+        },
+        "tests": {
+          "updated": "2026-12-25T18:42:34Z",
+          "added": [
+            {
+              "class": "SecretTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/SecretTest.kt",
+              "tests": 4,
+              "stage": "s1",
+              "rows": [
+                "secret",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "ConfigFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigFailureTest.kt",
+              "tests": 4,
+              "stage": "s1",
+              "rows": [
+                "config-failure",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "ConfigSchemaTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigSchemaTest.kt",
+              "tests": 9,
+              "stage": "s2",
+              "rows": [
+                "declared-keys",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "ConfigReadTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigReadTest.kt",
+              "tests": 11,
+              "stage": "s2",
+              "rows": [
+                "declared-keys",
+                "names-and-sources",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "ConfigEventsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigEventsTest.kt",
+              "tests": 7,
+              "stage": "s2",
+              "rows": [
+                "unknown-keys",
+                "core-events",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "ConfigNamesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/ConfigNamesDeterministicTest.kt",
+              "tests": 3,
+              "stage": "s2",
+              "rows": [
+                "names-and-sources",
+                "unknown-keys",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "BotConfigTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigTest.kt",
+              "tests": 7,
+              "stage": "s3",
+              "rows": [
+                "bot-config",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "BotConfigLoadTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigLoadTest.kt",
+              "tests": 7,
+              "stage": "s3",
+              "rows": [
+                "bot-config",
+                "fields-and-rules",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "PrivilegedIntentsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/PrivilegedIntentsTest.kt",
+              "tests": 1,
+              "stage": "s3",
+              "rows": [
+                "fields-and-rules",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "BotConfigRulesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/BotConfigRulesDeterministicTest.kt",
+              "tests": 3,
+              "stage": "s3",
+              "rows": [
+                "fields-and-rules",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "ConfigPropertiesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigPropertiesTest.kt",
+              "tests": 3,
+              "stage": "s4",
+              "rows": [
+                "names-and-sources",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "ConfigFilesIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/config/ConfigFilesIntegrationTest.kt",
+              "tests": 5,
+              "stage": "s4",
+              "rows": [
+                "names-and-sources",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "LoggingEventsTableGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/logging/LoggingEventsTableGatingTest.kt",
+              "tests": 3,
+              "stage": "s5",
+              "rows": [
+                "events-table",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "ConfigGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/config/ConfigGatingTest.kt",
+              "tests": 7,
+              "stage": "s5",
+              "rows": [
+                "config-failure",
+                "declared-keys",
+                "unknown-keys",
+                "bot-config",
+                "configuration-tests"
+              ]
+            },
+            {
+              "class": "ConfigPrivacyNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/config/ConfigPrivacyNonFunctionalTest.kt",
+              "tests": 3,
+              "stage": "s5",
+              "rows": [
+                "secret",
+                "config-failure",
+                "configuration-tests"
+              ]
+            }
+          ],
+          "amended": [
+            {
+              "class": "LoggingSurfaceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/LoggingSurfaceTest.kt",
+              "tests": 4,
+              "stage": "s2",
+              "rows": [
+                "core-events"
+              ]
+            }
+          ],
+          "relevant": [],
+          "rowNames": {
+            "secret": "`Secret`, the value that never prints itself",
+            "config-failure": "`ConfigFailure` and `ConfigProblem`, every problem at once",
+            "declared-keys": "The reader: declared keys, one pass",
+            "names-and-sources": "Where a value comes from, and under which name",
+            "unknown-keys": "Unknown keys under the prefix",
+            "bot-config": "`BotConfig`, its builder and `load`",
+            "fields-and-rules": "The twelve fields, their keys and the start-up rules",
+            "core-events": "`CoreEvents`, with `config.loaded` and `config.unknown_key`",
+            "configuration-tests": "The configuration tests and the canary",
+            "events-table": "The operator's table of events"
           }
         },
         "run": {
@@ -10590,15 +11394,42 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "from": "2026-12-25T17:11:34Z",
               "to": "2026-12-25T18:24:08Z",
               "ms": 4354000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-25T18:24:08Z",
+              "to": "2026-12-25T18:29:50Z",
+              "ms": 342000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-25T18:29:50Z",
+              "to": "2026-12-25T18:46:15Z",
+              "ms": 985000
             }
           ],
-          "activeMs": 6016000,
+          "activeMs": 7343000,
           "untimed": 1,
           "rows": 13,
           "asBuilt": {
-            "pending": 13
+            "as-planned": 12,
+            "pending": 1
           },
-          "qa": [],
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "running",
+              "at": "2026-12-25T18:46:15Z",
+              "findings": {},
+              "route": null
+            }
+          ],
           "sized": "2026-12-25T16:39:04Z",
           "merged": null
         }
@@ -10680,7 +11511,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "d6e0ad55986d"
             }
           },
           {
@@ -10690,7 +11521,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "d6e0ad55986d"
             }
           },
           {
@@ -10700,7 +11531,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "d6e0ad55986d"
             }
           },
           {
@@ -10710,7 +11541,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "d6e0ad55986d"
             }
           },
           {
@@ -10720,7 +11551,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "d6e0ad55986d"
             }
           },
           {
@@ -10730,7 +11561,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "d6e0ad55986d"
             }
           },
           {
@@ -10740,7 +11571,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "d6e0ad55986d"
             }
           },
           {
@@ -10750,7 +11581,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "d6e0ad55986d"
             }
           },
           {

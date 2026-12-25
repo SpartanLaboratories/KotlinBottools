@@ -5401,15 +5401,42 @@ window.dashboardLive&&window.dashboardLive("plan",
                   "from": "2026-12-25T17:11:34Z",
                   "to": "2026-12-25T18:24:08Z",
                   "ms": 4354000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-25T18:24:08Z",
+                  "to": "2026-12-25T18:29:50Z",
+                  "ms": 342000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-25T18:29:50Z",
+                  "to": "2026-12-25T18:46:15Z",
+                  "ms": 985000
                 }
               ],
-              "activeMs": 6016000,
+              "activeMs": 7343000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
-                "pending": 13
+                "as-planned": 12,
+                "pending": 1
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "running",
+                  "at": "2026-12-25T18:46:15Z",
+                  "findings": {},
+                  "route": null
+                }
+              ],
               "sized": "2026-12-25T16:39:04Z",
               "merged": null
             }
