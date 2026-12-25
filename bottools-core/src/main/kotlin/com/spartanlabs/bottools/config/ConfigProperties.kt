@@ -56,15 +56,22 @@ public object ConfigProperties {
     @Suppress("TooGenericExceptionCaught")
     private inline fun parsed(what: String, text: () -> String): Result<Map<String, String>> =
         try {
-            val entries = Properties()
-            entries.load(text().removePrefix(BYTE_ORDER_MARK).reader())
-            Result.success(entries.stringPropertyNames().associateWith(entries::getProperty))
+            // The whole text is read before it is parsed: what the reader throws says nothing about an escape.
+            entries(what, text())
         } catch (ignored: NoSuchFileException) {
             failure("$what does not exist")
-        } catch (ignored: IllegalArgumentException) {
-            failure("$what holds a \\u escape that is not followed by four hexadecimal digits")
         } catch (ignored: Exception) {
             failure("$what cannot be read as UTF-8 text")
+        }
+
+    private fun entries(what: String, text: String): Result<Map<String, String>> =
+        try {
+            val entries = Properties()
+            entries.load(text.removePrefix(BYTE_ORDER_MARK).reader())
+            Result.success(entries.stringPropertyNames().associateWith(entries::getProperty))
+        // Properties.load throws this for a \u escape that four hexadecimal digits do not follow.
+        } catch (ignored: IllegalArgumentException) {
+            failure("$what holds a \\u escape that is not followed by four hexadecimal digits")
         }
 
     private fun failure(message: String): Result<Map<String, String>> =

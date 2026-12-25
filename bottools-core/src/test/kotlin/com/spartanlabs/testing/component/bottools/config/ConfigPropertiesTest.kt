@@ -29,6 +29,7 @@ class ConfigPropertiesTest {
 
     @Test
     fun `a text is read as Java's properties format`() {
+        //language=properties
         val text = "\uFEFF# a comment\nbot.a=1\nbot.b : two words \n! another\nbot.c=x\\u0041\nbot.d=C:\\\\data\n" +
             "bot.a=2\nbot.e\n"
 
@@ -41,12 +42,6 @@ class ConfigPropertiesTest {
 
     @Test
     fun `a broken escape and a reader that fails are problems with no key and no text of the file`() {
-        val failing = object : Reader() {
-            override fun read(target: CharArray, offset: Int, length: Int): Int = throw IOException("x")
-
-            override fun close() = Unit
-        }
-
         assertEquals(
             listOf(
                 ConfigProblem(
@@ -58,7 +53,15 @@ class ConfigPropertiesTest {
         )
         assertEquals(
             listOf(ConfigProblem(null, "The properties text cannot be read as UTF-8 text")),
-            ConfigProperties.parse(failing).problems(),
+            ConfigProperties.parse(failingReader(IOException("x"))).problems(),
+        )
+    }
+
+    @Test
+    fun `an illegal argument of the reader itself is no broken escape`() {
+        assertEquals(
+            listOf(ConfigProblem(null, "The properties text cannot be read as UTF-8 text")),
+            ConfigProperties.parse(failingReader(IllegalArgumentException("x"))).problems(),
         )
     }
 
@@ -75,5 +78,11 @@ class ConfigPropertiesTest {
         assertTrue(ConfigProperties.parse(reader).isSuccess)
 
         assertFalse(closed)
+    }
+
+    private fun failingReader(failure: Exception): Reader = object : Reader() {
+        override fun read(target: CharArray, offset: Int, length: Int): Int = throw failure
+
+        override fun close() = Unit
     }
 }
