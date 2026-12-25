@@ -2,6 +2,7 @@ package com.spartanlabs.bottools.config
 
 //region 3. Utility / Catch-all
 // 3.1 Java Standard library
+import java.nio.ByteBuffer
 import java.security.MessageDigest
 //endregion
 
@@ -11,7 +12,7 @@ import java.security.MessageDigest
  * It prints as `Secret(***)`, so a message, a log line or a data class that holds one shows nothing of it. [expose] is
  * the only way to the text.
  *
- * Equality is by the text, compared with [MessageDigest.isEqual]; that is no promise about how long a comparison takes.
+ * Equality is by the text. Nothing is promised about how long a comparison takes.
  * Every secret has the same hash, so a hash says nothing of the text, and a large map is not keyed by secrets.
  *
  * The text stays in memory as long as the secret does. A secret is not serializable. It is immutable.
@@ -35,7 +36,8 @@ public class Secret(private val value: String) {
      * @return `true` for a [Secret] of the same text, else `false`; a `String` is never equal to a secret.
      */
     override fun equals(other: Any?): Boolean =
-        other is Secret && MessageDigest.isEqual(value.toByteArray(), other.value.toByteArray())
+        // A fixed-time comparison: how long a mismatch takes does not reveal how much of the text matched.
+        other is Secret && MessageDigest.isEqual(characters(value), characters(other.value))
 
     /**
      * The hash of every secret.
@@ -51,4 +53,9 @@ public class Secret(private val value: String) {
      * @return `Secret(***)`, whatever the text.
      */
     override fun toString(): String = "Secret(***)"
+
+    // Two bytes for each character, copied as it is: a charset would replace an unpaired surrogate, and so make two
+    // different texts equal.
+    private fun characters(text: String): ByteArray =
+        ByteBuffer.allocate(text.length * Char.SIZE_BYTES).apply { asCharBuffer().put(text) }.array()
 }

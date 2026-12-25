@@ -38,6 +38,13 @@ class SecretTest {
     }
 
     @Test
+    fun `secrets that differ in an unpaired surrogate are not equal`() {
+        assertEquals(Secret("\uD800"), Secret("\uD800"))
+        assertNotEquals(Secret("\uD800"), Secret("?"))
+        assertNotEquals(Secret("\uD800"), Secret("\uDC00"))
+    }
+
+    @Test
     fun `every secret has one hash and one printed text`() {
         assertEquals(Secret("a").hashCode(), Secret("b").hashCode())
         listOf("a", "").forEach { text -> assertEquals("Secret(***)", Secret(text).toString()) }
