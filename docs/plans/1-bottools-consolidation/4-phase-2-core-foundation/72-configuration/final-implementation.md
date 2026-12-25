@@ -16,12 +16,15 @@
   or test differs.
 - **Why:** each addition is a fact of the design in [plan §5](plan.md#5-design) or shows how a declaration is called.
 
-### What the KDoc says a problem never holds
+### What the documentation says a problem never holds
 
 - **What differs:** the KDoc of `ConfigFailure` and of `ConfigProblem.message` says that neither holds the text that was
   read for a key, and that what was expected can follow from the value of another key. [Plan §7](plan.md#7-documentation-impact)
-  has it say that a problem never holds a value that was read.
-- **Where:** `ConfigFailure` and `ConfigProblem`. No message differs.
+  has it say that a problem never holds a value that was read. `README.md` and `CHANGELOG.md` say that a problem comes
+  "never with the text read for a key", where [plan §6.13](plan.md#613-readme-changelog-and-contributing) has "never with
+  a value that was read" and "never with a value".
+- **Where:** the KDoc of `ConfigFailure` and `ConfigProblem`, the section "Configuring a bot" of `README.md`, and the
+  entry on the configuration of a bot in `CHANGELOG.md`. No message differs.
 - **Why:** the message for a shard range outside its total, as [plan §5.8](plan.md#58-the-bots-twelve-keys-and-their-rules)
   words it, states the highest shard id, which is one below the total that was read.
 
@@ -32,9 +35,10 @@
     `ConfigProperties.parse` of a good text and of a broken escape; a token read from a real file. The class uses JUnit's
     `@TempDir`, which the plan has in the integration class only.
   - `ConfigReadTest`: a secret file whose text the parser refuses.
-  - `ConfigSchemaTest`: the case of the copied inputs also changes the properties map.
+  - `ConfigSchemaTest`: a schema keeps the checks and the reserved namespaces of what it is made from; the case of the
+    copied inputs also changes the properties map.
   - `ConfigEventsTest`: the cut of each list of keys at 4096 characters.
-  - `BotConfigLoadTest`: `BotConfig.keys` is one instance.
+  - `BotConfigLoadTest`: `BotConfig.keys` is one instance; the case of a shard range also reads it by its property name.
   - `ConfigFilesIntegrationTest`: a properties file with a broken escape; `ConfigInputs` of a prefix alone.
   - `ConfigNamesDeterministicTest`: tables for `isVariable`, `isProperty`, `variables` with `variableForms`, and
     `requireKeyName`.

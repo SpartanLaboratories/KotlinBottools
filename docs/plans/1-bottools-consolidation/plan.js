@@ -5437,9 +5437,27 @@ window.dashboardLive&&window.dashboardLive("plan",
                   "from": "2026-12-25T18:53:05Z",
                   "to": "2026-12-25T18:55:58Z",
                   "ms": 173000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T18:55:58Z",
+                  "to": "2026-12-25T19:03:20Z",
+                  "ms": 442000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T19:03:20Z",
+                  "to": "2026-12-25T19:04:29Z",
+                  "ms": 69000
                 }
               ],
-              "activeMs": 7926000,
+              "activeMs": 8437000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
@@ -5460,8 +5478,18 @@ window.dashboardLive&&window.dashboardLive("plan",
                 },
                 {
                   "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T19:03:20Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 2
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
                   "verdict": "running",
-                  "at": "2026-12-25T18:55:58Z",
+                  "at": "2026-12-25T19:04:29Z",
                   "findings": {},
                   "route": null
                 }

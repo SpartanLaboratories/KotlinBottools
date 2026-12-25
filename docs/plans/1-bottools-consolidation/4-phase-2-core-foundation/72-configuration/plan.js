@@ -44,9 +44,9 @@ window.dashboardLive&&window.dashboardLive("plan",
   ],
   "wip": {
     "step": "qa",
-    "since": "2026-12-25T18:55:58Z",
-    "updated": "2026-12-25T18:55:58Z",
-    "detail": "Quality Review 2 running.",
+    "since": "2026-12-25T19:04:29Z",
+    "updated": "2026-12-25T19:04:29Z",
+    "detail": "Quality Review 3 running.",
     "steps": [
       "sizing",
       "interview",
@@ -369,29 +369,29 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ],
     "remediation": {
-      "pass": 1,
+      "pass": 2,
       "route": "remediation",
       "steps": [
         {
           "id": "fixes",
-          "name": "Fixes for Quality Review 1's findings",
+          "name": "Fixes for Quality Review 2's findings",
           "state": "done",
-          "finished": "2026-12-25T18:55:58Z",
-          "report": "Thirteen test cases were added for the gaps found, and the comments and README now say that a problem never holds the text read for a key. The core module's checks pass with 776 tests."
+          "finished": "2026-12-25T19:04:29Z",
+          "report": "One component case was added for what a derived schema keeps, the shard range case now also reads the property name, and the changelog and the as-built record carry the narrowed wording. The core module's checks pass with 777 tests."
         },
         {
           "id": "review",
-          "name": "Quality Review 2",
+          "name": "Quality Review 3",
           "state": "current",
-          "started": "2026-12-25T18:55:58Z"
+          "started": "2026-12-25T19:04:29Z"
         }
       ]
     },
     "open": [],
     "event": {
       "name": "qa-pass",
-      "at": "2026-12-25T18:55:58Z",
-      "note": "Quality Review 2: running"
+      "at": "2026-12-25T19:04:29Z",
+      "note": "Quality Review 3: running"
     },
     "history": {
       "sizing": [
@@ -892,6 +892,38 @@ window.dashboardLive&&window.dashboardLive("plan",
               "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
             }
           ]
+        },
+        {
+          "since": "2026-12-25T18:55:58Z",
+          "ended": "2026-12-25T19:03:20Z",
+          "endedBy": "qa-pass",
+          "to": "remediation",
+          "event": {
+            "name": "qa-pass",
+            "at": "2026-12-25T18:55:58Z",
+            "note": "Quality Review 2: running"
+          },
+          "detail": "Quality Review 2 running.",
+          "qa": [
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T19:03:20Z",
+              "findings": {
+                "test": 2,
+                "code": 2
+              },
+              "severity": {
+                "minor": 2,
+                "other": 2
+              },
+              "route": "remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/949b5d33/tests/index.html",
+              "note": "All 776 tests this review ran, in 109 classes of `bottools-core`, passed, and none was skipped. It had 4 findings, 2 of them minor. Two component cases were missing: that a schema made from another keeps its checks and its reserved namespaces, and that the shard range is read by its property name. The changelog and the as-built record did not yet say, as the KDoc and the README did, that a problem never holds the text read for a key."
+            }
+          ]
         }
       ],
       "remediation": [
@@ -943,6 +975,57 @@ window.dashboardLive&&window.dashboardLive("plan",
               "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
             }
           ]
+        },
+        {
+          "since": "2026-12-25T19:03:20Z",
+          "ended": "2026-12-25T19:04:29Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "event": {
+            "name": "implementation-stage",
+            "at": "2026-12-25T19:04:29Z",
+            "note": "1 of 2 stages done; the next current"
+          },
+          "detail": "One component case was added for what a derived schema keeps, the shard range case now also reads the property name, and the changelog and the as-built record carry the narrowed wording. The core module's checks pass with 777 tests.",
+          "remediation": {
+            "pass": 2,
+            "route": "remediation",
+            "steps": [
+              {
+                "id": "fixes",
+                "name": "Fixes for Quality Review 2's findings",
+                "state": "done",
+                "finished": "2026-12-25T19:04:29Z",
+                "report": "One component case was added for what a derived schema keeps, the shard range case now also reads the property name, and the changelog and the as-built record carry the narrowed wording. The core module's checks pass with 777 tests."
+              },
+              {
+                "id": "review",
+                "name": "Quality Review 3",
+                "state": "current",
+                "started": "2026-12-25T19:04:29Z"
+              }
+            ]
+          },
+          "qa": [
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T19:03:20Z",
+              "findings": {
+                "test": 2,
+                "code": 2
+              },
+              "severity": {
+                "minor": 2,
+                "other": 2
+              },
+              "route": "remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/949b5d33/tests/index.html",
+              "note": "All 776 tests this review ran, in 109 classes of `bottools-core`, passed, and none was skipped. It had 4 findings, 2 of them minor. Two component cases were missing: that a schema made from another keeps its checks and its reserved namespaces, and that the shard range is read by its property name. The changelog and the as-built record did not yet say, as the KDoc and the README did, that a problem never holds the text read for a key."
+            }
+          ]
         }
       ]
     },
@@ -966,9 +1049,27 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       {
         "pass": 2,
+        "verdict": "changes-requested",
+        "date": "2026-12-25",
+        "at": "2026-12-25T19:03:20Z",
+        "findings": {
+          "test": 2,
+          "code": 2
+        },
+        "severity": {
+          "minor": 2,
+          "other": 2
+        },
+        "route": "remediation",
+        "report": "build/reports/tests/index.html",
+        "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/949b5d33/tests/index.html",
+        "note": "All 776 tests this review ran, in 109 classes of `bottools-core`, passed, and none was skipped. It had 4 findings, 2 of them minor. Two component cases were missing: that a schema made from another keeps its checks and its reserved namespaces, and that the shard range is read by its property name. The changelog and the as-built record did not yet say, as the KDoc and the README did, that a problem never holds the text read for a key."
+      },
+      {
+        "pass": 3,
         "verdict": "running",
         "date": "2026-12-25",
-        "at": "2026-12-25T18:55:58Z",
+        "at": "2026-12-25T19:04:29Z",
         "findings": {}
       }
     ],
@@ -1128,6 +1229,21 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "built",
       "label": "Quality Review 2: running"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Quality Review 2: changes requested, 4 findings (2 minor, 2 other; 2 test, 2 code)"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Correction of Quality Review 2: 1 stage done; Quality Review 3 current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Quality Review 3: running"
     }
   ],
   "rows": [
@@ -1369,12 +1485,12 @@ window.dashboardLive&&window.dashboardLive("plan",
           {
             "text": "No problem held the text that was read for a key, but what was expected can follow from the value of another key: a shard range outside its total is told the highest shard id, one below the total that was read. A test gave a marked text to 12 reads that fail, the path in a `_FILE` variable among them, and found it in no problem, no failure and no stack trace.",
             "state": "amended",
-            "ref": "final-implementation.md#what-the-kdoc-says-a-problem-never-holds",
+            "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
             "excerpt": {
-              "ref": "final-implementation.md#what-the-kdoc-says-a-problem-never-holds",
-              "heading": "What the KDoc says a problem never holds",
-              "paragraph": "What differs: the KDoc of `ConfigFailure` and of `ConfigProblem.message` says that neither holds the text that was read for a key, and that what was expected can follow from the value of another key. Plan §7 has it say that a problem never holds a value that was read. · Where: `ConfigFailure` and `ConfigProblem`. No message differs. · Why: the message for a shard range outside its total, as plan §5.8 words it, states the highest shard id, which is one below the total that was read.",
-              "hash": "c5fc0cd7516f"
+              "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
+              "heading": "What the documentation says a problem never holds",
+              "paragraph": "What differs: the KDoc of `ConfigFailure` and of `ConfigProblem.message` says that neither holds the text that was read for a key, and that what was expected can follow from the value of another key. Plan §7 has it say that a problem never holds a value that was read. `README.md` and `CHANGELOG.md` say that a problem comes \"never with the text read for a key\", where plan §6.13 has \"never with a value that was read\" and \"never with a value\". · Where: the KDoc of `ConfigFailure` and `ConfigProblem`, the section \"Configuring a bot\" of `README.md`, and the entry on the configuration of a bot in …",
+              "hash": "fc6af37bc03f"
             }
           }
         ],
@@ -1390,7 +1506,7 @@ window.dashboardLive&&window.dashboardLive("plan",
             "what": "The KDoc of `ConfigFailure` and of `ConfigProblem.message` promises that neither holds the text that was read for a key, where the plan promises no value that was read. It adds that what was expected can follow from the value of another key. No message differs.",
             "why": "The message for a shard range outside its total, as the plan words it, states the highest shard id, which is one below the total that was read.",
             "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#what-the-kdoc-says-a-problem-never-holds",
+            "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
             "link": "plan.md#7-documentation-impact"
           }
         ]
@@ -1577,6 +1693,13 @@ window.dashboardLive&&window.dashboardLive("plan",
             "what": "More test cases than the plan's: `ConfigGatingTest` shows that two keys with one variable, and a key's name outside its grammar, are refused; `ConfigNamesDeterministicTest` lists the names that are accepted and refused; and the case of the copied inputs in `ConfigSchemaTest` also changes the properties map.",
             "why": "Each holds a promise of the KDoc or a path of the code that no planned case met.",
             "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#8-the-tests"
+          },
+          {
+            "what": "`ConfigSchemaTest` has a case beyond the plan's: two schemas, each with a check, are joined, and the joined schema still runs both checks.",
+            "why": "Quality Review 2 found that no test showed it.",
+            "when": "at the Correction, answering Quality Review 2",
             "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
             "link": "plan.md#8-the-tests"
           }
@@ -2033,6 +2156,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/UnknownNames.kt",
           "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/NearestName.kt",
           "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigSchema.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigSchemaTest.kt",
           "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigEventsTest.kt",
           "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/ConfigNamesDeterministicTest.kt"
         ],
@@ -2041,6 +2165,13 @@ window.dashboardLive&&window.dashboardLive("plan",
             "what": "More test cases than the plan's: `ConfigGatingTest` shows that a reserved namespace is not warned of, and `ConfigNamesDeterministicTest` lists which variables and which properties are under the prefix.",
             "why": "Each holds a promise of the KDoc or a path of the code that no planned case met.",
             "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#8-the-tests"
+          },
+          {
+            "what": "The same new case of `ConfigSchemaTest` shows that a joined schema keeps the reserved namespaces of both: only the name outside them is warned of.",
+            "why": "Quality Review 2 found that no test showed it.",
+            "when": "at the Correction, answering Quality Review 2",
             "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
             "link": "plan.md#8-the-tests"
           }
@@ -2410,6 +2541,15 @@ window.dashboardLive&&window.dashboardLive("plan",
           "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/BotConfigRulesDeterministicTest.kt",
           "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/PrivilegedIntentsTest.kt",
           "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigLoadTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "The case of `BotConfigLoadTest` on the shard range also reads each range by its property name, `bot.sharding.range`, beside the variable `BOT_SHARDING_RANGE`.",
+            "why": "Quality Review 2 found that no test showed it.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#8-the-tests"
+          }
         ]
       },
       "verdict": {
@@ -2739,14 +2879,14 @@ window.dashboardLive&&window.dashboardLive("plan",
             "state": "as-planned"
           },
           {
-            "text": "The change brought 90 test cases in the 15 planned classes, 13 more than planned: 14 in the gating set, 56 in the component set, 10 in the deterministic set, 7 in the integration set and 3 in the nonfunctional set. The module's `test` task passed with 776 tests in 109 classes.",
+            "text": "The change brought 91 test cases in the 15 planned classes, 14 more than planned: 14 in the gating set, 57 in the component set, 10 in the deterministic set, 7 in the integration set and 3 in the nonfunctional set. The module's `test` task passed with 777 tests in 109 classes.",
             "state": "amended",
             "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
             "excerpt": {
               "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
               "heading": "More test cases than the plan lists",
-              "paragraph": "What differs: the tests hold these cases beside those of plan §8: · `ConfigGatingTest`: a reserved namespace; the refusal of two keys with one variable, of a key's name and of a prefix; `ConfigProperties.parse` of a good text and of a broken escape; a token read from a real file. The class uses JUnit's `@TempDir`, which the plan has in the integration class only. · `ConfigReadTest`: a secret file whose text the parser refuses. · `ConfigSchemaTest`: the case of the copied inputs also changes the properties map. · `ConfigEventsTest`: the cut of each list of keys at 4096 characters. · …",
-              "hash": "979d86aefe01"
+              "paragraph": "What differs: the tests hold these cases beside those of plan §8: · `ConfigGatingTest`: a reserved namespace; the refusal of two keys with one variable, of a key's name and of a prefix; `ConfigProperties.parse` of a good text and of a broken escape; a token read from a real file. The class uses JUnit's `@TempDir`, which the plan has in the integration class only. · `ConfigReadTest`: a secret file whose text the parser refuses. · `ConfigSchemaTest`: a schema keeps the checks and the reserved namespaces of what it is made from; the case of the copied inputs also changes the properties map. · …",
+              "hash": "e10f1a30e079"
             }
           }
         ],
@@ -2755,6 +2895,13 @@ window.dashboardLive&&window.dashboardLive("plan",
             "what": "Thirteen test cases were added beyond the plan: four each in `ConfigGatingTest` and `ConfigNamesDeterministicTest`, two in `ConfigFilesIntegrationTest`, and one each in `ConfigReadTest`, `ConfigEventsTest` and `BotConfigLoadTest`. A case of `ConfigSchemaTest` checks more. `ConfigGatingTest` uses JUnit's `@TempDir`, which the plan has in the integration class only.",
             "why": "Quality Review 1 found gaps in the tests. Each case holds a promise of the KDoc or a path of the code that no planned case met.",
             "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#87-sets-and-counts"
+          },
+          {
+            "what": "One more test case was added beyond the plan, in `ConfigSchemaTest`: a schema keeps the checks and the reserved namespaces of what it is made from. The case of `BotConfigLoadTest` on the shard range checks more.",
+            "why": "Quality Review 2 found that no test showed either.",
+            "when": "at the Correction, answering Quality Review 2",
             "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
             "link": "plan.md#87-sets-and-counts"
           }
@@ -3003,7 +3150,14 @@ window.dashboardLive&&window.dashboardLive("plan",
             "what": "The README says that a problem never comes with the text read for a key, where the plan's text says with a value that was read.",
             "why": "It says the same as the KDoc of `ConfigFailure`: what was expected can follow from the value of another key.",
             "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#what-the-kdoc-says-a-problem-never-holds",
+            "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
+            "link": "plan.md#613-readme-changelog-and-contributing"
+          },
+          {
+            "what": "The changelog's entry on the configuration says that a problem never comes with the text read for a key, where the plan's text says never with a value.",
+            "why": "It says the same as the README and the KDoc of `ConfigFailure`: what was expected can follow from the value of another key.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
             "link": "plan.md#613-readme-changelog-and-contributing"
           }
         ]
@@ -3467,9 +3621,9 @@ window.dashboardLive&&window.dashboardLive("plan",
     "link": "consequences.md#1-published-artifacts",
     "changes": [
       {
-        "what": "The module's check gains 90 test cases, 13 more than the plan's 77.",
-        "why": "Quality Review 1 found gaps in the tests, and 13 cases were added for them.",
-        "when": "at the Correction, answering Quality Review 1",
+        "what": "The module's check gains 91 test cases, 14 more than the plan's 77.",
+        "why": "Two Quality Reviews found gaps in the tests: 13 cases were added for the first and one for the second.",
+        "when": "at the Corrections, answering Quality Reviews 1 and 2",
         "entry": "downstream.3",
         "system": null,
         "ref": "final-implementation.md#more-test-cases-than-the-plan-lists"
@@ -3477,7 +3631,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     ]
   },
   "tests": {
-    "updated": "2026-12-25T18:55:58Z",
+    "updated": "2026-12-25T19:04:29Z",
     "added": [
       {
         "class": "SecretTest",
@@ -3495,8 +3649,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3515,8 +3669,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3524,10 +3678,11 @@ window.dashboardLive&&window.dashboardLive("plan",
         "module": "bottools-core",
         "testSet": "component",
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigSchemaTest.kt",
-        "tests": 9,
-        "stage": "Quality Review 1 fixes",
+        "tests": 10,
+        "stage": "Quality Review 2 fixes",
         "rows": [
           "declared-keys",
+          "unknown-keys",
           "configuration-tests"
         ],
         "result": {
@@ -3535,8 +3690,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 9,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3553,11 +3708,11 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "result": {
           "state": "passed",
-          "passed": 11,
+          "passed": 12,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3574,11 +3729,11 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "result": {
           "state": "passed",
-          "passed": 7,
+          "passed": 8,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3596,11 +3751,11 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "result": {
           "state": "passed",
-          "passed": 3,
+          "passed": 7,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3619,8 +3774,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 7,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3629,7 +3784,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "testSet": "component",
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigLoadTest.kt",
         "tests": 8,
-        "stage": "Quality Review 1 fixes",
+        "stage": "Quality Review 2 fixes",
         "rows": [
           "bot-config",
           "fields-and-rules",
@@ -3637,11 +3792,11 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "result": {
           "state": "passed",
-          "passed": 7,
+          "passed": 8,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3660,8 +3815,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3680,8 +3835,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3700,8 +3855,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3717,11 +3872,11 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "result": {
           "state": "passed",
-          "passed": 5,
+          "passed": 7,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3740,8 +3895,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3761,11 +3916,11 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "result": {
           "state": "passed",
-          "passed": 7,
+          "passed": 11,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       },
       {
@@ -3785,8 +3940,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       }
     ],
@@ -3806,8 +3961,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         }
       }
     ],
@@ -3822,8 +3977,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 7,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalBotToolsApiTest.kt",
         "rows": []
@@ -3838,8 +3993,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 8,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalForInheritanceBotToolsApiTest.kt",
         "rows": []
@@ -3854,8 +4009,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/SupportedExtensionTest.kt",
         "rows": []
@@ -3870,8 +4025,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 9,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/BotToolsExceptionTest.kt",
         "rows": []
@@ -3886,8 +4041,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 11,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/ValueFormatExceptionTest.kt",
         "rows": []
@@ -3902,8 +4057,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/IdsTest.kt",
         "rows": []
@@ -3918,8 +4073,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameComparisonTest.kt",
         "rows": []
@@ -3934,8 +4089,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameConstantTest.kt",
         "rows": []
@@ -3950,8 +4105,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameConstructorTest.kt",
         "rows": []
@@ -3966,8 +4121,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 7,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameParseTest.kt",
         "rows": []
@@ -3982,8 +4137,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventCatalogueTest.kt",
         "rows": []
@@ -3998,8 +4153,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventFieldsTest.kt",
         "rows": []
@@ -4014,8 +4169,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 15,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventLogTest.kt",
         "rows": []
@@ -4030,8 +4185,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FlatMapTest.kt",
         "rows": []
@@ -4046,8 +4201,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 8,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FoldFailureTest.kt",
         "rows": []
@@ -4062,8 +4217,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 9,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/RecoverFailureTest.kt",
         "rows": []
@@ -4078,8 +4233,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 13,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/SuspendCatchingTest.kt",
         "rows": []
@@ -4094,8 +4249,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 16,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingAccessTest.kt",
         "rows": []
@@ -4110,8 +4265,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 8,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTest.kt",
         "rows": []
@@ -4126,8 +4281,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 16,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTextAccessTest.kt",
         "rows": []
@@ -4142,8 +4297,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/DataSetNameTest.kt",
         "rows": []
@@ -4158,8 +4313,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/ErasureReportTest.kt",
         "rows": []
@@ -4174,8 +4329,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 15,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryAccountLinkStoreTest.kt",
         "rows": []
@@ -4190,8 +4345,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 11,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryGuildSettingStoreTest.kt",
         "rows": []
@@ -4206,8 +4361,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 14,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryJobStateStoreTest.kt",
         "rows": []
@@ -4222,8 +4377,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 25,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryPluginKvStoreTest.kt",
         "rows": []
@@ -4238,8 +4393,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 39,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemorySubscriptionStoreTest.kt",
         "rows": []
@@ -4254,8 +4409,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 9,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryUserDataEraserTest.kt",
         "rows": []
@@ -4270,8 +4425,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StorageExceptionTest.kt",
         "rows": []
@@ -4286,8 +4441,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 12,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePagesTest.kt",
         "rows": []
@@ -4302,8 +4457,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 2,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePortsGateTest.kt",
         "rows": []
@@ -4318,8 +4473,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 11,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
         "rows": []
@@ -4334,8 +4489,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 15,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingAccountLinkStoreTest.kt",
         "rows": []
@@ -4350,8 +4505,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 11,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingGuildSettingStoreTest.kt",
         "rows": []
@@ -4366,8 +4521,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 14,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingJobStateStoreTest.kt",
         "rows": []
@@ -4382,8 +4537,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 25,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingPluginKvStoreTest.kt",
         "rows": []
@@ -4398,8 +4553,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 39,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingSubscriptionStoreTest.kt",
         "rows": []
@@ -4414,8 +4569,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 9,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingUserDataEraserTest.kt",
         "rows": []
@@ -4430,8 +4585,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 8,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecTest.kt",
         "rows": []
@@ -4446,8 +4601,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsBooleanTest.kt",
         "rows": []
@@ -4462,8 +4617,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsDurationTest.kt",
         "rows": []
@@ -4478,8 +4633,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 11,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsEnumerationTest.kt",
         "rows": []
@@ -4494,8 +4649,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 2,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsFailureTest.kt",
         "rows": []
@@ -4510,8 +4665,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 8,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsIdsTest.kt",
         "rows": []
@@ -4526,8 +4681,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 10,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsListTest.kt",
         "rows": []
@@ -4542,8 +4697,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsRoundTripTest.kt",
         "rows": []
@@ -4558,8 +4713,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsSurfaceTest.kt",
         "rows": []
@@ -4574,8 +4729,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsTextTest.kt",
         "rows": []
@@ -4590,8 +4745,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsWholeNumberTest.kt",
         "rows": []
@@ -4606,8 +4761,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextParserTest.kt",
         "rows": []
@@ -4622,8 +4777,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/failure/ValueFormatExceptionDeterministicTest.kt",
         "rows": []
@@ -4638,8 +4793,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/IdsDeterministicTest.kt",
         "rows": []
@@ -4654,8 +4809,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 12,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/NameSyntaxDeterministicTest.kt",
         "rows": []
@@ -4670,8 +4825,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/NamesDeterministicTest.kt",
         "rows": []
@@ -4686,8 +4841,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/logging/EventFieldKeysDeterministicTest.kt",
         "rows": []
@@ -4702,8 +4857,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/logging/LogTextDeterministicTest.kt",
         "rows": []
@@ -4718,8 +4873,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/result/ResultsDeterministicTest.kt",
         "rows": []
@@ -4734,8 +4889,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/setting/SettingTextsDeterministicTest.kt",
         "rows": []
@@ -4750,8 +4905,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/ErasureReportDeterministicTest.kt",
         "rows": []
@@ -4766,8 +4921,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/PageLimitDeterministicTest.kt",
         "rows": []
@@ -4782,8 +4937,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/RecordedTimeDeterministicTest.kt",
         "rows": []
@@ -4798,8 +4953,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StorageNamesDeterministicTest.kt",
         "rows": []
@@ -4814,8 +4969,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StoredTextDeterministicTest.kt",
         "rows": []
@@ -4830,8 +4985,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/CodecSupportDeterministicTest.kt",
         "rows": []
@@ -4846,8 +5001,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsBooleanDeterministicTest.kt",
         "rows": []
@@ -4862,8 +5017,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsDurationDeterministicTest.kt",
         "rows": []
@@ -4878,8 +5033,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsEnumerationDeterministicTest.kt",
         "rows": []
@@ -4894,8 +5049,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsIdsDeterministicTest.kt",
         "rows": []
@@ -4910,8 +5065,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsListDeterministicTest.kt",
         "rows": []
@@ -4926,8 +5081,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsPhrasesDeterministicTest.kt",
         "rows": []
@@ -4942,8 +5097,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsTextDeterministicTest.kt",
         "rows": []
@@ -4958,8 +5113,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsWholeNumberDeterministicTest.kt",
         "rows": []
@@ -4974,8 +5129,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/annotation/ExperimentalForInheritanceBotToolsApiGatingTest.kt",
         "rows": []
@@ -4990,8 +5145,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/BotToolsExceptionGatingTest.kt",
         "rows": []
@@ -5006,8 +5161,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/ValueFormatExceptionGatingTest.kt",
         "rows": []
@@ -5022,8 +5177,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/id/IdsGatingTest.kt",
         "rows": []
@@ -5038,8 +5193,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/id/NamesGatingTest.kt",
         "rows": []
@@ -5054,8 +5209,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/logging/EventLogGatingTest.kt",
         "rows": []
@@ -5070,8 +5225,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/result/ResultsGatingTest.kt",
         "rows": []
@@ -5086,8 +5241,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 2,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/setting/SettingGatingTest.kt",
         "rows": []
@@ -5102,8 +5257,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 36,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt",
         "rows": []
@@ -5118,8 +5273,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/text/TextCodecsGatingTest.kt",
         "rows": []
@@ -5134,8 +5289,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/id/IdsJdaIntegrationTest.kt",
         "rows": []
@@ -5150,8 +5305,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/JdaKtxLinkageTest.kt",
         "rows": []
@@ -5166,8 +5321,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/logging/EventLogOutputIntegrationTest.kt",
         "rows": []
@@ -5182,8 +5337,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 6,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/text/TextCodecsJdaIntegrationTest.kt",
         "rows": []
@@ -5198,8 +5353,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 1,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/failure/BotToolsExceptionNonFunctionalTest.kt",
         "rows": []
@@ -5214,8 +5369,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/id/NamesNonFunctionalTest.kt",
         "rows": []
@@ -5230,8 +5385,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/logging/EventLogNonFunctionalTest.kt",
         "rows": []
@@ -5246,8 +5401,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/setting/SettingPrivacyNonFunctionalTest.kt",
         "rows": []
@@ -5262,8 +5417,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/InMemoryStorageNonFunctionalTest.kt",
         "rows": []
@@ -5278,8 +5433,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 2,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/StoredValuesNonFunctionalTest.kt",
         "rows": []
@@ -5294,8 +5449,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "pass": 1,
-          "at": "2026-12-25T18:53:05Z"
+          "pass": 2,
+          "at": "2026-12-25T19:03:20Z"
         },
         "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/text/TextCodecsNonFunctionalTest.kt",
         "rows": []
@@ -5454,7 +5609,14 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "documents": [],
-  "notes": {},
+  "notes": {
+    "corrections": [
+      {
+        "what": "The three links to the as-built record's section on what a problem never holds, two in the outcome of `config-failure` and one in that of `readme-changelog`, name the section by its new heading, \"What the documentation says a problem never holds\".",
+        "when": "2026-12-25"
+      }
+    ]
+  },
   "issueBoards": {
     "1": "../../dashboard.html",
     "64": "../64-failure-foundations/dashboard.html",
