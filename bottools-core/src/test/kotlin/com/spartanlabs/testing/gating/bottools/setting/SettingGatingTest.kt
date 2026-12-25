@@ -29,8 +29,9 @@ import kotlinx.coroutines.test.runTest
 
 /**
  * Gating tests - the smoke cases of the typed settings over [InMemoryStorage]: a setting is read, written, shown and
- * changed by typed text; and a value that cannot be read back, a stored text that does not decode, a miss and a typed
- * text that no store takes are each reported. The component tests hold the rest of their behaviour.
+ * changed by typed text; a value that the codec cannot read back is refused by a thrown [IllegalArgumentException]; and
+ * a miss, a stored text that does not decode and a typed text that no store takes are each reported as a failure. The
+ * component tests hold the rest of their behaviour.
  */
 class SettingGatingTest {
 
