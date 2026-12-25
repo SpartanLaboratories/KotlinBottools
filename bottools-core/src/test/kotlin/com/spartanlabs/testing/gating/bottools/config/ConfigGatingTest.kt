@@ -7,6 +7,7 @@ import com.spartanlabs.bottools.config.BotConfig
 import com.spartanlabs.bottools.config.CommandRegistration
 import com.spartanlabs.bottools.config.ConfigInputs
 import com.spartanlabs.bottools.config.ConfigKey
+import com.spartanlabs.bottools.config.ConfigProperties
 import com.spartanlabs.bottools.config.ConfigSchema
 import com.spartanlabs.bottools.config.PrivilegedIntents
 import com.spartanlabs.bottools.config.Secret
@@ -15,6 +16,7 @@ import com.spartanlabs.bottools.config.ShardTotal
 import com.spartanlabs.bottools.id.GuildId
 import com.spartanlabs.bottools.logging.CoreEvents
 import com.spartanlabs.bottools.text.TextCodecs
+import com.spartanlabs.bottools.text.TextParser
 import com.spartanlabs.testing.support.bottools.config.PREFIX
 import com.spartanlabs.testing.support.bottools.config.messages
 import com.spartanlabs.testing.support.bottools.config.problems
@@ -23,6 +25,9 @@ import com.spartanlabs.testing.support.bottools.logging.fields
 //endregion
 
 //region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.nio.file.Files
+import java.nio.file.Path
 // 3.2 Kotlin
 // 3.2.1 Standard library
 import kotlin.time.Duration.Companion.seconds
@@ -30,8 +35,10 @@ import kotlin.time.Duration.Companion.seconds
 
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
+import org.junit.jupiter.api.io.TempDir
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 //endregion
@@ -41,7 +48,8 @@ private const val SECRET = "sentinel-Zx9"
 
 /**
  * Gating tests - the promises of a configuration: one read returns every problem, each value comes from its place, a
- * load and a builder hold the same rules, and nothing a read returns or logs holds a secret.
+ * load and a builder hold the same rules, nothing a read returns or logs holds a secret, and a schema or a name outside
+ * its form is refused.
  */
 @OptIn(ExperimentalBotToolsApi::class)
 class ConfigGatingTest {
@@ -172,7 +180,62 @@ class ConfigGatingTest {
         )
     }
 
+    @Test
+    fun `a reserved namespace is not warned of`() {
+        val schema = BotConfig.keys.reserving("tracker")
+        val environment = mapOf("BOT_TOKEN" to "a.token", "BOT_TRACKER_URL" to "x", "BOT_TRACKERS" to "x")
+
+        val records = captureEvents {
+            assertTrue(schema.read(ConfigInputs(PREFIX, environment, mapOf("bot.tracker.port" to "1"))).isSuccess)
+        }
+
+        assertEquals(listOf<Any>("BOT_TRACKERS"), records.mapNotNull { it.fields.toMap()["config.unknown_name"] })
+    }
+
+    @Test
+    fun `a schema with two keys of one variable, and a name outside its grammar, are refused`() {
+        val dotted = key("a.b")
+        val hyphened = key("a-b")
+        val clash = "The keys a.b and a-b are both set by the variable A_B"
+        val name = "The key name A.b is not valid: expected dot-separated segments of lowercase letters and digits, " +
+            "each starting with a letter, with single hyphens allowed inside a segment"
+        val prefix = "The prefix bot is not valid: expected words of capital letters and digits joined by single " +
+            "underscores, each starting with a letter"
+
+        assertEquals(clash, refusal { ConfigSchema.of(dotted, hyphened) })
+        assertEquals(clash, refusal { ConfigSchema.of(dotted) + ConfigSchema.of(hyphened) })
+        assertEquals(name, refusal { key("A.b") })
+        assertEquals(name, refusal { ConfigSchema.of().reserving("A.b") })
+        assertEquals(prefix, refusal { ConfigInputs("bot", emptyMap()) })
+    }
+
+    @Test
+    fun `a properties text is read by name, and a broken escape in it is a problem`() {
+        assertEquals(
+            mapOf("bot.jobs.enabled" to "false", "bot.shutdown.grace" to "20s"),
+            ConfigProperties.parse("bot.jobs.enabled=false\nbot.shutdown.grace = 20s\n".reader()).getOrThrow(),
+        )
+        assertEquals(
+            listOf("The properties text holds a \\u escape that is not followed by four hexadecimal digits"),
+            ConfigProperties.parse("bot.jobs.enabled=\\u00zz".reader()).messages(),
+        )
+    }
+
+    @Test
+    fun `a secret's file is read from the disk unless another reader is given`(@TempDir folder: Path) {
+        val file = Files.writeString(folder.resolve("token.txt"), "a.token\n")
+
+        val loaded = BotConfig.load(PREFIX, mapOf("BOT_TOKEN_FILE" to file.toString()), emptyMap())
+
+        assertEquals("a.token", loaded.getOrThrow().token.expose())
+    }
+
     //region Helpers
+    private fun key(name: String): ConfigKey<String> = ConfigKey.required(name, TextParser { Result.success(it) })
+
+    // What a declaration outside its form is refused with.
+    private fun refusal(declare: () -> Unit): String? = assertFailsWith<IllegalArgumentException> { declare() }.message
+
     // The text of the token that a read takes, beside a token in the properties file.
     private fun token(environment: Map<String, String>): Result<String> {
         val inputs = ConfigInputs(PREFIX, environment, mapOf("bot.token" to "in.properties")) {

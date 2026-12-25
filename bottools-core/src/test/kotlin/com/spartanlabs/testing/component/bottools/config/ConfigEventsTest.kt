@@ -89,6 +89,26 @@ class ConfigEventsTest {
     }
 
     @Test
+    fun `each list of keys is cut at 4096 characters, its mark included`() {
+        val names = (1..200).map { "a-rather-long-name.of-a-key-$it" }
+        val plain = ConfigSchema.of(*names.map { ConfigKey.defaulted(it, asIs, "x") }.toTypedArray())
+        val secrets = ConfigSchema.of(*names.map { ConfigKey.secret(it) }.toTypedArray())
+        val variables = names.map { "BOT_" + it.replace('.', '_').replace('-', '_').uppercase() }
+        val reads = mapOf(
+            "config.from_environment" to records(plain, variables.associateWith { "x" }),
+            "config.from_secret_file" to records(secrets, variables.associate { "${it}_FILE" to "p" }),
+            "config.from_file" to records(plain, properties = names.associate { "bot.$it" to "x" }),
+            "config.from_default" to records(plain),
+        )
+
+        reads.forEach { (field, records) ->
+            val list = records.single().fields.toMap()[field].toString()
+            assertEquals(4096, list.length, field)
+            assertEquals(names.joinToString().take(4094) + "\\\u2026", list, field)
+        }
+    }
+
+    @Test
     fun `an unknown variable is warned of with the nearest declared one`() {
         val message = "An environment variable is no declared key"
         val environment = eachSet(

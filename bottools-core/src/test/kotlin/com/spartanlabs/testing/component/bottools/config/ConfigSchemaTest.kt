@@ -164,13 +164,17 @@ class ConfigSchemaTest {
 
     @Test
     fun `the inputs are copied`() {
-        val a = key("a")
+        val (a, b) = listOf(key("a"), key("b"))
         val environment = mutableMapOf("BOT_A" to "1")
-        val given = inputs(environment)
+        val properties = mutableMapOf("bot.b" to "2")
+        val given = inputs(environment, properties)
 
         environment.clear()
+        properties.clear()
 
-        assertEquals("1", ConfigSchema.of(a).read(given).getOrThrow()[a])
+        val values = ConfigSchema.of(a, b).read(given).getOrThrow()
+        assertEquals("1", values[a])
+        assertEquals("2", values[b])
     }
 
     //region Helpers

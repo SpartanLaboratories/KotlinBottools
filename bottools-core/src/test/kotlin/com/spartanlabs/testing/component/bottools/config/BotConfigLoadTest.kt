@@ -32,6 +32,7 @@ import kotlin.time.Duration.Companion.seconds
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertSame
 //endregion
 
 /**
@@ -189,6 +190,11 @@ class BotConfigLoadTest {
         assertFailsWith<IllegalArgumentException> { BotConfig.from(alone.getOrThrow()) }
         assertEquals(BotConfig.Builder(Secret("t")).build().getOrThrow(), BotConfig.from(joined))
         assertEquals(Secret("x"), joined[own])
+    }
+
+    @Test
+    fun `the library's keys are the same schema at every call`() {
+        assertSame(BotConfig.keys, BotConfig.keys)
     }
 
     //region Helpers

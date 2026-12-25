@@ -165,6 +165,22 @@ class ConfigReadTest {
     }
 
     @Test
+    fun `a secret file whose text the parser refuses is a problem in the words of the parser's phrase`() {
+        val parsers = listOf(
+            "a number" to TextParser<Int> { Result.failure(ValueFormatException("a number")) },
+            "a value the application can read" to TextParser<Int> { throw NumberFormatException(it) },
+        )
+
+        parsers.forEach { (expected, parser) ->
+            assertEquals(
+                listOf("BOT_A_SECRET_FILE is not valid: expected $expected"),
+                read(ConfigKey.secret("a.secret", parser), mapOf("BOT_A_SECRET_FILE" to "p")) { Result.success("s") }
+                    .messages(),
+            )
+        }
+    }
+
+    @Test
     fun `a secret key takes a parser and a default like any other key`() {
         val none = Any()
         val parser = TextParser<Any> { Result.success("read $it") }

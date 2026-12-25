@@ -4,6 +4,7 @@ package com.spartanlabs.testing.integration.bottools.config
 // 1.1 Spartan Laboratories
 import com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi
 import com.spartanlabs.bottools.config.BotConfig
+import com.spartanlabs.bottools.config.ConfigInputs
 import com.spartanlabs.bottools.config.ConfigProperties
 import com.spartanlabs.bottools.config.ShardTotal
 import com.spartanlabs.testing.support.bottools.config.messages
@@ -20,6 +21,8 @@ import java.nio.file.Path
 import org.junit.jupiter.api.io.TempDir
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 //endregion
 
 /** Integration tests - a configuration with real files and the process's own environment. */
@@ -94,8 +97,29 @@ class ConfigFilesIntegrationTest {
     }
 
     @Test
+    fun `a properties file with a broken escape is a problem that names it and holds none of its text`() {
+        val file = Files.writeString(folder.resolve("broken.properties"), "bot.a=sentinel-Zx9\nbot.b=\\u00zz\n")
+
+        val read = ConfigProperties.read(file)
+
+        assertEquals(
+            listOf("The properties file $file holds a \\u escape that is not followed by four hexadecimal digits"),
+            read.messages(),
+        )
+        val shown = assertNotNull(read.exceptionOrNull()).stackTraceToString()
+        listOf("sentinel-Zx9", "00zz", "bot.a", "bot.b").forEach { text -> assertFalse(text in shown, text) }
+    }
+
+    @Test
     fun `a load of a prefix alone reads the environment of the process`() {
         assertEquals("process.token", BotConfig.load("BOTTOOLS_TEST").getOrThrow().token.expose())
+    }
+
+    @Test
+    fun `inputs of a prefix alone hold the environment of the process`() {
+        val values = BotConfig.keys.read(ConfigInputs("BOTTOOLS_TEST")).getOrThrow()
+
+        assertEquals("process.token", BotConfig.from(values).token.expose())
     }
 
     //region Helpers
