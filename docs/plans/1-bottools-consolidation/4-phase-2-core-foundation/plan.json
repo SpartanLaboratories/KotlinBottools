@@ -99,8 +99,8 @@
   "wip": {
     "step": "implementation",
     "since": "2026-12-07T00:33:53Z",
-    "updated": "2026-12-25T02:33:09Z",
-    "detail": "7 of 9 units landed; #70 complete, awaiting its landing; #72 up next.",
+    "updated": "2026-12-25T16:39:04Z",
+    "detail": "8 of 9 units landed; #72 in progress.",
     "steps": [
       "sizing",
       "interview",
@@ -114,7 +114,7 @@
       "landed"
     ],
     "current": [
-      "typed-settings.built"
+      "configuration.built"
     ],
     "questions": [],
     "research": null,
@@ -549,7 +549,7 @@
         }
       ]
     },
-    "next": "configuration",
+    "next": null,
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1013,6 +1013,16 @@
       "date": "2026-12-25",
       "column": "built",
       "label": "#70 complete: the review approved"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "#70 landed"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "#72 started"
     }
   ],
   "rows": [
@@ -7271,858 +7281,10 @@
         "issue": 70,
         "dates": {
           "created": "2026-12-06",
-          "landed": null
+          "landed": "2026-12-25"
         },
         "board": "70-typed-settings/dashboard.html",
         "folder": "70-typed-settings/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-25T02:33:09Z",
-          "updated": "2026-12-25T03:27:58Z",
-          "detail": "Document: 7 of 7 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-25",
-              "at": "2026-12-25T02:26:22Z",
-              "findings": {},
-              "severity": {
-                "minor": 2,
-                "other": 1
-              },
-              "route": "remediation",
-              "note": "The code has no finding. All 722 tests of the three modules this review ran passed, and none was skipped. Asked for: three gaps in the tests closed. They are the refusals given to a caller that is already cancelled, the refusals in the gating set, and the message of a refused write. The findings touch the tests against `InMemoryStorage`."
-            },
-            {
-              "pass": 2,
-              "verdict": "approved",
-              "date": "2026-12-25",
-              "at": "2026-12-25T02:33:09Z",
-              "findings": {},
-              "severity": {
-                "minor": 0,
-                "other": 0
-              }
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-70-typed-settings",
-          "event": {
-            "name": "document",
-            "at": "2026-12-25T03:27:58Z",
-            "note": "7 of 7 stages done"
-          },
-          "asked": [
-            {
-              "step": "plan",
-              "text": "Should every typed write be checked by decoding the encoded value again, whichever codec it uses, and should the phase design's section 7.5 take the dated note drafted in section 6.5 of the plan?",
-              "options": [
-                "Check every codec and add the note",
-                "Check only codecs the library does not supply",
-                "Make no check"
-              ],
-              "answer": null,
-              "asked": "2026-12-25T02:07:24Z",
-              "answered": "2026-12-25T02:09:04Z"
-            }
-          ],
-          "stages": [
-            {
-              "id": "s1",
-              "name": "The setting",
-              "state": "done",
-              "rows": [
-                "setting-type",
-                "setting-default",
-                "settings-tests",
-                "abi-dump-and-version"
-              ],
-              "brief": "A setting names its key, its codec and an optional default, and refuses a default it could not read back",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "class",
-                  "name": "Setting and its check of a typed value",
-                  "state": "done",
-                  "finished": "2026-12-25T02:14:10Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "the codec that breaks its contract and SettingTest",
-                  "state": "done",
-                  "finished": "2026-12-25T02:14:20Z"
-                }
-              ],
-              "started": "2026-12-25T02:13:30Z",
-              "finished": "2026-12-25T02:14:50Z",
-              "report": "Setting names its key, its codec and an optional default, and refuses a default that its codec cannot hold or could not read back. The public API dump grew by 10 lines, to 624, as planned, and the module's check passes."
-            },
-            {
-              "id": "s2",
-              "name": "Values in the setting's type",
-              "state": "done",
-              "rows": [
-                "typed-access",
-                "settings-tests",
-                "abi-dump-and-version"
-              ],
-              "brief": "A guild's setting is read and written as a value of its own type",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "access",
-                  "name": "read and write",
-                  "state": "done",
-                  "finished": "2026-12-25T02:15:10Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "the watching store and SettingAccessTest",
-                  "state": "done",
-                  "finished": "2026-12-25T02:16:08Z"
-                }
-              ],
-              "started": "2026-12-25T02:14:50Z",
-              "finished": "2026-12-25T02:16:22Z",
-              "report": "read and write take and give a guild's setting in the setting's own type: an unset setting reads as its default or as a miss, a stored text that does not decode is Corrupt, and a value the codec could not read back reaches no store. The public API dump is 629 lines, as planned, and the module's check passes."
-            },
-            {
-              "id": "s3",
-              "name": "A person's text",
-              "state": "done",
-              "rows": [
-                "person-text-access",
-                "settings-tests",
-                "abi-dump-and-version"
-              ],
-              "brief": "A guild's setting is shown as text and changed by what a person typed",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "rule",
-                  "name": "StoredText.isStorable and its tables",
-                  "state": "done",
-                  "finished": "2026-12-25T02:16:45Z"
-                },
-                {
-                  "id": "access",
-                  "name": "readFormatted and writeParsed",
-                  "state": "done",
-                  "finished": "2026-12-25T02:17:07Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "SettingTextAccessTest",
-                  "state": "done",
-                  "finished": "2026-12-25T02:17:54Z"
-                }
-              ],
-              "started": "2026-12-25T02:16:22Z",
-              "finished": "2026-12-25T02:18:14Z",
-              "report": "readFormatted shows a guild's setting as text, its default when it is unset, and writeParsed stores what a person typed and answers with its shown form. Typed text that does not parse, or that no store takes, is a failure and reaches no store. The public API dump is 631 lines, as planned, and the module's check passes."
-            },
-            {
-              "id": "s4",
-              "name": "Smoke, exact texts and privacy",
-              "state": "done",
-              "rows": [
-                "setting-type",
-                "setting-default",
-                "typed-access",
-                "person-text-access",
-                "settings-tests"
-              ],
-              "brief": "The typed settings pass a smoke run, their messages are fixed and none holds a value",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "smoke",
-                  "name": "the gating class",
-                  "state": "done",
-                  "finished": "2026-12-25T02:18:31Z"
-                },
-                {
-                  "id": "texts",
-                  "name": "the deterministic class",
-                  "state": "done",
-                  "finished": "2026-12-25T02:18:49Z"
-                },
-                {
-                  "id": "privacy",
-                  "name": "the nonfunctional class",
-                  "state": "done",
-                  "finished": "2026-12-25T02:19:08Z"
-                }
-              ],
-              "started": "2026-12-25T02:18:14Z",
-              "finished": "2026-12-25T02:19:19Z",
-              "report": "A smoke case reads, writes, shows and changes one setting; the exact text of every message is fixed; and no failure, refusal or printed setting holds a stored, a typed or a default value. The module's check passes."
-            },
-            {
-              "id": "s5",
-              "name": "Documents",
-              "state": "done",
-              "rows": [
-                "readme-changelog"
-              ],
-              "brief": "The repository's documents describe the typed settings",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "documents",
-                  "name": "README.md",
-                  "state": "done",
-                  "finished": "2026-12-25T02:19:38Z"
-                }
-              ],
-              "started": "2026-12-25T02:19:19Z",
-              "finished": "2026-12-25T02:19:38Z",
-              "report": "README.md, CHANGELOG.md and the module table of CONTRIBUTING.md describe the typed settings."
-            },
-            {
-              "id": "s6",
-              "name": "Proof",
-              "state": "done",
-              "rows": [
-                "settings-tests",
-                "abi-dump-and-version"
-              ],
-              "brief": "The module and the API reference pass with the change",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "core",
-                  "name": "check bottools-core",
-                  "state": "done",
-                  "finished": "2026-12-25T02:20:05Z"
-                },
-                {
-                  "id": "sets",
-                  "name": "run each set's task",
-                  "state": "done",
-                  "finished": "2026-12-25T02:20:24Z"
-                },
-                {
-                  "id": "reference",
-                  "name": "check the umbrella's jars and the aggregated reference",
-                  "state": "done",
-                  "finished": "2026-12-25T02:20:47Z"
-                }
-              ],
-              "started": "2026-12-25T02:19:38Z",
-              "finished": "2026-12-25T02:20:58Z",
-              "report": "The module's check passes with 682 tests in 94 classes, the numbers the plan expects: gating 53, component 503, deterministic 88, integration 15, nonfunctional 23. The gating, component, deterministic and nonfunctional sets also pass when run on their own, with each new class in its own set. The umbrella's sources and documentation jars and the aggregated API reference are checked and hold the change. One deviation: the new README sentences are wrapped as the paragraph around them is.",
-              "result": "passed"
-            }
-          ],
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Review the inline documentation",
-                "state": "done",
-                "started": "2026-12-25T02:33:20Z",
-                "finished": "2026-12-25T02:42:59Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile the documentation",
-                "state": "done",
-                "started": "2026-12-25T02:42:59Z",
-                "finished": "2026-12-25T02:55:22Z"
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "finished": "2026-12-25T02:55:22Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile the plan",
-                "state": "done",
-                "started": "2026-12-25T02:55:22Z",
-                "finished": "2026-12-25T03:10:13Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-25T03:10:13Z",
-                "finished": "2026-12-25T03:10:39Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-25T03:11:27Z",
-                "finished": "2026-12-25T03:19:48Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-25T03:19:48Z",
-                "finished": "2026-12-25T03:27:58Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-24T16:27:52Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-24T16:27:52Z",
-                "ended": "2026-12-24T16:45:30Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-24T16:27:52Z"
-                },
-                "detail": "Sized; the interview starts."
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-24T16:45:30Z",
-                "ended": "2026-12-24T16:51:53Z",
-                "endedBy": "run-restarted",
-                "to": "plan",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-24T16:51:53Z"
-                },
-                "detail": "The design of typed settings still fits the code as built, and what a typed write checks, what a corrupt value reports and what text no store takes gives back are settled.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-24T16:45:30Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-24T16:45:30Z",
-                      "finished": "2026-12-24T16:51:53Z",
-                      "report": "The design of typed settings still fits the code as built, and what a typed write checks, what a corrupt value reports and what text no store takes gives back are settled."
-                    },
-                    {
-                      "id": "write",
-                      "state": "current",
-                      "started": "2026-12-24T16:51:53Z"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                },
-                "outage": "the desktop app restarted and the run's process stopped while the plan was being written"
-              },
-              {
-                "since": "2026-12-25T01:36:30Z",
-                "ended": "2026-12-25T02:07:24Z",
-                "endedBy": "halted",
-                "to": "plan",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-25T02:04:28Z"
-                },
-                "detail": "The change publishes nothing and moves no existing caller, and its known gaps, open assumptions and follow-ups are recorded, each follow-up with its owner.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-24T16:45:30Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-24T16:45:30Z",
-                      "finished": "2026-12-24T16:51:53Z",
-                      "report": "The design of typed settings still fits the code as built, and what a typed write checks, what a corrupt value reports and what text no store takes gives back are settled."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-24T16:51:53Z",
-                      "finished": "2026-12-25T01:51:11Z",
-                      "report": "The plan is drafted: a new setting package with Setting<T> and four functions on the settings store, 49 new test cases in six new classes and one landed one, and the texts of the documents, in six stages."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-25T01:51:11Z",
-                      "finished": "2026-12-25T01:59:06Z",
-                      "report": "The plan holds against the code and the phase design after seven small corrections, and a trial build of the planned code passes with its tests, 682 in 94 classes, and the API reference.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-25T01:59:06Z",
-                      "finished": "2026-12-25T02:04:28Z",
-                      "report": "The change publishes nothing and moves no existing caller, and its known gaps, open assumptions and follow-ups are recorded, each follow-up with its owner."
-                    },
-                    {
-                      "id": "report",
-                      "state": "current",
-                      "started": "2026-12-25T02:04:28Z"
-                    }
-                  ]
-                },
-                "held": true,
-                "asked": [
-                  {
-                    "text": "Should every typed write be checked by decoding the encoded value again, whichever codec it uses, and should the phase design's section 7.5 take the dated note drafted in section 6.5 of the plan?",
-                    "options": [
-                      "Check every codec and add the note",
-                      "Check only codecs the library does not supply",
-                      "Make no check"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-25T02:07:24Z",
-                    "answered": "2026-12-25T02:09:04Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-25T02:09:04Z",
-                "ended": "2026-12-25T02:11:37Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-25T02:09:04Z"
-                },
-                "detail": "Every codec is checked on a typed write, and the phase design takes the dated note.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-24T16:45:30Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-24T16:45:30Z",
-                      "finished": "2026-12-24T16:51:53Z",
-                      "report": "The design of typed settings still fits the code as built, and what a typed write checks, what a corrupt value reports and what text no store takes gives back are settled."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-24T16:51:53Z",
-                      "finished": "2026-12-25T01:51:11Z",
-                      "report": "The plan is drafted: a new setting package with Setting<T> and four functions on the settings store, 49 new test cases in six new classes and one landed one, and the texts of the documents, in six stages."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-25T01:51:11Z",
-                      "finished": "2026-12-25T01:59:06Z",
-                      "report": "The plan holds against the code and the phase design after seven small corrections, and a trial build of the planned code passes with its tests, 682 in 94 classes, and the API reference.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-25T01:59:06Z",
-                      "finished": "2026-12-25T02:04:28Z",
-                      "report": "The change publishes nothing and moves no existing caller, and its known gaps, open assumptions and follow-ups are recorded, each follow-up with its owner."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-25T02:04:28Z",
-                      "finished": "2026-12-25T02:11:37Z",
-                      "report": "The plan is accepted: one setting class and four operations on the settings store, with every typed write checked by decoding it again."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-25T02:11:37Z",
-                "ended": "2026-12-25T02:13:30Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-25T02:11:37Z"
-                },
-                "detail": "The plan is accepted: one setting class and four operations on the settings store, with every typed write checked by decoding it again.",
-                "branch": "feat/issue-70-typed-settings"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-25T02:13:30Z",
-                "ended": "2026-12-25T02:21:17Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-25T02:20:58Z",
-                  "note": "s6 reported done; Quality Review next"
-                },
-                "detail": "The module's check passes with 682 tests in 94 classes, the numbers the plan expects: gating 53, component 503, deterministic 88, integration 15, nonfunctional 23. The gating, component, deterministic and nonfunctional sets also pass when run on their own, with each new class in its own set. The umbrella's sources and documentation jars and the aggregated API reference are checked and hold the change. One deviation: the new README sentences are wrapped as the paragraph around them is.",
-                "stages": [
-                  {
-                    "id": "s1",
-                    "name": "The setting",
-                    "state": "done",
-                    "rows": [
-                      "setting-type",
-                      "setting-default",
-                      "settings-tests",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "A setting names its key, its codec and an optional default, and refuses a default it could not read back",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "class",
-                        "name": "Setting and its check of a typed value",
-                        "state": "done",
-                        "finished": "2026-12-25T02:14:10Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "the codec that breaks its contract and SettingTest",
-                        "state": "done",
-                        "finished": "2026-12-25T02:14:20Z"
-                      }
-                    ],
-                    "started": "2026-12-25T02:13:30Z",
-                    "finished": "2026-12-25T02:14:50Z",
-                    "report": "Setting names its key, its codec and an optional default, and refuses a default that its codec cannot hold or could not read back. The public API dump grew by 10 lines, to 624, as planned, and the module's check passes."
-                  },
-                  {
-                    "id": "s2",
-                    "name": "Values in the setting's type",
-                    "state": "done",
-                    "rows": [
-                      "typed-access",
-                      "settings-tests",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "A guild's setting is read and written as a value of its own type",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "access",
-                        "name": "read and write",
-                        "state": "done",
-                        "finished": "2026-12-25T02:15:10Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "the watching store and SettingAccessTest",
-                        "state": "done",
-                        "finished": "2026-12-25T02:16:08Z"
-                      }
-                    ],
-                    "started": "2026-12-25T02:14:50Z",
-                    "finished": "2026-12-25T02:16:22Z",
-                    "report": "read and write take and give a guild's setting in the setting's own type: an unset setting reads as its default or as a miss, a stored text that does not decode is Corrupt, and a value the codec could not read back reaches no store. The public API dump is 629 lines, as planned, and the module's check passes."
-                  },
-                  {
-                    "id": "s3",
-                    "name": "A person's text",
-                    "state": "done",
-                    "rows": [
-                      "person-text-access",
-                      "settings-tests",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "A guild's setting is shown as text and changed by what a person typed",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "rule",
-                        "name": "StoredText.isStorable and its tables",
-                        "state": "done",
-                        "finished": "2026-12-25T02:16:45Z"
-                      },
-                      {
-                        "id": "access",
-                        "name": "readFormatted and writeParsed",
-                        "state": "done",
-                        "finished": "2026-12-25T02:17:07Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "SettingTextAccessTest",
-                        "state": "done",
-                        "finished": "2026-12-25T02:17:54Z"
-                      }
-                    ],
-                    "started": "2026-12-25T02:16:22Z",
-                    "finished": "2026-12-25T02:18:14Z",
-                    "report": "readFormatted shows a guild's setting as text, its default when it is unset, and writeParsed stores what a person typed and answers with its shown form. Typed text that does not parse, or that no store takes, is a failure and reaches no store. The public API dump is 631 lines, as planned, and the module's check passes."
-                  },
-                  {
-                    "id": "s4",
-                    "name": "Smoke, exact texts and privacy",
-                    "state": "done",
-                    "rows": [
-                      "setting-type",
-                      "setting-default",
-                      "typed-access",
-                      "person-text-access",
-                      "settings-tests"
-                    ],
-                    "brief": "The typed settings pass a smoke run, their messages are fixed and none holds a value",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "smoke",
-                        "name": "the gating class",
-                        "state": "done",
-                        "finished": "2026-12-25T02:18:31Z"
-                      },
-                      {
-                        "id": "texts",
-                        "name": "the deterministic class",
-                        "state": "done",
-                        "finished": "2026-12-25T02:18:49Z"
-                      },
-                      {
-                        "id": "privacy",
-                        "name": "the nonfunctional class",
-                        "state": "done",
-                        "finished": "2026-12-25T02:19:08Z"
-                      }
-                    ],
-                    "started": "2026-12-25T02:18:14Z",
-                    "finished": "2026-12-25T02:19:19Z",
-                    "report": "A smoke case reads, writes, shows and changes one setting; the exact text of every message is fixed; and no failure, refusal or printed setting holds a stored, a typed or a default value. The module's check passes."
-                  },
-                  {
-                    "id": "s5",
-                    "name": "Documents",
-                    "state": "done",
-                    "rows": [
-                      "readme-changelog"
-                    ],
-                    "brief": "The repository's documents describe the typed settings",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "documents",
-                        "name": "README.md",
-                        "state": "done",
-                        "finished": "2026-12-25T02:19:38Z"
-                      }
-                    ],
-                    "started": "2026-12-25T02:19:19Z",
-                    "finished": "2026-12-25T02:19:38Z",
-                    "report": "README.md, CHANGELOG.md and the module table of CONTRIBUTING.md describe the typed settings."
-                  },
-                  {
-                    "id": "s6",
-                    "name": "Proof",
-                    "state": "done",
-                    "rows": [
-                      "settings-tests",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "The module and the API reference pass with the change",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "core",
-                        "name": "check bottools-core",
-                        "state": "done",
-                        "finished": "2026-12-25T02:20:05Z"
-                      },
-                      {
-                        "id": "sets",
-                        "name": "run each set's task",
-                        "state": "done",
-                        "finished": "2026-12-25T02:20:24Z"
-                      },
-                      {
-                        "id": "reference",
-                        "name": "check the umbrella's jars and the aggregated reference",
-                        "state": "done",
-                        "finished": "2026-12-25T02:20:47Z"
-                      }
-                    ],
-                    "started": "2026-12-25T02:19:38Z",
-                    "finished": "2026-12-25T02:20:58Z",
-                    "report": "The module's check passes with 682 tests in 94 classes, the numbers the plan expects: gating 53, component 503, deterministic 88, integration 15, nonfunctional 23. The gating, component, deterministic and nonfunctional sets also pass when run on their own, with each new class in its own set. The umbrella's sources and documentation jars and the aggregated API reference are checked and hold the change. One deviation: the new README sentences are wrapped as the paragraph around them is.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-25T02:21:17Z",
-                "ended": "2026-12-25T02:26:22Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-25T02:21:17Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T02:26:22Z",
-                    "findings": {},
-                    "severity": {
-                      "minor": 2,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "note": "The code has no finding. All 722 tests of the three modules this review ran passed, and none was skipped. Asked for: three gaps in the tests closed. They are the refusals given to a caller that is already cancelled, the refusals in the gating set, and the message of a refused write. The findings touch the tests against `InMemoryStorage`."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-25T02:28:45Z",
-                "ended": "2026-12-25T02:33:09Z",
-                "endedBy": "qa-pass",
-                "to": "document",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-25T02:28:45Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "approved",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T02:33:09Z",
-                    "findings": {},
-                    "severity": {
-                      "minor": 0,
-                      "other": 0
-                    }
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-25T02:26:22Z",
-                "ended": "2026-12-25T02:28:45Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-25T02:28:38Z",
-                  "note": "fixes"
-                },
-                "detail": "All three test fixes are in, each new case seen to fail with its behaviour broken; 686 tests of bottools-core pass.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 1's findings",
-                      "state": "done",
-                      "started": "2026-12-25T02:26:30Z",
-                      "finished": "2026-12-25T02:28:38Z",
-                      "report": "All three test fixes are in, each new case seen to fail with its behaviour broken; 686 tests of bottools-core pass."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 2",
-                      "state": "current",
-                      "started": "2026-12-25T02:28:38Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T02:26:22Z",
-                    "findings": {},
-                    "severity": {
-                      "minor": 2,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "note": "The code has no finding. All 722 tests of the three modules this review ran passed, and none was skipped. Asked for: three gaps in the tests closed. They are the refusals given to a caller that is already cancelled, the refusals in the gating set, and the message of a refused write. The findings touch the tests against `InMemoryStorage`."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "setting-type": "`Setting<T>`, the typed key",
-            "setting-default": "The default of a setting",
-            "typed-access": "`read` and `write` in the setting's type",
-            "person-text-access": "`readFormatted` and `writeParsed` in a person's text",
-            "settings-tests": "The tests against `InMemoryStorage`",
-            "readme-changelog": "The README and the changelog",
-            "abi-dump-and-version": "The ABI dump and the version"
-          },
-          "recon": {
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-24",
-              "trail": [
-                {
-                  "date": "2026-12-24",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-06",
-                  "label": "Research verified, in #4's run",
-                  "ref": "../research/README.md",
-                  "note": "written on this board at sized from #4's research summary (settings, codecs and one parsing vocabulary), its findings on settings and names and architecture §2.1, with this unit's row in §13.1, and from the code at the baseline, which holds the codecs of #67 and the stores of #69 and #71"
-                }
-              ]
-            }
-          }
-        },
         "tests": {
           "updated": "2026-12-25T02:33:09Z",
           "added": [
@@ -8393,15 +7555,41 @@
               "from": "2026-12-25T02:28:45Z",
               "to": "2026-12-25T02:33:09Z",
               "ms": 264000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-25T02:33:09Z",
+              "to": "2026-12-25T03:30:16Z",
+              "ms": 3427000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-25T03:30:16Z",
+              "to": "2026-12-25T03:31:27Z",
+              "ms": 71000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-25T03:31:27Z",
+              "to": "2026-12-25T06:48:34Z",
+              "ms": 11827000
             }
           ],
-          "activeMs": 4740000,
+          "activeMs": 20065000,
           "untimed": 1,
           "rows": 8,
           "asBuilt": {
-            "as-planned": 6,
-            "amended": 1,
-            "pending": 1
+            "as-planned": 7,
+            "amended": 1
           },
           "qa": [
             {
@@ -8420,7 +7608,36 @@
             }
           ],
           "sized": "2026-12-24T16:27:52Z",
-          "merged": null
+          "merged": "2026-12-25T06:48:34Z"
+        },
+        "dump": {
+          "merge": "29de98e",
+          "dumps": 6,
+          "changed": true,
+          "lines": [
+            614,
+            631
+          ],
+          "classes": [
+            68,
+            70
+          ],
+          "members": [
+            410,
+            421
+          ],
+          "added": {
+            "classes": 2,
+            "members": 11
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 92,
+          "merge": "29de98e2d7ac7ab9bfe9e753ead0417dcbd087ef"
         }
       },
       "gap": {
@@ -8530,8 +7747,8 @@
         "link": "architecture.md#75-settings"
       },
       "asBuilt": {
-        "state": "complete",
-        "summary": "#70's run: the review approved; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #92 as 29de98e. `bottools-core` holds, at Stable Core, the package `setting`: `Setting<T>`, a final class over a key, a codec and an optional default, and `read`, `write`, `readFormatted` and `writeParsed` on `GuildSettingStore`, which stays text in and text out. Every typed write and every default is checked by decoding the encoded value again, and a stored text that does not decode is `Corrupt`, never the default. The ABI dump grows from 614 to 631 lines and loses no declaration, and nothing is published."
       }
     },
     {
@@ -9312,6 +8529,146 @@
         "dates": {
           "created": "2026-12-06",
           "landed": null
+        },
+        "board": "72-configuration/dashboard.html",
+        "folder": "72-configuration/",
+        "live": {
+          "step": "halted",
+          "since": "2026-12-25T17:06:14Z",
+          "updated": "2026-12-25T17:06:14Z",
+          "detail": "Planning waits on three answers before research and the plan.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": "three answers about what the configuration unit settles",
+          "resume": "interview",
+          "qa": [],
+          "qaMax": 3,
+          "status": "planned",
+          "branch": null,
+          "event": {
+            "name": "halted",
+            "at": "2026-12-25T17:06:14Z"
+          },
+          "interview": [
+            {
+              "text": "May a secret key carry a default, so that an application can declare a secret that may be absent?",
+              "options": [
+                "Yes, with the application's own type (recommended)",
+                "Yes, and the library also ships the type",
+                "No, a secret is always required"
+              ],
+              "answer": null,
+              "asked": "2026-12-25T17:06:14Z"
+            },
+            {
+              "text": "Which durations do the four timeouts accept?",
+              "options": [
+                "One wide range for all four, 1 ms to 1 day (recommended)",
+                "A tight range for each",
+                "Any finite duration above zero"
+              ],
+              "answer": null,
+              "asked": "2026-12-25T17:06:14Z"
+            },
+            {
+              "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
+              "options": [
+                "Yes, with this change (recommended)",
+                "No"
+              ],
+              "answer": null,
+              "asked": "2026-12-25T17:06:14Z"
+            }
+          ],
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-25T16:39:04Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-25T16:39:04Z",
+                "ended": "2026-12-25T17:06:14Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-25T16:39:04Z"
+                },
+                "detail": "Sized; the interview starts.",
+                "interview": [
+                  {
+                    "text": "May a secret key carry a default, so that an application can declare a secret that may be absent?",
+                    "options": [
+                      "Yes, with the application's own type (recommended)",
+                      "Yes, and the library also ships the type",
+                      "No, a secret is always required"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-25T17:06:14Z"
+                  },
+                  {
+                    "text": "Which durations do the four timeouts accept?",
+                    "options": [
+                      "One wide range for all four, 1 ms to 1 day (recommended)",
+                      "A tight range for each",
+                      "Any finite duration above zero"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-25T17:06:14Z"
+                  },
+                  {
+                    "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
+                    "options": [
+                      "Yes, with this change (recommended)",
+                      "No"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-25T17:06:14Z"
+                  }
+                ],
+                "held": true
+              }
+            ]
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-25T16:39:04Z",
+              "to": "2026-12-25T17:06:14Z",
+              "ms": 1630000
+            }
+          ],
+          "activeMs": 1630000,
+          "untimed": 1,
+          "rows": 13,
+          "asBuilt": {
+            "pending": 13
+          },
+          "qa": [],
+          "sized": "2026-12-25T16:39:04Z",
+          "merged": null
         }
       },
       "gap": {
@@ -9506,7 +8863,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #72; its run has not started. It starts once #67 and #68 have landed."
+        "summary": "#72's run has started; it is not merged yet."
       }
     }
   ],
@@ -9654,7 +9011,7 @@
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "kotlinbottools",
-        "summary": "A final class over a `SettingKey`, a `TextCodec` and an optional default, with `read`, `write`, `readFormatted` and `writeParsed` as extension functions on `GuildSettingStore`.",
+        "summary": "A final class over a `SettingKey`, a `TextCodec` and an optional default, with `read`, `write`, `readFormatted` and `writeParsed` as extension functions on `GuildSettingStore`. Every typed write, and every default, is checked by decoding the encoded value again, and one that fails the check throws `IllegalArgumentException`. Typed text that cannot be stored is a `ValueFormatException`, but for one case of a list (#91), which throws.",
         "link": "architecture.md#75-settings"
       },
       {
@@ -9960,7 +9317,7 @@
       },
       {
         "unit": "typed-settings",
-        "basis": "plan",
+        "basis": "as-built",
         "summary": "`bottools-core` gains, at Stable Core, the package `com.spartanlabs.bottools.setting`: the class `Setting`, which holds a setting's key, its codec and an optional default, and `read`, `write`, `readFormatted` and `writeParsed` on `GuildSettingStore`. Every typed write is checked by decoding the encoded value again. The ABI dump gains 17 lines and no line of it changes, and no store, dependency or build file changes. Nothing is published.",
         "release": {
           "bump": "none",
@@ -9970,7 +9327,38 @@
         },
         "source": "70-typed-settings/consequences.md §1 to §4",
         "link": "70-typed-settings/consequences.md#1-published-artifacts",
-        "changes": []
+        "changes": [
+          {
+            "what": "The module's check gains 53 test cases, four more than the 49 planned.",
+            "why": "Quality Review 1 found three gaps in the tests, and four cases close them.",
+            "when": "#70 landing",
+            "ref": "70-typed-settings/final-implementation.md#the-tests-hold-four-more-cases-and-one-more-support-file"
+          },
+          {
+            "what": "`writeParsed` can throw `IllegalArgumentException` for what a person typed, where the plan promises a failure: for a list whose element codec, a consumer's own, reads an item as a value with an empty stored form. Nothing is stored, and no element codec that `TextCodecs` supplies gives such a value.",
+            "why": "`TextCodecs.list` accepts such an item in `parse` and refuses the list in `encode`. The defect is in the landed list codec and was found by hand on the final sources; #91 holds it.",
+            "when": "#70 landing",
+            "ref": "70-typed-settings/consequences.md#5-known-gaps"
+          },
+          {
+            "what": "The API reference of the four functions says what a cancelled caller meets, that where the store's work runs is the store's choice, and that calls may be made at the same time from any thread, as the store allows.",
+            "why": "A consumer reads the API reference without the plan, so what a caller of a typed function meets stands there.",
+            "when": "#70 landing",
+            "ref": "70-typed-settings/final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-that-of-storedtext-changes-too"
+          },
+          {
+            "what": "The API reference of `readFormatted` and `writeParsed` says that what a codec throws against its contract reaches the caller unchanged. That of `read` and `write` does not say so of theirs.",
+            "why": "A consumer reads the API reference without the plan, so what a caller of a typed function meets stands there. The gap on `read` and `write` is recorded with the known gaps.",
+            "when": "#70 landing",
+            "ref": "70-typed-settings/final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-that-of-storedtext-changes-too"
+          },
+          {
+            "what": "The API reference of `read` and `writeParsed` says that no message of a failure holds the stored or the typed text, and that a failure of the store can have a cause, whose message is that of the layer below the store.",
+            "why": "Whoever logs or shows a failure has to know what it can hold.",
+            "when": "#70 landing",
+            "ref": "70-typed-settings/final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-that-of-storedtext-changes-too"
+          }
+        ]
       }
     ],
     "changes": [
@@ -10203,6 +9591,42 @@
         "what": "MagicBot's import writes each subscription with the cursor it starts from, and settles what it does with a target outside 1 to 2048 characters.",
         "why": "`subscribe` takes the starting cursor, and a target outside its rule makes the call throw.",
         "ref": "71-storage-subscriptions-and-erasure/consequences.md#4-sibling-units-and-neighbouring-issues"
+      },
+      {
+        "unit": "typed-settings",
+        "when": "#70 landing",
+        "entry": "api.6",
+        "system": "kotlinbottools",
+        "what": "Every typed write, and the constructor of a `Setting` with a default, checks that the encoded value decodes again, for every codec, the supplied ones included. A value that fails the check throws `IllegalArgumentException`, and nothing is stored.",
+        "why": "The design had a write encode and store, and its note on the codecs held that a write through a supplied codec needs no check of its own. A supplied list can hold a consumer's element codec, and one rule needs no mark on the supplied codecs. The design carries a dated note of 2026-12-24 on it.",
+        "ref": "architecture.md#75-settings"
+      },
+      {
+        "unit": "typed-settings",
+        "when": "#70 landing",
+        "entry": "api.6",
+        "system": "kotlinbottools",
+        "what": "A `Corrupt` of the typed read names the setting's key and carries the codec's failure as its cause.",
+        "why": "The design said only that stored text that does not decode is `Corrupt`. The same dated note covers it.",
+        "ref": "architecture.md#75-settings"
+      },
+      {
+        "unit": "typed-settings",
+        "when": "#70 landing",
+        "entry": "api.6",
+        "system": "kotlinbottools",
+        "what": "Typed text whose stored form holds U+0000 or an unpaired surrogate is a `ValueFormatException` of `writeParsed`. The same value given to `write` throws `IllegalArgumentException`.",
+        "why": "The design said nothing of typed text that parses and that no store takes. The same dated note covers it.",
+        "ref": "architecture.md#75-settings"
+      },
+      {
+        "unit": "typed-settings",
+        "when": "#70 landing",
+        "entry": "api.6",
+        "system": "kotlinbottools",
+        "what": "`writeParsed` throws `IllegalArgumentException` for typed text of a list whose element codec, a consumer's own, reads an item as a value with an empty stored form.",
+        "why": "The design has a parsed value always held. The landed list codec accepts such an item in `parse` and refuses the list in `encode`; #91 holds the defect.",
+        "ref": "70-typed-settings/consequences.md#5-known-gaps"
       }
     ]
   },
