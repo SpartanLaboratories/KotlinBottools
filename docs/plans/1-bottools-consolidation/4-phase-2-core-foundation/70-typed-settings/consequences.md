@@ -3,7 +3,7 @@
 ## Header / Association
 
 - **Covers:** [SpartanLaboratories/KotlinBottools#70](https://github.com/SpartanLaboratories/KotlinBottools/issues/70),
-  *"Phase 2 · 7 — Setting<T> and typed access to guild settings"*, a sub-issue of
+  *"Phase 2 · 7 — Setting\<T> and typed access to guild settings"*, a sub-issue of
   [#4](https://github.com/SpartanLaboratories/KotlinBottools/issues/4).
 - **What this document is:** what the change does to its surroundings and what it leaves behind:
   - the published artifacts;
@@ -16,6 +16,7 @@
   It is written with the plan and brought up to date once the change is built.
 - **Related:**
   - [`plan.md`](plan.md): the change, file by file;
+  - [`final-implementation.md`](final-implementation.md): the change as built, and what it measured;
   - the phase design, [`../architecture.md`](../architecture.md#75-settings), §7.5, unit `typed-settings`
     ([§13.1](../architecture.md#131-the-units), row 7);
   - the phase's findings on settings, [`../research/settings-and-names.md`](../research/settings-and-names.md);
@@ -51,13 +52,16 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 - **`bottools-core`** ([plan §6](plan.md#6-file-by-file-changes)):
   - two new main files, in the new package;
-  - one changed main file, `storage/StoredText.kt`, whose rule for a stored text can then be asked as a question too;
+  - one changed main file, `storage/StoredText.kt`, whose rule for a stored text can be asked as a question too, and whose
+    KDoc is reworded
+    ([as built](final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-that-of-storedtext-changes-too));
   - the regenerated dump;
-  - six new test classes, one changed one, and two support files.
+  - six new test classes, one changed one, and three support files.
 - **The landed stores behave as they did.** `GuildSettingStore` stays text in and text out, and no store implements
   anything new. The rule for a stored text refuses the same texts with the same message.
-- **What `:bottools-core:check` gains:** 49 test cases, none of them heavy
-  ([plan §8.6](plan.md#86-sets-this-change-does-not-use)).
+- **What `:bottools-core:check` gains:** the cases of those classes, none of them heavy.
+  [`final-implementation.md` §3](final-implementation.md#3-measurements) has the number of tests before and after, and what
+  the new ones cost.
 - **The build is unchanged:** no build file, catalog entry or detekt configuration moves, so `build-logic` and its tests are
   untouched.
 - **No other module changes.** The root API reference gains the page of the package `setting`.
@@ -76,21 +80,14 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 ### 2.3 Documents and boards
 
-- **The phase design's [§7.5](../architecture.md#75-settings) takes a dated note**
+- **The phase design's [§7.5](../architecture.md#75-settings) carries a dated note of 2026-12-24**
   ([plan §6.5](plan.md#65-the-dated-note-in-the-phase-design)) on four points: the check of every typed write and of every
   default, what a `Corrupt` of the typed read carries, typed text that no store takes, and two edges of the package
   `setting` that the diagram of §5.2 does not show. The first goes further than the design's note of 2026-12-22 in
   [§7.4](../architecture.md#74-text-parsing-and-codecs), which stays as written.
-- **The consequences of #67** differ from this change in two places:
-  - its [§4](../67-text-codecs/consequences.md#4-sibling-units-and-neighbouring-issues) says that what `writeParsed` stores
-    is never refused. That holds for the codec. A store refuses a text with U+0000 or an unpaired surrogate, and
-    `TextCodecs.text` accepts one ([plan §5.6](plan.md#56-a-persons-text));
-  - its §4, [§5](../67-text-codecs/consequences.md#5-known-gaps) and
-    [§6](../67-text-codecs/consequences.md#6-follow-ups) look for the check of `decode(encode(value))` for a codec outside
-    `TextCodecs` alone. This change makes it for every codec
-    ([plan §5.3](plan.md#53-the-check-of-a-typed-value)).
-- **The consequences of #66, #67 and #69** each take a dated note, when this change lands, where they name what they leave
-  to it.
+- **The consequences of #64, #66, #67 and #69** carry dated notes of 2026-12-24 on what each left to this change. The note
+  in [§4 of those of #67](../67-text-codecs/consequences.md#4-sibling-units-and-neighbouring-issues) also says where this
+  change goes further than they ask, and which of their statements does not hold for a list.
 - **The phase research's sketch** of a setting and its typed access
   ([`settings-and-names.md` §6](../research/settings-and-names.md#6-recommendation-for-this-repository)) is built as it
   stands. The plan adds what the sketch does not mention, typed text that no store takes. The research stays as written.
@@ -128,7 +125,8 @@ What the change provides to other units, and what each of them takes, is in
   ([plan §5.2](plan.md#52-settingt)).
 - **#67 `text-codecs`** (landed). A `Setting` holds a `TextCodec`, and the typed functions use its operations as their
   contract says. The check that [its consequences, §6](../67-text-codecs/consequences.md#6-follow-ups) leave to this unit is
-  made here ([§2.3](#23-documents-and-boards)).
+  made here, for every codec ([plan §5.3](plan.md#53-the-check-of-a-typed-value)). Its list codec has a defect that
+  `writeParsed` can reach ([§5](#5-known-gaps)).
 - **#69 `storage-keyed-stores`** (landed). The typed functions work over its `GuildSettingStore`. What
   [its consequences, §4](../69-storage-keyed-stores/consequences.md#4-sibling-units-and-neighbouring-issues) leave to this
   unit is settled: `writeParsed` reports a text that a store refuses as a `ValueFormatException`, and finds it before it
@@ -144,7 +142,8 @@ What the change provides to other units, and what each of them takes, is in
 - **The command model (#5)** builds `property<T>(setting)` and the prefix of each guild on the typed settings. A person's
   own value has no `Setting`; it is stored through `PluginKvStore` with the same `TextCodec`.
 - **The SQLite storage (#6)** needs nothing from this change. The failures only a durable store raises pass through the
-  typed functions as they are.
+  typed functions as they are. In one case the port does not say which of two exceptions comes first
+  ([§5](#5-known-gaps)).
 - **The bot runtime (#7)** holds the registry of settings, each with its description and who may change it. It rejects a key
   declared twice, which this change cannot see.
 - **The reaction-roles plugin (#11)** declares its two settings, `reactionroles.default_role` and
@@ -171,13 +170,27 @@ What the change provides to other units, and what each of them takes, is in
   ([plan §5.4](plan.md#54-reading)).
 - **Nothing finds a mutable default, or a setting written as a property with a getter.** The KDoc of `Setting` warns of both
   ([plan §9](plan.md#9-risks-and-edge-cases)).
+- **Typed text for a list can meet a throw where a failure is promised** (#91). When an element codec of a consumer's own
+  parses an item into a value whose stored form is empty, `TextCodecs.list` accepts the item in `parse` and refuses the list
+  in `encode`. So `writeParsed` throws `IllegalArgumentException` for what a person typed, and stores nothing
+  ([`final-implementation.md` §3.3](final-implementation.md#33-what-was-tried-by-hand)). None of the codecs of `TextCodecs`
+  gives such a value as an element. The case is the exception to the phase design's
+  [§7.4](../architecture.md#74-text-parsing-and-codecs), by which a parsed value is always held.
+- **What a codec throws against its contract reaches the caller of `read`, of `write` and of the constructor with a default
+  unannounced.** They pass on what its `decode` or `encode` throws
+  ([`final-implementation.md` §3.3](final-implementation.md#33-what-was-tried-by-hand)), and their KDoc does not say so, as
+  that of `readFormatted` and `writeParsed` does.
+- **Which exception a cancelled caller meets is not settled for a `write` of a text that no store takes.**
+  `GuildSettingStore` says that the refusal and the cancellation are each thrown, and not which comes first.
+  `InMemoryStorage` throws the cancellation, and the KDoc of `write` names that one. A store that looks at the text first
+  throws the refusal. The next store to meet the choice is the SQLite storage (#6).
 - **An ignored `Result` goes unnoticed,** so a write can fail with nobody told. No operation is marked so that a consumer's
   compiler warns about it.
 - **No test calls the four functions from another module.** They are not `inline`, and the cross-module guard in
   `bottools-data-sqlite` runs a function of the same shape ([plan §5.8](plan.md#58-tiers-and-linkage)).
 - **How the API reference and the README read** is not tested.
 
-**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), each with what settles it:
+**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them, each with what settles it:
 
 | Assumption | Outcome |
 |---|---|
@@ -202,6 +215,8 @@ its owner:
 - **An administrator's commands over the settings:** the admin plugin (#13).
 - **A public form of the check of a typed value,** if a module outside `bottools-core` stores typed values through a store
   of its own: the change that needs it.
+- **The list codec's `parse`, which accepts what its `encode` refuses** ([§5](#5-known-gaps)):
+  [#91](https://github.com/SpartanLaboratories/KotlinBottools/issues/91), in the codecs of #67.
 - **Four that other units left stay open.** This change meets none of their conditions:
   - `mapFailure`, as [#64 leaves it](../64-failure-foundations/consequences.md#6-follow-ups): the change that brings the
     second call site;

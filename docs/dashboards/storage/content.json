@@ -18,7 +18,7 @@
   "figures": [
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call of `InMemoryStorage` runs on the caller's thread"},
     {"id": "contracts", "label": "Contracts", "value": "5 stores, 1 eraser", "note": "6 failure kinds · 113 contract cases"},
-    {"id": "tests", "label": "Tests", "value": "26 classes", "note": "322 tests across 4 test sets"},
+    {"id": "tests", "label": "Tests", "value": "26 classes", "note": "323 tests across 4 test sets"},
     {"id": "open-issues", "label": "Open issues", "value": "3", "note": "0 bugs · 2 features · 1 untyped"}
   ],
   "sides": {
@@ -845,7 +845,7 @@
             "t": "StoredText",
             "s": "storable texts, length bounds and one order of texts",
             "d": {
-              "role": "The rule every stored text passes as its value type is built: a text a store could not return as it was given, one with U+0000 or an unpaired surrogate, is refused with IllegalArgumentException, whose message never holds it. A key's text and an account have 1 to 256 characters, a target 1 to 2048, counted as Unicode code points. It also holds the one order of texts, by their UTF-8 bytes.",
+              "role": "The rule every stored text passes as its value type is built: a text a store could not return as it was given, one with U+0000 or an unpaired surrogate, is refused with IllegalArgumentException, whose message never holds it. The settings ask the same rule as a question before they store what a person typed. A key's text and an account have 1 to 256 characters, a target 1 to 2048, counted as Unicode code points. It also holds the one order of texts, by their UTF-8 bytes.",
               "vis": "internal object",
               "files": ["StoredText.kt"],
               "threads": ["the caller's thread"]
@@ -1738,7 +1738,7 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "26 classes · 322 tests",
+      "sub": "26 classes · 323 tests",
       "body": [
         {
           "id": "bars",
@@ -1891,7 +1891,7 @@
               "board": true,
               "badges": [{"id": "open", "text": "open"}],
               "chain": {
-                "landed": 6,
+                "landed": 7,
                 "total": 9,
                 "units": [
                   {"name": "failure-foundations", "state": "done"},
@@ -1900,8 +1900,8 @@
                   {"name": "text-codecs", "state": "done"},
                   {"name": "logging-events", "state": "done"},
                   {"name": "storage-keyed-stores", "state": "done"},
-                  {"name": "typed-settings", "state": "todo"},
-                  {"name": "storage-subscriptions-and-erasure", "state": "current"},
+                  {"name": "typed-settings", "state": "current"},
+                  {"name": "storage-subscriptions-and-erasure", "state": "done"},
                   {"name": "configuration", "state": "todo"}
                 ]
               },
@@ -1923,9 +1923,18 @@
                       "id": "kotlinbottools-71",
                       "issue": 71,
                       "repo": "SpartanLaboratories/KotlinBottools",
-                      "note": "its branch is what this board shows",
+                      "note": "landed · the subscriptions and the erasure",
                       "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
                       "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "kotlinbottools-70",
+                      "issue": 70,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
+                      "board": true,
+                      "note": "its branch is what this board shows · one internal function here",
                       "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
@@ -1934,7 +1943,7 @@
                   "id": "other-units",
                   "kind": "text",
                   "role": "more",
-                  "text": "The typed settings ([#70](issue:70)) read and write the guild settings through this system and do not change it. The six other units touch other systems."
+                  "text": "The typed settings ([#70](issue:70)) read and write the guild settings through this system, which gains one internal function for them and behaves as before. The six other units touch other systems."
                 }
               ]
             },
@@ -2041,6 +2050,10 @@
               "text": "[#4 design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) — the core foundation's systems design; the stores are its §7.6, with the dated note on seven points of the subscriptions, the in-memory storage its §7.7 and the contract suite its §7.8"
             },
             {
+              "id": "plan-70",
+              "text": "[#70 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/consequences.md) — the typed settings, and the question `StoredText` answers for them"
+            },
+            {
               "id": "plan-71",
               "text": "[#71 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/consequences.md) — the subscriptions, the erasure and the page helpers: the change file by file, what it built and measured, the known gaps and the follow-ups"
             },
@@ -2059,7 +2072,7 @@
             {"id": "dsl", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
             {
               "id": "boards",
-              "text": "Issue boards that shaped the system: [#69](issue:69) and [#71](issue:71) · the system whose ids and names key its rows: [ids-and-names](at:docs/dashboards/ids-and-names)"
+              "text": "Issue boards that shaped the system: [#69](issue:69), [#71](issue:71) and [#70](issue:70) · the system whose ids and names key its rows: [ids-and-names](at:docs/dashboards/ids-and-names) · the system that types its guild settings: [settings](at:docs/dashboards/settings)"
             },
             {"id": "work-board", "text": "[Repository work board](work-board:) — every planning and development run in the repository"}
           ]
@@ -2081,6 +2094,7 @@
       "1": "at:docs/plans/1-bottools-consolidation",
       "4": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation",
       "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores",
+      "70": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings",
       "71": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure"
     }
   }

@@ -84,8 +84,8 @@
       "name": "Settings",
       "slot": 11,
       "top": "Settings",
-      "status": "planned",
-      "board": null
+      "status": "built",
+      "board": "docs/dashboards/settings/index.html"
     },
     {
       "slug": "logging-events",
@@ -99,8 +99,8 @@
   "wip": {
     "step": "implementation",
     "since": "2026-12-07T00:33:53Z",
-    "updated": "2026-12-24T04:24:45Z",
-    "detail": "6 of 9 units landed; #71 in progress; #70 up next.",
+    "updated": "2026-12-25T02:33:09Z",
+    "detail": "7 of 9 units landed; #70 complete, awaiting its landing; #72 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -114,7 +114,7 @@
       "landed"
     ],
     "current": [
-      "storage-subscriptions-and-erasure.built"
+      "typed-settings.built"
     ],
     "questions": [],
     "research": null,
@@ -549,7 +549,7 @@
         }
       ]
     },
-    "next": "typed-settings",
+    "next": "configuration",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -998,6 +998,21 @@
       "date": "2026-12-24",
       "column": "built",
       "label": "#71 started"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "#71 landed"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "#70 started"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "#70 complete: the review approved"
     }
   ],
   "rows": [
@@ -7257,6 +7272,1155 @@
         "dates": {
           "created": "2026-12-06",
           "landed": null
+        },
+        "board": "70-typed-settings/dashboard.html",
+        "folder": "70-typed-settings/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-25T02:33:09Z",
+          "updated": "2026-12-25T03:27:58Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T02:26:22Z",
+              "findings": {},
+              "severity": {
+                "minor": 2,
+                "other": 1
+              },
+              "route": "remediation",
+              "note": "The code has no finding. All 722 tests of the three modules this review ran passed, and none was skipped. Asked for: three gaps in the tests closed. They are the refusals given to a caller that is already cancelled, the refusals in the gating set, and the message of a refused write. The findings touch the tests against `InMemoryStorage`."
+            },
+            {
+              "pass": 2,
+              "verdict": "approved",
+              "date": "2026-12-25",
+              "at": "2026-12-25T02:33:09Z",
+              "findings": {},
+              "severity": {
+                "minor": 0,
+                "other": 0
+              }
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-70-typed-settings",
+          "event": {
+            "name": "document",
+            "at": "2026-12-25T03:27:58Z",
+            "note": "7 of 7 stages done"
+          },
+          "asked": [
+            {
+              "step": "plan",
+              "text": "Should every typed write be checked by decoding the encoded value again, whichever codec it uses, and should the phase design's section 7.5 take the dated note drafted in section 6.5 of the plan?",
+              "options": [
+                "Check every codec and add the note",
+                "Check only codecs the library does not supply",
+                "Make no check"
+              ],
+              "answer": null,
+              "asked": "2026-12-25T02:07:24Z",
+              "answered": "2026-12-25T02:09:04Z"
+            }
+          ],
+          "stages": [
+            {
+              "id": "s1",
+              "name": "The setting",
+              "state": "done",
+              "rows": [
+                "setting-type",
+                "setting-default",
+                "settings-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "A setting names its key, its codec and an optional default, and refuses a default it could not read back",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "class",
+                  "name": "Setting and its check of a typed value",
+                  "state": "done",
+                  "finished": "2026-12-25T02:14:10Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "the codec that breaks its contract and SettingTest",
+                  "state": "done",
+                  "finished": "2026-12-25T02:14:20Z"
+                }
+              ],
+              "started": "2026-12-25T02:13:30Z",
+              "finished": "2026-12-25T02:14:50Z",
+              "report": "Setting names its key, its codec and an optional default, and refuses a default that its codec cannot hold or could not read back. The public API dump grew by 10 lines, to 624, as planned, and the module's check passes."
+            },
+            {
+              "id": "s2",
+              "name": "Values in the setting's type",
+              "state": "done",
+              "rows": [
+                "typed-access",
+                "settings-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "A guild's setting is read and written as a value of its own type",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "access",
+                  "name": "read and write",
+                  "state": "done",
+                  "finished": "2026-12-25T02:15:10Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "the watching store and SettingAccessTest",
+                  "state": "done",
+                  "finished": "2026-12-25T02:16:08Z"
+                }
+              ],
+              "started": "2026-12-25T02:14:50Z",
+              "finished": "2026-12-25T02:16:22Z",
+              "report": "read and write take and give a guild's setting in the setting's own type: an unset setting reads as its default or as a miss, a stored text that does not decode is Corrupt, and a value the codec could not read back reaches no store. The public API dump is 629 lines, as planned, and the module's check passes."
+            },
+            {
+              "id": "s3",
+              "name": "A person's text",
+              "state": "done",
+              "rows": [
+                "person-text-access",
+                "settings-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "A guild's setting is shown as text and changed by what a person typed",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "rule",
+                  "name": "StoredText.isStorable and its tables",
+                  "state": "done",
+                  "finished": "2026-12-25T02:16:45Z"
+                },
+                {
+                  "id": "access",
+                  "name": "readFormatted and writeParsed",
+                  "state": "done",
+                  "finished": "2026-12-25T02:17:07Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "SettingTextAccessTest",
+                  "state": "done",
+                  "finished": "2026-12-25T02:17:54Z"
+                }
+              ],
+              "started": "2026-12-25T02:16:22Z",
+              "finished": "2026-12-25T02:18:14Z",
+              "report": "readFormatted shows a guild's setting as text, its default when it is unset, and writeParsed stores what a person typed and answers with its shown form. Typed text that does not parse, or that no store takes, is a failure and reaches no store. The public API dump is 631 lines, as planned, and the module's check passes."
+            },
+            {
+              "id": "s4",
+              "name": "Smoke, exact texts and privacy",
+              "state": "done",
+              "rows": [
+                "setting-type",
+                "setting-default",
+                "typed-access",
+                "person-text-access",
+                "settings-tests"
+              ],
+              "brief": "The typed settings pass a smoke run, their messages are fixed and none holds a value",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "smoke",
+                  "name": "the gating class",
+                  "state": "done",
+                  "finished": "2026-12-25T02:18:31Z"
+                },
+                {
+                  "id": "texts",
+                  "name": "the deterministic class",
+                  "state": "done",
+                  "finished": "2026-12-25T02:18:49Z"
+                },
+                {
+                  "id": "privacy",
+                  "name": "the nonfunctional class",
+                  "state": "done",
+                  "finished": "2026-12-25T02:19:08Z"
+                }
+              ],
+              "started": "2026-12-25T02:18:14Z",
+              "finished": "2026-12-25T02:19:19Z",
+              "report": "A smoke case reads, writes, shows and changes one setting; the exact text of every message is fixed; and no failure, refusal or printed setting holds a stored, a typed or a default value. The module's check passes."
+            },
+            {
+              "id": "s5",
+              "name": "Documents",
+              "state": "done",
+              "rows": [
+                "readme-changelog"
+              ],
+              "brief": "The repository's documents describe the typed settings",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "documents",
+                  "name": "README.md",
+                  "state": "done",
+                  "finished": "2026-12-25T02:19:38Z"
+                }
+              ],
+              "started": "2026-12-25T02:19:19Z",
+              "finished": "2026-12-25T02:19:38Z",
+              "report": "README.md, CHANGELOG.md and the module table of CONTRIBUTING.md describe the typed settings."
+            },
+            {
+              "id": "s6",
+              "name": "Proof",
+              "state": "done",
+              "rows": [
+                "settings-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "The module and the API reference pass with the change",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "core",
+                  "name": "check bottools-core",
+                  "state": "done",
+                  "finished": "2026-12-25T02:20:05Z"
+                },
+                {
+                  "id": "sets",
+                  "name": "run each set's task",
+                  "state": "done",
+                  "finished": "2026-12-25T02:20:24Z"
+                },
+                {
+                  "id": "reference",
+                  "name": "check the umbrella's jars and the aggregated reference",
+                  "state": "done",
+                  "finished": "2026-12-25T02:20:47Z"
+                }
+              ],
+              "started": "2026-12-25T02:19:38Z",
+              "finished": "2026-12-25T02:20:58Z",
+              "report": "The module's check passes with 682 tests in 94 classes, the numbers the plan expects: gating 53, component 503, deterministic 88, integration 15, nonfunctional 23. The gating, component, deterministic and nonfunctional sets also pass when run on their own, with each new class in its own set. The umbrella's sources and documentation jars and the aggregated API reference are checked and hold the change. One deviation: the new README sentences are wrapped as the paragraph around them is.",
+              "result": "passed"
+            }
+          ],
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Review the inline documentation",
+                "state": "done",
+                "started": "2026-12-25T02:33:20Z",
+                "finished": "2026-12-25T02:42:59Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile the documentation",
+                "state": "done",
+                "started": "2026-12-25T02:42:59Z",
+                "finished": "2026-12-25T02:55:22Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-25T02:55:22Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile the plan",
+                "state": "done",
+                "started": "2026-12-25T02:55:22Z",
+                "finished": "2026-12-25T03:10:13Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-25T03:10:13Z",
+                "finished": "2026-12-25T03:10:39Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-25T03:11:27Z",
+                "finished": "2026-12-25T03:19:48Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-25T03:19:48Z",
+                "finished": "2026-12-25T03:27:58Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-24T16:27:52Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-24T16:27:52Z",
+                "ended": "2026-12-24T16:45:30Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-24T16:27:52Z"
+                },
+                "detail": "Sized; the interview starts."
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-24T16:45:30Z",
+                "ended": "2026-12-24T16:51:53Z",
+                "endedBy": "run-restarted",
+                "to": "plan",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-24T16:51:53Z"
+                },
+                "detail": "The design of typed settings still fits the code as built, and what a typed write checks, what a corrupt value reports and what text no store takes gives back are settled.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-24T16:45:30Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-24T16:45:30Z",
+                      "finished": "2026-12-24T16:51:53Z",
+                      "report": "The design of typed settings still fits the code as built, and what a typed write checks, what a corrupt value reports and what text no store takes gives back are settled."
+                    },
+                    {
+                      "id": "write",
+                      "state": "current",
+                      "started": "2026-12-24T16:51:53Z"
+                    },
+                    {
+                      "id": "check",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "report",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "outage": "the desktop app restarted and the run's process stopped while the plan was being written"
+              },
+              {
+                "since": "2026-12-25T01:36:30Z",
+                "ended": "2026-12-25T02:07:24Z",
+                "endedBy": "halted",
+                "to": "plan",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-25T02:04:28Z"
+                },
+                "detail": "The change publishes nothing and moves no existing caller, and its known gaps, open assumptions and follow-ups are recorded, each follow-up with its owner.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-24T16:45:30Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-24T16:45:30Z",
+                      "finished": "2026-12-24T16:51:53Z",
+                      "report": "The design of typed settings still fits the code as built, and what a typed write checks, what a corrupt value reports and what text no store takes gives back are settled."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-24T16:51:53Z",
+                      "finished": "2026-12-25T01:51:11Z",
+                      "report": "The plan is drafted: a new setting package with Setting<T> and four functions on the settings store, 49 new test cases in six new classes and one landed one, and the texts of the documents, in six stages."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-25T01:51:11Z",
+                      "finished": "2026-12-25T01:59:06Z",
+                      "report": "The plan holds against the code and the phase design after seven small corrections, and a trial build of the planned code passes with its tests, 682 in 94 classes, and the API reference.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-25T01:59:06Z",
+                      "finished": "2026-12-25T02:04:28Z",
+                      "report": "The change publishes nothing and moves no existing caller, and its known gaps, open assumptions and follow-ups are recorded, each follow-up with its owner."
+                    },
+                    {
+                      "id": "report",
+                      "state": "current",
+                      "started": "2026-12-25T02:04:28Z"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "Should every typed write be checked by decoding the encoded value again, whichever codec it uses, and should the phase design's section 7.5 take the dated note drafted in section 6.5 of the plan?",
+                    "options": [
+                      "Check every codec and add the note",
+                      "Check only codecs the library does not supply",
+                      "Make no check"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-25T02:07:24Z",
+                    "answered": "2026-12-25T02:09:04Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-25T02:09:04Z",
+                "ended": "2026-12-25T02:11:37Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-25T02:09:04Z"
+                },
+                "detail": "Every codec is checked on a typed write, and the phase design takes the dated note.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-24T16:45:30Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-24T16:45:30Z",
+                      "finished": "2026-12-24T16:51:53Z",
+                      "report": "The design of typed settings still fits the code as built, and what a typed write checks, what a corrupt value reports and what text no store takes gives back are settled."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-24T16:51:53Z",
+                      "finished": "2026-12-25T01:51:11Z",
+                      "report": "The plan is drafted: a new setting package with Setting<T> and four functions on the settings store, 49 new test cases in six new classes and one landed one, and the texts of the documents, in six stages."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-25T01:51:11Z",
+                      "finished": "2026-12-25T01:59:06Z",
+                      "report": "The plan holds against the code and the phase design after seven small corrections, and a trial build of the planned code passes with its tests, 682 in 94 classes, and the API reference.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-25T01:59:06Z",
+                      "finished": "2026-12-25T02:04:28Z",
+                      "report": "The change publishes nothing and moves no existing caller, and its known gaps, open assumptions and follow-ups are recorded, each follow-up with its owner."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-25T02:04:28Z",
+                      "finished": "2026-12-25T02:11:37Z",
+                      "report": "The plan is accepted: one setting class and four operations on the settings store, with every typed write checked by decoding it again."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-25T02:11:37Z",
+                "ended": "2026-12-25T02:13:30Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-25T02:11:37Z"
+                },
+                "detail": "The plan is accepted: one setting class and four operations on the settings store, with every typed write checked by decoding it again.",
+                "branch": "feat/issue-70-typed-settings"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-25T02:13:30Z",
+                "ended": "2026-12-25T02:21:17Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-25T02:20:58Z",
+                  "note": "s6 reported done; Quality Review next"
+                },
+                "detail": "The module's check passes with 682 tests in 94 classes, the numbers the plan expects: gating 53, component 503, deterministic 88, integration 15, nonfunctional 23. The gating, component, deterministic and nonfunctional sets also pass when run on their own, with each new class in its own set. The umbrella's sources and documentation jars and the aggregated API reference are checked and hold the change. One deviation: the new README sentences are wrapped as the paragraph around them is.",
+                "stages": [
+                  {
+                    "id": "s1",
+                    "name": "The setting",
+                    "state": "done",
+                    "rows": [
+                      "setting-type",
+                      "setting-default",
+                      "settings-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "A setting names its key, its codec and an optional default, and refuses a default it could not read back",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "class",
+                        "name": "Setting and its check of a typed value",
+                        "state": "done",
+                        "finished": "2026-12-25T02:14:10Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the codec that breaks its contract and SettingTest",
+                        "state": "done",
+                        "finished": "2026-12-25T02:14:20Z"
+                      }
+                    ],
+                    "started": "2026-12-25T02:13:30Z",
+                    "finished": "2026-12-25T02:14:50Z",
+                    "report": "Setting names its key, its codec and an optional default, and refuses a default that its codec cannot hold or could not read back. The public API dump grew by 10 lines, to 624, as planned, and the module's check passes."
+                  },
+                  {
+                    "id": "s2",
+                    "name": "Values in the setting's type",
+                    "state": "done",
+                    "rows": [
+                      "typed-access",
+                      "settings-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "A guild's setting is read and written as a value of its own type",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "access",
+                        "name": "read and write",
+                        "state": "done",
+                        "finished": "2026-12-25T02:15:10Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the watching store and SettingAccessTest",
+                        "state": "done",
+                        "finished": "2026-12-25T02:16:08Z"
+                      }
+                    ],
+                    "started": "2026-12-25T02:14:50Z",
+                    "finished": "2026-12-25T02:16:22Z",
+                    "report": "read and write take and give a guild's setting in the setting's own type: an unset setting reads as its default or as a miss, a stored text that does not decode is Corrupt, and a value the codec could not read back reaches no store. The public API dump is 629 lines, as planned, and the module's check passes."
+                  },
+                  {
+                    "id": "s3",
+                    "name": "A person's text",
+                    "state": "done",
+                    "rows": [
+                      "person-text-access",
+                      "settings-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "A guild's setting is shown as text and changed by what a person typed",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "rule",
+                        "name": "StoredText.isStorable and its tables",
+                        "state": "done",
+                        "finished": "2026-12-25T02:16:45Z"
+                      },
+                      {
+                        "id": "access",
+                        "name": "readFormatted and writeParsed",
+                        "state": "done",
+                        "finished": "2026-12-25T02:17:07Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "SettingTextAccessTest",
+                        "state": "done",
+                        "finished": "2026-12-25T02:17:54Z"
+                      }
+                    ],
+                    "started": "2026-12-25T02:16:22Z",
+                    "finished": "2026-12-25T02:18:14Z",
+                    "report": "readFormatted shows a guild's setting as text, its default when it is unset, and writeParsed stores what a person typed and answers with its shown form. Typed text that does not parse, or that no store takes, is a failure and reaches no store. The public API dump is 631 lines, as planned, and the module's check passes."
+                  },
+                  {
+                    "id": "s4",
+                    "name": "Smoke, exact texts and privacy",
+                    "state": "done",
+                    "rows": [
+                      "setting-type",
+                      "setting-default",
+                      "typed-access",
+                      "person-text-access",
+                      "settings-tests"
+                    ],
+                    "brief": "The typed settings pass a smoke run, their messages are fixed and none holds a value",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "smoke",
+                        "name": "the gating class",
+                        "state": "done",
+                        "finished": "2026-12-25T02:18:31Z"
+                      },
+                      {
+                        "id": "texts",
+                        "name": "the deterministic class",
+                        "state": "done",
+                        "finished": "2026-12-25T02:18:49Z"
+                      },
+                      {
+                        "id": "privacy",
+                        "name": "the nonfunctional class",
+                        "state": "done",
+                        "finished": "2026-12-25T02:19:08Z"
+                      }
+                    ],
+                    "started": "2026-12-25T02:18:14Z",
+                    "finished": "2026-12-25T02:19:19Z",
+                    "report": "A smoke case reads, writes, shows and changes one setting; the exact text of every message is fixed; and no failure, refusal or printed setting holds a stored, a typed or a default value. The module's check passes."
+                  },
+                  {
+                    "id": "s5",
+                    "name": "Documents",
+                    "state": "done",
+                    "rows": [
+                      "readme-changelog"
+                    ],
+                    "brief": "The repository's documents describe the typed settings",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "documents",
+                        "name": "README.md",
+                        "state": "done",
+                        "finished": "2026-12-25T02:19:38Z"
+                      }
+                    ],
+                    "started": "2026-12-25T02:19:19Z",
+                    "finished": "2026-12-25T02:19:38Z",
+                    "report": "README.md, CHANGELOG.md and the module table of CONTRIBUTING.md describe the typed settings."
+                  },
+                  {
+                    "id": "s6",
+                    "name": "Proof",
+                    "state": "done",
+                    "rows": [
+                      "settings-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "The module and the API reference pass with the change",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "core",
+                        "name": "check bottools-core",
+                        "state": "done",
+                        "finished": "2026-12-25T02:20:05Z"
+                      },
+                      {
+                        "id": "sets",
+                        "name": "run each set's task",
+                        "state": "done",
+                        "finished": "2026-12-25T02:20:24Z"
+                      },
+                      {
+                        "id": "reference",
+                        "name": "check the umbrella's jars and the aggregated reference",
+                        "state": "done",
+                        "finished": "2026-12-25T02:20:47Z"
+                      }
+                    ],
+                    "started": "2026-12-25T02:19:38Z",
+                    "finished": "2026-12-25T02:20:58Z",
+                    "report": "The module's check passes with 682 tests in 94 classes, the numbers the plan expects: gating 53, component 503, deterministic 88, integration 15, nonfunctional 23. The gating, component, deterministic and nonfunctional sets also pass when run on their own, with each new class in its own set. The umbrella's sources and documentation jars and the aggregated API reference are checked and hold the change. One deviation: the new README sentences are wrapped as the paragraph around them is.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-25T02:21:17Z",
+                "ended": "2026-12-25T02:26:22Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-25T02:21:17Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-25",
+                    "at": "2026-12-25T02:26:22Z",
+                    "findings": {},
+                    "severity": {
+                      "minor": 2,
+                      "other": 1
+                    },
+                    "route": "remediation",
+                    "note": "The code has no finding. All 722 tests of the three modules this review ran passed, and none was skipped. Asked for: three gaps in the tests closed. They are the refusals given to a caller that is already cancelled, the refusals in the gating set, and the message of a refused write. The findings touch the tests against `InMemoryStorage`."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-25T02:28:45Z",
+                "ended": "2026-12-25T02:33:09Z",
+                "endedBy": "qa-pass",
+                "to": "document",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-25T02:28:45Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "approved",
+                    "date": "2026-12-25",
+                    "at": "2026-12-25T02:33:09Z",
+                    "findings": {},
+                    "severity": {
+                      "minor": 0,
+                      "other": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-25T02:26:22Z",
+                "ended": "2026-12-25T02:28:45Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-25T02:28:38Z",
+                  "note": "fixes"
+                },
+                "detail": "All three test fixes are in, each new case seen to fail with its behaviour broken; 686 tests of bottools-core pass.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 1's findings",
+                      "state": "done",
+                      "started": "2026-12-25T02:26:30Z",
+                      "finished": "2026-12-25T02:28:38Z",
+                      "report": "All three test fixes are in, each new case seen to fail with its behaviour broken; 686 tests of bottools-core pass."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 2",
+                      "state": "current",
+                      "started": "2026-12-25T02:28:38Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-25",
+                    "at": "2026-12-25T02:26:22Z",
+                    "findings": {},
+                    "severity": {
+                      "minor": 2,
+                      "other": 1
+                    },
+                    "route": "remediation",
+                    "note": "The code has no finding. All 722 tests of the three modules this review ran passed, and none was skipped. Asked for: three gaps in the tests closed. They are the refusals given to a caller that is already cancelled, the refusals in the gating set, and the message of a refused write. The findings touch the tests against `InMemoryStorage`."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "setting-type": "`Setting<T>`, the typed key",
+            "setting-default": "The default of a setting",
+            "typed-access": "`read` and `write` in the setting's type",
+            "person-text-access": "`readFormatted` and `writeParsed` in a person's text",
+            "settings-tests": "The tests against `InMemoryStorage`",
+            "readme-changelog": "The README and the changelog",
+            "abi-dump-and-version": "The ABI dump and the version"
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-24",
+              "trail": [
+                {
+                  "date": "2026-12-24",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-06",
+                  "label": "Research verified, in #4's run",
+                  "ref": "../research/README.md",
+                  "note": "written on this board at sized from #4's research summary (settings, codecs and one parsing vocabulary), its findings on settings and names and architecture §2.1, with this unit's row in §13.1, and from the code at the baseline, which holds the codecs of #67 and the stores of #69 and #71"
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "updated": "2026-12-25T02:33:09Z",
+          "added": [
+            {
+              "class": "SettingTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTest.kt",
+              "tests": 8,
+              "stage": "s1",
+              "rows": [
+                "setting-type",
+                "setting-default",
+                "settings-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-25T02:33:09Z"
+              }
+            },
+            {
+              "class": "SettingAccessTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingAccessTest.kt",
+              "tests": 16,
+              "stage": "s2",
+              "rows": [
+                "typed-access",
+                "settings-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-25T02:33:09Z"
+              }
+            },
+            {
+              "class": "SettingTextAccessTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTextAccessTest.kt",
+              "tests": 16,
+              "stage": "s3",
+              "rows": [
+                "person-text-access",
+                "settings-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-25T02:33:09Z"
+              }
+            },
+            {
+              "class": "SettingGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/setting/SettingGatingTest.kt",
+              "tests": 2,
+              "stage": "s4",
+              "rows": [
+                "setting-default",
+                "typed-access",
+                "person-text-access",
+                "settings-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-25T02:33:09Z"
+              }
+            },
+            {
+              "class": "SettingTextsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/setting/SettingTextsDeterministicTest.kt",
+              "tests": 5,
+              "stage": "s4",
+              "rows": [
+                "setting-type",
+                "typed-access",
+                "person-text-access",
+                "settings-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-25T02:33:09Z"
+              }
+            },
+            {
+              "class": "SettingPrivacyNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/setting/SettingPrivacyNonFunctionalTest.kt",
+              "tests": 5,
+              "stage": "s4",
+              "rows": [
+                "setting-default",
+                "typed-access",
+                "person-text-access",
+                "settings-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-25T02:33:09Z"
+              }
+            }
+          ],
+          "amended": [
+            {
+              "class": "StoredTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StoredTextDeterministicTest.kt",
+              "tests": 5,
+              "stage": "s3",
+              "rows": [
+                "person-text-access",
+                "settings-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-25T02:33:09Z"
+              }
+            }
+          ],
+          "relevant": [],
+          "other": {
+            "byModule": {
+              "bottools-core": {
+                "gating": 52,
+                "component": 465,
+                "integration": 15,
+                "deterministic": 78,
+                "nonfunctional": 19
+              },
+              "bottools-data-sqlite": {
+                "integration": 39
+              },
+              "bottools-stats": {
+                "integration": 1
+              }
+            }
+          },
+          "rowNames": {
+            "setting-type": "`Setting<T>`, the typed key",
+            "setting-default": "The default of a setting",
+            "typed-access": "`read` and `write` in the setting's type",
+            "person-text-access": "`readFormatted` and `writeParsed` in a person's text",
+            "settings-tests": "The tests against `InMemoryStorage`"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-24T16:27:52Z",
+              "to": "2026-12-24T16:45:30Z",
+              "ms": 1058000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-24T16:45:30Z",
+              "to": "2026-12-24T16:45:30Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 1",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-24T16:45:30Z",
+              "to": "2026-12-24T16:51:53Z",
+              "ms": 383000
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 2",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-25T01:36:30Z",
+              "to": "2026-12-25T02:07:24Z",
+              "ms": 1854000
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 3",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-25T02:09:04Z",
+              "to": "2026-12-25T02:11:37Z",
+              "ms": 153000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-25T02:11:37Z",
+              "to": "2026-12-25T02:13:30Z",
+              "ms": 113000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-25T02:13:30Z",
+              "to": "2026-12-25T02:21:17Z",
+              "ms": 467000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-25T02:21:17Z",
+              "to": "2026-12-25T02:26:22Z",
+              "ms": 305000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-25T02:26:22Z",
+              "to": "2026-12-25T02:28:45Z",
+              "ms": 143000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-25T02:28:45Z",
+              "to": "2026-12-25T02:33:09Z",
+              "ms": 264000
+            }
+          ],
+          "activeMs": 4740000,
+          "untimed": 1,
+          "rows": 8,
+          "asBuilt": {
+            "as-planned": 6,
+            "amended": 1,
+            "pending": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-25T02:26:22Z",
+              "findings": {},
+              "route": "remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "approved",
+              "at": "2026-12-25T02:33:09Z",
+              "findings": {},
+              "route": null
+            }
+          ],
+          "sized": "2026-12-24T16:27:52Z",
+          "merged": null
         }
       },
       "gap": {
@@ -7305,7 +8469,7 @@
               "ref": "architecture.md#75-settings",
               "heading": "7.5 Settings",
               "paragraph": "Owns. `Setting<T>`, and typed access to the settings port.",
-              "hash": "832920b6548e"
+              "hash": "336d1bda4f96"
             }
           },
           {
@@ -7315,7 +8479,7 @@
               "ref": "architecture.md#75-settings",
               "heading": "7.5 Settings",
               "paragraph": "Owns. `Setting<T>`, and typed access to the settings port.",
-              "hash": "832920b6548e"
+              "hash": "336d1bda4f96"
             }
           },
           {
@@ -7325,7 +8489,7 @@
               "ref": "architecture.md#75-settings",
               "heading": "7.5 Settings",
               "paragraph": "Owns. `Setting<T>`, and typed access to the settings port.",
-              "hash": "832920b6548e"
+              "hash": "336d1bda4f96"
             }
           },
           {
@@ -7335,7 +8499,7 @@
               "ref": "architecture.md#75-settings",
               "heading": "7.5 Settings",
               "paragraph": "Owns. `Setting<T>`, and typed access to the settings port.",
-              "hash": "832920b6548e"
+              "hash": "336d1bda4f96"
             }
           },
           {
@@ -7345,7 +8509,7 @@
               "ref": "architecture.md#75-settings",
               "heading": "7.5 Settings",
               "paragraph": "Owns. `Setting<T>`, and typed access to the settings port.",
-              "hash": "832920b6548e"
+              "hash": "336d1bda4f96"
             }
           }
         ],
@@ -7366,8 +8530,8 @@
         "link": "architecture.md#75-settings"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #70; its run has not started. It starts once #67 and #69 have landed."
+        "state": "complete",
+        "summary": "#70's run: the review approved; it is not merged yet."
       }
     },
     {
@@ -7386,1282 +8550,10 @@
         "issue": 71,
         "dates": {
           "created": "2026-12-06",
-          "landed": null
+          "landed": "2026-12-24"
         },
         "board": "71-storage-subscriptions-and-erasure/dashboard.html",
         "folder": "71-storage-subscriptions-and-erasure/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-24T14:16:28Z",
-          "updated": "2026-12-24T15:19:54Z",
-          "detail": "Document: 7 of 7 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-24",
-              "at": "2026-12-24T06:53:40Z",
-              "findings": {
-                "test": 4,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 4
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/ca070e8d/tests/index.html",
-              "note": "No fault in the code. Asked for: three more cases in the gating set, for the order of texts by their UTF-8 bytes, for a paused subscription that stays paused whatever is recorded for it, and for the cut of a stored time to its millisecond; and a load case that also times the pages read after a position, not only the first page of a scan."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-24",
-              "at": "2026-12-24T07:01:19Z",
-              "findings": {
-                "test": 2,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 2
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/949b5d33/tests/index.html",
-              "note": "No fault in the code. Asked for: the load case also times the pages read after a position that stands deep in the data, for the two subscription reads, due and by guild, and for the two entry scans, by plugin and by guild."
-            },
-            {
-              "pass": 3,
-              "verdict": "changes-requested",
-              "date": "2026-12-24",
-              "at": "2026-12-24T07:13:33Z",
-              "findings": {
-                "test": 2,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 2
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dda89436/tests/index.html",
-              "note": "No fault in the code. Asked for: cases for the page helpers, on a collection that throws and on one that is buffered; and a case on the cost of a due read behind paused rows."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-71-subscriptions-and-erasure",
-          "event": {
-            "name": "document",
-            "at": "2026-12-24T15:19:54Z",
-            "note": "7 of 7 stages done"
-          },
-          "interview": [
-            {
-              "text": "Does this run also take the follow-up that gives the reason of a @Suppress one place in all the files that have it?",
-              "options": [
-                "Include it",
-                "Leave it out"
-              ],
-              "answer": "Include it",
-              "asked": "2026-12-24T04:24:52Z",
-              "answered": "2026-12-24T04:27:41Z"
-            },
-            {
-              "text": "When is a resumed subscription checked again?",
-              "options": [
-                "The caller says when",
-                "The stored next check time stays",
-                "Always at once"
-              ],
-              "answer": "The caller says when",
-              "asked": "2026-12-24T04:52:04Z",
-              "answered": "2026-12-24T05:06:23Z"
-            },
-            {
-              "text": "Can a new subscription start from a known point?",
-              "options": [
-                "Yes, an optional starting cursor",
-                "No, always empty"
-              ],
-              "answer": "Yes, an optional starting cursor",
-              "asked": "2026-12-24T04:52:04Z",
-              "answered": "2026-12-24T05:06:23Z"
-            },
-            {
-              "text": "Which paged reads get a page-by-page helper?",
-              "options": [
-                "All four",
-                "Due subscriptions and a guild's plugin entries",
-                "Due subscriptions only",
-                "The two subscription reads"
-              ],
-              "answer": "All four",
-              "asked": "2026-12-24T04:52:04Z",
-              "answered": "2026-12-24T05:06:23Z"
-            },
-            {
-              "text": "Is the stored last error cleared once a subscription works again?",
-              "options": [
-                "Cleared by a success and by a resume",
-                "Kept until the next failure",
-                "Cleared by a success, kept by a resume"
-              ],
-              "answer": "Cleared by a success and by a resume",
-              "asked": "2026-12-24T04:52:04Z",
-              "answered": "2026-12-24T05:06:23Z"
-            }
-          ],
-          "asked": [
-            {
-              "step": "remediation",
-              "text": "The third quality pass still asks for three test cases, with no fault in the code. What should happen next?",
-              "options": [
-                "Add the cases and go on once they pass",
-                "Add the cases and run a fourth quality pass",
-                "Go on without them",
-                "Stop the run here"
-              ],
-              "answer": null,
-              "asked": "2026-12-24T07:13:33Z",
-              "answered": "2026-12-24T14:13:14Z"
-            }
-          ],
-          "stages": [
-            {
-              "id": "s1",
-              "name": "Texts, times and values",
-              "state": "done",
-              "rows": [
-                "subscription-store",
-                "subscription-health",
-                "due-reads",
-                "abi-dump-and-version"
-              ],
-              "brief": "Stores cut a time and order texts in one way, and the values of a subscription check themselves when they are made",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "rules",
-                  "name": "the text and time rules",
-                  "state": "done",
-                  "finished": "2026-12-24T06:32:03Z"
-                },
-                {
-                  "id": "values",
-                  "name": "the five value types",
-                  "state": "done",
-                  "finished": "2026-12-24T06:32:03Z"
-                },
-                {
-                  "id": "checks",
-                  "name": "their component and deterministic tests",
-                  "state": "done",
-                  "finished": "2026-12-24T06:33:47Z"
-                }
-              ],
-              "started": "2026-12-24T06:30:37Z",
-              "finished": "2026-12-24T06:33:47Z",
-              "report": "Every store orders texts by their UTF-8 bytes and cuts a time to whole milliseconds through one definition each, and the five values of a subscription refuse a wrong text or count when they are made. The API dump grows from 499 to 562 lines with no line removed. `:bottools-core:check` passes."
-            },
-            {
-              "id": "s2",
-              "name": "Subscriptions",
-              "state": "done",
-              "rows": [
-                "subscription-store",
-                "subscription-health",
-                "due-reads",
-                "in-memory-storage",
-                "contract-suite",
-                "implementation-gate",
-                "abi-dump-and-version"
-              ],
-              "brief": "The subscription store exists, and the in-memory store keeps its contract, on the caller's thread and on another",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "port",
-                  "name": "SubscriptionStore, its dataset name and the comments that change",
-                  "state": "done",
-                  "finished": "2026-12-24T06:35:01Z"
-                },
-                {
-                  "id": "memory",
-                  "name": "SubscriptionRows and InMemoryStorage",
-                  "state": "done",
-                  "finished": "2026-12-24T06:35:35Z"
-                },
-                {
-                  "id": "suite",
-                  "name": "the shared support and SubscriptionStoreContract",
-                  "state": "done",
-                  "finished": "2026-12-24T06:37:08Z"
-                },
-                {
-                  "id": "runs",
-                  "name": "SuspendingStorage and the two runners",
-                  "state": "done",
-                  "finished": "2026-12-24T06:37:51Z"
-                }
-              ],
-              "started": "2026-12-24T06:33:47Z",
-              "finished": "2026-12-24T06:37:51Z",
-              "report": "`SubscriptionStore` exists and `InMemoryStorage` implements it. The 39 cases of its contract pass over the in-memory store and over one that runs each call on another dispatcher. The API dump grows to 593 lines; the one changed line is the header of `InMemoryStorage`. `:bottools-core:check` passes."
-            },
-            {
-              "id": "s3",
-              "name": "Erasure",
-              "state": "done",
-              "rows": [
-                "user-data-eraser",
-                "erasure-report",
-                "in-memory-storage",
-                "contract-suite",
-                "implementation-gate",
-                "abi-dump-and-version"
-              ],
-              "brief": "All of a person's or a guild's data is removed in one step, and a report says what went",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "port",
-                  "name": "ErasureReport and UserDataEraser",
-                  "state": "done",
-                  "finished": "2026-12-24T06:38:26Z"
-                },
-                {
-                  "id": "memory",
-                  "name": "InMemoryStorage as an eraser",
-                  "state": "done",
-                  "finished": "2026-12-24T06:38:44Z"
-                },
-                {
-                  "id": "suite",
-                  "name": "StorageUnderTest, UserDataEraserContract, SuspendingStorage and its two runners",
-                  "state": "done",
-                  "finished": "2026-12-24T06:39:31Z"
-                },
-                {
-                  "id": "report",
-                  "name": "the report's tests",
-                  "state": "done",
-                  "finished": "2026-12-24T06:40:24Z"
-                }
-              ],
-              "started": "2026-12-24T06:37:51Z",
-              "finished": "2026-12-24T06:40:24Z",
-              "report": "`UserDataEraser` removes everything the stores hold of a person or a guild in one step, and `ErasureReport` counts what went. The 9 cases of its contract pass over the in-memory store and over one that runs each call on another dispatcher, so all six ports have a contract class that `InMemoryStorage` passes. The API dump grows to 614 lines. `:bottools-core:check` passes."
-            },
-            {
-              "id": "s4",
-              "name": "Page helpers",
-              "state": "done",
-              "rows": [
-                "flow-page-helpers"
-              ],
-              "brief": "Every paged list can be read as a Flow of pages",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "helpers",
-                  "name": "StoragePages.kt",
-                  "state": "done",
-                  "finished": "2026-12-24T06:41:35Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "StoragePagesTest",
-                  "state": "done",
-                  "finished": "2026-12-24T06:42:24Z"
-                }
-              ],
-              "started": "2026-12-24T06:40:24Z",
-              "finished": "2026-12-24T06:42:24Z",
-              "report": "`dueSubscriptionPages`, `guildSubscriptionPages`, `pluginEntryPages` and `guildEntryPages` read each paged list as a `Flow` of pages, and end on a short page or on a failure. The API dump stays at 614 lines, because the helpers are Experimental. `:bottools-core:check` passes."
-            },
-            {
-              "id": "s5",
-              "name": "Gate, smoke and load",
-              "state": "done",
-              "rows": [
-                "implementation-gate",
-                "in-memory-storage"
-              ],
-              "brief": "No port can lose its gate unnoticed, and the in-memory store holds up under threads and size",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "gate",
-                  "name": "the gate test's list",
-                  "state": "done",
-                  "finished": "2026-12-24T06:42:46Z"
-                },
-                {
-                  "id": "smoke",
-                  "name": "the gating cases",
-                  "state": "done",
-                  "finished": "2026-12-24T06:44:17Z"
-                },
-                {
-                  "id": "load",
-                  "name": "the nonfunctional cases",
-                  "state": "done",
-                  "finished": "2026-12-24T06:44:39Z"
-                }
-              ],
-              "started": "2026-12-24T06:42:24Z",
-              "finished": "2026-12-24T06:44:39Z",
-              "report": "The gate test reads all six ports, twelve new smoke cases cover the subscriptions, the erasure and the page helpers, and the load cases hold eight threads and a hundred times as many rows to the same bounds as before. No value and no failure shows a target, a cursor, an error or a reason. `:bottools-core:check` passes."
-            },
-            {
-              "id": "s6",
-              "name": "Documents and comments",
-              "state": "done",
-              "rows": [
-                "readme-changelog",
-                "suppress-reasons"
-              ],
-              "brief": "The repository's documents describe what was added, and the reason of each suppression stands in one place",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "documents",
-                  "name": "README.md, CHANGELOG.md and CONTRIBUTING.md",
-                  "state": "done",
-                  "finished": "2026-12-24T06:45:00Z"
-                },
-                {
-                  "id": "comments",
-                  "name": "the two reasons that move",
-                  "state": "done",
-                  "finished": "2026-12-24T06:45:08Z"
-                }
-              ],
-              "started": "2026-12-24T06:44:39Z",
-              "finished": "2026-12-24T06:45:08Z",
-              "report": "The README, the changelog and the contributing guide describe the subscriptions, the erasure and the page helpers. The reason of each `@Suppress` in the main sources now stands directly above the annotation."
-            },
-            {
-              "id": "s7",
-              "name": "Proof",
-              "state": "done",
-              "rows": [
-                "contract-suite",
-                "abi-dump-and-version"
-              ],
-              "brief": "The module, what it publishes and the API reference pass with the change",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "core",
-                  "name": "check bottools-core",
-                  "state": "done",
-                  "finished": "2026-12-24T06:45:43Z"
-                },
-                {
-                  "id": "sets",
-                  "name": "run each set's task",
-                  "state": "done",
-                  "finished": "2026-12-24T06:45:56Z"
-                },
-                {
-                  "id": "publication",
-                  "name": "read the generated POM and module metadata",
-                  "state": "done",
-                  "finished": "2026-12-24T06:46:04Z"
-                },
-                {
-                  "id": "reference",
-                  "name": "check the umbrella's jars and the aggregated reference",
-                  "state": "done",
-                  "finished": "2026-12-24T06:46:37Z"
-                }
-              ],
-              "started": "2026-12-24T06:45:08Z",
-              "finished": "2026-12-24T06:46:37Z",
-              "report": "`:bottools-core:check` passes: 626 tests in 88 classes, none failed or skipped (gating 49, component 463, deterministic 82, integration 15, nonfunctional 17). Each set's own task passes and holds the new classes. The generated POM and module metadata name no test fixtures and no test library. The umbrella's sources and javadoc jars and the aggregated API reference pass their checks. The API dump has 614 lines.",
-              "result": "passed"
-            }
-          ],
-          "remediation": {
-            "pass": 3,
-            "route": "remediation",
-            "steps": [
-              {
-                "id": "fixes",
-                "name": "Fixes for Quality Review 3's findings",
-                "state": "done",
-                "finished": "2026-12-24T14:16:28Z",
-                "report": "The three cases the third quality pass asked for are added: a throwing and a buffered page collection and the cost of a due read behind paused rows. The module's checks pass with 633 tests, no code changed, and the run goes on without a further pass as decided."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-24T14:16:28Z",
-                "finished": "2026-12-24T14:31:34Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-24T14:31:34Z",
-                "finished": "2026-12-24T14:46:45Z"
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "finished": "2026-12-24T14:46:45Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-24T14:46:45Z",
-                "finished": "2026-12-24T15:03:04Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-24T15:03:04Z",
-                "finished": "2026-12-24T15:03:04Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-24T15:03:04Z",
-                "finished": "2026-12-24T15:10:28Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-24T15:10:28Z",
-                "finished": "2026-12-24T15:19:54Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-24T04:24:45Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-24T04:24:45Z",
-                "ended": "2026-12-24T04:24:52Z",
-                "endedBy": "halted",
-                "to": "interview",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-24T04:24:45Z"
-                },
-                "detail": "Sized; the interview starts.",
-                "interview": [
-                  {
-                    "text": "Does this run also take the follow-up that gives the reason of a @Suppress one place in all the files that have it?",
-                    "options": [
-                      "Include it",
-                      "Leave it out"
-                    ],
-                    "answer": "Include it",
-                    "asked": "2026-12-24T04:24:52Z",
-                    "answered": "2026-12-24T04:27:41Z"
-                  }
-                ],
-                "held": true
-              },
-              {
-                "since": "2026-12-24T04:27:41Z",
-                "ended": "2026-12-24T04:52:04Z",
-                "endedBy": "halted",
-                "to": "interview",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-24T04:27:41Z"
-                },
-                "detail": "The run takes the @Suppress comment placement follow-up too.",
-                "interview": [
-                  {
-                    "text": "Does this run also take the follow-up that gives the reason of a @Suppress one place in all the files that have it?",
-                    "options": [
-                      "Include it",
-                      "Leave it out"
-                    ],
-                    "answer": "Include it",
-                    "asked": "2026-12-24T04:24:52Z",
-                    "answered": "2026-12-24T04:27:41Z"
-                  },
-                  {
-                    "text": "When is a resumed subscription checked again?",
-                    "options": [
-                      "The caller says when",
-                      "The stored next check time stays",
-                      "Always at once"
-                    ],
-                    "answer": "The caller says when",
-                    "asked": "2026-12-24T04:52:04Z",
-                    "answered": "2026-12-24T05:06:23Z"
-                  },
-                  {
-                    "text": "Can a new subscription start from a known point?",
-                    "options": [
-                      "Yes, an optional starting cursor",
-                      "No, always empty"
-                    ],
-                    "answer": "Yes, an optional starting cursor",
-                    "asked": "2026-12-24T04:52:04Z",
-                    "answered": "2026-12-24T05:06:23Z"
-                  },
-                  {
-                    "text": "Which paged reads get a page-by-page helper?",
-                    "options": [
-                      "All four",
-                      "Due subscriptions and a guild's plugin entries",
-                      "Due subscriptions only",
-                      "The two subscription reads"
-                    ],
-                    "answer": "All four",
-                    "asked": "2026-12-24T04:52:04Z",
-                    "answered": "2026-12-24T05:06:23Z"
-                  },
-                  {
-                    "text": "Is the stored last error cleared once a subscription works again?",
-                    "options": [
-                      "Cleared by a success and by a resume",
-                      "Kept until the next failure",
-                      "Cleared by a success, kept by a resume"
-                    ],
-                    "answer": "Cleared by a success and by a resume",
-                    "asked": "2026-12-24T04:52:04Z",
-                    "answered": "2026-12-24T05:06:23Z"
-                  }
-                ],
-                "held": true
-              },
-              {
-                "since": "2026-12-24T05:06:23Z",
-                "ended": "2026-12-24T05:07:00Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-24T05:06:23Z"
-                },
-                "detail": "All four recommendations taken: the caller gives the resume time, a subscription may start from a cursor, all four paged reads get a helper, and a success or a resume clears the last error.",
-                "interview": [
-                  {
-                    "text": "Does this run also take the follow-up that gives the reason of a @Suppress one place in all the files that have it?",
-                    "options": [
-                      "Include it",
-                      "Leave it out"
-                    ],
-                    "answer": "Include it",
-                    "asked": "2026-12-24T04:24:52Z",
-                    "answered": "2026-12-24T04:27:41Z"
-                  },
-                  {
-                    "text": "When is a resumed subscription checked again?",
-                    "options": [
-                      "The caller says when",
-                      "The stored next check time stays",
-                      "Always at once"
-                    ],
-                    "answer": "The caller says when",
-                    "asked": "2026-12-24T04:52:04Z",
-                    "answered": "2026-12-24T05:06:23Z"
-                  },
-                  {
-                    "text": "Can a new subscription start from a known point?",
-                    "options": [
-                      "Yes, an optional starting cursor",
-                      "No, always empty"
-                    ],
-                    "answer": "Yes, an optional starting cursor",
-                    "asked": "2026-12-24T04:52:04Z",
-                    "answered": "2026-12-24T05:06:23Z"
-                  },
-                  {
-                    "text": "Which paged reads get a page-by-page helper?",
-                    "options": [
-                      "All four",
-                      "Due subscriptions and a guild's plugin entries",
-                      "Due subscriptions only",
-                      "The two subscription reads"
-                    ],
-                    "answer": "All four",
-                    "asked": "2026-12-24T04:52:04Z",
-                    "answered": "2026-12-24T05:06:23Z"
-                  },
-                  {
-                    "text": "Is the stored last error cleared once a subscription works again?",
-                    "options": [
-                      "Cleared by a success and by a resume",
-                      "Kept until the next failure",
-                      "Cleared by a success, kept by a resume"
-                    ],
-                    "answer": "Cleared by a success and by a resume",
-                    "asked": "2026-12-24T04:52:04Z",
-                    "answered": "2026-12-24T05:06:23Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-24T05:07:00Z",
-                "ended": "2026-12-24T06:29:18Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-24T06:28:14Z"
-                },
-                "detail": "consequences.md records the new public API, what the change touches, what the units and issues around it take from it, the known gaps, the plan's six assumptions, all still open, and each follow-up with its owner.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-24T05:07:00Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-24T05:07:00Z",
-                      "finished": "2026-12-24T05:44:16Z",
-                      "report": "The slice matches the landed code: its two ports, its seams and its tiers stand, the points it left open are settled, and one sentence of the phase design about due scans needs a dated note."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-24T05:44:16Z",
-                      "finished": "2026-12-24T06:02:34Z",
-                      "report": "The plan is drafted in seven stages: the values, the subscription store, the erasure with its report, the page helpers, the gate and smoke tests, the documents, and the proof."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-24T06:02:34Z",
-                      "finished": "2026-12-24T06:22:22Z",
-                      "report": "The plan matches the code and the phase design, and its code and tests pass as written; the check added a second concurrent case for erasure and corrected one test helper and a few sentences.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-24T06:22:22Z",
-                      "finished": "2026-12-24T06:28:14Z",
-                      "report": "consequences.md records the new public API, what the change touches, what the units and issues around it take from it, the known gaps, the plan's six assumptions, all still open, and each follow-up with its owner."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-24T06:28:14Z",
-                      "finished": "2026-12-24T06:29:18Z",
-                      "report": "The plan adds the subscription store and the one-step erasure with its report, in seven stages, and completes the contract suite."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-24T06:29:18Z",
-                "ended": "2026-12-24T06:30:37Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-24T06:29:18Z"
-                },
-                "detail": "The plan adds the subscription store and the one-step erasure with its report, in seven stages, and completes the contract suite.",
-                "branch": "feat/issue-71-subscriptions-and-erasure"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-24T06:30:37Z",
-                "ended": "2026-12-24T06:47:09Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-24T06:46:37Z",
-                  "note": "s7 reported done; Quality Review next"
-                },
-                "detail": "`:bottools-core:check` passes: 626 tests in 88 classes, none failed or skipped (gating 49, component 463, deterministic 82, integration 15, nonfunctional 17). Each set's own task passes and holds the new classes. The generated POM and module metadata name no test fixtures and no test library. The umbrella's sources and javadoc jars and the aggregated API reference pass their checks. The API dump has 614 lines.",
-                "stages": [
-                  {
-                    "id": "s1",
-                    "name": "Texts, times and values",
-                    "state": "done",
-                    "rows": [
-                      "subscription-store",
-                      "subscription-health",
-                      "due-reads",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "Stores cut a time and order texts in one way, and the values of a subscription check themselves when they are made",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "rules",
-                        "name": "the text and time rules",
-                        "state": "done",
-                        "finished": "2026-12-24T06:32:03Z"
-                      },
-                      {
-                        "id": "values",
-                        "name": "the five value types",
-                        "state": "done",
-                        "finished": "2026-12-24T06:32:03Z"
-                      },
-                      {
-                        "id": "checks",
-                        "name": "their component and deterministic tests",
-                        "state": "done",
-                        "finished": "2026-12-24T06:33:47Z"
-                      }
-                    ],
-                    "started": "2026-12-24T06:30:37Z",
-                    "finished": "2026-12-24T06:33:47Z",
-                    "report": "Every store orders texts by their UTF-8 bytes and cuts a time to whole milliseconds through one definition each, and the five values of a subscription refuse a wrong text or count when they are made. The API dump grows from 499 to 562 lines with no line removed. `:bottools-core:check` passes."
-                  },
-                  {
-                    "id": "s2",
-                    "name": "Subscriptions",
-                    "state": "done",
-                    "rows": [
-                      "subscription-store",
-                      "subscription-health",
-                      "due-reads",
-                      "in-memory-storage",
-                      "contract-suite",
-                      "implementation-gate",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "The subscription store exists, and the in-memory store keeps its contract, on the caller's thread and on another",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "port",
-                        "name": "SubscriptionStore, its dataset name and the comments that change",
-                        "state": "done",
-                        "finished": "2026-12-24T06:35:01Z"
-                      },
-                      {
-                        "id": "memory",
-                        "name": "SubscriptionRows and InMemoryStorage",
-                        "state": "done",
-                        "finished": "2026-12-24T06:35:35Z"
-                      },
-                      {
-                        "id": "suite",
-                        "name": "the shared support and SubscriptionStoreContract",
-                        "state": "done",
-                        "finished": "2026-12-24T06:37:08Z"
-                      },
-                      {
-                        "id": "runs",
-                        "name": "SuspendingStorage and the two runners",
-                        "state": "done",
-                        "finished": "2026-12-24T06:37:51Z"
-                      }
-                    ],
-                    "started": "2026-12-24T06:33:47Z",
-                    "finished": "2026-12-24T06:37:51Z",
-                    "report": "`SubscriptionStore` exists and `InMemoryStorage` implements it. The 39 cases of its contract pass over the in-memory store and over one that runs each call on another dispatcher. The API dump grows to 593 lines; the one changed line is the header of `InMemoryStorage`. `:bottools-core:check` passes."
-                  },
-                  {
-                    "id": "s3",
-                    "name": "Erasure",
-                    "state": "done",
-                    "rows": [
-                      "user-data-eraser",
-                      "erasure-report",
-                      "in-memory-storage",
-                      "contract-suite",
-                      "implementation-gate",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "All of a person's or a guild's data is removed in one step, and a report says what went",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "port",
-                        "name": "ErasureReport and UserDataEraser",
-                        "state": "done",
-                        "finished": "2026-12-24T06:38:26Z"
-                      },
-                      {
-                        "id": "memory",
-                        "name": "InMemoryStorage as an eraser",
-                        "state": "done",
-                        "finished": "2026-12-24T06:38:44Z"
-                      },
-                      {
-                        "id": "suite",
-                        "name": "StorageUnderTest, UserDataEraserContract, SuspendingStorage and its two runners",
-                        "state": "done",
-                        "finished": "2026-12-24T06:39:31Z"
-                      },
-                      {
-                        "id": "report",
-                        "name": "the report's tests",
-                        "state": "done",
-                        "finished": "2026-12-24T06:40:24Z"
-                      }
-                    ],
-                    "started": "2026-12-24T06:37:51Z",
-                    "finished": "2026-12-24T06:40:24Z",
-                    "report": "`UserDataEraser` removes everything the stores hold of a person or a guild in one step, and `ErasureReport` counts what went. The 9 cases of its contract pass over the in-memory store and over one that runs each call on another dispatcher, so all six ports have a contract class that `InMemoryStorage` passes. The API dump grows to 614 lines. `:bottools-core:check` passes."
-                  },
-                  {
-                    "id": "s4",
-                    "name": "Page helpers",
-                    "state": "done",
-                    "rows": [
-                      "flow-page-helpers"
-                    ],
-                    "brief": "Every paged list can be read as a Flow of pages",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "helpers",
-                        "name": "StoragePages.kt",
-                        "state": "done",
-                        "finished": "2026-12-24T06:41:35Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "StoragePagesTest",
-                        "state": "done",
-                        "finished": "2026-12-24T06:42:24Z"
-                      }
-                    ],
-                    "started": "2026-12-24T06:40:24Z",
-                    "finished": "2026-12-24T06:42:24Z",
-                    "report": "`dueSubscriptionPages`, `guildSubscriptionPages`, `pluginEntryPages` and `guildEntryPages` read each paged list as a `Flow` of pages, and end on a short page or on a failure. The API dump stays at 614 lines, because the helpers are Experimental. `:bottools-core:check` passes."
-                  },
-                  {
-                    "id": "s5",
-                    "name": "Gate, smoke and load",
-                    "state": "done",
-                    "rows": [
-                      "implementation-gate",
-                      "in-memory-storage"
-                    ],
-                    "brief": "No port can lose its gate unnoticed, and the in-memory store holds up under threads and size",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "gate",
-                        "name": "the gate test's list",
-                        "state": "done",
-                        "finished": "2026-12-24T06:42:46Z"
-                      },
-                      {
-                        "id": "smoke",
-                        "name": "the gating cases",
-                        "state": "done",
-                        "finished": "2026-12-24T06:44:17Z"
-                      },
-                      {
-                        "id": "load",
-                        "name": "the nonfunctional cases",
-                        "state": "done",
-                        "finished": "2026-12-24T06:44:39Z"
-                      }
-                    ],
-                    "started": "2026-12-24T06:42:24Z",
-                    "finished": "2026-12-24T06:44:39Z",
-                    "report": "The gate test reads all six ports, twelve new smoke cases cover the subscriptions, the erasure and the page helpers, and the load cases hold eight threads and a hundred times as many rows to the same bounds as before. No value and no failure shows a target, a cursor, an error or a reason. `:bottools-core:check` passes."
-                  },
-                  {
-                    "id": "s6",
-                    "name": "Documents and comments",
-                    "state": "done",
-                    "rows": [
-                      "readme-changelog",
-                      "suppress-reasons"
-                    ],
-                    "brief": "The repository's documents describe what was added, and the reason of each suppression stands in one place",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "documents",
-                        "name": "README.md, CHANGELOG.md and CONTRIBUTING.md",
-                        "state": "done",
-                        "finished": "2026-12-24T06:45:00Z"
-                      },
-                      {
-                        "id": "comments",
-                        "name": "the two reasons that move",
-                        "state": "done",
-                        "finished": "2026-12-24T06:45:08Z"
-                      }
-                    ],
-                    "started": "2026-12-24T06:44:39Z",
-                    "finished": "2026-12-24T06:45:08Z",
-                    "report": "The README, the changelog and the contributing guide describe the subscriptions, the erasure and the page helpers. The reason of each `@Suppress` in the main sources now stands directly above the annotation."
-                  },
-                  {
-                    "id": "s7",
-                    "name": "Proof",
-                    "state": "done",
-                    "rows": [
-                      "contract-suite",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "The module, what it publishes and the API reference pass with the change",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "core",
-                        "name": "check bottools-core",
-                        "state": "done",
-                        "finished": "2026-12-24T06:45:43Z"
-                      },
-                      {
-                        "id": "sets",
-                        "name": "run each set's task",
-                        "state": "done",
-                        "finished": "2026-12-24T06:45:56Z"
-                      },
-                      {
-                        "id": "publication",
-                        "name": "read the generated POM and module metadata",
-                        "state": "done",
-                        "finished": "2026-12-24T06:46:04Z"
-                      },
-                      {
-                        "id": "reference",
-                        "name": "check the umbrella's jars and the aggregated reference",
-                        "state": "done",
-                        "finished": "2026-12-24T06:46:37Z"
-                      }
-                    ],
-                    "started": "2026-12-24T06:45:08Z",
-                    "finished": "2026-12-24T06:46:37Z",
-                    "report": "`:bottools-core:check` passes: 626 tests in 88 classes, none failed or skipped (gating 49, component 463, deterministic 82, integration 15, nonfunctional 17). Each set's own task passes and holds the new classes. The generated POM and module metadata name no test fixtures and no test library. The umbrella's sources and javadoc jars and the aggregated API reference pass their checks. The API dump has 614 lines.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-24T06:47:09Z",
-                "ended": "2026-12-24T06:53:40Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-24T06:47:09Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-24",
-                    "at": "2026-12-24T06:53:40Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 4
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/ca070e8d/tests/index.html",
-                    "note": "No fault in the code. Asked for: three more cases in the gating set, for the order of texts by their UTF-8 bytes, for a paused subscription that stays paused whatever is recorded for it, and for the cut of a stored time to its millisecond; and a load case that also times the pages read after a position, not only the first page of a scan."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-24T06:54:42Z",
-                "ended": "2026-12-24T07:01:19Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-24T06:54:42Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-24",
-                    "at": "2026-12-24T07:01:19Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 2
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/949b5d33/tests/index.html",
-                    "note": "No fault in the code. Asked for: the load case also times the pages read after a position that stands deep in the data, for the two subscription reads, due and by guild, and for the two entry scans, by plugin and by guild."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-24T07:05:57Z",
-                "ended": "2026-12-24T07:13:33Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-24T07:05:57Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "Quality Review 3 running.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-24",
-                    "at": "2026-12-24T07:13:33Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 2
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dda89436/tests/index.html",
-                    "note": "No fault in the code. Asked for: cases for the page helpers, on a collection that throws and on one that is buffered; and a case on the cost of a due read behind paused rows."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-24T06:53:40Z",
-                "ended": "2026-12-24T06:54:42Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-24T06:54:42Z",
-                  "note": "fixes"
-                },
-                "detail": "Three gating cases and the timing of continuation pages are added; the module's checks pass with 629 tests and no code changed.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 1's findings",
-                      "state": "done",
-                      "finished": "2026-12-24T06:54:42Z",
-                      "report": "Three gating cases and the timing of continuation pages are added; the module's checks pass with 629 tests and no code changed."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 2",
-                      "state": "current",
-                      "started": "2026-12-24T06:54:42Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-24",
-                    "at": "2026-12-24T06:53:40Z",
-                    "findings": {
-                      "test": 4,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 4
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/ca070e8d/tests/index.html",
-                    "note": "No fault in the code. Asked for: three more cases in the gating set, for the order of texts by their UTF-8 bytes, for a paused subscription that stays paused whatever is recorded for it, and for the cut of a stored time to its millisecond; and a load case that also times the pages read after a position, not only the first page of a scan."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-24T07:01:19Z",
-                "ended": "2026-12-24T07:05:57Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-24T07:05:57Z",
-                  "note": "fixes"
-                },
-                "detail": "A load case now times pages deep in the data for all four paged reads and fails when a read walks from the head; the module's checks pass with 630 tests and no code changed.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 2's findings",
-                      "state": "done",
-                      "finished": "2026-12-24T07:05:57Z",
-                      "report": "A load case now times pages deep in the data for all four paged reads and fails when a read walks from the head; the module's checks pass with 630 tests and no code changed."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 3",
-                      "state": "current",
-                      "started": "2026-12-24T07:05:57Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-24",
-                    "at": "2026-12-24T07:01:19Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 2
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/949b5d33/tests/index.html",
-                    "note": "No fault in the code. Asked for: the load case also times the pages read after a position that stands deep in the data, for the two subscription reads, due and by guild, and for the two entry scans, by plugin and by guild."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-24T14:13:14Z",
-                "ended": "2026-12-24T14:16:28Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-24T14:16:28Z",
-                  "note": "fixes"
-                },
-                "detail": "The three cases the third quality pass asked for are added: a throwing and a buffered page collection and the cost of a due read behind paused rows. The module's checks pass with 633 tests, no code changed, and the run goes on without a further pass as decided.",
-                "remediation": {
-                  "pass": 3,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 3's findings",
-                      "state": "done",
-                      "finished": "2026-12-24T14:16:28Z",
-                      "report": "The three cases the third quality pass asked for are added: a throwing and a buffered page collection and the cost of a due read behind paused rows. The module's checks pass with 633 tests, no code changed, and the run goes on without a further pass as decided."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-24",
-                    "at": "2026-12-24T07:13:33Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 2
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dda89436/tests/index.html",
-                    "note": "No fault in the code. Asked for: cases for the page helpers, on a collection that throws and on one that is buffered; and a case on the cost of a due read behind paused rows."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "subscription-store": "`SubscriptionStore`, what a bot polls for a channel",
-            "subscription-health": "`Subscription`, its cursor and its health",
-            "due-reads": "Due reads and `DuePosition`",
-            "user-data-eraser": "`UserDataEraser`, a person's or a guild's data erased in one step",
-            "erasure-report": "`ErasureReport`, what was erased, by dataset",
-            "flow-page-helpers": "The `Flow` page helpers",
-            "in-memory-storage": "`InMemoryStorage` over all six ports",
-            "suppress-reasons": "One place for the reason of a `@Suppress`",
-            "contract-suite": "The completed contract suite",
-            "implementation-gate": "The gate on implementing the two new ports",
-            "readme-changelog": "The README and the changelog",
-            "abi-dump-and-version": "The ABI dump and the version"
-          },
-          "recon": {
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-24",
-              "trail": [
-                {
-                  "date": "2026-12-24",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-06",
-                  "label": "Research verified, in #4's run",
-                  "ref": "../research/README.md",
-                  "note": "written on this board at sized from #4's research summary (storage ports and `InMemoryStorage`; the implementation opt-in; the contract suite), its findings behind them and architecture §2.1, with this unit's row in §13.1, and from the code at the baseline, which holds the keyed stores of #69"
-                }
-              ]
-            }
-          }
-        },
         "tests": {
           "updated": "2026-12-24T14:16:28Z",
           "added": [
@@ -9159,14 +9051,40 @@
               "from": "2026-12-24T14:13:14Z",
               "to": "2026-12-24T14:16:28Z",
               "ms": 194000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-24T14:16:28Z",
+              "to": "2026-12-24T15:21:41Z",
+              "ms": 3913000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-24T15:21:41Z",
+              "to": "2026-12-24T15:22:32Z",
+              "ms": 51000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-24T15:22:32Z",
+              "to": "2026-12-24T15:34:41Z",
+              "ms": 729000
             }
           ],
-          "activeMs": 9294000,
+          "activeMs": 13987000,
           "untimed": 1,
           "rows": 13,
           "asBuilt": {
-            "as-planned": 12,
-            "pending": 1
+            "as-planned": 13
           },
           "qa": [
             {
@@ -9201,7 +9119,36 @@
             }
           ],
           "sized": "2026-12-24T04:24:45Z",
-          "merged": null
+          "merged": "2026-12-24T15:34:41Z"
+        },
+        "dump": {
+          "merge": "8224a77",
+          "dumps": 6,
+          "changed": true,
+          "lines": [
+            499,
+            614
+          ],
+          "classes": [
+            56,
+            68
+          ],
+          "members": [
+            331,
+            410
+          ],
+          "added": {
+            "classes": 12,
+            "members": 79
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 90,
+          "merge": "8224a777693f7773dc284231bf987d31f00798c0"
         }
       },
       "gap": {
@@ -9343,8 +9290,8 @@
         "link": "architecture.md#76-storage-ports"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#71's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #90 as 8224a77. `bottools-core` holds, at Stable Core to call, the last two of the six storage ports: `SubscriptionStore` with its value types, and `UserDataEraser`, which erases a person's or a guild's data in one step and returns an `ErasureReport`. Implementing either is Experimental, and so are the four `Flow` page helpers. `InMemoryStorage` implements all six ports, and the contract suite, 113 cases in six classes, passes over it and over a store that changes threads, which meets the first acceptance criterion of #4. The ABI dump grows from 499 to 614 lines and loses no declaration, and nothing is published."
       }
     },
     {
@@ -9635,14 +9582,14 @@
         "who": "The bot runtime (#7)",
         "need": "required",
         "system": "bot-runtime",
-        "summary": "Map `BotConfig`'s intent names to `GatewayIntent` constants, turn a bare prefix in servers without `MESSAGE_CONTENT` into a start-up warning and a fall back to mention mode, add its nine event names to `CoreEvents` with the code that emits them, reject a duplicate setting key in its registry, and compute a job's next due time after a failure and pass it to `recordFailure`.",
+        "summary": "Map `BotConfig`'s intent names to `GatewayIntent` constants, turn a bare prefix in servers without `MESSAGE_CONTENT` into a start-up warning and a fall back to mention mode, add its nine event names to `CoreEvents` with the code that emits them, reject a duplicate setting key in its registry, compute a job's next due time after a failure and pass it to `recordFailure`, and let a plugin's own erasure report nothing by default, since the store already removes the plugin's stored entries.",
         "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
       },
       {
         "who": "MagicBot",
         "need": "required",
         "system": null,
-        "summary": "Its legacy import builds every name from data through `parse`, writes the legacy default role and welcome message under the new setting keys, builds each subscription's key through its kind's helpers with the person it is about as its subject, carries every legacy account link, and settles what it does with an account or a text the stores refuse.",
+        "summary": "Its legacy import builds every name from data through `parse`, writes the legacy default role and welcome message under the new setting keys, builds each subscription's key through its kind's helpers with the person it is about as its subject and the cursor it starts from, carries every legacy account link, and settles what it does with an account, a target or a text the stores refuse.",
         "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
       }
     ],
@@ -9716,7 +9663,7 @@
         "tier": "stable-core",
         "extendTier": "experimental",
         "system": "storage",
-        "summary": "`AccountLinkStore`, `SubscriptionStore`, `GuildSettingStore`, `JobStateStore`, `PluginKvStore` and `UserDataEraser`, every method `suspend` and returning `Result`; implementing one needs the opt-in `ExperimentalForInheritanceBotToolsApi` through `@SubclassOptInRequired`, until it graduates. A removal returns `Result<Boolean>`, `recordFailure` stores a job's next due time with the failure, and a page position from another plugin's or guild's scan is refused.",
+        "summary": "`AccountLinkStore`, `SubscriptionStore`, `GuildSettingStore`, `JobStateStore`, `PluginKvStore` and `UserDataEraser`, every method `suspend` and returning `Result`; implementing one needs the opt-in `ExperimentalForInheritanceBotToolsApi` through `@SubclassOptInRequired`, until it graduates. A removal returns `Result<Boolean>`, `recordFailure` stores a job's next due time with the failure, and a page position from the scan of another plugin, guild or kind is refused. `subscribe` takes the cursor a new row starts from, `resume` takes the next poll time, and a change to a subscription that is not there returns `NotFound`. Within one scan of what is due, a subscription recorded as due already can be met again.",
         "link": "architecture.md#76-storage-ports"
       },
       {
@@ -9734,7 +9681,7 @@
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "storage",
-        "summary": "The reference implementation of all six ports, and the values the ports carry: final classes that gain properties additively, and sealed values for what a stored column can hold. A key's text and an account hold 1 to 256 characters, and no stored text holds U+0000 or a broken surrogate pair. The job states are the dataset `core.job_states`.",
+        "summary": "The reference implementation of all six ports, and the values the ports carry: final classes that gain properties additively, and sealed values for what a stored column can hold. A key's text and an account hold 1 to 256 characters, a subscription's target 1 to 2048, and no stored text holds U+0000 or a broken surrogate pair. The job states are the dataset `core.job_states`.",
         "link": "architecture.md#77-inmemorystorage"
       },
       {
@@ -9962,7 +9909,7 @@
       },
       {
         "unit": "storage-subscriptions-and-erasure",
-        "basis": "plan",
+        "basis": "as-built",
         "summary": "`bottools-core` gains, at Stable Core to call, the last two of the six storage ports: `SubscriptionStore` with its value types, and `UserDataEraser`, which erases a person's or a guild's data in one step and returns an `ErasureReport`. Implementing either is Experimental, behind `ExperimentalForInheritanceBotToolsApi`, and the four `Flow` page helpers are Experimental too. `InMemoryStorage` implements all six ports, and the contract suite covers each, which meets the first acceptance criterion of #4. The ABI dump grows from 499 to 614 lines, and no dependency is added. Nothing is published.",
         "release": {
           "bump": "none",
@@ -9971,7 +9918,59 @@
           "note": "`bottools-core` has never been released: the subscriptions and the erasure reach consumers with its first release, and this unit publishes nothing"
         },
         "source": "71-storage-subscriptions-and-erasure/consequences.md §1 to §4",
-        "link": "71-storage-subscriptions-and-erasure/consequences.md#1-published-artifacts"
+        "link": "71-storage-subscriptions-and-erasure/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "The module's check gains 141 test cases, seven more than the 134 planned.",
+            "why": "The Quality Reviews asked for three more smoke cases, two more load cases and two more cases for the page helpers. The `test` task runs 633 tests where the plan expects 626.",
+            "when": "#71 landing",
+            "ref": "71-storage-subscriptions-and-erasure/final-implementation.md#deviations"
+          },
+          {
+            "what": "The API pages print the sequence diagram of `dueSubscriptionPages` as its source text too, as they do that of `SubscriptionStore`.",
+            "why": "The diagram was added beyond the plan, because the organisation's documentation levels ask for one in the source of a coroutine flow that is not trivial. Nothing in the documentation build draws it; the text above it says the same in words.",
+            "when": "#71 landing",
+            "ref": "71-storage-subscriptions-and-erasure/consequences.md#5-known-gaps"
+          },
+          {
+            "what": "Three more landed stores change, by their KDoc alone: `AccountLinkStore`, `GuildSettingStore` and `JobStateStore`. `AccountLinkStore` also says that a linked account can identify a person and that nothing there encrypts it.",
+            "why": "A consumer reads the API reference without the plan, so what stored data can reveal stands there.",
+            "when": "#71 landing",
+            "ref": "71-storage-subscriptions-and-erasure/final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
+          },
+          {
+            "what": "The API reference of each of the six ports says that where the work of a call runs is the implementation's choice, and that the caller resumes in its own coroutine context.",
+            "why": "A caller relies on it, and no signature shows it.",
+            "when": "#71 landing",
+            "ref": "71-storage-subscriptions-and-erasure/final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
+          },
+          {
+            "what": "The API reference of `UserDataEraser` says that no call undoes an erasure.",
+            "why": "What cannot be undone stands where a consumer reads it.",
+            "when": "#71 landing",
+            "ref": "71-storage-subscriptions-and-erasure/final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
+          },
+          {
+            "what": "The API reference of the four page helpers says that the flow runs in the coroutine context of its collector.",
+            "why": "A caller relies on where the flow runs, and no signature shows it.",
+            "when": "#71 landing",
+            "ref": "71-storage-subscriptions-and-erasure/final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-three-more-landed-files-change"
+          }
+        ]
+      },
+      {
+        "unit": "typed-settings",
+        "basis": "plan",
+        "summary": "`bottools-core` gains, at Stable Core, the package `com.spartanlabs.bottools.setting`: the class `Setting`, which holds a setting's key, its codec and an optional default, and `read`, `write`, `readFormatted` and `writeParsed` on `GuildSettingStore`. Every typed write is checked by decoding the encoded value again. The ABI dump gains 17 lines and no line of it changes, and no store, dependency or build file changes. Nothing is published.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "`bottools-core` has never been released: the typed settings reach consumers with its first release, and this unit publishes nothing"
+        },
+        "source": "70-typed-settings/consequences.md §1 to §4",
+        "link": "70-typed-settings/consequences.md#1-published-artifacts",
+        "changes": []
       }
     ],
     "changes": [
@@ -10132,6 +10131,78 @@
         "what": "MagicBot's import settles what it does with an account or a text the stores refuse.",
         "why": "The rule for stored texts makes `link` and `set` throw for one.",
         "ref": "69-storage-keyed-stores/consequences.md#4-sibling-units-and-neighbouring-issues"
+      },
+      {
+        "unit": "storage-subscriptions-and-erasure",
+        "when": "#71 landing",
+        "entry": "api.7",
+        "system": "storage",
+        "what": "A subscription recorded during a scan of what is due, with a next poll time that is already due, can be met again in the same scan.",
+        "why": "The next poll time is part of the scan's order. The design had every row met at most once within a scan. It carries a dated note of 2026-12-24 on it.",
+        "ref": "architecture.md#76-storage-ports"
+      },
+      {
+        "unit": "storage-subscriptions-and-erasure",
+        "when": "#71 landing",
+        "entry": "api.7",
+        "system": "storage",
+        "what": "`subscribe` takes the cursor a new row starts from, and a row that is there keeps its own.",
+        "why": "An import then carries a cursor over, and a second run resets none. The design named no starting cursor. The same dated note covers it.",
+        "ref": "architecture.md#76-storage-ports"
+      },
+      {
+        "unit": "storage-subscriptions-and-erasure",
+        "when": "#71 landing",
+        "entry": "api.7",
+        "system": "storage",
+        "what": "`resume` takes the time of the next poll. It clears the last error, as a recorded success does, and a pause keeps its reason there.",
+        "why": "The design left open when a resumed row is polled next and what clears the last error. The same dated note covers it.",
+        "ref": "architecture.md#76-storage-ports"
+      },
+      {
+        "unit": "storage-subscriptions-and-erasure",
+        "when": "#71 landing",
+        "entry": "api.7",
+        "system": "storage",
+        "what": "A change to a subscription that is not there returns `NotFound` of `core.subscriptions` and makes none.",
+        "why": "A poll that was under way then cannot bring back a row that was removed or erased. The design did not say what such a change does. The same dated note covers it.",
+        "ref": "architecture.md#76-storage-ports"
+      },
+      {
+        "unit": "storage-subscriptions-and-erasure",
+        "when": "#71 landing",
+        "entry": "api.7",
+        "system": "storage",
+        "what": "A page position from the due scan of another kind is refused with `IllegalArgumentException`.",
+        "why": "The keyed stores refuse a position of another plugin or guild in the same way. The same dated note covers it.",
+        "ref": "architecture.md#76-storage-ports"
+      },
+      {
+        "unit": "storage-subscriptions-and-erasure",
+        "when": "#71 landing",
+        "entry": "api.9",
+        "system": "storage",
+        "what": "A subscription's target holds 1 to 2048 characters. A cursor, an error and the reason of a pause have no length limit and may be empty, and the rule for the characters of a stored text holds for all of them.",
+        "why": "The design called the target bounded and gave no bound. The same dated note covers it.",
+        "ref": "architecture.md#76-storage-ports"
+      },
+      {
+        "unit": "storage-subscriptions-and-erasure",
+        "when": "#71 landing",
+        "entry": "adaptation.1",
+        "system": "bot-runtime",
+        "what": "A plugin's own erasure can report nothing by default in the bot runtime.",
+        "why": "The parent design has that default remove the plugin's stored entries, and the store's erasure already removes them.",
+        "ref": "71-storage-subscriptions-and-erasure/consequences.md#4-sibling-units-and-neighbouring-issues"
+      },
+      {
+        "unit": "storage-subscriptions-and-erasure",
+        "when": "#71 landing",
+        "entry": "adaptation.2",
+        "system": null,
+        "what": "MagicBot's import writes each subscription with the cursor it starts from, and settles what it does with a target outside 1 to 2048 characters.",
+        "why": "`subscribe` takes the starting cursor, and a target outside its rule makes the call throw.",
+        "ref": "71-storage-subscriptions-and-erasure/consequences.md#4-sibling-units-and-neighbouring-issues"
       }
     ]
   },
@@ -10314,6 +10385,7 @@
       "storage": "../../../dashboards/storage/index.html",
       "ids-and-names": "../../../dashboards/ids-and-names/index.html",
       "text-codecs": "../../../dashboards/text-codecs/index.html",
+      "settings": "../../../dashboards/settings/index.html",
       "logging-events": "../../../dashboards/logging-events/index.html"
     }
   }
