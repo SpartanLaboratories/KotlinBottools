@@ -222,6 +222,15 @@ class ConfigGatingTest {
     }
 
     @Test
+    fun `a properties file is read by name, and a missing one is a problem`(@TempDir folder: Path) {
+        val file = Files.writeString(folder.resolve("bot.properties"), "bot.jobs.enabled=false\n")
+        val none = folder.resolve("none.properties")
+
+        assertEquals(mapOf("bot.jobs.enabled" to "false"), ConfigProperties.read(file).getOrThrow())
+        assertEquals(listOf("The properties file $none does not exist"), ConfigProperties.read(none).messages())
+    }
+
+    @Test
     fun `a secret's file is read from the disk unless another reader is given`(@TempDir folder: Path) {
         val file = Files.writeString(folder.resolve("token.txt"), "a.token\n")
 

@@ -167,7 +167,9 @@ class ConfigSchemaTest {
     @Test
     fun `a schema keeps the checks and the reserved namespaces of what it is made from`() {
         val (a, b) = listOf(key("a"), key("b"))
-        val first = ConfigSchema.of(a).reserving("v").checking(a) { problem(a, "first") }
+        val first = ConfigSchema.of(a).reserving("v")
+            .checking(a) { problem(a, "first") }
+            .checking(a) { problem(a, "again") }
         val second = ConfigSchema.of(b).reserving("w").checking(b) { problem(b, "second") }.reserving("x")
         val names = listOf("BOT_A", "BOT_B", "BOT_V_1", "BOT_W_1", "BOT_X_1", "BOT_Y_1")
         lateinit var messages: List<String>
@@ -176,7 +178,10 @@ class ConfigSchemaTest {
             messages = (first + second).read(inputs(names.associateWith { "1" })).messages()
         }
 
-        assertEquals(listOf("BOT_A is not valid: first", "BOT_B is not valid: second"), messages)
+        assertEquals(
+            listOf("BOT_A is not valid: first", "BOT_A is not valid: again", "BOT_B is not valid: second"),
+            messages,
+        )
         assertEquals(listOf<Any>("BOT_Y_1"), records.mapNotNull { it.fields.toMap()["config.unknown_name"] })
     }
 
