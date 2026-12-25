@@ -106,12 +106,13 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 - The configuration of a bot in `bottools-core`, in `com.spartanlabs.bottools.config`. `BotConfig.load` reads twelve
   keys under a prefix the application chooses, from environment variables and from a properties file, and returns every
   problem of the configuration in one `ConfigFailure`: each missing key, each value that is not valid and each pair of
-  values that do not fit together, with the name to set and never with a value. `BotConfig.Builder` makes a
-  configuration in code and is held to the same rules. The token is a `Secret`, which prints as `Secret(***)`; it is
-  read from the file that `…_TOKEN_FILE` names or from `…_TOKEN`, never from the properties file. These are Stable Core,
-  with `ConfigProblem`, `ShardTotal`, `ShardSelection`, `CommandRegistration` and the names in `PrivilegedIntents`. The
-  reader below it is Experimental: an application declares its own keys with `ConfigKey`, adds them to `BotConfig.keys`
-  in a `ConfigSchema`, with checks across keys, and reads all of them in one pass. `ConfigProperties` reads the file.
+  values that do not fit together, with the name to set and never with the text read for a key. `BotConfig.Builder`
+  makes a configuration in code and is held to the same rules. The token is a `Secret`, which prints as `Secret(***)`;
+  it is read from the file that `…_TOKEN_FILE` names or from `…_TOKEN`, never from the properties file. These are Stable
+  Core, with `ConfigProblem`, `ShardTotal`, `ShardSelection`, `CommandRegistration` and the names in
+  `PrivilegedIntents`. The reader below it is Experimental: an application declares its own keys with `ConfigKey`, adds
+  them to `BotConfig.keys` in a `ConfigSchema`, with checks across keys, and reads all of them in one pass.
+  `ConfigProperties` reads the file.
 - The first events that `bottools-core` logs, both Experimental: `config.loaded`, once per read, with the keys by the
   place each value came from, and `config.unknown_key`, a warning for each name under the prefix that is no declared
   key, with the declared name it was probably meant to be. `CoreEvents` holds the names, and `docs/logging-events.md`
