@@ -21,7 +21,8 @@ import java.util.Collections
  * - MYBOT_JOBS_ENABLED is not valid: expected true or false
  * ```
  *
- * Neither the message nor a problem holds a value that was read. Equality is by the problems.
+ * Neither the message nor a problem holds the text that was read for a key. What was expected can follow from the value
+ * of another key: a shard range is held to the ids that the shard total leaves. Equality is by the problems.
  *
  * @param problems what is wrong, one problem or more; the list is copied.
  */

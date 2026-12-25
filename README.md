@@ -57,7 +57,7 @@ fun main() {
 }
 ```
 
-A load that fails lists every problem at once, each with the name to set and never with a value that was read:
+A load that fails lists every problem at once, each with the name to set and never with the text read for a key:
 
 ```text
 The configuration has 2 problems:

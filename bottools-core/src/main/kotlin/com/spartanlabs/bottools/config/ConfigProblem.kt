@@ -12,7 +12,9 @@ import java.util.Objects
  * the key and the message. A problem is immutable.
  *
  * @property key the key it is about, such as `shutdown.grace`, or `null` for a problem of a properties file as a whole.
- * @property message what is wrong, with the name to set and what was expected; it never holds a value that was read.
+ * @property message what is wrong, with the name to set and what was expected. It never holds the text that was read for
+ *   a key, but what was expected can follow from the value of another key, as the highest shard id does from the shard
+ *   total.
  */
 public class ConfigProblem internal constructor(
     public val key: String?,
