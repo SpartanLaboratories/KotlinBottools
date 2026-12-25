@@ -8535,10 +8535,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "board": "72-configuration/dashboard.html",
         "folder": "72-configuration/",
         "live": {
-          "step": "halted",
-          "since": "2026-12-25T17:06:14Z",
-          "updated": "2026-12-25T17:06:14Z",
-          "detail": "Planning waits on three answers before research and the plan.",
+          "step": "branch",
+          "since": "2026-12-25T18:24:08Z",
+          "updated": "2026-12-25T18:24:08Z",
+          "detail": "The plan is accepted, with seven stages and nothing left open.",
           "steps": [
             "sizing",
             "interview",
@@ -8553,15 +8553,15 @@ window.dashboardLive&&window.dashboardLive("plan",
             "merge",
             "landed"
           ],
-          "waitingOn": "three answers about what the configuration unit settles",
-          "resume": "interview",
+          "waitingOn": null,
+          "resume": null,
           "qa": [],
           "qaMax": 3,
           "status": "planned",
           "branch": null,
           "event": {
-            "name": "halted",
-            "at": "2026-12-25T17:06:14Z"
+            "name": "plan-accepted",
+            "at": "2026-12-25T18:24:08Z"
           },
           "interview": [
             {
@@ -8571,8 +8571,9 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "Yes, and the library also ships the type",
                 "No, a secret is always required"
               ],
-              "answer": null,
-              "asked": "2026-12-25T17:06:14Z"
+              "answer": "Yes: a secret key may carry a default of the application's own type",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
             },
             {
               "text": "Which durations do the four timeouts accept?",
@@ -8581,8 +8582,9 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "A tight range for each",
                 "Any finite duration above zero"
               ],
-              "answer": null,
-              "asked": "2026-12-25T17:06:14Z"
+              "answer": "One range for all four, from 1 ms to 1 day",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
             },
             {
               "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
@@ -8590,8 +8592,9 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "Yes, with this change (recommended)",
                 "No"
               ],
-              "answer": null,
-              "asked": "2026-12-25T17:06:14Z"
+              "answer": "Yes: this change adds a dated note to section 7.9",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
             }
           ],
           "history": {
@@ -8622,8 +8625,9 @@ window.dashboardLive&&window.dashboardLive("plan",
                       "Yes, and the library also ships the type",
                       "No, a secret is always required"
                     ],
-                    "answer": null,
-                    "asked": "2026-12-25T17:06:14Z"
+                    "answer": "Yes: a secret key may carry a default of the application's own type",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
                   },
                   {
                     "text": "Which durations do the four timeouts accept?",
@@ -8632,8 +8636,9 @@ window.dashboardLive&&window.dashboardLive("plan",
                       "A tight range for each",
                       "Any finite duration above zero"
                     ],
-                    "answer": null,
-                    "asked": "2026-12-25T17:06:14Z"
+                    "answer": "One range for all four, from 1 ms to 1 day",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
                   },
                   {
                     "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
@@ -8641,28 +8646,193 @@ window.dashboardLive&&window.dashboardLive("plan",
                       "Yes, with this change (recommended)",
                       "No"
                     ],
-                    "answer": null,
-                    "asked": "2026-12-25T17:06:14Z"
+                    "answer": "Yes: this change adds a dated note to section 7.9",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
                   }
                 ],
                 "held": true
+              },
+              {
+                "since": "2026-12-25T17:11:02Z",
+                "ended": "2026-12-25T17:11:34Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-25T17:11:02Z"
+                },
+                "detail": "All three recommendations taken: a secret key may carry a default of the application's own type; one range of 1 ms to 1 day for the four timeouts; a dated note on the phase design's section 7.9.",
+                "interview": [
+                  {
+                    "text": "May a secret key carry a default, so that an application can declare a secret that may be absent?",
+                    "options": [
+                      "Yes, with the application's own type (recommended)",
+                      "Yes, and the library also ships the type",
+                      "No, a secret is always required"
+                    ],
+                    "answer": "Yes: a secret key may carry a default of the application's own type",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
+                  },
+                  {
+                    "text": "Which durations do the four timeouts accept?",
+                    "options": [
+                      "One wide range for all four, 1 ms to 1 day (recommended)",
+                      "A tight range for each",
+                      "Any finite duration above zero"
+                    ],
+                    "answer": "One range for all four, from 1 ms to 1 day",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
+                  },
+                  {
+                    "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
+                    "options": [
+                      "Yes, with this change (recommended)",
+                      "No"
+                    ],
+                    "answer": "Yes: this change adds a dated note to section 7.9",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
+                  }
+                ]
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-25T17:11:34Z",
+                "ended": "2026-12-25T18:24:08Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-25T18:23:09Z"
+                },
+                "detail": "The consequences record the first events that core logs, the inputs its test tasks gain, what the bot runtime and MagicBot take, nine gaps that stay and each follow-up with its owner.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-25T17:11:34Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-25T17:11:34Z",
+                      "finished": "2026-12-25T17:57:34Z",
+                      "report": "The parsers, the logging events, the failure base and the ids that this unit builds on match the phase design as built, so its scope, seams and tiers stand."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-25T17:57:34Z",
+                      "finished": "2026-12-25T18:09:30Z",
+                      "report": "The draft holds seven stages, every main file in full, the exact document texts, the ABI dump and 77 test cases in 15 classes."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "rounds": [
+                        {
+                          "started": "2026-12-25T18:09:30Z",
+                          "finished": "2026-12-25T18:16:34Z",
+                          "report": "The plan is accepted: its listings build, its 77 test cases pass, and the check added comments to the patterns, made two descriptions exact and gave each follow-up one home.",
+                          "result": "accepted"
+                        }
+                      ],
+                      "started": "2026-12-25T18:18:52Z",
+                      "reopened": "A key that a later release adds can meet one that an application already declares, and the plan did not say what follows or how to avoid it.",
+                      "finished": "2026-12-25T18:19:23Z",
+                      "report": "The plan is accepted: its README text, its KDoc and its risks now say that an application keeps its keys under a namespace of its own, because a later release can add keys.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "rounds": [
+                        {
+                          "started": "2026-12-25T18:16:34Z",
+                          "finished": "2026-12-25T18:18:52Z",
+                          "report": "The change's surroundings are gone through, and the record of them is not written yet."
+                        }
+                      ],
+                      "started": "2026-12-25T18:19:23Z",
+                      "finished": "2026-12-25T18:23:09Z",
+                      "report": "The consequences record the first events that core logs, the inputs its test tasks gain, what the bot runtime and MagicBot take, nine gaps that stay and each follow-up with its owner."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-25T18:23:09Z",
+                      "finished": "2026-12-25T18:24:08Z",
+                      "report": "The plan is accepted, with seven stages and nothing left open."
+                    }
+                  ]
+                }
               }
             ]
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-25",
+              "trail": [
+                {
+                  "date": "2026-12-25",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-06",
+                  "label": "Research verified, in #4's run",
+                  "ref": "../research/README.md",
+                  "note": "written on this board at sized from #4's research summary, its findings on the configuration reader and architecture §2.1, with this unit's row in §13.1, and from the code at the baseline, which holds the parsers of #67 and the logging events of #68"
+                }
+              ]
+            }
           }
         },
         "run": {
           "visits": [
             {
               "step": "interview",
-              "label": "Interview",
+              "label": "Interview · visit 1",
               "family": "planning",
-              "shade": 100,
+              "shade": 33,
               "from": "2026-12-25T16:39:04Z",
               "to": "2026-12-25T17:06:14Z",
               "ms": 1630000
+            },
+            {
+              "step": "interview",
+              "label": "Interview · visit 2",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-25T17:11:02Z",
+              "to": "2026-12-25T17:11:34Z",
+              "ms": 32000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-25T17:11:34Z",
+              "to": "2026-12-25T17:11:34Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-25T17:11:34Z",
+              "to": "2026-12-25T18:24:08Z",
+              "ms": 4354000
             }
           ],
-          "activeMs": 1630000,
+          "activeMs": 6016000,
           "untimed": 1,
           "rows": 13,
           "asBuilt": {
@@ -9361,6 +9531,20 @@ window.dashboardLive&&window.dashboardLive("plan",
             "ref": "70-typed-settings/final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-that-of-storedtext-changes-too"
           }
         ]
+      },
+      {
+        "unit": "configuration",
+        "basis": "plan",
+        "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.config`. `Secret`, `ConfigFailure`, and `BotConfig` with its builder, its values and `load` are Stable Core; the reader for an application's own keys and `CoreEvents` are Experimental. `BotConfig.load` returns every problem of a configuration in one `Result`, which meets the second acceptance criterion of #4. The library logs its first two events, listed in `docs/logging-events.md`. The ABI dump grows from 631 to 769 lines, and no dependency is added. Nothing is published.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "`bottools-core` has never been released: the configuration reaches consumers with its first release, and this unit publishes nothing"
+        },
+        "source": "72-configuration/consequences.md §1 to §4",
+        "link": "72-configuration/consequences.md#1-published-artifacts",
+        "changes": []
       }
     ],
     "changes": [

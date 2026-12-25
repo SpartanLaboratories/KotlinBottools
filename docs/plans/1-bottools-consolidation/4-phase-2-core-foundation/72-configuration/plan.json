@@ -41,10 +41,10 @@
     }
   ],
   "wip": {
-    "step": "halted",
-    "since": "2026-12-25T17:06:14Z",
-    "updated": "2026-12-25T17:06:14Z",
-    "detail": "Planning waits on three answers before research and the plan.",
+    "step": "branch",
+    "since": "2026-12-25T18:24:08Z",
+    "updated": "2026-12-25T18:24:08Z",
+    "detail": "The plan is accepted, with seven stages and nothing left open.",
     "steps": [
       "sizing",
       "interview",
@@ -70,8 +70,9 @@
           "Yes, and the library also ships the type",
           "No, a secret is always required"
         ],
-        "answer": null,
-        "asked": "2026-12-25T17:06:14Z"
+        "answer": "Yes: a secret key may carry a default of the application's own type",
+        "asked": "2026-12-25T17:06:14Z",
+        "answered": "2026-12-25T17:11:02Z"
       },
       {
         "text": "Which durations do the four timeouts accept?",
@@ -80,8 +81,9 @@
           "A tight range for each",
           "Any finite duration above zero"
         ],
-        "answer": null,
-        "asked": "2026-12-25T17:06:14Z"
+        "answer": "One range for all four, from 1 ms to 1 day",
+        "asked": "2026-12-25T17:06:14Z",
+        "answered": "2026-12-25T17:11:02Z"
       },
       {
         "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
@@ -89,8 +91,9 @@
           "Yes, with this change (recommended)",
           "No"
         ],
-        "answer": null,
-        "asked": "2026-12-25T17:06:14Z"
+        "answer": "Yes: this change adds a dated note to section 7.9",
+        "asked": "2026-12-25T17:06:14Z",
+        "answered": "2026-12-25T17:11:02Z"
       }
     ],
     "plan": null,
@@ -98,8 +101,8 @@
     "remediation": null,
     "open": [],
     "event": {
-      "name": "halted",
-      "at": "2026-12-25T17:06:14Z"
+      "name": "plan-accepted",
+      "at": "2026-12-25T18:24:08Z"
     },
     "history": {
       "sizing": [
@@ -129,8 +132,9 @@
                 "Yes, and the library also ships the type",
                 "No, a secret is always required"
               ],
-              "answer": null,
-              "asked": "2026-12-25T17:06:14Z"
+              "answer": "Yes: a secret key may carry a default of the application's own type",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
             },
             {
               "text": "Which durations do the four timeouts accept?",
@@ -139,8 +143,9 @@
                 "A tight range for each",
                 "Any finite duration above zero"
               ],
-              "answer": null,
-              "asked": "2026-12-25T17:06:14Z"
+              "answer": "One range for all four, from 1 ms to 1 day",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
             },
             {
               "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
@@ -148,19 +153,137 @@
                 "Yes, with this change (recommended)",
                 "No"
               ],
-              "answer": null,
-              "asked": "2026-12-25T17:06:14Z"
+              "answer": "Yes: this change adds a dated note to section 7.9",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
             }
           ],
           "held": true
+        },
+        {
+          "since": "2026-12-25T17:11:02Z",
+          "ended": "2026-12-25T17:11:34Z",
+          "endedBy": "researched",
+          "to": "plan",
+          "event": {
+            "name": "resumed",
+            "at": "2026-12-25T17:11:02Z"
+          },
+          "detail": "All three recommendations taken: a secret key may carry a default of the application's own type; one range of 1 ms to 1 day for the four timeouts; a dated note on the phase design's section 7.9.",
+          "interview": [
+            {
+              "text": "May a secret key carry a default, so that an application can declare a secret that may be absent?",
+              "options": [
+                "Yes, with the application's own type (recommended)",
+                "Yes, and the library also ships the type",
+                "No, a secret is always required"
+              ],
+              "answer": "Yes: a secret key may carry a default of the application's own type",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
+            },
+            {
+              "text": "Which durations do the four timeouts accept?",
+              "options": [
+                "One wide range for all four, 1 ms to 1 day (recommended)",
+                "A tight range for each",
+                "Any finite duration above zero"
+              ],
+              "answer": "One range for all four, from 1 ms to 1 day",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
+            },
+            {
+              "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
+              "options": [
+                "Yes, with this change (recommended)",
+                "No"
+              ],
+              "answer": "Yes: this change adds a dated note to section 7.9",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
+            }
+          ]
+        }
+      ],
+      "plan": [
+        {
+          "since": "2026-12-25T17:11:34Z",
+          "ended": "2026-12-25T18:24:08Z",
+          "endedBy": "plan-accepted",
+          "to": "branch",
+          "event": {
+            "name": "plan-stage",
+            "at": "2026-12-25T18:23:09Z"
+          },
+          "detail": "The consequences record the first events that core logs, the inputs its test tasks gain, what the bot runtime and MagicBot take, nine gaps that stay and each follow-up with its owner.",
+          "plan": {
+            "state": "re-pass",
+            "from": "parent",
+            "since": "2026-12-25T17:11:34Z",
+            "stages": [
+              {
+                "id": "re-pass",
+                "state": "done",
+                "started": "2026-12-25T17:11:34Z",
+                "finished": "2026-12-25T17:57:34Z",
+                "report": "The parsers, the logging events, the failure base and the ids that this unit builds on match the phase design as built, so its scope, seams and tiers stand."
+              },
+              {
+                "id": "write",
+                "state": "done",
+                "started": "2026-12-25T17:57:34Z",
+                "finished": "2026-12-25T18:09:30Z",
+                "report": "The draft holds seven stages, every main file in full, the exact document texts, the ABI dump and 77 test cases in 15 classes."
+              },
+              {
+                "id": "check",
+                "state": "done",
+                "rounds": [
+                  {
+                    "started": "2026-12-25T18:09:30Z",
+                    "finished": "2026-12-25T18:16:34Z",
+                    "report": "The plan is accepted: its listings build, its 77 test cases pass, and the check added comments to the patterns, made two descriptions exact and gave each follow-up one home.",
+                    "result": "accepted"
+                  }
+                ],
+                "started": "2026-12-25T18:18:52Z",
+                "reopened": "A key that a later release adds can meet one that an application already declares, and the plan did not say what follows or how to avoid it.",
+                "finished": "2026-12-25T18:19:23Z",
+                "report": "The plan is accepted: its README text, its KDoc and its risks now say that an application keeps its keys under a namespace of its own, because a later release can add keys.",
+                "result": "accepted"
+              },
+              {
+                "id": "consequences",
+                "state": "done",
+                "rounds": [
+                  {
+                    "started": "2026-12-25T18:16:34Z",
+                    "finished": "2026-12-25T18:18:52Z",
+                    "report": "The change's surroundings are gone through, and the record of them is not written yet."
+                  }
+                ],
+                "started": "2026-12-25T18:19:23Z",
+                "finished": "2026-12-25T18:23:09Z",
+                "report": "The consequences record the first events that core logs, the inputs its test tasks gain, what the bot runtime and MagicBot take, nine gaps that stay and each follow-up with its owner."
+              },
+              {
+                "id": "report",
+                "state": "done",
+                "started": "2026-12-25T18:23:09Z",
+                "finished": "2026-12-25T18:24:08Z",
+                "report": "The plan is accepted, with seven stages and nothing left open."
+              }
+            ]
+          }
         }
       ]
     },
     "next": null,
     "qa": [],
     "qaMax": 3,
-    "waitingOn": "three answers about what the configuration unit settles",
-    "resume": "interview",
+    "waitingOn": null,
+    "resume": null,
     "blockers": {
       "waitsOn": [],
       "blocks": []
@@ -170,7 +293,7 @@
       {
         "step": "interview",
         "since": "2026-12-25T17:06:14Z",
-        "ended": null,
+        "ended": "2026-12-25T17:11:02Z",
         "by": "halted"
       }
     ]
@@ -189,6 +312,13 @@
       "date": "2026-12-06",
       "ref": "../architecture.md",
       "note": "the options #4's architecture weighed for this unit: §7.9 and §7.10, with its changes to the parent design (§11.1) and its alternatives (§12), and the findings behind them; this unit's own plan adds to them at plan acceptance"
+    },
+    {
+      "column": "verdict",
+      "label": "Plan accepted",
+      "date": "2026-12-25",
+      "ref": "plan.md",
+      "note": "seven stages, from the secret and the failure to a last one that proves the module and the API reference, with the consequences; the plan adds the options it weighed on the problems' text, the places a value comes from, the library's own keys, the timeouts, the events and the tests, and the phase design carries a dated note on the points this unit settles"
     }
   ],
   "trail": [
@@ -201,6 +331,52 @@
       "date": "2026-12-25",
       "column": "gap",
       "label": "Halted at the interview: waiting on you (three answers about what the configuration unit settles)"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "gap",
+      "label": "Resumed at the interview"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "gap",
+      "label": "Nothing to research; the plan next"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "verdict",
+      "label": "Plan stage: write · re-pass: done — The parsers, the logging events, the failure base and the ids that this unit builds on match the phase design as built, so its scope, seams and tiers stand."
+    },
+    {
+      "date": "2026-12-25",
+      "column": "verdict",
+      "label": "Plan stage: check/accept · write: done — The draft holds seven stages, every main file in full, the exact document texts, the ABI dump and 77 test cases in 15 classes."
+    },
+    {
+      "date": "2026-12-25",
+      "column": "verdict",
+      "label": "Plan stage: write consequences · check/accept: accepted — The plan is accepted: its listings build, its 77 test cases pass, and the check added comments to the patterns, made two descriptions exact and gave each follow-up one home."
+    },
+    {
+      "date": "2026-12-25",
+      "column": "verdict",
+      "label": "Plan stage reopened: check/accept, round 2 · write consequences: done — The change's surroundings are gone through, and the record of them is not written yet."
+    },
+    {
+      "date": "2026-12-25",
+      "column": "verdict",
+      "label": "Plan stage: write consequences, round 2 · check/accept: accepted — The plan is accepted: its README text, its KDoc and its risks now say that an application keeps its keys under a namespace of its own, because a later release can add keys."
+    },
+    {
+      "date": "2026-12-25",
+      "column": "verdict",
+      "label": "Plan stage: report · write consequences: done — The consequences record the first events that core logs, the inputs its test tasks gain, what the bot runtime and MagicBot take, nine gaps that stay and each follow-up with its owner."
+    },
+    {
+      "date": "2026-12-25",
+      "column": "verdict",
+      "label": "Plan accepted",
+      "ref": "plan.md"
     }
   ],
   "rows": [
@@ -249,6 +425,92 @@
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`Secret` is a final class that prints as `Secret(***)`, whatever text it holds.",
+            "ref": "plan.md#61-secret-configproblem-configfailure",
+            "excerpt": {
+              "ref": "plan.md#61-secret-configproblem-configfailure",
+              "heading": "6.1 `Secret`, `ConfigProblem`, `ConfigFailure`",
+              "paragraph": "`Secret.kt` (s1). The constant `hashCode` is deliberate, and `equals` compares bytes, so two texts that UTF-8 encodes alike are equal.",
+              "hash": "01b4a587fac9"
+            }
+          },
+          {
+            "text": "`expose()` is the only way to its text.",
+            "ref": "plan.md#61-secret-configproblem-configfailure",
+            "excerpt": {
+              "ref": "plan.md#61-secret-configproblem-configfailure",
+              "heading": "6.1 `Secret`, `ConfigProblem`, `ConfigFailure`",
+              "paragraph": "`Secret.kt` (s1). The constant `hashCode` is deliberate, and `equals` compares bytes, so two texts that UTF-8 encodes alike are equal.",
+              "hash": "01b4a587fac9"
+            }
+          },
+          {
+            "text": "Two secrets are equal by their text.",
+            "ref": "plan.md#61-secret-configproblem-configfailure",
+            "excerpt": {
+              "ref": "plan.md#61-secret-configproblem-configfailure",
+              "heading": "6.1 `Secret`, `ConfigProblem`, `ConfigFailure`",
+              "paragraph": "`Secret.kt` (s1). The constant `hashCode` is deliberate, and `equals` compares bytes, so two texts that UTF-8 encodes alike are equal.",
+              "hash": "01b4a587fac9"
+            }
+          },
+          {
+            "text": "Every secret has one and the same hash.",
+            "ref": "plan.md#61-secret-configproblem-configfailure",
+            "excerpt": {
+              "ref": "plan.md#61-secret-configproblem-configfailure",
+              "heading": "6.1 `Secret`, `ConfigProblem`, `ConfigFailure`",
+              "paragraph": "`Secret.kt` (s1). The constant `hashCode` is deliberate, and `equals` compares bytes, so two texts that UTF-8 encodes alike are equal.",
+              "hash": "01b4a587fac9"
+            }
+          }
+        ],
+        "defense": "A token goes into messages, log lines and other types that hold it. A type that prints one fixed text keeps it out of all of them without anyone having to remember. The constant hash is deliberate, because a hash of the text would say something about it.",
+        "steps": [
+          {
+            "id": "s1.values",
+            "what": "Add `Secret`, whose text only `expose()` gives.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/Secret.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#61-secret-configproblem-configfailure"
+          },
+          {
+            "id": "s1.tests",
+            "what": "Test what it gives back, its equality, its one hash and its one printed text.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/SecretTest.kt"
+            ],
+            "check": "`./gradlew :bottools-core:componentTest`",
+            "link": "plan.md#82-component-set"
+          },
+          {
+            "id": "s5.privacy",
+            "what": "Test that nothing that holds a secret prints it.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/config/ConfigPrivacyNonFunctionalTest.kt"
+            ],
+            "check": "`./gradlew :bottools-core:nonfunctionalTest`",
+            "link": "plan.md#86-nonfunctional-set"
+          }
+        ],
+        "tests": [
+          "component — `SecretTest` (new, 4 cases): the text, equality, the hash and printed text, and that a secret is neither a text nor serializable",
+          "nonfunctional — `ConfigPrivacyNonFunctionalTest` (new, shared): a secret, and each type that holds one, prints nothing of it"
+        ],
+        "risks": [
+          "A text taken out with `expose()` is printed and logged like any other",
+          "The text stays in memory as long as its `Secret` does",
+          "Two malformed secrets can be equal, because UTF-8 turns an unpaired surrogate into `?`"
+        ],
+        "source": "plan.md §6.1, §8.2, §9",
+        "link": "plan.md#61-secret-configproblem-configfailure"
       }
     },
     {
@@ -292,10 +554,102 @@
           "why": "A secret's text could reach a message. A parser says what was expected and never repeats its input.",
           "source": "../research/configuration-reader.md §5",
           "link": "../research/configuration-reader.md#5-pitfalls--regrets"
+        },
+        {
+          "id": "path-in-the-problem",
+          "name": "The path of a secret file named in its problem",
+          "verdict": "declined",
+          "why": "The path is the text of a variable, and a problem holds no value that was read. The problem names the variable instead.",
+          "source": "plan.md §5.9",
+          "link": "plan.md#59-files"
+        },
+        {
+          "id": "any-failure-text",
+          "name": "The text of any failure of a parser passed on",
+          "verdict": "declined",
+          "why": "Its text may hold the input. Only the phrase of a `ValueFormatException` is taken, and every other failure gets fixed words.",
+          "source": "plan.md §5.4",
+          "link": "plan.md#54-resolving-one-key"
         }
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "One `ConfigFailure` holds every problem of a read, in the order of the keys and then of the checks.",
+            "ref": "plan.md#52-a-read-in-order",
+            "excerpt": {
+              "ref": "plan.md#52-a-read-in-order",
+              "heading": "5.2 A read, in order",
+              "paragraph": "`ConfigSchema.read` is one pass on the calling thread:",
+              "hash": "150b8837a048"
+            }
+          },
+          {
+            "text": "A problem names what to set and what was expected.",
+            "ref": "plan.md#55-problems-and-their-messages",
+            "excerpt": {
+              "ref": "plan.md#55-problems-and-their-messages",
+              "heading": "5.5 Problems and their messages",
+              "paragraph": "`ConfigFailure.message` is `The configuration has 1 problem:` or `The configuration has <n> problems:`, then `\\n- <message>` for each problem. The messages below are for the prefix `BOT` and the key `x.y`.",
+              "hash": "317cb0e75d74"
+            }
+          },
+          {
+            "text": "A problem never holds a value that was read, the path in a `_FILE` variable included.",
+            "ref": "plan.md#55-problems-and-their-messages",
+            "excerpt": {
+              "ref": "plan.md#55-problems-and-their-messages",
+              "heading": "5.5 Problems and their messages",
+              "paragraph": "`ConfigFailure.message` is `The configuration has 1 problem:` or `The configuration has <n> problems:`, then `\\n- <message>` for each problem. The messages below are for the prefix `BOT` and the key `x.y`.",
+              "hash": "317cb0e75d74"
+            }
+          }
+        ],
+        "defense": "An operator corrects a configuration once, from one list, and each problem names the variable or the property to set. An application adds a problem only through a check, so the wording and the order stay the reader's. What a parser or a reading function throws is answered in fixed words, because its own text can hold the input.",
+        "steps": [
+          {
+            "id": "s1.values",
+            "what": "Add `ConfigProblem` and `ConfigFailure`, whose message has one line for each problem.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigProblem.kt",
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigFailure.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#61-secret-configproblem-configfailure"
+          },
+          {
+            "id": "s1.tests",
+            "what": "Test the message, the equality of both and the list that cannot be changed.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigFailureTest.kt"
+            ],
+            "check": "`./gradlew :bottools-core:componentTest`",
+            "link": "plan.md#82-component-set"
+          },
+          {
+            "id": "s5.privacy",
+            "what": "Test that no failure of a read holds a value.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/config/ConfigPrivacyNonFunctionalTest.kt"
+            ],
+            "check": "`./gradlew :bottools-core:nonfunctionalTest`",
+            "link": "plan.md#86-nonfunctional-set"
+          }
+        ],
+        "tests": [
+          "component — `ConfigFailureTest` (new, 4 cases): the message, equality and the fixed list",
+          "gating — `ConfigGatingTest` (new, shared): a load returns every problem in one failure, the phase's second acceptance criterion",
+          "nonfunctional — `ConfigPrivacyNonFunctionalTest` (new, shared): no failure of a read holds a value"
+        ],
+        "risks": [
+          "An application's own parser can put a secret's text in its phrase, and nothing checks it"
+        ],
+        "source": "plan.md §5.5, §5.14, §6.1",
+        "link": "plan.md#55-problems-and-their-messages"
       }
     },
     {
@@ -359,6 +713,123 @@
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "An application declares each key as a `ConfigKey`, and a `ConfigSchema` reads them all in one pass.",
+            "ref": "plan.md#52-a-read-in-order",
+            "excerpt": {
+              "ref": "plan.md#52-a-read-in-order",
+              "heading": "5.2 A read, in order",
+              "paragraph": "`ConfigSchema.read` is one pass on the calling thread:",
+              "hash": "150b8837a048"
+            }
+          },
+          {
+            "text": "A secret key takes a parser and a default like any other key.",
+            "ref": "plan.md#63-key-inputs-values-and-report",
+            "excerpt": {
+              "ref": "plan.md#63-key-inputs-values-and-report",
+              "heading": "6.3 Key, inputs, values and report",
+              "paragraph": "`ConfigKey.kt` (s2). Equality is identity, which is what lets `ConfigValues` hand a value back in the key's type.",
+              "hash": "5b135102c161"
+            }
+          },
+          {
+            "text": "Core ships no type for a key that may be missing.",
+            "ref": "plan.md#no-optional-key",
+            "excerpt": {
+              "ref": "plan.md#no-optional-key",
+              "heading": "No optional key",
+              "paragraph": "A key whose absence means something gets a default that says so: a sealed type of the application's own, such as `Keyless` and `Keyed(Secret)`. `ConfigKey.secret(name, parser, default)` is there for it.",
+              "hash": "bb25a6ee612b"
+            }
+          },
+          {
+            "text": "A check across keys runs only when each key it names has a value.",
+            "ref": "plan.md#56-checks-across-keys",
+            "excerpt": {
+              "ref": "plan.md#56-checks-across-keys",
+              "heading": "5.6 Checks across keys",
+              "paragraph": "`ConfigSchema.checking(vararg keys, rule)` adds a rule over the keys it names. It runs only when each of them has a value, a default included, sees those keys alone and reports through `ConfigReport.problem(key, message)`. An exception that a rule throws leaves `read` as it is: a rule is given values that were already read, so it is a fault in the rule and not in the input.",
+              "hash": "fb6f8c994a79"
+            }
+          },
+          {
+            "text": "A schema in which one variable would set two keys throws when it is made.",
+            "ref": "plan.md#53-names",
+            "excerpt": {
+              "ref": "plan.md#53-names",
+              "heading": "5.3 Names",
+              "paragraph": "A key is segments joined by dots, each `[a-z][a-z0-9]*(-[a-z0-9]+)*`. · A prefix is upper-case words joined by single underscores, each `[A-Z][A-Z0-9]*`: `BOT2` is a prefix, `MY_1` and `MY__BOT` are not. · Any other form throws `IllegalArgumentException`. · The mapping, for the prefix `MAGICBOT` and the key `shutdown.cancel-timeout`: the environment variable is `MAGICBOT_SHUTDOWN_CANCEL_TIMEOUT` and the name in a properties file is `magicbot.shutdown.cancel-timeout`. The secret `token` is read from `MAGICBOT_TOKEN_FILE`, then `MAGICBOT_TOKEN`. · Case mapping does not depend on the default …",
+              "hash": "471908097e4c"
+            }
+          }
+        ],
+        "defense": "A read is one pass on the calling thread and keeps nothing afterwards. The schema is known before it, so a schema that is itself wrong throws while the application starts, and what an operator got wrong comes back in the `Result`. The reader stays Experimental until an application has built against it.",
+        "steps": [
+          {
+            "id": "s2.names",
+            "what": "Add `ConfigKey`, with its required, defaulted and secret forms.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigKey.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#63-key-inputs-values-and-report"
+          },
+          {
+            "id": "s2.inputs",
+            "what": "Add what a read is given and what it took.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigInputs.kt",
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigValues.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#63-key-inputs-values-and-report"
+          },
+          {
+            "id": "s2.resolving",
+            "what": "Add the checks across keys and what they report to.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigCheck.kt",
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigReport.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#64-resolving"
+          },
+          {
+            "id": "s2.schema",
+            "what": "Add `ConfigSchema`, which joins keys, checks and reserved namespaces and reads them.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigSchema.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#65-schema-and-unknown-names"
+          },
+          {
+            "id": "s2.tests",
+            "what": "Test the schema's refusals, the order of the problems, the checks and the typed values.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigSchemaTest.kt"
+            ],
+            "check": "`./gradlew :bottools-core:componentTest`",
+            "link": "plan.md#82-component-set"
+          }
+        ],
+        "tests": [
+          "component — `ConfigSchemaTest` (new, 9 cases): colliding keys, the grammar, the order of the problems, the checks and the values by key",
+          "component — `ConfigReadTest` (new, shared): a secret key takes a parser and a default",
+          "gating — `ConfigGatingTest` (new, shared): an application's problems and the library's come back together"
+        ],
+        "risks": [
+          "A check that throws ends the start with its exception and hides the other problems",
+          "A key that a later release adds can meet an application's own key, and joining the two schemas then throws",
+          "Two schemas that read one prefix warn of each other's keys"
+        ],
+        "source": "plan.md §5.2, §5.6, §6.3 to §6.5, §9",
+        "link": "plan.md#52-a-read-in-order"
       }
     },
     {
@@ -418,10 +889,164 @@
           "why": "A variable that a deployment leaves empty would hide the file and the default. Blank means not set.",
           "source": "../research/configuration-reader.md §6.8",
           "link": "../research/configuration-reader.md#68-considerations-trade-offs-between-options"
+        },
+        {
+          "id": "second-source",
+          "name": "A reload, a profile, a placeholder or a `.env` file",
+          "verdict": "declined",
+          "why": "The phase design rules them out. A configuration is read once, before anything runs.",
+          "source": "plan.md §4",
+          "link": "plan.md#no-second-source-of-values"
+        },
+        {
+          "id": "secret-file-limit",
+          "name": "A limit on the size of a secret file",
+          "verdict": "declined",
+          "why": "A secret file is taken to be small text. An application that needs another rule gives `ConfigInputs` a reading function of its own.",
+          "source": "plan.md §3, §4",
+          "link": "plan.md#no-limit-on-a-secret-file-and-no-wiping"
         }
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "A key's name becomes its variable and its property under the prefix by one rule.",
+            "ref": "plan.md#53-names",
+            "excerpt": {
+              "ref": "plan.md#53-names",
+              "heading": "5.3 Names",
+              "paragraph": "A key is segments joined by dots, each `[a-z][a-z0-9]*(-[a-z0-9]+)*`. · A prefix is upper-case words joined by single underscores, each `[A-Z][A-Z0-9]*`: `BOT2` is a prefix, `MY_1` and `MY__BOT` are not. · Any other form throws `IllegalArgumentException`. · The mapping, for the prefix `MAGICBOT` and the key `shutdown.cancel-timeout`: the environment variable is `MAGICBOT_SHUTDOWN_CANCEL_TIMEOUT` and the name in a properties file is `magicbot.shutdown.cancel-timeout`. The secret `token` is read from `MAGICBOT_TOKEN_FILE`, then `MAGICBOT_TOKEN`. · Case mapping does not depend on the default …",
+              "hash": "471908097e4c"
+            }
+          },
+          {
+            "text": "The environment wins over the properties file, and the file over the default.",
+            "ref": "plan.md#54-resolving-one-key",
+            "excerpt": {
+              "ref": "plan.md#54-resolving-one-key",
+              "heading": "5.4 Resolving one key",
+              "paragraph": "\"Holds\" means a text that is not blank.",
+              "hash": "5ef7a9b47498"
+            }
+          },
+          {
+            "text": "A secret is read from its variable or from the file its `_FILE` variable names, never from the properties file.",
+            "ref": "plan.md#54-resolving-one-key",
+            "excerpt": {
+              "ref": "plan.md#54-resolving-one-key",
+              "heading": "5.4 Resolving one key",
+              "paragraph": "\"Holds\" means a text that is not blank.",
+              "hash": "5ef7a9b47498"
+            }
+          },
+          {
+            "text": "Both forms of one secret set at once are a problem.",
+            "ref": "plan.md#54-resolving-one-key",
+            "excerpt": {
+              "ref": "plan.md#54-resolving-one-key",
+              "heading": "5.4 Resolving one key",
+              "paragraph": "\"Holds\" means a text that is not blank.",
+              "hash": "5ef7a9b47498"
+            }
+          },
+          {
+            "text": "A blank value counts as not set.",
+            "ref": "plan.md#54-resolving-one-key",
+            "excerpt": {
+              "ref": "plan.md#54-resolving-one-key",
+              "heading": "5.4 Resolving one key",
+              "paragraph": "\"Holds\" means a text that is not blank.",
+              "hash": "5ef7a9b47498"
+            }
+          },
+          {
+            "text": "`ConfigProperties` reads the properties file, from a path or from an open reader.",
+            "ref": "plan.md#59-files",
+            "excerpt": {
+              "ref": "plan.md#59-files",
+              "heading": "5.9 Files",
+              "paragraph": "`SecretFiles.read(path)` reads a UTF-8 file and drops a leading byte-order mark. It is the default of the last parameter of `ConfigInputs`. · A problem never holds the path of a secret file: it is the text of a variable. · `ConfigProperties.read(path)` names its path, which the application chose. A named file that is missing is a failure. · `ConfigProperties.parse(reader)` reads to the end and leaves the reader open. · `parse` and `read` drop a leading byte-order mark, which `Properties` would otherwise keep in the first name.",
+              "hash": "20bb84ec21ae"
+            }
+          }
+        ],
+        "defense": "The names an operator writes are fixed for good at the first release, so one rule makes them and no name is an exception. The places are tried in one order, and the two forms of a secret are never settled silently. The three inputs are parameters, so an application can give a reading function of its own.",
+        "steps": [
+          {
+            "id": "s2.names",
+            "what": "Add the one place where a key becomes a variable and a property.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigNames.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#62-names"
+          },
+          {
+            "id": "s2.inputs",
+            "what": "Add the default function that reads a secret file.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/SecretFiles.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#610-files"
+          },
+          {
+            "id": "s2.resolving",
+            "what": "Add the resolving of one key, to a value or to a problem.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/Resolution.kt",
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/KeyResolver.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#64-resolving"
+          },
+          {
+            "id": "s2.tests",
+            "what": "Test where a value comes from, how its text is taken and which names a key has.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigReadTest.kt",
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/ConfigNamesDeterministicTest.kt"
+            ],
+            "check": "`./gradlew :bottools-core:componentTest` and `./gradlew :bottools-core:deterministicTest`",
+            "link": "plan.md#82-component-set"
+          },
+          {
+            "id": "s4.properties",
+            "what": "Add `ConfigProperties`, which reads a properties file as a map.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigProperties.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#610-files"
+          },
+          {
+            "id": "s4.tests",
+            "what": "Test the properties format, and a load with real files and the environment of the process.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigPropertiesTest.kt",
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/config/ConfigFilesIntegrationTest.kt"
+            ],
+            "check": "`./gradlew :bottools-core:componentTest` and `./gradlew :bottools-core:integrationTest`",
+            "link": "plan.md#84-integration-set"
+          }
+        ],
+        "tests": [
+          "component — `ConfigReadTest` (new, 11 cases): the order of the places, blank values, trimming and both forms of a secret",
+          "component — `ConfigPropertiesTest` (new, 3 cases): Java's properties format, its failures and the open reader",
+          "deterministic — `ConfigNamesDeterministicTest` (new, 3 cases): the names of a key in any locale, and the nearest name",
+          "integration — `ConfigFilesIntegrationTest` (new, 5 cases): real secret and properties files, and the process's own environment"
+        ],
+        "risks": [
+          "The mapping of names is fixed for good with the first release",
+          "On Windows a variable counts letter for letter: one set in lower case is reported missing, with a warning that names it",
+          "A secret file is read whole, whatever its size, on the thread that starts the bot"
+        ],
+        "source": "plan.md §5.3, §5.4, §5.9, §6.2, §6.4, §6.10",
+        "link": "plan.md#54-resolving-one-key"
       }
     },
     {
@@ -468,6 +1093,74 @@
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Each name under the prefix that no declared key accounts for is one warning and no problem.",
+            "ref": "plan.md#57-unknown-names",
+            "excerpt": {
+              "ref": "plan.md#57-unknown-names",
+              "heading": "5.7 Unknown names",
+              "paragraph": "An environment name is under the prefix when it starts with `BOT_` in any case. A file's name is under it when it starts with `bot.`. · A name is known when it is, letter for letter, a declared variable, a declared secret's `_FILE` variable or a declared property. · A name is silenced when it is a reserved namespace or below one. A reserved namespace covers its own name and everything below it, and only silences the warning: a declared key in it is still read. · The rest are warned of, the variables first, then the file's names, each group in sorted order. · The hint is the declared name …",
+              "hash": "fb6f354c2faf"
+            }
+          },
+          {
+            "text": "The nearest declared name is a hint only within two edits, ignoring case.",
+            "ref": "plan.md#57-unknown-names",
+            "excerpt": {
+              "ref": "plan.md#57-unknown-names",
+              "heading": "5.7 Unknown names",
+              "paragraph": "An environment name is under the prefix when it starts with `BOT_` in any case. A file's name is under it when it starts with `bot.`. · A name is known when it is, letter for letter, a declared variable, a declared secret's `_FILE` variable or a declared property. · A name is silenced when it is a reserved namespace or below one. A reserved namespace covers its own name and everything below it, and only silences the warning: a declared key in it is still read. · The rest are warned of, the variables first, then the file's names, each group in sorted order. · The hint is the declared name …",
+              "hash": "fb6f354c2faf"
+            }
+          },
+          {
+            "text": "A reserved namespace silences the warning for its own name and for everything below it.",
+            "ref": "plan.md#57-unknown-names",
+            "excerpt": {
+              "ref": "plan.md#57-unknown-names",
+              "heading": "5.7 Unknown names",
+              "paragraph": "An environment name is under the prefix when it starts with `BOT_` in any case. A file's name is under it when it starts with `bot.`. · A name is known when it is, letter for letter, a declared variable, a declared secret's `_FILE` variable or a declared property. · A name is silenced when it is a reserved namespace or below one. A reserved namespace covers its own name and everything below it, and only silences the warning: a declared key in it is still read. · The rest are warned of, the variables first, then the file's names, each group in sorted order. · The hint is the declared name …",
+              "hash": "fb6f354c2faf"
+            }
+          }
+        ],
+        "defense": "A mistyped key has to be seen without stopping the bot, so it is a warning that names what was found and what was probably meant. A secret's name in the properties file is warned of in words of its own, with the variable to set as the hint.",
+        "steps": [
+          {
+            "id": "s2.schema",
+            "what": "Add the search for unknown names and for the nearest declared one.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/UnknownNames.kt",
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/NearestName.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#65-schema-and-unknown-names"
+          },
+          {
+            "id": "s2.tests",
+            "what": "Test which names are warned of, in which words, with which hint and in which order.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigEventsTest.kt",
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/ConfigNamesDeterministicTest.kt"
+            ],
+            "check": "`./gradlew :bottools-core:componentTest` and `./gradlew :bottools-core:deterministicTest`",
+            "link": "plan.md#82-component-set"
+          }
+        ],
+        "tests": [
+          "component — `ConfigEventsTest` (new, 7 cases, shared with `CoreEvents`): unknown variables and properties, reserved namespaces and the order of the warnings",
+          "deterministic — `ConfigNamesDeterministicTest` (new, shared): the nearest name within two edits",
+          "gating — `ConfigGatingTest` (new, shared): an unknown name is one warning and no problem"
+        ],
+        "risks": [
+          "A name is logged as it was found, so a value glued to a mistyped name is logged with it"
+        ],
+        "source": "plan.md §5.7, §6.5, §9",
+        "link": "plan.md#57-unknown-names"
       }
     },
     {
@@ -520,10 +1213,115 @@
           "why": "An application reads its keys under a prefix of its own, so the prefix is the first parameter.",
           "source": "../architecture.md §11.1",
           "link": "../architecture.md#111-the-parent-architecture"
+        },
+        {
+          "id": "single-library-keys",
+          "name": "The library's single keys made public",
+          "verdict": "declined",
+          "why": "`from` takes only what a read of the whole `BotConfig.keys` holds, so no `BotConfig` exists that breaks a rule. An application's check cannot name `sharding.total`.",
+          "source": "plan.md §4, §5.8",
+          "link": "plan.md#no-single-keys-of-the-library"
         }
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`BotConfig` is a final class with no public constructor.",
+            "ref": "plan.md#69-botconfig",
+            "excerpt": {
+              "ref": "plan.md#69-botconfig",
+              "heading": "6.9 `BotConfig`",
+              "paragraph": "`BotConfig.kt` (s3). `build()` constructs first and judges the finished copy. `from` uses the constructor without the rules, which a read of `keys` has already applied.",
+              "hash": "d6d9984f2af7"
+            }
+          },
+          {
+            "text": "An instance of `BotConfig` exists only when every rule holds.",
+            "ref": "plan.md#58-the-bots-twelve-keys-and-their-rules",
+            "excerpt": {
+              "ref": "plan.md#58-the-bots-twelve-keys-and-their-rules",
+              "heading": "5.8 The bot's twelve keys and their rules",
+              "paragraph": "The order of the rows is the schema's order, which is the order of the problems. \"Field\" is the property of `BotConfig` and of `BotConfig.Builder`.",
+              "hash": "06840f1e0363"
+            }
+          },
+          {
+            "text": "`Builder.build()` and `load` hold a configuration to the same rules.",
+            "ref": "plan.md#58-the-bots-twelve-keys-and-their-rules",
+            "excerpt": {
+              "ref": "plan.md#58-the-bots-twelve-keys-and-their-rules",
+              "heading": "5.8 The bot's twelve keys and their rules",
+              "paragraph": "The order of the rows is the schema's order, which is the order of the problems. \"Field\" is the property of `BotConfig` and of `BotConfig.Builder`.",
+              "hash": "06840f1e0363"
+            }
+          },
+          {
+            "text": "`load` takes the prefix, the environment and the properties, in that order.",
+            "ref": "plan.md#69-botconfig",
+            "excerpt": {
+              "ref": "plan.md#69-botconfig",
+              "heading": "6.9 `BotConfig`",
+              "paragraph": "`BotConfig.kt` (s3). `build()` constructs first and judges the finished copy. `from` uses the constructor without the rules, which a read of `keys` has already applied.",
+              "hash": "d6d9984f2af7"
+            }
+          },
+          {
+            "text": "`load` returns every problem of a configuration in one `Result`.",
+            "ref": "plan.md#52-a-read-in-order",
+            "excerpt": {
+              "ref": "plan.md#52-a-read-in-order",
+              "heading": "5.2 A read, in order",
+              "paragraph": "`ConfigSchema.read` is one pass on the calling thread:",
+              "hash": "150b8837a048"
+            }
+          }
+        ],
+        "defense": "A bot can be configured by an operator or in code, and both ways end in the same checked type, so whatever receives a `BotConfig` need not check it again. `load` is Stable Core and names no Experimental type. The class has no `copy` and no `toBuilder`.",
+        "steps": [
+          {
+            "id": "s3.config",
+            "what": "Add `BotConfig` with its builder, `load`, `keys` and `from`.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/BotConfig.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#69-botconfig"
+          },
+          {
+            "id": "s3.tests",
+            "what": "Test the defaults, equality, the printed text, the build's rules and the load of each key.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigTest.kt",
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigLoadTest.kt"
+            ],
+            "check": "`./gradlew :bottools-core:componentTest`",
+            "link": "plan.md#82-component-set"
+          },
+          {
+            "id": "s5.smoke",
+            "what": "Add the gating cases of a configuration's promises.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/config/ConfigGatingTest.kt"
+            ],
+            "check": "`./gradlew :bottools-core:gatingTest`",
+            "link": "plan.md#85-gating-set"
+          }
+        ],
+        "tests": [
+          "component — `BotConfigTest` (new, 7 cases): defaults, equality, the masked token and a build's problems",
+          "component — `BotConfigLoadTest` (new, 7 cases): each key by each of its names, what it accepts and what it says",
+          "gating — `ConfigGatingTest` (new, 7 cases): one failure with every problem, each value from its place, and one set of rules for a load and a build"
+        ],
+        "risks": [
+          "The class, its builder and `load` are fixed for good with the first release",
+          "Java cannot call `load`, whose JVM name is mangled by its `Result`"
+        ],
+        "source": "plan.md §5.8, §5.12, §6.9, §8.2",
+        "link": "plan.md#69-botconfig"
       }
     },
     {
@@ -567,10 +1365,118 @@
           "why": "It puts a JDA type in a signature that is free of JDA.",
           "source": "../architecture.md §12",
           "link": "../architecture.md#12-alternatives-considered"
+        },
+        {
+          "id": "any-positive-timeout",
+          "name": "Any finite and positive timeout",
+          "verdict": "declined",
+          "why": "It would also take a value that no start or stop can use. Each timeout is from 1 ms to 1 day.",
+          "source": "plan.md §6.14",
+          "link": "plan.md#614-the-dated-note-in-the-phase-design"
+        },
+        {
+          "id": "refusing-constructors",
+          "name": "Values that refuse a wrong number as they are made",
+          "verdict": "declined",
+          "why": "`ShardTotal.Fixed(0)` can be made, and `build()` reports it with every other problem of the configuration.",
+          "source": "plan.md §5.8",
+          "link": "plan.md#58-the-bots-twelve-keys-and-their-rules"
         }
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "A bot has twelve keys, each with a default except the token.",
+            "ref": "plan.md#58-the-bots-twelve-keys-and-their-rules",
+            "excerpt": {
+              "ref": "plan.md#58-the-bots-twelve-keys-and-their-rules",
+              "heading": "5.8 The bot's twelve keys and their rules",
+              "paragraph": "The order of the rows is the schema's order, which is the order of the problems. \"Field\" is the property of `BotConfig` and of `BotConfig.Builder`.",
+              "hash": "06840f1e0363"
+            }
+          },
+          {
+            "text": "Each of the four timeouts is from 1 ms to 1 day.",
+            "ref": "plan.md#58-the-bots-twelve-keys-and-their-rules",
+            "excerpt": {
+              "ref": "plan.md#58-the-bots-twelve-keys-and-their-rules",
+              "heading": "5.8 The bot's twelve keys and their rules",
+              "paragraph": "The order of the rows is the schema's order, which is the order of the problems. \"Field\" is the property of `BotConfig` and of `BotConfig.Builder`.",
+              "hash": "06840f1e0363"
+            }
+          },
+          {
+            "text": "A shard range needs a fixed total and lies inside it.",
+            "ref": "plan.md#58-the-bots-twelve-keys-and-their-rules",
+            "excerpt": {
+              "ref": "plan.md#58-the-bots-twelve-keys-and-their-rules",
+              "heading": "5.8 The bot's twelve keys and their rules",
+              "paragraph": "The order of the rows is the schema's order, which is the order of the problems. \"Field\" is the property of `BotConfig` and of `BotConfig.Builder`.",
+              "hash": "06840f1e0363"
+            }
+          },
+          {
+            "text": "The privileged intents are held as JDA's own names.",
+            "ref": "plan.md#58-the-bots-twelve-keys-and-their-rules",
+            "excerpt": {
+              "ref": "plan.md#58-the-bots-twelve-keys-and-their-rules",
+              "heading": "5.8 The bot's twelve keys and their rules",
+              "paragraph": "The order of the rows is the schema's order, which is the order of the problems. \"Field\" is the property of `BotConfig` and of `BotConfig.Builder`.",
+              "hash": "06840f1e0363"
+            }
+          }
+        ],
+        "defense": "`BotConfigRules` holds each rule once, and both the parsers of the keys and `Builder.build()` call it, so the two ways to a `BotConfig` cannot differ. The builder is the one home of the defaults. A value whose absence means something has a named case, so nothing is `null`.",
+        "steps": [
+          {
+            "id": "s3.values",
+            "what": "Add the shard, registration and intent values.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ShardTotal.kt",
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ShardSelection.kt",
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/CommandRegistration.kt",
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/PrivilegedIntents.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#67-the-values-of-the-bot"
+          },
+          {
+            "id": "s3.rules",
+            "what": "Add the rules, and the twelve keys that read through them.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/BotConfigRules.kt",
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/BotConfigKeys.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#68-rules-and-keys"
+          },
+          {
+            "id": "s3.tests",
+            "what": "Test the edges of each rule, and the intent names against JDA's own.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/BotConfigRulesDeterministicTest.kt",
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/PrivilegedIntentsTest.kt"
+            ],
+            "check": "`./gradlew :bottools-core:deterministicTest` and `./gradlew :bottools-core:componentTest`",
+            "link": "plan.md#83-deterministic-set"
+          }
+        ],
+        "tests": [
+          "deterministic — `BotConfigRulesDeterministicTest` (new, 3 cases): the edges of the timeouts, the range, the total, the token and the intents",
+          "component — `PrivilegedIntentsTest` (new, 1 case): each name is JDA's constant",
+          "component — `BotConfigLoadTest` (new, shared): what each key accepts and what it says when it refuses"
+        ],
+        "risks": [
+          "The twelve keys are fixed for good with the first release, and a key added later needs a default",
+          "The timeouts' defaults are not measured until the bot runtime (#7) does it",
+          "A new case of a sealed value breaks a `when` that lists them all"
+        ],
+        "source": "plan.md §5.8, §6.7, §6.8",
+        "link": "plan.md#58-the-bots-twelve-keys-and-their-rules"
       }
     },
     {
@@ -606,10 +1512,96 @@
           "why": "The operator's table would list events that nothing logs. The runtime's names come with the runtime (#7).",
           "source": "../architecture.md §7.10",
           "link": "../architecture.md#710-logging-events"
+        },
+        {
+          "id": "event-names-unique-test",
+          "name": "A test that event names are unique across catalogues",
+          "verdict": "declined",
+          "why": "Core's catalogue is the only one. The test comes with the second.",
+          "source": "plan.md §4",
+          "link": "plan.md#no-test-that-event-names-are-unique-across-catalogues"
         }
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`CoreEvents` holds the two names that the reader logs, `config.loaded` and `config.unknown_key`.",
+            "ref": "plan.md#510-events-and-the-operators-table",
+            "excerpt": {
+              "ref": "plan.md#510-events-and-the-operators-table",
+              "heading": "5.10 Events and the operator's table",
+              "paragraph": "`config.loaded` is logged for a read with problems too. A key without a value is in none of its four lists. · A list is cut at 4096 code points, not at the usual 512 of a text field. · The logger is `com.spartanlabs.bottools.config.ConfigSchema`. · No record holds a value. An unknown name is logged as it was found. · The operator's table is `docs/logging-events.md` (§6.12). A gating test keeps it equal to the code.",
+              "hash": "6b67c8adea68"
+            }
+          },
+          {
+            "text": "`config.loaded` is logged once for each read, one with problems included.",
+            "ref": "plan.md#510-events-and-the-operators-table",
+            "excerpt": {
+              "ref": "plan.md#510-events-and-the-operators-table",
+              "heading": "5.10 Events and the operator's table",
+              "paragraph": "`config.loaded` is logged for a read with problems too. A key without a value is in none of its four lists. · A list is cut at 4096 code points, not at the usual 512 of a text field. · The logger is `com.spartanlabs.bottools.config.ConfigSchema`. · No record holds a value. An unknown name is logged as it was found. · The operator's table is `docs/logging-events.md` (§6.12). A gating test keeps it equal to the code.",
+              "hash": "6b67c8adea68"
+            }
+          },
+          {
+            "text": "`config.loaded` lists the keys by the place each value came from.",
+            "ref": "plan.md#510-events-and-the-operators-table",
+            "excerpt": {
+              "ref": "plan.md#510-events-and-the-operators-table",
+              "heading": "5.10 Events and the operator's table",
+              "paragraph": "`config.loaded` is logged for a read with problems too. A key without a value is in none of its four lists. · A list is cut at 4096 code points, not at the usual 512 of a text field. · The logger is `com.spartanlabs.bottools.config.ConfigSchema`. · No record holds a value. An unknown name is logged as it was found. · The operator's table is `docs/logging-events.md` (§6.12). A gating test keeps it equal to the code.",
+              "hash": "6b67c8adea68"
+            }
+          },
+          {
+            "text": "No record holds a value.",
+            "ref": "plan.md#510-events-and-the-operators-table",
+            "excerpt": {
+              "ref": "plan.md#510-events-and-the-operators-table",
+              "heading": "5.10 Events and the operator's table",
+              "paragraph": "`config.loaded` is logged for a read with problems too. A key without a value is in none of its four lists. · A list is cut at 4096 code points, not at the usual 512 of a text field. · The logger is `com.spartanlabs.bottools.config.ConfigSchema`. · No record holds a value. An unknown name is logged as it was found. · The operator's table is `docs/logging-events.md` (§6.12). A gating test keeps it equal to the code.",
+              "hash": "6b67c8adea68"
+            }
+          }
+        ],
+        "defense": "An operator can see which keys were set and where each value came from, for a failed read too, and never a value. The two names go into the catalogue type that has landed, so nothing in the logging package changes but the new object.",
+        "steps": [
+          {
+            "id": "s2.schema",
+            "what": "Add `CoreEvents` with its two names, which the schema logs.",
+            "files": [
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/logging/CoreEvents.kt",
+              "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigSchema.kt"
+            ],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#66-coreevents"
+          },
+          {
+            "id": "s2.tests",
+            "what": "Test the record of a read, and add `CoreEvents` to the list of the package's public types.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigEventsTest.kt",
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/LoggingSurfaceTest.kt"
+            ],
+            "check": "`./gradlew :bottools-core:componentTest`",
+            "link": "plan.md#82-component-set"
+          }
+        ],
+        "tests": [
+          "component — `ConfigEventsTest` (new, 7 cases, shared with the unknown keys): the keys by the place of their values, a read with problems and a long list",
+          "component — `LoggingSurfaceTest` (changed, no new case): `CoreEvents` among the public types"
+        ],
+        "risks": [
+          "A list in `config.loaded` ends at 4096 code points, so a very large schema is not listed whole",
+          "The first line that kotlin-logging prints to standard output now appears when a bot reads its configuration"
+        ],
+        "source": "plan.md §5.10, §6.6",
+        "link": "plan.md#510-events-and-the-operators-table"
       }
     },
     {
@@ -645,10 +1637,100 @@
           "why": "slf4j binds one provider, and its choice between two is in effect random.",
           "source": "../architecture.md §7.10",
           "link": "../architecture.md#710-logging-events"
+        },
+        {
+          "id": "cross-module-test",
+          "name": "A test of the package from another module",
+          "verdict": "declined",
+          "why": "The package has no public inline function, so it is not of the shape that the cross-module compiler defect breaks.",
+          "source": "plan.md §4, §5.12",
+          "link": "plan.md#no-third-cross-module-test"
         }
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The reader is tested over plain maps, with real files only where a file is what is tested.",
+            "ref": "plan.md#8-the-tests",
+            "excerpt": {
+              "ref": "plan.md#8-the-tests",
+              "heading": "8. The tests",
+              "paragraph": "Tests are under `com.spartanlabs.testing.<set>.bottools.config`; the test of the table is under `com.spartanlabs.testing.gating.bottools.logging`. · Shared support is under `com.spartanlabs.testing.support.bottools.config`. · JUnit 5 through `kotlin.test`, and JUnit's `@TempDir` in the integration class. No test uses MockK; the parsers and reading functions that a test needs are written by hand. Nothing suspends, so no case uses `runTest`. · A class that meets an Experimental declaration opts in to `ExperimentalBotToolsApi`. · Imports follow the repository's region layout, with no wildcard …",
+              "hash": "bc94985add95"
+            }
+          },
+          {
+            "text": "A test reads a configuration that holds a marked secret and finds the marked text in no record.",
+            "ref": "plan.md#86-nonfunctional-set",
+            "excerpt": {
+              "ref": "plan.md#86-nonfunctional-set",
+              "heading": "8.6 Nonfunctional set",
+              "paragraph": "`nonfunctional/bottools/config/ConfigPrivacyNonFunctionalTest.kt` (3 cases, s5). KDoc: \"Non-functional tests - the privacy of a configuration.\"",
+              "hash": "8ef71e1d7285"
+            }
+          },
+          {
+            "text": "The change brings 77 test cases in 15 classes, across five test sets.",
+            "ref": "plan.md#87-sets-and-counts",
+            "excerpt": {
+              "ref": "plan.md#87-sets-and-counts",
+              "heading": "8.7 Sets and counts",
+              "paragraph": "Sets this change does not use. End-to-end: no application journey exists. User acceptance: nothing here is seen by a person who uses a bot.",
+              "hash": "c3bf1c0a2158"
+            }
+          }
+        ],
+        "defense": "Each promise of a configuration has a gating case, and the detail is in the set that fits it. The environment, the properties and the secret files are inputs, so real files and the process's own environment are left to the five integration cases. No test uses a mock.",
+        "steps": [
+          {
+            "id": "s2.tests",
+            "what": "Add the shared helper that takes the problems out of a failed read.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/config/ConfigFailures.kt"
+            ],
+            "check": "`./gradlew :bottools-core:componentTest`",
+            "link": "plan.md#81-shared-support"
+          },
+          {
+            "id": "s4.build",
+            "what": "Give the tests' process one variable of its own.",
+            "files": [
+              "bottools-core/build.gradle.kts"
+            ],
+            "check": "`./gradlew :bottools-core:integrationTest`",
+            "link": "plan.md#611-the-build-file"
+          },
+          {
+            "id": "s5.privacy",
+            "what": "Add the test that looks for a marked secret in every record, failure and printed text.",
+            "files": [
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/config/ConfigPrivacyNonFunctionalTest.kt"
+            ],
+            "check": "`./gradlew :bottools-core:nonfunctionalTest`",
+            "link": "plan.md#86-nonfunctional-set"
+          },
+          {
+            "id": "s7.sets",
+            "what": "Run each set's task, so that a class in the wrong package shows.",
+            "files": [],
+            "check": "each new class has a result file under its set",
+            "link": "plan.md#88-what-to-run"
+          }
+        ],
+        "tests": [
+          "nonfunctional — `ConfigPrivacyNonFunctionalTest` (new, 3 cases): fourteen reads with a marked text, and no record, failure or printed text that holds it",
+          "gating — `ConfigGatingTest` (new, 7 cases): each promise of a configuration once"
+        ],
+        "risks": [
+          "Two tests need Gradle's test task: outside it the table's folder and the variable are missing, and each fails with a message that says so",
+          "That an application follows the advice of `Secret`'s KDoc is not tested"
+        ],
+        "source": "plan.md §6.11, §8",
+        "link": "plan.md#8-the-tests"
       }
     },
     {
@@ -679,6 +1761,62 @@
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`docs/logging-events.md` lists each event with its level, when it is logged and its fields.",
+            "ref": "plan.md#612-the-events-table",
+            "excerpt": {
+              "ref": "plan.md#612-the-events-table",
+              "heading": "6.12 The events table",
+              "paragraph": "`docs/logging-events.md` (s5), the whole file. `LoggingEventsTableGatingTest` reads the rows under the headings that start with `| Event |` and `| Field |`, so both headings and the code marks around the names matter.",
+              "hash": "07f19eafa37c"
+            }
+          },
+          {
+            "text": "A gating test logs every event and compares the names, levels and fields with the table.",
+            "ref": "plan.md#85-gating-set",
+            "excerpt": {
+              "ref": "plan.md#85-gating-set",
+              "heading": "8.5 Gating set",
+              "paragraph": "Two classes, 10 cases.",
+              "hash": "08ab6e6a391a"
+            }
+          }
+        ],
+        "defense": "The table is what an operator reads, so it is a document and not generated output. A test holds it to the code by logging every event, so a new event without a row, or a row without an event, fails the build.",
+        "steps": [
+          {
+            "id": "s5.table",
+            "what": "Write the table and the test that compares it with what the code logs.",
+            "files": [
+              "docs/logging-events.md",
+              "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/logging/LoggingEventsTableGatingTest.kt",
+              "bottools-core/build.gradle.kts"
+            ],
+            "check": "`./gradlew :bottools-core:gatingTest`",
+            "link": "plan.md#612-the-events-table"
+          },
+          {
+            "id": "s7.scripts",
+            "what": "Run build-logic's test that reads every module's build file, since the table becomes an input of the test tasks there.",
+            "files": [],
+            "check": "`./gradlew -p build-logic gatingTest --tests …RootScriptsAgreementGatingTest`",
+            "link": "plan.md#88-what-to-run"
+          }
+        ],
+        "tests": [
+          "gating — `LoggingEventsTableGatingTest` (new, 3 cases): the names, levels and fields of the table against the logged events",
+          "gating — `RootScriptsAgreementGatingTest` of build-logic (unchanged, run again): it reads the changed build file"
+        ],
+        "risks": [
+          "When an event is logged and what a field means are prose, which no test reads",
+          "The test finds the table by the headings of its columns, so they have to stay as they are"
+        ],
+        "source": "plan.md §5.10, §6.11, §6.12, §8.5",
+        "link": "plan.md#612-the-events-table"
       }
     },
     {
@@ -710,6 +1848,72 @@
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The README gains a section on configuring a bot, with the twelve keys and an application's own keys.",
+            "ref": "plan.md#613-readme-changelog-and-contributing",
+            "excerpt": {
+              "ref": "plan.md#613-readme-changelog-and-contributing",
+              "heading": "6.13 README, CHANGELOG and CONTRIBUTING",
+              "paragraph": "The README needs this update, because what `bottools-core` holds grows and a consumer configures a bot with it.",
+              "hash": "b743198c5ef4"
+            }
+          },
+          {
+            "text": "The README advises an application to keep its keys under a namespace of its own.",
+            "ref": "plan.md#613-readme-changelog-and-contributing",
+            "excerpt": {
+              "ref": "plan.md#613-readme-changelog-and-contributing",
+              "heading": "6.13 README, CHANGELOG and CONTRIBUTING",
+              "paragraph": "The README needs this update, because what `bottools-core` holds grows and a consumer configures a bot with it.",
+              "hash": "b743198c5ef4"
+            }
+          },
+          {
+            "text": "The changelog gains two entries, one for the configuration and one for the events.",
+            "ref": "plan.md#613-readme-changelog-and-contributing",
+            "excerpt": {
+              "ref": "plan.md#613-readme-changelog-and-contributing",
+              "heading": "6.13 README, CHANGELOG and CONTRIBUTING",
+              "paragraph": "The README needs this update, because what `bottools-core` holds grows and a consumer configures a bot with it.",
+              "hash": "b743198c5ef4"
+            }
+          },
+          {
+            "text": "CONTRIBUTING says that an event of `CoreEvents` has a row in the table of events.",
+            "ref": "plan.md#613-readme-changelog-and-contributing",
+            "excerpt": {
+              "ref": "plan.md#613-readme-changelog-and-contributing",
+              "heading": "6.13 README, CHANGELOG and CONTRIBUTING",
+              "paragraph": "The README needs this update, because what `bottools-core` holds grows and a consumer configures a bot with it.",
+              "hash": "b743198c5ef4"
+            }
+          }
+        ],
+        "defense": "What the module holds grows, and a consumer configures a bot with it, so the README shows how. The README's line that the library logs no event of its own becomes false and goes. CONTRIBUTING takes the rule on named events, because a new event now needs a row in the table.",
+        "steps": [
+          {
+            "id": "s6.documents",
+            "what": "Update the three documents with the text the plan gives.",
+            "files": [
+              "README.md",
+              "CHANGELOG.md",
+              "CONTRIBUTING.md"
+            ],
+            "check": "read against the plan's text",
+            "link": "plan.md#613-readme-changelog-and-contributing"
+          }
+        ],
+        "tests": [],
+        "risks": [
+          "How the documents and the table read is not tested",
+          "The advice to keep an application's keys under a namespace of its own is enforced by nothing"
+        ],
+        "source": "plan.md §6.13, §8.9",
+        "link": "plan.md#613-readme-changelog-and-contributing"
       }
     },
     {
@@ -741,6 +1945,72 @@
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The ABI dump gains 138 lines for the Stable Core part, and no line of it changes.",
+            "ref": "plan.md#615-the-abi-dump-and-the-version",
+            "excerpt": {
+              "ref": "plan.md#615-the-abi-dump-and-the-version",
+              "heading": "6.15 The ABI dump and the version",
+              "paragraph": "`bottools-core/api/bottools-core.api` is regenerated, never edited by hand. It grows from 631 to 653 lines in s1 and to 769 lines in s3. No landed line changes. The package's classes go in after line 9, between the annotations and `failure/BotToolsException`, and the validator sorts them by name, so the classes of s3 stand around those of s1. Each class ends with `}` and an empty line.",
+              "hash": "50f094f12d5c"
+            }
+          },
+          {
+            "text": "The version stays `1.0.0-SNAPSHOT`.",
+            "ref": "plan.md#615-the-abi-dump-and-the-version",
+            "excerpt": {
+              "ref": "plan.md#615-the-abi-dump-and-the-version",
+              "heading": "6.15 The ABI dump and the version",
+              "paragraph": "`bottools-core/api/bottools-core.api` is regenerated, never edited by hand. It grows from 631 to 653 lines in s1 and to 769 lines in s3. No landed line changes. The package's classes go in after line 9, between the annotations and `failure/BotToolsException`, and the validator sorts them by name, so the classes of s3 stand around those of s1. Each class ends with `}` and an empty line.",
+              "hash": "50f094f12d5c"
+            }
+          }
+        ],
+        "defense": "The dump is the record of what is promised, so it is regenerated in the two stages that add Stable Core declarations and read before it is kept. The Experimental reader and `CoreEvents` stay out of it. The change only adds, and nothing is published.",
+        "steps": [
+          {
+            "id": "s1.dump",
+            "what": "Regenerate the dump with the secret and the failure, from 631 to 653 lines.",
+            "files": [
+              "bottools-core/api/bottools-core.api"
+            ],
+            "check": "`./gradlew :bottools-core:apiDump`, and the change reviewed",
+            "link": "plan.md#615-the-abi-dump-and-the-version"
+          },
+          {
+            "id": "s3.dump",
+            "what": "Regenerate it with the bot's configuration, to 769 lines.",
+            "files": [
+              "bottools-core/api/bottools-core.api"
+            ],
+            "check": "`./gradlew :bottools-core:apiDump`, and the change reviewed",
+            "link": "plan.md#615-the-abi-dump-and-the-version"
+          },
+          {
+            "id": "s7.core",
+            "what": "Check the module, the dump against the code included.",
+            "files": [],
+            "check": "`./gradlew :bottools-core:check`",
+            "link": "plan.md#88-what-to-run"
+          },
+          {
+            "id": "s7.reference",
+            "what": "Check the umbrella's jars and the aggregated API reference.",
+            "files": [],
+            "check": "`./gradlew :bottools:verifyUmbrellaSourcesJar :bottools:verifyUmbrellaJavadocJar verifyDocsAggregate`",
+            "link": "plan.md#88-what-to-run"
+          }
+        ],
+        "tests": [],
+        "risks": [
+          "The compiler is a release candidate: the dump is regenerated if the move to Kotlin 2.5.0 changes a generated name"
+        ],
+        "source": "plan.md §6.15, §8.8, §9",
+        "link": "plan.md#615-the-abi-dump-and-the-version"
       }
     },
     {
@@ -767,14 +2037,262 @@
           "why": "They depend on what the bot registers and on JDA, and `BotConfig` knows neither.",
           "source": "../architecture.md §7.9",
           "link": "../architecture.md#79-configuration"
+        },
+        {
+          "id": "library-prints-problems",
+          "name": "The library printing the problems and choosing the exit code",
+          "verdict": "declined",
+          "why": "Both belong to the application, MagicBot first (MagicBot#2). The library returns the failure, whose message can be shown as it is.",
+          "source": "plan.md §4",
+          "link": "plan.md#no-use-of-the-configuration"
         }
       ],
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "leave",
+        "statements": [
+          {
+            "text": "What a bot does with the configuration is left to the bot runtime (#7), because it needs JDA and what the bot registers.",
+            "ref": "plan.md#no-use-of-the-configuration",
+            "excerpt": {
+              "ref": "plan.md#no-use-of-the-configuration",
+              "heading": "No use of the configuration",
+              "paragraph": "Building the shard manager, registering commands, mapping an intent's name to JDA, warning when the bare prefix lacks `MESSAGE_CONTENT` and falling back to mention mode belong to the bot runtime (#7). Printing the problems and choosing the exit code belong to the application (MagicBot#2).",
+              "hash": "d40517814ed6"
+            }
+          }
+        ],
+        "defense": "The configuration is a value that names no JDA type, and acting on it needs JDA and what the bot registers. The runtime also measures the four timeouts, whose defaults it may change without changing a signature.",
+        "steps": [],
+        "tests": [],
+        "risks": [
+          "Until the runtime is built, no built code reads a `BotConfig`"
+        ],
+        "source": "plan.md §3, §4",
+        "link": "plan.md#no-use-of-the-configuration"
       }
     }
   ],
-  "impact": null,
+  "impact": {
+    "basis": "plan",
+    "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.config`. `Secret`, the failure, and `BotConfig` with its builder, its values and `load` are Stable Core. The reader beneath them and `CoreEvents` are Experimental. The ABI dump grows from 631 to 769 lines and no line of it changes. The library logs its first two events, and no dependency is added. Nothing is published and the version stays at `1.0.0-SNAPSHOT`.",
+    "release": {
+      "bump": "none",
+      "version": "1.0.0-SNAPSHOT",
+      "unreleased": true,
+      "note": "`bottools-core` has never been released: the configuration reaches consumers with its first release, and nothing is published by this change"
+    },
+    "none": null,
+    "downstream": [
+      {
+        "who": "`bottools-core`",
+        "kind": "artifact",
+        "system": "bot-runtime",
+        "effect": "additive",
+        "summary": "Its public API gains the package `config`, and its ABI dump 138 lines. It asks for no new dependency. `BotConfig.load` needs no opt-in, and the reader does.",
+        "link": "consequences.md#1-published-artifacts"
+      },
+      {
+        "who": "The umbrella `bottools` and the project site",
+        "kind": "artifact",
+        "system": "bot-runtime",
+        "effect": "additive",
+        "summary": "The umbrella's sources and javadoc jars gain the new files, and the aggregated reference on the project site gains the package's page at the next deployment.",
+        "link": "consequences.md#1-published-artifacts"
+      },
+      {
+        "who": "Operators of a bot",
+        "kind": "operator",
+        "system": "logging-events",
+        "effect": "additive",
+        "summary": "A read of a configuration writes one record at INFO, and one at WARN for each unknown name. The first line that kotlin-logging prints to standard output appears then. `docs/logging-events.md` lists the events.",
+        "link": "consequences.md#21-this-repository"
+      },
+      {
+        "who": "The module's check",
+        "kind": "system",
+        "system": null,
+        "effect": "additive",
+        "summary": "`:bottools-core:check` gains 77 test cases, none of them heavy. The test tasks take the events table as an input, so an edit of it runs core's tests again.",
+        "link": "consequences.md#21-this-repository"
+      },
+      {
+        "who": "The bot runtime (#7)",
+        "kind": "system",
+        "system": "bot-runtime",
+        "effect": "additive",
+        "summary": "It is the first code that uses a `BotConfig`, and it adds its own events to `CoreEvents`. It then waits for the command model (#5) only.",
+        "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
+      },
+      {
+        "who": "The phase (#4)",
+        "kind": "system",
+        "system": null,
+        "effect": "additive",
+        "summary": "This is the last of its nine sub-issues, and it meets the second of its two acceptance criteria.",
+        "link": "consequences.md#22-github"
+      },
+      {
+        "who": "MagicBot",
+        "kind": "repository",
+        "system": null,
+        "effect": "additive",
+        "summary": "Its skeleton (MagicBot#2) is the first application expected to build against the reader. It waits for #6, #7 and #8 as well.",
+        "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
+      },
+      {
+        "who": "The command model (#5), the SQLite storage (#6) and WebTools",
+        "kind": "system",
+        "system": null,
+        "effect": "none",
+        "summary": "They need nothing from this change.",
+        "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
+      }
+    ],
+    "adaptation": [
+      {
+        "who": "An application that declares keys of its own",
+        "need": "required",
+        "system": "bot-runtime",
+        "summary": "Opt in to `ExperimentalBotToolsApi`. `BotConfig.load` alone needs no opt-in.",
+        "link": "consequences.md#1-published-artifacts"
+      },
+      {
+        "who": "An application with its own keys beside the library's",
+        "need": "optional",
+        "system": "bot-runtime",
+        "summary": "Keep them under a namespace of its own, so that a key added by a later release cannot meet one of them, and read both schemas in one read.",
+        "link": "consequences.md#5-known-gaps"
+      },
+      {
+        "who": "An application that parses a secret into a type of its own",
+        "need": "required",
+        "system": "bot-runtime",
+        "summary": "Keep the text out of the parser's phrase and out of what the type prints. `Secret` cannot protect either, and nothing checks it.",
+        "link": "consequences.md#5-known-gaps"
+      },
+      {
+        "who": "Whoever adds an event to `CoreEvents`",
+        "need": "required",
+        "system": "logging-events",
+        "summary": "Give it a row in `docs/logging-events.md` and a record of it in `LoggingEventsTableGatingTest`. Without either, that test fails.",
+        "link": "consequences.md#21-this-repository"
+      },
+      {
+        "who": "The earlier bot under `legacy/`",
+        "need": "none",
+        "system": "bot-runtime",
+        "summary": "`Bot.kt` still reads its token from `key.txt` and does not change. The bot runtime (#7) takes a `BotConfig` in its place, and the file leaves with the folder in Phase 17 (#16).",
+        "link": "consequences.md#3-adoption"
+      }
+    ],
+    "api": [
+      {
+        "surface": "`Secret`",
+        "change": "added",
+        "tier": "stable-core",
+        "extendTier": "closed",
+        "system": "bot-runtime",
+        "summary": "A text that must not be shown, such as a token. It prints as `Secret(***)`, and `expose()` is the only way to its text.",
+        "link": "plan.md#61-secret-configproblem-configfailure"
+      },
+      {
+        "surface": "`ConfigFailure` and `ConfigProblem`",
+        "change": "added",
+        "tier": "stable-core",
+        "extendTier": "closed",
+        "system": "bot-runtime",
+        "summary": "Every problem of a read in one failure, whose message can be shown to an operator. Their constructors are internal: an application adds a problem through a check.",
+        "link": "plan.md#61-secret-configproblem-configfailure"
+      },
+      {
+        "surface": "`BotConfig` and `BotConfig.Builder`",
+        "change": "added",
+        "tier": "stable-core",
+        "extendTier": "closed",
+        "system": "bot-runtime",
+        "summary": "What a bot is started with, in twelve fields of which only the token has no default. `build()` returns every broken rule in one `Result`.",
+        "link": "plan.md#69-botconfig"
+      },
+      {
+        "surface": "`BotConfig.load`",
+        "change": "added",
+        "tier": "stable-core",
+        "extendTier": "closed",
+        "system": "bot-runtime",
+        "summary": "Reads a bot's configuration under a prefix, from the environment and a map of properties, and returns it or one `ConfigFailure`. A prefix outside its form throws `IllegalArgumentException`.",
+        "link": "plan.md#69-botconfig"
+      },
+      {
+        "surface": "`ShardTotal`, `ShardSelection` and `CommandRegistration`",
+        "change": "added",
+        "tier": "stable-core",
+        "extendTier": "closed",
+        "system": "bot-runtime",
+        "summary": "Sealed values, each with a named case for what is not set. A new case would break a `when` that lists them all.",
+        "link": "plan.md#67-the-values-of-the-bot"
+      },
+      {
+        "surface": "`PrivilegedIntents`",
+        "change": "added",
+        "tier": "stable-core",
+        "extendTier": "closed",
+        "system": "bot-runtime",
+        "summary": "The names of the three privileged intents, as JDA spells them.",
+        "link": "plan.md#67-the-values-of-the-bot"
+      },
+      {
+        "surface": "`ConfigKey` and `ConfigSchema`",
+        "change": "added",
+        "tier": "experimental",
+        "extendTier": "closed",
+        "system": "bot-runtime",
+        "summary": "An application's own keys, the checks across them and its reserved namespaces, read in one pass. Behind `@ExperimentalBotToolsApi`.",
+        "link": "plan.md#65-schema-and-unknown-names"
+      },
+      {
+        "surface": "`ConfigInputs`, `ConfigValues` and `ConfigReport`",
+        "change": "added",
+        "tier": "experimental",
+        "extendTier": "closed",
+        "system": "bot-runtime",
+        "summary": "What a read is given, what it took and what a check reports to. Behind `@ExperimentalBotToolsApi`.",
+        "link": "plan.md#63-key-inputs-values-and-report"
+      },
+      {
+        "surface": "`ConfigProperties`",
+        "change": "added",
+        "tier": "experimental",
+        "extendTier": "closed",
+        "system": "bot-runtime",
+        "summary": "A properties file, or an open reader, as a map of names and texts. Behind `@ExperimentalBotToolsApi`.",
+        "link": "plan.md#610-files"
+      },
+      {
+        "surface": "`BotConfig.keys` and `BotConfig.from`",
+        "change": "added",
+        "tier": "experimental",
+        "extendTier": "closed",
+        "system": "bot-runtime",
+        "summary": "The library's schema, to be joined with an application's own, and the configuration out of that one read. Behind `@ExperimentalBotToolsApi`.",
+        "link": "plan.md#69-botconfig"
+      },
+      {
+        "surface": "`CoreEvents`",
+        "change": "added",
+        "tier": "experimental",
+        "extendTier": "closed",
+        "system": "logging-events",
+        "summary": "The names of core's own events: `config.loaded` and `config.unknown_key`. It joins the package `logging`, behind `@ExperimentalBotToolsApi`.",
+        "link": "plan.md#66-coreevents"
+      }
+    ],
+    "conversion": [],
+    "source": "consequences.md",
+    "link": "consequences.md#1-published-artifacts"
+  },
   "tests": null,
   "roadmap": {
     "issue": 4,
@@ -836,7 +2354,37 @@
       }
     ]
   },
-  "followUps": [],
+  "followUps": [
+    {
+      "issue": 7,
+      "note": "what a bot does with its configuration, and the measuring of the four timeouts"
+    },
+    {
+      "issue": 2,
+      "repo": "SpartanLaboratories/MagicBot",
+      "note": "printing the problems and choosing the exit code, as each application does; the first application expected to build against the reader"
+    },
+    {
+      "name": "The graduation of the reader and of the events from Experimental",
+      "note": "once an application has built against them; it adds the reader and `CoreEvents` to the ABI dump"
+    },
+    {
+      "name": "A test that event names are unique across catalogues",
+      "note": "left by #68 and still open; the change that adds the second catalogue brings it"
+    },
+    {
+      "name": "The event-capture helper in core's test fixtures",
+      "note": "left by #68 and still open; the first module outside core that asserts an event moves it"
+    },
+    {
+      "name": "`mapFailure`",
+      "note": "left by #64 and still open; the change that brings the second call site adds it"
+    },
+    {
+      "name": "The dump on Kotlin 2.5.0",
+      "note": "regenerated if the move changes a generated name; due before the first release"
+    }
+  ],
   "documents": [],
   "notes": {},
   "issueBoards": {

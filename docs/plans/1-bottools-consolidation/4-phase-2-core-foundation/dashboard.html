@@ -10295,10 +10295,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "board": "72-configuration/dashboard.html",
         "folder": "72-configuration/",
         "live": {
-          "step": "halted",
-          "since": "2026-12-25T17:06:14Z",
-          "updated": "2026-12-25T17:06:14Z",
-          "detail": "Planning waits on three answers before research and the plan.",
+          "step": "branch",
+          "since": "2026-12-25T18:24:08Z",
+          "updated": "2026-12-25T18:24:08Z",
+          "detail": "The plan is accepted, with seven stages and nothing left open.",
           "steps": [
             "sizing",
             "interview",
@@ -10313,15 +10313,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "merge",
             "landed"
           ],
-          "waitingOn": "three answers about what the configuration unit settles",
-          "resume": "interview",
+          "waitingOn": null,
+          "resume": null,
           "qa": [],
           "qaMax": 3,
           "status": "planned",
           "branch": null,
           "event": {
-            "name": "halted",
-            "at": "2026-12-25T17:06:14Z"
+            "name": "plan-accepted",
+            "at": "2026-12-25T18:24:08Z"
           },
           "interview": [
             {
@@ -10331,8 +10331,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                 "Yes, and the library also ships the type",
                 "No, a secret is always required"
               ],
-              "answer": null,
-              "asked": "2026-12-25T17:06:14Z"
+              "answer": "Yes: a secret key may carry a default of the application's own type",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
             },
             {
               "text": "Which durations do the four timeouts accept?",
@@ -10341,8 +10342,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                 "A tight range for each",
                 "Any finite duration above zero"
               ],
-              "answer": null,
-              "asked": "2026-12-25T17:06:14Z"
+              "answer": "One range for all four, from 1 ms to 1 day",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
             },
             {
               "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
@@ -10350,8 +10352,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                 "Yes, with this change (recommended)",
                 "No"
               ],
-              "answer": null,
-              "asked": "2026-12-25T17:06:14Z"
+              "answer": "Yes: this change adds a dated note to section 7.9",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
             }
           ],
           "history": {
@@ -10382,8 +10385,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                       "Yes, and the library also ships the type",
                       "No, a secret is always required"
                     ],
-                    "answer": null,
-                    "asked": "2026-12-25T17:06:14Z"
+                    "answer": "Yes: a secret key may carry a default of the application's own type",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
                   },
                   {
                     "text": "Which durations do the four timeouts accept?",
@@ -10392,8 +10396,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                       "A tight range for each",
                       "Any finite duration above zero"
                     ],
-                    "answer": null,
-                    "asked": "2026-12-25T17:06:14Z"
+                    "answer": "One range for all four, from 1 ms to 1 day",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
                   },
                   {
                     "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
@@ -10401,28 +10406,193 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                       "Yes, with this change (recommended)",
                       "No"
                     ],
-                    "answer": null,
-                    "asked": "2026-12-25T17:06:14Z"
+                    "answer": "Yes: this change adds a dated note to section 7.9",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
                   }
                 ],
                 "held": true
+              },
+              {
+                "since": "2026-12-25T17:11:02Z",
+                "ended": "2026-12-25T17:11:34Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-25T17:11:02Z"
+                },
+                "detail": "All three recommendations taken: a secret key may carry a default of the application's own type; one range of 1 ms to 1 day for the four timeouts; a dated note on the phase design's section 7.9.",
+                "interview": [
+                  {
+                    "text": "May a secret key carry a default, so that an application can declare a secret that may be absent?",
+                    "options": [
+                      "Yes, with the application's own type (recommended)",
+                      "Yes, and the library also ships the type",
+                      "No, a secret is always required"
+                    ],
+                    "answer": "Yes: a secret key may carry a default of the application's own type",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
+                  },
+                  {
+                    "text": "Which durations do the four timeouts accept?",
+                    "options": [
+                      "One wide range for all four, 1 ms to 1 day (recommended)",
+                      "A tight range for each",
+                      "Any finite duration above zero"
+                    ],
+                    "answer": "One range for all four, from 1 ms to 1 day",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
+                  },
+                  {
+                    "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
+                    "options": [
+                      "Yes, with this change (recommended)",
+                      "No"
+                    ],
+                    "answer": "Yes: this change adds a dated note to section 7.9",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
+                  }
+                ]
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-25T17:11:34Z",
+                "ended": "2026-12-25T18:24:08Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-25T18:23:09Z"
+                },
+                "detail": "The consequences record the first events that core logs, the inputs its test tasks gain, what the bot runtime and MagicBot take, nine gaps that stay and each follow-up with its owner.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-25T17:11:34Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-25T17:11:34Z",
+                      "finished": "2026-12-25T17:57:34Z",
+                      "report": "The parsers, the logging events, the failure base and the ids that this unit builds on match the phase design as built, so its scope, seams and tiers stand."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-25T17:57:34Z",
+                      "finished": "2026-12-25T18:09:30Z",
+                      "report": "The draft holds seven stages, every main file in full, the exact document texts, the ABI dump and 77 test cases in 15 classes."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "rounds": [
+                        {
+                          "started": "2026-12-25T18:09:30Z",
+                          "finished": "2026-12-25T18:16:34Z",
+                          "report": "The plan is accepted: its listings build, its 77 test cases pass, and the check added comments to the patterns, made two descriptions exact and gave each follow-up one home.",
+                          "result": "accepted"
+                        }
+                      ],
+                      "started": "2026-12-25T18:18:52Z",
+                      "reopened": "A key that a later release adds can meet one that an application already declares, and the plan did not say what follows or how to avoid it.",
+                      "finished": "2026-12-25T18:19:23Z",
+                      "report": "The plan is accepted: its README text, its KDoc and its risks now say that an application keeps its keys under a namespace of its own, because a later release can add keys.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "rounds": [
+                        {
+                          "started": "2026-12-25T18:16:34Z",
+                          "finished": "2026-12-25T18:18:52Z",
+                          "report": "The change's surroundings are gone through, and the record of them is not written yet."
+                        }
+                      ],
+                      "started": "2026-12-25T18:19:23Z",
+                      "finished": "2026-12-25T18:23:09Z",
+                      "report": "The consequences record the first events that core logs, the inputs its test tasks gain, what the bot runtime and MagicBot take, nine gaps that stay and each follow-up with its owner."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-25T18:23:09Z",
+                      "finished": "2026-12-25T18:24:08Z",
+                      "report": "The plan is accepted, with seven stages and nothing left open."
+                    }
+                  ]
+                }
               }
             ]
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-25",
+              "trail": [
+                {
+                  "date": "2026-12-25",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-06",
+                  "label": "Research verified, in #4's run",
+                  "ref": "../research/README.md",
+                  "note": "written on this board at sized from #4's research summary, its findings on the configuration reader and architecture §2.1, with this unit's row in §13.1, and from the code at the baseline, which holds the parsers of #67 and the logging events of #68"
+                }
+              ]
+            }
           }
         },
         "run": {
           "visits": [
             {
               "step": "interview",
-              "label": "Interview",
+              "label": "Interview · visit 1",
               "family": "planning",
-              "shade": 100,
+              "shade": 33,
               "from": "2026-12-25T16:39:04Z",
               "to": "2026-12-25T17:06:14Z",
               "ms": 1630000
+            },
+            {
+              "step": "interview",
+              "label": "Interview · visit 2",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-25T17:11:02Z",
+              "to": "2026-12-25T17:11:34Z",
+              "ms": 32000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-25T17:11:34Z",
+              "to": "2026-12-25T17:11:34Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-25T17:11:34Z",
+              "to": "2026-12-25T18:24:08Z",
+              "ms": 4354000
             }
           ],
-          "activeMs": 1630000,
+          "activeMs": 6016000,
           "untimed": 1,
           "rows": 13,
           "asBuilt": {
@@ -11121,6 +11291,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "ref": "70-typed-settings/final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-that-of-storedtext-changes-too"
           }
         ]
+      },
+      {
+        "unit": "configuration",
+        "basis": "plan",
+        "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.config`. `Secret`, `ConfigFailure`, and `BotConfig` with its builder, its values and `load` are Stable Core; the reader for an application's own keys and `CoreEvents` are Experimental. `BotConfig.load` returns every problem of a configuration in one `Result`, which meets the second acceptance criterion of #4. The library logs its first two events, listed in `docs/logging-events.md`. The ABI dump grows from 631 to 769 lines, and no dependency is added. Nothing is published.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "`bottools-core` has never been released: the configuration reaches consumers with its first release, and this unit publishes nothing"
+        },
+        "source": "72-configuration/consequences.md §1 to §4",
+        "link": "72-configuration/consequences.md#1-published-artifacts",
+        "changes": []
       }
     ],
     "changes": [
@@ -11630,18 +11814,30 @@ const issueBoardsOf=()=>{ const m=new Map([
    issue's board opens that one, and an issue that has a board only elsewhere (a run in another worktree) gets its link. NEWER is this
    board's own entry when it names another file: this copy is older, and says so. A published copy has no marker: the data's links stand. */
 let LIVE_BOARDS=null, NEWER=null;
-const boardOf=(n,repo)=>!repo||repo===PLAN.repo?(String(n)!==String(PLAN.issue)&&LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||ISSUE_BOARDS.get(String(n))||null:null;
+/* an issue as [number, repository]: a unit in another repository is named "owner/repo#n" in one string (plan/RULES.md §3, "A unit in another
+   repository"; lib.js awayKey()), taken apart here so every link, label and Pill reads it as the pair it is */
+const ikey=(n,repo)=>{ const m=typeof n==="string"?/^([\w.-]+\/[\w.-]+)#(\d+)$/.exec(n):null; return m?[m[2],m[1]]:[n,repo]; };
+const isUnitIssue=n=>(Number.isInteger(n)&&n>0)||(typeof n==="string"&&!!ikey(n)[1]);
+/* the board of a unit in another repository: its address on GitHub, as its reading holds it (rows[].unit.reading.board), or null */
+const awayBoard=(n,repo)=>{ const r=(ROWS||[]).find(x=>x.unit&&String(x.unit.issue)===`${repo}#${n}`), b=r&&r.unit.reading&&r.unit.reading.board; return typeof b==="string"&&/^https:\/\/github\.com\//.test(b)?b:null; };
+const boardOf=(n0,r0)=>{ const [n,repo]=ikey(n0,r0); return !repo||repo===PLAN.repo?(String(n)!==String(PLAN.issue)&&LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||ISSUE_BOARDS.get(String(n))||null:awayBoard(n,repo); };
+/* a filed unit's selection key, issueKey() of its own repository and its number */
+const unitSel=r=>{ const [n,repo]=ikey(r.unit.issue); return issueKey(repo||PLAN.repo,n); };
 /* a unit row's board, the newest on this machine first */
 const unitHref=r=>r&&r.unit?(r.unit.issue&&boardOf(r.unit.issue))||(relLink(r.unit.board)?r.unit.board:null):null;
-const ghUrl=(n,repo)=>`https://github.com/${repo||PLAN.repo}/issues/${n}`;
-const ilabel=(n,repo)=>`${repo&&repo!==PLAN.repo?esc(repo.split("/")[1])+"#":"#"}${esc(n)}`;
-const ilink=(n,repo)=>{ const b=boardOf(n,repo); return b?`<a href="${esc(b)}" title="#${esc(n)}: its issue board">${ilabel(n,repo)}</a>`:ext(ghUrl(n,repo),ilabel(n,repo)); };
+const ghUrl=(n0,r0)=>{ const [n,repo]=ikey(n0,r0); return `https://github.com/${repo||PLAN.repo}/issues/${n}`; };
+/* its label in plain text: "#12", or "WebTools#12" for one in another repository */
+const iword=(n0,r0)=>{ const [n,repo]=ikey(n0,r0); return `${repo&&repo!==PLAN.repo?repo.split("/")[1]:""}#${n}`; };
+const ilabel=(n,repo)=>esc(iword(n,repo));
+/* the link to an issue's board, opened beside this one where it is another repository's, on GitHub */
+const blink=(b,n,repo,html,m)=>`<a href="${esc(b)}" title="${ilabel(n,repo)}: its issue board"${m||""}${/^https?:/.test(b)?' target="_blank" rel="noopener"':""}>${html}</a>`;
+const ilink=(n,repo)=>{ const b=boardOf(n,repo); return b?blink(b,n,repo,ilabel(n,repo)):ext(ghUrl(n,repo),ilabel(n,repo)); };
 /* pair(): an issue's number and its title together, as two links (plan/RULES.md §1, "Number and title"): the number opens the
    GitHub issue and the title opens the issue's board, plain text while it has none. With q, the title is the issue's own, quoted
    verbatim (GUIDANCE.md §4, "An issue's title is quoted verbatim") and marked data-issue-title: a sizing named in it is a defect in the issue, which the
    checks flag rather than fail the board; a unit's name, the board's own, takes no mark. */
-const pair=(n,title,repo,q)=>{ const b=boardOf(n,repo), t=codeOnly(title), m=q?` data-issue-title="${esc(n)}"`:""; return `${ext(ghUrl(n,repo),ilabel(n,repo))} ${b?`<a href="${esc(b)}" title="#${esc(n)}: its issue board"${m}>${t}</a>`:m?`<span${m}>${t}</span>`:t}`; };
-const ghlink=(n,repo)=>boardOf(n,repo)?`<a class="gh" href="${esc(ghUrl(n,repo))}" target="_blank" rel="noopener" title="#${esc(n)} on GitHub" aria-label="#${esc(n)} on GitHub">GitHub ↗</a>`:"";
+const pair=(n,title,repo,q)=>{ const b=boardOf(n,repo), t=codeOnly(title), m=q?` data-issue-title="${esc(n)}"`:""; return `${ext(ghUrl(n,repo),ilabel(n,repo))} ${b?blink(b,n,repo,t,m):m?`<span${m}>${t}</span>`:t}`; };
+const ghlink=(n,repo)=>boardOf(n,repo)?`<a class="gh" href="${esc(ghUrl(n,repo))}" target="_blank" rel="noopener" title="${ilabel(n,repo)} on GitHub" aria-label="${ilabel(n,repo)} on GitHub">GitHub ↗</a>`:"";
 const clink=sha=>ext(`${REPO}/commit/${sha}`,`<code>${esc(sha)}</code>`);
 const prlink=n=>ext(`${REPO}/pull/${n}`,`PR #${esc(n)}`);
 /* Plain text with `code` spans, #123, owner/repo#123 and PR #123 references: escaped, references linked outside code spans only,
@@ -11869,14 +12065,14 @@ function locOf(x){ let l=x&&x.locality; if(l===undefined){ const from=String(PLA
   return !l?null:String(l).startsWith("external-")?{k:"external",name:String(l).slice(9)}:LOC[l]?{k:l}:null; }
 const locChip=(L,word)=>`<span class="loc l${LOC[L.k].s}"><i aria-hidden="true">${LOC[L.k].g}</i>${esc(word||(L.k==="external"&&L.name?`external · ${L.name}`:LOC[L.k].label))}</span>`;
 const depPill=x=>{ const d=DEP[x.build], L=locOf(x); return d||L?`<span class="dep-pill"${x.why||x.via?` title="${esc(x.why||`a duplicate: the state of ${x.via}`)}"`:""}>${d?pill(d):""}${L?locChip(L):""}</span>`:""; };
-/* a unit's dependencies and what it holds up, from the unit rows (unit.blockedBy). A blocker is an issue number, or {unit:k}, a unit of this board by
+/* a unit's dependencies and what it holds up, from the unit rows (unit.blockedBy). A blocker is an issue number ("owner/repo#n" in another repository), or {unit:k}, a unit of this board by
    its number while it has no issue yet (plan/RULES.md §3; lib.js blockerOf(), the same rule): resolved to {issue, row, n}, the issue null for a unit
    not filed yet, which bref() names "unit k · its slug" until it is filed, when it links like any #n */
 const blockerOf=x=>{ if(x&&typeof x==="object"&&Number.isInteger(x.unit)){ const b=ROWS.find(r=>r.unit&&r.unit.n===x.unit)||null; return {issue:b&&b.unit.issue||null,row:b,n:x.unit}; }
-  const b=ROWS.find(r=>r.unit&&r.unit.issue===x)||null; return {issue:Number.isInteger(x)?x:null,row:b,n:b?b.unit.n:null}; };
+  const b=ROWS.find(r=>r.unit&&r.unit.issue===x)||null; return {issue:isUnitIssue(x)?x:null,row:b,n:b?b.unit.n:null}; };
 const blockersOf=r=>(r&&r.unit&&r.unit.blockedBy||[]).map(blockerOf);
 const bref=x=>x.issue?ilink(x.issue):`unit ${esc(x.n)}${x.row?` · ${esc(x.row.unit.slug||x.row.id)}`:""}`;
-const unitDeps=r=>blockersOf(r).map(x=>({...x,build:x.row?(unitLanded(x.row)?"clear":(x.row.asBuilt||{}).state==="dropped"?"dropped":"blocking"):undefined,locality:"local-repository"}));
+const unitDeps=r=>blockersOf(r).map(x=>({...x,build:x.row?(unitLanded(x.row)?"clear":(x.row.asBuilt||{}).state==="dropped"?"dropped":"blocking"):undefined,...(ikey(x.issue)[1]?{repo:ikey(x.issue)[1]}:{locality:"local-repository"})}));
 const unitHolds=r=>r&&r.unit?ROWS.filter(x=>x.unit&&x!==r&&blockersOf(x).some(b=>b.row===r)).map(x=>({issue:x.unit.issue||null,row:x,n:x.unit.n})):[];
 /* the legend entries of the dependency pills a view drew */
 function depKeys(deps,holds){ const ks=[], bs=new Set(deps.map(x=>x.build).filter(k=>DEP[k])), ls=new Set(deps.map(locOf).filter(Boolean).map(L=>L.k)), hs=new Set(holds.filter(k=>HOLD[k]));
@@ -11974,7 +12170,7 @@ function sysKey(slugs,cls){ const seen=new Map(); slugs.forEach(sl=>{ const s=sy
    sub-issues that exist"): no run of this board's started it. lib.js priorRun() is the same rule. */
 const priorRun=r=>!!(r&&r.unit&&["in-progress","landed"].includes(r.unit.prior));
 /* a unit at work: its run on this board (rowActive()), or one in progress since before it */
-const unitGoing=r=>rowActive(r)||(r.unit&&r.unit.prior==="in-progress"&&["in-progress","complete"].includes(stateOf(r)));
+const unitGoing=r=>rowActive(r)||readsGoing(r)||(r.unit&&r.unit.prior==="in-progress"&&["in-progress","complete"].includes(stateOf(r)));
 let CLOSED=false, NOT_STARTED=false, STEP="", HALTED=false, PAUSED=false, LANDED=false, STOPPED=false, CURRENT=[], FILLING=[];
 /* the columns a foundation laid on the fast path has still to be written (plan/RULES.md §4, "The foundation"; lib.js foundationFilling() is the
    same rule): they glow and say so until the data holds them, and the live refresh picks up the fill; nothing else on the board stands in for them */
@@ -12003,6 +12199,22 @@ const colGlowCls=col=>CURRENT.includes(col)?(PAUSED?" held":" col-fullpulse"):""
    that is not a unit on this board counts as not landed, since the board cannot show it landed. */
 let NEXT_ROW=null;
 const unitLanded=r=>LANDED_STATES.includes(stateOf(r));
+/* A unit read from its own repository's work board (rows[].unit.reading, lib.js readUnits(); plan/RULES.md §3, "A unit in another repository"): where
+   its run stands there, and the day it was read; one that could not be read says so. It never sets the Row's state, which the events write. */
+const READ_WORD={landed:"landed",merged:"merged, awaiting close",complete:"complete, not merged",building:"in progress",planning:"in progress","in-progress":"in progress",halted:"waiting on you",escalated:"escalated",abandoned:"cancelled","not-planned":"closed, not planned",duplicate:"closed as a duplicate"};
+const readingOf=r=>r&&r.unit&&r.unit.reading&&typeof r.unit.reading==="object"?r.unit.reading:null;
+const readGoing=r=>{ const x=readingOf(r); return !!x&&["planning","building","in-progress","complete","merged","halted","escalated"].includes(x.status)&&!(x.chain&&x.chain.started!==true&&["merge","sub-issues","boards"].includes(x.step)); };
+const readsGoing=r=>stateOf(r)==="pending"&&readGoing(r);
+const readWord=r=>{ const x=readingOf(r); if(!x||x.unread) return ""; const w=READ_WORD[x.status]||"not started"; return ["planning","in-progress","building"].includes(x.status)&&!readGoing(r)?"planned, no unit of its own started":w; };
+function readingText(r){ const x=readingOf(r); if(!x) return ""; const rp=ikey(r.unit.issue)[1]||PLAN.repo;
+  if(x.unread) return `its progress is not read on this board: ${esc(rp)}'s own work board has it`;
+  return [`in ${esc(rp)}: <b>${esc(readWord(r))}</b>${readGoing(r)&&x.step&&!["halted","escalated"].includes(x.step)?` (${esc(stepLabel(x.step,{}))})`:""}`,x.chain&&x.chain.total?`${esc(x.chain.landed)} of ${plural(x.chain.total,"unit")} of its own landed`:"",x.asOf?`as of ${day(x.asOf)}`:""].filter(Boolean).join(" · "); }
+/* What holds a roadmap's unit back until its run starts (unit.needs, unit.after; plan/RULES.md §3, "A unit held back"; lib.js heldNeeds(), orderWaits()): the
+   published version it waits for with the unit that gives it, and the units it comes after with nothing linking them. */
+function heldText(r){ if(PLAN.spans!=="repositories"||!r||!r.unit||stateOf(r)!=="pending"||readGoing(r)||(readingOf(r)||{}).status==="landed") return "";
+  const gone=x=>unitLanded(x)||stateOf(x)==="dropped"||(readingOf(x)||{}).status==="landed", nd=(r.unit.needs||[]).filter(x=>x&&x.out!==true), af=(r.unit.after||[]).map(blockerOf).filter(x=>x.row&&x.row!==r&&!gone(x.row));
+  return [...nd.map(x=>`<b>held</b>: waits for ${x.version?`<code>${esc(x.artifact)}:${esc(x.version)}</code>`:`the next version of <code>${esc(x.artifact)}</code>`} to be published, from ${bref(blockerOf(x.from))}`),af.length?`comes after ${af.map(bref).join(", ")}`:""].filter(Boolean).join(" · "); }
+const readingLine=r=>[heldText(r),readingText(r)].filter(Boolean).map(t=>`<div class="run"><span>${t}</span></div>`).join("");
 function openBlockers(r){ if(!r||!r.unit) return []; return blockersOf(r).filter(x=>!(x.row&&unitLanded(x.row))); }
 const isNext=r=>!!NEXT_ROW&&r===NEXT_ROW;
 /* A merged branch is not shown (plan/RULES.md §3, "Branches"): an issue board stops naming its branch once it has landed, and a
@@ -12048,7 +12260,7 @@ function runPill(L){ const k=runKind(L), d=RUN[k]; return k==="run"?pill(d,"",`r
 const runAt=L=>{ const k=runKind(L); return k==="halted"?(L.resume?`<span>at ${esc(haltLabel(L.resume,runCtx(L)))}</span>`:""):k==="escalated"?(L.resume?`<span>at ${esc(stepLabel(L.resume,runCtx(L)))}</span>`:""):""; };
 const lastQa=L=>{ const q=qaShown(L); return q.length?q[q.length-1]:null; };
 const qaPill=p=>{ const d=QA[p.verdict]||QA.running; return pill(d,"",`${passName(p.pass)} · ${d.label}`)+inPlaceMark(p); };
-function runLine(r){ const L=runOf(r); if(!L) return ""; const q=lastQa(L);
+function runLine(r){ const L=runOf(r); if(!L) return readingLine(r); const q=lastQa(L);
   return `<div class="run">${runPill(L)}${runAt(L)}${q?qaPill(q):""}${L.updated?`<span>updated <span class="nw">${when(L.updated)}</span></span>`:""}</div>`; }
 const runShort=L=>({halted:"⏸ waiting on you",escalated:"⇧ escalated",cancelled:"✕ run cancelled"}[runKind(L)]||`▶ ${stepLabel(L.step,runCtx(L))||"?"}`);
 function runBlock(r,still){ const L=runOf(r); if(!L) return ""; const k=runKind(L), held=k==="halted", steps=L.steps&&L.steps.length?L.steps:STEP_ORDER, qa=qaShown(L);
@@ -12114,13 +12326,15 @@ const NEXT_STEP={qa:`${STEP_NAME.document}, or a Correction or Resolution if the
 /* A tracking board's own step after its plan's merge (plan/RULES.md §3): "sub-issues", each unit being filed as a sub-issue; on an older board also
    "boards", the units' boards laid ahead of their runs, read and drawn only. Their progress is counted from the unit rows (a unit's issue, its board),
    never stored. */
-function unitProgress(R,o,what){ const units=ROWS.filter(r=>r.unit), done=r=>what==="filed"?Number.isInteger(r.unit.issue)&&r.unit.issue>0:!!relLink(r.unit.board), n=units.filter(done).length;
+/* a roadmap's units are the issues it waits on, never its sub-issues (plan.spans) */
+const ROADMAP=()=>PLAN.kind==="tracking"&&PLAN.spans==="repositories", FILED_AS=()=>ROADMAP()?"filed":"filed as sub-issues", EVERY_UNIT=()=>ROADMAP()?"every unit closed":"every sub-issue closed";
+function unitProgress(R,o,what){ const units=ROWS.filter(r=>r.unit), done=r=>what==="filed"?isUnitIssue(r.unit.issue):!!relLink(r.unit.board), n=units.filter(done).length;
   if(!units.length) return `<p>The units come from the architecture; none is on the board yet.</p>`;
   let first=true;
   /* the units at work are the ones whose labels glow (<unit-id>.units; plan/RULES.md §3); a board that names none marks the first to do */
   const lit=CURRENT.some(a=>/\.units$/.test(String(a)));
-  return `<p class="sp-sum">${n} of ${units.length} unit${units.length===1?"":"s"} ${what==="filed"?"filed as sub-issues":"with a board"}</p>`+spList(units.map(r=>{ const d=done(r), cur=!d&&!o.held&&(lit?CURRENT.includes(r.id+".units"):first); if(!d) first=false;
-    return spItem(d?"done":cur?"cur":"todo",dotMark,`${esc(r.unit.n!=null?r.unit.n+". ":"")}${r.unit.issue?pair(r.unit.issue,r.name):codeOnly(r.name)}`,d?(what==="filed"?"filed":"board created"):what==="filed"?"to file":r.unit.issue?"its board to create":"its sub-issue first"); })); }
+  return `<p class="sp-sum">${n} of ${units.length} unit${units.length===1?"":"s"} ${what==="filed"?FILED_AS():"with a board"}</p>`+spList(units.map(r=>{ const d=done(r), cur=!d&&!o.held&&(lit?CURRENT.includes(r.id+".units"):first); if(!d) first=false;
+    return spItem(d?"done":cur?"cur":"todo",dotMark,`${esc(r.unit.n!=null?r.unit.n+". ":"")}${r.unit.issue?pair(r.unit.issue,r.name):codeOnly(r.name)}`,d?(what==="filed"?"filed":"board created"):what==="filed"?"to file":r.unit.issue?"its board to create":ROADMAP()?"its issue first":"its sub-issue first"); })); }
 /* The route a run takes from a Quality Review's findings (wip.qa[].route, wip.remediation.route): every fix minor (easily made,
    no fallout), fixed on the spot with no additional review (a Correction); otherwise a Correction, or a plan re-pass then the fixes (a
    Resolution), and the next review (at most three in all). The routes' ids name no role (GUIDANCE.md §4, "No internal names"): "remediation" and "re-plan-then-remediation";
@@ -12249,7 +12463,8 @@ const PANEL={
   /* on the route line (oneBranchOf(); plan/RULES.md §3, "The units' own runs"): no plan lands first; the plan's documents are on the branch,
      each unit lands into it, and the tracking issue's own landing, after the last of them, merges it into the default branch. The plan's Document stages, recorded
      at this step on that line (wip.document), are listed, their Legend entries in the Panel's set (o.keys) */
-  "sub-issues":(R,o)=>{ if(!oneBranchOf(R)) return `<p>The plan has landed: each unit of its architecture is filed as a sub-issue of this one. A unit's board appears when its run starts.</p>`+unitProgress(R,o,"filed");
+  "sub-issues":(R,o)=>{ if(ROADMAP()) return `<p>The plan has landed: each unit of its architecture is filed in its own repository, as an issue this one waits on.</p>`+unitProgress(R,o,"filed");
+    if(!oneBranchOf(R)) return `<p>The plan has landed: each unit of its architecture is filed as a sub-issue of this one. A unit's board appears when its run starts.</p>`+unitProgress(R,o,"filed");
     const b=lineIntoOf(R), at=b?`the branch <code>${esc(b)}</code>`:"its branch", ts=R.document&&Array.isArray(R.document.tasks)?R.document.tasks.filter(x=>x&&typeof x==="object"):[];
     return `<p>The plan's documents are on ${at}: each unit of its architecture is filed as a sub-issue of this one; each unit lands into that branch, and the tracking issue's own landing, after the last of them, merges the branch into the default branch. A unit's board appears when its run starts.</p>`
       +(ts.length?`<p class="sp-sum">The plan's Document stages: ${ts.filter(x=>x.state==="done").length} of ${ts.length} done</p>`+subItems(ts,o,o.keys||new Set(),"document","stage"):"")+unitProgress(R,o,"filed"); },
@@ -12538,7 +12753,7 @@ const boardStep=(P,s)=>P&&P.kind==="tracking"&&s==="plan"?"landing":s;
 /* a small fix's line has no research step: what the research step would hold there (its gap milestone) is its plan step's (lib.js lineStep()) */
 const lineStep=(P,s)=>s==="research"&&P&&P.wip&&Array.isArray(P.wip.steps)&&P.wip.steps.length&&!P.wip.steps.includes("research")?"plan":s;
 const milestoneStep=(P,m)=>boardStep(P,lineStep(P,trailStep(m&&m.label)||(m&&m.column==="considered"?(P.kind==="tracking"?"architecture":"plan"):MILESTONE_STEP[m&&m.column]||null)));
-function unitCountOf(P,s){ const u=(Array.isArray(P.rows)?P.rows:[]).filter(r=>r&&r.unit); return {done:u.filter(r=>s==="sub-issues"?Number.isInteger(r.unit.issue)&&r.unit.issue>0:typeof r.unit.board==="string"&&!!r.unit.board.trim()).length,total:u.length}; }
+function unitCountOf(P,s){ const u=(Array.isArray(P.rows)?P.rows:[]).filter(r=>r&&r.unit); return {done:u.filter(r=>s==="sub-issues"?isUnitIssue(r.unit.issue):typeof r.unit.board==="string"&&!!r.unit.board.trim()).length,total:u.length}; }
 function reconStep(P,s){ const w=(P&&P.wip)||{}, R={reconstructed:true,ended:null,trail:[],milestones:[]}, cp=v=>v==null?v:JSON.parse(JSON.stringify(v)), ne=v=>Array.isArray(v)?v.length>0:v!=null&&typeof v==="object";
   const later=d=>{ if(okStamp(d)&&(R.ended==null||Date.parse(d)>Date.parse(R.ended))) R.ended=d; };
   (Array.isArray(P.trail)?P.trail:[]).forEach(t=>{ if(!t||typeof t.label!=="string"||!t.label.trim()||boardStep(P,trailStep(t.label))!==s) return; R.trail.push({date:t.date||null,label:t.label,...(typeof t.ref==="string"&&t.ref.trim()?{ref:t.ref}:{})}); later(t.date); });
@@ -12595,7 +12810,7 @@ const PAST={
   "state-boards":V=>`<p>The state boards were brought up on the branch as built, stamped at its head, and committed there before the merge.</p>`,
   merge:V=>{ const pr=V.event&&V.event.name==="merge"&&/PR #(\d+)/.exec(String(V.event.note||"")); return `<p>The pull request${pr?` ${prlink(pr[1])}`:""} was merged.</p>`; },
   /* on the route line the visit also froze the plan's Document stages (V.document; plan/RULES.md §3, "Finished steps"), listed as they stood */
-  "sub-issues":(V,o,keys)=>(V.units?`<p class="sp-sum">${V.units.done} of ${V.units.total} unit${V.units.total===1?"":"s"} filed as sub-issues</p>`:"")
+  "sub-issues":(V,o,keys)=>(V.units?`<p class="sp-sum">${V.units.done} of ${V.units.total} unit${V.units.total===1?"":"s"} ${FILED_AS()}</p>`:"")
     +(V.document&&Array.isArray(V.document.tasks)&&V.document.tasks.some(x=>x&&typeof x==="object")?(ts=>`<p class="sp-sum">The plan's Document stages: ${ts.filter(x=>x.state==="done").length} of ${ts.length} done</p>`+subItems(ts,{...(o||{}),past:true},keys||new Set(),"document","stage"))(V.document.tasks.filter(x=>x&&typeof x==="object")):""),
   boards:V=>V.units?`<p class="sp-sum">${V.units.done} of ${V.units.total} unit${V.units.total===1?"":"s"} with a board</p>`:"",
   _:V=>V.detail?`<p>${rich(V.detail)}</p>`:""};
@@ -12710,7 +12925,7 @@ function chainCounts(){ const units=ROWS.filter(r=>r.unit), out=k=>count(units,r
    counted apart beside it. The phase's Card draws it with each chevron the unit's name linking its board or issue, its system's swatch and its
    marks (o.marks: the FullPulse, the Ring alone while held, the still up-next mark with its Tag). The header's chain Chip draws it unmarked, each
    chevron the unit's issue number the sentence beside it names (a lone #n, opening the board). */
-const chainUnitState=r=>unitLanded(r)?"done":(rowActive(r)&&!LANDED&&!STOPPED)||["complete","in-progress","partially-built"].includes(stateOf(r))?"cur":"todo";
+const chainUnitState=r=>unitLanded(r)?"done":((rowActive(r)||readsGoing(r))&&!LANDED&&!STOPPED)||["complete","in-progress","partially-built"].includes(stateOf(r))?"cur":"todo";
 function chainSteps(rows,o){ o=o||{}; if(!rows.length) return "";
   return `<ol class="stepbar" aria-label="#${esc(PLAN.issue)}: its units in landing order">${rows.map(r=>{ const st=chainUnitState(r), on=rowActive(r)&&!LANDED&&!STOPPED, comp=st==="cur"&&stateOf(r)==="complete", next=!!o.marks&&st==="todo"&&isNext(r);
     const mark=!o.marks?"":on?(PAUSED||runPaused(r)?" held":" fullpulse"):next?" upnext-ring":"", word=st==="done"?"landed":comp?"complete, not merged":st==="cur"?"in progress":"to come";
@@ -12720,7 +12935,7 @@ function chainSteps(rows,o){ o=o||{}; if(!rows.length) return "";
 function chainChip(){ const {units,counted,landed,M,extra}=chainCounts();
   const cur=LANDED||STOPPED?[]:units.filter(unitGoing);
   const done=LANDED||(M>0&&landed===M), started=landed>0||cur.length>0||units.some(r=>stateOf(r)==="complete");
-  const runWord=r=>{ const L=runOf(r); if(!L) return "in progress"; const k=runKind(L); return k==="halted"?"waiting on you":k==="escalated"?"escalated":k==="cancelled"?"run cancelled":`in progress${L.step?` (${esc(stepLabel(L.step,runCtx(L)))})`:""}`; }; /* the unit's step by its name, as its run Pill names it (GUIDANCE.md §4, "A qa pass is named "Quality Review N"") */
+  const runWord=r=>{ const L=runOf(r); if(!L) return readsGoing(r)?readWord(r):"in progress"; const k=runKind(L); return k==="halted"?"waiting on you":k==="escalated"?"escalated":k==="cancelled"?"run cancelled":`in progress${L.step?` (${esc(stepLabel(L.step,runCtx(L)))})`:""}`; }; /* the unit's step by its name, as its run Pill names it (GUIDANCE.md §4, "A qa pass is named "Quality Review N"") */
   const u=r=>r.unit.issue?ilink(r.unit.issue):esc(r.unit.slug||r.id);
   let txt;
   if(done) txt=[`<b>${CLOSED?"closed":"landed"}</b> · ${landed} of ${M}`,...extra];
@@ -12837,7 +13052,7 @@ function renderWip(){
   /* the landing, from one record (plan/RULES.md §3, "The units' landings"): asBuilt when it records a pull request or a merge (a landed tracking board's is its last
      unit's), else wip.landing (a tracking plan's own merge); never the pull request of one beside the merge of the other */
   const a0=PLAN.asBuilt||{}, Ld0=WIP.landing||{}, Lsrc=(a0.pr||a0.merge)?a0:Ld0;
-  if(CLOSED) facts.push(`<span><span class="l">closed</span>${[PLAN.closed.at?when(PLAN.closed.at):"","every sub-issue closed, no merge of its own"].filter(Boolean).join(" · ")}</span>`);
+  if(CLOSED) facts.push(`<span><span class="l">closed</span>${[PLAN.closed.at?when(PLAN.closed.at):"",`${EVERY_UNIT()}, no merge of its own`].filter(Boolean).join(" · ")}</span>`);
   else if(LANDED) facts.push(`<span><span class="l">landed</span>${[Lsrc.pr?prlink(Lsrc.pr):"",Lsrc.merge?`merge ${clink(Lsrc.merge)}`:"",Lsrc.version?esc(Lsrc.version):"",Lsrc.date?when(Lsrc.date):""].filter(Boolean).join(" · ")}</span>`);
   /* the open research questions, and how many have returned (plan/RULES.md §3) */
   const rf=LANDED||STOPPED?"":researchFact(WIP); if(rf) facts.unshift(rf);
@@ -12936,7 +13151,7 @@ function renderWip(){
   if(runHeldAny) legend.push(`<span><i class="runbar halt"></i>yellow edge: that run waits on you</span>`);
   if(runs.length) legend.push(runKeys(runs));
   if(TRACKING&&!LANDED){ const act=ROWS.filter(r=>r.unit&&rowActive(r)); if(act.some(r=>!PAUSED&&!runPaused(r))) legend.push(KEY_GLOW); if(act.some(r=>PAUSED||runPaused(r))) legend.push(KEY_HELD); }
-  if(LANDED) legend.push(CLOSED?`<span>${pill({g:"✓",cls:"good",label:"closed"})} every sub-issue closed, no merge of its own; nothing in a FullPulse</span>`:`<span>${pill({g:"✓",cls:"good",label:"landed"})} merged; nothing in a FullPulse</span>`);
+  if(LANDED) legend.push(CLOSED?`<span>${pill({g:"✓",cls:"good",label:"closed"})} ${EVERY_UNIT()}, no merge of its own; nothing in a FullPulse</span>`:`<span>${pill({g:"✓",cls:"good",label:"landed"})} merged; nothing in a FullPulse</span>`);
   /* a cancelled board draws no steps (its strip red, its mark ✕ Cancelled): its Legend says so, so it is never empty */
   if(st==="cancelled") legend.push(`<span>${pill({g:"✕",cls:"critical",label:"cancelled"})} red strip: the run was cancelled before it landed; nothing in a FullPulse</span>`);
   const qv=[...new Set(qa.map(p=>p.verdict))].filter(v=>QA[v]); qv.forEach(v=>legend.push(`<span>${pill(QA[v])} ${REVIEW} verdict</span>`)); legend.push(inPlaceKeys(qa));
@@ -13204,8 +13419,10 @@ const countLabel=(n,one,many)=>`<span class="count-label${Number(n)?"":" zero"}"
 const landingOf=r=>{ if(!r||!r.unit) return {}; const L=r.unit.landing&&typeof r.unit.landing==="object"?r.unit.landing:{}, b=r.asBuilt||{}, pr=L.pr||b.pr, m=L.merge||b.merge;
   return {pr:Number.isInteger(+pr)&&+pr>0?+pr:null, merge:typeof m==="string"&&/^[0-9a-f]{7,40}$/i.test(m)?m:null}; };
 const landingChips=r=>{ const {pr,merge}=landingOf(r); if(!pr&&!merge) return "";
-  const prC=pr?(REPO?`<a class="pr-chip" href="${esc(REPO)}/pull/${pr}" target="_blank" rel="noopener" title="the unit's pull request">PR #${pr}</a>`:`<span class="pr-chip" title="the unit's pull request">PR #${pr}</span>`):"";
-  const mC=merge?(REPO?`<a class="merge-chip" href="${esc(REPO)}/commit/${esc(merge)}" target="_blank" rel="noopener" title="the unit's merge commit ${esc(merge)}">merge ${esc(merge.slice(0,7))}</a>`:`<span class="merge-chip" title="the unit's merge commit ${esc(merge)}">merge ${esc(merge.slice(0,7))}</span>`):"";
+  /* a unit in another repository landed there: its pull request and its merge are that repository's */
+  const away=r.unit&&ikey(r.unit.issue)[1], at=away?`https://github.com/${away}`:REPO;
+  const prC=pr?(at?`<a class="pr-chip" href="${esc(at)}/pull/${pr}" target="_blank" rel="noopener" title="the unit's pull request">PR #${pr}</a>`:`<span class="pr-chip" title="the unit's pull request">PR #${pr}</span>`):"";
+  const mC=merge?(at?`<a class="merge-chip" href="${esc(at)}/commit/${esc(merge)}" target="_blank" rel="noopener" title="the unit's merge commit ${esc(merge)}">merge ${esc(merge.slice(0,7))}</a>`:`<span class="merge-chip" title="the unit's merge commit ${esc(merge)}">merge ${esc(merge.slice(0,7))}</span>`):"";
   return `<div class="landing-chips">${prC}${mC}</div>`; };
 const whereChip=r=>r&&r.where?`<span class="where-chip" title="where">${codeOnly(r.where)}</span>`:"";
 const baselineChip=b=>{ const sha=b&&b.sha?String(b.sha):""; if(!sha) return ""; const t=`the baseline${b.ref?`: ${esc(b.ref)}`:""}`; return /^[0-9a-f]{7,40}$/i.test(sha)&&REPO?`<a class="baseline-chip" href="${esc(REPO)}/commit/${esc(sha)}" target="_blank" rel="noopener" title="${t}">at ${esc(sha)}</a>`:`<span class="baseline-chip" title="${t}">at ${esc(sha)}</span>`; };
@@ -13406,7 +13623,7 @@ function testRows(x){ const ids=Array.isArray(x.e.rows)?x.e.rows.filter(v=>typeo
   if(!x.u) return `verifies ${ids.map(id=>{ const r=ROWS.find(y=>y.id===id); return r?`<a href="#${esc(id)}.built" data-go-row="${esc(id)}">${codeOnly(r.name)}</a>`:esc(id); }).join(", ")}`;
   const b=unitTestsBoard(x.u), names=(x.u.unit.tests&&x.u.unit.tests.rowNames)||{}; return `verifies ${ids.map(id=>b?`<a href="${esc(b)}#${esc(id)}.built">${codeOnly(names[id]||id)}</a>`:codeOnly(names[id]||id)).join(", ")} (on its board)`; }
 /* a unit's number and title, the pair of plan/RULES.md §1: the number opens GitHub, the title its board's Tests tab */
-const unitPairTests=(r,sub)=>{ const b=unitTestsBoard(r), n=r.unit.issue; return `${r.unit.n!=null?esc(r.unit.n)+". ":""}${n?ext(ghUrl(n),"#"+esc(n))+" ":""}${b?`<a href="${esc(b)}#tests.${esc(sub)}" title="${n?"#"+esc(n)+": ":""}its board's Tests tab">${codeOnly(r.name)}</a>`:codeOnly(r.name)}`; };
+const unitPairTests=(r,sub)=>{ const b=unitTestsBoard(r), n=r.unit.issue; return `${r.unit.n!=null?esc(r.unit.n)+". ":""}${n?ext(ghUrl(n),ilabel(n))+" ":""}${b?`<a href="${esc(b)}#tests.${esc(sub)}" title="${n?"#"+esc(n)+": ":""}its board's Tests tab">${codeOnly(r.name)}</a>`:codeOnly(r.name)}`; };
 function testCard(x,used){ const e=x.e, lv=tlOf(e), rk=resOf(e), rows=testRows(x); used.levels.add(lv); used.res.add(rk);
   return `<div class="tcard tl-${lv}" role="button" tabindex="0" data-tk="${esc(testKey(x))}" aria-label="${esc(e.class)}: ${esc(TLV[lv])}, ${esc(TRES[rk].label)}"><div class="th"><code class="cn" title="${esc(e.class)}">${esc(simpleName(e.class))}</code>${pill(TRES[rk],"",resWord(e))}</div>${testFolder(e)?`<div class="pk">${esc(testFolder(e))}</div>`:""}<div class="tm">${[e.module?esc(e.module):"",Number.isInteger(e.tests)?`${e.tests} test${e.tests===1?"":"s"}`:"tests not counted",e.stage?`stage ${esc(e.stage)}`:"",e.result&&e.result.pass?esc(passName(e.result.pass)):""].filter(Boolean).join(" · ")}</div>${resNote(e)?`<div class="tn">${rich(resNote(e))}</div>`:""}${rows?`<div class="tr">${rows}</div>`:""}${x.u?`<div class="tu">unit ${unitPairTests(x.u,x.sub)}</div>`:""}</div>`; }
 function testGroups(items,used){ return TLV_ORDER.map(lv=>{ const g=items.filter(x=>tlOf(x.e)===lv); if(!g.length) return ""; const n=g.reduce((s,x)=>s+(Number.isInteger(x.e.tests)?x.e.tests:0),0);
@@ -13726,12 +13943,12 @@ function renderChain(){
   let s=`<svg class="chainsvg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Units and what blocks them"><defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>`;
   units.forEach(r=>deps(r).forEach(b=>{ const p=pos.get(b.id), q=pos.get(r.id); const x1=p.x+W,y1=p.y+H/2,x2=q.x-2,y2=q.y+H/2,mx=(x1+x2)/2; s+=`<path class="edge${unitLanded(b)?"":" todo"}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" marker-end="url(#arr)"/>`; }));
   units.forEach(r=>{ const p=pos.get(r.id), st=stateOf(r), S=STATES[st], act=rowActive(r)&&!LANDED&&!STOPPED?(PAUSED||runPaused(r)?" held":" fullpulse"):isNext(r)?" upnext-ring":"", L=runOf(r);
-    s+=`<g class="unit-card ${S.cls}${st==="pending"?" pending":""}${act}" data-row="${esc(r.id)}" data-sys="${esc(r.system)}" tabindex="0" role="button" aria-label="Unit ${esc(r.unit.n)}: ${nameText(r)}, ${S.label}${L?`, its run: ${esc(runShort(L).slice(2))}`:""}" transform="translate(${p.x},${p.y})"><rect class="box" width="${W}" height="${H}" rx="5"/><rect class="bar" width="5" height="${H}" rx="2"/>${st!=="pending"?`<rect class="st" x="${W-6}" width="6" height="${H}" rx="2"/>`:""}<text class="t" x="12" y="19">${esc(r.unit.n)} · ${esc((r.unit.slug||r.id).slice(0,chars))}</text><text class="s" x="12" y="37">${esc(fit(`${r.unit.issue?`#${r.unit.issue} · `:"not filed yet · "}${L?runShort(L):`${S.g} ${S.label}`}`,Math.floor((W-24)/6.2)))}</text>${isNext(r)?`<rect class="tagbox" x="${W-60}" y="-7" width="54" height="14" rx="3"/><text class="tagtx" x="${W-33}" y="3" text-anchor="middle">UP NEXT</text>`:""}${(typeof hook==="function"?hook("chain-card",r,{w:W,h:H}):"")}</g>`; });
+    s+=`<g class="unit-card ${S.cls}${st==="pending"?" pending":""}${act}" data-row="${esc(r.id)}" data-sys="${esc(r.system)}" tabindex="0" role="button" aria-label="Unit ${esc(r.unit.n)}: ${nameText(r)}, ${S.label}${L?`, its run: ${esc(runShort(L).slice(2))}`:readsGoing(r)?`, in its repository: ${esc(readWord(r))}`:""}" transform="translate(${p.x},${p.y})"><rect class="box" width="${W}" height="${H}" rx="5"/><rect class="bar" width="5" height="${H}" rx="2"/>${st!=="pending"?`<rect class="st" x="${W-6}" width="6" height="${H}" rx="2"/>`:""}<text class="t" x="12" y="19">${esc(r.unit.n)} · ${esc((r.unit.slug||r.id).slice(0,chars))}</text><text class="s" x="12" y="37">${esc(fit(`${r.unit.issue?`${iword(r.unit.issue)} · `:"not filed yet · "}${L?runShort(L):readsGoing(r)?`▶ ${readWord(r)}`:`${S.g} ${S.label}`}`,Math.floor((W-24)/6.2)))}</text>${isNext(r)?`<rect class="tagbox" x="${W-60}" y="-7" width="54" height="14" rx="3"/><text class="tagtx" x="${W-33}" y="3" text-anchor="middle">UP NEXT</text>`:""}${(typeof hook==="function"?hook("chain-card",r,{w:W,h:H}):"")}</g>`; });
   s+=`</svg>`;
   $("#chain-frame").innerHTML=s; paint($("#chain-frame"));
   document.querySelectorAll(".chainsvg .unit-card").forEach(g=>{ const go=()=>{ document.querySelectorAll(".chainsvg .unit-card.sel").forEach(e=>e.classList.remove("sel")); g.classList.add("sel"); INSPECTED={k:"unit",row:g.dataset.row}; inspectBuilt(ROWS.find(x=>x.id===g.dataset.row)); }; g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); });
   const usedSt=[...new Set(units.map(stateOf))];
-  $("#chain-key").innerHTML=sysKey(units.map(r=>r.system))+Object.keys(STATES).filter(k=>usedSt.includes(k)&&k!=="pending").map(k=>`<span>${badge(k)} ${["as-planned","amended","deviated"].includes(k)?"landed: ":""}${esc(stateDescOf(k,units))}</span>`).join("")+(usedSt.includes("pending")?`<span><i class="pln"></i>dashed: unit not built</span>`:"")+`<span><i class="ln"></i>arrow: blocks</span>`+(units.some(r=>deps(r).some(b=>!unitLanded(b)))?`<span><i class="ln dash"></i>dashed arrow: its blocker has not landed</span>`:"")+(!LANDED&&!STOPPED&&units.some(r=>rowActive(r)&&!PAUSED&&!runPaused(r))?`<span><i class="gl"></i>accent fill, breathing: the unit being worked on now</span>`:"")+(!LANDED&&!STOPPED&&units.some(r=>rowActive(r)&&(PAUSED||runPaused(r)))?`<span><i class="hold"></i>active unit, paused while its run waits on you</span>`:"")+(units.some(runOf)?`<span>▶ step · ⏸ waiting on you: a unit in progress, its own run from its board</span>`:"")+(NEXT_ROW?`<span><i class="nx"></i>${TAG_NEXT} still outer Ring: the next unit, not started</span>`:"");
+  $("#chain-key").innerHTML=sysKey(units.map(r=>r.system))+Object.keys(STATES).filter(k=>usedSt.includes(k)&&k!=="pending").map(k=>`<span>${badge(k)} ${["as-planned","amended","deviated"].includes(k)?"landed: ":""}${esc(stateDescOf(k,units))}</span>`).join("")+(usedSt.includes("pending")?`<span><i class="pln"></i>dashed: unit not built</span>`:"")+`<span><i class="ln"></i>arrow: blocks</span>`+(units.some(r=>deps(r).some(b=>!unitLanded(b)))?`<span><i class="ln dash"></i>dashed arrow: its blocker has not landed</span>`:"")+(!LANDED&&!STOPPED&&units.some(r=>rowActive(r)&&!PAUSED&&!runPaused(r))?`<span><i class="gl"></i>accent fill, breathing: the unit being worked on now</span>`:"")+(!LANDED&&!STOPPED&&units.some(r=>rowActive(r)&&(PAUSED||runPaused(r)))?`<span><i class="hold"></i>active unit, paused while its run waits on you</span>`:"")+(units.some(runOf)?`<span>▶ step · ⏸ waiting on you: a unit in progress, its own run from its board</span>`:"")+(units.some(readsGoing)?`<span>▶ its progress in words: a unit read from its own repository's work board</span>`:"")+(NEXT_ROW?`<span><i class="nx"></i>${TAG_NEXT} still outer Ring: the next unit, not started</span>`:"");
   { const k=(typeof hook==="function"?hook("chain-legend"):""); if(k) $("#chain-key").innerHTML+=k; }
 }
 
@@ -13809,10 +14026,10 @@ function renderContext(){
   if(TRACKING){ const units=ROWS.filter(r=>r.unit);
     /* a tracking board nested under another tracking issue names the parent's roadmap item it is (plan.roadmap, lib.js fillRoadmap()):
        the parent, then this issue's item and where it stands among the parent's items; nothing where no source names it */
-    if(rm&&rm.issue){ const its=rm.items||[], k=its.findIndex(i=>i&&i.issue===PLAN.issue), me=k>=0?its[k]:null;
+    if(rm&&rm.issue){ const its=rm.items||[], k=its.findIndex(i=>i&&i.issue===PLAN.issue&&!i.repo), me=k>=0?its[k]:null;
       if(me) cards.push(`<div class="card"><h3>Roadmap item <small>#${esc(rm.issue)}${its.length>1?` · ${k+1} of ${plural(its.length,"item")}`:""}${rm.asOf?` · ${day(rm.asOf)}`:""}</small></h3><ul class="issues"><li><span class="nm">${rm.title?pair(rm.issue,rm.title,null,1):ilink(rm.issue)}</span></li><li><span class="nm">${me.title?pair(me.issue,me.title,null,1):ilink(me.issue)}${rmState(me)} · this board${rmSec(me)}</span></li></ul></div>`); }
-    cards.push(`<div class="card"><h3>Roadmap <small>#${esc(PLAN.issue)} · ${plural(units.length,"unit")}${WIP.updated?` · ${day(WIP.updated)}`:""}</small></h3><ul class="issues">${units.map(r=>`<li><span class="nm">${esc(r.unit.n)}. ${r.unit.issue?pair(r.unit.issue,r.name):codeOnly(r.name)} · ${badge(stateOf(r))}${runOf(r)?` ${runPill(runOf(r))}`:""}${isNext(r)?` ${TAG_NEXT}`:""}</span></li>`).join("")}</ul></div>`); }
-  else if(rm&&rm.issue) cards.push(`<div class="card"><h3>Roadmap <small>${day(rm.asOf||"")}</small></h3><ul class="issues"><li><span class="nm">${rm.title?pair(rm.issue,rm.title,null,1):ilink(rm.issue)}</span></li>${(rm.items||[]).map(i=>`<li><span class="nm">${i.title?pair(i.issue,i.title,null,1):ilink(i.issue)}${rmState(i)}${i.issue===PLAN.issue?" · this board":""}${rmSec(i)}</span></li>`).join("")}</ul></div>`);
+    cards.push(`<div class="card"><h3>Roadmap <small>#${esc(PLAN.issue)} · ${plural(units.length,"unit")}${WIP.updated?` · ${day(WIP.updated)}`:""}</small></h3><ul class="issues">${units.map(r=>`<li><span class="nm">${esc(r.unit.n)}. ${r.unit.issue?pair(r.unit.issue,r.name):codeOnly(r.name)} · ${badge(stateOf(r))}${runOf(r)?` ${runPill(runOf(r))}`:""}${isNext(r)?` ${TAG_NEXT}`:""}${readingLine(r)}</span></li>`).join("")}</ul></div>`); }
+  else if(rm&&rm.issue) cards.push(`<div class="card"><h3>Roadmap <small>${day(rm.asOf||"")}</small></h3><ul class="issues"><li><span class="nm">${rm.title?pair(rm.issue,rm.title,null,1):ilink(rm.issue)}</span></li>${(rm.items||[]).map(i=>`<li><span class="nm">${i.title?pair(i.issue,i.title,i.repo||null,1):ilink(i.issue,i.repo)}${rmState(i)}${i.issue===PLAN.issue&&!i.repo?" · this board":""}${rmSec(i)}</span></li>`).join("")}</ul></div>`);
   /* a sub-issue's board whose roadmap is not filled yet (embed.js fills it from the repository roadmap, lib.js fillRoadmap();
      plan/RULES.md §2, "The Context's roadmap"): its parent tracking issue claims it, so the card names the parent and its board; "no tracking parent" only
      where there is none */
@@ -14115,7 +14332,7 @@ try{ (function(){
   const isN=v=>Number.isInteger(v)&&v>=0, two=v=>Array.isArray(v)&&v.length===2&&v.every(isN), cnt=v=>!!v&&typeof v==="object"&&isN(v.classes)&&isN(v.members);
   const figOf=r=>{ const d=r&&r.unit?r.unit.dump:null; return d&&typeof d==="object"&&!Array.isArray(d)&&isN(d.dumps)&&typeof d.changed==="boolean"&&two(d.lines)&&two(d.classes)&&two(d.members)&&cnt(d.added)&&cnt(d.removed)?d:null; };
   const units=()=>TRACKING&&Array.isArray(ROWS)?ROWS.filter(r=>r&&r.unit):[];
-  const keyOf=r=>issueKey(PLAN.repo,r.unit.issue);
+  const keyOf=unitSel;
   const rm=n=>n?`<span class="dump-rm">−${n}</span>`:"−0";
   const moved=(a,r)=>`+${a} ${rm(r)}`;
   const dumpsWord=d=>d.dumps===1?"the ABI dump":`the ${d.dumps} ABI dumps`;
@@ -14268,10 +14485,10 @@ const WSTATE={"st-landed":"landed","st-complete":"complete · not merged","st-wo
 const units=()=>(Array.isArray(ROWS)?ROWS:[]).filter(r=>r&&r.unit);
 const rowOf=k=>units().find(r=>r.id===k)||null;
 const graphNow=()=>W.graph(units().map(r=>({key:r.id,order:Number(r.unit.n)||0,deps:blockersOf(r).map(x=>x.row).filter(b=>b&&b!==r&&b.unit).map(b=>b.id)})));
-const label=k=>{ const r=rowOf(k); return !r?String(k):r.unit.issue?`#${r.unit.issue}`:`u${r.unit.n}`; };
+const label=k=>{ const r=rowOf(k); if(!r) return String(k); const [n,rp]=ikey(r.unit.issue); return rp?`${rp.split("/")[1].slice(0,2).toUpperCase()}#${n}`:n?`#${n}`:`u${r.unit.n}`; };
 function cls(k){ const r=rowOf(k); if(!r) return "st-pending"; const s=stateOf(r);
   if(unitLanded(r)) return "st-landed"; if(s==="complete") return "st-complete"; if(["dropped","deferred"].includes(s)||leftForLater(r)) return "st-closed";
-  if(rowActive(r)&&!LANDED&&!STOPPED) return "st-work"; if(isNext(r)) return "st-next"; return "st-pending"; }
+  if((rowActive(r)||readsGoing(r))&&!LANDED&&!STOPPED) return "st-work"; if(isNext(r)) return "st-next"; return "st-pending"; }
 function words(k){ const r=rowOf(k), c=cls(k); if(!r) return WSTATE[c]; const s=stateOf(r);
   if(c==="st-closed") return ["dropped","deferred"].includes(s)?STATES[s].label:"left for later";
   if(c==="st-work"&&(PAUSED||runPaused(r))) return "at work · waiting on you";
@@ -14279,8 +14496,8 @@ function words(k){ const r=rowOf(k), c=cls(k); if(!r) return WSTATE[c]; const s=
 const name=k=>{ const r=rowOf(k); if(!r) return esc(k); return `<b>${esc(r.unit.n)} · ${esc(r.unit.slug||r.id)}</b> ${r.unit.issue?ilink(r.unit.issue):"<small>not filed yet</small>"}`; };
 /* a filed unit's selection key, the board's one issue key (issueKey()): marked wherever another display selects it, alone or in a list; a unit
    not filed yet has none. Picking in the drawing selects nothing: the unit chosen on Landing Order stays the centre */
-const selOf=k=>{ const r=rowOf(k); return r&&r.unit.issue?issueKey(PLAN.repo,r.unit.issue):null; };
-const unitWord=r=>`unit ${r.unit.n}${r.unit.issue?` (#${r.unit.issue})`:""}`;
+const selOf=k=>{ const r=rowOf(k); return r&&r.unit.issue?unitSel(r):null; };
+const unitWord=r=>`unit ${r.unit.n}${r.unit.issue?` (${iword(r.unit.issue)})`:""}`;
 /* what the inspector shows of a unit: its waits drawn, or one line when nothing waits on it */
 function body(r){ const G=graphNow(), R=W.reach(G,r.id), c=label(r.id);
   if(!R.n) return `<p class="wait-lede">Nothing on this board waits on unit ${esc(r.unit.n)}.</p>`;
@@ -14411,11 +14628,11 @@ function flowWire(el,id){ if(!el||el.__flowWired) return; el.__flowWired=true;
    them from the repository work board (rows[].unit.dates { created, landed }); a unit landed with no date mirrored is counted, not drawn; a unit
    dropped, deferred or left for later is out of the chain's count and out of the figure. An issue board has no units: nothing is drawn there. */
 const FLOW_ID="flow";
-const flowItems=()=>(TRACKING?ROWS||[]:[]).filter(r=>r&&r.unit&&Number.isInteger(r.unit.issue)).map(r=>{ const d=r.unit.dates&&typeof r.unit.dates==="object"?r.unit.dates:{}, st=stateOf(r);
+const flowItems=()=>(TRACKING?ROWS||[]:[]).filter(r=>r&&r.unit&&isUnitIssue(r.unit.issue)).map(r=>{ const x=readingOf(r)||{}, d=r.unit.dates&&typeof r.unit.dates==="object"?r.unit.dates:{created:x.created,landed:(x.landed||{}).date}, st=stateOf(r);
   return {issue:r.unit.issue,title:r.name||r.unit.slug||"",created:d.created,landed:d.landed,isLanded:!!flowDay(d.landed)||unitLanded(r),closed:["dropped","deferred"].includes(st)||leftForLater(r)}; });
 const flowDate=()=>{ const t=typeof dataStamp==="function"?dataStamp():null; return t?new Date(t).toISOString():((PLAN.asBuilt||{}).date||null); };
 const FLOW_OPTS={what:"unit",closedWords:"dropped, deferred or left for later",lede:"The units on this board, filed and landed, day by day: the band between the two lines is the units still open.",
-  none:"No unit on this board has a filing date mirrored from the repository work board: there is nothing to draw yet.",kicker:"units on this board · one day",key:d=>"flow:"+d,issueKey:r=>issueKey(PLAN.repo,r.issue),link:r=>ilink(r.issue),pair:r=>pair(r.issue,r.title)};
+  none:"No unit on this board has a filing date mirrored from the repository work board: there is nothing to draw yet.",kicker:"units on this board · one day",key:d=>"flow:"+d,issueKey:r=>issueKey(ikey(r.issue)[1]||PLAN.repo,ikey(r.issue)[0]),link:r=>ilink(r.issue),pair:r=>pair(r.issue,r.title)};
 addDisplay({id:FLOW_ID,host:"slot-s17",
   has(){ return flowItems().some(x=>!x.closed&&!!flowDay(x.created)); },
   draw(el){ const xs=flowItems(); if(!xs.length){ el.innerHTML=""; return; } const M=flowModel(xs,flowDate());
@@ -14754,7 +14971,7 @@ addDisplay({id:FP_ID,host:FP_HOST,
   const rsRecords=r=>!TRACKING||!!(r.unit&&r.unit.tests&&typeof r.unit.tests==="object");
   /* a Row's label: on an issue board it opens the Row on the Design Tab; a unit's number opens GitHub, its title its own board's Tests Tab */
   function rsRowLabel(r){ if(!TRACKING) return `<a href="#${esc(r.id)}.built" data-rs-row="${esc(r.id)}">${codeOnly(r.name)}</a>`;
-    const b=unitTestsBoard(r), n=r.unit&&r.unit.issue; return `${r.unit&&r.unit.n!=null?esc(r.unit.n)+". ":""}${n?ext(ghUrl(n),"#"+esc(n))+" ":""}${b?`<a href="${esc(b)}#tests" title="${n?"#"+esc(n)+": ":""}its board's Tests Tab">${codeOnly(r.name)}</a>`:codeOnly(r.name)}`; }
+    const b=unitTestsBoard(r), n=r.unit&&r.unit.issue; return `${r.unit&&r.unit.n!=null?esc(r.unit.n)+". ":""}${n?ext(ghUrl(n),ilabel(n))+" ":""}${b?`<a href="${esc(b)}#tests" title="${n?"#"+esc(n)+": ":""}its board's Tests Tab">${codeOnly(r.name)}</a>`:codeOnly(r.name)}`; }
   const rsClassLink=x=>`<a href="#tests" data-rs-tk="${esc(testKey(x))}" title="${esc(x.e.class)}"><code>${esc(simpleName(x.e.class))}</code></a>`;
   function rsDraw(el){ const M=rsModel(), was=el.querySelector?el.querySelector("details.rs-unlinked"):null, open=!!(was&&was.open), usedRes=new Set(), usedSets=new Set(M.sets);
     const lede=`<p class="lede">${TRACKING?"Each unit against the test sets of its classes linked to a Row; click a Cell for its classes.":"Each Row against the test sets of the classes linked to it; click a Cell for its classes."}</p>`;
@@ -14770,7 +14987,7 @@ addDisplay({id:FP_ID,host:FP_HOST,
       table=`<div class="scroll rs-wrap"><table class="tbl rs"><thead><tr><th scope="col">${TRACKING?"Unit":"Row"}</th>${M.sets.map(lv=>`<th class="rs-set" scope="col"><i class="tlk tl-${lv}" aria-hidden="true"></i>${esc(TLV[lv])}</th>`).join("")}<th scope="col">Linked</th></tr></thead><tbody>${body}</tbody></table></div>`; }
     M.unl.forEach(o=>usedSets.add(tlOf(o.x.e)));
     const unl=M.unl.length?`<details class="rs-unlinked"${open?" open":""}><summary>${plural(M.unl.length,"class","classes")} linked to no Row</summary><ul>${M.unl.map(o=>{ const x=o.x, lv=tlOf(x.e), away=TRACKING?[]:rsIds(x.e);
-      return `<li><i class="tlk tl-${lv}" aria-hidden="true" title="${esc(TLV[lv])}"></i>${rsClassLink(x)}${x.u?`<small>unit ${x.u.unit&&x.u.unit.issue?"#"+esc(x.u.unit.issue):codeOnly(x.u.name)}</small>`:""}${away.length?`<small>names ${away.map(id=>`<code>${esc(id)}</code>`).join(", ")}, not a Row of this board</small>`:""}</li>`; }).join("")}</ul></details>`:"";
+      return `<li><i class="tlk tl-${lv}" aria-hidden="true" title="${esc(TLV[lv])}"></i>${rsClassLink(x)}${x.u?`<small>unit ${x.u.unit&&x.u.unit.issue?ilabel(x.u.unit.issue):codeOnly(x.u.name)}</small>`:""}${away.length?`<small>names ${away.map(id=>`<code>${esc(id)}</code>`).join(", ")}, not a Row of this board</small>`:""}</li>`; }).join("")}</ul></details>`:"";
     const scope=TRACKING?M.rows:ROWS.filter(r=>r.group==="Code"), hit=scope.filter(r=>M.of(r).length);
     const facts=[`${plural(M.X.length,"class","classes")} recorded · ${M.linked.length} linked to a Row`,scope.length?`${TRACKING?"Units":"Code Rows"} with a linked class: ${hit.length} of ${scope.length}`:""].filter(Boolean);
     const legend=[M.linked.length?`<span>${pill(TRES.passed,"<small>t</small>","n")} a Cell: n classes of that test set linked to the ${TRACKING?"unit's Rows":"Row"}, t their tests; its Pill the worst latest result among them</span>`:"",

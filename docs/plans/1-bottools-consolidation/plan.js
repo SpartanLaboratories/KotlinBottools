@@ -5368,15 +5368,42 @@ window.dashboardLive&&window.dashboardLive("plan",
               "visits": [
                 {
                   "step": "interview",
-                  "label": "Interview",
+                  "label": "Interview · visit 1",
                   "family": "planning",
-                  "shade": 100,
+                  "shade": 33,
                   "from": "2026-12-25T16:39:04Z",
                   "to": "2026-12-25T17:06:14Z",
                   "ms": 1630000
+                },
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 2",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-25T17:11:02Z",
+                  "to": "2026-12-25T17:11:34Z",
+                  "ms": 32000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-25T17:11:34Z",
+                  "to": "2026-12-25T17:11:34Z",
+                  "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-25T17:11:34Z",
+                  "to": "2026-12-25T18:24:08Z",
+                  "ms": 4354000
                 }
               ],
-              "activeMs": 1630000,
+              "activeMs": 6016000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
