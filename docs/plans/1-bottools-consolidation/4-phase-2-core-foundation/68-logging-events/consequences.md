@@ -216,6 +216,9 @@ the package is `inline`. No test calls `parse` from another module, so the build
 - **The event-capture helper** moves from core's test sources to core's test fixtures with the first module outside core that
   asserts an event, #6 or #9. That module is also the first that logs with no logging library on its compile classpath.
 - **`CoreEvents` with its two names, the operator's table with its drift test, and the canary test:** #72.
+
+  > **Dated note, 2026-12-25.** Closed by `configuration` (#72)
+  > ([its as-built record, §1](../72-configuration/final-implementation.md#1-what-was-built)).
 - **The runtime's names** join `CoreEvents` with the code that logs them: #7.
 - **The case that asserts the logger's name runs again on Kotlin 2.5.0,** because that name comes from how the compiler compiles
   `EventLog {}`. The move is a follow-up of

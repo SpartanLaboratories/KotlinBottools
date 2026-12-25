@@ -16,6 +16,7 @@
   It is written with the plan and brought up to date once the change is built.
 - **Related:**
   - [`plan.md`](plan.md): the change, file by file;
+  - [`final-implementation.md`](final-implementation.md): the change as built, and what it measured;
   - the phase design, [`../architecture.md`](../architecture.md#79-configuration), §7.9 and §7.10, unit `configuration`
     ([§13.1](../architecture.md#131-the-units), row 9);
   - the phase's findings on the reader, [`../research/configuration-reader.md`](../research/configuration-reader.md);
@@ -59,8 +60,9 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   unknown name ([plan §5.10](plan.md#510-events-and-the-operators-table)), from the logger
   `com.spartanlabs.bottools.config.ConfigSchema`. So the first line that kotlin-logging prints to standard output, which the
   README describes, appears when a bot reads its configuration.
-- **What `:bottools-core:check` gains:** 77 test cases, none of them heavy
-  ([plan §8.7](plan.md#87-sets-and-counts)).
+- **What `:bottools-core:check` gains:** the cases of those classes, none of them heavy.
+  [`final-implementation.md` §3](final-implementation.md#3-measurements) has the number of tests before and after, and what
+  the new ones cost.
 - **The module's test tasks take three things they did not** ([plan §6.11](plan.md#611-the-build-file)): the root folder as a
   system property, `docs/logging-events.md` as an input, and a variable in the tests' environment. An edit of the table
   therefore runs core's tests again.
@@ -87,13 +89,15 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 ### 2.3 Documents and boards
 
-- **The phase design's [§7.9](../architecture.md#79-configuration) takes a dated note**
-  ([plan §6.14](plan.md#614-the-dated-note-in-the-phase-design)) on nine points where the configuration settles more than the
-  section says, or, for the range of the four timeouts, something narrower.
-- **The consequences of #67 and #68** each take a dated note, when this change lands, at the follow-up they leave to it
+- **The phase design's [§7.9](../architecture.md#79-configuration) carries a dated note of 2026-12-25**
+  ([plan §6.14](plan.md#614-the-dated-note-in-the-phase-design)) on ten points. On nine the configuration settles more than
+  the section says, or, for the range of the four timeouts, something narrower. On the tenth it leaves something out: the
+  section has the KDoc of `Secret` name its comparison, and the KDoc does not
+  ([as built](final-implementation.md#the-kdoc-says-more-than-the-plans-text)).
+- **The consequences of #67 and #68** each carry a dated note of 2026-12-25 at the follow-up they left to this change
   ([#67, §6](../67-text-codecs/consequences.md#6-follow-ups), [#68, §6](../68-logging-events/consequences.md#6-follow-ups)).
-- **The phase's own [`consequences.md`](../consequences.md)** gains the line that links this document, in its §4, when the
-  change lands.
+- **The phase's own [`consequences.md`](../consequences.md#4-sibling-units-and-neighbouring-issues)** links this document in
+  its §4.
 - **The phase research on the reader** stays as written.
 - **The state boards** under `docs/dashboards/` are regenerated from the code when the work lands.
 - **The work boards** of this issue and of the issues above it (#4, #1) record the change; they are generated.
@@ -169,9 +173,10 @@ What the change takes from other units, and what it provides to them, is in
 - **The table of events is held to the code for its names, levels and fields only.** When an event is logged and what a
   field means are prose, which no test reads.
 - **How the README, the table and the API reference read** is not tested
-  ([plan §8.9](plan.md#89-what-is-not-automated)).
+  ([plan §8.9](plan.md#89-what-is-not-automated)), and no test compiles their code examples. The examples compiled once, by
+  hand ([`final-implementation.md` §3.3](final-implementation.md#33-what-was-tried-by-hand)).
 
-**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), each with what settles it:
+**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them, each with what settles it:
 
 | Assumption | Outcome |
 |---|---|

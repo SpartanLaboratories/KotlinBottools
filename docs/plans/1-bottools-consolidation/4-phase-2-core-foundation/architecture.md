@@ -881,6 +881,9 @@ operator's input. The reader never throws on input.
 >   escape is a `ConfigFailure` of one problem without a key.
 > - **An exception that a check throws leaves `read`.** A check is given values that were already read, so its exception
 >   is a fault of the check. "The reader never throws on input" holds for the keys, their parsers and the files.
+> - **The KDoc of `Secret` does not name the comparison.** It says that equality is by the text, and that nothing is promised
+>   about how long a comparison takes. The comparison is the one named above
+>   ([as built](72-configuration/final-implementation.md#the-kdoc-says-more-than-the-plans-text)).
 
 ```mermaid
 sequenceDiagram

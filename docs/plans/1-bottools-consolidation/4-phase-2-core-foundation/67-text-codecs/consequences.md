@@ -266,6 +266,9 @@ Each with its owner:
   > **Dated note, 2026-12-24.** Closed by `typed-settings` (#70)
   > ([its as-built record, §1](../70-typed-settings/final-implementation.md#1-what-was-built)).
 - **The configuration reader** and `BotConfig`'s value types, which hold a `TextParser<T>`: #72.
+
+  > **Dated note, 2026-12-25.** Closed by `configuration` (#72)
+  > ([its as-built record, §1](../72-configuration/final-implementation.md#1-what-was-built)).
 - **The legacy property commands,** replaced by `property<T>(setting)`: the command model (#5); the files leave with
   `legacy/` in Phase 17 (#16).
 - **One shared `inBothContexts` and `assertSuccess`** for the cross-module guards of `bottools-data-sqlite`, extracted into a

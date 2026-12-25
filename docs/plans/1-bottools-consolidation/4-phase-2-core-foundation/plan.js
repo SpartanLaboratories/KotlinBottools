@@ -8537,8 +8537,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "live": {
           "step": "document",
           "since": "2026-12-25T19:11:17Z",
-          "updated": "2026-12-25T19:11:17Z",
-          "detail": "Document: 0 of 7 stages done; Documentation review current.",
+          "updated": "2026-12-25T20:06:53Z",
+          "detail": "Document: 5 of 7 stages done.",
           "steps": [
             "sizing",
             "interview",
@@ -8614,8 +8614,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "branch": "feat/issue-72-configuration",
           "event": {
             "name": "document",
-            "at": "2026-12-25T19:11:17Z",
-            "note": "0 of 7 stages done"
+            "at": "2026-12-25T20:06:53Z",
+            "note": "5 of 7 stages done"
           },
           "interview": [
             {
@@ -8936,28 +8936,35 @@ window.dashboardLive&&window.dashboardLive("plan",
               {
                 "id": "documentation-review",
                 "name": "Documentation review",
-                "state": "current",
-                "started": "2026-12-25T19:11:17Z"
+                "state": "done",
+                "started": "2026-12-25T19:11:17Z",
+                "finished": "2026-12-25T19:29:21Z"
               },
               {
                 "id": "reconcile-documentation",
                 "name": "Reconcile documentation",
-                "state": "todo"
+                "state": "done",
+                "started": "2026-12-25T19:29:21Z",
+                "finished": "2026-12-25T19:44:31Z"
               },
               {
                 "id": "dokka-check",
                 "name": "Dokka check",
-                "state": "todo"
+                "state": "done",
+                "finished": "2026-12-25T19:44:31Z"
               },
               {
                 "id": "reconcile-plan",
                 "name": "Reconcile plan",
-                "state": "todo"
+                "state": "done",
+                "started": "2026-12-25T19:44:31Z",
+                "finished": "2026-12-25T20:06:53Z"
               },
               {
                 "id": "readme-changelog",
                 "name": "README and CHANGELOG",
-                "state": "todo"
+                "state": "done",
+                "finished": "2026-12-25T20:06:53Z"
               },
               {
                 "id": "state-boards",
