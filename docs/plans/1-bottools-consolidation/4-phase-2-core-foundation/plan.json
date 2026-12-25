@@ -8534,9 +8534,9 @@
         "folder": "72-configuration/",
         "live": {
           "step": "qa",
-          "since": "2026-12-25T18:46:15Z",
-          "updated": "2026-12-25T18:46:15Z",
-          "detail": "Quality Review 1 running.",
+          "since": "2026-12-25T18:55:58Z",
+          "updated": "2026-12-25T18:55:58Z",
+          "detail": "Quality Review 2 running.",
           "steps": [
             "sizing",
             "interview",
@@ -8556,9 +8556,25 @@
           "qa": [
             {
               "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T18:53:05Z",
+              "findings": {
+                "test": 10,
+                "code": 0
+              },
+              "severity": {
+                "minor": 2,
+                "other": 8
+              },
+              "route": "remediation",
+              "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
+            },
+            {
+              "pass": 2,
               "verdict": "running",
               "date": "2026-12-25",
-              "at": "2026-12-25T18:46:15Z",
+              "at": "2026-12-25T18:55:58Z",
               "findings": {}
             }
           ],
@@ -8567,8 +8583,8 @@
           "branch": "feat/issue-72-configuration",
           "event": {
             "name": "qa-pass",
-            "at": "2026-12-25T18:46:15Z",
-            "note": "Quality Review 1: running"
+            "at": "2026-12-25T18:55:58Z",
+            "note": "Quality Review 2: running"
           },
           "interview": [
             {
@@ -8871,6 +8887,25 @@
               "result": "passed"
             }
           ],
+          "remediation": {
+            "pass": 1,
+            "route": "remediation",
+            "steps": [
+              {
+                "id": "fixes",
+                "name": "Fixes for Quality Review 1's findings",
+                "state": "done",
+                "finished": "2026-12-25T18:55:58Z",
+                "report": "Thirteen test cases were added for the gaps found, and the comments and README now say that a problem never holds the text read for a key. The core module's checks pass with 776 tests."
+              },
+              {
+                "id": "review",
+                "name": "Quality Review 2",
+                "state": "current",
+                "started": "2026-12-25T18:55:58Z"
+              }
+            ]
+          },
           "history": {
             "sizing": [
               {
@@ -9339,6 +9374,89 @@
                   }
                 ]
               }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-25T18:46:15Z",
+                "ended": "2026-12-25T18:53:05Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-25T18:46:15Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-25",
+                    "at": "2026-12-25T18:53:05Z",
+                    "findings": {
+                      "test": 10,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 8
+                    },
+                    "route": "remediation",
+                    "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-25T18:53:05Z",
+                "ended": "2026-12-25T18:55:58Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-25T18:55:58Z",
+                  "note": "1 of 2 stages done; the next current"
+                },
+                "detail": "Thirteen test cases were added for the gaps found, and the comments and README now say that a problem never holds the text read for a key. The core module's checks pass with 776 tests.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 1's findings",
+                      "state": "done",
+                      "finished": "2026-12-25T18:55:58Z",
+                      "report": "Thirteen test cases were added for the gaps found, and the comments and README now say that a problem never holds the text read for a key. The core module's checks pass with 776 tests."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 2",
+                      "state": "current",
+                      "started": "2026-12-25T18:55:58Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-25",
+                    "at": "2026-12-25T18:53:05Z",
+                    "findings": {
+                      "test": 10,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 8
+                    },
+                    "route": "remediation",
+                    "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
+                  }
+                ]
+              }
             ]
           },
           "rowNames": {
@@ -9377,7 +9495,7 @@
           }
         },
         "tests": {
-          "updated": "2026-12-25T18:42:34Z",
+          "updated": "2026-12-25T18:55:58Z",
           "added": [
             {
               "class": "SecretTest",
@@ -9389,7 +9507,15 @@
               "rows": [
                 "secret",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "ConfigFailureTest",
@@ -9401,7 +9527,15 @@
               "rows": [
                 "config-failure",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "ConfigSchemaTest",
@@ -9409,50 +9543,83 @@
               "testSet": "component",
               "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigSchemaTest.kt",
               "tests": 9,
-              "stage": "s2",
+              "stage": "Quality Review 1 fixes",
               "rows": [
                 "declared-keys",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "ConfigReadTest",
               "module": "bottools-core",
               "testSet": "component",
               "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigReadTest.kt",
-              "tests": 11,
-              "stage": "s2",
+              "tests": 12,
+              "stage": "Quality Review 1 fixes",
               "rows": [
                 "declared-keys",
                 "names-and-sources",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "ConfigEventsTest",
               "module": "bottools-core",
               "testSet": "component",
               "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigEventsTest.kt",
-              "tests": 7,
-              "stage": "s2",
+              "tests": 8,
+              "stage": "Quality Review 1 fixes",
               "rows": [
                 "unknown-keys",
                 "core-events",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "ConfigNamesDeterministicTest",
               "module": "bottools-core",
               "testSet": "deterministic",
               "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/ConfigNamesDeterministicTest.kt",
-              "tests": 3,
-              "stage": "s2",
+              "tests": 7,
+              "stage": "Quality Review 1 fixes",
               "rows": [
+                "declared-keys",
                 "names-and-sources",
                 "unknown-keys",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "BotConfigTest",
@@ -9464,20 +9631,36 @@
               "rows": [
                 "bot-config",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "BotConfigLoadTest",
               "module": "bottools-core",
               "testSet": "component",
               "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigLoadTest.kt",
-              "tests": 7,
-              "stage": "s3",
+              "tests": 8,
+              "stage": "Quality Review 1 fixes",
               "rows": [
                 "bot-config",
                 "fields-and-rules",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "PrivilegedIntentsTest",
@@ -9489,7 +9672,15 @@
               "rows": [
                 "fields-and-rules",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "BotConfigRulesDeterministicTest",
@@ -9501,7 +9692,15 @@
               "rows": [
                 "fields-and-rules",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "ConfigPropertiesTest",
@@ -9513,19 +9712,35 @@
               "rows": [
                 "names-and-sources",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "ConfigFilesIntegrationTest",
               "module": "bottools-core",
               "testSet": "integration",
               "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/config/ConfigFilesIntegrationTest.kt",
-              "tests": 5,
-              "stage": "s4",
+              "tests": 7,
+              "stage": "Quality Review 1 fixes",
               "rows": [
                 "names-and-sources",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "LoggingEventsTableGatingTest",
@@ -9537,22 +9752,39 @@
               "rows": [
                 "events-table",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "ConfigGatingTest",
               "module": "bottools-core",
               "testSet": "gating",
               "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/config/ConfigGatingTest.kt",
-              "tests": 7,
-              "stage": "s5",
+              "tests": 11,
+              "stage": "Quality Review 1 fixes",
               "rows": [
                 "config-failure",
                 "declared-keys",
+                "names-and-sources",
                 "unknown-keys",
                 "bot-config",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             },
             {
               "class": "ConfigPrivacyNonFunctionalTest",
@@ -9565,7 +9797,15 @@
                 "secret",
                 "config-failure",
                 "configuration-tests"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             }
           ],
           "amended": [
@@ -9578,10 +9818,1567 @@
               "stage": "s2",
               "rows": [
                 "core-events"
-              ]
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              }
             }
           ],
-          "relevant": [],
+          "relevant": [
+            {
+              "class": "ExperimentalBotToolsApiTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalBotToolsApiTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ExperimentalForInheritanceBotToolsApiTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalForInheritanceBotToolsApiTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SupportedExtensionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/SupportedExtensionTest.kt",
+              "rows": []
+            },
+            {
+              "class": "BotToolsExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/BotToolsExceptionTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ValueFormatExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/ValueFormatExceptionTest.kt",
+              "rows": []
+            },
+            {
+              "class": "IdsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/IdsTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NameComparisonTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameComparisonTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NameConstantTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameConstantTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NameConstructorTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameConstructorTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NameParseTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameParseTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventCatalogueTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventCatalogueTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventFieldsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventFieldsTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventLogTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventLogTest.kt",
+              "rows": []
+            },
+            {
+              "class": "FlatMapTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FlatMapTest.kt",
+              "rows": []
+            },
+            {
+              "class": "FoldFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FoldFailureTest.kt",
+              "rows": []
+            },
+            {
+              "class": "RecoverFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/RecoverFailureTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendCatchingTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/SuspendCatchingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SettingAccessTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 16,
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingAccessTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SettingTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SettingTextAccessTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 16,
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTextAccessTest.kt",
+              "rows": []
+            },
+            {
+              "class": "DataSetNameTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/DataSetNameTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ErasureReportTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/ErasureReportTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryAccountLinkStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryAccountLinkStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryGuildSettingStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryGuildSettingStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryJobStateStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 14,
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryJobStateStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryPluginKvStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 25,
+              "result": {
+                "state": "passed",
+                "passed": 25,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryPluginKvStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemorySubscriptionStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 39,
+              "result": {
+                "state": "passed",
+                "passed": 39,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemorySubscriptionStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryUserDataEraserTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryUserDataEraserTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StorageExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StorageExceptionTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StoragePagesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePagesTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StoragePortsGateTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePortsGateTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StoredValuesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendingAccountLinkStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingAccountLinkStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendingGuildSettingStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingGuildSettingStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendingJobStateStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 14,
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingJobStateStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendingPluginKvStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 25,
+              "result": {
+                "state": "passed",
+                "passed": 25,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingPluginKvStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendingSubscriptionStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 39,
+              "result": {
+                "state": "passed",
+                "passed": 39,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingSubscriptionStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendingUserDataEraserTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingUserDataEraserTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsBooleanTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsBooleanTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsDurationTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsDurationTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsEnumerationTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsEnumerationTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsFailureTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsIdsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsIdsTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsListTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsListTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsRoundTripTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsRoundTripTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsSurfaceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsSurfaceTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsTextTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsTextTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsWholeNumberTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsWholeNumberTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextParserTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextParserTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ValueFormatExceptionDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/failure/ValueFormatExceptionDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "IdsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/IdsDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NameSyntaxDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/NameSyntaxDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NamesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/NamesDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventFieldKeysDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/logging/EventFieldKeysDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "LogTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/logging/LogTextDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ResultsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/result/ResultsDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SettingTextsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/setting/SettingTextsDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ErasureReportDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/ErasureReportDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "PageLimitDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/PageLimitDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "RecordedTimeDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/RecordedTimeDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StorageNamesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StorageNamesDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StoredTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StoredTextDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "CodecSupportDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/CodecSupportDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsBooleanDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsBooleanDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsDurationDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsDurationDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsEnumerationDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsEnumerationDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsIdsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsIdsDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsListDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsListDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsPhrasesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsPhrasesDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsTextDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsWholeNumberDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsWholeNumberDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ExperimentalForInheritanceBotToolsApiGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/annotation/ExperimentalForInheritanceBotToolsApiGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "BotToolsExceptionGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/BotToolsExceptionGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ValueFormatExceptionGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/ValueFormatExceptionGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "IdsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/id/IdsGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NamesGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/id/NamesGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventLogGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/logging/EventLogGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ResultsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/result/ResultsGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SettingGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/setting/SettingGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryStorageGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 36,
+              "result": {
+                "state": "passed",
+                "passed": 36,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/text/TextCodecsGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "IdsJdaIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/id/IdsJdaIntegrationTest.kt",
+              "rows": []
+            },
+            {
+              "class": "JdaKtxLinkageTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/JdaKtxLinkageTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventLogOutputIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/logging/EventLogOutputIntegrationTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsJdaIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/text/TextCodecsJdaIntegrationTest.kt",
+              "rows": []
+            },
+            {
+              "class": "BotToolsExceptionNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/failure/BotToolsExceptionNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NamesNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/id/NamesNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventLogNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/logging/EventLogNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SettingPrivacyNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/setting/SettingPrivacyNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryStorageNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/InMemoryStorageNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StoredValuesNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/StoredValuesNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/text/TextCodecsNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ResultHelpersLinkageTest",
+              "module": "bottools-data-sqlite",
+              "testSet": "integration",
+              "tests": 29,
+              "result": {
+                "state": "passed",
+                "passed": 29,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-data-sqlite/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/ResultHelpersLinkageTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextParserLinkageTest",
+              "module": "bottools-data-sqlite",
+              "testSet": "integration",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-data-sqlite/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/TextParserLinkageTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SerializationLinkageTest",
+              "module": "bottools-stats",
+              "testSet": "integration",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-25T18:53:05Z"
+              },
+              "path": "bottools-stats/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/SerializationLinkageTest.kt",
+              "rows": []
+            }
+          ],
+          "other": {
+            "byModule": {
+              "build-logic": {
+                "gating": 3,
+                "component": 16,
+                "integration": 17,
+                "deterministic": 5,
+                "e2e": 4,
+                "nonfunctional": 2
+              }
+            }
+          },
           "rowNames": {
             "secret": "`Secret`, the value that never prints itself",
             "config-failure": "`ConfigFailure` and `ConfigProblem`, every problem at once",
@@ -9650,20 +11447,49 @@
               "from": "2026-12-25T18:29:50Z",
               "to": "2026-12-25T18:46:15Z",
               "ms": 985000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-25T18:46:15Z",
+              "to": "2026-12-25T18:53:05Z",
+              "ms": 410000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-25T18:53:05Z",
+              "to": "2026-12-25T18:55:58Z",
+              "ms": 173000
             }
           ],
-          "activeMs": 7343000,
+          "activeMs": 7926000,
           "untimed": 1,
           "rows": 13,
           "asBuilt": {
-            "as-planned": 12,
+            "as-planned": 10,
+            "amended": 2,
             "pending": 1
           },
           "qa": [
             {
               "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-25T18:53:05Z",
+              "findings": {
+                "test": 10,
+                "code": 0
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 2,
               "verdict": "running",
-              "at": "2026-12-25T18:46:15Z",
+              "at": "2026-12-25T18:55:58Z",
               "findings": {},
               "route": null
             }

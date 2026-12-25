@@ -5417,20 +5417,49 @@
                   "from": "2026-12-25T18:29:50Z",
                   "to": "2026-12-25T18:46:15Z",
                   "ms": 985000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T18:46:15Z",
+                  "to": "2026-12-25T18:53:05Z",
+                  "ms": 410000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T18:53:05Z",
+                  "to": "2026-12-25T18:55:58Z",
+                  "ms": 173000
                 }
               ],
-              "activeMs": 7343000,
+              "activeMs": 7926000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
-                "as-planned": 12,
+                "as-planned": 10,
+                "amended": 2,
                 "pending": 1
               },
               "qa": [
                 {
                   "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T18:53:05Z",
+                  "findings": {
+                    "test": 10,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
                   "verdict": "running",
-                  "at": "2026-12-25T18:46:15Z",
+                  "at": "2026-12-25T18:55:58Z",
                   "findings": {},
                   "route": null
                 }
