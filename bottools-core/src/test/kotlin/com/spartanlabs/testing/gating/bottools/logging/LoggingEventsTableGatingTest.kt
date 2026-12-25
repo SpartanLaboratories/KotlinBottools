@@ -33,6 +33,7 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalBotToolsApi::class)
 class LoggingEventsTableGatingTest {
 
+    // The build's test task sets bottools.root.dir to the root of the repository, where docs/logging-events.md is read.
     private val root = Path.of(checkNotNull(System.getProperty(ROOT_PROPERTY)) { "$ROOT_PROPERTY is not set" })
     private val lines: List<String> = Files.readAllLines(root.resolve("docs/logging-events.md"))
 

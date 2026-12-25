@@ -14,8 +14,16 @@ import kotlin.test.assertIs
 /** The prefix the configuration tests read under. */
 internal const val PREFIX: String = "BOT"
 
-/** The problems of the [ConfigFailure] this result holds; the test fails when it holds anything else. */
+/**
+ * The problems of the [ConfigFailure] this result holds; the test fails when it holds anything else.
+ *
+ * @return the problems, in the order the failure lists them.
+ */
 internal fun Result<*>.problems(): List<ConfigProblem> = assertIs<ConfigFailure>(exceptionOrNull()).problems
 
-/** The messages of [problems], in their order. */
+/**
+ * The messages of [problems]; the test fails when this result holds no [ConfigFailure].
+ *
+ * @return one message for each problem, in the order of the problems.
+ */
 internal fun Result<*>.messages(): List<String> = problems().map { it.message }

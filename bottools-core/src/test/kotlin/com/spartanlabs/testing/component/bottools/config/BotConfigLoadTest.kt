@@ -74,6 +74,8 @@ class BotConfigLoadTest {
         Case("BOT_ERASURE_ON_GUILD_LEAVE", "bot.erasure.on-guild-leave", "true") { eraseOnGuildLeave = true },
     )
 
+    // The \u escapes are non-ASCII look-alikes: a no-break space, an o with two dots, an en dash and a dotless i. The
+    // last three make a text that reads much like a valid one. Each text must still be refused.
     private val refusals = listOf(
         Refusal("BOT_TOKEN", "text with no whitespace", "a b", "a\tb", "a\u00A0b"),
         Refusal(

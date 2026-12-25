@@ -72,6 +72,7 @@ class ConfigFilesIntegrationTest {
     fun `a properties file feeds a load`() {
         val file = Files.writeString(
             folder.resolve("bot.properties"),
+            //language=properties
             "\uFEFFbot.sharding.total=4\r\nbot.shutdown.grace = 20s\r\n# \u00E9\r\n",
         )
 
@@ -110,6 +111,7 @@ class ConfigFilesIntegrationTest {
         listOf("sentinel-Zx9", "00zz", "bot.a", "bot.b").forEach { text -> assertFalse(text in shown, text) }
     }
 
+    // The build's test task sets BOTTOOLS_TEST_TOKEN to process.token, which this test and the next one read.
     @Test
     fun `a load of a prefix alone reads the environment of the process`() {
         assertEquals("process.token", BotConfig.load("BOTTOOLS_TEST").getOrThrow().token.expose())

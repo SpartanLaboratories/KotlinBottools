@@ -34,7 +34,11 @@ import kotlin.time.Duration.Companion.seconds
  */
 public class BotConfig private constructor(builder: Builder) {
 
-    /** The bot's token. Its key is `token`, and it has no default. */
+    //region The properties
+    /**
+     * The bot's token. It is never empty and holds no whitespace. As a [Secret] it is masked when it is printed. Its
+     * key is `token`, and it has no default.
+     */
     public val token: Secret = builder.token
 
     /**
@@ -100,7 +104,9 @@ public class BotConfig private constructor(builder: Builder) {
      * default `false`.
      */
     public val eraseOnGuildLeave: Boolean = builder.eraseOnGuildLeave
+    //endregion
 
+    //region Equality and text
     // Every property, in the order they are declared: what equals and hashCode compare.
     private val fields: List<Any> = listOf(
         token, shardTotal, shardSelection, allowedPrivilegedIntents, barePrefixInGuilds, commandRegistration,
@@ -133,7 +139,9 @@ public class BotConfig private constructor(builder: Builder) {
             "commandRegistration=$commandRegistration, shutdownGrace=$shutdownGrace, cancelTimeout=$cancelTimeout, " +
             "jdaShutdownTimeout=$jdaShutdownTimeout, readyTimeout=$readyTimeout, jobsEnabled=$jobsEnabled, " +
             "eraseOnGuildLeave=$eraseOnGuildLeave)"
+    //endregion
 
+    //region Making one in code
     /**
      * Makes a [BotConfig] in code, such as in a test or for a bot that keeps its settings elsewhere:
      *
@@ -198,8 +206,13 @@ public class BotConfig private constructor(builder: Builder) {
             return if (problems.isEmpty()) Result.success(config) else Result.failure(ConfigFailure(problems))
         }
     }
+    //endregion
 
-    /** Holds [load], and [keys] and [from], which read a configuration together with an application's own keys. */
+    //region Reading one
+    /**
+     * Reads a configuration: [load] reads the library's keys alone, and [keys] and [from] are for reading them
+     * together with an application's own keys.
+     */
     public companion object {
 
         /**
@@ -284,4 +297,5 @@ public class BotConfig private constructor(builder: Builder) {
             properties: Map<String, String> = emptyMap(),
         ): Result<BotConfig> = keys.read(ConfigInputs(prefix, environment, properties)).map(::from)
     }
+    //endregion
 }

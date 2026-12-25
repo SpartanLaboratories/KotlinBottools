@@ -22,6 +22,8 @@ internal object SecretFiles {
     /**
      * The text of the UTF-8 file at [path], without a byte-order mark at its start.
      *
+     * It reads with a blocking call on the calling thread.
+     *
      * @param path where the file is.
      * @return the text, or a [ValueFormatException] with a fixed phrase, which never holds the path, when the file does
      *   not exist or cannot be read as UTF-8 text.

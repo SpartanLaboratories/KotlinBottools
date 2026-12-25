@@ -103,6 +103,7 @@ class ConfigEventsTest {
 
         reads.forEach { (field, records) ->
             val list = records.single().fields.toMap()[field].toString()
+            // The text keeps 4094 characters, and the mark, a backslash and an ellipsis, makes up the 4096.
             assertEquals(4096, list.length, field)
             assertEquals(names.joinToString().take(4094) + "\\\u2026", list, field)
         }

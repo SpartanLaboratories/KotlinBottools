@@ -7,8 +7,13 @@ import com.spartanlabs.bottools.failure.ValueFormatException
 //endregion
 
 /**
- * Finds the value of a key in the inputs of a read, by the precedence of the places: the environment, the properties
- * file, the key's default.
+ * Finds the value of a key in the inputs of a read. The places depend on the kind of key:
+ *
+ * - A key that is no secret is read from its environment variable, then from the properties file.
+ * - A secret is read from the file its `_FILE` variable names or from its own variable, never from the properties file.
+ *   Both set is a problem.
+ *
+ * A key of either kind that is set in none of its places has its default, if it has one.
  *
  * @param inputs where the values are.
  */
@@ -20,6 +25,8 @@ internal class KeyResolver(private val inputs: ConfigInputs) {
     /**
      * Finds and parses the value of [key]. It never throws for what an operator gave, nor for a parser or a file
      * reader that fails or throws an `Exception`.
+     *
+     * A secret's file is read through the reader of the inputs, with a blocking call on the calling thread.
      *
      * @param key the key to find.
      * @return the value with the place it came from, or the one problem of the key.

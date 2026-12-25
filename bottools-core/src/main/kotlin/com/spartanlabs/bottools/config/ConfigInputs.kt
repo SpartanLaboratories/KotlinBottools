@@ -23,7 +23,8 @@ import com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi
  * @param environment the environment variables by name; those of the process unless given.
  * @param properties the names and texts of a properties file, as [ConfigProperties] returns them; empty unless given.
  * @param secretFiles reads the file a secret's `_FILE` variable names. It gets the path as the variable holds it,
- *   trimmed. The default reads a UTF-8 file and drops a byte-order mark at its start. A
+ *   trimmed, and is called on the thread that reads the configuration. The default reads a UTF-8 file with a blocking
+ *   call on that thread and drops a byte-order mark at its start. A
  *   [ValueFormatException][com.spartanlabs.bottools.failure.ValueFormatException] it fails with is shown to the
  *   operator by its phrase, which must hold neither the path nor the text; anything else it fails with or throws is
  *   shown in fixed words.

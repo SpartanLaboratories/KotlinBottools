@@ -52,6 +52,7 @@ public class ConfigSchema private constructor(
         }
     }
 
+    //region Making a larger schema
     /**
      * A schema of the keys, the checks and the reserved namespaces of both, this schema's first.
      *
@@ -93,7 +94,9 @@ public class ConfigSchema private constructor(
         ConfigNames.requireKeyName(namespace)
         return ConfigSchema(keys, checks, reserved + namespace)
     }
+    //endregion
 
+    //region Reading
     /**
      * Reads every key, then runs each check.
      *
@@ -145,7 +148,9 @@ public class ConfigSchema private constructor(
             count("config.problems", problems)
         }
     }
+    //endregion
 
+    //region Making the first schema
     /**
      * Makes a schema, with [of].
      *
@@ -164,4 +169,5 @@ public class ConfigSchema private constructor(
          */
         public fun of(vararg keys: ConfigKey<*>): ConfigSchema = ConfigSchema(keys.toList(), emptyList(), emptyList())
     }
+    //endregion
 }

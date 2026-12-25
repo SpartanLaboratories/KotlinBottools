@@ -86,7 +86,10 @@ public class ConfigKey<out T : Any> private constructor(
          * A key that must be set and whose value is kept as a [Secret].
          *
          * The value is read from the file its `_FILE` variable names or from its own variable, never from a properties
-         * file. Both set is a problem.
+         * file. Both set is a problem, and so is a file that holds nothing but blank text.
+         *
+         * The variable's text is trimmed. The file's text loses only its trailing line ends, so any other space in it
+         * belongs to the secret.
          *
          * @param name dot-separated segments of lowercase letters and digits, each starting with a letter, with single
          *   hyphens allowed inside a segment, such as `tracker.key`.
@@ -99,7 +102,7 @@ public class ConfigKey<out T : Any> private constructor(
          * A key that must be set and whose value is a secret an application reads into a type of its own.
          *
          * The value is read from the file its `_FILE` variable names or from its own variable, never from a properties
-         * file. Both set is a problem.
+         * file. Both set is a problem, and so is a file that holds nothing but blank text.
          *
          * @param T the type of the key's value. It must not print the text.
          * @param name dot-separated segments of lowercase letters and digits, each starting with a letter, with single

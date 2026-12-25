@@ -41,6 +41,8 @@ internal class UnknownNames(private val schema: ConfigSchema, private val inputs
     private fun variables(): List<UnknownName> {
         val declared = schema.keys.flatMap(names::variables)
         val reserved = schema.reserved.map(names::variable)
+        // Variable names are formed in upper case, so a reserved namespace covers a variable in any case. A declared
+        // name accounts only for the variable that matches it letter for letter.
         return inputs.environment.keys
             .filter { names.isVariable(it) && it !in declared && !isWithin(reserved, it.uppercase(), '_') }
             .sorted()
