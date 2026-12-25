@@ -127,8 +127,12 @@ class BotConfigLoadTest {
         )
 
         ranges.forEach { (text, range) ->
-            val loaded = load("BOT_SHARDING_RANGE" to text, properties = mapOf("bot.sharding.total" to "4"))
-            assertEquals(range, loaded.getOrThrow().shardSelection, text)
+            val total = mapOf("bot.sharding.total" to "4")
+            val byVariable = load("BOT_SHARDING_RANGE" to text, properties = total)
+            val byProperty = load(properties = total + ("bot.sharding.range" to text))
+
+            assertEquals(range, byVariable.getOrThrow().shardSelection, "BOT_SHARDING_RANGE $text")
+            assertEquals(range, byProperty.getOrThrow().shardSelection, "bot.sharding.range $text")
         }
     }
 

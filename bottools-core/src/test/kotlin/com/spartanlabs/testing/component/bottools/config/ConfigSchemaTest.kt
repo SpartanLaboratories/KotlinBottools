@@ -10,6 +10,8 @@ import com.spartanlabs.bottools.text.TextCodecs
 import com.spartanlabs.bottools.text.TextParser
 import com.spartanlabs.testing.support.bottools.config.messages
 import com.spartanlabs.testing.support.bottools.config.problems
+import com.spartanlabs.testing.support.bottools.logging.captureEvents
+import com.spartanlabs.testing.support.bottools.logging.fields
 //endregion
 
 //region 4. Programming Infrastructure and Support
@@ -160,6 +162,22 @@ class ConfigSchemaTest {
         schema + ConfigSchema.of(key("b"))
 
         assertTrue(schema.read(inputs(mapOf("BOT_A" to "1"))).isSuccess)
+    }
+
+    @Test
+    fun `a schema keeps the checks and the reserved namespaces of what it is made from`() {
+        val (a, b) = listOf(key("a"), key("b"))
+        val first = ConfigSchema.of(a).reserving("v").checking(a) { problem(a, "first") }
+        val second = ConfigSchema.of(b).reserving("w").checking(b) { problem(b, "second") }.reserving("x")
+        val names = listOf("BOT_A", "BOT_B", "BOT_V_1", "BOT_W_1", "BOT_X_1", "BOT_Y_1")
+        lateinit var messages: List<String>
+
+        val records = captureEvents {
+            messages = (first + second).read(inputs(names.associateWith { "1" })).messages()
+        }
+
+        assertEquals(listOf("BOT_A is not valid: first", "BOT_B is not valid: second"), messages)
+        assertEquals(listOf<Any>("BOT_Y_1"), records.mapNotNull { it.fields.toMap()["config.unknown_name"] })
     }
 
     @Test
