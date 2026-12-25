@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-25T03:20:10Z",
+  "generated": "2026-12-25T20:29:36Z",
   "asOf": "2026-12-25",
   "tree": {
-    "ref": "feat/issue-70-typed-settings",
-    "sha": "1b36133"
+    "ref": "main",
+    "sha": "a07a21a"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -1636,9 +1636,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "7 of 9 units landed; #70 complete, awaiting its landing; #72 up next.",
+      "detail": "8 of 9 units landed; #72 in progress.",
       "since": "2026-12-07T00:33:53Z",
-      "updated": "2026-12-25T02:33:09Z",
+      "updated": "2026-12-25T16:39:04Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -1646,13 +1646,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 7,
+        "landed": 8,
         "total": 9
       },
       "active": false,
       "chain": {
         "total": 9,
-        "landed": 7,
+        "landed": 8,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -1660,16 +1660,12 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 70,
-            "slug": "typed-settings",
+            "issue": 72,
+            "slug": "configuration",
             "step": "document"
           }
         ],
-        "next": {
-          "issue": 72,
-          "slug": "configuration",
-          "blockedBy": []
-        },
+        "next": null,
         "units": [
           {
             "n": 1,
@@ -1711,7 +1707,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 7,
             "issue": 70,
             "name": "Typed settings",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 8,
@@ -1723,7 +1719,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 9,
             "issue": 72,
             "name": "Configuration",
-            "state": "todo"
+            "state": "current"
           }
         ]
       },
@@ -1749,8 +1745,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 70,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T06:48:35Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1793,9 +1791,6 @@ window.dashboardLive&&window.dashboardLive("board",
       "blockedBy": [
         {
           "issue": 4
-        },
-        {
-          "issue": 70
         }
       ],
       "systemName": "Command model",
@@ -1884,8 +1879,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 70,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T06:48:35Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -3517,7 +3514,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 70,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T06:48:35Z",
           "hold": "enables"
         }
       ],
@@ -4105,7 +4104,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 70,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T06:48:35Z",
           "hold": "enables"
         }
       ],
@@ -4369,7 +4370,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 70,
       "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-06",
       "parent": 4,
       "waitsOn": [
@@ -4394,22 +4396,22 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 7,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 5,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/dashboard.html",
       "folder": "1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/",
-      "branch": "feat/issue-70-typed-settings",
+      "branch": null,
       "system": "settings",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-25T02:33:09Z",
-      "updated": "2026-12-25T03:19:48Z",
+      "step": "landed",
+      "detail": "Landed in PR #92.",
+      "since": "2026-12-25T06:54:23Z",
+      "updated": "2026-12-25T06:54:23Z",
       "qa": [
         {
           "pass": 1,
@@ -4437,15 +4439,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "complete",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 92,
+        "merge": "29de98e2d7ac7ab9bfe9e753ead0417dcbd087ef",
+        "version": null,
+        "date": "2026-12-25"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Settings",
       "run": {
         "visits": [
@@ -4538,15 +4545,41 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-25T02:28:45Z",
             "to": "2026-12-25T02:33:09Z",
             "ms": 264000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-25T02:33:09Z",
+            "to": "2026-12-25T03:30:16Z",
+            "ms": 3427000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-25T03:30:16Z",
+            "to": "2026-12-25T03:31:27Z",
+            "ms": 71000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-25T03:31:27Z",
+            "to": "2026-12-25T06:48:34Z",
+            "ms": 11827000
           }
         ],
-        "activeMs": 4740000,
+        "activeMs": 20065000,
         "untimed": 1,
         "rows": 8,
         "asBuilt": {
-          "as-planned": 6,
-          "amended": 1,
-          "pending": 1
+          "as-planned": 7,
+          "amended": 1
         },
         "qa": [
           {
@@ -4565,7 +4598,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-24T16:27:52Z",
-        "merged": null
+        "merged": "2026-12-25T06:48:34Z"
       },
       "group": "4",
       "order": 7
@@ -4901,22 +4934,234 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/",
+      "branch": "feat/issue-72-configuration",
       "system": "bot-runtime",
-      "step": null,
-      "detail": "Filed as #72; its run has not started. It starts once #67 and #68 have landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-25T19:11:17Z",
+      "updated": "2026-12-25T20:29:26Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T18:53:05Z",
+          "findings": {
+            "test": 10,
+            "code": 0
+          },
+          "severity": {
+            "minor": 2,
+            "other": 8
+          },
+          "route": "remediation",
+          "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T19:03:20Z",
+          "findings": {
+            "test": 2,
+            "code": 2
+          },
+          "severity": {
+            "minor": 2,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/949b5d33/tests/index.html",
+          "note": "All 776 tests this review ran, in 109 classes of `bottools-core`, passed, and none was skipped. It had 4 findings, 2 of them minor. Two component cases were missing: that a schema made from another keeps its checks and its reserved namespaces, and that the shard range is read by its property name. The changelog and the as-built record did not yet say, as the KDoc and the README did, that a problem never holds the text read for a key."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T19:10:12Z",
+          "findings": {
+            "test": 2,
+            "code": 1
+          },
+          "severity": {
+            "minor": 3,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dda89436/tests/index.html",
+          "note": "All 817 tests this review ran, in 112 classes of three modules, passed, and none was skipped. It had 3 findings, all minor, one of them counted under code though the review found no defect there. Two test cases were missing: one for the checks that a schema made from another keeps, and one for reading a properties file. They touch the declared keys, where a value comes from, and the configuration tests, and were to be added on the spot, with no further review.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Bot runtime",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-25T16:39:04Z",
+            "to": "2026-12-25T17:06:14Z",
+            "ms": 1630000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-25T17:11:02Z",
+            "to": "2026-12-25T17:11:34Z",
+            "ms": 32000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-25T17:11:34Z",
+            "to": "2026-12-25T17:11:34Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-25T17:11:34Z",
+            "to": "2026-12-25T18:24:08Z",
+            "ms": 4354000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-25T18:24:08Z",
+            "to": "2026-12-25T18:29:50Z",
+            "ms": 342000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-25T18:29:50Z",
+            "to": "2026-12-25T18:46:15Z",
+            "ms": 985000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T18:46:15Z",
+            "to": "2026-12-25T18:53:05Z",
+            "ms": 410000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T18:53:05Z",
+            "to": "2026-12-25T18:55:58Z",
+            "ms": 173000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T18:55:58Z",
+            "to": "2026-12-25T19:03:20Z",
+            "ms": 442000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T19:03:20Z",
+            "to": "2026-12-25T19:04:29Z",
+            "ms": 69000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T19:04:29Z",
+            "to": "2026-12-25T19:10:12Z",
+            "ms": 343000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T19:10:12Z",
+            "to": "2026-12-25T19:11:17Z",
+            "ms": 65000
+          }
+        ],
+        "activeMs": 8845000,
+        "untimed": 1,
+        "rows": 13,
+        "asBuilt": {
+          "as-planned": 10,
+          "amended": 2,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T18:53:05Z",
+            "findings": {
+              "test": 10,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T19:03:20Z",
+            "findings": {
+              "test": 2,
+              "code": 2
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T19:10:12Z",
+            "findings": {
+              "test": 2,
+              "code": 1
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-25T16:39:04Z",
+        "merged": null
+      },
       "group": "4",
       "order": 9
     },
@@ -7826,7 +8071,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 70,
           "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 71,

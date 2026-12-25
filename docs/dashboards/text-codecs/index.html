@@ -799,7 +799,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
     {"id": "contracts", "label": "Contracts", "value": "3 forms", "note": "stored, typed, shown · a read never throws"},
     {"id": "tests", "label": "Tests", "value": "25 classes", "note": "133 tests across 5 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "0 bugs · 1 feature · 2 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "0 bugs · 0 features · 2 untyped"}
   ],
   "sides": {
     "server": "the interfaces",
@@ -2125,7 +2125,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-24",
+      "sub": "2 items · 2026-12-25",
       "body": [
         {
           "id": "roadmap",
@@ -2137,7 +2137,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "[Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration](board:4) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 7,
+                "landed": 8,
                 "total": 9,
                 "units": [
                   {"name": "failure-foundations", "state": "done"},
@@ -2146,9 +2146,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "text-codecs", "state": "done"},
                   {"name": "logging-events", "state": "done"},
                   {"name": "storage-keyed-stores", "state": "done"},
-                  {"name": "typed-settings", "state": "current"},
+                  {"name": "typed-settings", "state": "done"},
                   {"name": "storage-subscriptions-and-erasure", "state": "done"},
-                  {"name": "configuration", "state": "todo"}
+                  {"name": "configuration", "state": "current"}
                 ]
               },
               "badges": [{"id": "open", "text": "open"}],
@@ -2172,15 +2172,15 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
                       "board": true,
-                      "note": "stores each setting through its codec",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "note": "landed",
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
                 {
                   "id": "its-eight-other-units-touch",
                   "kind": "text",
-                  "text": "The typed settings ([#70](issue:70)) decode, encode, parse and show each guild's value with the setting's codec, and change none of the vocabulary's code. Of the seven other units, which touch other systems, one still to come builds on the vocabulary: the configuration ([#72](issue:72)), each key read by a parser.",
+                  "text": "The typed settings ([#70](issue:70)) decode, encode, parse and show each guild's value with the setting's codec, and change none of the vocabulary's code. Of the seven other units, which touch other systems, the last builds on the vocabulary too: the configuration ([#72](issue:72)), [a system of its own](at:docs/dashboards/configuration), each of whose keys is read by a parser.",
                   "role": "more"
                 }
               ]
@@ -2246,7 +2246,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "2 open · 2026-12-24",
+      "sub": "2 open · 2026-12-25",
       "body": [
         {
           "id": "issues",
@@ -2312,7 +2312,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "1": "at:docs/plans/1-bottools-consolidation",
       "4": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation",
       "67": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs",
-      "70": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings"
+      "70": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings",
+      "72": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration"
     }
   },
   "record": ["divergences from the template: none"]

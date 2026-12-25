@@ -863,6 +863,28 @@ problem for its key. A schema that is itself wrong (a key outside the grammar, t
 read that the schema does not hold) throws `IllegalArgumentException`: it is a programming error, independent of the
 operator's input. The reader never throws on input.
 
+> **Dated note, 2026-12-25 — what the configuration settles beyond this section**
+> ([`72-configuration/plan.md`](72-configuration/plan.md#5-design) §5).
+>
+> - **A secret key takes a parser and a default like any other key,** beside the plain `ConfigKey.secret(name)`. An
+>   application that can run without a secret gives the key a default of its own sealed type. Core ships no optional type.
+> - **Each of the four timeouts is from 1 ms to 1 day,** in the reader and in `Builder.build()`. "Finite and positive"
+>   would also take a value that no start or stop can use.
+> - **The prefix is words of capital letters and digits joined by single underscores,** each starting with a letter. Any
+>   other form throws `IllegalArgumentException`, as a wrong schema does.
+> - **A secret file is UTF-8 text,** and a byte-order mark at its start is dropped. A problem never holds the path that a
+>   `_FILE` variable gives, because the path is the variable's value.
+> - **The nearest declared name is a hint only within two edits,** ignoring case.
+> - **`config.loaded` also carries the prefix and the number of problems,** and is logged for a read that fails.
+> - **A reserved namespace covers its own name and everything below it.** It silences the warning and nothing else.
+> - **`ConfigProperties` reads an open reader or a path.** A file that is missing, that is not UTF-8 or that holds a broken
+>   escape is a `ConfigFailure` of one problem without a key.
+> - **An exception that a check throws leaves `read`.** A check is given values that were already read, so its exception
+>   is a fault of the check. "The reader never throws on input" holds for the keys, their parsers and the files.
+> - **The KDoc of `Secret` does not name the comparison.** It says that equality is by the text, and that nothing is promised
+>   about how long a comparison takes. The comparison is the one named above
+>   ([as built](72-configuration/final-implementation.md#the-kdoc-says-more-than-the-plans-text)).
+
 ```mermaid
 sequenceDiagram
     participant A as Application

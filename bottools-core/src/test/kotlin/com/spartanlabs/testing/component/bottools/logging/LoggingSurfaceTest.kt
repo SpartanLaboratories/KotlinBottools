@@ -3,6 +3,7 @@ package com.spartanlabs.testing.component.bottools.logging
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi
+import com.spartanlabs.bottools.logging.CoreEvents
 import com.spartanlabs.bottools.logging.EventCatalogue
 import com.spartanlabs.bottools.logging.EventFields
 import com.spartanlabs.bottools.logging.EventLog
@@ -91,6 +92,7 @@ class LoggingSurfaceTest {
             EventCatalogue::class.java,
             EventLog::class.java,
             EventFields::class.java,
+            CoreEvents::class.java,
         )
 
         types.forEach { type ->

@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Typed settings",
   "issueTitle": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
   "function": "`bottools-core` stores a guild's settings as text and says nothing about their types. A key and the codec that reads its text are held apart, so each caller has to pair them itself, and a default has no place to live. This run adds the `com.spartanlabs.bottools.setting` package. `Setting<T>` holds a setting's key, its codec and an optional default. `read` and `write` on `GuildSettingStore` work in the setting's type, and `readFormatted` and `writeParsed` work in a person's text, for commands that handle any setting. The store itself stays text in and text out, so a new setting needs no migration. The command model (#5) and the bot runtime (#7) build on it. Unit 7 of #4, with the version kept at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-24T16:27:52Z",
   "parent": {
     "issue": 4,
@@ -23,7 +23,658 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "8224a777693f7773dc284231bf987d31f00798c0",
     "date": "2026-12-24"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "29de98e2d7ac7ab9bfe9e753ead0417dcbd087ef",
+    "merge": "29de98e2d7ac7ab9bfe9e753ead0417dcbd087ef",
+    "pr": 92,
+    "date": "2026-12-25",
+    "at": "2026-12-25T06:48:34Z",
+    "footprint": {
+      "computed": {
+        "base": "8224a77",
+        "merge": "29de98e",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 62,
+        "add": 31382,
+        "del": 5025,
+        "byKind": {
+          "code": {
+            "files": 3,
+            "add": 296,
+            "del": 8
+          },
+          "tests": {
+            "files": 10,
+            "add": 1008,
+            "del": 0
+          },
+          "dump": {
+            "files": 1,
+            "add": 17,
+            "del": 0
+          },
+          "documents": {
+            "files": 12,
+            "add": 1667,
+            "del": 2
+          },
+          "boards": {
+            "files": 36,
+            "add": 28394,
+            "del": 5015
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 45,
+          "add": 30048,
+          "del": 5015,
+          "kinds": {
+            "documents": 1654,
+            "boards": 33409
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 24,
+              "add": 24645,
+              "del": 4785,
+              "kinds": {
+                "documents": 1654,
+                "boards": 27776
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 21,
+                  "add": 23859,
+                  "del": 4618,
+                  "kinds": {
+                    "documents": 1654,
+                    "boards": 26823
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/",
+                      "files": 18,
+                      "add": 23351,
+                      "del": 4574,
+                      "kinds": {
+                        "documents": 1654,
+                        "boards": 26271
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 21,
+              "add": 5403,
+              "del": 230,
+              "kinds": {
+                "boards": 5633
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/settings/",
+                  "files": 4,
+                  "add": 4903,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 4903
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/text-codecs/",
+                  "files": 4,
+                  "add": 98,
+                  "del": 46,
+                  "kinds": {
+                    "boards": 144
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/storage/",
+                  "files": 4,
+                  "add": 76,
+                  "del": 44,
+                  "kinds": {
+                    "boards": 120
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/ids-and-names/",
+                  "files": 2,
+                  "add": 32,
+                  "del": 12,
+                  "kinds": {
+                    "boards": 44
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/logging-events/",
+                  "files": 2,
+                  "add": 6,
+                  "del": 6,
+                  "kinds": {
+                    "boards": 12
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 14,
+          "add": 1321,
+          "del": 8,
+          "kinds": {
+            "code": 304,
+            "tests": 1008,
+            "dump": 17
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 13,
+              "add": 1304,
+              "del": 8,
+              "kinds": {
+                "code": 304,
+                "tests": 1008
+              },
+              "system": null,
+              "systems": 2,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 10,
+                  "add": 1008,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 1008
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 10,
+                      "add": 1008,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 1008
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 3,
+                  "add": 296,
+                  "del": 8,
+                  "kinds": {
+                    "code": 304
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 3,
+                      "add": 296,
+                      "del": 8,
+                      "kinds": {
+                        "code": 304
+                      },
+                      "system": null,
+                      "systems": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "bottools-core/api/",
+              "files": 1,
+              "add": 17,
+              "del": 0,
+              "kinds": {
+                "dump": 17
+              },
+              "system": null
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/dashboard.html",
+          "add": 8336,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/settings/index.html",
+          "add": 3638,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/plan.js",
+          "add": 2665,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/plan.json",
+          "add": 2662,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dashboard.html",
+          "add": 1652,
+          "del": 565,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/plan.js",
+          "add": 1611,
+          "del": 541,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/plan.json",
+          "add": 1611,
+          "del": 541,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+          "add": 1080,
+          "del": 991,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.js",
+          "add": 1040,
+          "del": 968,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.json",
+          "add": 1040,
+          "del": 968,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/plan.md",
+          "add": 1186,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/settings/content.json",
+          "add": 1175,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 272,
+          "del": 63,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 257,
+          "del": 52,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 257,
+          "del": 52,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTextAccessTest.kt",
+          "add": 284,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingAccessTest.kt",
+          "add": 250,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/consequences.md",
+          "add": 230,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 196,
+          "del": 30,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 144,
+          "del": 61,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/final-implementation.md",
+          "add": 187,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/setting/SettingAccess.kt",
+          "add": 168,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "settings"
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 156,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 156,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 115,
+          "del": 35,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/setting/Setting.kt",
+          "add": 114,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "settings"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTest.kt",
+          "add": 110,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/setting/SettingPrivacyNonFunctionalTest.kt",
+          "add": 103,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/setting/SettingTextsDeterministicTest.kt",
+          "add": 81,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/settings/workspace.dsl",
+          "add": 79,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/text-codecs/index.html",
+          "add": 49,
+          "del": 23,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/setting/SettingGatingTest.kt",
+          "add": 68,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/storage/index.html",
+          "add": 38,
+          "del": 22,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/text-codecs/content.json",
+          "add": 35,
+          "del": 10,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/setting/WatchingSettingStore.kt",
+          "add": 44,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/setting/CancelledCaller.kt",
+          "add": 35,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/storage/content.json",
+          "add": 23,
+          "del": 9,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 15,
+          "del": 14,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/setting/LoosePercentCodec.kt",
+          "add": 26,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoredText.kt",
+          "add": 14,
+          "del": 8,
+          "bin": false,
+          "kind": "code",
+          "system": "storage"
+        },
+        {
+          "path": "docs/dashboards/ids-and-names/content.json",
+          "add": 16,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/ids-and-names/index.html",
+          "add": 16,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "add": 17,
+          "del": 0,
+          "bin": false,
+          "kind": "dump",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/consequences.md",
+          "add": 17,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md",
+          "add": 15,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/storage/state.json",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/storage/workspace.dsl",
+          "add": 8,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/text-codecs/state.json",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 8,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/text-codecs/workspace.dsl",
+          "add": 7,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 12,
+        "add": 62,
+        "del": 14
+      }
+    }
+  },
   "systems": [
     {
       "slug": "settings",
@@ -35,10 +686,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-25T02:33:09Z",
-    "updated": "2026-12-25T03:27:58Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-25T06:54:23Z",
+    "updated": "2026-12-25T06:54:23Z",
+    "detail": "Landed in PR #92.",
     "steps": [
       "sizing",
       "interview",
@@ -53,9 +704,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -252,9 +901,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-25T03:27:58Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-25T06:54:23Z"
     },
     "history": {
       "sizing": [
@@ -762,6 +1410,99 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-25T02:33:09Z",
+          "ended": "2026-12-25T03:30:16Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-25T03:27:58Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Review the inline documentation",
+                "state": "done",
+                "started": "2026-12-25T02:33:20Z",
+                "finished": "2026-12-25T02:42:59Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile the documentation",
+                "state": "done",
+                "started": "2026-12-25T02:42:59Z",
+                "finished": "2026-12-25T02:55:22Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-25T02:55:22Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile the plan",
+                "state": "done",
+                "started": "2026-12-25T02:55:22Z",
+                "finished": "2026-12-25T03:10:13Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-25T03:10:13Z",
+                "finished": "2026-12-25T03:10:39Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-25T03:11:27Z",
+                "finished": "2026-12-25T03:19:48Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-25T03:19:48Z",
+                "finished": "2026-12-25T03:27:58Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-25T03:30:16Z",
+          "ended": "2026-12-25T03:31:27Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-25T03:30:16Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-25T03:31:27Z",
+          "ended": "2026-12-25T06:54:23Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-25T06:49:43Z"
+          },
+          "detail": "Landed in PR #92."
+        }
       ]
     },
     "next": null,
@@ -903,6 +1644,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "ref": "plan.md",
       "note": "six stages, from the setting itself to a last one that proves the module and the API reference, with the consequences; the plan adds the options it weighed on the check of a typed write, the default, typed text that no store takes and the tests, and the phase design carries a dated note on the points this unit settles"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-25",
+      "ref": "PR #92",
+      "note": "merged as 29de98e"
     }
   ],
   "trail": [
@@ -1056,6 +1804,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Landed in PR #92, merge 29de98e",
+      "ref": "PR #92"
     }
   ],
   "rows": [
@@ -1110,25 +1874,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#no-validation-hook"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`Setting<T>` was built as one final class with a public `key` and `codec` and an optional default. It prints as its key alone, and a test pins that text.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Equality was left as identity: a test makes two settings of one key and one codec, and they are not equal.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/setting/Setting.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/setting/SettingTextsDeterministicTest.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1194,6 +1939,25 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.1, §5.2, §6.1, §8.2",
         "link": "plan.md#52-settingt"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`Setting<T>` was built as one final class with a public `key` and `codec` and an optional default. It prints as its key alone, and a test pins that text.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Equality was left as identity: a test makes two settings of one key and one codec, and they are not equal.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/setting/Setting.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/setting/SettingTextsDeterministicTest.kt"
+        ]
       }
     },
     {
@@ -1255,30 +2019,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#no-default-that-differs-by-guild"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Two constructors were built, one without a default and one with it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`hasDefault` and `defaultValue()` were built. A setting with a default gives the same instance at each call, `false`, zero and an empty list included, and one without gives `NotFound` of the guild settings.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The constructor was made to check a default by the same rule as a typed write, and it throws `IllegalArgumentException`. Tests show that neither the refusal nor a printed setting holds the default.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/setting/Setting.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/setting/LoosePercentCodec.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/setting/SettingPrivacyNonFunctionalTest.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1354,6 +2094,30 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §5.3, §6.1, §8.2",
         "link": "plan.md#52-settingt"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Two constructors were built, one without a default and one with it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`hasDefault` and `defaultValue()` were built. A setting with a default gives the same instance at each call, `false`, zero and an empty list included, and one without gives `NotFound` of the guild settings.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The constructor was made to check a default by the same rule as a typed write, and it throws `IllegalArgumentException`. Tests show that neither the refusal nor a printed setting holds the default.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/setting/Setting.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/setting/LoosePercentCodec.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/setting/SettingPrivacyNonFunctionalTest.kt"
+        ]
       }
     },
     {
@@ -1423,32 +2187,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#no-typed-clear"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`read` was built as an extension function on `GuildSettingStore`. It gives the stored value, else the default, which it does not store, else the store's own `NotFound`; any other failure of the store comes back unchanged.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A stored text that does not decode was made `Corrupt`, with a default or without one. The failure names the setting's key, has the codec's failure as its cause and holds none of the stored text.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`write` was built to encode the value and decode it again before it calls the store, for every codec. A refused value throws `IllegalArgumentException` and reaches no store.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/setting/SettingAccess.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/setting/Setting.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingAccessTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/setting/WatchingSettingStore.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/setting/SettingTextsDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/setting/SettingPrivacyNonFunctionalTest.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1526,6 +2264,32 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.3 to §5.5, §5.7, §6.2, §8.2",
         "link": "plan.md#54-reading"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`read` was built as an extension function on `GuildSettingStore`. It gives the stored value, else the default, which it does not store, else the store's own `NotFound`; any other failure of the store comes back unchanged.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A stored text that does not decode was made `Corrupt`, with a default or without one. The failure names the setting's key, has the codec's failure as its cause and holds none of the stored text.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`write` was built to encode the value and decode it again before it calls the store, for every codec. A refused value throws `IllegalArgumentException` and reaches no store.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/setting/SettingAccess.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/setting/Setting.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingAccessTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/setting/WatchingSettingStore.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/setting/SettingTextsDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/setting/SettingPrivacyNonFunctionalTest.kt"
+        ]
       }
     },
     {
@@ -1579,40 +2343,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#no-formatting-by-locale"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`readFormatted` was built for a `Setting` of any type. It gives what `read` gives, in the codec's shown form.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`writeParsed` was built for a `Setting` of any type, and one test changes settings of three types through one list. Every call to the codec comes before the store's, so a codec that throws has stored nothing.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The shown form of the stored value was made the answer: `<@&42>` typed for a role is stored as `42` and answered with `42`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The codec's own failure was passed on unchanged, and the store is not called.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The stored form is asked of `StoredText.isStorable`, a new internal function that `requireStorable` now calls too. Text that it refuses was made a `ValueFormatException`, and no failure holds what was typed.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/setting/SettingAccess.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoredText.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTextAccessTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StoredTextDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/setting/SettingTextsDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/setting/SettingPrivacyNonFunctionalTest.kt"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1720,6 +2450,40 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.4, §5.6, §5.7, §6.2, §6.3, §8.2",
         "link": "plan.md#56-a-persons-text"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`readFormatted` was built for a `Setting` of any type. It gives what `read` gives, in the codec's shown form.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`writeParsed` was built for a `Setting` of any type, and one test changes settings of three types through one list. Every call to the codec comes before the store's, so a codec that throws has stored nothing.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The shown form of the stored value was made the answer: `<@&42>` typed for a role is stored as `42` and answered with `42`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The codec's own failure was passed on unchanged, and the store is not called.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The stored form is asked of `StoredText.isStorable`, a new internal function that `requireStorable` now calls too. Text that it refuses was made a `ValueFormatException`, and no failure holds what was typed.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/setting/SettingAccess.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/storage/StoredText.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTextAccessTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StoredTextDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/setting/SettingTextsDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/setting/SettingPrivacyNonFunctionalTest.kt"
+        ]
       }
     },
     {
@@ -1756,52 +2520,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#no-third-cross-module-test-and-no-tests-in-another-module"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The table of codec cases was run through `read` and `write`, and through `writeParsed` and `readFormatted`, over `InMemoryStorage`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`WatchingSettingStore`, which notes its calls, and `LoosePercentCodec`, which breaks its contract, were written by hand.",
-            "state": "as-planned"
-          },
-          {
-            "text": "53 test cases were added, four more than planned: 40 in the component set, 6 in the deterministic set, 2 in the gating set and 5 in the nonfunctional set. The module's `test` task passed with 686 tests in 94 classes.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The code of the main files, the ABI dump, the changelog and the contributing guide are as the plan states them. The KDoc says more, the tests hold four cases more than plan §8 lists, the README's lines break elsewhere, and the commit has another subject.",
-              "hash": "2c3c5a716bd9"
-            }
-          }
-        ],
-        "files": [
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingAccessTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTextAccessTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/setting/SettingTextsDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StoredTextDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/setting/SettingGatingTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/setting/SettingPrivacyNonFunctionalTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/setting/LoosePercentCodec.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/setting/WatchingSettingStore.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/setting/CancelledCaller.kt"
-        ],
-        "changes": [
-          {
-            "what": "Four test cases and one support file, `CancelledCaller.kt`, were added beyond the plan. `SettingAccessTest` and `SettingTextAccessTest` each show that a cancelled caller is still given a refusal made before the store is called. `SettingGatingTest` has a smoke case of what is refused or reported. `SettingPrivacyNonFunctionalTest` shows that the store's own refusal does not hold the value.",
-            "why": "Quality Review 1 found the three gaps in the tests: what the KDoc of `write` and `writeParsed` says of a cancelled caller, the refusals in the gating set, and the message of a refused write.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#8-the-tests"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1921,6 +2639,52 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §8",
         "link": "plan.md#8-the-tests"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The table of codec cases was run through `read` and `write`, and through `writeParsed` and `readFormatted`, over `InMemoryStorage`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`WatchingSettingStore`, which notes its calls, and `LoosePercentCodec`, which breaks its contract, were written by hand.",
+            "state": "as-planned"
+          },
+          {
+            "text": "53 test cases were added, four more than planned: 40 in the component set, 6 in the deterministic set, 2 in the gating set and 5 in the nonfunctional set. The module's `test` task passed with 686 tests in 94 classes.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The code of the main files, the ABI dump, the changelog and the contributing guide are as the plan states them. The KDoc says more, the tests hold four cases more than plan §8 lists, the README's lines break elsewhere, and the commit has another subject.",
+              "hash": "2c3c5a716bd9"
+            }
+          }
+        ],
+        "files": [
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingAccessTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTextAccessTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/setting/SettingTextsDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StoredTextDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/setting/SettingGatingTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/setting/SettingPrivacyNonFunctionalTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/setting/LoosePercentCodec.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/setting/WatchingSettingStore.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/setting/CancelledCaller.kt"
+        ],
+        "changes": [
+          {
+            "what": "Four test cases and one support file, `CancelledCaller.kt`, were added beyond the plan. `SettingAccessTest` and `SettingTextAccessTest` each show that a cancelled caller is still given a refusal made before the store is called. `SettingGatingTest` has a smoke case of what is refused or reported. `SettingPrivacyNonFunctionalTest` shows that the store's own refusal does not hold the value.",
+            "why": "Quality Review 1 found the three gaps in the tests: what the KDoc of `write` and `writeParsed` says of a cancelled caller, the refusals in the gating set, and the message of a refused write.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#8-the-tests"
+          }
+        ]
       }
     },
     {
@@ -1950,30 +2714,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The README's paragraph on what `bottools-core` holds, one changelog entry under Unreleased and the `bottools-core` row of CONTRIBUTING's module table were made to name the typed settings.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "README.md",
-          "CHANGELOG.md",
-          "CONTRIBUTING.md"
-        ],
-        "changes": [
-          {
-            "what": "The new README sentences are wrapped at a wider margin than in the plan. Their words are the plan's.",
-            "why": "The rest of that paragraph is wrapped so, and no other line of it changes.",
-            "when": "recorded at stage s6, Proof",
-            "ref": "final-implementation.md#deviations",
-            "link": "plan.md#64-readme-changelog-and-contributing"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2007,6 +2747,30 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.4, §6.5, §8.7",
         "link": "plan.md#64-readme-changelog-and-contributing"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The README's paragraph on what `bottools-core` holds, one changelog entry under Unreleased and the `bottools-core` row of CONTRIBUTING's module table were made to name the typed settings.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "README.md",
+          "CHANGELOG.md",
+          "CONTRIBUTING.md"
+        ],
+        "changes": [
+          {
+            "what": "The new README sentences are wrapped at a wider margin than in the plan. Their words are the plan's.",
+            "why": "The rest of that paragraph is wrapped so, and no other line of it changes.",
+            "when": "recorded at stage s6, Proof",
+            "ref": "final-implementation.md#deviations",
+            "link": "plan.md#64-readme-changelog-and-contributing"
+          }
+        ]
       }
     },
     {
@@ -2036,23 +2800,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The dump was regenerated after each of the first three stages, from 614 lines to 624, 629 and then 631. All 17 new lines stand in one block, and no other line changed. The umbrella's jars and the aggregated API reference were checked and hold the new package.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The version stayed `1.0.0-SNAPSHOT`, and no build file was changed.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/api/bottools-core.api"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2133,6 +2880,23 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §6.6, §8.7, §9, §11",
         "link": "plan.md#66-the-abi-dump-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The dump was regenerated after each of the first three stages, from 614 lines to 624, 629 and then 631. All 17 new lines stand in one block, and no other line changed. The umbrella's jars and the aggregated API reference were checked and hold the new package.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The version stayed `1.0.0-SNAPSHOT`, and no build file was changed.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/api/bottools-core.api"
+        ]
       }
     },
     {
@@ -2161,9 +2925,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2206,11 +2967,49 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §4, §11",
         "link": "plan.md#no-registry-of-settings"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No registry was added. `Setting` holds no description and no rule about who may change it, and a key declared twice goes unnoticed until the bot runtime's registry rejects it (#7).",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Left by this change (plan §4 and §12), each open, with its owner:",
+              "hash": "bf0f44f7ab52"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "No `property<T>(setting)` was added, and a person's own value was given no `Setting`: both stay with the command model (#5), which nothing blocks any more.",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Left by this change (plan §4 and §12), each open, with its owner:",
+              "hash": "bf0f44f7ab52"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "No command over the settings was added: showing and changing them stays with the admin plugin (#13), through `readFormatted` and `writeParsed`.",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Left by this change (plan §4 and §12), each open, with its owner:",
+              "hash": "bf0f44f7ab52"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.setting` at Stable Core: the class `Setting`, and `read`, `write`, `readFormatted` and `writeParsed` on `GuildSettingStore`. The ABI dump grows from 614 to 631 lines and no line of it changes. The stores behave as they did, and no dependency is added. Nothing is published and the version stays at `1.0.0-SNAPSHOT`.",
     "release": {
       "bump": "none",
@@ -2241,7 +3040,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "system": null,
         "effect": "additive",
-        "summary": "`:bottools-core:check` gains 49 test cases, none of them heavy. No build file and no workflow changes.",
+        "summary": "`:bottools-core:check` gains 53 test cases, none of them heavy. No build file and no workflow changes.",
         "link": "consequences.md#21-this-repository"
       },
       {
@@ -2257,7 +3056,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "system": null,
         "effect": "additive",
-        "summary": "It builds `property<T>(setting)` and each guild's prefix on the typed settings. Nothing blocks it once this change lands.",
+        "summary": "It builds `property<T>(setting)` and each guild's prefix on the typed settings. Nothing blocks it any more.",
         "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
       },
       {
@@ -2265,7 +3064,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "system": null,
         "effect": "additive",
-        "summary": "Its registry holds each `Setting<*>` with its description and who may change it. It then waits for #5 and #72 only.",
+        "summary": "Its registry holds each `Setting<*>` with its description and who may change it. It now waits for #5 and #72 only.",
         "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
       },
       {
@@ -2297,7 +3096,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "Code that holds a text from a person",
         "need": "required",
         "system": "settings",
-        "summary": "Write it with `writeParsed`, which returns a failure for a text that does not parse or cannot be stored. `write` throws for a value that cannot be stored.",
+        "summary": "Write it with `writeParsed`, which returns a failure for a text that does not parse or cannot be stored. `write` throws for a value that cannot be stored. One case of `writeParsed` throws too (#91): a list whose element codec, a consumer's own, reads an item as a value with an empty stored form.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -2345,7 +3144,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "settings",
-        "summary": "Extension functions in the setting's own type. `read` gives the stored value, else the default, else `NotFound`, and `Corrupt` for a text that does not decode. `write` stores only what the codec reads back.",
+        "summary": "Extension functions in the setting's own type. `read` gives the stored value, else the default, else `NotFound`, and `Corrupt` for a text that does not decode. `write` stores only what the codec reads back. Both throw the cancellation of a caller that is already cancelled, unless the codec refuses the value given to `write` first.",
         "link": "plan.md#54-reading"
       },
       {
@@ -2354,7 +3153,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "settings",
-        "summary": "Extension functions for a setting of any type, in the text a person types and sees. `writeParsed` answers with the shown form of what it stored, and typed text that cannot be stored is a `ValueFormatException`.",
+        "summary": "Extension functions for a setting of any type, in the text a person types and sees. `writeParsed` answers with the shown form of what it stored, and typed text that cannot be stored is a `ValueFormatException`, but for one case of a list (#91), which throws. What a codec throws against its contract reaches the caller unchanged.",
         "link": "plan.md#56-a-persons-text"
       }
     ],
@@ -2369,8 +3168,204 @@ window.dashboardLive&&window.dashboardLive("plan",
         "entry": "downstream.2",
         "system": "settings",
         "ref": "final-implementation.md#deviations"
+      },
+      {
+        "what": "`writeParsed` can throw `IllegalArgumentException` for what a person typed, where the plan promises a failure: for a list whose element codec, a consumer's own, reads an item as a value with an empty stored form. Nothing is stored, and no element codec that `TextCodecs` supplies gives such a value.",
+        "why": "`TextCodecs.list` accepts such an item in `parse` and refuses the list in `encode`. The defect is in the landed list codec and was found by hand on the final sources; #91 holds it.",
+        "when": "#70 landing",
+        "entry": "adaptation.1",
+        "system": "settings",
+        "ref": "consequences.md#5-known-gaps"
+      },
+      {
+        "what": "The API reference of the four functions says what a cancelled caller meets, that where the store's work runs is the store's choice, and that calls may be made at the same time from any thread, as the store allows.",
+        "why": "A consumer reads the API reference without the plan, so what a caller of a typed function meets stands there.",
+        "when": "#70 landing",
+        "entry": "api.1",
+        "system": "settings",
+        "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-that-of-storedtext-changes-too"
+      },
+      {
+        "what": "The API reference of `readFormatted` and `writeParsed` says that what a codec throws against its contract reaches the caller unchanged. That of `read` and `write` does not say so of theirs.",
+        "why": "A consumer reads the API reference without the plan, so what a caller of a typed function meets stands there. The gap on `read` and `write` is recorded with the known gaps.",
+        "when": "#70 landing",
+        "entry": "api.2",
+        "system": "settings",
+        "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-that-of-storedtext-changes-too"
+      },
+      {
+        "what": "The API reference of `read` and `writeParsed` says that no message of a failure holds the stored or the typed text, and that a failure of the store can have a cause, whose message is that of the layer below the store.",
+        "why": "Whoever logs or shows a failure has to know what it can hold.",
+        "when": "#70 landing",
+        "entry": "api.1",
+        "system": "settings",
+        "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-that-of-storedtext-changes-too"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "8224a77",
+        "merge": "29de98e",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": true,
+          "before": {
+            "lines": 614,
+            "classes": 68,
+            "members": 410
+          },
+          "after": {
+            "lines": 631,
+            "classes": 70,
+            "members": 421
+          },
+          "classes": {
+            "added": [
+              "Setting",
+              "SettingAccessKt"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 11,
+            "removed": []
+          },
+          "addedKinds": {
+            "final": 2
+          },
+          "seams": []
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-25T02:33:09Z",
@@ -2617,8 +3612,24 @@ window.dashboardLive&&window.dashboardLive("plan",
       "note": "an administrator's commands over the settings"
     },
     {
+      "issue": 91,
+      "note": "the list codec's `parse`, which accepts an item that its `encode` then refuses"
+    },
+    {
       "name": "A public form of the check of a typed value",
       "note": "for a module outside `bottools-core` that stores typed values through a store of its own; the change that needs it adds it"
+    },
+    {
+      "name": "`mapFailure`",
+      "note": "the typed read is the first of the two call sites it waits for; the change that brings the second adds it"
+    },
+    {
+      "name": "Shared helpers for the cross-module guards of `bottools-data-sqlite`",
+      "note": "one `inBothContexts` and one `assertSuccess`; the change that adds a third guard there makes them"
+    },
+    {
+      "name": "A `format` that takes a locale",
+      "note": "the change that needs it adds it"
     },
     {
       "name": "A warning for an ignored `Result`",

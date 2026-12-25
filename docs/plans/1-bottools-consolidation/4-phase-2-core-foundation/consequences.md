@@ -200,6 +200,10 @@ in §5 and §6 there.
 [its consequences, §4](70-typed-settings/consequences.md#4-sibling-units-and-neighbouring-issues), with its known gaps, the
 outcome of its plan's assumptions and of the design's assumption that concerns it, and its follow-ups in §5 and §6 there.
 
+`configuration` (#72), the last of the nine, has landed; what it leaves for the later phases is in
+[its consequences, §4](72-configuration/consequences.md#4-sibling-units-and-neighbouring-issues), with its known gaps, the
+outcome of its plan's assumptions and of the design's assumptions that concern it, and its follow-ups in §5 and §6 there.
+
 **What the later phases take from this phase** ([architecture §13.2](architecture.md#132-what-the-later-phases-need)):
 
 - **The command model (#5),** blocked by `typed-settings` and `logging-events`:

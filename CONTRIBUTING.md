@@ -16,8 +16,10 @@ adds what is specific to this repository.
 - Every public declaration has KDoc. Dokka fails the build on a missing one.
 - A library module declares no logging backend; `verifyNoLoggingBackend` fails the build if one reaches its runtime
   classpath.
-- A named event goes through `EventLog`, with a name from the module's own `EventCatalogue`. A plain diagnostic line goes
-  through a top-level `private val logger`, in a module that declares kotlin-logging and slf4j-api as `implementation`.
+- A named event goes through `EventLog`, with a name from the module's own `EventCatalogue`. An event of `CoreEvents`
+  has a row in `docs/logging-events.md`, with its level and its fields; a gating test keeps the table equal to the code.
+  A plain diagnostic line goes through a top-level `private val logger`, in a module that declares kotlin-logging and
+  slf4j-api as `implementation`.
 - Test fixtures stay out of every publication. A module may apply `java-test-fixtures`: `bottools.published-library`
   skips the two variants that plugin adds and the fixtures' sources variant the publishing plugin adds, and
   `verifyNoPublishedTestFixtures` fails the build on a variant named `testFixtures…` or a capability named
@@ -43,7 +45,7 @@ Module directories equal artifact ids. Every artifact is published under `io.git
 
 | Directory | Coordinate | Package root | Contents today | Depends on |
 |---|---|---|---|---|
-| `bottools-core` | `io.github.spartanlaboratories:bottools-core` | `com.spartanlabs.bottools.*` | the stability markers; the failure base and the `Result` helpers; the snowflake ids and the validated names; the text parsing vocabulary; the named logging events; the keyed stores, their failures, the erasure of a person's or a guild's data, and the in-memory store; the typed settings | JDA, kotlinx-coroutines (`api`); jda-ktx, kotlin-logging, slf4j-api (`implementation`) |
+| `bottools-core` | `io.github.spartanlaboratories:bottools-core` | `com.spartanlabs.bottools.*` | the stability markers; the failure base and the `Result` helpers; the snowflake ids and the validated names; the text parsing vocabulary; the named logging events; the keyed stores, their failures, the erasure of a person's or a guild's data, and the in-memory store; the typed settings; the configuration of a bot and its reader | JDA, kotlinx-coroutines (`api`); jda-ktx, kotlin-logging, slf4j-api (`implementation`) |
 | `bottools-data-sqlite` | `io.github.spartanlaboratories:bottools-data-sqlite` | `com.spartanlabs.bottools.sqlite` | nothing yet | `bottools-core` |
 | `bottools-http` | `io.github.spartanlaboratories:bottools-http` | `com.spartanlabs.bottools.http` | nothing yet | `bottools-core` |
 | `bottools-stats` | `io.github.spartanlaboratories:bottools-stats` | `com.spartanlabs.bottools.stats` | nothing yet | `bottools-core`, `bottools-http` (`api`); kotlinx-serialization-json (`implementation`) |

@@ -96,13 +96,21 @@ window.dashboardLive&&window.dashboardLive("plan",
       "top": "Logging events",
       "status": "built",
       "board": "docs/dashboards/logging-events/index.html"
+    },
+    {
+      "slug": "configuration",
+      "name": "Configuration",
+      "slot": 2,
+      "top": "Bot runtime",
+      "status": "built",
+      "board": "docs/dashboards/configuration/index.html"
     }
   ],
   "wip": {
     "step": "implementation",
     "since": "2026-12-07T00:33:53Z",
-    "updated": "2026-12-25T02:33:09Z",
-    "detail": "7 of 9 units landed; #70 complete, awaiting its landing; #72 up next.",
+    "updated": "2026-12-25T16:39:04Z",
+    "detail": "8 of 9 units landed; #72 in progress.",
     "steps": [
       "sizing",
       "interview",
@@ -116,7 +124,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "typed-settings.built"
+      "configuration.built"
     ],
     "questions": [],
     "research": null,
@@ -551,7 +559,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ]
     },
-    "next": "configuration",
+    "next": null,
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1015,6 +1023,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "built",
       "label": "#70 complete: the review approved"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "#70 landed"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "#72 started"
     }
   ],
   "rows": [
@@ -7273,858 +7291,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 70,
         "dates": {
           "created": "2026-12-06",
-          "landed": null
+          "landed": "2026-12-25"
         },
         "board": "70-typed-settings/dashboard.html",
         "folder": "70-typed-settings/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-25T02:33:09Z",
-          "updated": "2026-12-25T03:27:58Z",
-          "detail": "Document: 7 of 7 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-25",
-              "at": "2026-12-25T02:26:22Z",
-              "findings": {},
-              "severity": {
-                "minor": 2,
-                "other": 1
-              },
-              "route": "remediation",
-              "note": "The code has no finding. All 722 tests of the three modules this review ran passed, and none was skipped. Asked for: three gaps in the tests closed. They are the refusals given to a caller that is already cancelled, the refusals in the gating set, and the message of a refused write. The findings touch the tests against `InMemoryStorage`."
-            },
-            {
-              "pass": 2,
-              "verdict": "approved",
-              "date": "2026-12-25",
-              "at": "2026-12-25T02:33:09Z",
-              "findings": {},
-              "severity": {
-                "minor": 0,
-                "other": 0
-              }
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-70-typed-settings",
-          "event": {
-            "name": "document",
-            "at": "2026-12-25T03:27:58Z",
-            "note": "7 of 7 stages done"
-          },
-          "asked": [
-            {
-              "step": "plan",
-              "text": "Should every typed write be checked by decoding the encoded value again, whichever codec it uses, and should the phase design's section 7.5 take the dated note drafted in section 6.5 of the plan?",
-              "options": [
-                "Check every codec and add the note",
-                "Check only codecs the library does not supply",
-                "Make no check"
-              ],
-              "answer": null,
-              "asked": "2026-12-25T02:07:24Z",
-              "answered": "2026-12-25T02:09:04Z"
-            }
-          ],
-          "stages": [
-            {
-              "id": "s1",
-              "name": "The setting",
-              "state": "done",
-              "rows": [
-                "setting-type",
-                "setting-default",
-                "settings-tests",
-                "abi-dump-and-version"
-              ],
-              "brief": "A setting names its key, its codec and an optional default, and refuses a default it could not read back",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "class",
-                  "name": "Setting and its check of a typed value",
-                  "state": "done",
-                  "finished": "2026-12-25T02:14:10Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "the codec that breaks its contract and SettingTest",
-                  "state": "done",
-                  "finished": "2026-12-25T02:14:20Z"
-                }
-              ],
-              "started": "2026-12-25T02:13:30Z",
-              "finished": "2026-12-25T02:14:50Z",
-              "report": "Setting names its key, its codec and an optional default, and refuses a default that its codec cannot hold or could not read back. The public API dump grew by 10 lines, to 624, as planned, and the module's check passes."
-            },
-            {
-              "id": "s2",
-              "name": "Values in the setting's type",
-              "state": "done",
-              "rows": [
-                "typed-access",
-                "settings-tests",
-                "abi-dump-and-version"
-              ],
-              "brief": "A guild's setting is read and written as a value of its own type",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "access",
-                  "name": "read and write",
-                  "state": "done",
-                  "finished": "2026-12-25T02:15:10Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "the watching store and SettingAccessTest",
-                  "state": "done",
-                  "finished": "2026-12-25T02:16:08Z"
-                }
-              ],
-              "started": "2026-12-25T02:14:50Z",
-              "finished": "2026-12-25T02:16:22Z",
-              "report": "read and write take and give a guild's setting in the setting's own type: an unset setting reads as its default or as a miss, a stored text that does not decode is Corrupt, and a value the codec could not read back reaches no store. The public API dump is 629 lines, as planned, and the module's check passes."
-            },
-            {
-              "id": "s3",
-              "name": "A person's text",
-              "state": "done",
-              "rows": [
-                "person-text-access",
-                "settings-tests",
-                "abi-dump-and-version"
-              ],
-              "brief": "A guild's setting is shown as text and changed by what a person typed",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "rule",
-                  "name": "StoredText.isStorable and its tables",
-                  "state": "done",
-                  "finished": "2026-12-25T02:16:45Z"
-                },
-                {
-                  "id": "access",
-                  "name": "readFormatted and writeParsed",
-                  "state": "done",
-                  "finished": "2026-12-25T02:17:07Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "SettingTextAccessTest",
-                  "state": "done",
-                  "finished": "2026-12-25T02:17:54Z"
-                }
-              ],
-              "started": "2026-12-25T02:16:22Z",
-              "finished": "2026-12-25T02:18:14Z",
-              "report": "readFormatted shows a guild's setting as text, its default when it is unset, and writeParsed stores what a person typed and answers with its shown form. Typed text that does not parse, or that no store takes, is a failure and reaches no store. The public API dump is 631 lines, as planned, and the module's check passes."
-            },
-            {
-              "id": "s4",
-              "name": "Smoke, exact texts and privacy",
-              "state": "done",
-              "rows": [
-                "setting-type",
-                "setting-default",
-                "typed-access",
-                "person-text-access",
-                "settings-tests"
-              ],
-              "brief": "The typed settings pass a smoke run, their messages are fixed and none holds a value",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "smoke",
-                  "name": "the gating class",
-                  "state": "done",
-                  "finished": "2026-12-25T02:18:31Z"
-                },
-                {
-                  "id": "texts",
-                  "name": "the deterministic class",
-                  "state": "done",
-                  "finished": "2026-12-25T02:18:49Z"
-                },
-                {
-                  "id": "privacy",
-                  "name": "the nonfunctional class",
-                  "state": "done",
-                  "finished": "2026-12-25T02:19:08Z"
-                }
-              ],
-              "started": "2026-12-25T02:18:14Z",
-              "finished": "2026-12-25T02:19:19Z",
-              "report": "A smoke case reads, writes, shows and changes one setting; the exact text of every message is fixed; and no failure, refusal or printed setting holds a stored, a typed or a default value. The module's check passes."
-            },
-            {
-              "id": "s5",
-              "name": "Documents",
-              "state": "done",
-              "rows": [
-                "readme-changelog"
-              ],
-              "brief": "The repository's documents describe the typed settings",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "documents",
-                  "name": "README.md",
-                  "state": "done",
-                  "finished": "2026-12-25T02:19:38Z"
-                }
-              ],
-              "started": "2026-12-25T02:19:19Z",
-              "finished": "2026-12-25T02:19:38Z",
-              "report": "README.md, CHANGELOG.md and the module table of CONTRIBUTING.md describe the typed settings."
-            },
-            {
-              "id": "s6",
-              "name": "Proof",
-              "state": "done",
-              "rows": [
-                "settings-tests",
-                "abi-dump-and-version"
-              ],
-              "brief": "The module and the API reference pass with the change",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "core",
-                  "name": "check bottools-core",
-                  "state": "done",
-                  "finished": "2026-12-25T02:20:05Z"
-                },
-                {
-                  "id": "sets",
-                  "name": "run each set's task",
-                  "state": "done",
-                  "finished": "2026-12-25T02:20:24Z"
-                },
-                {
-                  "id": "reference",
-                  "name": "check the umbrella's jars and the aggregated reference",
-                  "state": "done",
-                  "finished": "2026-12-25T02:20:47Z"
-                }
-              ],
-              "started": "2026-12-25T02:19:38Z",
-              "finished": "2026-12-25T02:20:58Z",
-              "report": "The module's check passes with 682 tests in 94 classes, the numbers the plan expects: gating 53, component 503, deterministic 88, integration 15, nonfunctional 23. The gating, component, deterministic and nonfunctional sets also pass when run on their own, with each new class in its own set. The umbrella's sources and documentation jars and the aggregated API reference are checked and hold the change. One deviation: the new README sentences are wrapped as the paragraph around them is.",
-              "result": "passed"
-            }
-          ],
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Review the inline documentation",
-                "state": "done",
-                "started": "2026-12-25T02:33:20Z",
-                "finished": "2026-12-25T02:42:59Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile the documentation",
-                "state": "done",
-                "started": "2026-12-25T02:42:59Z",
-                "finished": "2026-12-25T02:55:22Z"
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "finished": "2026-12-25T02:55:22Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile the plan",
-                "state": "done",
-                "started": "2026-12-25T02:55:22Z",
-                "finished": "2026-12-25T03:10:13Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-25T03:10:13Z",
-                "finished": "2026-12-25T03:10:39Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-25T03:11:27Z",
-                "finished": "2026-12-25T03:19:48Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-25T03:19:48Z",
-                "finished": "2026-12-25T03:27:58Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-24T16:27:52Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-24T16:27:52Z",
-                "ended": "2026-12-24T16:45:30Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-24T16:27:52Z"
-                },
-                "detail": "Sized; the interview starts."
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-24T16:45:30Z",
-                "ended": "2026-12-24T16:51:53Z",
-                "endedBy": "run-restarted",
-                "to": "plan",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-24T16:51:53Z"
-                },
-                "detail": "The design of typed settings still fits the code as built, and what a typed write checks, what a corrupt value reports and what text no store takes gives back are settled.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-24T16:45:30Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-24T16:45:30Z",
-                      "finished": "2026-12-24T16:51:53Z",
-                      "report": "The design of typed settings still fits the code as built, and what a typed write checks, what a corrupt value reports and what text no store takes gives back are settled."
-                    },
-                    {
-                      "id": "write",
-                      "state": "current",
-                      "started": "2026-12-24T16:51:53Z"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                },
-                "outage": "the desktop app restarted and the run's process stopped while the plan was being written"
-              },
-              {
-                "since": "2026-12-25T01:36:30Z",
-                "ended": "2026-12-25T02:07:24Z",
-                "endedBy": "halted",
-                "to": "plan",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-25T02:04:28Z"
-                },
-                "detail": "The change publishes nothing and moves no existing caller, and its known gaps, open assumptions and follow-ups are recorded, each follow-up with its owner.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-24T16:45:30Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-24T16:45:30Z",
-                      "finished": "2026-12-24T16:51:53Z",
-                      "report": "The design of typed settings still fits the code as built, and what a typed write checks, what a corrupt value reports and what text no store takes gives back are settled."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-24T16:51:53Z",
-                      "finished": "2026-12-25T01:51:11Z",
-                      "report": "The plan is drafted: a new setting package with Setting<T> and four functions on the settings store, 49 new test cases in six new classes and one landed one, and the texts of the documents, in six stages."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-25T01:51:11Z",
-                      "finished": "2026-12-25T01:59:06Z",
-                      "report": "The plan holds against the code and the phase design after seven small corrections, and a trial build of the planned code passes with its tests, 682 in 94 classes, and the API reference.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-25T01:59:06Z",
-                      "finished": "2026-12-25T02:04:28Z",
-                      "report": "The change publishes nothing and moves no existing caller, and its known gaps, open assumptions and follow-ups are recorded, each follow-up with its owner."
-                    },
-                    {
-                      "id": "report",
-                      "state": "current",
-                      "started": "2026-12-25T02:04:28Z"
-                    }
-                  ]
-                },
-                "held": true,
-                "asked": [
-                  {
-                    "text": "Should every typed write be checked by decoding the encoded value again, whichever codec it uses, and should the phase design's section 7.5 take the dated note drafted in section 6.5 of the plan?",
-                    "options": [
-                      "Check every codec and add the note",
-                      "Check only codecs the library does not supply",
-                      "Make no check"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-25T02:07:24Z",
-                    "answered": "2026-12-25T02:09:04Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-25T02:09:04Z",
-                "ended": "2026-12-25T02:11:37Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-25T02:09:04Z"
-                },
-                "detail": "Every codec is checked on a typed write, and the phase design takes the dated note.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-24T16:45:30Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-24T16:45:30Z",
-                      "finished": "2026-12-24T16:51:53Z",
-                      "report": "The design of typed settings still fits the code as built, and what a typed write checks, what a corrupt value reports and what text no store takes gives back are settled."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-24T16:51:53Z",
-                      "finished": "2026-12-25T01:51:11Z",
-                      "report": "The plan is drafted: a new setting package with Setting<T> and four functions on the settings store, 49 new test cases in six new classes and one landed one, and the texts of the documents, in six stages."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-25T01:51:11Z",
-                      "finished": "2026-12-25T01:59:06Z",
-                      "report": "The plan holds against the code and the phase design after seven small corrections, and a trial build of the planned code passes with its tests, 682 in 94 classes, and the API reference.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-25T01:59:06Z",
-                      "finished": "2026-12-25T02:04:28Z",
-                      "report": "The change publishes nothing and moves no existing caller, and its known gaps, open assumptions and follow-ups are recorded, each follow-up with its owner."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-25T02:04:28Z",
-                      "finished": "2026-12-25T02:11:37Z",
-                      "report": "The plan is accepted: one setting class and four operations on the settings store, with every typed write checked by decoding it again."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-25T02:11:37Z",
-                "ended": "2026-12-25T02:13:30Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-25T02:11:37Z"
-                },
-                "detail": "The plan is accepted: one setting class and four operations on the settings store, with every typed write checked by decoding it again.",
-                "branch": "feat/issue-70-typed-settings"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-25T02:13:30Z",
-                "ended": "2026-12-25T02:21:17Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-25T02:20:58Z",
-                  "note": "s6 reported done; Quality Review next"
-                },
-                "detail": "The module's check passes with 682 tests in 94 classes, the numbers the plan expects: gating 53, component 503, deterministic 88, integration 15, nonfunctional 23. The gating, component, deterministic and nonfunctional sets also pass when run on their own, with each new class in its own set. The umbrella's sources and documentation jars and the aggregated API reference are checked and hold the change. One deviation: the new README sentences are wrapped as the paragraph around them is.",
-                "stages": [
-                  {
-                    "id": "s1",
-                    "name": "The setting",
-                    "state": "done",
-                    "rows": [
-                      "setting-type",
-                      "setting-default",
-                      "settings-tests",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "A setting names its key, its codec and an optional default, and refuses a default it could not read back",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "class",
-                        "name": "Setting and its check of a typed value",
-                        "state": "done",
-                        "finished": "2026-12-25T02:14:10Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "the codec that breaks its contract and SettingTest",
-                        "state": "done",
-                        "finished": "2026-12-25T02:14:20Z"
-                      }
-                    ],
-                    "started": "2026-12-25T02:13:30Z",
-                    "finished": "2026-12-25T02:14:50Z",
-                    "report": "Setting names its key, its codec and an optional default, and refuses a default that its codec cannot hold or could not read back. The public API dump grew by 10 lines, to 624, as planned, and the module's check passes."
-                  },
-                  {
-                    "id": "s2",
-                    "name": "Values in the setting's type",
-                    "state": "done",
-                    "rows": [
-                      "typed-access",
-                      "settings-tests",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "A guild's setting is read and written as a value of its own type",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "access",
-                        "name": "read and write",
-                        "state": "done",
-                        "finished": "2026-12-25T02:15:10Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "the watching store and SettingAccessTest",
-                        "state": "done",
-                        "finished": "2026-12-25T02:16:08Z"
-                      }
-                    ],
-                    "started": "2026-12-25T02:14:50Z",
-                    "finished": "2026-12-25T02:16:22Z",
-                    "report": "read and write take and give a guild's setting in the setting's own type: an unset setting reads as its default or as a miss, a stored text that does not decode is Corrupt, and a value the codec could not read back reaches no store. The public API dump is 629 lines, as planned, and the module's check passes."
-                  },
-                  {
-                    "id": "s3",
-                    "name": "A person's text",
-                    "state": "done",
-                    "rows": [
-                      "person-text-access",
-                      "settings-tests",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "A guild's setting is shown as text and changed by what a person typed",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "rule",
-                        "name": "StoredText.isStorable and its tables",
-                        "state": "done",
-                        "finished": "2026-12-25T02:16:45Z"
-                      },
-                      {
-                        "id": "access",
-                        "name": "readFormatted and writeParsed",
-                        "state": "done",
-                        "finished": "2026-12-25T02:17:07Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "SettingTextAccessTest",
-                        "state": "done",
-                        "finished": "2026-12-25T02:17:54Z"
-                      }
-                    ],
-                    "started": "2026-12-25T02:16:22Z",
-                    "finished": "2026-12-25T02:18:14Z",
-                    "report": "readFormatted shows a guild's setting as text, its default when it is unset, and writeParsed stores what a person typed and answers with its shown form. Typed text that does not parse, or that no store takes, is a failure and reaches no store. The public API dump is 631 lines, as planned, and the module's check passes."
-                  },
-                  {
-                    "id": "s4",
-                    "name": "Smoke, exact texts and privacy",
-                    "state": "done",
-                    "rows": [
-                      "setting-type",
-                      "setting-default",
-                      "typed-access",
-                      "person-text-access",
-                      "settings-tests"
-                    ],
-                    "brief": "The typed settings pass a smoke run, their messages are fixed and none holds a value",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "smoke",
-                        "name": "the gating class",
-                        "state": "done",
-                        "finished": "2026-12-25T02:18:31Z"
-                      },
-                      {
-                        "id": "texts",
-                        "name": "the deterministic class",
-                        "state": "done",
-                        "finished": "2026-12-25T02:18:49Z"
-                      },
-                      {
-                        "id": "privacy",
-                        "name": "the nonfunctional class",
-                        "state": "done",
-                        "finished": "2026-12-25T02:19:08Z"
-                      }
-                    ],
-                    "started": "2026-12-25T02:18:14Z",
-                    "finished": "2026-12-25T02:19:19Z",
-                    "report": "A smoke case reads, writes, shows and changes one setting; the exact text of every message is fixed; and no failure, refusal or printed setting holds a stored, a typed or a default value. The module's check passes."
-                  },
-                  {
-                    "id": "s5",
-                    "name": "Documents",
-                    "state": "done",
-                    "rows": [
-                      "readme-changelog"
-                    ],
-                    "brief": "The repository's documents describe the typed settings",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "documents",
-                        "name": "README.md",
-                        "state": "done",
-                        "finished": "2026-12-25T02:19:38Z"
-                      }
-                    ],
-                    "started": "2026-12-25T02:19:19Z",
-                    "finished": "2026-12-25T02:19:38Z",
-                    "report": "README.md, CHANGELOG.md and the module table of CONTRIBUTING.md describe the typed settings."
-                  },
-                  {
-                    "id": "s6",
-                    "name": "Proof",
-                    "state": "done",
-                    "rows": [
-                      "settings-tests",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "The module and the API reference pass with the change",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "core",
-                        "name": "check bottools-core",
-                        "state": "done",
-                        "finished": "2026-12-25T02:20:05Z"
-                      },
-                      {
-                        "id": "sets",
-                        "name": "run each set's task",
-                        "state": "done",
-                        "finished": "2026-12-25T02:20:24Z"
-                      },
-                      {
-                        "id": "reference",
-                        "name": "check the umbrella's jars and the aggregated reference",
-                        "state": "done",
-                        "finished": "2026-12-25T02:20:47Z"
-                      }
-                    ],
-                    "started": "2026-12-25T02:19:38Z",
-                    "finished": "2026-12-25T02:20:58Z",
-                    "report": "The module's check passes with 682 tests in 94 classes, the numbers the plan expects: gating 53, component 503, deterministic 88, integration 15, nonfunctional 23. The gating, component, deterministic and nonfunctional sets also pass when run on their own, with each new class in its own set. The umbrella's sources and documentation jars and the aggregated API reference are checked and hold the change. One deviation: the new README sentences are wrapped as the paragraph around them is.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-25T02:21:17Z",
-                "ended": "2026-12-25T02:26:22Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-25T02:21:17Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T02:26:22Z",
-                    "findings": {},
-                    "severity": {
-                      "minor": 2,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "note": "The code has no finding. All 722 tests of the three modules this review ran passed, and none was skipped. Asked for: three gaps in the tests closed. They are the refusals given to a caller that is already cancelled, the refusals in the gating set, and the message of a refused write. The findings touch the tests against `InMemoryStorage`."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-25T02:28:45Z",
-                "ended": "2026-12-25T02:33:09Z",
-                "endedBy": "qa-pass",
-                "to": "document",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-25T02:28:45Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "approved",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T02:33:09Z",
-                    "findings": {},
-                    "severity": {
-                      "minor": 0,
-                      "other": 0
-                    }
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-25T02:26:22Z",
-                "ended": "2026-12-25T02:28:45Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-25T02:28:38Z",
-                  "note": "fixes"
-                },
-                "detail": "All three test fixes are in, each new case seen to fail with its behaviour broken; 686 tests of bottools-core pass.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 1's findings",
-                      "state": "done",
-                      "started": "2026-12-25T02:26:30Z",
-                      "finished": "2026-12-25T02:28:38Z",
-                      "report": "All three test fixes are in, each new case seen to fail with its behaviour broken; 686 tests of bottools-core pass."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 2",
-                      "state": "current",
-                      "started": "2026-12-25T02:28:38Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T02:26:22Z",
-                    "findings": {},
-                    "severity": {
-                      "minor": 2,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "note": "The code has no finding. All 722 tests of the three modules this review ran passed, and none was skipped. Asked for: three gaps in the tests closed. They are the refusals given to a caller that is already cancelled, the refusals in the gating set, and the message of a refused write. The findings touch the tests against `InMemoryStorage`."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "setting-type": "`Setting<T>`, the typed key",
-            "setting-default": "The default of a setting",
-            "typed-access": "`read` and `write` in the setting's type",
-            "person-text-access": "`readFormatted` and `writeParsed` in a person's text",
-            "settings-tests": "The tests against `InMemoryStorage`",
-            "readme-changelog": "The README and the changelog",
-            "abi-dump-and-version": "The ABI dump and the version"
-          },
-          "recon": {
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-24",
-              "trail": [
-                {
-                  "date": "2026-12-24",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-06",
-                  "label": "Research verified, in #4's run",
-                  "ref": "../research/README.md",
-                  "note": "written on this board at sized from #4's research summary (settings, codecs and one parsing vocabulary), its findings on settings and names and architecture §2.1, with this unit's row in §13.1, and from the code at the baseline, which holds the codecs of #67 and the stores of #69 and #71"
-                }
-              ]
-            }
-          }
-        },
         "tests": {
           "updated": "2026-12-25T02:33:09Z",
           "added": [
@@ -8395,15 +7565,41 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-25T02:28:45Z",
               "to": "2026-12-25T02:33:09Z",
               "ms": 264000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-25T02:33:09Z",
+              "to": "2026-12-25T03:30:16Z",
+              "ms": 3427000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-25T03:30:16Z",
+              "to": "2026-12-25T03:31:27Z",
+              "ms": 71000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-25T03:31:27Z",
+              "to": "2026-12-25T06:48:34Z",
+              "ms": 11827000
             }
           ],
-          "activeMs": 4740000,
+          "activeMs": 20065000,
           "untimed": 1,
           "rows": 8,
           "asBuilt": {
-            "as-planned": 6,
-            "amended": 1,
-            "pending": 1
+            "as-planned": 7,
+            "amended": 1
           },
           "qa": [
             {
@@ -8422,7 +7618,36 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-24T16:27:52Z",
-          "merged": null
+          "merged": "2026-12-25T06:48:34Z"
+        },
+        "dump": {
+          "merge": "29de98e",
+          "dumps": 6,
+          "changed": true,
+          "lines": [
+            614,
+            631
+          ],
+          "classes": [
+            68,
+            70
+          ],
+          "members": [
+            410,
+            421
+          ],
+          "added": {
+            "classes": 2,
+            "members": 11
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 92,
+          "merge": "29de98e2d7ac7ab9bfe9e753ead0417dcbd087ef"
         }
       },
       "gap": {
@@ -8532,8 +7757,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#75-settings"
       },
       "asBuilt": {
-        "state": "complete",
-        "summary": "#70's run: the review approved; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #92 as 29de98e. `bottools-core` holds, at Stable Core, the package `setting`: `Setting<T>`, a final class over a key, a codec and an optional default, and `read`, `write`, `readFormatted` and `writeParsed` on `GuildSettingStore`, which stays text in and text out. Every typed write and every default is checked by decoding the encoded value again, and a stored text that does not decode is `Corrupt`, never the default. The ABI dump grows from 614 to 631 lines and loses no declaration, and nothing is published."
       }
     },
     {
@@ -9314,6 +8539,3257 @@ window.dashboardLive&&window.dashboardLive("plan",
         "dates": {
           "created": "2026-12-06",
           "landed": null
+        },
+        "board": "72-configuration/dashboard.html",
+        "folder": "72-configuration/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-25T19:11:17Z",
+          "updated": "2026-12-25T20:32:19Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T18:53:05Z",
+              "findings": {
+                "test": 10,
+                "code": 0
+              },
+              "severity": {
+                "minor": 2,
+                "other": 8
+              },
+              "route": "remediation",
+              "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T19:03:20Z",
+              "findings": {
+                "test": 2,
+                "code": 2
+              },
+              "severity": {
+                "minor": 2,
+                "other": 2
+              },
+              "route": "remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/949b5d33/tests/index.html",
+              "note": "All 776 tests this review ran, in 109 classes of `bottools-core`, passed, and none was skipped. It had 4 findings, 2 of them minor. Two component cases were missing: that a schema made from another keeps its checks and its reserved namespaces, and that the shard range is read by its property name. The changelog and the as-built record did not yet say, as the KDoc and the README did, that a problem never holds the text read for a key."
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T19:10:12Z",
+              "findings": {
+                "test": 2,
+                "code": 1
+              },
+              "severity": {
+                "minor": 3,
+                "other": 0
+              },
+              "route": "on-the-spot",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dda89436/tests/index.html",
+              "note": "All 817 tests this review ran, in 112 classes of three modules, passed, and none was skipped. It had 3 findings, all minor, one of them counted under code though the review found no defect there. Two test cases were missing: one for the checks that a schema made from another keeps, and one for reading a properties file. They touch the declared keys, where a value comes from, and the configuration tests, and were to be added on the spot, with no further review."
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-72-configuration",
+          "event": {
+            "name": "document",
+            "at": "2026-12-25T20:32:19Z",
+            "note": "7 of 7 stages done"
+          },
+          "interview": [
+            {
+              "text": "May a secret key carry a default, so that an application can declare a secret that may be absent?",
+              "options": [
+                "Yes, with the application's own type (recommended)",
+                "Yes, and the library also ships the type",
+                "No, a secret is always required"
+              ],
+              "answer": "Yes: a secret key may carry a default of the application's own type",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
+            },
+            {
+              "text": "Which durations do the four timeouts accept?",
+              "options": [
+                "One wide range for all four, 1 ms to 1 day (recommended)",
+                "A tight range for each",
+                "Any finite duration above zero"
+              ],
+              "answer": "One range for all four, from 1 ms to 1 day",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
+            },
+            {
+              "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
+              "options": [
+                "Yes, with this change (recommended)",
+                "No"
+              ],
+              "answer": "Yes: this change adds a dated note to section 7.9",
+              "asked": "2026-12-25T17:06:14Z",
+              "answered": "2026-12-25T17:11:02Z"
+            }
+          ],
+          "stages": [
+            {
+              "id": "s1",
+              "name": "The secret and the failure",
+              "state": "done",
+              "rows": [
+                "secret",
+                "config-failure",
+                "abi-dump-and-version"
+              ],
+              "brief": "A secret never shows its text, and a failed configuration lists every problem",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "values",
+                  "name": "Secret, ConfigProblem and ConfigFailure",
+                  "state": "done",
+                  "finished": "2026-12-25T18:30:52Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "SecretTest and ConfigFailureTest",
+                  "state": "done",
+                  "finished": "2026-12-25T18:31:15Z"
+                },
+                {
+                  "id": "dump",
+                  "name": "the ABI dump",
+                  "state": "done",
+                  "finished": "2026-12-25T18:31:24Z"
+                }
+              ],
+              "started": "2026-12-25T18:29:50Z",
+              "finished": "2026-12-25T18:31:25Z",
+              "report": "Secret, ConfigProblem and ConfigFailure are in place with their documentation. Their 8 component cases pass. The ABI dump grew by 22 lines, from 631 to 653, exactly the lines the plan lists, and no landed line changed."
+            },
+            {
+              "id": "s2",
+              "name": "The reader",
+              "state": "done",
+              "rows": [
+                "declared-keys",
+                "names-and-sources",
+                "unknown-keys",
+                "core-events",
+                "configuration-tests"
+              ],
+              "brief": "Declared keys are read in one pass from the environment, a properties file and their defaults",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "names",
+                  "name": "ConfigNames and ConfigKey",
+                  "state": "done",
+                  "finished": "2026-12-25T18:32:04Z"
+                },
+                {
+                  "id": "inputs",
+                  "name": "ConfigInputs, SecretFiles and ConfigValues",
+                  "state": "done",
+                  "finished": "2026-12-25T18:32:25Z"
+                },
+                {
+                  "id": "resolving",
+                  "name": "KeyResolver, ConfigCheck and ConfigReport",
+                  "state": "done",
+                  "finished": "2026-12-25T18:32:50Z"
+                },
+                {
+                  "id": "schema",
+                  "name": "ConfigSchema, the unknown names and CoreEvents",
+                  "state": "done",
+                  "finished": "2026-12-25T18:33:37Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "the reader's component and deterministic classes",
+                  "state": "done",
+                  "finished": "2026-12-25T18:35:50Z"
+                }
+              ],
+              "started": "2026-12-25T18:31:25Z",
+              "finished": "2026-12-25T18:35:51Z",
+              "report": "The reader is in place: names, keys, inputs, resolving, checks, unknown names, the schema and the two events of CoreEvents. Its code is the plan's listings. The 27 component cases and 3 deterministic cases pass, the logging surface test covers CoreEvents, detekt reports nothing and the ABI dump is unchanged, because the reader is Experimental."
+            },
+            {
+              "id": "s3",
+              "name": "The bot's configuration",
+              "state": "done",
+              "rows": [
+                "bot-config",
+                "fields-and-rules",
+                "abi-dump-and-version"
+              ],
+              "brief": "Twelve keys, their defaults and their rules make one configuration, loaded or built in code",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "values",
+                  "name": "the shard, registration and intent values",
+                  "state": "done",
+                  "finished": "2026-12-25T18:36:17Z"
+                },
+                {
+                  "id": "rules",
+                  "name": "BotConfigRules and BotConfigKeys",
+                  "state": "done",
+                  "finished": "2026-12-25T18:36:51Z"
+                },
+                {
+                  "id": "config",
+                  "name": "BotConfig with its builder and load",
+                  "state": "done",
+                  "finished": "2026-12-25T18:37:24Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "the component and deterministic classes of the bot's configuration",
+                  "state": "done",
+                  "finished": "2026-12-25T18:39:14Z"
+                },
+                {
+                  "id": "dump",
+                  "name": "the ABI dump",
+                  "state": "done",
+                  "finished": "2026-12-25T18:39:29Z"
+                }
+              ],
+              "started": "2026-12-25T18:35:51Z",
+              "finished": "2026-12-25T18:39:30Z",
+              "report": "BotConfig is in place with its builder, load, the twelve keys and the rules both share, beside the shard, registration and intent values. The 15 component cases and 3 deterministic cases pass and detekt reports nothing. The ABI dump grew by 116 lines, from 653 to 769: the added classes are exactly those the plan lists, and no landed line changed."
+            },
+            {
+              "id": "s4",
+              "name": "Files",
+              "state": "done",
+              "rows": [
+                "names-and-sources",
+                "configuration-tests"
+              ],
+              "brief": "A properties file and real secret files feed a read",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "properties",
+                  "name": "ConfigProperties",
+                  "state": "done",
+                  "finished": "2026-12-25T18:39:51Z"
+                },
+                {
+                  "id": "build",
+                  "name": "the variable the tests' process holds",
+                  "state": "done",
+                  "finished": "2026-12-25T18:40:10Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "ConfigPropertiesTest and the integration class",
+                  "state": "done",
+                  "finished": "2026-12-25T18:40:55Z"
+                }
+              ],
+              "started": "2026-12-25T18:39:30Z",
+              "finished": "2026-12-25T18:40:56Z",
+              "report": "ConfigProperties reads a properties text or file, and the module's test tasks hold the variable that one test reads from the process's own environment. The 3 component cases and the 5 integration cases with real files pass, and detekt reports nothing."
+            },
+            {
+              "id": "s5",
+              "name": "The events table, smoke and privacy",
+              "state": "done",
+              "rows": [
+                "secret",
+                "config-failure",
+                "bot-config",
+                "configuration-tests",
+                "events-table"
+              ],
+              "brief": "The operator's table matches the code, each promise has a smoke case and no value is shown",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "table",
+                  "name": "docs/logging-events.md and the test that holds it to the code",
+                  "state": "done",
+                  "finished": "2026-12-25T18:41:24Z"
+                },
+                {
+                  "id": "smoke",
+                  "name": "ConfigGatingTest",
+                  "state": "done",
+                  "finished": "2026-12-25T18:41:43Z"
+                },
+                {
+                  "id": "privacy",
+                  "name": "ConfigPrivacyNonFunctionalTest",
+                  "state": "done",
+                  "finished": "2026-12-25T18:42:33Z"
+                }
+              ],
+              "started": "2026-12-25T18:40:56Z",
+              "finished": "2026-12-25T18:42:34Z",
+              "report": "The operator's table docs/logging-events.md is written, and a gating test keeps it equal to the code. The 10 gating cases and the 3 privacy cases pass, over 14 reads that are each given a secret or a value nothing may show, and detekt reports nothing."
+            },
+            {
+              "id": "s6",
+              "name": "Documents",
+              "state": "done",
+              "rows": [
+                "readme-changelog"
+              ],
+              "brief": "The repository's documents describe the configuration and its events",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "documents",
+                  "name": "README.md, CHANGELOG.md and CONTRIBUTING.md",
+                  "state": "done",
+                  "finished": "2026-12-25T18:43:00Z"
+                }
+              ],
+              "started": "2026-12-25T18:42:34Z",
+              "finished": "2026-12-25T18:43:01Z",
+              "report": "The README has the section on configuring a bot with its twelve keys, the changelog has two new entries, and the contributing guide has the rule on the events table. The text is the plan's. Both README examples compile against the module."
+            },
+            {
+              "id": "s7",
+              "name": "Proof",
+              "state": "done",
+              "rows": [
+                "configuration-tests",
+                "events-table",
+                "abi-dump-and-version"
+              ],
+              "brief": "The module, the root scripts' agreement and the API reference pass with the change",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "core",
+                  "name": "check bottools-core",
+                  "state": "done",
+                  "finished": "2026-12-25T18:43:58Z"
+                },
+                {
+                  "id": "sets",
+                  "name": "run each set's task",
+                  "state": "done",
+                  "finished": "2026-12-25T18:44:18Z"
+                },
+                {
+                  "id": "scripts",
+                  "name": "the root scripts' agreement test",
+                  "state": "done",
+                  "finished": "2026-12-25T18:44:29Z"
+                },
+                {
+                  "id": "reference",
+                  "name": "the umbrella's jars and the aggregated reference",
+                  "state": "done",
+                  "finished": "2026-12-25T18:45:08Z"
+                }
+              ],
+              "started": "2026-12-25T18:43:01Z",
+              "finished": "2026-12-25T18:45:21Z",
+              "report": "Everything passes. The check of bottools-core ran 763 tests in 109 classes with none failed or skipped: gating 64, component 558, deterministic 94, integration 20, nonfunctional 27. Those are the plan's counts. Each new class has a result under its own set's task. The root scripts' agreement test passes with 17 cases. The umbrella's jars and the aggregated API reference build and verify, and the reference has the pages of the config package.",
+              "result": "passed"
+            }
+          ],
+          "remediation": {
+            "pass": 3,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "id": "fixes",
+                "name": "Fixes for Quality Review 3's findings",
+                "state": "done",
+                "finished": "2026-12-25T19:11:17Z",
+                "report": "The two minor test gaps are filled. The core module's tests and test lint pass with 778 tests."
+              }
+            ]
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-25T19:11:17Z",
+                "finished": "2026-12-25T19:29:21Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-25T19:29:21Z",
+                "finished": "2026-12-25T19:44:31Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-25T19:44:31Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-25T19:44:31Z",
+                "finished": "2026-12-25T20:06:53Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-25T20:06:53Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-25T20:14:43Z",
+                "finished": "2026-12-25T20:29:26Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-25T20:29:26Z",
+                "finished": "2026-12-25T20:32:19Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-25T16:39:04Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-25T16:39:04Z",
+                "ended": "2026-12-25T17:06:14Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-25T16:39:04Z"
+                },
+                "detail": "Sized; the interview starts.",
+                "interview": [
+                  {
+                    "text": "May a secret key carry a default, so that an application can declare a secret that may be absent?",
+                    "options": [
+                      "Yes, with the application's own type (recommended)",
+                      "Yes, and the library also ships the type",
+                      "No, a secret is always required"
+                    ],
+                    "answer": "Yes: a secret key may carry a default of the application's own type",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
+                  },
+                  {
+                    "text": "Which durations do the four timeouts accept?",
+                    "options": [
+                      "One wide range for all four, 1 ms to 1 day (recommended)",
+                      "A tight range for each",
+                      "Any finite duration above zero"
+                    ],
+                    "answer": "One range for all four, from 1 ms to 1 day",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
+                  },
+                  {
+                    "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
+                    "options": [
+                      "Yes, with this change (recommended)",
+                      "No"
+                    ],
+                    "answer": "Yes: this change adds a dated note to section 7.9",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
+                  }
+                ],
+                "held": true
+              },
+              {
+                "since": "2026-12-25T17:11:02Z",
+                "ended": "2026-12-25T17:11:34Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-25T17:11:02Z"
+                },
+                "detail": "All three recommendations taken: a secret key may carry a default of the application's own type; one range of 1 ms to 1 day for the four timeouts; a dated note on the phase design's section 7.9.",
+                "interview": [
+                  {
+                    "text": "May a secret key carry a default, so that an application can declare a secret that may be absent?",
+                    "options": [
+                      "Yes, with the application's own type (recommended)",
+                      "Yes, and the library also ships the type",
+                      "No, a secret is always required"
+                    ],
+                    "answer": "Yes: a secret key may carry a default of the application's own type",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
+                  },
+                  {
+                    "text": "Which durations do the four timeouts accept?",
+                    "options": [
+                      "One wide range for all four, 1 ms to 1 day (recommended)",
+                      "A tight range for each",
+                      "Any finite duration above zero"
+                    ],
+                    "answer": "One range for all four, from 1 ms to 1 day",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
+                  },
+                  {
+                    "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
+                    "options": [
+                      "Yes, with this change (recommended)",
+                      "No"
+                    ],
+                    "answer": "Yes: this change adds a dated note to section 7.9",
+                    "asked": "2026-12-25T17:06:14Z",
+                    "answered": "2026-12-25T17:11:02Z"
+                  }
+                ]
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-25T17:11:34Z",
+                "ended": "2026-12-25T18:24:08Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-25T18:23:09Z"
+                },
+                "detail": "The consequences record the first events that core logs, the inputs its test tasks gain, what the bot runtime and MagicBot take, nine gaps that stay and each follow-up with its owner.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-25T17:11:34Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-25T17:11:34Z",
+                      "finished": "2026-12-25T17:57:34Z",
+                      "report": "The parsers, the logging events, the failure base and the ids that this unit builds on match the phase design as built, so its scope, seams and tiers stand."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-25T17:57:34Z",
+                      "finished": "2026-12-25T18:09:30Z",
+                      "report": "The draft holds seven stages, every main file in full, the exact document texts, the ABI dump and 77 test cases in 15 classes."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "rounds": [
+                        {
+                          "started": "2026-12-25T18:09:30Z",
+                          "finished": "2026-12-25T18:16:34Z",
+                          "report": "The plan is accepted: its listings build, its 77 test cases pass, and the check added comments to the patterns, made two descriptions exact and gave each follow-up one home.",
+                          "result": "accepted"
+                        }
+                      ],
+                      "started": "2026-12-25T18:18:52Z",
+                      "reopened": "A key that a later release adds can meet one that an application already declares, and the plan did not say what follows or how to avoid it.",
+                      "finished": "2026-12-25T18:19:23Z",
+                      "report": "The plan is accepted: its README text, its KDoc and its risks now say that an application keeps its keys under a namespace of its own, because a later release can add keys.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "rounds": [
+                        {
+                          "started": "2026-12-25T18:16:34Z",
+                          "finished": "2026-12-25T18:18:52Z",
+                          "report": "The change's surroundings are gone through, and the record of them is not written yet."
+                        }
+                      ],
+                      "started": "2026-12-25T18:19:23Z",
+                      "finished": "2026-12-25T18:23:09Z",
+                      "report": "The consequences record the first events that core logs, the inputs its test tasks gain, what the bot runtime and MagicBot take, nine gaps that stay and each follow-up with its owner."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-25T18:23:09Z",
+                      "finished": "2026-12-25T18:24:08Z",
+                      "report": "The plan is accepted, with seven stages and nothing left open."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-25T18:24:08Z",
+                "ended": "2026-12-25T18:29:50Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-25T18:24:08Z"
+                },
+                "detail": "The plan is accepted, with seven stages and nothing left open.",
+                "branch": "feat/issue-72-configuration"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-25T18:29:50Z",
+                "ended": "2026-12-25T18:46:15Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-25T18:45:21Z",
+                  "note": "s7 reported done; Quality Review next"
+                },
+                "detail": "Everything passes. The check of bottools-core ran 763 tests in 109 classes with none failed or skipped: gating 64, component 558, deterministic 94, integration 20, nonfunctional 27. Those are the plan's counts. Each new class has a result under its own set's task. The root scripts' agreement test passes with 17 cases. The umbrella's jars and the aggregated API reference build and verify, and the reference has the pages of the config package.",
+                "stages": [
+                  {
+                    "id": "s1",
+                    "name": "The secret and the failure",
+                    "state": "done",
+                    "rows": [
+                      "secret",
+                      "config-failure",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "A secret never shows its text, and a failed configuration lists every problem",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "values",
+                        "name": "Secret, ConfigProblem and ConfigFailure",
+                        "state": "done",
+                        "finished": "2026-12-25T18:30:52Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "SecretTest and ConfigFailureTest",
+                        "state": "done",
+                        "finished": "2026-12-25T18:31:15Z"
+                      },
+                      {
+                        "id": "dump",
+                        "name": "the ABI dump",
+                        "state": "done",
+                        "finished": "2026-12-25T18:31:24Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:29:50Z",
+                    "finished": "2026-12-25T18:31:25Z",
+                    "report": "Secret, ConfigProblem and ConfigFailure are in place with their documentation. Their 8 component cases pass. The ABI dump grew by 22 lines, from 631 to 653, exactly the lines the plan lists, and no landed line changed."
+                  },
+                  {
+                    "id": "s2",
+                    "name": "The reader",
+                    "state": "done",
+                    "rows": [
+                      "declared-keys",
+                      "names-and-sources",
+                      "unknown-keys",
+                      "core-events",
+                      "configuration-tests"
+                    ],
+                    "brief": "Declared keys are read in one pass from the environment, a properties file and their defaults",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "names",
+                        "name": "ConfigNames and ConfigKey",
+                        "state": "done",
+                        "finished": "2026-12-25T18:32:04Z"
+                      },
+                      {
+                        "id": "inputs",
+                        "name": "ConfigInputs, SecretFiles and ConfigValues",
+                        "state": "done",
+                        "finished": "2026-12-25T18:32:25Z"
+                      },
+                      {
+                        "id": "resolving",
+                        "name": "KeyResolver, ConfigCheck and ConfigReport",
+                        "state": "done",
+                        "finished": "2026-12-25T18:32:50Z"
+                      },
+                      {
+                        "id": "schema",
+                        "name": "ConfigSchema, the unknown names and CoreEvents",
+                        "state": "done",
+                        "finished": "2026-12-25T18:33:37Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the reader's component and deterministic classes",
+                        "state": "done",
+                        "finished": "2026-12-25T18:35:50Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:31:25Z",
+                    "finished": "2026-12-25T18:35:51Z",
+                    "report": "The reader is in place: names, keys, inputs, resolving, checks, unknown names, the schema and the two events of CoreEvents. Its code is the plan's listings. The 27 component cases and 3 deterministic cases pass, the logging surface test covers CoreEvents, detekt reports nothing and the ABI dump is unchanged, because the reader is Experimental."
+                  },
+                  {
+                    "id": "s3",
+                    "name": "The bot's configuration",
+                    "state": "done",
+                    "rows": [
+                      "bot-config",
+                      "fields-and-rules",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "Twelve keys, their defaults and their rules make one configuration, loaded or built in code",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "values",
+                        "name": "the shard, registration and intent values",
+                        "state": "done",
+                        "finished": "2026-12-25T18:36:17Z"
+                      },
+                      {
+                        "id": "rules",
+                        "name": "BotConfigRules and BotConfigKeys",
+                        "state": "done",
+                        "finished": "2026-12-25T18:36:51Z"
+                      },
+                      {
+                        "id": "config",
+                        "name": "BotConfig with its builder and load",
+                        "state": "done",
+                        "finished": "2026-12-25T18:37:24Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the component and deterministic classes of the bot's configuration",
+                        "state": "done",
+                        "finished": "2026-12-25T18:39:14Z"
+                      },
+                      {
+                        "id": "dump",
+                        "name": "the ABI dump",
+                        "state": "done",
+                        "finished": "2026-12-25T18:39:29Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:35:51Z",
+                    "finished": "2026-12-25T18:39:30Z",
+                    "report": "BotConfig is in place with its builder, load, the twelve keys and the rules both share, beside the shard, registration and intent values. The 15 component cases and 3 deterministic cases pass and detekt reports nothing. The ABI dump grew by 116 lines, from 653 to 769: the added classes are exactly those the plan lists, and no landed line changed."
+                  },
+                  {
+                    "id": "s4",
+                    "name": "Files",
+                    "state": "done",
+                    "rows": [
+                      "names-and-sources",
+                      "configuration-tests"
+                    ],
+                    "brief": "A properties file and real secret files feed a read",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "properties",
+                        "name": "ConfigProperties",
+                        "state": "done",
+                        "finished": "2026-12-25T18:39:51Z"
+                      },
+                      {
+                        "id": "build",
+                        "name": "the variable the tests' process holds",
+                        "state": "done",
+                        "finished": "2026-12-25T18:40:10Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "ConfigPropertiesTest and the integration class",
+                        "state": "done",
+                        "finished": "2026-12-25T18:40:55Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:39:30Z",
+                    "finished": "2026-12-25T18:40:56Z",
+                    "report": "ConfigProperties reads a properties text or file, and the module's test tasks hold the variable that one test reads from the process's own environment. The 3 component cases and the 5 integration cases with real files pass, and detekt reports nothing."
+                  },
+                  {
+                    "id": "s5",
+                    "name": "The events table, smoke and privacy",
+                    "state": "done",
+                    "rows": [
+                      "secret",
+                      "config-failure",
+                      "bot-config",
+                      "configuration-tests",
+                      "events-table"
+                    ],
+                    "brief": "The operator's table matches the code, each promise has a smoke case and no value is shown",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "table",
+                        "name": "docs/logging-events.md and the test that holds it to the code",
+                        "state": "done",
+                        "finished": "2026-12-25T18:41:24Z"
+                      },
+                      {
+                        "id": "smoke",
+                        "name": "ConfigGatingTest",
+                        "state": "done",
+                        "finished": "2026-12-25T18:41:43Z"
+                      },
+                      {
+                        "id": "privacy",
+                        "name": "ConfigPrivacyNonFunctionalTest",
+                        "state": "done",
+                        "finished": "2026-12-25T18:42:33Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:40:56Z",
+                    "finished": "2026-12-25T18:42:34Z",
+                    "report": "The operator's table docs/logging-events.md is written, and a gating test keeps it equal to the code. The 10 gating cases and the 3 privacy cases pass, over 14 reads that are each given a secret or a value nothing may show, and detekt reports nothing."
+                  },
+                  {
+                    "id": "s6",
+                    "name": "Documents",
+                    "state": "done",
+                    "rows": [
+                      "readme-changelog"
+                    ],
+                    "brief": "The repository's documents describe the configuration and its events",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "documents",
+                        "name": "README.md, CHANGELOG.md and CONTRIBUTING.md",
+                        "state": "done",
+                        "finished": "2026-12-25T18:43:00Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:42:34Z",
+                    "finished": "2026-12-25T18:43:01Z",
+                    "report": "The README has the section on configuring a bot with its twelve keys, the changelog has two new entries, and the contributing guide has the rule on the events table. The text is the plan's. Both README examples compile against the module."
+                  },
+                  {
+                    "id": "s7",
+                    "name": "Proof",
+                    "state": "done",
+                    "rows": [
+                      "configuration-tests",
+                      "events-table",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "The module, the root scripts' agreement and the API reference pass with the change",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "core",
+                        "name": "check bottools-core",
+                        "state": "done",
+                        "finished": "2026-12-25T18:43:58Z"
+                      },
+                      {
+                        "id": "sets",
+                        "name": "run each set's task",
+                        "state": "done",
+                        "finished": "2026-12-25T18:44:18Z"
+                      },
+                      {
+                        "id": "scripts",
+                        "name": "the root scripts' agreement test",
+                        "state": "done",
+                        "finished": "2026-12-25T18:44:29Z"
+                      },
+                      {
+                        "id": "reference",
+                        "name": "the umbrella's jars and the aggregated reference",
+                        "state": "done",
+                        "finished": "2026-12-25T18:45:08Z"
+                      }
+                    ],
+                    "started": "2026-12-25T18:43:01Z",
+                    "finished": "2026-12-25T18:45:21Z",
+                    "report": "Everything passes. The check of bottools-core ran 763 tests in 109 classes with none failed or skipped: gating 64, component 558, deterministic 94, integration 20, nonfunctional 27. Those are the plan's counts. Each new class has a result under its own set's task. The root scripts' agreement test passes with 17 cases. The umbrella's jars and the aggregated API reference build and verify, and the reference has the pages of the config package.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-25T18:46:15Z",
+                "ended": "2026-12-25T18:53:05Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-25T18:46:15Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-25",
+                    "at": "2026-12-25T18:53:05Z",
+                    "findings": {
+                      "test": 10,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 8
+                    },
+                    "route": "remediation",
+                    "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-25T18:55:58Z",
+                "ended": "2026-12-25T19:03:20Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-25T18:55:58Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-25",
+                    "at": "2026-12-25T19:03:20Z",
+                    "findings": {
+                      "test": 2,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 2
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/949b5d33/tests/index.html",
+                    "note": "All 776 tests this review ran, in 109 classes of `bottools-core`, passed, and none was skipped. It had 4 findings, 2 of them minor. Two component cases were missing: that a schema made from another keeps its checks and its reserved namespaces, and that the shard range is read by its property name. The changelog and the as-built record did not yet say, as the KDoc and the README did, that a problem never holds the text read for a key."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-25T19:04:29Z",
+                "ended": "2026-12-25T19:10:12Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-25T19:04:29Z",
+                  "note": "Quality Review 3: running"
+                },
+                "detail": "Quality Review 3 running.",
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-25",
+                    "at": "2026-12-25T19:10:12Z",
+                    "findings": {
+                      "test": 2,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 3,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dda89436/tests/index.html",
+                    "note": "All 817 tests this review ran, in 112 classes of three modules, passed, and none was skipped. It had 3 findings, all minor, one of them counted under code though the review found no defect there. Two test cases were missing: one for the checks that a schema made from another keeps, and one for reading a properties file. They touch the declared keys, where a value comes from, and the configuration tests, and were to be added on the spot, with no further review."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-25T18:53:05Z",
+                "ended": "2026-12-25T18:55:58Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-25T18:55:58Z",
+                  "note": "1 of 2 stages done; the next current"
+                },
+                "detail": "Thirteen test cases were added for the gaps found, and the comments and README now say that a problem never holds the text read for a key. The core module's checks pass with 776 tests.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 1's findings",
+                      "state": "done",
+                      "finished": "2026-12-25T18:55:58Z",
+                      "report": "Thirteen test cases were added for the gaps found, and the comments and README now say that a problem never holds the text read for a key. The core module's checks pass with 776 tests."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 2",
+                      "state": "current",
+                      "started": "2026-12-25T18:55:58Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-25",
+                    "at": "2026-12-25T18:53:05Z",
+                    "findings": {
+                      "test": 10,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 8
+                    },
+                    "route": "remediation",
+                    "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-25T19:03:20Z",
+                "ended": "2026-12-25T19:04:29Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-25T19:04:29Z",
+                  "note": "1 of 2 stages done; the next current"
+                },
+                "detail": "One component case was added for what a derived schema keeps, the shard range case now also reads the property name, and the changelog and the as-built record carry the narrowed wording. The core module's checks pass with 777 tests.",
+                "remediation": {
+                  "pass": 2,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 2's findings",
+                      "state": "done",
+                      "finished": "2026-12-25T19:04:29Z",
+                      "report": "One component case was added for what a derived schema keeps, the shard range case now also reads the property name, and the changelog and the as-built record carry the narrowed wording. The core module's checks pass with 777 tests."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 3",
+                      "state": "current",
+                      "started": "2026-12-25T19:04:29Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-25",
+                    "at": "2026-12-25T19:03:20Z",
+                    "findings": {
+                      "test": 2,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 2,
+                      "other": 2
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/949b5d33/tests/index.html",
+                    "note": "All 776 tests this review ran, in 109 classes of `bottools-core`, passed, and none was skipped. It had 4 findings, 2 of them minor. Two component cases were missing: that a schema made from another keeps its checks and its reserved namespaces, and that the shard range is read by its property name. The changelog and the as-built record did not yet say, as the KDoc and the README did, that a problem never holds the text read for a key."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-25T19:10:12Z",
+                "ended": "2026-12-25T19:11:17Z",
+                "endedBy": "document",
+                "to": "document",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-25T19:11:17Z",
+                  "note": "1 of 1 stage done"
+                },
+                "detail": "The two minor test gaps are filled. The core module's tests and test lint pass with 778 tests.",
+                "remediation": {
+                  "pass": 3,
+                  "route": "on-the-spot",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 3's findings",
+                      "state": "done",
+                      "finished": "2026-12-25T19:11:17Z",
+                      "report": "The two minor test gaps are filled. The core module's tests and test lint pass with 778 tests."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-25",
+                    "at": "2026-12-25T19:10:12Z",
+                    "findings": {
+                      "test": 2,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 3,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dda89436/tests/index.html",
+                    "note": "All 817 tests this review ran, in 112 classes of three modules, passed, and none was skipped. It had 3 findings, all minor, one of them counted under code though the review found no defect there. Two test cases were missing: one for the checks that a schema made from another keeps, and one for reading a properties file. They touch the declared keys, where a value comes from, and the configuration tests, and were to be added on the spot, with no further review."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "secret": "`Secret`, the value that never prints itself",
+            "config-failure": "`ConfigFailure` and `ConfigProblem`, every problem at once",
+            "declared-keys": "The reader: declared keys, one pass",
+            "names-and-sources": "Where a value comes from, and under which name",
+            "unknown-keys": "Unknown keys under the prefix",
+            "bot-config": "`BotConfig`, its builder and `load`",
+            "fields-and-rules": "The twelve fields, their keys and the start-up rules",
+            "core-events": "`CoreEvents`, with `config.loaded` and `config.unknown_key`",
+            "configuration-tests": "The configuration tests and the canary",
+            "events-table": "The operator's table of events",
+            "readme-changelog": "The README and the changelog",
+            "abi-dump-and-version": "The ABI dump and the version"
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-25",
+              "trail": [
+                {
+                  "date": "2026-12-25",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-06",
+                  "label": "Research verified, in #4's run",
+                  "ref": "../research/README.md",
+                  "note": "written on this board at sized from #4's research summary, its findings on the configuration reader and architecture §2.1, with this unit's row in §13.1, and from the code at the baseline, which holds the parsers of #67 and the logging events of #68"
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "updated": "2026-12-25T19:11:17Z",
+          "added": [
+            {
+              "class": "SecretTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/SecretTest.kt",
+              "tests": 4,
+              "stage": "s1",
+              "rows": [
+                "secret",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            },
+            {
+              "class": "ConfigFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigFailureTest.kt",
+              "tests": 4,
+              "stage": "s1",
+              "rows": [
+                "config-failure",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            },
+            {
+              "class": "ConfigSchemaTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigSchemaTest.kt",
+              "tests": 10,
+              "stage": "Quality Review 3 fixes",
+              "rows": [
+                "declared-keys",
+                "unknown-keys",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-25T19:10:53Z"
+              }
+            },
+            {
+              "class": "ConfigReadTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigReadTest.kt",
+              "tests": 12,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "declared-keys",
+                "names-and-sources",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            },
+            {
+              "class": "ConfigEventsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigEventsTest.kt",
+              "tests": 8,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "unknown-keys",
+                "core-events",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            },
+            {
+              "class": "ConfigNamesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/ConfigNamesDeterministicTest.kt",
+              "tests": 7,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "declared-keys",
+                "names-and-sources",
+                "unknown-keys",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            },
+            {
+              "class": "BotConfigTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigTest.kt",
+              "tests": 7,
+              "stage": "s3",
+              "rows": [
+                "bot-config",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            },
+            {
+              "class": "BotConfigLoadTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigLoadTest.kt",
+              "tests": 8,
+              "stage": "Quality Review 2 fixes",
+              "rows": [
+                "bot-config",
+                "fields-and-rules",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            },
+            {
+              "class": "PrivilegedIntentsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/PrivilegedIntentsTest.kt",
+              "tests": 1,
+              "stage": "s3",
+              "rows": [
+                "fields-and-rules",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            },
+            {
+              "class": "BotConfigRulesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/BotConfigRulesDeterministicTest.kt",
+              "tests": 3,
+              "stage": "s3",
+              "rows": [
+                "fields-and-rules",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            },
+            {
+              "class": "ConfigPropertiesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigPropertiesTest.kt",
+              "tests": 3,
+              "stage": "s4",
+              "rows": [
+                "names-and-sources",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            },
+            {
+              "class": "ConfigFilesIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/config/ConfigFilesIntegrationTest.kt",
+              "tests": 7,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "names-and-sources",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            },
+            {
+              "class": "LoggingEventsTableGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/logging/LoggingEventsTableGatingTest.kt",
+              "tests": 3,
+              "stage": "s5",
+              "rows": [
+                "events-table",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            },
+            {
+              "class": "ConfigGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/config/ConfigGatingTest.kt",
+              "tests": 12,
+              "stage": "Quality Review 3 fixes",
+              "rows": [
+                "config-failure",
+                "declared-keys",
+                "names-and-sources",
+                "unknown-keys",
+                "bot-config",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": null,
+                "at": "2026-12-25T19:10:53Z"
+              }
+            },
+            {
+              "class": "ConfigPrivacyNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/config/ConfigPrivacyNonFunctionalTest.kt",
+              "tests": 3,
+              "stage": "s5",
+              "rows": [
+                "secret",
+                "config-failure",
+                "configuration-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            }
+          ],
+          "amended": [
+            {
+              "class": "LoggingSurfaceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/LoggingSurfaceTest.kt",
+              "tests": 4,
+              "stage": "s2",
+              "rows": [
+                "core-events"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              }
+            }
+          ],
+          "relevant": [
+            {
+              "class": "ExperimentalBotToolsApiTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalBotToolsApiTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ExperimentalForInheritanceBotToolsApiTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/ExperimentalForInheritanceBotToolsApiTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SupportedExtensionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/SupportedExtensionTest.kt",
+              "rows": []
+            },
+            {
+              "class": "BotToolsExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/BotToolsExceptionTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ValueFormatExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/failure/ValueFormatExceptionTest.kt",
+              "rows": []
+            },
+            {
+              "class": "IdsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/IdsTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NameComparisonTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameComparisonTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NameConstantTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameConstantTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NameConstructorTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameConstructorTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NameParseTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/id/NameParseTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventCatalogueTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventCatalogueTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventFieldsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventFieldsTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventLogTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/EventLogTest.kt",
+              "rows": []
+            },
+            {
+              "class": "FlatMapTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FlatMapTest.kt",
+              "rows": []
+            },
+            {
+              "class": "FoldFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/FoldFailureTest.kt",
+              "rows": []
+            },
+            {
+              "class": "RecoverFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/RecoverFailureTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendCatchingTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/result/SuspendCatchingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SettingAccessTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 16,
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingAccessTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SettingTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SettingTextAccessTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 16,
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTextAccessTest.kt",
+              "rows": []
+            },
+            {
+              "class": "DataSetNameTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/DataSetNameTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ErasureReportTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/ErasureReportTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryAccountLinkStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryAccountLinkStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryGuildSettingStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryGuildSettingStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryJobStateStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 14,
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryJobStateStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryPluginKvStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 25,
+              "result": {
+                "state": "passed",
+                "passed": 25,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryPluginKvStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemorySubscriptionStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 39,
+              "result": {
+                "state": "passed",
+                "passed": 39,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemorySubscriptionStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryUserDataEraserTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/InMemoryUserDataEraserTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StorageExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StorageExceptionTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StoragePagesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePagesTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StoragePortsGateTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoragePortsGateTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StoredValuesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/StoredValuesTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendingAccountLinkStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingAccountLinkStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendingGuildSettingStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingGuildSettingStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendingJobStateStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 14,
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingJobStateStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendingPluginKvStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 25,
+              "result": {
+                "state": "passed",
+                "passed": 25,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingPluginKvStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendingSubscriptionStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 39,
+              "result": {
+                "state": "passed",
+                "passed": 39,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingSubscriptionStoreTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SuspendingUserDataEraserTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/storage/SuspendingUserDataEraserTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsBooleanTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsBooleanTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsDurationTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsDurationTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsEnumerationTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsEnumerationTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsFailureTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsIdsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsIdsTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsListTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsListTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsRoundTripTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsRoundTripTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsSurfaceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsSurfaceTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsTextTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsTextTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsWholeNumberTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsWholeNumberTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextParserTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextParserTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ValueFormatExceptionDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/failure/ValueFormatExceptionDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "IdsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/IdsDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NameSyntaxDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/NameSyntaxDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NamesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/id/NamesDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventFieldKeysDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/logging/EventFieldKeysDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "LogTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/logging/LogTextDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ResultsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/result/ResultsDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SettingTextsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/setting/SettingTextsDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ErasureReportDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/ErasureReportDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "PageLimitDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/PageLimitDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "RecordedTimeDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/RecordedTimeDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StorageNamesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StorageNamesDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StoredTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/storage/StoredTextDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "CodecSupportDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/CodecSupportDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsBooleanDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsBooleanDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsDurationDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsDurationDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsEnumerationDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsEnumerationDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsIdsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsIdsDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsListDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsListDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsPhrasesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsPhrasesDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsTextDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsWholeNumberDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/text/TextCodecsWholeNumberDeterministicTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ExperimentalForInheritanceBotToolsApiGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/annotation/ExperimentalForInheritanceBotToolsApiGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "BotToolsExceptionGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/BotToolsExceptionGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ValueFormatExceptionGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/failure/ValueFormatExceptionGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "IdsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/id/IdsGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NamesGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/id/NamesGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventLogGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/logging/EventLogGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ResultsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/result/ResultsGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SettingGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/setting/SettingGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryStorageGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 36,
+              "result": {
+                "state": "passed",
+                "passed": 36,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/storage/InMemoryStorageGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/text/TextCodecsGatingTest.kt",
+              "rows": []
+            },
+            {
+              "class": "IdsJdaIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/id/IdsJdaIntegrationTest.kt",
+              "rows": []
+            },
+            {
+              "class": "JdaKtxLinkageTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/JdaKtxLinkageTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventLogOutputIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/logging/EventLogOutputIntegrationTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsJdaIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/text/TextCodecsJdaIntegrationTest.kt",
+              "rows": []
+            },
+            {
+              "class": "BotToolsExceptionNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/failure/BotToolsExceptionNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "NamesNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/id/NamesNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "EventLogNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/logging/EventLogNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SettingPrivacyNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/setting/SettingPrivacyNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "InMemoryStorageNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/InMemoryStorageNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "StoredValuesNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/storage/StoredValuesNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextCodecsNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/text/TextCodecsNonFunctionalTest.kt",
+              "rows": []
+            },
+            {
+              "class": "ResultHelpersLinkageTest",
+              "module": "bottools-data-sqlite",
+              "testSet": "integration",
+              "tests": 29,
+              "result": {
+                "state": "passed",
+                "passed": 29,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-data-sqlite/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/ResultHelpersLinkageTest.kt",
+              "rows": []
+            },
+            {
+              "class": "TextParserLinkageTest",
+              "module": "bottools-data-sqlite",
+              "testSet": "integration",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-data-sqlite/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/TextParserLinkageTest.kt",
+              "rows": []
+            },
+            {
+              "class": "SerializationLinkageTest",
+              "module": "bottools-stats",
+              "testSet": "integration",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-25T19:10:12Z"
+              },
+              "path": "bottools-stats/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/SerializationLinkageTest.kt",
+              "rows": []
+            }
+          ],
+          "other": {
+            "byModule": {
+              "build-logic": {
+                "gating": 3,
+                "component": 16,
+                "integration": 17,
+                "deterministic": 5,
+                "e2e": 4,
+                "nonfunctional": 2
+              }
+            }
+          },
+          "rowNames": {
+            "secret": "`Secret`, the value that never prints itself",
+            "config-failure": "`ConfigFailure` and `ConfigProblem`, every problem at once",
+            "declared-keys": "The reader: declared keys, one pass",
+            "names-and-sources": "Where a value comes from, and under which name",
+            "unknown-keys": "Unknown keys under the prefix",
+            "bot-config": "`BotConfig`, its builder and `load`",
+            "fields-and-rules": "The twelve fields, their keys and the start-up rules",
+            "core-events": "`CoreEvents`, with `config.loaded` and `config.unknown_key`",
+            "configuration-tests": "The configuration tests and the canary",
+            "events-table": "The operator's table of events"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview · visit 1",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-25T16:39:04Z",
+              "to": "2026-12-25T17:06:14Z",
+              "ms": 1630000
+            },
+            {
+              "step": "interview",
+              "label": "Interview · visit 2",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-25T17:11:02Z",
+              "to": "2026-12-25T17:11:34Z",
+              "ms": 32000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-25T17:11:34Z",
+              "to": "2026-12-25T17:11:34Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-25T17:11:34Z",
+              "to": "2026-12-25T18:24:08Z",
+              "ms": 4354000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-25T18:24:08Z",
+              "to": "2026-12-25T18:29:50Z",
+              "ms": 342000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-25T18:29:50Z",
+              "to": "2026-12-25T18:46:15Z",
+              "ms": 985000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-25T18:46:15Z",
+              "to": "2026-12-25T18:53:05Z",
+              "ms": 410000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-25T18:53:05Z",
+              "to": "2026-12-25T18:55:58Z",
+              "ms": 173000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-25T18:55:58Z",
+              "to": "2026-12-25T19:03:20Z",
+              "ms": 442000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-25T19:03:20Z",
+              "to": "2026-12-25T19:04:29Z",
+              "ms": 69000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 3",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-25T19:04:29Z",
+              "to": "2026-12-25T19:10:12Z",
+              "ms": 343000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 3",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-25T19:10:12Z",
+              "to": "2026-12-25T19:11:17Z",
+              "ms": 65000
+            }
+          ],
+          "activeMs": 8845000,
+          "untimed": 1,
+          "rows": 13,
+          "asBuilt": {
+            "as-planned": 10,
+            "amended": 2,
+            "pending": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-25T18:53:05Z",
+              "findings": {
+                "test": 10,
+                "code": 0
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-25T19:03:20Z",
+              "findings": {
+                "test": 2,
+                "code": 2
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "at": "2026-12-25T19:10:12Z",
+              "findings": {
+                "test": 2,
+                "code": 1
+              },
+              "route": "on-the-spot"
+            }
+          ],
+          "sized": "2026-12-25T16:39:04Z",
+          "merged": null
         }
       },
       "gap": {
@@ -9393,7 +11869,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -9403,7 +11879,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -9413,7 +11889,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -9423,7 +11899,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -9433,7 +11909,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -9443,7 +11919,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -9453,7 +11929,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -9463,7 +11939,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "12187d7cfbff"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -9508,7 +11984,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #72; its run has not started. It starts once #67 and #68 have landed."
+        "summary": "#72's run has started; it is not merged yet."
       }
     }
   ],
@@ -9656,7 +12132,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "kotlinbottools",
-        "summary": "A final class over a `SettingKey`, a `TextCodec` and an optional default, with `read`, `write`, `readFormatted` and `writeParsed` as extension functions on `GuildSettingStore`.",
+        "summary": "A final class over a `SettingKey`, a `TextCodec` and an optional default, with `read`, `write`, `readFormatted` and `writeParsed` as extension functions on `GuildSettingStore`. Every typed write, and every default, is checked by decoding the encoded value again, and one that fails the check throws `IllegalArgumentException`. Typed text that cannot be stored is a `ValueFormatException`, but for one case of a list (#91), which throws.",
         "link": "architecture.md#75-settings"
       },
       {
@@ -9962,7 +12438,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       {
         "unit": "typed-settings",
-        "basis": "plan",
+        "basis": "as-built",
         "summary": "`bottools-core` gains, at Stable Core, the package `com.spartanlabs.bottools.setting`: the class `Setting`, which holds a setting's key, its codec and an optional default, and `read`, `write`, `readFormatted` and `writeParsed` on `GuildSettingStore`. Every typed write is checked by decoding the encoded value again. The ABI dump gains 17 lines and no line of it changes, and no store, dependency or build file changes. Nothing is published.",
         "release": {
           "bump": "none",
@@ -9972,6 +12448,51 @@ window.dashboardLive&&window.dashboardLive("plan",
         },
         "source": "70-typed-settings/consequences.md §1 to §4",
         "link": "70-typed-settings/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "The module's check gains 53 test cases, four more than the 49 planned.",
+            "why": "Quality Review 1 found three gaps in the tests, and four cases close them.",
+            "when": "#70 landing",
+            "ref": "70-typed-settings/final-implementation.md#the-tests-hold-four-more-cases-and-one-more-support-file"
+          },
+          {
+            "what": "`writeParsed` can throw `IllegalArgumentException` for what a person typed, where the plan promises a failure: for a list whose element codec, a consumer's own, reads an item as a value with an empty stored form. Nothing is stored, and no element codec that `TextCodecs` supplies gives such a value.",
+            "why": "`TextCodecs.list` accepts such an item in `parse` and refuses the list in `encode`. The defect is in the landed list codec and was found by hand on the final sources; #91 holds it.",
+            "when": "#70 landing",
+            "ref": "70-typed-settings/consequences.md#5-known-gaps"
+          },
+          {
+            "what": "The API reference of the four functions says what a cancelled caller meets, that where the store's work runs is the store's choice, and that calls may be made at the same time from any thread, as the store allows.",
+            "why": "A consumer reads the API reference without the plan, so what a caller of a typed function meets stands there.",
+            "when": "#70 landing",
+            "ref": "70-typed-settings/final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-that-of-storedtext-changes-too"
+          },
+          {
+            "what": "The API reference of `readFormatted` and `writeParsed` says that what a codec throws against its contract reaches the caller unchanged. That of `read` and `write` does not say so of theirs.",
+            "why": "A consumer reads the API reference without the plan, so what a caller of a typed function meets stands there. The gap on `read` and `write` is recorded with the known gaps.",
+            "when": "#70 landing",
+            "ref": "70-typed-settings/final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-that-of-storedtext-changes-too"
+          },
+          {
+            "what": "The API reference of `read` and `writeParsed` says that no message of a failure holds the stored or the typed text, and that a failure of the store can have a cause, whose message is that of the layer below the store.",
+            "why": "Whoever logs or shows a failure has to know what it can hold.",
+            "when": "#70 landing",
+            "ref": "70-typed-settings/final-implementation.md#the-kdoc-says-more-than-the-plans-text-and-that-of-storedtext-changes-too"
+          }
+        ]
+      },
+      {
+        "unit": "configuration",
+        "basis": "plan",
+        "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.config`. `Secret`, `ConfigFailure`, and `BotConfig` with its builder, its values and `load` are Stable Core; the reader for an application's own keys and `CoreEvents` are Experimental. `BotConfig.load` returns every problem of a configuration in one `Result`, which meets the second acceptance criterion of #4. The library logs its first two events, listed in `docs/logging-events.md`. The ABI dump grows from 631 to 769 lines, and no dependency is added. Nothing is published.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "`bottools-core` has never been released: the configuration reaches consumers with its first release, and this unit publishes nothing"
+        },
+        "source": "72-configuration/consequences.md §1 to §4",
+        "link": "72-configuration/consequences.md#1-published-artifacts",
         "changes": []
       }
     ],
@@ -10205,6 +12726,42 @@ window.dashboardLive&&window.dashboardLive("plan",
         "what": "MagicBot's import writes each subscription with the cursor it starts from, and settles what it does with a target outside 1 to 2048 characters.",
         "why": "`subscribe` takes the starting cursor, and a target outside its rule makes the call throw.",
         "ref": "71-storage-subscriptions-and-erasure/consequences.md#4-sibling-units-and-neighbouring-issues"
+      },
+      {
+        "unit": "typed-settings",
+        "when": "#70 landing",
+        "entry": "api.6",
+        "system": "kotlinbottools",
+        "what": "Every typed write, and the constructor of a `Setting` with a default, checks that the encoded value decodes again, for every codec, the supplied ones included. A value that fails the check throws `IllegalArgumentException`, and nothing is stored.",
+        "why": "The design had a write encode and store, and its note on the codecs held that a write through a supplied codec needs no check of its own. A supplied list can hold a consumer's element codec, and one rule needs no mark on the supplied codecs. The design carries a dated note of 2026-12-24 on it.",
+        "ref": "architecture.md#75-settings"
+      },
+      {
+        "unit": "typed-settings",
+        "when": "#70 landing",
+        "entry": "api.6",
+        "system": "kotlinbottools",
+        "what": "A `Corrupt` of the typed read names the setting's key and carries the codec's failure as its cause.",
+        "why": "The design said only that stored text that does not decode is `Corrupt`. The same dated note covers it.",
+        "ref": "architecture.md#75-settings"
+      },
+      {
+        "unit": "typed-settings",
+        "when": "#70 landing",
+        "entry": "api.6",
+        "system": "kotlinbottools",
+        "what": "Typed text whose stored form holds U+0000 or an unpaired surrogate is a `ValueFormatException` of `writeParsed`. The same value given to `write` throws `IllegalArgumentException`.",
+        "why": "The design said nothing of typed text that parses and that no store takes. The same dated note covers it.",
+        "ref": "architecture.md#75-settings"
+      },
+      {
+        "unit": "typed-settings",
+        "when": "#70 landing",
+        "entry": "api.6",
+        "system": "kotlinbottools",
+        "what": "`writeParsed` throws `IllegalArgumentException` for typed text of a list whose element codec, a consumer's own, reads an item as a value with an empty stored form.",
+        "why": "The design has a parsed value always held. The landed list codec accepts such an item in `parse` and refuses the list in `encode`; #91 holds the defect.",
+        "ref": "70-typed-settings/consequences.md#5-known-gaps"
       }
     ]
   },
@@ -10378,7 +12935,14 @@ window.dashboardLive&&window.dashboardLive("plan",
       "note": "Phase 2, with its note on what Phases 3, 4, 5 and 6a wait for"
     }
   ],
-  "notes": {},
+  "notes": {
+    "corrections": [
+      {
+        "what": "The configuration is named among the systems, with its own board: the part of the bot runtime that #72 builds.",
+        "when": "2026-12-25"
+      }
+    ]
+  },
   "links": {
     "workBoard": "../../index.html",
     "repoBoard": "../../../dashboards/index.html",
@@ -10388,7 +12952,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       "ids-and-names": "../../../dashboards/ids-and-names/index.html",
       "text-codecs": "../../../dashboards/text-codecs/index.html",
       "settings": "../../../dashboards/settings/index.html",
-      "logging-events": "../../../dashboards/logging-events/index.html"
+      "logging-events": "../../../dashboards/logging-events/index.html",
+      "configuration": "../../../dashboards/configuration/index.html"
     }
   }
 }

@@ -7,6 +7,144 @@ public abstract interface annotation class com/spartanlabs/bottools/annotation/E
 public abstract interface annotation class com/spartanlabs/bottools/annotation/SupportedExtension : java/lang/annotation/Annotation {
 }
 
+public final class com/spartanlabs/bottools/config/BotConfig {
+	public static final field Companion Lcom/spartanlabs/bottools/config/BotConfig$Companion;
+	public synthetic fun <init> (Lcom/spartanlabs/bottools/config/BotConfig$Builder;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowedPrivilegedIntents ()Ljava/util/Set;
+	public final fun getBarePrefixInGuilds ()Z
+	public final fun getCancelTimeout-UwyO8pc ()J
+	public final fun getCommandRegistration ()Lcom/spartanlabs/bottools/config/CommandRegistration;
+	public final fun getEraseOnGuildLeave ()Z
+	public final fun getJdaShutdownTimeout-UwyO8pc ()J
+	public final fun getJobsEnabled ()Z
+	public final fun getReadyTimeout-UwyO8pc ()J
+	public final fun getShardSelection ()Lcom/spartanlabs/bottools/config/ShardSelection;
+	public final fun getShardTotal ()Lcom/spartanlabs/bottools/config/ShardTotal;
+	public final fun getShutdownGrace-UwyO8pc ()J
+	public final fun getToken ()Lcom/spartanlabs/bottools/config/Secret;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/config/BotConfig$Builder {
+	public fun <init> (Lcom/spartanlabs/bottools/config/Secret;)V
+	public final fun build-d1pmJ48 ()Ljava/lang/Object;
+	public final fun getAllowedPrivilegedIntents ()Ljava/util/Set;
+	public final fun getBarePrefixInGuilds ()Z
+	public final fun getCancelTimeout-UwyO8pc ()J
+	public final fun getCommandRegistration ()Lcom/spartanlabs/bottools/config/CommandRegistration;
+	public final fun getEraseOnGuildLeave ()Z
+	public final fun getJdaShutdownTimeout-UwyO8pc ()J
+	public final fun getJobsEnabled ()Z
+	public final fun getReadyTimeout-UwyO8pc ()J
+	public final fun getShardSelection ()Lcom/spartanlabs/bottools/config/ShardSelection;
+	public final fun getShardTotal ()Lcom/spartanlabs/bottools/config/ShardTotal;
+	public final fun getShutdownGrace-UwyO8pc ()J
+	public final fun getToken ()Lcom/spartanlabs/bottools/config/Secret;
+	public final fun setAllowedPrivilegedIntents (Ljava/util/Set;)V
+	public final fun setBarePrefixInGuilds (Z)V
+	public final fun setCancelTimeout-LRDsOJo (J)V
+	public final fun setCommandRegistration (Lcom/spartanlabs/bottools/config/CommandRegistration;)V
+	public final fun setEraseOnGuildLeave (Z)V
+	public final fun setJdaShutdownTimeout-LRDsOJo (J)V
+	public final fun setJobsEnabled (Z)V
+	public final fun setReadyTimeout-LRDsOJo (J)V
+	public final fun setShardSelection (Lcom/spartanlabs/bottools/config/ShardSelection;)V
+	public final fun setShardTotal (Lcom/spartanlabs/bottools/config/ShardTotal;)V
+	public final fun setShutdownGrace-LRDsOJo (J)V
+	public final fun setToken (Lcom/spartanlabs/bottools/config/Secret;)V
+}
+
+public final class com/spartanlabs/bottools/config/BotConfig$Companion {
+	public final fun load-0E7RQCE (Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;)Ljava/lang/Object;
+	public static synthetic fun load-0E7RQCE$default (Lcom/spartanlabs/bottools/config/BotConfig$Companion;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class com/spartanlabs/bottools/config/CommandRegistration {
+}
+
+public final class com/spartanlabs/bottools/config/CommandRegistration$Global : com/spartanlabs/bottools/config/CommandRegistration {
+	public static final field INSTANCE Lcom/spartanlabs/bottools/config/CommandRegistration$Global;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/config/CommandRegistration$Guild : com/spartanlabs/bottools/config/CommandRegistration {
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGuild-KM3gkBc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/config/ConfigFailure : com/spartanlabs/bottools/failure/BotToolsException {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProblems ()Ljava/util/List;
+	public fun hashCode ()I
+}
+
+public final class com/spartanlabs/bottools/config/ConfigProblem {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/config/PrivilegedIntents {
+	public static final field GUILD_MEMBERS Ljava/lang/String;
+	public static final field GUILD_PRESENCES Ljava/lang/String;
+	public static final field INSTANCE Lcom/spartanlabs/bottools/config/PrivilegedIntents;
+	public static final field MESSAGE_CONTENT Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/config/Secret {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun expose ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/spartanlabs/bottools/config/ShardSelection {
+}
+
+public final class com/spartanlabs/bottools/config/ShardSelection$All : com/spartanlabs/bottools/config/ShardSelection {
+	public static final field INSTANCE Lcom/spartanlabs/bottools/config/ShardSelection$All;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/config/ShardSelection$Range : com/spartanlabs/bottools/config/ShardSelection {
+	public fun <init> (II)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFirst ()I
+	public final fun getLast ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/spartanlabs/bottools/config/ShardTotal {
+}
+
+public final class com/spartanlabs/bottools/config/ShardTotal$Fixed : com/spartanlabs/bottools/config/ShardTotal {
+	public fun <init> (I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/config/ShardTotal$Recommended : com/spartanlabs/bottools/config/ShardTotal {
+	public static final field INSTANCE Lcom/spartanlabs/bottools/config/ShardTotal$Recommended;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract class com/spartanlabs/bottools/failure/BotToolsException : java/lang/Exception {
 	protected fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V

@@ -3406,8 +3406,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "live": {
           "step": "implementation",
           "since": "2026-12-07T00:33:53Z",
-          "updated": "2026-12-25T02:33:09Z",
-          "detail": "7 of 9 units landed; #70 complete, awaiting its landing; #72 up next.",
+          "updated": "2026-12-25T16:39:04Z",
+          "detail": "8 of 9 units landed; #72 in progress.",
           "steps": [
             "sizing",
             "interview",
@@ -5115,15 +5115,41 @@ window.dashboardLive&&window.dashboardLive("plan",
                   "from": "2026-12-25T02:28:45Z",
                   "to": "2026-12-25T02:33:09Z",
                   "ms": 264000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-25T02:33:09Z",
+                  "to": "2026-12-25T03:30:16Z",
+                  "ms": 3427000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-25T03:30:16Z",
+                  "to": "2026-12-25T03:31:27Z",
+                  "ms": 71000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-25T03:31:27Z",
+                  "to": "2026-12-25T06:48:34Z",
+                  "ms": 11827000
                 }
               ],
-              "activeMs": 4740000,
+              "activeMs": 20065000,
               "untimed": 1,
               "rows": 8,
               "asBuilt": {
-                "as-planned": 6,
-                "amended": 1,
-                "pending": 1
+                "as-planned": 7,
+                "amended": 1
               },
               "qa": [
                 {
@@ -5142,7 +5168,7 @@ window.dashboardLive&&window.dashboardLive("plan",
                 }
               ],
               "sized": "2026-12-24T16:27:52Z",
-              "merged": null
+              "merged": "2026-12-25T06:48:34Z"
             }
           },
           {
@@ -5334,6 +5360,163 @@ window.dashboardLive&&window.dashboardLive("plan",
               ],
               "sized": "2026-12-24T04:24:45Z",
               "merged": "2026-12-24T15:34:41Z"
+            }
+          },
+          {
+            "issue": 72,
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 1",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-25T16:39:04Z",
+                  "to": "2026-12-25T17:06:14Z",
+                  "ms": 1630000
+                },
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 2",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-25T17:11:02Z",
+                  "to": "2026-12-25T17:11:34Z",
+                  "ms": 32000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-25T17:11:34Z",
+                  "to": "2026-12-25T17:11:34Z",
+                  "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-25T17:11:34Z",
+                  "to": "2026-12-25T18:24:08Z",
+                  "ms": 4354000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-25T18:24:08Z",
+                  "to": "2026-12-25T18:29:50Z",
+                  "ms": 342000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-25T18:29:50Z",
+                  "to": "2026-12-25T18:46:15Z",
+                  "ms": 985000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T18:46:15Z",
+                  "to": "2026-12-25T18:53:05Z",
+                  "ms": 410000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T18:53:05Z",
+                  "to": "2026-12-25T18:55:58Z",
+                  "ms": 173000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T18:55:58Z",
+                  "to": "2026-12-25T19:03:20Z",
+                  "ms": 442000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T19:03:20Z",
+                  "to": "2026-12-25T19:04:29Z",
+                  "ms": 69000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T19:04:29Z",
+                  "to": "2026-12-25T19:10:12Z",
+                  "ms": 343000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T19:10:12Z",
+                  "to": "2026-12-25T19:11:17Z",
+                  "ms": 65000
+                }
+              ],
+              "activeMs": 8845000,
+              "untimed": 1,
+              "rows": 13,
+              "asBuilt": {
+                "as-planned": 10,
+                "amended": 2,
+                "pending": 1
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T18:53:05Z",
+                  "findings": {
+                    "test": 10,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T19:03:20Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 2
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T19:10:12Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 1
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
+              "sized": "2026-12-25T16:39:04Z",
+              "merged": null
             }
           }
         ]
@@ -6872,7 +7055,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "issueBoards": {
     "64": "4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
-    "70": "4-phase-2-core-foundation/70-typed-settings/dashboard.html"
+    "72": "4-phase-2-core-foundation/72-configuration/dashboard.html"
   }
 }
 );

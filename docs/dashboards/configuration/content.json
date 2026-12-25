@@ -1,0 +1,1471 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "configuration",
+  "header": {
+    "trail": "[KotlinBottools](at:docs/dashboards) › configuration",
+    "name": "configuration",
+    "function": "Reads what a bot is started with from environment variables and a properties file, and returns every problem at once. BotConfig.load reads twelve keys under a prefix the application chooses; BotConfig.Builder makes the same configuration in code, held to the same rules. The token is a Secret, which never prints its text. The Experimental reader below it reads an application's own typed keys in the same pass. A name that is no declared key is logged as a warning. The first part of the bot runtime to be built, in the artifact bottools-core and the package com.spartanlabs.bottools.config; nothing is published yet.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin/JVM · bottools-core**"},
+      {"id": "visibility", "label": "visibility", "value": "**public**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "a read runs on the caller's thread"},
+    {"id": "contracts", "label": "Contracts", "value": "12 keys", "note": "every problem in one failure"},
+    {"id": "tests", "label": "Tests", "value": "14 classes", "note": "91 tests across 5 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "0 bugs · 1 feature · 1 untyped"}
+  ],
+  "sides": {
+    "server": "what a bot is started with",
+    "client": "the reader of typed keys",
+    "wire": "the inside of a read",
+    "consumer": "the application's code",
+    "external": "the environment, the files and other systems"
+  },
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "BotConfig stands on the reader. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of configuration",
+      "map": {
+        "h": 762,
+        "lanes": [
+          {"id": "started-with", "text": "WHAT A BOT IS STARTED WITH", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "the-reader", "text": "THE READER, EXPERIMENTAL", "at": {"x": 350, "y": 44}, "align": "start"},
+          {"id": "handed-back", "text": "HANDED BACK BY BOTH", "at": {"x": 660, "y": 44}, "align": "start"},
+          {"id": "its-keys", "text": "ITS KEYS AND RULES", "at": {"x": 40, "y": 472}, "align": "start"},
+          {"id": "one-key", "text": "HOW ONE KEY IS RESOLVED", "at": {"x": 350, "y": 472}, "align": "start"},
+          {"id": "after-the-keys", "text": "AFTER THE KEYS", "at": {"x": 660, "y": 472}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "id": "places",
+            "at": {"x": 660, "y": 290},
+            "lines": [
+              "A value comes from the environment,",
+              "else from the properties file, else from",
+              "the key's default. A secret comes from",
+              "its variable or from a file of its own,",
+              "and never from the properties file."
+            ]
+          },
+          {
+            "id": "events",
+            "at": {"x": 40, "y": 726},
+            "lines": ["Each read logs through logging-events: config.unknown_key for a name that is no declared key, then config.loaded."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "botConfig",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 40,
+            "y": 56,
+            "w": 280,
+            "h": 358,
+            "t": "BotConfig",
+            "s": "final class · equal by every property",
+            "d": {
+              "role": "What a bot is started with: its token and eleven more properties, each with a default but the token. It has no public constructor: load and Builder.build give an instance only when every rule holds. It is immutable, equal to another by every property, and prints the token as Secret(***).",
+              "vis": "public final class",
+              "files": ["BotConfig.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "load",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 98,
+            "w": 260,
+            "h": 46,
+            "t": "load",
+            "s": "(prefix, environment, properties)",
+            "d": {
+              "role": "Reads the twelve keys under a prefix and returns the configuration, or every problem of it in one ConfigFailure. With the prefix alone it reads the environment of the process and no properties file. A prefix that is not words of capital letters and digits joined by single underscores throws IllegalArgumentException.",
+              "vis": "public · function of BotConfig's companion",
+              "files": ["BotConfig.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "builder",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 150,
+            "w": 260,
+            "h": 46,
+            "t": "Builder",
+            "s": "(token) · build(): Result<BotConfig>",
+            "d": {
+              "role": "Makes a configuration in code: a property for each field, holding any value, and build, which checks the finished copy against the same rules a read is held to and returns every broken one. It is the one home of the defaults.",
+              "vis": "public class · in BotConfig",
+              "files": ["BotConfig.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "properties12",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 202,
+            "w": 260,
+            "h": 46,
+            "t": "twelve properties",
+            "s": "token, shards, intents, timeouts, …",
+            "d": {
+              "role": "The token; the shards of the bot and those this process runs; the privileged intents allowed; whether the prefix alone starts a typed command in a server; where slash commands are registered; three timeouts of a stop and one of a start; whether jobs run here; and whether a server's data is erased when the bot leaves it.",
+              "vis": "public · properties of BotConfig",
+              "files": ["BotConfig.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "choices",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 254,
+            "w": 260,
+            "h": 46,
+            "t": "ShardTotal · ShardSelection",
+            "s": "and CommandRegistration · sealed",
+            "d": {
+              "role": "Three closed choices: Recommended or Fixed(count); All or Range(first, last); Global or Guild(guild). They hold any number; the rules of the configuration judge it.",
+              "vis": "public sealed interfaces",
+              "files": ["ShardTotal.kt", "ShardSelection.kt", "CommandRegistration.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "intents",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 306,
+            "w": 260,
+            "h": 46,
+            "t": "PrivilegedIntents",
+            "s": "three names, as text",
+            "d": {
+              "role": "GUILD_MEMBERS, GUILD_PRESENCES and MESSAGE_CONTENT, the names JDA gives the intents Discord grants only on request. A test holds each to JDA's own constant, so no type of JDA is in this API.",
+              "vis": "public object · three constants",
+              "files": ["PrivilegedIntents.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "keysFrom",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 358,
+            "w": 260,
+            "h": 46,
+            "t": "keys · from(values)",
+            "s": "the library's keys, for a wider read",
+            "d": {
+              "role": "The schema of the twelve keys, to join with an application's own, and the function that makes a BotConfig of the values such a read gave.",
+              "vis": "public · Experimental · companion of BotConfig",
+              "files": ["BotConfig.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "reader",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 350,
+            "y": 56,
+            "w": 280,
+            "h": 358,
+            "t": "The reader",
+            "s": "six types · Experimental",
+            "d": {
+              "role": "What load is built on, and what an application reads keys of its own with. Each type is immutable, but for the report a check is handed. Using one needs the opt-in ExperimentalBotToolsApi.",
+              "vis": "public · Experimental",
+              "files": ["ConfigKey.kt", "ConfigSchema.kt", "ConfigInputs.kt", "ConfigProperties.kt", "ConfigValues.kt", "ConfigReport.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "key",
+            "side": "client",
+            "vis": "pub",
+            "x": 360,
+            "y": 98,
+            "w": 260,
+            "h": 46,
+            "t": "ConfigKey<T>",
+            "s": "required · defaulted · secret",
+            "d": {
+              "role": "One key: its name, the parser of its value, a default or none, and whether it is a secret. It is declared once and shared, for a value is looked up by the very key that was read. A name outside the grammar throws IllegalArgumentException.",
+              "vis": "public final class · Experimental",
+              "files": ["ConfigKey.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "schema",
+            "side": "client",
+            "vis": "pub",
+            "x": 360,
+            "y": 150,
+            "w": 260,
+            "h": 46,
+            "t": "ConfigSchema",
+            "s": "of · plus · checking · reserving · read",
+            "d": {
+              "role": "The keys, the checks across them and the reserved namespaces. Each function but read gives a new schema. Two keys that one variable would set, in one schema or in two joined ones, throw IllegalArgumentException. read resolves every key, runs the checks, logs what it found and returns every value or every problem.",
+              "vis": "public final class · Experimental",
+              "files": ["ConfigSchema.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "inputs",
+            "side": "client",
+            "vis": "pub",
+            "x": 360,
+            "y": 202,
+            "w": 260,
+            "h": 46,
+            "t": "ConfigInputs",
+            "s": "prefix, environment, properties, files",
+            "d": {
+              "role": "What one read looks in: the prefix, copies of the two maps, and the function that reads a secret file. A test gives it plain maps.",
+              "vis": "public final class · Experimental",
+              "files": ["ConfigInputs.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "configProperties",
+            "side": "client",
+            "vis": "pub",
+            "x": 360,
+            "y": 254,
+            "w": 260,
+            "h": 46,
+            "t": "ConfigProperties",
+            "s": "parse(reader) · read(path)",
+            "d": {
+              "role": "Reads a properties file as UTF-8 into a map. A file that is missing or cannot be read, or a broken \\u escape in it, is a ConfigFailure of one problem. It leaves a reader it was given open.",
+              "vis": "public object · Experimental",
+              "files": ["ConfigProperties.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "readValues",
+            "side": "client",
+            "vis": "pub",
+            "x": 360,
+            "y": 306,
+            "w": 260,
+            "h": 46,
+            "t": "ConfigValues",
+            "s": "values[key], in the key's own type",
+            "d": {
+              "role": "The values of one read. A key that was not part of it throws IllegalArgumentException.",
+              "vis": "public final class · Experimental",
+              "files": ["ConfigValues.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "report",
+            "side": "client",
+            "vis": "pub",
+            "x": 360,
+            "y": 358,
+            "w": 260,
+            "h": 46,
+            "t": "ConfigReport",
+            "s": "problem(key, message)",
+            "d": {
+              "role": "Handed to a check, which says with it what is wrong with one of the keys it names. It serves that one run of the check.",
+              "vis": "public final class · Experimental",
+              "files": ["ConfigReport.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "secret",
+            "side": "server",
+            "vis": "pub",
+            "x": 660,
+            "y": 56,
+            "w": 300,
+            "h": 56,
+            "t": "Secret",
+            "s": "prints as Secret(***) · expose()",
+            "d": {
+              "role": "A text that must not be shown. expose() is the only way to it. Two secrets are equal when their texts are, with nothing promised of how long a comparison takes, and every secret has one and the same hash.",
+              "vis": "public final class",
+              "files": ["Secret.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "failed",
+            "side": "server",
+            "vis": "pub",
+            "x": 660,
+            "y": 124,
+            "w": 300,
+            "h": 56,
+            "t": "ConfigFailure",
+            "s": "every problem, in one message",
+            "d": {
+              "role": "The failure of a read: the keys' problems in the order the keys are declared, then the checks'. Its message lists each and can be shown to an operator. It is a BotToolsException, made by the library alone.",
+              "vis": "public final class",
+              "files": ["ConfigFailure.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "problem",
+            "side": "server",
+            "vis": "pub",
+            "x": 660,
+            "y": 192,
+            "w": 300,
+            "h": 56,
+            "t": "ConfigProblem",
+            "s": "key · message",
+            "d": {
+              "role": "One problem: the key, or none when it is the properties file as a whole, and a message that names the variable or the property to set and what was expected. It never holds the text that was read for a key.",
+              "vis": "public final class",
+              "files": ["ConfigProblem.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "botKeys",
+            "side": "server",
+            "vis": "int",
+            "x": 40,
+            "y": 484,
+            "w": 280,
+            "h": 46,
+            "t": "BotConfigKeys",
+            "s": "the twelve keys and their parsers",
+            "d": {
+              "role": "Declares the twelve keys, takes each default from the builder, and joins them with the check of the shard range against the total.",
+              "vis": "internal object",
+              "files": ["BotConfigKeys.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "rules",
+            "side": "server",
+            "vis": "int",
+            "x": 40,
+            "y": 536,
+            "w": 280,
+            "h": 46,
+            "t": "BotConfigRules",
+            "s": "each rule once, for load and build",
+            "d": {
+              "role": "Every rule of a configuration, each giving what was expected or nothing: a token with no whitespace, a positive total, known intents, a timeout from 1 ms to 1 day, and a shard range inside a fixed total.",
+              "vis": "internal object",
+              "files": ["BotConfigRules.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "resolver",
+            "side": "wire",
+            "vis": "int",
+            "x": 350,
+            "y": 484,
+            "w": 280,
+            "h": 46,
+            "t": "KeyResolver",
+            "s": "one key: its value, or its problem",
+            "d": {
+              "role": "Looks for a key in the environment, then in the properties, then at its default, and parses what it found. It shows the phrase of a ValueFormatException, and of any other exception nothing.",
+              "vis": "internal class",
+              "files": ["KeyResolver.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "resolution",
+            "side": "wire",
+            "vis": "int",
+            "x": 350,
+            "y": 536,
+            "w": 280,
+            "h": 46,
+            "t": "Resolution",
+            "s": "taken from one of four places, or refused",
+            "d": {
+              "role": "The outcome for one key: its value with the place it came from, an environment variable, a secret file, the properties file or the default, or the problem.",
+              "vis": "internal sealed interface",
+              "files": ["Resolution.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "names",
+            "side": "wire",
+            "vis": "int",
+            "x": 350,
+            "y": 588,
+            "w": 280,
+            "h": 46,
+            "t": "ConfigNames",
+            "s": "variable · _FILE variable · property",
+            "d": {
+              "role": "The one rule that makes a key's name its variable, its _FILE variable and its property under the prefix, in any locale; and the grammars of a prefix and a key's name.",
+              "vis": "internal class",
+              "files": ["ConfigNames.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "files",
+            "side": "wire",
+            "vis": "int",
+            "x": 350,
+            "y": 640,
+            "w": 280,
+            "h": 46,
+            "t": "SecretFiles",
+            "s": "reads one secret file as UTF-8",
+            "d": {
+              "role": "Reads the file a _FILE variable names, whole. A failure says that the file does not exist or cannot be read, and never its path.",
+              "vis": "internal object",
+              "files": ["SecretFiles.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "unknown",
+            "side": "wire",
+            "vis": "int",
+            "x": 660,
+            "y": 484,
+            "w": 300,
+            "h": 46,
+            "t": "UnknownNames",
+            "s": "names under the prefix, no key's",
+            "d": {
+              "role": "Finds the variables, then the properties, that are under the prefix and are no declared key, less the reserved namespaces. A secret in the properties file is one of them, with the variable to set as its hint.",
+              "vis": "internal classes",
+              "files": ["UnknownNames.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "nearest",
+            "side": "wire",
+            "vis": "int",
+            "x": 660,
+            "y": 536,
+            "w": 300,
+            "h": 46,
+            "t": "NearestName",
+            "s": "the declared name within two edits",
+            "d": {
+              "role": "The closest declared name, ignoring case, or none.",
+              "vis": "internal object",
+              "files": ["NearestName.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "check",
+            "side": "wire",
+            "vis": "int",
+            "x": 660,
+            "y": 588,
+            "w": 300,
+            "h": 46,
+            "t": "ConfigCheck",
+            "s": "runs once all its keys have values",
+            "d": {
+              "role": "A rule across keys. It runs only when each key it names has a value, a default included, and sees and reports those keys alone.",
+              "vis": "internal class",
+              "files": ["ConfigCheck.kt"],
+              "threads": ["the caller's thread"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-bot", "mark": {"side": "server", "visibility": "public"}, "text": "public · what a bot is started with"},
+        {"id": "public-reader", "mark": {"side": "client", "visibility": "public"}, "text": "public · the reader"},
+        {"id": "internal-keys", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · its keys and rules"},
+        {"id": "internal-read", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the inside of a read"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "botConfig": "kbt.configuration.botConfig",
+        "load": "kbt.configuration.botConfig",
+        "builder": "kbt.configuration.botConfig",
+        "properties12": "kbt.configuration.botConfig",
+        "choices": "kbt.configuration.values",
+        "intents": "kbt.configuration.values",
+        "keysFrom": "kbt.configuration.botConfig",
+        "reader": "kbt.configuration.schema",
+        "key": "kbt.configuration.key",
+        "schema": "kbt.configuration.schema",
+        "inputs": "kbt.configuration.inputs",
+        "configProperties": "kbt.configuration.properties",
+        "readValues": "kbt.configuration.readValues",
+        "report": "kbt.configuration.readValues",
+        "secret": "kbt.configuration.secret",
+        "failed": "kbt.configuration.failed",
+        "problem": "kbt.configuration.failed",
+        "botKeys": "kbt.configuration.botKeys",
+        "rules": "kbt.configuration.botKeys",
+        "resolver": "kbt.configuration.resolver",
+        "resolution": "kbt.configuration.resolver",
+        "names": "kbt.configuration.names",
+        "files": "kbt.configuration.files",
+        "unknown": "kbt.configuration.unknown",
+        "nearest": "kbt.configuration.unknown",
+        "check": "kbt.configuration.schema"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "The system starts no thread. Click the row for what runs there.",
+      "groups": [
+        {"id": "where-its-code-runs", "title": "Where its code runs", "threads": ["the caller's thread"]},
+        {
+          "id": "threads-its-own",
+          "title": "Threads of its own",
+          "body": [
+            {
+              "id": "none",
+              "kind": "text",
+              "text": "None: no thread, coroutine or dispatcher. No function of the system suspends, and nothing is kept between two reads."
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "name": "the caller's thread",
+          "side": "client",
+          "created": "never by the system: every call runs on the thread that makes it",
+          "runs": "a whole read: the files, the parsers, the checks and the records it logs.",
+          "start": {"kind": "eager", "word": "the caller's"},
+          "short": "the read, its files, the parsers, the checks and its records",
+          "note": "A read is made as the application starts, before a bot runs. It blocks while it reads a secret file; in a coroutine, call it on a dispatcher for blocking work."
+        }
+      ],
+      "after": [
+        {
+          "id": "what-blocks",
+          "title": "What blocks the caller",
+          "lede": "A read opens a file only for a secret whose _FILE variable is set.",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "matrix",
+              "wide": true,
+              "columns": [{"id": "call", "text": "Call"}, {"id": "reads", "text": "Reads a file"}, {"id": "memory", "text": "In memory only"}],
+              "rows": [
+                {"id": "load", "cells": ["`BotConfig.load`, `ConfigSchema.read`: each secret file that is named", "{dot}", ""]},
+                {"id": "rest-of-read", "cells": ["the rest of a read: names, parsers, checks", "", "{dot}"]},
+                {"id": "read", "cells": ["`ConfigProperties.read`", "{dot}", ""]},
+                {"id": "parse", "cells": ["`ConfigProperties.parse`: what the given reader reads", "{dot}", ""]},
+                {"id": "build", "cells": ["`BotConfig.Builder.build`", "", "{dot}"]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "reader", "mark": {"thread": "client"}, "text": "the reader, and BotConfig over it"},
+        {"id": "callers", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where the caller calls"},
+        {"id": "does-it", "mark": {"shape": "dot"}, "text": "is what the call does (table below)"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Where does a value come from, and what does a read return?",
+      "lede": "Pick what is set, and where; the path it takes lights up.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "key",
+          "label": "a key",
+          "kicker": "ONE KEY THAT IS NO SECRET",
+          "runsOn": "the caller's thread",
+          "foot": "shutdown.grace under the prefix MYBOT · a blank value counts as not set in either place",
+          "controls": [
+            {"id": "variable", "label": "MYBOT_SHUTDOWN_GRACE", "def": "unset", "options": [["set", "is set"], ["unset", "not set"]]},
+            {"id": "property", "label": "mybot.shutdown.grace", "def": "set", "options": [["set", "in the file"], ["unset", "not in the file"]]},
+            {"id": "text", "label": "Its text", "def": "valid", "options": [["valid", "20s"], ["wrong", "twenty"]]},
+            {"id": "fallback", "label": "Default", "def": "has", "options": [["has", "has one"], ["none", "none"]]}
+          ],
+          "names": {"set": "set", "unset": "not set", "valid": "20s", "wrong": "twenty", "has": "has one", "none": "none"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["resolve(key)"]},
+            "ENV": {"c": 1, "r": 0, "k": "d", "t": ["is the variable", "set?"]},
+            "PROP": {"c": 1, "r": 2, "k": "d", "t": ["is the property", "in the file?"]},
+            "PARSE": {"c": 2, "r": 0, "k": "d", "t": ["does the key's", "parser take it?"]},
+            "VALUE": {"c": 3, "r": 0, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["the value,", "with its place"]},
+            "INVALID": {"c": 3, "r": 1, "k": "t", "lvl": "PROBLEM", "status": "serious", "t": ["what to set, and", "what is expected"]},
+            "DEF": {"c": 2, "r": 2, "k": "d", "t": ["has the key a", "default?"]},
+            "DEFAULT": {"c": 3, "r": 2, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["the default"]},
+            "MISSING": {"c": 3, "r": 3, "k": "t", "lvl": "PROBLEM", "status": "serious", "t": ["it is not set:", "the names to set"]}
+          },
+          "edges": [
+            ["IN", "ENV"],
+            ["ENV", "PARSE", "yes"],
+            ["ENV", "PROP", "no"],
+            ["PROP", "PARSE", "yes"],
+            ["PROP", "DEF", "no"],
+            ["PARSE", "VALUE", "yes"],
+            ["PARSE", "INVALID", "no"],
+            ["DEF", "DEFAULT", "yes"],
+            ["DEF", "MISSING", "no"]
+          ],
+          "paths": [
+            {
+              "id": "variable-valid",
+              "when": {"variable": "set", "text": "valid"},
+              "path": ["IN", "ENV", "PARSE", "VALUE"],
+              "outcome": "20 seconds, from the environment. The variable wins over the properties file.",
+              "irrelevant": ["property", "fallback"]
+            },
+            {
+              "id": "variable-wrong",
+              "when": {"variable": "set", "text": "wrong"},
+              "path": ["IN", "ENV", "PARSE", "INVALID"],
+              "outcome": "One problem: MYBOT_SHUTDOWN_GRACE is not valid, expected a duration from 1ms to 1d. The text is not shown, and neither the file nor the default takes its place.",
+              "irrelevant": ["property", "fallback"]
+            },
+            {
+              "id": "property-valid",
+              "when": {"variable": "unset", "property": "set", "text": "valid"},
+              "path": ["IN", "ENV", "PROP", "PARSE", "VALUE"],
+              "outcome": "20 seconds, from the properties file.",
+              "irrelevant": ["fallback"]
+            },
+            {
+              "id": "property-wrong",
+              "when": {"variable": "unset", "property": "set", "text": "wrong"},
+              "path": ["IN", "ENV", "PROP", "PARSE", "INVALID"],
+              "outcome": "One problem, which names mybot.shutdown.grace in the properties file and what is expected. The default does not take its place.",
+              "irrelevant": ["fallback"]
+            },
+            {
+              "id": "default",
+              "when": {"variable": "unset", "property": "unset", "fallback": "has"},
+              "path": ["IN", "ENV", "PROP", "DEF", "DEFAULT"],
+              "outcome": "The default, 10 seconds for this key.",
+              "irrelevant": ["text"]
+            },
+            {
+              "id": "missing",
+              "when": {"variable": "unset", "property": "unset", "fallback": "none"},
+              "path": ["IN", "ENV", "PROP", "DEF", "MISSING"],
+              "outcome": "One problem, that the key is not set. Of the library's keys only the token has no default; an application declares such a key with required.",
+              "irrelevant": ["text"]
+            }
+          ]
+        },
+        {
+          "id": "secret",
+          "label": "a secret",
+          "kicker": "A SECRET, SUCH AS THE TOKEN",
+          "runsOn": "the caller's thread",
+          "foot": "token under the prefix MYBOT · MYBOT_TOKEN_FILE holds the path of a file, MYBOT_TOKEN the token itself",
+          "controls": [
+            {
+              "id": "place",
+              "label": "Set",
+              "def": "file",
+              "options": [["file", "MYBOT_TOKEN_FILE"], ["variable", "MYBOT_TOKEN"], ["both", "both"], ["property", "in the properties file"], ["neither", "nowhere"]]
+            },
+            {
+              "id": "content",
+              "label": "The file",
+              "def": "text",
+              "options": [["text", "holds the token"], ["blank", "is blank"], ["unreadable", "cannot be read"]]
+            }
+          ],
+          "names": {
+            "file": "MYBOT_TOKEN_FILE",
+            "variable": "MYBOT_TOKEN",
+            "both": "both",
+            "property": "in the properties file",
+            "neither": "nowhere",
+            "text": "holds the token",
+            "blank": "is blank",
+            "unreadable": "cannot be read"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["resolve(token)"]},
+            "WHICH": {"c": 1, "r": 0, "k": "d", "t": ["which variable", "is set?"]},
+            "BOTH": {"c": 1, "r": 2, "k": "t", "lvl": "PROBLEM", "status": "serious", "t": ["set only one", "of the two"]},
+            "MISSING": {"c": 2, "r": 2, "k": "t", "lvl": "PROBLEM", "status": "serious", "t": ["it is not set:", "the names to set"]},
+            "FILE": {"c": 2, "r": 0, "k": "d", "t": ["does the file", "hold a text?"]},
+            "BADFILE": {"c": 3, "r": 2, "k": "t", "lvl": "PROBLEM", "status": "serious", "t": ["the path of a", "file is expected"]},
+            "PARSE": {"c": 3, "r": 0, "k": "p", "t": ["line ends cut,", "then parsed"]},
+            "TAKEN": {"c": 4, "r": 0, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["a Secret"]}
+          },
+          "edges": [
+            ["IN", "WHICH"],
+            ["WHICH", "FILE", "the _FILE one"],
+            ["WHICH", "PARSE", "the variable"],
+            ["WHICH", "BOTH", "both"],
+            ["WHICH", "MISSING", "neither"],
+            ["FILE", "PARSE", "yes"],
+            ["FILE", "BADFILE", "no"],
+            ["PARSE", "TAKEN"]
+          ],
+          "paths": [
+            {
+              "id": "file-text",
+              "when": {"place": "file", "content": "text"},
+              "path": ["IN", "WHICH", "FILE", "PARSE", "TAKEN"],
+              "outcome": "The file's text as a Secret, less the line ends at its end: a space may belong to a secret, so none is trimmed. The token itself may hold no whitespace.",
+              "irrelevant": []
+            },
+            {
+              "id": "file-blank",
+              "when": {"place": "file", "content": "blank"},
+              "path": ["IN", "WHICH", "FILE", "BADFILE"],
+              "outcome": "One problem: MYBOT_TOKEN_FILE is not valid, expected the path of a file that is not blank.",
+              "irrelevant": []
+            },
+            {
+              "id": "file-unreadable",
+              "when": {"place": "file", "content": "unreadable"},
+              "path": ["IN", "WHICH", "FILE", "BADFILE"],
+              "outcome": "One problem that names MYBOT_TOKEN_FILE and says that the path of a file that exists, or that this process can read, is expected. The path is not shown.",
+              "irrelevant": []
+            },
+            {
+              "id": "variable",
+              "when": {"place": "variable"},
+              "path": ["IN", "WHICH", "PARSE", "TAKEN"],
+              "outcome": "The variable's text as a Secret, trimmed at both ends.",
+              "irrelevant": ["content"]
+            },
+            {
+              "id": "both",
+              "when": {"place": "both"},
+              "path": ["IN", "WHICH", "BOTH"],
+              "outcome": "One problem that names the two variables. No file is read.",
+              "irrelevant": ["content"]
+            },
+            {
+              "id": "property",
+              "when": {"place": "property"},
+              "path": ["IN", "WHICH", "MISSING"],
+              "outcome": "A secret is never read from the properties file: the token counts as not set, and a warning, config.unknown_key, names the property and the variable to set.",
+              "irrelevant": ["content"]
+            },
+            {
+              "id": "neither",
+              "when": {"place": "neither"},
+              "path": ["IN", "WHICH", "MISSING"],
+              "outcome": "One problem that names both variables. A secret an application declares with a default takes the default here.",
+              "irrelevant": ["content"]
+            }
+          ]
+        },
+        {
+          "id": "read",
+          "label": "a whole read",
+          "kicker": "ONE READ OF A SCHEMA",
+          "runsOn": "the caller's thread",
+          "foot": "ConfigSchema.read(inputs) · BotConfig.load makes one such read of its twelve keys",
+          "controls": [
+            {"id": "problems", "label": "Problems", "def": "none", "options": [["none", "none"], ["some", "one or more"]]},
+            {"id": "others", "label": "Other names under the prefix", "def": "none-found", "options": [["none-found", "none"], ["found", "one or more"]]}
+          ],
+          "names": {"none": "none", "some": "one or more", "none-found": "none", "found": "one or more"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["every key", "resolved"]},
+            "CHECKS": {"c": 1, "r": 0, "k": "p", "t": ["the checks whose", "keys have values"]},
+            "NAMES": {"c": 2, "r": 0, "k": "d", "t": ["is a name no", "declared key?"]},
+            "WARN": {"c": 2, "r": 2, "k": "p", "t": ["config.unknown_key", "for each, at WARN"]},
+            "LOADED": {"c": 3, "r": 0, "k": "p", "t": ["config.loaded", "once, at INFO"]},
+            "OK": {"c": 4, "r": 0, "k": "d", "t": ["is there a", "problem?"]},
+            "VALUES": {"c": 5, "r": 0, "k": "t", "lvl": "SUCCESS", "status": "good", "t": ["ConfigValues"]},
+            "FAILURE": {"c": 5, "r": 2, "k": "t", "lvl": "FAILURE", "status": "serious", "t": ["ConfigFailure,", "every problem"]}
+          },
+          "edges": [
+            ["IN", "CHECKS"],
+            ["CHECKS", "NAMES"],
+            ["NAMES", "LOADED", "no"],
+            ["NAMES", "WARN", "yes"],
+            ["WARN", "LOADED"],
+            ["LOADED", "OK"],
+            ["OK", "VALUES", "no"],
+            ["OK", "FAILURE", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "clean",
+              "when": {"problems": "none", "others": "none-found"},
+              "path": ["IN", "CHECKS", "NAMES", "LOADED", "OK", "VALUES"],
+              "outcome": "Result.success with every value, and one record that lists the keys by the place each value came from.",
+              "irrelevant": []
+            },
+            {
+              "id": "clean-names",
+              "when": {"problems": "none", "others": "found"},
+              "path": ["IN", "CHECKS", "NAMES", "WARN", "LOADED", "OK", "VALUES"],
+              "outcome": "Result.success: an unknown name is a warning, never a problem of the read.",
+              "irrelevant": []
+            },
+            {
+              "id": "problems",
+              "when": {"problems": "some", "others": "none-found"},
+              "path": ["IN", "CHECKS", "NAMES", "LOADED", "OK", "FAILURE"],
+              "outcome": "Result.failure of one ConfigFailure with every problem, the keys' and then the checks'. config.loaded is logged all the same, with their count.",
+              "irrelevant": []
+            },
+            {
+              "id": "problems-names",
+              "when": {"problems": "some", "others": "found"},
+              "path": ["IN", "CHECKS", "NAMES", "WARN", "LOADED", "OK", "FAILURE"],
+              "outcome": "The warnings, one record with the count of the problems, and Result.failure with all of them. A misspelt name often explains a missing one: its hint is the declared name within two edits.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "A bot's configuration, loaded",
+      "lede": "BotConfig.load with the prefix alone, for a token held in a file: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "LOAD SEQUENCE",
+        "lifelines": [
+          {"id": "caller", "n": "application", "side": "consumer"},
+          {"id": "load", "n": "BotConfig", "side": "server"},
+          {"id": "schema", "n": "ConfigSchema", "side": "client"},
+          {"id": "resolver", "n": "KeyResolver", "side": "wire"},
+          {"id": "places", "n": "env · files", "side": "external"},
+          {"id": "log", "n": "EventLog", "side": "external"}
+        ],
+        "steps": [
+          {
+            "id": "call",
+            "from": "caller",
+            "to": "load",
+            "label": "load(\"MYBOT\")",
+            "n": "The application names its prefix as it starts. A prefix outside the grammar throws here."
+          },
+          {
+            "id": "copy",
+            "from": "load",
+            "to": "places",
+            "label": "System.getenv()",
+            "n": "The environment of the process, copied into the inputs. The properties are empty unless the application gives them."
+          },
+          {
+            "id": "copied",
+            "from": "places",
+            "to": "load",
+            "label": "the variables",
+            "ret": true,
+            "n": "Nothing the application does to a map afterwards changes the read."
+          },
+          {"id": "read", "from": "load", "to": "schema", "label": "read(inputs)", "n": "The schema holds the twelve keys and the check of the shard range."},
+          {
+            "id": "resolve",
+            "from": "schema",
+            "to": "resolver",
+            "label": "resolve(key), 12 times",
+            "n": "One key after another, in the order they are declared. A problem with one does not stop the next."
+          },
+          {
+            "id": "file",
+            "from": "resolver",
+            "to": "places",
+            "label": "MYBOT_TOKEN_FILE",
+            "n": "The only file of a read, and only for a secret whose _FILE variable is set. The read waits for it."
+          },
+          {
+            "id": "text",
+            "from": "places",
+            "to": "resolver",
+            "label": "the file's text",
+            "ret": true,
+            "n": "Read as UTF-8, whole. The line ends at its end are dropped."
+          },
+          {
+            "id": "resolved",
+            "from": "resolver",
+            "to": "schema",
+            "label": "a value, or a problem",
+            "ret": true,
+            "n": "With the place it came from. A parser's failure gives its phrase, never the text. Then each check runs whose keys all have values."
+          },
+          {
+            "id": "unknown",
+            "from": "schema",
+            "to": "log",
+            "label": "config.unknown_key",
+            "n": "At WARN, once for each name under the prefix that is no declared key, with the closest declared name."
+          },
+          {
+            "id": "loaded",
+            "from": "schema",
+            "to": "log",
+            "label": "config.loaded",
+            "n": "At INFO, once: the prefix, the keys by the place their values came from, and the count of problems. Never a value."
+          },
+          {
+            "id": "values",
+            "from": "schema",
+            "to": "load",
+            "label": "Result<ConfigValues>",
+            "ret": true,
+            "n": "Every value, or one ConfigFailure with every problem."
+          },
+          {
+            "id": "config",
+            "from": "load",
+            "to": "caller",
+            "label": "Result<BotConfig>",
+            "ret": true,
+            "n": "On success the values become a BotConfig. On a failure the application prints its message and exits."
+          }
+        ],
+        "phases": [
+          {"id": "inputs", "label": "INPUTS", "from": "call", "to": "copied"},
+          {"id": "keys", "label": "KEYS", "from": "read", "to": "resolved"},
+          {"id": "records", "label": "RECORDS", "from": "unknown", "to": "loaded"},
+          {"id": "answer", "label": "ANSWER", "from": "values", "to": "config"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "What is set before a bot starts, and what a read makes of it",
+      "lede": "A configuration is read once, as a program starts, and does not change afterwards.",
+      "cards": [
+        {
+          "id": "names",
+          "title": "From a key to the names to set",
+          "sub": "under the prefix MYBOT",
+          "phase": "start",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "wide": true,
+              "columns": [{"id": "key", "text": "Key"}, {"id": "variable", "text": "Environment variable"}, {"id": "property", "text": "In the properties file"}],
+              "rows": [
+                {"id": "plain", "cells": ["`shutdown.grace`", "`MYBOT_SHUTDOWN_GRACE`", "`mybot.shutdown.grace`"]},
+                {"id": "hyphen", "cells": ["`shutdown.cancel-timeout`", "`MYBOT_SHUTDOWN_CANCEL_TIMEOUT`", "`mybot.shutdown.cancel-timeout`"]},
+                {"id": "secret", "cells": ["`token`, a secret", "`MYBOT_TOKEN_FILE`, or `MYBOT_TOKEN`", "never"]}
+              ]
+            },
+            {
+              "id": "order",
+              "kind": "note",
+              "text": "**The environment wins** over the properties file, and the file over the default. A blank value counts as not set."
+            }
+          ]
+        },
+        {
+          "id": "twelve-keys",
+          "title": "The twelve keys",
+          "sub": "what each takes, and its default",
+          "phase": "start",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "wide": true,
+              "columns": [{"id": "key", "text": "Key"}, {"id": "takes", "text": "Takes"}, {"id": "default", "text": "Default"}],
+              "rows": [
+                {"id": "token", "cells": ["`token`", "a text with no whitespace", "none: it is required"]},
+                {"id": "total", "cells": ["`sharding.total`", "`auto`, or a positive whole number", "`auto`"]},
+                {"id": "range", "cells": ["`sharding.range`", "`first-last` or one shard id, inside a fixed total", "every shard"]},
+                {"id": "intents", "cells": ["`intents.privileged`", "any of the three names, separated by commas", "none of them"]},
+                {"id": "typed", "cells": ["`typed.guild-prefix`", "`true` or `false`", "`false`"]},
+                {"id": "registration", "cells": ["`commands.registration`", "`global`, or a server's id", "`global`"]},
+                {"id": "grace", "cells": ["`shutdown.grace`", "a duration from 1 ms to 1 day", "10 s"]},
+                {"id": "cancel", "cells": ["`shutdown.cancel-timeout`", "the same", "5 s"]},
+                {"id": "jda", "cells": ["`shutdown.jda-timeout`", "the same", "10 s"]},
+                {"id": "ready", "cells": ["`startup.ready-timeout`", "the same", "2 min"]},
+                {"id": "jobs", "cells": ["`jobs.enabled`", "`true` or `false`", "`true`"]},
+                {"id": "erasure", "cells": ["`erasure.on-guild-leave`", "`true` or `false`", "`false`"]}
+              ]
+            },
+            {"id": "no-user-yet", "kind": "note", "text": "**Nothing acts on them yet:** the bot runtime, which takes a `BotConfig`, is not built."}
+          ]
+        },
+        {
+          "id": "own-keys",
+          "title": "An application's own keys",
+          "sub": "read with the library's, in one pass",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "declare", "text": "declare each `ConfigKey` once, under a namespace of its own, such as `tracker.daily-calls`"},
+                {"id": "join", "text": "add them to `BotConfig.keys` in a `ConfigSchema`, with a check across keys where one is needed"},
+                {"id": "file", "text": "read the properties file, if there is one, with `ConfigProperties`"},
+                {"id": "read", "text": "`read` them all, then `BotConfig.from(values)` and `values[key]` for its own"}
+              ]
+            },
+            {
+              "id": "namespace",
+              "kind": "note",
+              "text": "**Its own namespace matters:** a later release can add keys to the library's, and a schema refuses two keys that one variable would set."
+            }
+          ]
+        },
+        {
+          "id": "a-secret",
+          "title": "A secret",
+          "sub": "from its file to the caller",
+          "phase": "run",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "read", "text": "read from the file its `_FILE` variable names, or from its variable"},
+                {"id": "hold", "text": "held in a `Secret`, which prints as `Secret(***)` wherever it is"},
+                {"id": "use", "text": "handed out by `expose()` alone, where it is used"},
+                {"id": "gone", "text": "kept in memory until its `Secret` is collected; it is never wiped"}
+              ]
+            },
+            {
+              "id": "own-type",
+              "kind": "note",
+              "text": "**An application's own type or parser** can still show the text it was given: `Secret` protects neither."
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "all",
+              "kind": "note",
+              "text": "**Every problem at once:** one that is found does not end the read, so an operator corrects all of them before the next start."
+            },
+            {"id": "one-set", "kind": "note", "text": "**One set of rules:** a configuration made in code is refused for what a read refuses."},
+            {"id": "no-fallback", "kind": "note", "text": "**A wrong value is never replaced:** not by the properties file, and not by the default."},
+            {
+              "id": "no-text",
+              "kind": "note",
+              "text": "**No problem holds the text read for a key.** What was expected can follow from another key's value: a shard range is told the highest id its total allows."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "before", "mark": {"phase": "start"}, "text": "what is set or declared before a read"},
+        {"id": "after", "mark": {"phase": "run"}, "text": "what a read keeps to, and what becomes of a secret"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "returned",
+              "text": "Returned: one `ConfigFailure`, a `BotToolsException`, with every problem of a read, of a configuration made in code or of a properties file."
+            },
+            {
+              "id": "thrown",
+              "text": "Thrown, for what is wrong in the code: `IllegalArgumentException` for a bad prefix or key name, two keys that one variable would set, a check that names no key or one the schema does not hold, and a value asked for by a key that was not read."
+            },
+            {
+              "id": "callbacks",
+              "text": "An exception of a parser or of a secret-file function is a problem of its key, in fixed words; one that a check throws leaves the read."
+            },
+            {"id": "once", "text": "Nothing is retried, and nothing is kept from a failed read."},
+            {"id": "gaps", "text": "{gap|On Windows a variable set in another case is reported as missing, with a warning that names the spelling found.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "keys",
+              "text": "No type to subclass: an application extends a read with `ConfigKey`s over any `TextParser`, and with checks on a `ConfigSchema` {tier|call · Experimental} {tier|closed}"
+            },
+            {"id": "files", "text": "`ConfigInputs` takes the function that reads a secret file {tier|call · Experimental}"},
+            {"id": "examples", "text": "Worked examples: an application's own keys, in the README's section on configuring a bot and in `ConfigSchema`'s KDoc."},
+            {
+              "id": "stable",
+              "text": "The changelog names `BotConfig`, its values, `Secret`, `ConfigFailure` and `ConfigProblem` Stable Core. {gap|Tier: ? not marked in the code.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "14 classes · 91 tests",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "gating", "name": "gating", "count": 1, "text": "1"},
+            {"id": "component", "name": "component", "count": 9, "text": "9"},
+            {"id": "integration", "name": "integration", "count": 1, "text": "1"},
+            {"id": "deterministic", "name": "deterministic", "count": 2, "text": "2"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "id": "packages",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>.bottools.config`; run one set with `./gradlew :bottools-core:gatingTest`, `componentTest`, … {gap|No test report is committed. No test compiles the examples of the README and the KDoc.}"
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "version", "text": "`1.0.0-SNAPSHOT`, in `bottools-core`; nothing is published."},
+            {
+              "id": "checked",
+              "text": "Checked: `apiCheck` fails the build on any change to the ABI dump, which holds the Stable Core part. The dump leaves out what carries the Experimental marker."
+            },
+            {
+              "id": "fixed",
+              "text": "Fixed for good from the first release: the twelve keys, how a key's name becomes a variable and a property, the order of the places, and the problems `load` reports."
+            },
+            {"id": "experimental", "text": "The reader and the two events may change incompatibly in a feature release until they graduate."},
+            {"id": "floor", "text": "Java floor 21; a consumer compiles with Kotlin 2.4.0 or newer."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "share",
+              "text": "Safe to share: `BotConfig`, its values, `Secret`, a failure, a schema, its inputs and the values of a read. All are immutable."
+            },
+            {"id": "parsers", "text": "A key is as thread-safe as its parser, and a schema as its keys and its checks."},
+            {"id": "confined", "text": "Confined: `BotConfig.Builder`, and a `ConfigReport`, to the one run of the check it is given to."},
+            {"id": "callbacks", "text": "Callbacks: parsers, checks and the secret-file function, on the thread that reads."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "nothing",
+              "text": "Nothing to close: each file is read whole and closed. A reader given to `ConfigProperties.parse` stays the caller's to close."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "own",
+              "text": "Nothing of its own: it uses the JDK, the Kotlin standard library, and the codecs, the ids, the failure model and the logging events from the same artifact; no JDA type."
+            },
+            {"id": "api", "text": "With `bottools-core` come, as `api`, `net.dv8tion:JDA:6.7.0` and `org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0`."},
+            {
+              "id": "logging",
+              "text": "The first read prints kotlin-logging's one line to standard output, unless a system property or an environment variable turns it off."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-is-shown-of-a-value",
+      "title": "What is shown of a value",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "never",
+              "text": "No message, record or printed form of the library holds the text read for a key. A test follows marked texts through 14 reads and finds none."
+            },
+            {"id": "names", "text": "Shown: the prefix, the names of keys, where each value came from, and what was expected."},
+            {"id": "unknown", "text": "{gap|A name under the prefix is logged as it was found, so a value glued to a misspelt name is in the log.}"},
+            {"id": "own", "text": "{gap|An application's own parser or type can show a secret it was given; nothing checks it.}"}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "2 items · 2026-12-25",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "kotlinbottools-4",
+              "issue": 4,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
+              "board": true,
+              "note": "tracking issue · its units in landing order",
+              "badges": [{"id": "open", "text": "open"}],
+              "chain": {
+                "landed": 8,
+                "total": 9,
+                "units": [
+                  {"name": "failure-foundations", "state": "done"},
+                  {"name": "test-fixtures-packaging", "state": "done"},
+                  {"name": "ids-and-names", "state": "done"},
+                  {"name": "text-codecs", "state": "done"},
+                  {"name": "logging-events", "state": "done"},
+                  {"name": "storage-keyed-stores", "state": "done"},
+                  {"name": "typed-settings", "state": "done"},
+                  {"name": "storage-subscriptions-and-erasure", "state": "done"},
+                  {"name": "configuration", "state": "current"}
+                ]
+              },
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "kotlinbottools-72",
+                      "issue": 72,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 · 9 — Configuration reader, Secret and BotConfig",
+                      "board": true,
+                      "note": "its branch is what this board shows",
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "other-units",
+                  "kind": "text",
+                  "role": "more",
+                  "text": "Its eight other units have landed and touch other systems. The configuration is built on four of them: the failure model ([#64](issue:64)), the ids and names ([#66](issue:66)), the codecs ([#67](issue:67)) and the logging events ([#68](issue:68))."
+                }
+              ]
+            },
+            {
+              "id": "kotlinbottools-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "BotTools consolidation & MagicBot (tracking)",
+              "board": true,
+              "note": "tracking issue · its phases in landing order",
+              "badges": [{"id": "open", "text": "open"}],
+              "chain": {
+                "landed": 2,
+                "total": 18,
+                "units": [
+                  {"name": "History rewrite", "state": "done"},
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Core foundation", "state": "current"},
+                  {"name": "Command model", "state": "todo"},
+                  {"name": "SQLite storage", "state": "todo"},
+                  {"name": "Bot runtime", "state": "todo"},
+                  {"name": "HTTP call surface", "state": "todo"},
+                  {"name": "WebTools adapter", "state": "todo"},
+                  {"name": "Stats provider framework", "state": "todo"},
+                  {"name": "Reaction-roles plugin", "state": "todo"},
+                  {"name": "Math plugin", "state": "todo"},
+                  {"name": "Admin plugin", "state": "todo"},
+                  {"name": "Weather plugin", "state": "todo"},
+                  {"name": "Feeds plugin", "state": "todo"},
+                  {"name": "Release 1.0.0 and archive the predecessors", "state": "todo"},
+                  {"name": "Published test fixtures", "state": "todo"},
+                  {"name": "Poker plugin", "state": "todo"},
+                  {"name": "Desktop manager", "state": "todo"}
+                ]
+              },
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "kotlinbottools-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
+                      "board": true,
+                      "note": "the item above",
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "other-phases",
+                  "kind": "text",
+                  "role": "more",
+                  "text": "Its other phases touch other systems, and two will use this one: the bot runtime ([#7](issue:7)), which is started with a `BotConfig` and adds events of its own, and the release ([#16](issue:16)), before which the reader is to have been used by an application."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "1 open · 2026-12-25",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "kotlinbottools-74",
+              "issue": 74,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Record the system type and adoption state of each system",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "design",
+              "text": "[#4 design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) — the core foundation's systems design; the configuration is its §7.9, and the two events its §7.10"
+            },
+            {
+              "id": "plan",
+              "text": "[#72 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/consequences.md) — the change file by file, what it built and measured, the known gaps and the follow-ups"
+            },
+            {
+              "id": "research",
+              "text": "Research: [the configuration reader](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/research/configuration-reader.md)"
+            },
+            {"id": "keys", "text": "[README, Configuring a bot](file:README.md) — the twelve keys for an operator, and an application's own keys"},
+            {"id": "events", "text": "[Logging events](file:docs/logging-events.md) — the two events of a read, with their levels and fields"},
+            {"id": "dsl", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "id": "boards",
+              "text": "Issue board that shaped the system: [#72](issue:72) · the systems it is built on: [text-codecs](at:docs/dashboards/text-codecs), [logging-events](at:docs/dashboards/logging-events) and [ids-and-names](at:docs/dashboards/ids-and-names)"
+            },
+            {"id": "work-board", "text": "[Repository work board](work-board:) — every planning and development run in the repository"}
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "hints": {
+    "structure": "Click a component for its role, source file and threads, and its place in the C4 model.",
+    "threads": "Click the thread for what runs on it.",
+    "lifecycles": "The lifecycle facts are on the cards themselves."
+  },
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/KotlinBottools",
+    "source": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-bottools-consolidation",
+      "4": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation",
+      "64": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations",
+      "66": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names",
+      "67": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs",
+      "68": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events",
+      "72": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration"
+    }
+  },
+  "record": ["divergences from the template: none"]
+}

@@ -28,7 +28,8 @@ stores: `AccountLinkStore`, `GuildSettingStore`, `JobStateStore`, `PluginKvStore
 or a guild and reports what went (`ErasureReport`), and `InMemoryStorage`, which implements them all in memory. Extension functions
 read the paged lists as a `Flow` and are Experimental. Typed settings work over `GuildSettingStore`: a `Setting` holds a key, a
 `TextCodec` and an optional default, and `read`, `write`, `readFormatted` and `writeParsed` read and change a guild's value in the
-setting's type or as a person's text.
+setting's type or as a person's text. `BotConfig` holds what a bot is started with, read from environment variables and from a
+properties file; [Configuring a bot](#configuring-a-bot) has its keys.
 
 ## What a consumer needs
 
@@ -38,6 +39,81 @@ build is on the Kotlin 2.5 release candidate (`kotlin-stdlib` 2.5.0-RC) until Ko
 first release. A compiler reads Kotlin metadata up to its own minor version plus one, so Kotlin 2.4 reads it, and Kotlin states that
 reading one version ahead is preferred, not guaranteed; Kotlin 2.3 and older stop with "compiled with an incompatible version of
 Kotlin".
+
+## Configuring a bot
+
+`BotConfig.load` reads what every bot needs, under a prefix you choose. The bot runtime, which takes a `BotConfig`, arrives in a later
+phase.
+
+```kotlin
+import com.spartanlabs.bottools.config.BotConfig
+import kotlin.system.exitProcess
+
+fun main() {
+    val config = BotConfig.load("MYBOT").getOrElse { failure ->
+        System.err.println(failure.message)
+        exitProcess(1)
+    }
+}
+```
+
+A load that fails lists every problem at once, each with the name to set and never with the text read for a key:
+
+```text
+The configuration has 2 problems:
+- MYBOT_TOKEN is not set, and neither is MYBOT_TOKEN_FILE, the path of a file that holds it: a secret is read from the environment only
+- MYBOT_SHUTDOWN_GRACE is not valid: expected a duration from 1ms to 1d
+```
+
+| Key | Environment variable | Accepts | Default |
+|---|---|---|---|
+| `token` | `MYBOT_TOKEN_FILE`, the path of a file that holds it, or `MYBOT_TOKEN` | the bot's token, with no whitespace | none: it is required |
+| `sharding.total` | `MYBOT_SHARDING_TOTAL` | how many shards the bot has: `auto`, the number Discord recommends, or a positive whole number | `auto` |
+| `sharding.range` | `MYBOT_SHARDING_RANGE` | the shards this process runs, as `first-last` or one id; needs a fixed `sharding.total` | every shard |
+| `intents.privileged` | `MYBOT_INTENTS_PRIVILEGED` | the privileged intents the bot may use: a comma-separated list of `GUILD_MEMBERS`, `GUILD_PRESENCES` and `MESSAGE_CONTENT` | none of them |
+| `typed.guild-prefix` | `MYBOT_TYPED_GUILD_PREFIX` | whether a message in a server can start a command with the prefix alone, which needs `MESSAGE_CONTENT`: `true` or `false` | `false` |
+| `commands.registration` | `MYBOT_COMMANDS_REGISTRATION` | where the slash commands are registered: `global`, or one server's id | `global` |
+| `shutdown.grace` | `MYBOT_SHUTDOWN_GRACE` | how long a stop lets running work finish: a duration from `1ms` to `1d` | `10s` |
+| `shutdown.cancel-timeout` | `MYBOT_SHUTDOWN_CANCEL_TIMEOUT` | how long it then waits for the work it cancelled: the same | `5s` |
+| `shutdown.jda-timeout` | `MYBOT_SHUTDOWN_JDA_TIMEOUT` | how long it waits for JDA to shut down: the same | `10s` |
+| `startup.ready-timeout` | `MYBOT_STARTUP_READY_TIMEOUT` | how long a start waits until every shard is ready: the same | `2m` |
+| `jobs.enabled` | `MYBOT_JOBS_ENABLED` | whether this process runs the background jobs: `true` or `false` | `true` |
+| `erasure.on-guild-leave` | `MYBOT_ERASURE_ON_GUILD_LEAVE` | whether a server's data is erased when the bot leaves it: `true` or `false` | `false` |
+
+The environment wins over a properties file, and the file over the default. A name in the file is the prefix in lower case, a dot and the
+key, such as `mybot.shutdown.grace`. A blank value counts as not set. A secret is never read from the file. A name under the prefix that is
+no declared key is logged as a warning, [`config.unknown_key`](docs/logging-events.md), and is no problem.
+
+An application declares its own keys, adds them to the library's and reads all of them in one pass, so one failure lists the problems of
+both. Put yours under a namespace of your own, as `tracker` is below: a later release can add keys to the library's, and a schema refuses
+two keys of one name. This part is Experimental, behind the opt-in `@ExperimentalBotToolsApi`: it may change incompatibly in a feature
+release until it graduates.
+
+```kotlin
+@file:OptIn(ExperimentalBotToolsApi::class)
+
+import com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi
+import com.spartanlabs.bottools.config.BotConfig
+import com.spartanlabs.bottools.config.ConfigInputs
+import com.spartanlabs.bottools.config.ConfigKey
+import com.spartanlabs.bottools.config.ConfigProperties
+import com.spartanlabs.bottools.config.ConfigSchema
+import com.spartanlabs.bottools.config.Secret
+import com.spartanlabs.bottools.text.TextCodecs
+import java.nio.file.Path
+
+private val dailyCalls = ConfigKey.defaulted("tracker.daily-calls", TextCodecs.int(1..50_000), 2_000)
+private val trackerKey = ConfigKey.secret("tracker.key")
+
+class AppConfig(val bot: BotConfig, val dailyCalls: Int, val trackerKey: Secret)
+
+fun load(file: Path): Result<AppConfig> {
+    val properties = ConfigProperties.read(file).getOrElse { return Result.failure(it) }
+    val schema = BotConfig.keys + ConfigSchema.of(dailyCalls, trackerKey)
+    return schema.read(ConfigInputs("MYBOT", properties = properties))
+        .map { AppConfig(BotConfig.from(it), it[dailyCalls], it[trackerKey]) }
+}
+```
 
 ## Logging
 
@@ -54,8 +130,9 @@ Logback's default output and its `JsonEncoder` print key-values. A pattern of yo
 kotlin-logging, which BotTools logs with, prints one line to standard output at first use. The system property
 `kotlin-logging.logStartupMessage=false`, or the environment variable `KOTLIN_LOGGING_STARTUP_MESSAGE=false`, turns it off.
 
-The library logs no event of its own yet. A module or a bot logs its events with the API below. It is Experimental, behind the
-opt-in `@ExperimentalBotToolsApi`: it may change incompatibly in a feature release until it graduates.
+[`docs/logging-events.md`](docs/logging-events.md) lists the events BotTools logs. A module or a bot logs its own with the API below,
+which is behind the opt-in `@ExperimentalBotToolsApi`. The events and the API are Experimental: they may change incompatibly in a feature
+release until they graduate.
 
 ```kotlin
 @file:OptIn(ExperimentalBotToolsApi::class)

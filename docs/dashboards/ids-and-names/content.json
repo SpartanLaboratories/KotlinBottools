@@ -21,7 +21,7 @@
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
     {"id": "contracts", "label": "Contracts", "value": "1 grammar", "note": "the six names' · an id's one rule: never 0"},
     {"id": "tests", "label": "Tests", "value": "12 classes", "note": "49 tests across 5 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "0 bugs · 1 feature · 1 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "0 bugs · 0 features · 1 untyped"}
   ],
   "sides": {
     "server": "snowflake ids",
@@ -1088,7 +1088,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-24",
+      "sub": "2 items · 2026-12-25",
       "body": [
         {
           "id": "roadmap",
@@ -1100,7 +1100,7 @@
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "[Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration](board:4) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 7,
+                "landed": 8,
                 "total": 9,
                 "units": [
                   {"name": "failure-foundations", "state": "done"},
@@ -1109,9 +1109,9 @@
                   {"name": "text-codecs", "state": "done"},
                   {"name": "logging-events", "state": "done"},
                   {"name": "storage-keyed-stores", "state": "done"},
-                  {"name": "typed-settings", "state": "current"},
+                  {"name": "typed-settings", "state": "done"},
                   {"name": "storage-subscriptions-and-erasure", "state": "done"},
-                  {"name": "configuration", "state": "todo"}
+                  {"name": "configuration", "state": "current"}
                 ]
               },
               "badges": [{"id": "open", "text": "open"}],
@@ -1162,8 +1162,8 @@
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
                       "board": true,
-                      "note": "names each setting by a `SettingKey`",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "note": "landed",
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "kotlinbottools-71",
@@ -1179,7 +1179,7 @@
                 {
                   "id": "67-built-codecs-that-read",
                   "kind": "text",
-                  "text": "[#67](issue:67) built the codecs that read an id from text and print it, [#68](issue:68) the logging events, whose names and field keys follow the names' grammar and whose fields record the ids, [#69](issue:69) the keyed stores, whose rows are keyed by the ids and names and whose dataset names follow the grammar at a bound of their own, [#71](issue:71) the subscriptions, keyed by a guild, a channel and a `SubscriptionKind`, and the erasure, by a user or a guild, and [#70](issue:70) builds the typed settings, each named by a `SettingKey` and read for a `GuildId`; none changes the code of the ids and names. The three other units touch other systems, and one of them builds on the ids and names: the configuration ([#72](issue:72)).",
+                  "text": "[#67](issue:67) built the codecs that read an id from text and print it, [#68](issue:68) the logging events, whose names and field keys follow the names' grammar and whose fields record the ids, [#69](issue:69) the keyed stores, whose rows are keyed by the ids and names and whose dataset names follow the grammar at a bound of their own, [#71](issue:71) the subscriptions, keyed by a guild, a channel and a `SubscriptionKind`, and the erasure, by a user or a guild, and [#70](issue:70) the typed settings, each named by a `SettingKey` and read for a `GuildId`; none changes the code of the ids and names. The three other units touch other systems, and one of them builds on the ids and names: the configuration ([#72](issue:72)).",
                   "role": "more"
                 }
               ]
@@ -1245,7 +1245,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-24",
+      "sub": "1 open · 2026-12-25",
       "body": [
         {
           "id": "issues",
@@ -1306,7 +1306,8 @@
       "68": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events",
       "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores",
       "70": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings",
-      "71": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure"
+      "71": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure",
+      "72": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration"
     }
   },
   "record": ["divergences from the template: none"]
