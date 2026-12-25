@@ -19,7 +19,7 @@
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs in the caller's coroutine"},
     {"id": "contracts", "label": "Contracts", "value": "1 class, 4 functions", "note": "at most one call of the store each"},
     {"id": "tests", "label": "Tests", "value": "6 classes", "note": "52 tests across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "0 bugs · 1 feature · 2 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "0 bugs · 0 features · 2 untyped"}
   ],
   "sides": {
     "server": "the setting",
@@ -977,7 +977,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-24",
+      "sub": "2 items · 2026-12-25",
       "body": [
         {
           "id": "roadmap",
@@ -992,7 +992,7 @@
               "note": "tracking issue · its units in landing order",
               "badges": [{"id": "open", "text": "open"}],
               "chain": {
-                "landed": 7,
+                "landed": 8,
                 "total": 9,
                 "units": [
                   {"name": "failure-foundations", "state": "done"},
@@ -1001,9 +1001,9 @@
                   {"name": "text-codecs", "state": "done"},
                   {"name": "logging-events", "state": "done"},
                   {"name": "storage-keyed-stores", "state": "done"},
-                  {"name": "typed-settings", "state": "current"},
+                  {"name": "typed-settings", "state": "done"},
                   {"name": "storage-subscriptions-and-erasure", "state": "done"},
-                  {"name": "configuration", "state": "todo"}
+                  {"name": "configuration", "state": "current"}
                 ]
               },
               "holds": [
@@ -1017,8 +1017,8 @@
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
                       "board": true,
-                      "note": "its branch is what this board shows",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "note": "landed",
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -1026,7 +1026,7 @@
                   "id": "other-units",
                   "kind": "text",
                   "role": "more",
-                  "text": "Its eight other units touch other systems. The settings are built on four of them: the failure model ([#64](issue:64)), the ids and names ([#66](issue:66)), the codecs ([#67](issue:67)) and the stores ([#69](issue:69)). The one still to come, the configuration ([#72](issue:72)), takes nothing from them."
+                  "text": "Its eight other units touch other systems. The settings are built on four of them: the failure model ([#64](issue:64)), the ids and names ([#66](issue:66)), the codecs ([#67](issue:67)) and the stores ([#69](issue:69)). The last unit of all, the configuration ([#72](issue:72)), takes nothing from the settings."
                 }
               ]
             },
@@ -1093,7 +1093,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "2 open · 2026-12-24",
+      "sub": "2 open · 2026-12-25",
       "body": [
         {
           "id": "issues",
@@ -1168,7 +1168,8 @@
       "66": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names",
       "67": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs",
       "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores",
-      "70": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings"
+      "70": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings",
+      "72": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration"
     }
   },
   "record": ["divergences from the template: none"]

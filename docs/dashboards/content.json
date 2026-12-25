@@ -5,7 +5,7 @@
   "header": {
     "trail": "KotlinBottools",
     "name": "KotlinBottools",
-    "function": "BotTools, a Kotlin library for Discord bots on JDA, pre-release: one Gradle build of six artifacts at 1.0.0-SNAPSHOT, with nothing published. Of the library's twelve systems seven are built. The build and CI skeleton: the two convention plugins, the skip that keeps a module's test fixtures out of every publication, the seven test-set tasks, Dokka, the ABI check, detekt with its two source guards and the Java-floor, logging-backend, release-metadata, test-fixtures and umbrella-jar checks, the project site, and the CI, GitHub Pages and Release workflows. The failure model and Result helpers, the first of the five systems the core foundation adds to bottools-core: BotToolsException, the stackless base of every expected failure, the parse failure ValueFormatException, the helpers foldFailure, flatMap and recoverFailure, and suspendCatching. The ids and names, the second of the five: a type for each of five Discord snowflakes, never 0, and for each of six stored names, all six under one grammar. The text parsing vocabulary, the third: TextParser and TextCodec, which turn text into typed values and typed values into stored text, and the codecs TextCodecs supplies. The logging events, the fourth, all Experimental: EventName and EventCatalogue, in which a module names its events, and EventLog, which logs one with the typed fields of EventFields. And storage: four keyed stores, the subscriptions, what the channels of guilds follow, the erasure of a user's or a guild's data, the six kinds of failure they return, and InMemoryStorage, which keeps it all in memory; its SQLite storage is planned. The settings, the last of the five: Setting, one setting of a guild with its key, its codec and an optional default, and four functions that read and change a guild's value in the setting's own type or as a person's text. The command model, the bot runtime, outbound HTTP, the stats framework and the plugins are planned. bottools-core holds the failure model, the ids and names, the text parsing vocabulary, the logging events, the stores, the typed settings and three stability markers. The 7.x framework's sources are kept, unbuilt, under legacy/. Beside the library stands its Internal Tooling, ten systems in four groups that purge the six bot repositories' histories of secrets and data. Its one core group, Repository hygiene, is built in the repository: the ignore list, the secret scan's configuration and the Secret scan workflow; its three optional groups are planned. KotlinBottools' history is rewritten: the repository is a fresh one holding that history, every issue on its own number, public with secret scanning and push protection on, and its predecessor is private and archived under its legacy name. GKB2's, GKB's, BotTools' and the private repositories' histories are rewritten in place. The phase's workspace is deleted, its data folder is kept, verified and listed in full, and what GitHub still serves of the old histories is reported in counts.",
+    "function": "BotTools, a Kotlin library for Discord bots on JDA, pre-release: one Gradle build of six artifacts at 1.0.0-SNAPSHOT, with nothing published. Of the library's twelve systems seven are built, and of an eighth, the bot runtime, its configuration. The build and CI skeleton: the two convention plugins, the skip that keeps a module's test fixtures out of every publication, the seven test-set tasks, Dokka, the ABI check, detekt with its two source guards and the Java-floor, logging-backend, release-metadata, test-fixtures and umbrella-jar checks, the project site, and the CI, GitHub Pages and Release workflows. The failure model and Result helpers, the first of the five systems the core foundation adds to bottools-core: BotToolsException, the stackless base of every expected failure, the parse failure ValueFormatException, the helpers foldFailure, flatMap and recoverFailure, and suspendCatching. The ids and names, the second of the five: a type for each of five Discord snowflakes, never 0, and for each of six stored names, all six under one grammar. The text parsing vocabulary, the third: TextParser and TextCodec, which turn text into typed values and typed values into stored text, and the codecs TextCodecs supplies. The logging events, the fourth, all Experimental: EventName and EventCatalogue, in which a module names its events, and EventLog, which logs one with the typed fields of EventFields; CoreEvents names the first two events of the library. And storage: four keyed stores, the subscriptions, what the channels of guilds follow, the erasure of a user's or a guild's data, the six kinds of failure they return, and InMemoryStorage, which keeps it all in memory; its SQLite storage is planned. The settings, the last of the five: Setting, one setting of a guild with its key, its codec and an optional default, and four functions that read and change a guild's value in the setting's own type or as a person's text. The configuration, the first part of the bot runtime: BotConfig, what a bot is started with, read from the environment and a properties file with every problem in one failure, and the Experimental reader of typed keys below it. The command model, the rest of the bot runtime, outbound HTTP, the stats framework and the plugins are planned. bottools-core holds the failure model, the ids and names, the text parsing vocabulary, the logging events, the stores, the typed settings, the configuration and three stability markers. The 7.x framework's sources are kept, unbuilt, under legacy/. Beside the library stands its Internal Tooling, ten systems in four groups that purge the six bot repositories' histories of secrets and data. Its one core group, Repository hygiene, is built in the repository: the ignore list, the secret scan's configuration and the Secret scan workflow; its three optional groups are planned. KotlinBottools' history is rewritten: the repository is a fresh one holding that history, every issue on its own number, public with secret scanning and push protection on, and its predecessor is private and archived under its legacy name. GKB2's, GKB's, BotTools' and the private repositories' histories are rewritten in place. The phase's workspace is deleted, its data folder is kept, verified and listed in full, and what GitHub still serves of the old histories is reported in counts.",
     "chips": [
       {"from": "systems"},
       {"id": "platform", "label": "platform", "value": "**Kotlin 2.5.0-RC · JDA 6.7.0 · JDK 21 · Gradle 9.7.1 · 1.0.0-SNAPSHOT**"},
@@ -29,11 +29,11 @@
       "lede": "Click a system for its role, its dependencies both ways and its place in the C4 model.",
       "alt": "How the systems compose and depend on each other",
       "map": {
-        "height": 1090,
+        "height": 1130,
         "lanes": [
           {
             "id": "bottools-library-twelve-systems-six",
-            "text": "THE BOTTOOLS LIBRARY · TWELVE SYSTEMS, SEVEN BUILT AND FIVE PLANNED",
+            "text": "THE BOTTOOLS LIBRARY · TWELVE SYSTEMS, SEVEN BUILT AND FIVE PLANNED, ONE OF THEM BUILT IN PART",
             "at": {"x": 24, "y": 548}
           }
         ],
@@ -268,7 +268,7 @@
             "t": "Build and CI skeleton",
             "s": "built · build-logic, root build, .github",
             "d": {
-              "role": "The six-module build at 1.0.0-SNAPSHOT: build-logic, an included build, with BotToolsBuild and the two convention plugins, bottools.kotlin-library (explicit API, Kotlin 2.5, the JDK 21 toolchain and a Java floor of 21, the ABI check, detekt with its two source guards, which leaves src/testFixtures alone in ten rules, the seven test-set tasks) and bottools.published-library (the publication, Dokka as the javadoc jar, the skip that keeps a module's three test-fixtures variants out of every publication, and the Java-floor, logging-backend, release-metadata and test-fixtures checks); the umbrella's two jar guards; the root's aggregated API reference and its check; the project site with the organisation's Dokka theme; and the CI, GitHub Pages and Release workflows (architecture §6, §14). The WebTools composite with its published lane and the release to Maven Central are planned. Its own tests number 396 in 47 classes in six of the seven sets. On GitHub, CI has run 31 times and GitHub Pages 14; the Release workflow has not run yet (read on 2026-12-24)."
+              "role": "The six-module build at 1.0.0-SNAPSHOT: build-logic, an included build, with BotToolsBuild and the two convention plugins, bottools.kotlin-library (explicit API, Kotlin 2.5, the JDK 21 toolchain and a Java floor of 21, the ABI check, detekt with its two source guards, which leaves src/testFixtures alone in ten rules, the seven test-set tasks) and bottools.published-library (the publication, Dokka as the javadoc jar, the skip that keeps a module's three test-fixtures variants out of every publication, and the Java-floor, logging-backend, release-metadata and test-fixtures checks); the umbrella's two jar guards; the root's aggregated API reference and its check; the project site with the organisation's Dokka theme; and the CI, GitHub Pages and Release workflows (architecture §6, §14). The WebTools composite with its published lane and the release to Maven Central are planned. Its own tests number 396 in 47 classes in six of the seven sets. On GitHub, CI has run 33 times and GitHub Pages 15; the Release workflow has not run yet (read on 2026-12-25)."
             }
           },
           {
@@ -279,9 +279,22 @@
             "w": 190,
             "h": 56,
             "t": "Bot runtime",
-            "s": "planned · bottools-core",
+            "s": "planned · configuration built",
             "d": {
-              "role": "Start-up and shutdown, the coroutine scope, the gateway and shard manager, the event registry and router, the plugin host, jobs, configuration and the built-in help and privacy commands (architecture §7.2). Nothing of it is built yet."
+              "role": "Start-up and shutdown, the coroutine scope, the gateway and shard manager, the event registry and router, the plugin host, jobs and the built-in help and privacy commands (architecture §7.2). Of all this only its configuration is built, a box of its own here."
+            }
+          },
+          {
+            "id": "configuration",
+            "sys": "configuration",
+            "x": 410,
+            "y": 744,
+            "w": 190,
+            "h": 56,
+            "t": "Configuration",
+            "s": "built · bottools-core",
+            "d": {
+              "role": "The first part of the bot runtime to be built. BotConfig, what a bot is started with: load reads twelve keys under a prefix from the environment and a properties file and returns every problem in one ConfigFailure, and Builder makes one in code, held to the same rules. The token is a Secret, which never prints its text. Below it stands the Experimental reader, with which an application reads typed keys of its own in the same pass (core foundation architecture §7.9). Nothing uses a BotConfig yet. Built in com.spartanlabs.bottools.config: 23 source files; its tests number 91 in 14 classes in five of the seven sets."
             }
           },
           {
@@ -320,7 +333,7 @@
             "t": "Repository hygiene",
             "s": "built · .gitleaks.toml, .github/",
             "d": {
-              "role": "The root-anchored .gitignore, .gitleaks.toml with one allowlist table scoped to one rule, one research document and its exact text, the scan wrapper, the allowlist controls that show the table exempts that one match and nothing else, and the Secret scan workflow that runs them (§10). The workflow has run 67 times on GitHub, 65 completed with success, one failed and one cancelled (read on 2026-12-24); its files' comments, help and message text were corrected later with no scan behaving differently, and the ignore list ignores __pycache__/; the workspace's copy of the configuration took these bytes after the merge."
+              "role": "The root-anchored .gitignore, .gitleaks.toml with one allowlist table scoped to one rule, one research document and its exact text, the scan wrapper, the allowlist controls that show the table exempts that one match and nothing else, and the Secret scan workflow that runs them (§10). The workflow has run 69 times on GitHub, 67 completed with success, one failed and one cancelled (read on 2026-12-25); its files' comments, help and message text were corrected later with no scan behaving differently, and the ignore list ignores __pycache__/; the workspace's copy of the configuration took these bytes after the merge."
             }
           },
           {
@@ -333,14 +346,14 @@
             "t": "Logging events",
             "s": "built · bottools-core",
             "d": {
-              "role": "EventName, the name of an event in the names' grammar; EventCatalogue, in which a module lists its names; and the emitter EventLog, which logs one at debug, info, warn or error with the typed fields of EventFields. No exception of the block or of the logging backend reaches the caller, and no logging library's type is in a public signature (core foundation architecture §7.10). All of it is Experimental, and no module logs an event through it yet: core's own catalogue comes with the configuration. Built in com.spartanlabs.bottools.logging: 5 source files; its tests number 49 in 9 classes in five of the seven sets."
+              "role": "EventName, the name of an event in the names' grammar; EventCatalogue, in which a module lists its names; and the emitter EventLog, which logs one at debug, info, warn or error with the typed fields of EventFields. No exception of the block or of the logging backend reaches the caller, and no logging library's type is in a public signature (core foundation architecture §7.10). All of it is Experimental. CoreEvents is the library's own catalogue, with the two events the configuration logs. Built in com.spartanlabs.bottools.logging: 6 source files; its tests number 52 in 10 classes in five of the seven sets."
             }
           },
           {
             "id": "text",
             "sys": "text-codecs",
-            "x": 405,
-            "y": 746,
+            "x": 310,
+            "y": 1050,
             "w": 190,
             "h": 56,
             "t": "Text parsing and codecs",
@@ -378,8 +391,8 @@
           {
             "id": "ids",
             "sys": "ids-and-names",
-            "x": 405,
-            "y": 926,
+            "x": 495,
+            "y": 930,
             "w": 190,
             "h": 56,
             "t": "Ids and names",
@@ -423,8 +436,12 @@
           ["storage", "ids", "keyed by"],
           ["storage", "failure", "failure kinds"],
           ["loggingEvents", "ids", "name grammar, ids"],
-          ["runtime", "text", "config parsers"],
-          ["runtime", "loggingEvents", "config events"]
+          ["runtime", "configuration", "started with"],
+          ["runtime", "loggingEvents", "its events"],
+          ["configuration", "text", "parsers"],
+          ["configuration", "loggingEvents", "two events"],
+          ["configuration", "ids", "a guild id"],
+          ["configuration", "failure", "every problem"]
         ]
       }
     },
@@ -445,6 +462,7 @@
         "hygiene": "kbt.hygiene",
         "commandModel": "kbt.commandModel",
         "runtime": "kbt.runtime",
+        "configuration": "kbt.configuration",
         "storage": "kbt.storage",
         "http": "kbt.http",
         "stats": "kbt.stats",
@@ -661,9 +679,9 @@
           "kind": "process",
           "created": "on GitHub's ubuntu-latest runner, on pushes and pull requests to main and by dispatch; one job of at most 15 minutes, read-only",
           "runs": "Installs gitleaks 8.30.1 checked against its release archive's sha256 and checks the scan inputs, then runs the canary, the allowlist controls, the scan of every ref's history and the scan of the working tree through secret_scan.py, which prints only counts, rule ids, exit statuses and fixed markers.",
-          "note": "Built: .github/workflows/secret-scan.yml. 67 runs on GitHub, 65 completed with success, one failed and one cancelled (read on 2026-12-24).",
+          "note": "Built: .github/workflows/secret-scan.yml. 69 runs on GitHub, 67 completed with success, one failed and one cancelled (read on 2026-12-25).",
           "start": {"kind": "cond", "word": "if pushed"},
-          "short": "on pushes and pull requests to main, and by dispatch; 67 runs on GitHub, 65 passed, one failed and one cancelled",
+          "short": "on pushes and pull requests to main, and by dispatch; 69 runs on GitHub, 67 passed, one failed and one cancelled",
           "shown": "Secret scan workflow {kind|process}"
         },
         {
@@ -683,9 +701,9 @@
           "kind": "process",
           "created": "on GitHub's ubuntu-latest runners, on pushes and pull requests to main and by dispatch; read-only",
           "runs": "Three jobs: Build (gradlew build), which also publishes to Maven Local and checks the six artifacts; API docs (Dokka); build-logic (TestKit), which runs build-logic's own test sets.",
-          "note": "Built: .github/workflows/ci.yml, every action pinned to a commit. 31 runs on GitHub: 29 completed with success, one failed and one cancelled (read on 2026-12-24).",
+          "note": "Built: .github/workflows/ci.yml, every action pinned to a commit. 33 runs on GitHub: 31 completed with success, one failed and one cancelled (read on 2026-12-25).",
           "start": {"kind": "cond", "word": "if pushed"},
-          "short": "on pushes and pull requests to main, and by dispatch; three jobs; 31 runs on GitHub, 29 passed, one failed and one cancelled",
+          "short": "on pushes and pull requests to main, and by dispatch; three jobs; 33 runs on GitHub, 31 passed, one failed and one cancelled",
           "shown": "CI workflow {kind|process}"
         },
         {
@@ -694,9 +712,9 @@
           "kind": "process",
           "created": "on GitHub's ubuntu-latest runners, on pushes to main and by dispatch",
           "runs": "Builds the API reference and checks the aggregate, assembles the site from website/ with the reference at api/, then deploys it; only the deploy job holds the GitHub Pages scopes.",
-          "note": "Built: .github/workflows/pages.yml. 14 runs on GitHub, each completed with success (read on 2026-12-24).",
+          "note": "Built: .github/workflows/pages.yml. 15 runs on GitHub, each completed with success (read on 2026-12-25).",
           "start": {"kind": "cond", "word": "if pushed"},
-          "short": "on pushes to main, and by dispatch; builds the site, then deploys it; 14 runs, each passed",
+          "short": "on pushes to main, and by dispatch; builds the site, then deploys it; 15 runs, each passed",
           "shown": "GitHub Pages workflow {kind|process}"
         },
         {
@@ -1187,7 +1205,7 @@
               "part": "sys:repository-hygiene",
               "cells": [
                 {"text": "repository-hygiene", "head": true},
-                "The workflow fails its run on a finding (status 1) or a scan it cannot verify (status 2), with an error annotation; the canary fails it when the rules stop finding planted secrets, the allowlist controls when the one table exempts more than its match. The log shows only counts, rule ids, exit statuses and fixed markers, never a path, a match or a secret; nothing is retried. It has run 67 times on GitHub, 65 completed with success, one failed and one cancelled (read on 2026-12-24)."
+                "The workflow fails its run on a finding (status 1) or a scan it cannot verify (status 2), with an error annotation; the canary fails it when the rules stop finding planted secrets, the allowlist controls when the one table exempts more than its match. The log shows only counts, rule ids, exit statuses and fixed markers, never a path, a match or a secret; nothing is retried. It has run 69 times on GitHub, 67 completed with success, one failed and one cancelled (read on 2026-12-25)."
               ]
             },
             {
@@ -1200,7 +1218,16 @@
               "id": "bot-runtime",
               "system": "bot-runtime",
               "part": "sys:bot-runtime",
-              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet"]
+              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet but its configuration: the next row"]
+            },
+            {
+              "id": "configuration",
+              "system": "configuration",
+              "part": "sys:configuration",
+              "cells": [
+                {"text": "configuration", "head": true},
+                "`BotConfig.load`, a builder's `build` and a schema's `read` return a `Result`: the values, or one `ConfigFailure` with every problem, each naming what to set and what was expected, never the text read for a key. What is wrong in the code throws `IllegalArgumentException`: a bad prefix or key name, two keys that one variable would set, a value asked for by a key that was not read. A parser's exception is a problem of its key; a check's leaves the read. Nothing is retried."
+              ]
             },
             {
               "id": "storage",
@@ -1230,7 +1257,7 @@
               "part": "sys:build-and-ci-skeleton",
               "cells": [
                 {"text": "build-and-ci-skeleton", "head": true},
-                "A failed check fails the build with its task's message: Dokka on a warning or an undocumented declaration, `apiCheck` on a change to an ABI dump, `detektMain` on a swallowed cancellation, `detektMain` and `detektTest` on a call to `mapCatching` or `recoverCatching` in any library module, every detekt task on an import of `java.time.Instant`, `Clock` or `Duration` in `bottools-core`,`verifyNoLoggingBackend` naming the jar, its coordinates and the fix, `verifyReleasableMetadata` on a dependency edge that is not pinned strictly, `verifyNoPublishedTestFixtures` on a test-fixtures variant or capability in a module's metadata, naming each and the fix, on metadata it cannot read and on metadata with no variant to verify. The scans return a `Result` and their tasks turn a failure into a failed build; nothing is retried. On GitHub, CI has run 31 times, 29 completed with success, one failed and one cancelled, and GitHub Pages 14 times, each with success (read on 2026-12-24). {gap|The Release workflow has not run yet: no tag is pushed.}"
+                "A failed check fails the build with its task's message: Dokka on a warning or an undocumented declaration, `apiCheck` on a change to an ABI dump, `detektMain` on a swallowed cancellation, `detektMain` and `detektTest` on a call to `mapCatching` or `recoverCatching` in any library module, every detekt task on an import of `java.time.Instant`, `Clock` or `Duration` in `bottools-core`,`verifyNoLoggingBackend` naming the jar, its coordinates and the fix, `verifyReleasableMetadata` on a dependency edge that is not pinned strictly, `verifyNoPublishedTestFixtures` on a test-fixtures variant or capability in a module's metadata, naming each and the fix, on metadata it cannot read and on metadata with no variant to verify. The scans return a `Result` and their tasks turn a failure into a failed build; nothing is retried. On GitHub, CI has run 33 times, 31 completed with success, one failed and one cancelled, and GitHub Pages 15 times, each with success (read on 2026-12-25). {gap|The Release workflow has not run yet: no tag is pushed.}"
               ]
             },
             {
@@ -1391,7 +1418,16 @@
               "id": "bot-runtime",
               "system": "bot-runtime",
               "part": "sys:bot-runtime",
-              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet"]
+              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet but its configuration: the next row"]
+            },
+            {
+              "id": "configuration",
+              "system": "configuration",
+              "part": "sys:configuration",
+              "cells": [
+                {"text": "configuration", "head": true},
+                "No type to subclass. An application reads keys of its own beside the library's with `ConfigKey` over any `TextParser`, and adds checks across keys to a `ConfigSchema`: Experimental, behind `@ExperimentalBotToolsApi`. {gap|`BotConfig`, its values, `Secret`, `ConfigFailure` and `ConfigProblem` carry no stability tier in the code; the changelog names them Stable Core.}"
+              ]
             },
             {
               "id": "storage",
@@ -1466,7 +1502,7 @@
               "part": "sys:logging-events",
               "cells": [
                 {"text": "logging-events", "head": true},
-                "`EventCatalogue`, an abstract class a module extends once with an object. `EventName`, `EventLog` and `EventFields` are final. All four are Experimental, behind `@ExperimentalBotToolsApi`. {gap|Nothing checks that names are unique across catalogues.}"
+                "`EventCatalogue`, an abstract class a module extends once with an object, as the library's own `CoreEvents` does. `EventName`, `EventLog` and `EventFields` are final. All five are Experimental, behind `@ExperimentalBotToolsApi`. {gap|Nothing checks that names are unique across catalogues.}"
               ]
             }
           ]
@@ -1597,7 +1633,22 @@
               "id": "bot-runtime",
               "system": "bot-runtime",
               "part": "sys:bot-runtime",
-              "cells": [{"text": "bot-runtime", "head": true}, {"text": "planned — no tests yet", "span": 7}]
+              "cells": [{"text": "bot-runtime", "head": true}, {"text": "planned — only its configuration has tests: the next row", "span": 7}]
+            },
+            {
+              "id": "configuration",
+              "system": "configuration",
+              "part": "sys:configuration",
+              "cells": [
+                {"text": "configuration", "head": true},
+                {"text": "1 · 12", "number": true},
+                {"text": "9 · 59", "number": true},
+                {"text": "1 · 7", "number": true},
+                {"text": "2 · 10", "number": true},
+                {"text": "0", "number": true},
+                {"text": "1 · 3", "number": true},
+                {"text": "0", "number": true}
+              ]
             },
             {
               "id": "storage",
@@ -1713,7 +1764,7 @@
               "part": "sys:logging-events",
               "cells": [
                 {"text": "logging-events", "head": true},
-                {"text": "1 · 4", "number": true},
+                {"text": "2 · 7", "number": true},
                 {"text": "4 · 29", "number": true},
                 {"text": "1 · 4", "number": true},
                 {"text": "2 · 8", "number": true},
@@ -1835,7 +1886,16 @@
               "id": "bot-runtime",
               "system": "bot-runtime",
               "part": "sys:bot-runtime",
-              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet"]
+              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet but its configuration: the next row"]
+            },
+            {
+              "id": "configuration",
+              "system": "configuration",
+              "part": "sys:configuration",
+              "cells": [
+                {"text": "configuration", "head": true},
+                "`1.0.0-SNAPSHOT` in `bottools-core`, nothing published. The ABI dump holds the Stable Core part and leaves out the Experimental reader; `apiCheck` fails the build on any change to it. Fixed for good from the first release: the twelve keys, how a key's name becomes a variable and a property, the order of the places and the problems `load` reports."
+              ]
             },
             {
               "id": "storage",
@@ -1865,7 +1925,7 @@
               "part": "sys:build-and-ci-skeleton",
               "cells": [
                 {"text": "build-and-ci-skeleton", "head": true},
-                "`1.0.0-SNAPSHOT` for all six artifacts, nothing published or tagged; the umbrella pins the other five with `strictly`. Kotlin 2.5.0-RC at language and API version 2.5 with explicit API mode; a consumer compiles with Kotlin 2.4.0 or newer and gets `kotlin-stdlib` 2.5. JDK 21 toolchain and a Java floor of 21, set apart. An ABI dump per module, checked by `apiCheck`: `bottools-core`'s holds its three annotation classes and the entries of the failure model, of the ids and names, of the text parsing vocabulary and of storage, the other five are empty."
+                "`1.0.0-SNAPSHOT` for all six artifacts, nothing published or tagged; the umbrella pins the other five with `strictly`. Kotlin 2.5.0-RC at language and API version 2.5 with explicit API mode; a consumer compiles with Kotlin 2.4.0 or newer and gets `kotlin-stdlib` 2.5. JDK 21 toolchain and a Java floor of 21, set apart. An ABI dump per module, checked by `apiCheck`: `bottools-core`'s holds its three annotation classes and the entries of the failure model, of the ids and names, of the text parsing vocabulary, of storage, of the settings and of the configuration, the other five are empty."
               ]
             },
             {
@@ -2026,7 +2086,16 @@
               "id": "bot-runtime",
               "system": "bot-runtime",
               "part": "sys:bot-runtime",
-              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet"]
+              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet but its configuration: the next row"]
+            },
+            {
+              "id": "configuration",
+              "system": "configuration",
+              "part": "sys:configuration",
+              "cells": [
+                {"text": "configuration", "head": true},
+                "A `BotConfig`, a `Secret`, a schema, its inputs and the values of a read are immutable and safe to share; a builder and a check's report are not. A read runs on the calling thread and blocks it while a secret file is read. No thread or coroutine is started."
+              ]
             },
             {
               "id": "storage",
@@ -2217,7 +2286,16 @@
               "id": "bot-runtime",
               "system": "bot-runtime",
               "part": "sys:bot-runtime",
-              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet"]
+              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet but its configuration: the next row"]
+            },
+            {
+              "id": "configuration",
+              "system": "configuration",
+              "part": "sys:configuration",
+              "cells": [
+                {"text": "configuration", "head": true},
+                "Nothing to close: each file is read whole and closed. A reader given to `ConfigProperties.parse` stays the caller's."
+              ]
             },
             {
               "id": "storage",
@@ -2390,7 +2468,16 @@
               "id": "bot-runtime",
               "system": "bot-runtime",
               "part": "sys:bot-runtime",
-              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet"]
+              "cells": [{"text": "bot-runtime", "head": true}, "planned — nothing built yet but its configuration: the next row"]
+            },
+            {
+              "id": "configuration",
+              "system": "configuration",
+              "part": "sys:configuration",
+              "cells": [
+                {"text": "configuration", "head": true},
+                "Nothing of its own: it is part of `bottools-core` and uses the JDK, the Kotlin standard library, the codecs, the ids, the failure model and the logging events; no JDA type."
+              ]
             },
             {
               "id": "storage",
@@ -2477,7 +2564,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "4 items · 39 issues · 2026-12-24",
+      "sub": "4 items · 39 issues · 2026-12-25",
       "body": [
         {
           "id": "roadmap",
@@ -2556,6 +2643,7 @@
                         {"id": "text-codecs", "text": "text-codecs", "system": "text-codecs"},
                         {"id": "settings", "text": "settings", "system": "settings"},
                         {"id": "logging-events", "text": "logging-events", "system": "logging-events"},
+                        {"id": "configuration", "text": "configuration", "system": "configuration"},
                         {"id": "open", "text": "open"}
                       ]
                     },
@@ -2684,7 +2772,7 @@
                 {
                   "id": "3-consolidation-s-first-library",
                   "kind": "text",
-                  "text": "[#3](issue:3), the consolidation's first library unit, built the Build and CI skeleton in the repository: the six-module build at 1.0.0-SNAPSHOT with its two convention plugins and their checks, the project site with the organisation's Dokka theme, and the CI, GitHub Pages and Release workflows; its build-logic tests number 294 in 37 classes, and `bottools-core`'s and `bottools-stats`' 18 more check the two stability markers and the JDA and serialization linkage. It moved the 7.x sources, unchanged, to an unbuilt `legacy/`, and changed Repository hygiene's files in comments, help and message text only, with no scan behaving differently. The library's six other systems stayed planned ([as built](file:docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/final-implementation.md) §1, §3). [#4](issue:4)'s design plans the core of Storage (its ports, the in-memory implementation and the port contract suite), the configuration part of Bot runtime, the Build and CI skeleton's conventions for unpublished test fixtures, and five new systems in `bottools-core` ([its design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) §6). Its first unit, [#64](issue:64), built the first of the five, the failure model and Result helpers, and its second, [#65](issue:65), the conventions for unpublished test fixtures; its third, [#66](issue:66), the second of the five, the ids and names; its fourth, [#67](issue:67), the third of the five, the text parsing vocabulary; its fifth, [#68](issue:68), the fourth of the five, the logging events; its sixth, [#69](issue:69), the first part of Storage's core, the four keyed stores and the in-memory store; its eighth, [#71](issue:71), the rest of that core, the subscriptions and the erasure of a user's or a guild's data; [#70](issue:70), its seventh, builds the last of the five, the typed settings; the last unit, the configuration, stays planned.",
+                  "text": "[#3](issue:3), the consolidation's first library unit, built the Build and CI skeleton in the repository: the six-module build at 1.0.0-SNAPSHOT with its two convention plugins and their checks, the project site with the organisation's Dokka theme, and the CI, GitHub Pages and Release workflows; its build-logic tests number 294 in 37 classes, and `bottools-core`'s and `bottools-stats`' 18 more check the two stability markers and the JDA and serialization linkage. It moved the 7.x sources, unchanged, to an unbuilt `legacy/`, and changed Repository hygiene's files in comments, help and message text only, with no scan behaving differently. The library's six other systems stayed planned ([as built](file:docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/final-implementation.md) §1, §3). [#4](issue:4)'s design plans the core of Storage (its ports, the in-memory implementation and the port contract suite), the configuration part of Bot runtime, the Build and CI skeleton's conventions for unpublished test fixtures, and five new systems in `bottools-core` ([its design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) §6). Its first unit, [#64](issue:64), built the first of the five, the failure model and Result helpers, and its second, [#65](issue:65), the conventions for unpublished test fixtures; its third, [#66](issue:66), the second of the five, the ids and names; its fourth, [#67](issue:67), the third of the five, the text parsing vocabulary; its fifth, [#68](issue:68), the fourth of the five, the logging events; its sixth, [#69](issue:69), the first part of Storage's core, the four keyed stores and the in-memory store; its eighth, [#71](issue:71), the rest of that core, the subscriptions and the erasure of a user's or a guild's data; its seventh, [#70](issue:70), the last of the five, the typed settings; [#72](issue:72), its ninth and last, builds the configuration part of Bot runtime.",
                   "role": "more"
                 }
               ]
@@ -2894,7 +2982,7 @@
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "[Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration](board:4) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 7,
+                "landed": 8,
                 "total": 9,
                 "units": [
                   {"name": "failure-foundations", "state": "done"},
@@ -2903,9 +2991,9 @@
                   {"name": "text-codecs", "state": "done"},
                   {"name": "logging-events", "state": "done"},
                   {"name": "storage-keyed-stores", "state": "done"},
-                  {"name": "typed-settings", "state": "current"},
+                  {"name": "typed-settings", "state": "done"},
                   {"name": "storage-subscriptions-and-erasure", "state": "done"},
-                  {"name": "configuration", "state": "todo"}
+                  {"name": "configuration", "state": "current"}
                 ]
               },
               "badges": [{"id": "open", "text": "open"}],
@@ -2985,9 +3073,9 @@
                       "badges": [
                         {"id": "settings", "text": "settings", "system": "settings"},
                         {"id": "storage", "text": "storage", "system": "storage"},
-                        {"id": "open", "text": "open"}
+                        {"id": "closed", "text": "closed"}
                       ],
-                      "note": "its branch is what this board shows"
+                      "note": "landed"
                     },
                     {
                       "id": "kotlinbottools-71",
@@ -3004,14 +3092,19 @@
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Phase 2 · 9 — Configuration reader, Secret and BotConfig",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [
+                        {"id": "configuration", "text": "configuration", "system": "configuration"},
+                        {"id": "logging-events", "text": "logging-events", "system": "logging-events"},
+                        {"id": "open", "text": "open"}
+                      ],
+                      "note": "its branch is what this board shows"
                     }
                   ]
                 },
                 {
                   "id": "nine-units-are-filed-as",
                   "kind": "text",
-                  "text": "The nine units are filed as sub-issues. Unit 1 comes first and unit 2 beside it; units 3 to 9 follow in the order their dependencies allow, units 4, 5 and 6 side by side, then 7, 8 and 9 ([design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) §13). The port contract suite passes against the in-memory implementation in unit 8, and the configuration returns every problem in one result in unit 9. [#64](issue:64) builds the failure model and Result helpers in `bottools-core`: `BotToolsException` and `ValueFormatException`, the helpers `foldFailure`, `flatMap` and `recoverFailure`, `suspendCatching`, and the inheritance marker beside the two stability markers; it adds two source guards to the Build and CI skeleton's detekt configuration and loosens two of its default rules, with gating and nested-build tests in build-logic ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/final-implementation.md) §1). [#65](issue:65) adds to the Build and CI skeleton's published-library convention the skip that keeps the three test-fixtures variants of a module that applies `java-test-fixtures` out of every publication, and a fourth check of what is published, `verifyNoPublishedTestFixtures`, run in `check` and before every publication; its detekt configuration leaves `src/testFixtures` alone in ten rules. Nothing published changed ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/final-implementation.md) §1). [#66](issue:66) builds the ids and names in `bottools-core`: `GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId` over a snowflake that is never `0`, the six stored names under one grammar of at most 64 characters, each with a `parse` that returns a `Result`, and the internal validator that holds the grammar; core defines no constant, which is left to the module that owns each value ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/final-implementation.md) §1). [#67](issue:67) builds the text parsing vocabulary in `bottools-core`: `TextParser`, which reads a typed value from text; `TextCodec`, which also writes one stored text per value and shows it to a person; and `TextCodecs`, which supplies codecs for a boolean, the five ids, a bounded text, whole numbers, durations, enum constants and lists, each returning a `Result` whose failure never holds the text ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/final-implementation.md) §1). [#68](issue:68) builds the logging events in `bottools-core`, all Experimental: `EventName`, in the names' grammar; `EventCatalogue`, in which a module lists its names; `EventLog`, which logs one with a constant message; and `EventFields`, its typed fields. An exception while an event is logged is reported at WARN and never reaches the caller. It puts Logback on every module's test compile classpath, where it was on the test runtime classpath only ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/final-implementation.md) §1). [#69](issue:69) builds the first part of Storage in `bottools-core`: the stores `AccountLinkStore`, `GuildSettingStore`, `JobStateStore` and `PluginKvStore`, open to a caller and Experimental to implement; `StorageException` with its six kinds; `DataSetName` and the value types; and `InMemoryStorage`. Their contract suite of 65 cases is in the module's test fixtures, the first a module of the build has, which no publication carries ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/final-implementation.md) §1). [#71](issue:71) builds the rest of Storage's core: `SubscriptionStore`, what the channels of guilds follow, with how each poll went and what is due; `UserDataEraser`, which removes everything the stores hold of a user or of a guild in one step and reports the counts; and four Experimental helpers that read the paged lists as a `Flow`. `InMemoryStorage` implements both, and the contract suite is complete at 113 cases ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/final-implementation.md) §1). [#70](issue:70) builds the settings in `bottools-core`: `Setting`, one setting of a guild with its key, its codec and an optional default, and the functions `read`, `write`, `readFormatted` and `writeParsed` on `GuildSettingStore`, each checking that what it stores reads back; Storage gains one internal function, by which its rule for a stored text is asked before a write ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/final-implementation.md) §1). The last unit, [#72](issue:72), is planned, with nothing of it built: Bot runtime is drawn dashed here.",
+                  "text": "The nine units are filed as sub-issues. Unit 1 comes first and unit 2 beside it; units 3 to 9 follow in the order their dependencies allow, units 4, 5 and 6 side by side, then 7, 8 and 9 ([design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) §13). The port contract suite passes against the in-memory implementation in unit 8, and the configuration returns every problem in one result in unit 9. [#64](issue:64) builds the failure model and Result helpers in `bottools-core`: `BotToolsException` and `ValueFormatException`, the helpers `foldFailure`, `flatMap` and `recoverFailure`, `suspendCatching`, and the inheritance marker beside the two stability markers; it adds two source guards to the Build and CI skeleton's detekt configuration and loosens two of its default rules, with gating and nested-build tests in build-logic ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/final-implementation.md) §1). [#65](issue:65) adds to the Build and CI skeleton's published-library convention the skip that keeps the three test-fixtures variants of a module that applies `java-test-fixtures` out of every publication, and a fourth check of what is published, `verifyNoPublishedTestFixtures`, run in `check` and before every publication; its detekt configuration leaves `src/testFixtures` alone in ten rules. Nothing published changed ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/final-implementation.md) §1). [#66](issue:66) builds the ids and names in `bottools-core`: `GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId` over a snowflake that is never `0`, the six stored names under one grammar of at most 64 characters, each with a `parse` that returns a `Result`, and the internal validator that holds the grammar; core defines no constant, which is left to the module that owns each value ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/final-implementation.md) §1). [#67](issue:67) builds the text parsing vocabulary in `bottools-core`: `TextParser`, which reads a typed value from text; `TextCodec`, which also writes one stored text per value and shows it to a person; and `TextCodecs`, which supplies codecs for a boolean, the five ids, a bounded text, whole numbers, durations, enum constants and lists, each returning a `Result` whose failure never holds the text ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/final-implementation.md) §1). [#68](issue:68) builds the logging events in `bottools-core`, all Experimental: `EventName`, in the names' grammar; `EventCatalogue`, in which a module lists its names; `EventLog`, which logs one with a constant message; and `EventFields`, its typed fields. An exception while an event is logged is reported at WARN and never reaches the caller. It puts Logback on every module's test compile classpath, where it was on the test runtime classpath only ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/final-implementation.md) §1). [#69](issue:69) builds the first part of Storage in `bottools-core`: the stores `AccountLinkStore`, `GuildSettingStore`, `JobStateStore` and `PluginKvStore`, open to a caller and Experimental to implement; `StorageException` with its six kinds; `DataSetName` and the value types; and `InMemoryStorage`. Their contract suite of 65 cases is in the module's test fixtures, the first a module of the build has, which no publication carries ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/final-implementation.md) §1). [#71](issue:71) builds the rest of Storage's core: `SubscriptionStore`, what the channels of guilds follow, with how each poll went and what is due; `UserDataEraser`, which removes everything the stores hold of a user or of a guild in one step and reports the counts; and four Experimental helpers that read the paged lists as a `Flow`. `InMemoryStorage` implements both, and the contract suite is complete at 113 cases ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/final-implementation.md) §1). [#70](issue:70) builds the settings in `bottools-core`: `Setting`, one setting of a guild with its key, its codec and an optional default, and the functions `read`, `write`, `readFormatted` and `writeParsed` on `GuildSettingStore`, each checking that what it stores reads back; Storage gains one internal function, by which its rule for a stored text is asked before a write ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/final-implementation.md) §1). [#72](issue:72) builds the configuration in `bottools-core`, the first part of Bot runtime: `BotConfig` with its builder, its values and `load`; `Secret`; `ConfigFailure`, which lists every problem of a read; and the Experimental reader below them, with which an application reads keys of its own in the same pass. The logging events gain `CoreEvents` and their first two events, with a table of events a gating test holds to the code ([as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/final-implementation.md) §1). The rest of Bot runtime is planned and drawn dashed here.",
                   "role": "more"
                 }
               ]
@@ -3023,7 +3116,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "11 open · 2026-12-24",
+      "sub": "11 open · 2026-12-25",
       "body": [
         {
           "id": "issues",
@@ -3142,6 +3235,10 @@
               "text": "[#4 design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/consequences.md) · [research](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/research/README.md) — the core foundation's systems design: what it adds to `bottools-core` and at which tier, the five new systems and the parts of Storage, Bot runtime and the Build and CI skeleton it plans (§5, §6, §7), and the nine units it is cut into (§13)"
             },
             {
+              "id": "72-plan-as-built-consequences",
+              "text": "[#72 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/consequences.md) — the configuration: the twelve keys, where a value comes from, what a problem says, an application's own keys, the two events, what was built, the acceptance, the verification runs and the tests by set, the deviations, the known gaps and the follow-ups; the system's own board is [configuration](at:docs/dashboards/configuration)"
+            },
+            {
               "id": "70-plan-as-built-consequences",
               "text": "[#70 plan](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/consequences.md) — the typed settings: what a read gives and what a write checks, a person's text, what was built, the acceptance, the verification runs and the tests by set, the deviations, the known gaps and the follow-ups; the system's own board is [settings](at:docs/dashboards/settings)"
             },
@@ -3223,7 +3320,7 @@
             },
             {
               "id": "repository-work-board-every-planning",
-              "text": "[Repository work board](work-board:) — every planning and development run · [#1](issue:1) tracking board — the eighteen units of the consolidation · [#2](issue:2) tracking board — the eight units of the history rewrite · [#21](issue:21) issue board — the preparation unit · [#22](issue:22) issue board — the transfer rehearsal · [#23](issue:23) issue board — the rewrite and swap · [#24](issue:24) issue board — the repository hygiene · [#25](issue:25) issue board — the change to public · [#26](issue:26) issue board — GKB2's and GKB's rewrites · [#27](issue:27) tracking board — the four units of BotTools' and the private repositories' rewrites and the clone replacement · [#39](issue:39) issue board — the workspace tools · [#40](issue:40) issue board — the rewrites · [#41](issue:41) issue board — the residual measurement · [#42](issue:42) issue board — the clone replacement · [#28](issue:28) issue board — the residual report and cleanup · [#3](issue:3) issue board — the build skeleton · [#4](issue:4) tracking board — the nine units of the core foundation · [#64](issue:64) issue board — the failure foundations · [#65](issue:65) issue board — the unpublished test fixtures · [#66](issue:66) issue board — the ids and names · [#67](issue:67) issue board — the text parsing vocabulary · [#68](issue:68) issue board — the logging events · [#69](issue:69) issue board — the keyed stores · [#71](issue:71) issue board — the subscriptions and the erasure · [#70](issue:70) issue board — the typed settings, which last amended this board"
+              "text": "[Repository work board](work-board:) — every planning and development run · [#1](issue:1) tracking board — the eighteen units of the consolidation · [#2](issue:2) tracking board — the eight units of the history rewrite · [#21](issue:21) issue board — the preparation unit · [#22](issue:22) issue board — the transfer rehearsal · [#23](issue:23) issue board — the rewrite and swap · [#24](issue:24) issue board — the repository hygiene · [#25](issue:25) issue board — the change to public · [#26](issue:26) issue board — GKB2's and GKB's rewrites · [#27](issue:27) tracking board — the four units of BotTools' and the private repositories' rewrites and the clone replacement · [#39](issue:39) issue board — the workspace tools · [#40](issue:40) issue board — the rewrites · [#41](issue:41) issue board — the residual measurement · [#42](issue:42) issue board — the clone replacement · [#28](issue:28) issue board — the residual report and cleanup · [#3](issue:3) issue board — the build skeleton · [#4](issue:4) tracking board — the nine units of the core foundation · [#64](issue:64) issue board — the failure foundations · [#65](issue:65) issue board — the unpublished test fixtures · [#66](issue:66) issue board — the ids and names · [#67](issue:67) issue board — the text parsing vocabulary · [#68](issue:68) issue board — the logging events · [#69](issue:69) issue board — the keyed stores · [#71](issue:71) issue board — the subscriptions and the erasure · [#70](issue:70) issue board — the typed settings · [#72](issue:72) issue board — the configuration, which last amended this board"
             },
             {
               "id": "readme-six-artifacts-what-consumer",
@@ -3265,7 +3362,8 @@
       "68": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events",
       "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores",
       "70": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings",
-      "71": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure"
+      "71": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure",
+      "72": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration"
     }
   },
   "record": ["divergences from the template: none"]

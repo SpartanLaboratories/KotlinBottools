@@ -96,6 +96,14 @@ window.dashboardLive&&window.dashboardLive("plan",
       "top": "Logging events",
       "status": "built",
       "board": "docs/dashboards/logging-events/index.html"
+    },
+    {
+      "slug": "configuration",
+      "name": "Configuration",
+      "slot": 2,
+      "top": "Bot runtime",
+      "status": "built",
+      "board": "docs/dashboards/configuration/index.html"
     }
   ],
   "wip": {
@@ -8537,8 +8545,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "live": {
           "step": "document",
           "since": "2026-12-25T19:11:17Z",
-          "updated": "2026-12-25T20:06:53Z",
-          "detail": "Document: 5 of 7 stages done.",
+          "updated": "2026-12-25T20:32:19Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
           "steps": [
             "sizing",
             "interview",
@@ -8614,8 +8622,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "branch": "feat/issue-72-configuration",
           "event": {
             "name": "document",
-            "at": "2026-12-25T20:06:53Z",
-            "note": "5 of 7 stages done"
+            "at": "2026-12-25T20:32:19Z",
+            "note": "7 of 7 stages done"
           },
           "interview": [
             {
@@ -8969,12 +8977,16 @@ window.dashboardLive&&window.dashboardLive("plan",
               {
                 "id": "state-boards",
                 "name": "State boards",
-                "state": "todo"
+                "state": "done",
+                "started": "2026-12-25T20:14:43Z",
+                "finished": "2026-12-25T20:29:26Z"
               },
               {
                 "id": "document-landing",
                 "name": "Document commit",
-                "state": "todo"
+                "state": "done",
+                "started": "2026-12-25T20:29:26Z",
+                "finished": "2026-12-25T20:32:19Z"
               }
             ]
           },
@@ -11857,7 +11869,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "d6e0ad55986d"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -11867,7 +11879,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "d6e0ad55986d"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -11877,7 +11889,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "d6e0ad55986d"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -11887,7 +11899,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "d6e0ad55986d"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -11897,7 +11909,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "d6e0ad55986d"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -11907,7 +11919,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "d6e0ad55986d"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -11917,7 +11929,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "d6e0ad55986d"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -11927,7 +11939,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#79-configuration",
               "heading": "7.9 Configuration",
               "paragraph": "Owns. `Secret`; the configuration failure; the reader; `BotConfig`, its values, its keys and its start-up validations.",
-              "hash": "d6e0ad55986d"
+              "hash": "994de053d3b0"
             }
           },
           {
@@ -12923,7 +12935,14 @@ window.dashboardLive&&window.dashboardLive("plan",
       "note": "Phase 2, with its note on what Phases 3, 4, 5 and 6a wait for"
     }
   ],
-  "notes": {},
+  "notes": {
+    "corrections": [
+      {
+        "what": "The configuration is named among the systems, with its own board: the part of the bot runtime that #72 builds.",
+        "when": "2026-12-25"
+      }
+    ]
+  },
   "links": {
     "workBoard": "../../index.html",
     "repoBoard": "../../../dashboards/index.html",
@@ -12933,7 +12952,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       "ids-and-names": "../../../dashboards/ids-and-names/index.html",
       "text-codecs": "../../../dashboards/text-codecs/index.html",
       "settings": "../../../dashboards/settings/index.html",
-      "logging-events": "../../../dashboards/logging-events/index.html"
+      "logging-events": "../../../dashboards/logging-events/index.html",
+      "configuration": "../../../dashboards/configuration/index.html"
     }
   }
 }

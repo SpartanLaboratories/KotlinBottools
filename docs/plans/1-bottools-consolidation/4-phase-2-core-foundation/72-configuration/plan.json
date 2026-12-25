@@ -38,13 +38,21 @@
       "top": "Logging events",
       "status": "built",
       "board": "docs/dashboards/logging-events/index.html"
+    },
+    {
+      "slug": "configuration",
+      "name": "Configuration",
+      "slot": 2,
+      "top": "Bot runtime",
+      "status": "built",
+      "board": "docs/dashboards/configuration/index.html"
     }
   ],
   "wip": {
     "step": "document",
     "since": "2026-12-25T19:11:17Z",
-    "updated": "2026-12-25T20:06:53Z",
-    "detail": "Document: 5 of 7 stages done.",
+    "updated": "2026-12-25T20:32:19Z",
+    "detail": "Document: 7 of 7 stages done; every stage done.",
     "steps": [
       "sizing",
       "interview",
@@ -382,8 +390,8 @@
     "open": [],
     "event": {
       "name": "document",
-      "at": "2026-12-25T20:06:53Z",
-      "note": "5 of 7 stages done"
+      "at": "2026-12-25T20:32:19Z",
+      "note": "7 of 7 stages done"
     },
     "history": {
       "sizing": [
@@ -1207,12 +1215,16 @@
         {
           "id": "state-boards",
           "name": "State boards",
-          "state": "todo"
+          "state": "done",
+          "started": "2026-12-25T20:14:43Z",
+          "finished": "2026-12-25T20:29:26Z"
         },
         {
           "id": "document-landing",
           "name": "Document commit",
-          "state": "todo"
+          "state": "done",
+          "started": "2026-12-25T20:29:26Z",
+          "finished": "2026-12-25T20:32:19Z"
         }
       ]
     }
@@ -1401,6 +1413,21 @@
       "date": "2026-12-25",
       "column": "built",
       "label": "Document: 5 of 7 stages done"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: State boards current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: Document commit current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: every stage done"
     }
   ],
   "rows": [
@@ -1416,7 +1443,7 @@
         "evidence": [
           "`legacy/src/main/kotlin/bottools/main/Bot.kt:75` — the earlier bot hands the token on as a plain text",
           "`bottools-core/src/main/kotlin/com/spartanlabs/bottools/logging/EventFields.kt:217` — an event's text field takes any string and cannot tell a secret",
-          "`../architecture.md:1220` — a secret that reaches a log or a message is a risk of the whole phase"
+          "`../architecture.md:1242` — a secret that reaches a log or a message is a risk of the whole phase"
         ],
         "source": "../research/configuration-reader.md F11",
         "link": "../research/configuration-reader.md#f11-secret-prior-art"
@@ -1646,8 +1673,8 @@
             "excerpt": {
               "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
               "heading": "What the documentation says a problem never holds",
-              "paragraph": "What differs: the KDoc of `ConfigFailure` and of `ConfigProblem.message` says that neither holds the text that was read for a key, and that what was expected can follow from the value of another key. Plan §7 has it say that a problem never holds a value that was read. `README.md` and `CHANGELOG.md` say that a problem comes \"never with the text read for a key\", where plan §6.13 has \"never with a value that was read\" and \"never with a value\". · Where: the KDoc of `ConfigFailure` and `ConfigProblem`, the section \"Configuring a bot\" of `README.md`, and the entry on the configuration of a bot in …",
-              "hash": "fc6af37bc03f"
+              "paragraph": "Departs from: · plan §7, by which the message of a problem \"never holds a value that was read\"; · plan §6.13, by which the README says \"never with a value that was read\" and the changelog \"never with a value\". · As built: the KDoc of `ConfigFailure` and of `ConfigProblem.message` says that neither holds the text that was read for a key, and that what was expected can follow from the value of another key. The README and the changelog say \"never with the text read for a key\", and the lines of the changelog's entry break elsewhere. No message differs from the plan's. · Reasoning: one message …",
+              "hash": "c58fd1449cb4"
             }
           }
         ],
@@ -2429,7 +2456,7 @@
         "evidence": [
           "`legacy/src/main/kotlin/bottools/main/Bot.kt:75` — the earlier bot builds JDA with every intent and no configuration",
           "`../architecture.md:824` — the shape of `BotConfig` and its builder",
-          "`../architecture.md:1200` — the bot runtime needs `BotConfig`"
+          "`../architecture.md:1222` — the bot runtime needs `BotConfig`"
         ],
         "source": "../architecture.md §7.9",
         "link": "../architecture.md#79-configuration"
@@ -2828,7 +2855,7 @@
         "evidence": [
           "`bottools-core/src/main/kotlin/com/spartanlabs/bottools/logging/EventCatalogue.kt:31` — the type a catalogue extends, with no catalogue in the module's main sources",
           "`README.md:57` — the library logs no event of its own yet",
-          "`../architecture.md:900` — the first two names come with this unit"
+          "`../architecture.md:922` — the first two names come with this unit"
         ],
         "source": "../architecture.md §7.10",
         "link": "../architecture.md#710-logging-events"
@@ -2986,8 +3013,8 @@
         "summary": "No test covers configuration, since none exists. Nothing shows that a secret stays out of every log record. The capture helper of the logging events is ready for that test.",
         "evidence": [
           "`bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/logging/CaptureEvents.kt:23` — the helper that returns every record a block logs",
-          "`../architecture.md:917` — what the canary test asserts",
-          "`../architecture.md:1182` — acceptance criterion 2 is met in this unit"
+          "`../architecture.md:939` — what the canary test asserts",
+          "`../architecture.md:1204` — acceptance criterion 2 is met in this unit"
         ],
         "source": "../architecture.md §7.10",
         "link": "../architecture.md#710-logging-events"
@@ -3050,14 +3077,14 @@
             "state": "as-planned"
           },
           {
-            "text": "The change brought 92 test cases in the 15 planned classes, 15 more than planned: 15 in the gating set, 57 in the component set, 10 in the deterministic set, 7 in the integration set and 3 in the nonfunctional set. The module's `test` task passed with 778 tests in 109 classes.",
+            "text": "The change brought 94 test cases in the 15 planned classes, 17 more than planned: 15 in the gating set, 59 in the component set, 10 in the deterministic set, 7 in the integration set and 3 in the nonfunctional set. The module's `test` task passed with 780 tests in 109 classes.",
             "state": "amended",
             "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
             "excerpt": {
               "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
               "heading": "More test cases than the plan lists",
-              "paragraph": "What differs: the tests hold these cases beside those of plan §8: · `ConfigGatingTest`: a reserved namespace; the refusal of two keys with one variable, of a key's name and of a prefix; `ConfigProperties.parse` of a good text and of a broken escape; `ConfigProperties.read` of a real file and of a missing one; a token read from a real file. The class uses JUnit's `@TempDir`, which the plan has in the integration class only. · `ConfigReadTest`: a secret file whose text the parser refuses. · `ConfigSchemaTest`: a schema keeps the checks and the reserved namespaces of what it is made from, a …",
-              "hash": "592cc4ad6df8"
+              "paragraph": "Departs from: · plan §8.2 to §8.5, the cases of nine classes, and plan §8.7, their counts; · plan §8, by which only the integration class uses JUnit's `@TempDir`. · As built: the seventeen further cases: · in `ConfigGatingTest`, the last two with `@TempDir`: · `a reserved namespace is not warned of`; · `a schema with two keys of one variable, and a name outside its grammar, are refused`, with a prefix outside its form; · `a properties text is read by name, and a broken escape in it is a problem`; · `a properties file is read by name, and a missing one is a problem`; · `a secret's file is read …",
+              "hash": "b5aeae578736"
             }
           }
         ],
@@ -3178,7 +3205,7 @@
         "kind": "missing",
         "summary": "No document tells an operator which events the library logs, at which level and with which fields. A table kept by hand would drift from the code.",
         "evidence": [
-          "`../architecture.md:912` — the operator's catalogue is a table in `docs/`, kept equal to the code",
+          "`../architecture.md:934` — the operator's catalogue is a table in `docs/`, kept equal to the code",
           "`../68-logging-events/consequences.md:218` — the table and its drift test were left to this unit"
         ],
         "source": "../architecture.md §7.10",
@@ -3282,7 +3309,7 @@
         "evidence": [
           "`README.md:20` — what `bottools-core` holds today",
           "`README.md:57` — the line that this change makes false",
-          "`../architecture.md:1189` — every unit updates both files for what it adds"
+          "`../architecture.md:1211` — every unit updates both files for what it adds"
         ],
         "source": "../architecture.md §13.1",
         "link": "../architecture.md#131-the-units"
@@ -3418,8 +3445,8 @@
         "summary": "The dump of the module's public API holds no `config` package. `Secret`, `BotConfig` and the failure are Stable Core, so the build's check fails until the dump is regenerated.",
         "evidence": [
           "`bottools-core/api/bottools-core.api:10` — the dump goes from the markers to the `failure` package, with no `config` package in the file",
-          "`../architecture.md:1057` — `BotConfig`, its builder and `load` are Stable Core",
-          "`../architecture.md:1060` — the reader is Experimental, and the dump leaves Experimental declarations out"
+          "`../architecture.md:1079` — `BotConfig`, its builder and `load` are Stable Core",
+          "`../architecture.md:1082` — the reader is Experimental, and the dump leaves Experimental declarations out"
         ],
         "source": "../architecture.md §13.1",
         "link": "../architecture.md#131-the-units"
@@ -3529,7 +3556,7 @@
         "summary": "No code starts a bot from a `BotConfig`, maps its intent names to JDA, or falls back to mention mode when message content is not allowed. This unit gives the runtime its input and builds none of these.",
         "evidence": [
           "`../architecture.md:855` — the missing intent is a start-up warning of the runtime, never a configuration problem",
-          "`../architecture.md:1025` — `BotConfig` and `Secret` take over from `key.txt` when the runtime replaces the earlier `Bot`"
+          "`../architecture.md:1047` — `BotConfig` and `Secret` take over from `key.txt` when the runtime replaces the earlier `Bot`"
         ],
         "source": "../architecture.md §7.9",
         "link": "../architecture.md#79-configuration"
@@ -3799,9 +3826,9 @@
     "link": "consequences.md#1-published-artifacts",
     "changes": [
       {
-        "what": "The module's check gains 92 test cases, 15 more than the plan's 77.",
-        "why": "Three Quality Reviews found gaps in the tests: 13 cases were added for the first, and one each for the second and the third.",
-        "when": "at the Corrections, answering Quality Reviews 1, 2 and 3",
+        "what": "The module's check gains 94 test cases, 17 more than the plan's 77.",
+        "why": "Three Quality Reviews found gaps in the tests: 13 cases were added for the first, and one each for the second and the third. Two more hold the two fixes made after them.",
+        "when": "at the Corrections, answering Quality Reviews 1, 2 and 3, and with the two fixes after them",
         "entry": "downstream.3",
         "system": null,
         "ref": "final-implementation.md#more-test-cases-than-the-plan-lists"
@@ -5792,6 +5819,18 @@
       {
         "what": "The three links to the as-built record's section on what a problem never holds, two in the outcome of `config-failure` and one in that of `readme-changelog`, name the section by its new heading, \"What the documentation says a problem never holds\".",
         "when": "2026-12-25"
+      },
+      {
+        "what": "The evidence of the Gap names the lines of the phase's design as they stand now: a dated note added to its §7.9 moved every line below it by 22, so 10 citations moved with them.",
+        "when": "2026-12-25"
+      },
+      {
+        "what": "The count of test cases reads 94, 17 more than planned, 59 of them in the component set, and 780 tests in the module: the two cases that came with the last two fixes, one in `SecretTest` and one in `ConfigPropertiesTest`, were not yet counted.",
+        "when": "2026-12-25"
+      },
+      {
+        "what": "The configuration is named among the systems, with its own board: it is the first part of the bot runtime to be built, and had no entry in the registry of systems when this board was laid.",
+        "when": "2026-12-25"
       }
     ]
   },
@@ -5810,7 +5849,8 @@
     "workBoard": "../../../index.html",
     "repoBoard": "../../../../dashboards/index.html",
     "boards": {
-      "logging-events": "../../../../dashboards/logging-events/index.html"
+      "logging-events": "../../../../dashboards/logging-events/index.html",
+      "configuration": "../../../../dashboards/configuration/index.html"
     }
   }
 }
