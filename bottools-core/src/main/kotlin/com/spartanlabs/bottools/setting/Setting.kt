@@ -90,7 +90,7 @@ public class Setting<T : Any> {
         }
 
     /**
-     * The setting by its key. The default is left out, because it can be a text that does not belong in a log.
+     * The setting's key, with the default left out.
      *
      * @return `Setting(<key>)`.
      */

@@ -8,10 +8,9 @@ import java.util.Arrays
 /**
  * The one rule for a text that a store keeps, checked by the value type that carries it, and the one order of texts.
  *
- * A store has to return a text as it was given. One that holds U+0000 or an unpaired surrogate can come back changed
- * from a database, so it is refused before it is stored. A key's text, an account and a subscription's target also have
- * a length bound. Every store lists texts by their UTF-8 bytes, an order that a database that compares bytes and a
- * store in memory can both keep.
+ * A store returns a text as it was given. One that holds U+0000 or an unpaired surrogate is refused before it is
+ * stored. A key's text, an account and a subscription's target also have a length bound. Every store lists texts by
+ * their UTF-8 bytes, each taken as unsigned.
  *
  * No message built here holds the text.
  */
