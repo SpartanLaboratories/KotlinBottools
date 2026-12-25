@@ -32,11 +32,12 @@
 
 - **What differs:** the tests hold these cases beside those of [plan §8](plan.md#8-the-tests):
   - `ConfigGatingTest`: a reserved namespace; the refusal of two keys with one variable, of a key's name and of a prefix;
-    `ConfigProperties.parse` of a good text and of a broken escape; a token read from a real file. The class uses JUnit's
-    `@TempDir`, which the plan has in the integration class only.
+    `ConfigProperties.parse` of a good text and of a broken escape; `ConfigProperties.read` of a real file and of a
+    missing one; a token read from a real file. The class uses JUnit's `@TempDir`, which the plan has in the integration
+    class only.
   - `ConfigReadTest`: a secret file whose text the parser refuses.
-  - `ConfigSchemaTest`: a schema keeps the checks and the reserved namespaces of what it is made from; the case of the
-    copied inputs also changes the properties map.
+  - `ConfigSchemaTest`: a schema keeps the checks and the reserved namespaces of what it is made from, a second check on
+    one schema included; the case of the copied inputs also changes the properties map.
   - `ConfigEventsTest`: the cut of each list of keys at 4096 characters.
   - `BotConfigLoadTest`: `BotConfig.keys` is one instance; the case of a shard range also reads it by its property name.
   - `ConfigFilesIntegrationTest`: a properties file with a broken escape; `ConfigInputs` of a prefix alone.
