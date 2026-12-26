@@ -35,9 +35,9 @@ findings rest on, and a topic-by-topic summary, follow below.
   bot in a test server, and the library's `1.0.0` waits for it.
 - **The predecessors' data.** MagicBot#4 ends at an importer proven on made-up data. The import of the real data follows
   MagicBot's `1.0.0`, on the machine that will host the bot, outside this roadmap.
-- **Snapshots.** Pre-release builds of the library are published automatically before `1.0.0`, so that #16 can check
-  MagicBot against published files. The organization's release process refuses a `-SNAPSHOT` version today, so it has to
-  change first.
+- **Snapshots.** What lands in the library is published automatically as a snapshot: before `1.0.0`, so that #16 can check
+  MagicBot against published files, and between its later releases. The organization's release process refuses a `-SNAPSHOT`
+  version today, so it has to change first.
 - **Every need between two pieces of work is one of two kinds:** met when the needed work lands on its default branch, or met
   only when a version of a named artifact is on Maven Central. A plain order, where neither needs the other, is stated as an
   order.
@@ -305,9 +305,11 @@ one is 30 days old ([automation, §6](snapshot-automation.md#6-recommendation-fo
 - **What has to change first** is the release process: the rehearsal's two refusals, the organization's written rules on
   publishing, which exclude a `-SNAPSHOT` too, and the "Publishing" section of the library's `CONTRIBUTING.md`, which
   still describes a publish by hand.
-- **After a release** the default branch carries the released version and gets no snapshot. The findings would give it the
-  next `-SNAPSHOT` version after each release; that step is worth taking once someone builds against the library ahead of
-  a release, and MagicBot, which builds through the composite, does not.
+- **Between two releases** the default branch carries the next `-SNAPSHOT` version: a change right after a release sets it, and
+  a release starts with a change that takes `-SNAPSHOT` off ([automation, §6](snapshot-automation.md#6-recommendation-for-this-repo)).
+  What lands is then always published, and MagicBot's check against published files keeps a current build to read. The upload
+  keeps a list of the versions beside each artifact, where a build finds the one under way
+  ([snapshot repository, §6](central-snapshot-repository.md#6-recommendation-for-this-repo)).
 - **One step only the owner can take:** "Enable SNAPSHOTs" for `io.github.spartanlaboratories` in the Portal. Whether it is
   on cannot be seen without signing in.
 - **A snapshot names released versions only** outside the set. A library whose default branch needs unreleased code of

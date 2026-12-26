@@ -55,9 +55,9 @@
   ],
   "wip": {
     "step": "architecture",
-    "since": "2026-12-26T01:29:14Z",
-    "updated": "2026-12-26T03:25:14Z",
-    "detail": "The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends.",
+    "since": "2026-12-26T04:23:56Z",
+    "updated": "2026-12-26T05:46:17Z",
+    "detail": "The check walked the 39 entries and found no gap; it brought the places that still followed the first order in line, gave the texts of MagicBot#2 to #8 working links, and took in that SpartanLabsBuildFramework#23 has landed.",
     "steps": [
       "sizing",
       "interview",
@@ -193,7 +193,7 @@
     "open": [],
     "event": {
       "name": "plan-stage",
-      "at": "2026-12-26T03:25:14Z"
+      "at": "2026-12-26T05:46:17Z"
     },
     "history": {
       "sizing": [
@@ -401,6 +401,163 @@
             }
           ]
         }
+      ],
+      "architecture": [
+        {
+          "since": "2026-12-26T01:29:14Z",
+          "ended": "2026-12-26T03:33:19Z",
+          "endedBy": "halted",
+          "to": "architecture",
+          "event": {
+            "name": "plan-stage",
+            "at": "2026-12-26T03:25:14Z"
+          },
+          "detail": "The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends.",
+          "architecture": {
+            "stages": [
+              {
+                "id": "write",
+                "state": "done",
+                "started": "2026-12-26T01:29:14Z",
+                "finished": "2026-12-26T02:51:22Z",
+                "report": "The design is drafted: eight units and one order over 36 entries in four repositories, with every need marked as met by landing or by a published version, the releases with their tags, and the steps a person takes before an entry."
+              },
+              {
+                "id": "check",
+                "state": "done",
+                "started": "2026-12-26T02:51:22Z",
+                "finished": "2026-12-26T03:25:14Z",
+                "report": "The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends.",
+                "result": "accepted"
+              },
+              {
+                "id": "report",
+                "state": "current",
+                "started": "2026-12-26T03:25:14Z"
+              },
+              {
+                "id": "consequences",
+                "state": "todo"
+              }
+            ]
+          },
+          "held": true,
+          "asked": [
+            {
+              "text": "How are the last steps around the library's 1.0.0 cut?",
+              "options": [
+                "A separate change, then the live check, then a release that changes only the version",
+                "One issue that does all of it"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T03:33:19Z",
+              "answered": "2026-12-26T04:23:56Z"
+            },
+            {
+              "text": "Which tag does the first release get?",
+              "options": [
+                "1.0.0",
+                "v1.0.0"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T03:33:19Z",
+              "answered": "2026-12-26T04:23:56Z"
+            },
+            {
+              "text": "Do snapshots go on after 1.0.0?",
+              "options": [
+                "They rest until a snapshot version is set again",
+                "They go on after each release"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T03:33:19Z",
+              "answered": "2026-12-26T04:23:56Z"
+            },
+            {
+              "text": "In which order do the later games follow, and what does Marvel Rivals show?",
+              "options": [
+                "Path of Exile 2, No More Room in Hell, then a smaller Marvel Rivals",
+                "The same, with Marvel Rivals outside the order",
+                "Marvel Rivals first with rank and matches"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T03:33:19Z",
+              "answered": "2026-12-26T04:23:56Z"
+            },
+            {
+              "text": "When is MagicBot designed?",
+              "options": [
+                "First of all, before the library's core",
+                "After the library's core"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T03:33:19Z",
+              "answered": "2026-12-26T04:23:56Z"
+            },
+            {
+              "text": "Where does the move onto the build framework stand?",
+              "options": [
+                "Before the library's phases, without holding them back",
+                "Before the library's phases, holding them back",
+                "Just before 1.0.0"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T03:33:19Z",
+              "answered": "2026-12-26T04:23:56Z"
+            },
+            {
+              "text": "Which WebTools does the library build on?",
+              "options": [
+                "The released versions under strict pins",
+                "Its source in a composite build"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T03:33:19Z",
+              "answered": "2026-12-26T04:23:56Z"
+            },
+            {
+              "text": "What are the roadmap's units?",
+              "options": [
+                "Nine, the two tracking issues whole",
+                "Every phase a unit"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T03:33:19Z",
+              "answered": "2026-12-26T04:23:56Z"
+            },
+            {
+              "text": "What becomes of KotlinBottools#47?",
+              "options": [
+                "It is closed",
+                "It stays open outside the order",
+                "It gets a place in the order"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T03:33:19Z",
+              "answered": "2026-12-26T04:23:56Z"
+            },
+            {
+              "text": "Does the list of nine units stand?",
+              "options": [
+                "As proposed",
+                "Changed first"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T03:33:19Z",
+              "answered": "2026-12-26T04:23:56Z"
+            },
+            {
+              "text": "Do the links between the issues stand?",
+              "options": [
+                "As proposed",
+                "Changed first"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T03:33:19Z",
+              "answered": "2026-12-26T04:23:56Z"
+            }
+          ]
+        }
       ]
     },
     "next": "magicbot",
@@ -419,6 +576,12 @@
         "since": "2026-12-25T23:54:33Z",
         "ended": "2026-12-25T23:57:07Z",
         "by": "halted"
+      },
+      {
+        "step": "architecture",
+        "since": "2026-12-26T03:33:19Z",
+        "ended": "2026-12-26T04:23:56Z",
+        "by": "halted"
       }
     ],
     "architecture": {
@@ -426,29 +589,177 @@
         {
           "id": "write",
           "state": "done",
-          "started": "2026-12-26T01:29:14Z",
-          "finished": "2026-12-26T02:51:22Z",
-          "report": "The design is drafted: eight units and one order over 36 entries in four repositories, with every need marked as met by landing or by a published version, the releases with their tags, and the steps a person takes before an entry."
+          "rounds": [
+            {
+              "started": "2026-12-26T01:29:14Z",
+              "finished": "2026-12-26T02:51:22Z",
+              "report": "The design is drafted: eight units and one order over 36 entries in four repositories, with every need marked as met by landing or by a published version, the releases with their tags, and the steps a person takes before an entry."
+            }
+          ],
+          "started": "2026-12-26T04:29:44Z",
+          "finished": "2026-12-26T05:35:02Z",
+          "report": "The redrawn design stands in full: 39 entries in nine stages, with MagicBot designed after the library's core, an entry for what it still needs of the library, and an issue of its own for each later release of the library."
         },
         {
           "id": "check",
           "state": "done",
-          "started": "2026-12-26T02:51:22Z",
-          "finished": "2026-12-26T03:25:14Z",
-          "report": "The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends.",
+          "rounds": [
+            {
+              "started": "2026-12-26T02:51:22Z",
+              "finished": "2026-12-26T03:25:14Z",
+              "report": "The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends.",
+              "result": "accepted"
+            }
+          ],
+          "started": "2026-12-26T05:35:02Z",
+          "finished": "2026-12-26T05:46:17Z",
+          "report": "The check walked the 39 entries and found no gap; it brought the places that still followed the first order in line, gave the texts of MagicBot#2 to #8 working links, and took in that SpartanLabsBuildFramework#23 has landed.",
           "result": "accepted"
         },
         {
           "id": "report",
           "state": "current",
-          "started": "2026-12-26T03:25:14Z"
+          "rounds": [
+            {
+              "started": "2026-12-26T03:25:14Z",
+              "finished": "2026-12-26T04:29:44Z",
+              "report": "The design's shape stands and two of its points turn round: MagicBot is designed once the library's core has landed, and development versions go on being published after each release, so the order, the units and their links are drawn again."
+            }
+          ],
+          "started": "2026-12-26T05:46:17Z"
         },
         {
           "id": "consequences",
           "state": "todo"
         }
       ]
-    }
+    },
+    "asked": [
+      {
+        "step": "architecture",
+        "text": "How are the last steps around the library's 1.0.0 cut?",
+        "options": [
+          "A separate change, then the live check, then a release that changes only the version",
+          "One issue that does all of it"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T03:33:19Z",
+        "answered": "2026-12-26T04:23:56Z"
+      },
+      {
+        "step": "architecture",
+        "text": "Which tag does the first release get?",
+        "options": [
+          "1.0.0",
+          "v1.0.0"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T03:33:19Z",
+        "answered": "2026-12-26T04:23:56Z"
+      },
+      {
+        "step": "architecture",
+        "text": "Do snapshots go on after 1.0.0?",
+        "options": [
+          "They rest until a snapshot version is set again",
+          "They go on after each release"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T03:33:19Z",
+        "answered": "2026-12-26T04:23:56Z"
+      },
+      {
+        "step": "architecture",
+        "text": "In which order do the later games follow, and what does Marvel Rivals show?",
+        "options": [
+          "Path of Exile 2, No More Room in Hell, then a smaller Marvel Rivals",
+          "The same, with Marvel Rivals outside the order",
+          "Marvel Rivals first with rank and matches"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T03:33:19Z",
+        "answered": "2026-12-26T04:23:56Z"
+      },
+      {
+        "step": "architecture",
+        "text": "When is MagicBot designed?",
+        "options": [
+          "First of all, before the library's core",
+          "After the library's core"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T03:33:19Z",
+        "answered": "2026-12-26T04:23:56Z"
+      },
+      {
+        "step": "architecture",
+        "text": "Where does the move onto the build framework stand?",
+        "options": [
+          "Before the library's phases, without holding them back",
+          "Before the library's phases, holding them back",
+          "Just before 1.0.0"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T03:33:19Z",
+        "answered": "2026-12-26T04:23:56Z"
+      },
+      {
+        "step": "architecture",
+        "text": "Which WebTools does the library build on?",
+        "options": [
+          "The released versions under strict pins",
+          "Its source in a composite build"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T03:33:19Z",
+        "answered": "2026-12-26T04:23:56Z"
+      },
+      {
+        "step": "architecture",
+        "text": "What are the roadmap's units?",
+        "options": [
+          "Nine, the two tracking issues whole",
+          "Every phase a unit"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T03:33:19Z",
+        "answered": "2026-12-26T04:23:56Z"
+      },
+      {
+        "step": "architecture",
+        "text": "What becomes of KotlinBottools#47?",
+        "options": [
+          "It is closed",
+          "It stays open outside the order",
+          "It gets a place in the order"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T03:33:19Z",
+        "answered": "2026-12-26T04:23:56Z"
+      },
+      {
+        "step": "architecture",
+        "text": "Does the list of nine units stand?",
+        "options": [
+          "As proposed",
+          "Changed first"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T03:33:19Z",
+        "answered": "2026-12-26T04:23:56Z"
+      },
+      {
+        "step": "architecture",
+        "text": "Do the links between the issues stand?",
+        "options": [
+          "As proposed",
+          "Changed first"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T03:33:19Z",
+        "answered": "2026-12-26T04:23:56Z"
+      }
+    ]
   },
   "milestones": [
     {
@@ -554,6 +865,31 @@
       "date": "2026-12-26",
       "column": "considered",
       "label": "Architecture stage: report · check/accept: accepted — The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends."
+    },
+    {
+      "date": "2026-12-26",
+      "column": "considered",
+      "label": "Halted at the architecture: waiting on you (Eleven decisions on the roadmap's order, releases and issue list)"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "considered",
+      "label": "Resumed at the architecture"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "considered",
+      "label": "Architecture stage: write, round 2 · report: done — The design's shape stands and two of its points turn round: MagicBot is designed once the library's core has landed, and development versions go on being published after each release, so the order, the units and their links are drawn again."
+    },
+    {
+      "date": "2026-12-26",
+      "column": "considered",
+      "label": "Architecture stage: check/accept, round 2 · write: done — The redrawn design stands in full: 39 entries in nine stages, with MagicBot designed after the library's core, an entry for what it still needs of the library, and an issue of its own for each later release of the library."
+    },
+    {
+      "date": "2026-12-26",
+      "column": "considered",
+      "label": "Architecture stage: report, round 2 · check/accept: accepted — The check walked the 39 entries and found no gap; it brought the places that still followed the first order in line, gave the texts of MagicBot#2 to #8 working links, and took in that SpartanLabsBuildFramework#23 has landed."
     }
   ],
   "rows": [
@@ -935,8 +1271,12 @@
         "reading": {
           "status": "not-started",
           "board": null,
-          "asOf": "2026-12-25",
+          "asOf": "2026-12-26",
           "created": "2026-12-25"
+        },
+        "dates": {
+          "created": "2026-12-25",
+          "landed": null
         }
       },
       "gap": {
@@ -992,8 +1332,12 @@
         "reading": {
           "status": "not-started",
           "board": null,
-          "asOf": "2026-12-25",
+          "asOf": "2026-12-26",
           "created": "2026-12-24"
+        },
+        "dates": {
+          "created": "2026-12-24",
+          "landed": null
         }
       },
       "gap": {
@@ -1051,8 +1395,12 @@
         "reading": {
           "status": "not-started",
           "board": null,
-          "asOf": "2026-12-25",
+          "asOf": "2026-12-26",
           "created": "2026-12-24"
+        },
+        "dates": {
+          "created": "2026-12-24",
+          "landed": null
         }
       },
       "gap": {
@@ -1142,7 +1490,7 @@
           "status": "building",
           "step": "implementation",
           "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/dashboard.html",
-          "asOf": "2026-12-25",
+          "asOf": "2026-12-26",
           "created": "2026-10-20",
           "chain": {
             "landed": 3,
