@@ -2,6 +2,12 @@
 
 ## Header / Association
 
+> **Dated note, 2026-12-26 — where the order is kept**
+> ([the roadmap of #94](../94-bottools-and-magicbot/architecture.md)). The order of the phases still open, what each of
+> them waits for, and the releases are kept in the roadmap of #94. This document keeps what each phase is for and its
+> scope. A dated note stands under each place that roadmap changes. The issues it adds go by their short names there,
+> such as `ready-for-1-0-0` ([section 10.6](../94-bottools-and-magicbot/architecture.md#106-what-is-new)).
+
 - **Covers:** [SpartanLaboratories/KotlinBottools#1](https://github.com/SpartanLaboratories/KotlinBottools/issues/1),
   *"BotTools consolidation & MagicBot (tracking)"*:
   - the Discord-bot library published as `io.github.spartanlaboratories:bottools-*`;
@@ -73,6 +79,16 @@
 
 These are issue #1's "Done when".
 
+> **Dated note, 2026-12-26 — three points of this state**
+> ([the roadmap of #94, section 10.4](../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist)).
+>
+> - **The library's CI** has no lanes. Its one build resolves the released WebTools from Maven Central, with no
+>   composite beside it and no drift build.
+> - **MagicBot `1.0.0`** holds no imported data. The import of the predecessors' data is an issue of its own after it,
+>   outside the roadmap of #94. The Discord application stays private until the bot goes into service, which follows
+>   `1.0.0` as well.
+> - **The predecessors** are archived once MagicBot `1.0.0` has landed, in `predecessors-archived`.
+
 ### 1.2 After `1.0.0`
 
 - **Library feature releases** (`1.N.0`):
@@ -84,6 +100,17 @@ These are issue #1's "Done when".
   2. Path of Exile 2;
   3. No More Room in Hell.
 - **Last, and unscheduled:** a desktop manager on SpartanUI and SpartanGraphics.
+
+> **Dated note, 2026-12-26 — the later releases**
+> ([the roadmap of #94, section 10.5](../94-bottools-and-magicbot/architecture.md#105-the-releases-and-what-waits-for-each)).
+>
+> - **The library's later releases** are issues of their own: `fixtures-released`, with the published test fixtures, and
+>   `poker-released`, with the poker plugin and the two capabilities.
+> - **The economy and achievements capabilities** leave Experimental together, in `capabilities-graduate`, once Path of
+>   Exile 2 and No More Room in Hell have both shipped in MagicBot.
+> - **MagicBot's later games** follow in the order Path of Exile 2, No More Room in Hell, Marvel Rivals. Marvel Rivals
+>   comes in a smaller shape: patch notes, and the playtime and achievements of Steam players.
+> - **The desktop manager** (#19) is no part of #1 and has no place in the order.
 
 ---
 
@@ -146,9 +173,28 @@ These are issue #1's "Done when".
   - This is why the snapshot half of acceptance criterion 4 is checked in Phase 17.
   - MagicBot's own build never includes `../WebTools`.
 
+> **Dated note, 2026-12-26 — MagicBot's phases, releases and snapshots**
+> ([the roadmap of #94, section 10.5](../94-bottools-and-magicbot/architecture.md#105-the-releases-and-what-waits-for-each)).
+>
+> - **MagicBot's seven phases** are input to MagicBot#1's design. It is written in MagicBot's repository on the
+>   library's core as built, and may cut them anew
+>   ([section 7.3](../94-bottools-and-magicbot/architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses)).
+> - **Releases** are made by the organization's release process, none by hand. The first is tagged `1.0.0`, without a
+>   `v`.
+> - **Snapshots** are published by a scheduled workflow of the release process, before `1.0.0` and between the later
+>   releases. It publishes what has landed and renews a snapshot that is 30 days old; none is published by hand.
+> - **Between two releases** the default branch carries the next `-SNAPSHOT` version. A later phase's landing is
+>   therefore no release: `fixtures-released` and `poker-released` release what has landed.
+> - **The snapshot path** no longer waits for WebTools: what the library takes of it is on Maven Central.
+
 ---
 
 ## 3. Dependencies at a glance
+
+> **Dated note, 2026-12-26 — the order of the open phases**
+> ([the roadmap of #94, section 10.2](../94-bottools-and-magicbot/architecture.md#102-the-one-order-with-what-each-entry-needs)).
+> The diagram and the list below show the order as first planned. What each open phase waits for, and in which order
+> they are worked, is in the roadmap of #94.
 
 ```mermaid
 graph TD
@@ -268,6 +314,17 @@ graph TD
 | 18 | Phase 18 — Published test fixtures for plugin and provider authors (Experimental) | 17; architecture §17 C1 decided | `1.N.0` |
 | 19 | Phase 19 — Poker plugin: playable Texas hold 'em (Experimental) | 17 | `1.N.0` |
 | 23 | Phase 23 — Desktop manager on SpartanUI and SpartanGraphics (unscheduled) | SpartanUI and SpartanGraphics usable | — |
+
+> **Dated note, 2026-12-26 — titles, versions and new sub-issues**
+> ([the roadmap of #94, section 10.4](../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist)).
+>
+> - **Titles.** #9 becomes "Phase 6b — WebTools adapter: the internal adapter, strict pins and alignment checks", and
+>   #16 "Phase 17 — Release 1.0.0 to Maven Central".
+> - **Versions.** Phases 18 and 19 land between two releases, under a `-SNAPSHOT` version. `fixtures-released` and
+>   `poker-released` release them.
+> - **New sub-issues of #1:** `library-additions`, `ready-for-1-0-0`, `predecessors-archived`, `fixtures-released`,
+>   `capabilities-graduate` and `poker-released`.
+> - **Phase 23** (#19) is no part of #1.
 
 ### Phase 0 — History rewrite
 
@@ -532,6 +589,18 @@ WebTools delivers the stack that #55 describes:
     - size caps;
   - the published lane is wired. It passes once WebTools has released, in Phase 17.
 
+> **Dated note, 2026-12-26 — Phase 6b on the released WebTools**
+> ([the roadmap of #94, section 10.4](../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist)).
+>
+> - **WebTools has released the stack.** The module takes `webtools-http` `1.0.0a` and `webtools-feeds` `1.0.0` from
+>   Maven Central, pinned exactly with `strictly`.
+> - **What leaves the scope:** the nested composite include and its `-D` switches, `webtools.ref`, the lanes and the
+>   drift build. CI resolves from Maven Central on JDK 21. An unreleased WebTools is tried with Gradle's
+>   `--include-build`.
+> - **What stays:** the adapter, the pins with their assertion in `verifyReleasableMetadata`,
+>   `verifyClasspathAlignment`, and the tests on WebTools' published fakes and against `mockwebserver3`.
+> - **The provisional points** that waited for WebTools#55 are answered.
+
 ### Phase 7 — Stats provider framework
 
 - **Scope** (architecture §7.5, §14 unit 7):
@@ -670,6 +739,19 @@ The capabilities Dota 2 uses become Stable Core once MagicBot's Phase 14 has pro
 - **Done when:** issue #1's "Done when" holds (§1.1). The last part of that is MagicBot `1.0.0`
   running on the published `1.0.0`.
 
+> **Dated note, 2026-12-26 — Phase 17 is the release alone**
+> ([the roadmap of #94, section 10.4](../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist)).
+>
+> - **Step 1 is met:** WebTools has released the stack.
+> - **Before the release** stand two issues of their own:
+>   - `ready-for-1-0-0` settles the stability tiers, deletes `legacy/`, and writes the README and the project site in
+>     full;
+>   - `live-check`, in MagicBot, has the owner run the bot in a Discord test server and go through a list.
+> - **The release** is what #16 keeps. It reads first that a snapshot of the default branch's head exists and that
+>   MagicBot's check passed against it. Its landing takes `-SNAPSHOT` off the version, and the release process publishes
+>   the six artifacts and tags them `1.0.0`. The phase is done when Maven Central serves them.
+> - **After the release,** step 6 is `magicbot-1-0-0` and step 7 is `predecessors-archived`.
+
 ### Phase 18 — Published test fixtures
 
 - **Scope** (architecture §14 unit 18, §17 C1):
@@ -686,6 +768,13 @@ The capabilities Dota 2 uses become Stable Core once MagicBot's Phase 14 has pro
     decided.
 - **Version:** `1.N.0`.
 
+> **Dated note, 2026-12-26 — Phase 18**
+> ([the roadmap of #94, section 10.4](../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist)).
+> Which fixtures are published, architecture §17 C1, is settled when #17 is planned. The phase comes after the build
+> framework's setting for test fixtures (SpartanLaboratories/SpartanLabsBuildFramework#69) and publishes through it.
+> WebTools now publishes its own fakes, which option (a) of C1 needs. The landing is no release: `fixtures-released`
+> releases the fixtures, and MagicBot takes them in `fixtures-adopted`.
+
 ### Phase 19 — Poker plugin
 
 - **Scope** (architecture §10.5, §14 unit 19):
@@ -698,6 +787,10 @@ The capabilities Dota 2 uses become Stable Core once MagicBot's Phase 14 has pro
 - **Depends on:** Phase 17, and the component routes of Phase 3.
 - **Version:** `1.N.0`.
 
+> **Dated note, 2026-12-26 — Phase 19**
+> ([the roadmap of #94, section 10.5](../94-bottools-and-magicbot/architecture.md#105-the-releases-and-what-waits-for-each)).
+> The landing is no release: `poker-released` releases the plugin, and MagicBot installs it in `poker-installed`.
+
 ### Phase 23 — Desktop manager
 
 - **Scope:**
@@ -707,6 +800,10 @@ The capabilities Dota 2 uses become Stable Core once MagicBot's Phase 14 has pro
 - **Depends on:** SpartanUI and SpartanGraphics holding something usable. Today both hold
   documents only.
 - **Version:** none; it is unscheduled.
+
+> **Dated note, 2026-12-26 — Phase 23**
+> ([the roadmap of #94, section 4](../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)). #19 is no
+> part of #1. It stays open by itself, with no place in the order.
 
 ---
 
@@ -731,6 +828,18 @@ The capabilities Dota 2 uses become Stable Core once MagicBot's Phase 14 has pro
 | 20 | Phase 20 — MagicBot Marvel Rivals: on-demand profile and matches (Experimental) | Phase 7 | `1.N.0` |
 | 21 | Phase 21 — MagicBot Path of Exile 2: economy data from poe.ninja | Phase 7's `EconomyCapability` | `1.N.0` |
 | 22 | Phase 22 — MagicBot No More Room in Hell: Steam profile, playtime and achievements | Phase 7's `AchievementsCapability` | `1.N.0` |
+
+> **Dated note, 2026-12-26 — MagicBot's phases before its design**
+> ([the roadmap of #94, section 7.3](../94-bottools-and-magicbot/architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses)).
+>
+> - **What this section says** is input to MagicBot#1's design. It is written in MagicBot's repository once the
+>   library's core, #5 to #9, has landed, and may cut the phases anew. What binds it is in the roadmap of #94.
+> - **Phase 15** ends at an importer proven on made-up data. The real import, and the deletion of the copies after its
+>   report has been checked, follow MagicBot `1.0.0`, outside the roadmap of #94.
+> - **The trial by a person,** in a Discord test server, is an issue of its own before the library's `1.0.0`:
+>   `live-check`.
+> - **Discord:** the application stays private until the bot goes into service. The watch on the number of servers
+>   stands at 75, where App Verification opens, not at 90.
 
 ### Phase 13 — MagicBot skeleton
 
@@ -827,6 +936,11 @@ The capabilities Dota 2 uses become Stable Core once MagicBot's Phase 14 has pro
   - it is tagged `v1.0.0`, by the organisation's releasing steps.
 - **What it completes:** Phase 17's condition that MagicBot runs on the published `1.0.0`.
 
+> **Dated note, 2026-12-26 — MagicBot `1.0.0`**
+> ([the roadmap of #94, section 6](../94-bottools-and-magicbot/architecture.md#6-interactions)). It is an issue of its
+> own, `magicbot-1-0-0`, which waits until Maven Central serves `bottools` `1.0.0`. The tag is `1.0.0`. A release
+> workflow in MagicBot sets it; the owner starts that workflow, and it publishes nothing.
+
 ### Phases 20 to 22 — the later games
 
 Each phase opens by reading its sources again.
@@ -845,6 +959,14 @@ Each phase opens by reading its sources again.
 
 They run in release order, 20, 21 and then 22, each after MagicBot `1.0.0`. Each is the next
 MagicBot feature release.
+
+> **Dated note, 2026-12-26 — the later games**
+> ([the roadmap of #94, section 10.2](../94-bottools-and-magicbot/architecture.md#102-the-one-order-with-what-each-entry-needs)).
+>
+> - **The order** is Path of Exile 2 (MagicBot#7), No More Room in Hell (MagicBot#8), Marvel Rivals (MagicBot#6).
+> - **Marvel Rivals** has no permitted source of rank or matches. The phase takes patch notes, and the playtime and
+>   achievements of Steam players through the provider that MagicBot#8 brings.
+> - **Both capabilities** graduate together, in `capabilities-graduate`, and `poker-released` releases the change.
 
 ---
 
@@ -877,6 +999,15 @@ MagicBot feature release.
   - the library builds WebTools from a sibling checkout at `webtools.ref`. Its CI is the first CI
     to build WebTools' code;
   - MagicBot reaches WebTools only as part of the library's runtime.
+
+> **Dated note, 2026-12-26 — WebTools has released the stack**
+> ([the roadmap of #94, section 2.4](../94-bottools-and-magicbot/architecture.md#24-what-has-changed-since-the-first-roadmap)).
+>
+> - **The library takes** `webtools-http` `1.0.0a` and `webtools-feeds` `1.0.0` from Maven Central. WebTools#55 is
+>   closed, and nothing in the library waits for WebTools.
+> - **No sibling checkout is built:** there is no include of `../WebTools`, no `webtools.ref` and no drift build.
+> - **Feed parsing:** `FeedParser` and its default, an adapter over `webtools-feeds`, are in `bottools-http`.
+> - **What is left of WebTools#58,** its repository practices, stays WebTools' own.
 
 ---
 
@@ -917,9 +1048,25 @@ Later options the architecture names but does not schedule:
   - The owner's identity check must come before MagicBot passes 100 servers. `GuildCountWatch`
     warns at 90.
 
+> **Dated note, 2026-12-26 — where these gaps stand**
+> ([the roadmap of #94, section 10.7](../94-bottools-and-magicbot/architecture.md#107-where-the-units-land-how-they-are-marked-and-what-a-person-does-first)).
+>
+> - **Hosting** stays open, outside the roadmap of #94. Until it is settled, the privacy policy describes the bot as it
+>   runs in a test server.
+> - **Marvel Rivals** takes patch notes and Steam's figures alone, since no permitted source gives rank or matches.
+> - **WebTools#55's open questions** are answered.
+> - **"Enable SNAPSHOTs"** is a step of the owner before `snapshots`, the issue that automates the snapshots. The
+>   snapshot path no longer waits for WebTools.
+> - **The contact e-mail address** is a step of the owner before MagicBot#5.
+> - **App Verification** opens above 75 servers, and the watch on their number stands there.
+
 ---
 
 ## 9. Considerations
 
 One is open: architecture §17 C1, the published test-fixtures artifact. It is deferred until after
 `1.0.0` and blocks only Phase 18.
+
+> **Dated note, 2026-12-26 — C1**
+> ([the roadmap of #94, section 10.4](../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist)).
+> C1 is settled when #17 is planned, after the build framework's setting for test fixtures.

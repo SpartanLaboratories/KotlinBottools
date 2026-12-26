@@ -1774,7 +1774,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "sized": "2026-12-25T23:25:48Z",
   "parent": null,
   "fixOf": null,
-  "branch": null,
+  "branch": "docs/issue-94-bottools-and-magicbot",
   "baseline": {
     "ref": "main",
     "sha": "9af37daa20231e69b41b8e7ef01e8dfc0a0eaeee",
@@ -1816,10 +1816,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "wip": {
-    "step": "architecture",
-    "since": "2026-12-26T05:52:55Z",
-    "updated": "2026-12-26T05:52:55Z",
-    "detail": "The design stands: nine units and 39 entries in nine stages, MagicBot designed once the library's core is built, and each release after 1.0.0 a step of its own.",
+    "step": "document",
+    "since": "2026-12-26T06:25:06Z",
+    "updated": "2026-12-26T06:27:49Z",
+    "detail": "Planning branch `docs/issue-94-bottools-and-magicbot` confirmed; the plan's documents and its land are next.",
     "steps": [
       "sizing",
       "interview",
@@ -1833,7 +1833,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed"
     ],
     "current": [
-      "considered"
+      "built"
     ],
     "questions": [],
     "research": null,
@@ -1888,8 +1888,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "remediation": null,
     "open": [],
     "event": {
-      "name": "architecture-signed-off",
-      "at": "2026-12-26T05:52:55Z"
+      "name": "branch-cut",
+      "at": "2026-12-26T06:27:49Z"
     },
     "history": {
       "sizing": [
@@ -2369,6 +2369,72 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "answered": "2026-12-26T05:52:55Z"
             }
           ]
+        },
+        {
+          "since": "2026-12-26T05:52:55Z",
+          "ended": "2026-12-26T06:25:06Z",
+          "endedBy": "plan-accepted",
+          "to": "document",
+          "event": {
+            "name": "architecture-signed-off",
+            "at": "2026-12-26T05:52:55Z"
+          },
+          "detail": "The design stands: nine units and 39 entries in nine stages, MagicBot designed once the library's core is built, and each release after 1.0.0 a step of its own.",
+          "architecture": {
+            "stages": [
+              {
+                "id": "write",
+                "state": "done",
+                "rounds": [
+                  {
+                    "started": "2026-12-26T01:29:14Z",
+                    "finished": "2026-12-26T02:51:22Z",
+                    "report": "The design is drafted: eight units and one order over 36 entries in four repositories, with every need marked as met by landing or by a published version, the releases with their tags, and the steps a person takes before an entry."
+                  }
+                ],
+                "started": "2026-12-26T04:29:44Z",
+                "finished": "2026-12-26T05:35:02Z",
+                "report": "The redrawn design stands in full: 39 entries in nine stages, with MagicBot designed after the library's core, an entry for what it still needs of the library, and an issue of its own for each later release of the library."
+              },
+              {
+                "id": "check",
+                "state": "done",
+                "rounds": [
+                  {
+                    "started": "2026-12-26T02:51:22Z",
+                    "finished": "2026-12-26T03:25:14Z",
+                    "report": "The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends.",
+                    "result": "accepted"
+                  }
+                ],
+                "started": "2026-12-26T05:35:02Z",
+                "finished": "2026-12-26T05:46:17Z",
+                "report": "The check walked the 39 entries and found no gap; it brought the places that still followed the first order in line, gave the texts of MagicBot#2 to #8 working links, and took in that SpartanLabsBuildFramework#23 has landed.",
+                "result": "accepted"
+              },
+              {
+                "id": "report",
+                "state": "done",
+                "rounds": [
+                  {
+                    "started": "2026-12-26T03:25:14Z",
+                    "finished": "2026-12-26T04:29:44Z",
+                    "report": "The design's shape stands and two of its points turn round: MagicBot is designed once the library's core has landed, and development versions go on being published after each release, so the order, the units and their links are drawn again."
+                  }
+                ],
+                "started": "2026-12-26T05:46:17Z",
+                "finished": "2026-12-26T05:52:55Z",
+                "report": "The design stands: nine units and 39 entries in nine stages, MagicBot designed once the library's core is built, and each release after 1.0.0 a step of its own."
+              },
+              {
+                "id": "consequences",
+                "state": "done",
+                "started": "2026-12-26T05:52:55Z",
+                "finished": "2026-12-26T06:25:06Z",
+                "report": "The roadmap is final, with nine units and 39 entries in nine stages and eleven new issues to file, and its consequences record what changes on GitHub, the owner's thirteen steps and the dated notes in six older documents."
+              }
+            ]
+          }
         }
       ]
     },
@@ -2402,59 +2468,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "by": "halted"
       }
     ],
-    "architecture": {
-      "stages": [
-        {
-          "id": "write",
-          "state": "done",
-          "rounds": [
-            {
-              "started": "2026-12-26T01:29:14Z",
-              "finished": "2026-12-26T02:51:22Z",
-              "report": "The design is drafted: eight units and one order over 36 entries in four repositories, with every need marked as met by landing or by a published version, the releases with their tags, and the steps a person takes before an entry."
-            }
-          ],
-          "started": "2026-12-26T04:29:44Z",
-          "finished": "2026-12-26T05:35:02Z",
-          "report": "The redrawn design stands in full: 39 entries in nine stages, with MagicBot designed after the library's core, an entry for what it still needs of the library, and an issue of its own for each later release of the library."
-        },
-        {
-          "id": "check",
-          "state": "done",
-          "rounds": [
-            {
-              "started": "2026-12-26T02:51:22Z",
-              "finished": "2026-12-26T03:25:14Z",
-              "report": "The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends.",
-              "result": "accepted"
-            }
-          ],
-          "started": "2026-12-26T05:35:02Z",
-          "finished": "2026-12-26T05:46:17Z",
-          "report": "The check walked the 39 entries and found no gap; it brought the places that still followed the first order in line, gave the texts of MagicBot#2 to #8 working links, and took in that SpartanLabsBuildFramework#23 has landed.",
-          "result": "accepted"
-        },
-        {
-          "id": "report",
-          "state": "done",
-          "rounds": [
-            {
-              "started": "2026-12-26T03:25:14Z",
-              "finished": "2026-12-26T04:29:44Z",
-              "report": "The design's shape stands and two of its points turn round: MagicBot is designed once the library's core has landed, and development versions go on being published after each release, so the order, the units and their links are drawn again."
-            }
-          ],
-          "started": "2026-12-26T05:46:17Z",
-          "finished": "2026-12-26T05:52:55Z",
-          "report": "The design stands: nine units and 39 entries in nine stages, MagicBot designed once the library's core is built, and each release after 1.0.0 a step of its own."
-        },
-        {
-          "id": "consequences",
-          "state": "current",
-          "started": "2026-12-26T05:52:55Z"
-        }
-      ]
-    },
+    "architecture": null,
     "asked": [
       {
         "step": "architecture",
@@ -2653,6 +2667,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-26",
       "ref": "architecture.md#9-alternatives-considered",
       "note": "the orders and scopes weighed for the nine units, each with what would make it win"
+    },
+    {
+      "column": "verdict",
+      "label": "Architecture final",
+      "date": "2026-12-26",
+      "ref": "architecture.md"
     }
   ],
   "trail": [
@@ -2779,6 +2799,17 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "column": "considered",
       "label": "Architecture signed off",
       "ref": "architecture.md"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "verdict",
+      "label": "Architecture final, with its units",
+      "ref": "architecture.md"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "verdict",
+      "label": "Planning branch `docs/issue-94-bottools-and-magicbot` confirmed"
     }
   ],
   "rows": [
@@ -2828,7 +2859,50 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "source": "architecture.md §10.2; the risks §11",
-        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs",
+        "kind": "build",
+        "statements": [
+          {
+            "text": "SpartanLaboratories/.github#36 stands as it is: the release process recognises a module the publishing plugin publishes.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4. L unless marked.",
+              "hash": "01cce1e7f5b7"
+            }
+          },
+          {
+            "text": "It lands before the library moves onto the plugin.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A rounded box is no entry of this roadmap. An arrow from or to a box of entries stands for each of them. An arrow that another path implies is left out; section 10.2 has every need.",
+              "hash": "ce4021c6f020"
+            }
+          },
+          {
+            "text": "It is a unit of the build framework's roadmap and of the roadmap of the game client's split too.",
+            "ref": "architecture.md#71-the-build-frameworks-roadmap",
+            "excerpt": {
+              "ref": "architecture.md#71-the-build-frameworks-roadmap",
+              "heading": "7.1 The build framework's roadmap",
+              "paragraph": "[The framework's roadmap][bf-roadmap] ([SpartanLabsBuildFramework#65][bf65]) orders the framework's open issues and each library's move.",
+              "hash": "e0632c00adb0"
+            }
+          },
+          {
+            "text": "A shared unit is worked once, and its closing frees what waits for it in each roadmap.",
+            "ref": "architecture.md#71-the-build-frameworks-roadmap",
+            "excerpt": {
+              "ref": "architecture.md#71-the-build-frameworks-roadmap",
+              "heading": "7.1 The build framework's roadmap",
+              "paragraph": "[The framework's roadmap][bf-roadmap] ([SpartanLabsBuildFramework#65][bf65]) orders the framework's open issues and each library's move.",
+              "hash": "e0632c00adb0"
+            }
+          }
+        ]
       },
       "asBuilt": {
         "state": "pending",
@@ -2938,7 +3012,90 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "`main` of SpartanLaboratories/.github has no ruleset, and the environment that holds the credentials trusts that branch. The owner's step H2 guards it before the first scheduled upload."
         ],
         "source": "architecture.md §10.2; the risks §11",
-        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs",
+        "kind": "build",
+        "statements": [
+          {
+            "text": "What lands in the library is published as a snapshot, automatically, before `1.0.0` and between its later releases.",
+            "ref": "architecture.md#1-requirements",
+            "excerpt": {
+              "ref": "architecture.md#1-requirements",
+              "heading": "1. Requirements",
+              "paragraph": "One order over everything the two tracking issues hold: the library's open phases ([#5][kb5] to [#18][kb18]), MagicBot's ([MagicBot#2][mb2] to [MagicBot#8][mb8]), and what they need from the build framework and the release process. Every other open issue of the two repositories has a place in it or a stated reason to stay outside. · Both tracking issues stay. [#1][kb1] keeps its sub-issues and stays the home of the library's design, amended where this roadmap changes it. [MagicBot#1][mb1] gets a design in MagicBot's own repository before any of its sub-issues is taken up. The desktop manager …",
+              "hash": "bf57e53859b9"
+            }
+          },
+          {
+            "text": "A scheduled workflow in SpartanLaboratories/.github publishes the snapshots of the libraries on its list, KotlinBottools the first.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A rounded box is no entry of this roadmap. An arrow from or to a box of entries stands for each of them. An arrow that another path implies is left out; section 10.2 has every need.",
+              "hash": "ce4021c6f020"
+            }
+          },
+          {
+            "text": "The job that uploads runs none of the library's code.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A rounded box is no entry of this roadmap. An arrow from or to a box of entries stands for each of them. An arrow that another path implies is left out; section 10.2 has every need.",
+              "hash": "ce4021c6f020"
+            }
+          },
+          {
+            "text": "All six artifacts of a snapshot get one timestamp and build number.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A rounded box is no entry of this roadmap. An arrow from or to a box of entries stands for each of them. An arrow that another path implies is left out; section 10.2 has every need.",
+              "hash": "ce4021c6f020"
+            }
+          },
+          {
+            "text": "A snapshot is due when the default branch has moved or the last one is 30 days old, and only while the version on that branch ends in `-SNAPSHOT`.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A rounded box is no entry of this roadmap. An arrow from or to a box of entries stands for each of them. An arrow that another path implies is left out; section 10.2 has every need.",
+              "hash": "ce4021c6f020"
+            }
+          },
+          {
+            "text": "Once Maven Central serves a release, the release process moves the default branch to the lowest next version with `-SNAPSHOT`, `1.0.1-SNAPSHOT` after `1.0.0`.",
+            "ref": "architecture.md#105-the-releases-and-what-waits-for-each",
+            "excerpt": {
+              "ref": "architecture.md#105-the-releases-and-what-waits-for-each",
+              "heading": "10.5 The releases, and what waits for each",
+              "paragraph": "One version and one tag for each release. The tag is the bare version, as the release process tags a repository that has no tag yet and one version for all its modules.",
+              "hash": "823f085ef455"
+            }
+          },
+          {
+            "text": "It stands early though #16 is the first to need it: it rests on settings and an upload nobody has tried, and a fault found in the first stage has time.",
+            "ref": "architecture.md#102-the-one-order-with-what-each-entry-needs",
+            "excerpt": {
+              "ref": "architecture.md#102-the-one-order-with-what-each-entry-needs",
+              "heading": "10.2 The one order, with what each entry needs",
+              "paragraph": "A need without a mark is met by landing. The last column names the entry's rows in section 10.7: a step in bold holds the entry back until it is done, and any other does not. No sub-issue of MagicBot#1 is taken up before entry 12 has given it a design. Two values are the entry's in the Project (section 10.7): its `Initiative` is the tracking issue that owns it, \"The library\" for #1 and \"MagicBot\" for MagicBot#1, and none for an entry outside both; its `Phase` is its stage.",
+              "hash": "abf8d7236ccf"
+            }
+          },
+          {
+            "text": "It is taken up once the organization's written rules take in a listed library's snapshots and its version between two releases, and the namespace's switch, its token and the ruleset on `main` of SpartanLaboratories/.github are in place.",
+            "ref": "architecture.md#107-where-the-units-land-how-they-are-marked-and-what-a-person-does-first",
+            "excerpt": {
+              "ref": "architecture.md#107-where-the-units-land-how-they-are-marked-and-what-a-person-does-first",
+              "heading": "10.7 Where the units land, how they are marked, and what a person does first",
+              "paragraph": "Landing. Each unit lands in its own repository, so the units share no branch and this document gives them no common one. A unit that is a tracking issue says in its own design how its sub-issues reach the default branch.",
+              "hash": "42b25e5cd85b"
+            }
+          }
+        ]
       },
       "asBuilt": {
         "state": "pending",
@@ -2997,7 +3154,40 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "A release that fails or is deferred holds SpartanLaboratories/MagicBot#2, which waits for the catalog's published version. The namespace's seven releases a month are shared with every other library published under it."
         ],
         "source": "architecture.md §10.2; the risks §11",
-        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs",
+        "kind": "build",
+        "statements": [
+          {
+            "text": "SpartanLaboratories/SpartanLabsBuildFramework#67 stands as it is.",
+            "ref": "architecture.md#71-the-build-frameworks-roadmap",
+            "excerpt": {
+              "ref": "architecture.md#71-the-build-frameworks-roadmap",
+              "heading": "7.1 The build framework's roadmap",
+              "paragraph": "[The framework's roadmap][bf-roadmap] ([SpartanLabsBuildFramework#65][bf65]) orders the framework's open issues and each library's move.",
+              "hash": "e0632c00adb0"
+            }
+          },
+          {
+            "text": "It stands early, so that its release is served before SpartanLaboratories/MagicBot#2 is reached.",
+            "ref": "architecture.md#71-the-build-frameworks-roadmap",
+            "excerpt": {
+              "ref": "architecture.md#71-the-build-frameworks-roadmap",
+              "heading": "7.1 The build framework's roadmap",
+              "paragraph": "[The framework's roadmap][bf-roadmap] ([SpartanLabsBuildFramework#65][bf65]) orders the framework's open issues and each library's move.",
+              "hash": "e0632c00adb0"
+            }
+          },
+          {
+            "text": "SpartanLaboratories/MagicBot#2 needs it as a published version of `io.github.spartanlaboratories:build-catalog`, with the application plugin's alias in the catalog.",
+            "ref": "architecture.md#103-the-needs-that-only-a-published-version-meets",
+            "excerpt": {
+              "ref": "architecture.md#103-the-needs-that-only-a-published-version-meets",
+              "heading": "10.3 The needs that only a published version meets",
+              "paragraph": "Each of these landings gives the artifact named a released version, so each need can be met. Two more entries wait for work that is no unit here, #89 and #17 (section 7.1); #17 waits for that work's release.",
+              "hash": "f3b391c5a9c1"
+            }
+          }
+        ]
       },
       "asBuilt": {
         "state": "pending",
@@ -3058,7 +3248,40 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "source": "architecture.md §10.2; the risks §11",
-        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs",
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`parse` of `TextCodecs.list` refuses an item whose stored form is empty, as `encode` does.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4. L unless marked.",
+              "hash": "01cce1e7f5b7"
+            }
+          },
+          {
+            "text": "It stands in the first stage though nothing needs it yet: a defect is cheapest to correct before more is built on it.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4. L unless marked.",
+              "hash": "01cce1e7f5b7"
+            }
+          },
+          {
+            "text": "#13 comes after it, since its commands over a list setting would meet the defect.",
+            "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+            "excerpt": {
+              "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+              "heading": "10.4 What changes in the issues that exist",
+              "paragraph": "Links added or removed:",
+              "hash": "68ab11273c19"
+            }
+          }
+        ]
       },
       "asBuilt": {
         "state": "pending",
@@ -3119,7 +3342,40 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "source": "architecture.md §10.2; the risks §11",
-        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs",
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The logo becomes readable on both dark headers.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4. L unless marked.",
+              "hash": "01cce1e7f5b7"
+            }
+          },
+          {
+            "text": "#83 also corrects the version row of #85 and closes #85.",
+            "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+            "excerpt": {
+              "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+              "heading": "10.4 What changes in the issues that exist",
+              "paragraph": "Links added or removed:",
+              "hash": "68ab11273c19"
+            }
+          },
+          {
+            "text": "It stands in the first stage, since MagicBot's site copies the theme it corrects.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4. L unless marked.",
+              "hash": "01cce1e7f5b7"
+            }
+          }
+        ]
       },
       "asBuilt": {
         "state": "pending",
@@ -3215,7 +3471,120 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "The library's skip of its test-fixtures variants has to work on top of the publishing plugin (assumption A3)."
         ],
         "source": "architecture.md §10.2; the risks §11",
-        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs",
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The six modules build on the framework's plugins.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4. L unless marked.",
+              "hash": "01cce1e7f5b7"
+            }
+          },
+          {
+            "text": "The marker `@SupportedExtension` comes from `markers-core`.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4. L unless marked.",
+              "hash": "01cce1e7f5b7"
+            }
+          },
+          {
+            "text": "The library's releases go through the shared release workflow.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4. L unless marked.",
+              "hash": "01cce1e7f5b7"
+            }
+          },
+          {
+            "text": "It lands before the library's public surface is settled.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A rounded box is no entry of this roadmap. An arrow from or to a box of entries stands for each of them. An arrow that another path implies is left out; section 10.2 has every need.",
+              "hash": "ce4021c6f020"
+            }
+          },
+          {
+            "text": "Nothing before `ready-for-1-0-0` waits for it.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A rounded box is no entry of this roadmap. An arrow from or to a box of entries stands for each of them. An arrow that another path implies is left out; section 10.2 has every need.",
+              "hash": "ce4021c6f020"
+            }
+          },
+          {
+            "text": "It comes after the framework's first fix release: it is taken up once SpartanLaboratories/.github#36, SpartanLaboratories/SpartanLabsBuildFramework#63 and SpartanLaboratories/SpartanLabsBuildFramework#73 are closed, and passed over until then.",
+            "ref": "architecture.md#71-the-build-frameworks-roadmap",
+            "excerpt": {
+              "ref": "architecture.md#71-the-build-frameworks-roadmap",
+              "heading": "7.1 The build framework's roadmap",
+              "paragraph": "[The framework's roadmap][bf-roadmap] ([SpartanLabsBuildFramework#65][bf65]) orders the framework's open issues and each library's move.",
+              "hash": "e0632c00adb0"
+            }
+          },
+          {
+            "text": "Each repository takes a framework release when it likes, under two conditions: MagicBot's Gradle is not older than the library needs, and its Kotlin reads what the library's compiler wrote.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A rounded box is no entry of this roadmap. An arrow from or to a box of entries stands for each of them. An arrow that another path implies is left out; section 10.2 has every need.",
+              "hash": "ce4021c6f020"
+            }
+          },
+          {
+            "text": "The library keeps a smaller `build-logic` of its own.",
+            "ref": "architecture.md#71-the-build-frameworks-roadmap",
+            "excerpt": {
+              "ref": "architecture.md#71-the-build-frameworks-roadmap",
+              "heading": "7.1 The build framework's roadmap",
+              "paragraph": "[The framework's roadmap][bf-roadmap] ([SpartanLabsBuildFramework#65][bf65]) orders the framework's open issues and each library's move.",
+              "hash": "e0632c00adb0"
+            }
+          },
+          {
+            "text": "The skip of the test-fixtures variants, with its check, stays in the library until #17.",
+            "ref": "architecture.md#71-the-build-frameworks-roadmap",
+            "excerpt": {
+              "ref": "architecture.md#71-the-build-frameworks-roadmap",
+              "heading": "7.1 The build framework's roadmap",
+              "paragraph": "[The framework's roadmap][bf-roadmap] ([SpartanLabsBuildFramework#65][bf65]) orders the framework's open issues and each library's move.",
+              "hash": "e0632c00adb0"
+            }
+          },
+          {
+            "text": "It closes #79.",
+            "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+            "excerpt": {
+              "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+              "heading": "10.4 What changes in the issues that exist",
+              "paragraph": "Links added or removed:",
+              "hash": "68ab11273c19"
+            }
+          },
+          {
+            "text": "It rewrites \"Publishing\" in `CONTRIBUTING.md` for the release process.",
+            "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+            "excerpt": {
+              "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+              "heading": "10.4 What changes in the issues that exist",
+              "paragraph": "Links added or removed:",
+              "hash": "68ab11273c19"
+            }
+          }
+        ]
       },
       "asBuilt": {
         "state": "pending",
@@ -3239,7 +3608,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "reading": {
           "status": "building",
           "step": "implementation",
-          "board": null,
+          "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/dashboard.html",
           "asOf": "2026-12-26",
           "created": "2026-10-20",
           "chain": {
@@ -3475,7 +3844,150 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "Nothing here breaks a consumer: the library has released nothing, and the marker's package, the tag's form and the tiers all change before `1.0.0`."
         ],
         "source": "architecture.md §10.2; the risks §11",
-        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs",
+        "kind": "build",
+        "statements": [
+          {
+            "text": "#1 keeps its sub-issues and stays the home of the library's design, amended where this roadmap changes it.",
+            "ref": "architecture.md#1-requirements",
+            "excerpt": {
+              "ref": "architecture.md#1-requirements",
+              "heading": "1. Requirements",
+              "paragraph": "One order over everything the two tracking issues hold: the library's open phases ([#5][kb5] to [#18][kb18]), MagicBot's ([MagicBot#2][mb2] to [MagicBot#8][mb8]), and what they need from the build framework and the release process. Every other open issue of the two repositories has a place in it or a stated reason to stay outside. · Both tracking issues stay. [#1][kb1] keeps its sub-issues and stays the home of the library's design, amended where this roadmap changes it. [MagicBot#1][mb1] gets a design in MagicBot's own repository before any of its sub-issues is taken up. The desktop manager …",
+              "hash": "bf57e53859b9"
+            }
+          },
+          {
+            "text": "#19 leaves #1 and stays open by itself.",
+            "ref": "architecture.md#1-requirements",
+            "excerpt": {
+              "ref": "architecture.md#1-requirements",
+              "heading": "1. Requirements",
+              "paragraph": "One order over everything the two tracking issues hold: the library's open phases ([#5][kb5] to [#18][kb18]), MagicBot's ([MagicBot#2][mb2] to [MagicBot#8][mb8]), and what they need from the build framework and the release process. Every other open issue of the two repositories has a place in it or a stated reason to stay outside. · Both tracking issues stay. [#1][kb1] keeps its sub-issues and stays the home of the library's design, amended where this roadmap changes it. [MagicBot#1][mb1] gets a design in MagicBot's own repository before any of its sub-issues is taken up. The desktop manager …",
+              "hash": "bf57e53859b9"
+            }
+          },
+          {
+            "text": "#1 and SpartanLaboratories/MagicBot#1 carry no link between them as wholes: their sub-issues carry the needs, and MagicBot's tracking issue those of its own design.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4. L unless marked.",
+              "hash": "01cce1e7f5b7"
+            }
+          },
+          {
+            "text": "`library-additions`, a tracking issue under #1, answers each need MagicBot's design states: an open library issue takes it, a new one takes it, or it is declined with the reason.",
+            "ref": "architecture.md#75-what-follows-magicbots-design",
+            "excerpt": {
+              "ref": "architecture.md#75-what-follows-magicbots-design",
+              "heading": "7.5 What follows MagicBot's design",
+              "paragraph": "`library-additions` is a tracking issue in this repository, a sub-issue of #1 with no sub-issue of its own until it is designed. Its design is the entry after MagicBot's, and does three things:",
+              "hash": "215378a80328"
+            }
+          },
+          {
+            "text": "The design of `library-additions` also goes over #1 and this roadmap again.",
+            "ref": "architecture.md#75-what-follows-magicbots-design",
+            "excerpt": {
+              "ref": "architecture.md#75-what-follows-magicbots-design",
+              "heading": "7.5 What follows MagicBot's design",
+              "paragraph": "`library-additions` is a tracking issue in this repository, a sub-issue of #1 with no sub-issue of its own until it is designed. Its design is the entry after MagicBot's, and does three things:",
+              "hash": "215378a80328"
+            }
+          },
+          {
+            "text": "The design of `library-additions` comes before all that a need could still change: MagicBot's first start, #10 and the plugins.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A rounded box is no entry of this roadmap. An arrow from or to a box of entries stands for each of them. An arrow that another path implies is left out; section 10.2 has every need.",
+              "hash": "ce4021c6f020"
+            }
+          },
+          {
+            "text": "`ready-for-1-0-0` lands the last changes to what is published, the live check runs on that state, and #16's landing turns it into a release.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A rounded box is no entry of this roadmap. An arrow from or to a box of entries stands for each of them. An arrow that another path implies is left out; section 10.2 has every need.",
+              "hash": "ce4021c6f020"
+            }
+          },
+          {
+            "text": "#16 is blocked by #89, `snapshots`, `ready-for-1-0-0` and `live-check` as well.",
+            "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+            "excerpt": {
+              "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+              "heading": "10.4 What changes in the issues that exist",
+              "paragraph": "Links added or removed:",
+              "hash": "68ab11273c19"
+            }
+          },
+          {
+            "text": "#9 takes the released WebTools under strict pins: no nested composite, no `webtools.ref`, no lanes, no drift build.",
+            "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+            "excerpt": {
+              "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+              "heading": "10.4 What changes in the issues that exist",
+              "paragraph": "Links added or removed:",
+              "hash": "68ab11273c19"
+            }
+          },
+          {
+            "text": "`bottools` `1.0.0` is released with its six artifacts under the tag `1.0.0`.",
+            "ref": "architecture.md#105-the-releases-and-what-waits-for-each",
+            "excerpt": {
+              "ref": "architecture.md#105-the-releases-and-what-waits-for-each",
+              "heading": "10.5 The releases, and what waits for each",
+              "paragraph": "One version and one tag for each release. The tag is the bare version, as the release process tags a repository that has no tag yet and one version for all its modules.",
+              "hash": "823f085ef455"
+            }
+          },
+          {
+            "text": "After `1.0.0` a release is an entry of its own, whose landing takes `-SNAPSHOT` off and carries whatever has landed since the last release: `fixtures-released`, then `poker-released`.",
+            "ref": "architecture.md#105-the-releases-and-what-waits-for-each",
+            "excerpt": {
+              "ref": "architecture.md#105-the-releases-and-what-waits-for-each",
+              "heading": "10.5 The releases, and what waits for each",
+              "paragraph": "One version and one tag for each release. The tag is the bare version, as the release process tags a repository that has no tag yet and one version for all its modules.",
+              "hash": "823f085ef455"
+            }
+          },
+          {
+            "text": "The economy and achievements capabilities leave Experimental together, in `capabilities-graduate`, after Path of Exile 2 and No More Room in Hell.",
+            "ref": "architecture.md#8-extension-and-stability",
+            "excerpt": {
+              "ref": "architecture.md#8-extension-and-stability",
+              "heading": "8. Extension and stability",
+              "paragraph": "The library's seams and their tiers are the library's design ([`architecture.md`][first-design], section 12). This order decides when each can change ([stability tiers][pol-tiers]):",
+              "hash": "da37180cabdb"
+            }
+          },
+          {
+            "text": "`poker-released` releases that change.",
+            "ref": "architecture.md#8-extension-and-stability",
+            "excerpt": {
+              "ref": "architecture.md#8-extension-and-stability",
+              "heading": "8. Extension and stability",
+              "paragraph": "The library's seams and their tiers are the library's design ([`architecture.md`][first-design], section 12). This order decides when each can change ([stability tiers][pol-tiers]):",
+              "hash": "da37180cabdb"
+            }
+          },
+          {
+            "text": "`library-additions`, `ready-for-1-0-0`, `predecessors-archived`, `fixtures-released`, `capabilities-graduate` and `poker-released` become sub-issues of #1.",
+            "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+            "excerpt": {
+              "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+              "heading": "10.4 What changes in the issues that exist",
+              "paragraph": "Links added or removed:",
+              "hash": "68ab11273c19"
+            }
+          }
+        ]
       },
       "asBuilt": {
         "state": "in-progress",
@@ -3630,7 +4142,140 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "The copies of the predecessors' data hold personal data. No entry reads them, and the tests of SpartanLaboratories/MagicBot#4 use made-up data alone."
         ],
         "source": "architecture.md §10.2; the risks §11",
-        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs",
+        "kind": "build",
+        "statements": [
+          {
+            "text": "SpartanLaboratories/MagicBot#1's design is written in MagicBot's repository once #5 to #9 have landed.",
+            "ref": "architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses",
+            "excerpt": {
+              "ref": "architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses",
+              "heading": "7.3 MagicBot: what binds its design, what it starts from, and what it reuses",
+              "paragraph": "MagicBot#1's design is written in MagicBot's repository once #5 to #9 have landed. It uses the library as built and states what it still needs of it. What is written about MagicBot before it is its material, and binds it only here:",
+              "hash": "aa2a70270e78"
+            }
+          },
+          {
+            "text": "MagicBot's design uses the library as built and states what it still needs of it.",
+            "ref": "architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses",
+            "excerpt": {
+              "ref": "architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses",
+              "heading": "7.3 MagicBot: what binds its design, what it starts from, and what it reuses",
+              "paragraph": "MagicBot#1's design is written in MagicBot's repository once #5 to #9 have landed. It uses the library as built and states what it still needs of it. What is written about MagicBot before it is its material, and binds it only here:",
+              "hash": "aa2a70270e78"
+            }
+          },
+          {
+            "text": "No sub-issue of SpartanLaboratories/MagicBot#1 is taken up before its design.",
+            "ref": "architecture.md#102-the-one-order-with-what-each-entry-needs",
+            "excerpt": {
+              "ref": "architecture.md#102-the-one-order-with-what-each-entry-needs",
+              "heading": "10.2 The one order, with what each entry needs",
+              "paragraph": "A need without a mark is met by landing. The last column names the entry's rows in section 10.7: a step in bold holds the entry back until it is done, and any other does not. No sub-issue of MagicBot#1 is taken up before entry 12 has given it a design. Two values are the entry's in the Project (section 10.7): its `Initiative` is the tracking issue that owns it, \"The library\" for #1 and \"MagicBot\" for MagicBot#1, and none for an entry outside both; its `Phase` is its stage.",
+              "hash": "abf8d7236ccf"
+            }
+          },
+          {
+            "text": "What is written about MagicBot before that design is its material, and binds it only where this roadmap says so: the order's fixed points, what crosses the boundary, the build, Discord, the predecessors' data, and what the design delivers besides its document.",
+            "ref": "architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses",
+            "excerpt": {
+              "ref": "architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses",
+              "heading": "7.3 MagicBot: what binds its design, what it starts from, and what it reuses",
+              "paragraph": "MagicBot#1's design is written in MagicBot's repository once #5 to #9 have landed. It uses the library as built and states what it still needs of it. What is written about MagicBot before it is its material, and binds it only here:",
+              "hash": "aa2a70270e78"
+            }
+          },
+          {
+            "text": "SpartanLaboratories/MagicBot#2 to SpartanLaboratories/MagicBot#5 end at code that builds and tests prove.",
+            "ref": "architecture.md#1-requirements",
+            "excerpt": {
+              "ref": "architecture.md#1-requirements",
+              "heading": "1. Requirements",
+              "paragraph": "One order over everything the two tracking issues hold: the library's open phases ([#5][kb5] to [#18][kb18]), MagicBot's ([MagicBot#2][mb2] to [MagicBot#8][mb8]), and what they need from the build framework and the release process. Every other open issue of the two repositories has a place in it or a stated reason to stay outside. · Both tracking issues stay. [#1][kb1] keeps its sub-issues and stays the home of the library's design, amended where this roadmap changes it. [MagicBot#1][mb1] gets a design in MagicBot's own repository before any of its sub-issues is taken up. The desktop manager …",
+              "hash": "bf57e53859b9"
+            }
+          },
+          {
+            "text": "One issue, `live-check`, has the owner start the bot and go through a short list in a test server.",
+            "ref": "architecture.md#1-requirements",
+            "excerpt": {
+              "ref": "architecture.md#1-requirements",
+              "heading": "1. Requirements",
+              "paragraph": "One order over everything the two tracking issues hold: the library's open phases ([#5][kb5] to [#18][kb18]), MagicBot's ([MagicBot#2][mb2] to [MagicBot#8][mb8]), and what they need from the build framework and the release process. Every other open issue of the two repositories has a place in it or a stated reason to stay outside. · Both tracking issues stay. [#1][kb1] keeps its sub-issues and stays the home of the library's design, amended where this roadmap changes it. [MagicBot#1][mb1] gets a design in MagicBot's own repository before any of its sub-issues is taken up. The desktop manager …",
+              "hash": "bf57e53859b9"
+            }
+          },
+          {
+            "text": "The library's `1.0.0` waits for the closing of `live-check`.",
+            "ref": "architecture.md#1-requirements",
+            "excerpt": {
+              "ref": "architecture.md#1-requirements",
+              "heading": "1. Requirements",
+              "paragraph": "One order over everything the two tracking issues hold: the library's open phases ([#5][kb5] to [#18][kb18]), MagicBot's ([MagicBot#2][mb2] to [MagicBot#8][mb8]), and what they need from the build framework and the release process. Every other open issue of the two repositories has a place in it or a stated reason to stay outside. · Both tracking issues stay. [#1][kb1] keeps its sub-issues and stays the home of the library's design, amended where this roadmap changes it. [MagicBot#1][mb1] gets a design in MagicBot's own repository before any of its sub-issues is taken up. The desktop manager …",
+              "hash": "bf57e53859b9"
+            }
+          },
+          {
+            "text": "SpartanLaboratories/MagicBot#4 ends at an importer proven on made-up data.",
+            "ref": "architecture.md#1-requirements",
+            "excerpt": {
+              "ref": "architecture.md#1-requirements",
+              "heading": "1. Requirements",
+              "paragraph": "One order over everything the two tracking issues hold: the library's open phases ([#5][kb5] to [#18][kb18]), MagicBot's ([MagicBot#2][mb2] to [MagicBot#8][mb8]), and what they need from the build framework and the release process. Every other open issue of the two repositories has a place in it or a stated reason to stay outside. · Both tracking issues stay. [#1][kb1] keeps its sub-issues and stays the home of the library's design, amended where this roadmap changes it. [MagicBot#1][mb1] gets a design in MagicBot's own repository before any of its sub-issues is taken up. The desktop manager …",
+              "hash": "bf57e53859b9"
+            }
+          },
+          {
+            "text": "The import of the real data follows MagicBot `1.0.0`, in an issue of its own that is no part of this roadmap.",
+            "ref": "architecture.md#1-requirements",
+            "excerpt": {
+              "ref": "architecture.md#1-requirements",
+              "heading": "1. Requirements",
+              "paragraph": "One order over everything the two tracking issues hold: the library's open phases ([#5][kb5] to [#18][kb18]), MagicBot's ([MagicBot#2][mb2] to [MagicBot#8][mb8]), and what they need from the build framework and the release process. Every other open issue of the two repositories has a place in it or a stated reason to stay outside. · Both tracking issues stay. [#1][kb1] keeps its sub-issues and stays the home of the library's design, amended where this roadmap changes it. [MagicBot#1][mb1] gets a design in MagicBot's own repository before any of its sub-issues is taken up. The desktop manager …",
+              "hash": "bf57e53859b9"
+            }
+          },
+          {
+            "text": "MagicBot `1.0.0` needs the library as published, and proves it: its build passes from Maven Central alone.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A rounded box is no entry of this roadmap. An arrow from or to a box of entries stands for each of them. An arrow that another path implies is left out; section 10.2 has every need.",
+              "hash": "ce4021c6f020"
+            }
+          },
+          {
+            "text": "Each later game follows MagicBot `1.0.0`.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A rounded box is no entry of this roadmap. An arrow from or to a box of entries stands for each of them. An arrow that another path implies is left out; section 10.2 has every need.",
+              "hash": "ce4021c6f020"
+            }
+          },
+          {
+            "text": "Marvel Rivals follows No More Room in Hell, whose Steam provider it reuses.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A rounded box is no entry of this roadmap. An arrow from or to a box of entries stands for each of them. An arrow that another path implies is left out; section 10.2 has every need.",
+              "hash": "ce4021c6f020"
+            }
+          },
+          {
+            "text": "`live-check`, `magicbot-1-0-0`, `fixtures-adopted` and `poker-installed` become sub-issues of SpartanLaboratories/MagicBot#1.",
+            "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+            "excerpt": {
+              "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+              "heading": "10.4 What changes in the issues that exist",
+              "paragraph": "Links added or removed:",
+              "hash": "68ab11273c19"
+            }
+          }
+        ]
       },
       "asBuilt": {
         "state": "pending",
@@ -3707,7 +4352,50 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "source": "architecture.md §10.2; the risks §11",
-        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs",
+        "kind": "build",
+        "statements": [
+          {
+            "text": "SpartanLaboratories/MagicBot#9 is MagicBot's one site.",
+            "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+            "excerpt": {
+              "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+              "heading": "10.4 What changes in the issues that exist",
+              "paragraph": "Links added or removed:",
+              "hash": "68ab11273c19"
+            }
+          },
+          {
+            "text": "From its first deployment the site says, truly and shortly, what the bot stores while it runs in a test server.",
+            "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+            "excerpt": {
+              "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+              "heading": "10.4 What changes in the issues that exist",
+              "paragraph": "Links added or removed:",
+              "hash": "68ab11273c19"
+            }
+          },
+          {
+            "text": "It stands inside MagicBot's phases without being one of them: it needs SpartanLaboratories/MagicBot#2, for a build and a source to document, and SpartanLaboratories/MagicBot#5 needs it.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4. L unless marked.",
+              "hash": "01cce1e7f5b7"
+            }
+          },
+          {
+            "text": "It comes after #83, which corrects the theme it copies.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "\"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4. L unless marked.",
+              "hash": "01cce1e7f5b7"
+            }
+          }
+        ]
       },
       "asBuilt": {
         "state": "pending",
@@ -5203,7 +5891,7 @@ function renderWip(){
      unit's), else wip.landing (a tracking plan's own merge); never the pull request of one beside the merge of the other */
   const a0=PLAN.asBuilt||{}, Ld0=WIP.landing||{}, Lsrc=(a0.pr||a0.merge)?a0:Ld0;
   if(CLOSED) facts.push(`<span><span class="l">closed</span>${[PLAN.closed.at?when(PLAN.closed.at):"",`${EVERY_UNIT()}, no merge of its own`].filter(Boolean).join(" · ")}</span>`);
-  else if(LANDED) facts.push(`<span><span class="l">landed</span>${[Lsrc.pr?prlink(Lsrc.pr):"",Lsrc.merge?`merge ${clink(Lsrc.merge)}`:"",Lsrc.version?esc(Lsrc.version):"",Lsrc.date?when(Lsrc.date):"",landedWithText(a0.landedWith)].filter(Boolean).join(" · ")}</span>`);
+  else if(LANDED) facts.push(`<span><span class="l">landed</span>${[Lsrc.pr?prlink(Lsrc.pr):"",Lsrc.merge?`merge ${clink(Lsrc.merge)}`:"",Lsrc.version?esc(Lsrc.version):"",Lsrc.date?when(Lsrc.date):""].filter(Boolean).join(" · ")}</span>`);
   /* the open research questions, and how many have returned (plan/RULES.md §3) */
   const rf=LANDED||STOPPED?"":researchFact(WIP); if(rf) facts.unshift(rf);
   const factsHtml=facts.length?`<div class="wip-facts">${facts.join("")}</div>`:"";
@@ -5567,18 +6255,15 @@ const countLabel=(n,one,many)=>`<span class="count-label${Number(n)?"":" zero"}"
    chip, from unit.landing (embed.js copies it from the unit's own board) or, for a unit with no board, the row's asBuilt.pr and asBuilt.merge;
    "" on a row that is no unit, or a unit that records neither */
 const landingOf=r=>{ if(!r||!r.unit) return {}; const L=r.unit.landing&&typeof r.unit.landing==="object"?r.unit.landing:{}, b=r.asBuilt||{}, pr=L.pr||b.pr, m=L.merge||b.merge;
-  return {pr:Number.isInteger(+pr)&&+pr>0?+pr:null, merge:typeof m==="string"&&/^[0-9a-f]{7,40}$/i.test(m)?m:null, with:L.landedWith||null}; };
-const landingChips=r=>{ const {pr,merge,with:lw}=landingOf(r), lt=lw?landedWithText(lw,ikey(r.unit.issue)[1]):""; if(!pr&&!merge) return "";
+  return {pr:Number.isInteger(+pr)&&+pr>0?+pr:null, merge:typeof m==="string"&&/^[0-9a-f]{7,40}$/i.test(m)?m:null}; };
+const landingChips=r=>{ const {pr,merge}=landingOf(r); if(!pr&&!merge) return "";
   /* a unit in another repository landed there: its pull request and its merge are that repository's */
   const away=r.unit&&ikey(r.unit.issue)[1], at=away?`https://github.com/${away}`:REPO;
   const prC=pr?(at?`<a class="pr-chip" href="${esc(at)}/pull/${pr}" target="_blank" rel="noopener" title="the unit's pull request">PR #${pr}</a>`:`<span class="pr-chip" title="the unit's pull request">PR #${pr}</span>`):"";
   const mC=merge?(at?`<a class="merge-chip" href="${esc(at)}/commit/${esc(merge)}" target="_blank" rel="noopener" title="the unit's merge commit ${esc(merge)}">merge ${esc(merge.slice(0,7))}</a>`:`<span class="merge-chip" title="the unit's merge commit ${esc(merge)}">merge ${esc(merge.slice(0,7))}</span>`):"";
-  return `<div class="landing-chips">${prC}${mC}${lt?`<span>${lt}</span>`:""}</div>`; };
+  return `<div class="landing-chips">${prC}${mC}</div>`; };
 const whereChip=r=>r&&r.where?`<span class="where-chip" title="where">${codeOnly(r.where)}</span>`:"";
 const baselineChip=b=>{ const sha=b&&b.sha?String(b.sha):""; if(!sha) return ""; const t=`the baseline${b.ref?`: ${esc(b.ref)}`:""}`; return /^[0-9a-f]{7,40}$/i.test(sha)&&REPO?`<a class="baseline-chip" href="${esc(REPO)}/commit/${esc(sha)}" target="_blank" rel="noopener" title="${t}">at ${esc(sha)}</a>`:`<span class="baseline-chip" title="${t}">at ${esc(sha)}</span>`; };
-/* the issues that landed together with one (plan/RULES.md §5, "Landed together"): the other issues its pull request closed, in words, each linked;
-   never a chain's StepBar nor a nested line, as they are no sub-issues of it */
-const landedWithText=(list,repo)=>{ const L=(Array.isArray(list)?list:[]).filter(n=>Number.isInteger(n)&&n>0).map(n=>ilink(n,repo)); return L.length?`landed together with ${L.length>1?`${L.slice(0,-1).join(", ")} and `:""}${L[L.length-1]}`:""; };
 /* The bold lead splits the summary as written, so each part keeps its code spans whole: the first sentence ends at ".", "!" or "?" and
    a space, outside a code span and not after "e.g.", "i.e.", "vs." or "cf.", with more text after it; a one-sentence summary keeps
    none (bolding all of it would set nothing apart). */
@@ -5753,10 +6438,9 @@ let TESTS_SUB="added";
 /* the classes of a sub-Tab: the board's own, or on a tracking board every unit's, each with its unit */
 const testsOf=()=>PLAN.tests&&typeof PLAN.tests==="object"&&!Array.isArray(PLAN.tests)?PLAN.tests:null;
 /* a class named as a source file ("build.test.js", "gating/elements/build.test.js"): several files of a module may share the name, so its path,
-   else its test set, is part of what tells it apart; a class named without its package is told apart by its test set, as two of a module may share
-   the name (testslib.js testFile(), bareClass() and testKey() are the same rules) */
+   else its test set, is part of what tells it apart (testslib.js testFile() and testKey() are the same rules) */
 const testFile=c=>{ const s=String(c||""); return !/\s/.test(s)&&/\.(?:[cm]?[jt]sx?|kts?|java|py|sh|ps1|rb|go|rs)$/.test(s); };
-const testId=e=>{ const at=testFile(e.class)?e.path||e.testSet:/^[^\s.]+$/.test(e.class)?e.testSet||e.testLevel:""; return `${e.module||""}::${e.class}${at?"::"+at:""}`; };
+const testId=e=>`${e.module||""}::${e.class}${testFile(e.class)&&(e.path||e.testSet)?"::"+(e.path||e.testSet):""}`;
 const testKey=x=>`${x.u?x.u.id+"/":""}${x.sub}:${testId(x.e)}`;
 function testItems(sub){ const own=(T,u)=>(T&&Array.isArray(T[sub])?T[sub]:[]).filter(e=>e&&typeof e==="object"&&typeof e.class==="string"&&e.class).map(e=>({e,sub,u}));
   return TRACKING?ROWS.filter(r=>r.unit&&r.unit.tests&&typeof r.unit.tests==="object").flatMap(r=>own(r.unit.tests,r)):own(testsOf(),null); }
