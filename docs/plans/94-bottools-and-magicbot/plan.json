@@ -5,7 +5,7 @@
   "slug": "94-bottools-and-magicbot",
   "folder": "docs/plans/94-bottools-and-magicbot",
   "kind": "tracking",
-  "title": "Bottools and magicbot",
+  "title": "bottools and MagicBot",
   "issueTitle": "Roadmap: bottools and MagicBot",
   "function": "KotlinBottools #94 puts the work on the `bottools` library and on MagicBot, the bot built on it, into one order over four repositories, to the `1.0.0` of each and through the releases planned after it. It waits on nine units: #1 and SpartanLaboratories/MagicBot#1, the two tracking issues, which keep their own phases, and seven issues beside them for the release process, the shared build, two corrections in the library and MagicBot's site. Walked one by one the order has 39 entries in nine stages: groundwork, the library's core, MagicBot's design and its needs, the bot's first start, statistics, plugins, the bot complete, the release of `1.0.0`, and what follows it. MagicBot is designed on the core as built, a person tries the bot in a test server before the library is released, and the predecessors' real data stays outside. The roadmap builds nothing itself and closes once its units have.",
   "status": "planned",
@@ -56,8 +56,8 @@
   "wip": {
     "step": "document",
     "since": "2026-12-26T06:25:06Z",
-    "updated": "2026-12-26T06:44:32Z",
-    "detail": "The design and its consequences are final, with no open point and every link resolving.",
+    "updated": "2026-12-26T06:55:04Z",
+    "detail": "Document: 3 of 3 stages done; every stage done.",
     "steps": [
       "sizing",
       "interview",
@@ -127,8 +127,8 @@
     "open": [],
     "event": {
       "name": "document",
-      "at": "2026-12-26T06:44:32Z",
-      "note": "1 of 3 stages done"
+      "at": "2026-12-26T06:55:04Z",
+      "note": "3 of 3 stages done"
     },
     "history": {
       "sizing": [
@@ -904,12 +904,16 @@
         {
           "id": "state-boards",
           "name": "State boards",
-          "state": "todo"
+          "state": "done",
+          "started": "2026-12-26T06:47:30Z",
+          "finished": "2026-12-26T06:53:48Z"
         },
         {
           "id": "document-landing",
           "name": "Document commit",
-          "state": "todo"
+          "state": "done",
+          "started": "2026-12-26T06:53:48Z",
+          "finished": "2026-12-26T06:55:04Z"
         }
       ]
     }
@@ -1082,6 +1086,21 @@
       "date": "2026-12-26",
       "column": "built",
       "label": "Document: 1 of 3 stages done"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: State boards current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: Document commit current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: every stage done"
     }
   ],
   "rows": [
@@ -1869,7 +1888,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Open as #89; its run has not started. It starts once SpartanLaboratories/.github#36 has landed."
+        "summary": "Open as #89; its run has not started. It starts once SpartanLaboratories/.github#36, SpartanLaboratories/SpartanLabsBuildFramework#63 and SpartanLaboratories/SpartanLabsBuildFramework#73 are closed."
       }
     },
     {
@@ -2273,7 +2292,7 @@
       },
       "asBuilt": {
         "state": "in-progress",
-        "summary": "#1's run has started; it is not merged yet."
+        "summary": "#1 is a tracking issue, and it lands with its last sub-issue. Its design is on `main`, and 3 of its 18 sub-issues have landed: #2, #3 and #4."
       }
     },
     {
@@ -2302,7 +2321,7 @@
       },
       "gap": {
         "kind": "missing",
-        "summary": "MagicBot has no code and no design. Its repository holds three files, its phases are described in the library's repository alone, and a sub-issue of a tracking issue without a design is not taken up. Its issues also ask for what no longer holds: a public application from the start, the real import before `1.0.0`, and Marvel Rivals as the first of the later games.",
+        "summary": "MagicBot has no code and no design. Its repository holds three files. Its phases are described in the library's roadmap and in its own issues, SpartanLaboratories/MagicBot#2 to SpartanLaboratories/MagicBot#8, which each carry a scope, and a sub-issue of a tracking issue without a design is not taken up. Its issues also ask for what no longer holds: a public application from the start, the real import before `1.0.0`, and Marvel Rivals as the first of the later games.",
         "evidence": [
           "`architecture.md:99` — no code, no workflow, no ruleset, no milestone and no tag",
           "`architecture.md:360` — without a design none of its sub-issues is taken up",
@@ -2419,7 +2438,7 @@
         ],
         "risks": [
           "All of MagicBot waits for its design, and the design for the library's core. While the two designs are written, only what is left of the groundwork goes on.",
-          "The owner's steps hold entries 24 and 26 back, and the library's `1.0.0` waits for both. Each step can be done at any time before.",
+          "The owner's steps hold entries 24 and 26 back, and the library's `1.0.0` waits for both. Each step can be done at any time before its entry, save one part of H9: the addresses of the policy and the terms, which exist once SpartanLaboratories/MagicBot#9's site is served.",
           "The services are not the organization's: OpenDota was under load in November 2026, Discord may suspend a token unused for 30 days, and Marvel Rivals' sources may change again (assumption A9).",
           "The copies of the predecessors' data hold personal data. No entry reads them, and the tests of SpartanLaboratories/MagicBot#4 use made-up data alone."
         ],
@@ -2972,7 +2991,7 @@
     {
       "label": "The first roadmap's consequences",
       "path": "../1-bottools-consolidation/consequences.md",
-      "note": "the follow-ups this order gives a carrier; its three landed phases' own documents are noted the same way"
+      "note": "the follow-ups this order gives a place or a carrier; its three landed phases' own documents are noted the same way"
     },
     {
       "label": "The build framework's roadmap",
@@ -2986,11 +3005,28 @@
     }
   ],
   "notes": {
-    "paths": "A path with no repository named is in this repository. A Row's number is its unit's in `architecture.md` §10.1; a step of a Row is an entry of the one order in §10.2, by that entry's number, and says what it needs first. A need is met by a landing unless the step names a published version."
+    "paths": "A path with no repository named is in this repository. A Row's number is its unit's in `architecture.md` §10.1; a step of a Row is an entry of the one order in §10.2, by that entry's number, and says what it needs first. A need is met by a landing unless the step names a published version.",
+    "corrections": [
+      {
+        "what": "The magicbot Row's risk on the owner's steps said each can be done at any time before. One part of H9 cannot: the addresses of the policy and the terms exist once SpartanLaboratories/MagicBot#9's site is served (`architecture.md` §11).",
+        "when": "2026-12-26"
+      },
+      {
+        "what": "The magicbot Row's gap said MagicBot's phases are described in the library's repository alone. SpartanLaboratories/MagicBot#2 to SpartanLaboratories/MagicBot#8 each carry a scope of their own, as read on GitHub.",
+        "when": "2026-12-26"
+      },
+      {
+        "what": "Three texts written from the issue's folder name and the links alone were put right: the board's title; #89's start, which also waits for SpartanLaboratories/SpartanLabsBuildFramework#63 and SpartanLaboratories/SpartanLabsBuildFramework#73 (`architecture.md` §7.1); and #1's state, a tracking issue with 3 of its 18 sub-issues landed, where the board spoke of one run not merged yet.",
+        "when": "2026-12-26"
+      }
+    ]
   },
   "spans": "repositories",
   "issueBoards": {
-    "1": "../1-bottools-consolidation/dashboard.html"
+    "1": "../1-bottools-consolidation/dashboard.html",
+    "2": "../1-bottools-consolidation/2-phase-0-history-rewrite/dashboard.html",
+    "3": "../1-bottools-consolidation/3-phase-1-build-skeleton/dashboard.html",
+    "4": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
   },
   "links": {
     "workBoard": "../index.html",

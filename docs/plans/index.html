@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-26T06:32:42Z",
+  "generated": "2026-12-26T06:54:04Z",
   "asOf": "2026-12-26",
   "tree": {
     "ref": "main",
-    "sha": "b5326af"
+    "sha": "7045f8f"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -2398,11 +2398,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "issue": 7,
           "state": "OPEN",
           "hold": "blocks"
-        },
-        {
-          "issue": 18,
-          "state": "OPEN",
-          "hold": "blocks"
         }
       ],
       "board": null,
@@ -2410,7 +2405,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": "command-model",
       "step": null,
-      "detail": "Filed as #5; its run has not started. It starts once #4 has landed.",
+      "detail": "Filed as #5; its run has not started. It starts first.",
       "qa": [],
       "qaMax": null,
       "status": "next",
@@ -2486,7 +2481,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": "storage",
       "step": null,
-      "detail": "Filed as #6; its run has not started. It starts once #4 has landed.",
+      "detail": "Filed as #6; its run has not started. No other unit blocks it.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
@@ -2598,7 +2593,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": "bot-runtime",
       "step": null,
-      "detail": "Filed as #7; its run has not started. It starts once #4 and #5 have landed.",
+      "detail": "Filed as #7; its run has not started. It starts once #5 has landed.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
@@ -2680,7 +2675,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": "outbound-http",
       "step": null,
-      "detail": "Filed as #8; its run has not started. It starts once #4 has landed.",
+      "detail": "Filed as #8; its run has not started. No other unit blocks it.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
@@ -2828,7 +2823,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": "stats-framework",
       "step": null,
-      "detail": "Filed as #10; its run has not started. It starts once #7 and #8 have landed.",
+      "detail": "Filed as #10; its run has not started. It starts once #7, #8 and #9 have landed.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
@@ -2998,7 +2993,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": "plugins",
       "step": null,
-      "detail": "Filed as #14; its run has not started. It starts once #7 and #8 have landed.",
+      "detail": "Filed as #14; its run has not started. It starts once #7, #8 and #9 have landed.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
@@ -3048,7 +3043,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": "plugins",
       "step": null,
-      "detail": "Filed as #15; its run has not started. It starts once #7 and #8 have landed.",
+      "detail": "Filed as #15; its run has not started. It starts once #7, #8 and #9 have landed.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
@@ -3218,7 +3213,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": "kotlinbottools",
       "step": null,
-      "detail": "Filed as #16; its run has not started. It starts once #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14 and #15 have landed.",
+      "detail": "Filed as #16; its run has not started. It starts once #5, #6, #7, #8, #9, #10, #11, #12, #13, #14 and #15 have landed.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
@@ -3274,12 +3269,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "state": "OPEN",
           "build": "blocking",
           "locality": "local-repository"
-        },
-        {
-          "issue": 5,
-          "state": "OPEN",
-          "build": "blocking",
-          "locality": "local-repository"
         }
       ],
       "blocks": [],
@@ -3288,7 +3277,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": "plugins",
       "step": null,
-      "detail": "Filed as #18; its run has not started. It starts once #5 and #16 have landed.",
+      "detail": "Filed as #18; its run has not started. It starts once #16 has landed.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
@@ -3339,9 +3328,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": "docs/issue-94-bottools-and-magicbot",
       "system": null,
       "step": "document",
-      "detail": "Planning branch `docs/issue-94-bottools-and-magicbot` confirmed; the plan's documents and its land are next.",
+      "detail": "Document: 2 of 3 stages done; Document commit current.",
       "since": "2026-12-26T06:25:06Z",
-      "updated": "2026-12-26T06:27:49Z",
+      "updated": "2026-12-26T06:53:48Z",
       "qa": [],
       "qaMax": 3,
       "status": "planning",

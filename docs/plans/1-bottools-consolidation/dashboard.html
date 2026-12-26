@@ -1769,7 +1769,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "kind": "tracking",
   "title": "BotTools consolidation",
   "issueTitle": "BotTools consolidation & MagicBot (tracking)",
-  "function": "KotlinBottools #1 consolidates the organisation's bot code into one modern Discord-bot library, published to Maven Central as `io.github.spartanlaboratories:bottools-*`, with MagicBot, a public game-stats bot in its own repository, as its first consumer. The work is eighteen units, each a sub-issue planned and landed on its own: the history rewrite of the six bot repositories first, then the build skeleton, the core foundation, the command model, SQLite storage, the bot runtime, outbound HTTP in two halves, the stats framework and five plugins, then the `1.0.0` release with the predecessor repositories archived, and after it published test fixtures, a poker plugin and an unscheduled desktop manager. MagicBot's own units are planned and tracked in its repository.",
+  "function": "KotlinBottools #1 consolidates the organisation's bot code into one modern Discord-bot library, published to Maven Central as `io.github.spartanlaboratories:bottools-*`, with MagicBot, a public game-stats bot in its own repository, as its first consumer. The work is eighteen units, each a sub-issue planned and landed on its own: the history rewrite of the six bot repositories first, then the build skeleton, the core foundation, the command model, SQLite storage, the bot runtime, outbound HTTP in two halves, the stats framework and five plugins, then the `1.0.0` release with the predecessor repositories archived, and after it published test fixtures, a poker plugin and an unscheduled desktop manager. MagicBot's own units are planned and tracked in its repository. The order of the units still open, what each waits for and the releases are kept in the roadmap of #94.",
   "status": "building",
   "sized": null,
   "parent": null,
@@ -3129,7 +3129,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#14-decomposition",
               "heading": "14. Decomposition",
               "paragraph": "Each unit is one system or one coherent cluster that can be planned and implemented on its own. The roadmap turns this list into phases, sub-issues and target versions; the landing order below is a dependency order, not a schedule.",
-              "hash": "cd3e95713fbb"
+              "hash": "d573e5dacba9"
             }
           },
           {
@@ -3149,7 +3149,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#14-decomposition",
               "heading": "14. Decomposition",
               "paragraph": "Each unit is one system or one coherent cluster that can be planned and implemented on its own. The roadmap turns this list into phases, sub-issues and target versions; the landing order below is a dependency order, not a schedule.",
-              "hash": "cd3e95713fbb"
+              "hash": "d573e5dacba9"
             }
           }
         ],
@@ -5162,7 +5162,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "issue": 4,
         "dates": {
           "created": "2026-10-20",
-          "landed": null
+          "landed": "2026-12-25"
         },
         "board": "4-phase-2-core-foundation/dashboard.html",
         "folder": "4-phase-2-core-foundation/",
@@ -6908,7 +6908,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #5; its run has not started. It starts once #4 has landed."
+        "summary": "Filed as #5; its run has not started. It starts first."
       }
     },
     {
@@ -6987,7 +6987,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #6; its run has not started. It starts once #4 has landed."
+        "summary": "Filed as #6; its run has not started. No other unit blocks it."
       }
     },
     {
@@ -7082,7 +7082,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #7; its run has not started. It starts once #4 and #5 have landed."
+        "summary": "Filed as #7; its run has not started. It starts once #5 has landed."
       }
     },
     {
@@ -7176,7 +7176,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #8; its run has not started. It starts once #4 has landed."
+        "summary": "Filed as #8; its run has not started. No other unit blocks it."
       }
     },
     {
@@ -7252,7 +7252,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "roadmap.md#phase-6b--webtools-adapter",
               "heading": "Phase 6b — WebTools adapter",
               "paragraph": "Scope (architecture §5.2, §5.4, §7.4, §9, §10.7, §14 unit 6b): · The adapter, which is internal. It puts WebTools' facade, transport, cache and budget behind the call surface, with: · the bridge from the library's clock; · the mapping of WebTools' failures to `HttpFailure`. · The build that consumes WebTools: · the nested composite include, with its `-D` switches; · `webtools.ref`; · the exact `strictly` pin, and its assertion in `verifyReleasableMetadata`; · the `build-logic` constraints, and `verifyClasspathAlignment`. · CI: the composite lane, the published lane and the drift build. · …",
-              "hash": "fb0cf0319a4f"
+              "hash": "c046eeea3242"
             }
           },
           {
@@ -7262,7 +7262,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "roadmap.md#phase-6b--webtools-adapter",
               "heading": "Phase 6b — WebTools adapter",
               "paragraph": "Scope (architecture §5.2, §5.4, §7.4, §9, §10.7, §14 unit 6b): · The adapter, which is internal. It puts WebTools' facade, transport, cache and budget behind the call surface, with: · the bridge from the library's clock; · the mapping of WebTools' failures to `HttpFailure`. · The build that consumes WebTools: · the nested composite include, with its `-D` switches; · `webtools.ref`; · the exact `strictly` pin, and its assertion in `verifyReleasableMetadata`; · the `build-logic` constraints, and `verifyClasspathAlignment`. · CI: the composite lane, the published lane and the drift build. · …",
-              "hash": "fb0cf0319a4f"
+              "hash": "c046eeea3242"
             }
           },
           {
@@ -7272,7 +7272,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#14-decomposition",
               "heading": "14. Decomposition",
               "paragraph": "Each unit is one system or one coherent cluster that can be planned and implemented on its own. The roadmap turns this list into phases, sub-issues and target versions; the landing order below is a dependency order, not a schedule.",
-              "hash": "cd3e95713fbb"
+              "hash": "d573e5dacba9"
             }
           }
         ],
@@ -7281,7 +7281,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #9; its run has not started. It starts once #8 has landed."
+        "summary": "Filed as #9; its run has not started. It starts once #8 has landed.",
+        "changes": [
+          {
+            "what": "The adapter is built on the released WebTools: `webtools-http` `1.0.0a` and `webtools-feeds` `1.0.0` from Maven Central, under exact `strictly` pins. There is no nested composite, no `-D` switch, no `webtools.ref`, no CI lane and no drift build, and its start waits for no sibling checkout.",
+            "why": "WebTools has released what the library needs, so what was to serve an unreleased WebTools has no purpose left.",
+            "when": "2026-12-26, the roadmap of #94",
+            "link": "../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist"
+          }
+        ]
       }
     },
     {
@@ -7296,7 +7304,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "title": "Phase 7 — Stats provider framework: provider SPI, account links, match tracker and game news",
         "blockedBy": [
           7,
-          8
+          8,
+          9
         ],
         "issue": 10,
         "dates": {
@@ -7359,7 +7368,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#75-stats-framework",
               "heading": "7.5 Stats framework",
               "paragraph": "Consumes. `ApiClient` from `bottools-http` (§7.4); no WebTools type. Per provider the framework or the provider supplies the `ApiClientSpec` (budget windows from the published limits, lanes' shares), the `Endpoint<T>` descriptors, the `UrlTrust` (always `Trusted` for a game API), the `RateSignalsReader`, and the decode functions over the provider's own `internal` wire types.",
-              "hash": "6e5fe4cbf1d8"
+              "hash": "97a492d8fde6"
             }
           }
         ],
@@ -7368,7 +7377,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #10; its run has not started. It starts once #7 and #8 have landed."
+        "summary": "Filed as #10; its run has not started. It starts once #7, #8 and #9 have landed.",
+        "changes": [
+          {
+            "what": "The plan of #10 says whether `1.0.0` holds `LadderCapability` and the `UserOAuth` scheme, and a news item carries its tags, its title and its full text.",
+            "why": "No game of the roadmap of #94 uses either of the two, and both are Experimental.",
+            "when": "2026-12-26, the roadmap of #94",
+            "link": "../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist"
+          }
+        ]
       }
     },
     {
@@ -7601,7 +7618,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "title": "Phase 11 — Weather plugin: conditions and forecast from Open-Meteo",
         "blockedBy": [
           7,
-          8
+          8,
+          9
         ],
         "issue": 14,
         "dates": {
@@ -7657,7 +7675,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #14; its run has not started. It starts once #7 and #8 have landed."
+        "summary": "Filed as #14; its run has not started. It starts once #7, #8 and #9 have landed."
       }
     },
     {
@@ -7672,7 +7690,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "title": "Phase 12 — Feeds plugin: RSS and Atom subscriptions with content safeguards",
         "blockedBy": [
           7,
-          8
+          8,
+          9
         ],
         "issue": 15,
         "dates": {
@@ -7728,7 +7747,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #15; its run has not started. It starts once #7 and #8 have landed."
+        "summary": "Filed as #15; its run has not started. It starts once #7, #8 and #9 have landed.",
+        "changes": [
+          {
+            "what": "`FeedParser` and its default, an adapter over `webtools-feeds`, are in `bottools-http`, and Rome is not used by the library.",
+            "why": "WebTools parses RSS and Atom in a module it has released.",
+            "when": "2026-12-26, the roadmap of #94",
+            "link": "../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist"
+          }
+        ]
       }
     },
     {
@@ -7801,7 +7828,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "roadmap.md#phase-17--release-100-and-archive-the-predecessors",
               "heading": "Phase 17 — Release 1.0.0 and archive the predecessors",
               "paragraph": "Scope (architecture §10.7, §11, §14 unit 17), in this order: · The WebTools release. WebTools releases #55's stack: · tagged, with a changelog entry (WebTools#58); · meeting the three conditions recorded on #55: · a JVM target of 21 or lower (WebTools#47); · Kotlin metadata a Kotlin 2.5 compiler reads, 2.6.0 or older (the comment on #55 asks for the stricter 2.2.x); · no `-SNAPSHOT`.",
-              "hash": "752cd1dd1416"
+              "hash": "e5952607f6a4"
             }
           },
           {
@@ -7811,7 +7838,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "roadmap.md#phase-17--release-100-and-archive-the-predecessors",
               "heading": "Phase 17 — Release 1.0.0 and archive the predecessors",
               "paragraph": "Scope (architecture §10.7, §11, §14 unit 17), in this order: · The WebTools release. WebTools releases #55's stack: · tagged, with a changelog entry (WebTools#58); · meeting the three conditions recorded on #55: · a JVM target of 21 or lower (WebTools#47); · Kotlin metadata a Kotlin 2.5 compiler reads, 2.6.0 or older (the comment on #55 asks for the stricter 2.2.x); · no `-SNAPSHOT`.",
-              "hash": "752cd1dd1416"
+              "hash": "e5952607f6a4"
             }
           },
           {
@@ -7821,7 +7848,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "roadmap.md#phase-17--release-100-and-archive-the-predecessors",
               "heading": "Phase 17 — Release 1.0.0 and archive the predecessors",
               "paragraph": "Scope (architecture §10.7, §11, §14 unit 17), in this order: · The WebTools release. WebTools releases #55's stack: · tagged, with a changelog entry (WebTools#58); · meeting the three conditions recorded on #55: · a JVM target of 21 or lower (WebTools#47); · Kotlin metadata a Kotlin 2.5 compiler reads, 2.6.0 or older (the comment on #55 asks for the stricter 2.2.x); · no `-SNAPSHOT`.",
-              "hash": "752cd1dd1416"
+              "hash": "e5952607f6a4"
             }
           },
           {
@@ -7831,7 +7858,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "architecture.md#14-decomposition",
               "heading": "14. Decomposition",
               "paragraph": "Each unit is one system or one coherent cluster that can be planned and implemented on its own. The roadmap turns this list into phases, sub-issues and target versions; the landing order below is a dependency order, not a schedule.",
-              "hash": "cd3e95713fbb"
+              "hash": "d573e5dacba9"
             }
           }
         ],
@@ -7840,7 +7867,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #16; its run has not started. It starts once #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14 and #15 have landed."
+        "summary": "Filed as #16; its run has not started. It starts once #5, #6, #7, #8, #9, #10, #11, #12, #13, #14 and #15 have landed.",
+        "changes": [
+          {
+            "what": "#16 is the release alone, made by the organization's release process and tagged `1.0.0`. What else the unit held becomes issues of its own, not filed yet: `ready-for-1-0-0` and `live-check` before it, `magicbot-1-0-0` and `predecessors-archived` after it.",
+            "why": "The check of a bot by a person and the check against a snapshot have to run on the state that is released, so nothing else may change in the release itself.",
+            "when": "2026-12-26, the roadmap of #94",
+            "link": "../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist"
+          }
+        ]
       }
     },
     {
@@ -7899,7 +7934,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "roadmap.md#phase-18--published-test-fixtures",
               "heading": "Phase 18 — Published test fixtures",
               "paragraph": "Scope (architecture §14 unit 18, §17 C1): · Publish the test fixtures, Experimental: · `FakeApiClient`, from `bottools-http`; · `FakeCommandContext` and the fake `Gateway`, from `bottools-core`; · the provider test helpers, from `bottools-stats`. · A scripted-transport `ApiClientFactory`. It runs the real adapter over WebTools' fake transport. Under C1 option (a) it ships; under (b) it is left out. · The first consumer is MagicBot, which proves the seam. · Depends on: · Phase 17; · architecture §17 C1, which is deferred until after `1.0.0`. It blocks this phase until it is decided. · Version: …",
-              "hash": "35dac452602e"
+              "hash": "b8734e2a1e63"
             }
           },
           {
@@ -7909,7 +7944,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "roadmap.md#phase-18--published-test-fixtures",
               "heading": "Phase 18 — Published test fixtures",
               "paragraph": "Scope (architecture §14 unit 18, §17 C1): · Publish the test fixtures, Experimental: · `FakeApiClient`, from `bottools-http`; · `FakeCommandContext` and the fake `Gateway`, from `bottools-core`; · the provider test helpers, from `bottools-stats`. · A scripted-transport `ApiClientFactory`. It runs the real adapter over WebTools' fake transport. Under C1 option (a) it ships; under (b) it is left out. · The first consumer is MagicBot, which proves the seam. · Depends on: · Phase 17; · architecture §17 C1, which is deferred until after `1.0.0`. It blocks this phase until it is decided. · Version: …",
-              "hash": "35dac452602e"
+              "hash": "b8734e2a1e63"
             }
           }
         ],
@@ -7918,7 +7953,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #17; its run has not started. It starts once #16 has landed."
+        "summary": "Filed as #17; its run has not started. It starts once #16 has landed.",
+        "changes": [
+          {
+            "what": "The unit comes after SpartanLaboratories/SpartanLabsBuildFramework#69 and publishes through the setting it brings. Its landing is no release: `fixtures-released` releases the fixtures.",
+            "why": "The build framework gives a setting for published test fixtures, and after `1.0.0` a release is an issue of its own.",
+            "when": "2026-12-26, the roadmap of #94",
+            "link": "../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist"
+          }
+        ]
       }
     },
     {
@@ -7932,7 +7975,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "slug": "poker",
         "title": "Phase 19 — Poker plugin: playable Texas hold 'em (Experimental)",
         "blockedBy": [
-          5,
           16
         ],
         "issue": 18,
@@ -7970,7 +8012,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "roadmap.md#phase-19--poker-plugin",
               "heading": "Phase 19 — Poker plugin",
               "paragraph": "Scope (architecture §10.5, §14 unit 19): · playable Texas hold 'em as a plugin; · Experimental until one full game has been played; · GKB2's table, seat and button flow is the idea carried over.",
-              "hash": "71bb2708537a"
+              "hash": "82adc80c903f"
             }
           },
           {
@@ -7980,7 +8022,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "roadmap.md#phase-19--poker-plugin",
               "heading": "Phase 19 — Poker plugin",
               "paragraph": "Scope (architecture §10.5, §14 unit 19): · playable Texas hold 'em as a plugin; · Experimental until one full game has been played; · GKB2's table, seat and button flow is the idea carried over.",
-              "hash": "71bb2708537a"
+              "hash": "82adc80c903f"
             }
           }
         ],
@@ -7989,7 +8031,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #18; its run has not started. It starts once #5 and #16 have landed."
+        "summary": "Filed as #18; its run has not started. It starts once #16 has landed.",
+        "changes": [
+          {
+            "what": "The landing is no release: `poker-released` releases the plugin, with the two capabilities that leave Experimental together.",
+            "why": "After `1.0.0` a release is an issue of its own, which carries whatever has landed since the last one.",
+            "when": "2026-12-26, the roadmap of #94",
+            "link": "../94-bottools-and-magicbot/architecture.md#105-the-releases-and-what-waits-for-each"
+          }
+        ]
       }
     },
     {
@@ -8038,7 +8088,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "ref": "roadmap.md#phase-23--desktop-manager",
               "heading": "Phase 23 — Desktop manager",
               "paragraph": "Scope: · a desktop manager on SpartanUI and SpartanGraphics; · not designed (architecture §4); · no management seam is promised before it. · Depends on: SpartanUI and SpartanGraphics holding something usable. Today both hold documents only. · Version: none; it is unscheduled.",
-              "hash": "36caec42854e"
+              "hash": "da83445849f6"
             }
           }
         ],
@@ -8047,7 +8097,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #19; its run has not started. It is unscheduled: it waits on SpartanUI and SpartanGraphics holding something usable."
+        "summary": "Filed as #19; its run has not started. It is unscheduled: it waits on SpartanUI and SpartanGraphics holding something usable.",
+        "changes": [
+          {
+            "what": "#19 leaves #1 when the roadmap of #94 is filed. It stays open by itself, with no place in the order.",
+            "why": "It waits on two other repositories, and left here it would be an open part of #1 with no place in the order.",
+            "when": "2026-12-26, the roadmap of #94",
+            "link": "../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups"
+          }
+        ]
       }
     }
   ],
@@ -8057,7 +8115,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "release": {
       "bump": "none",
       "version": null,
-      "note": "the tracking issue moves no version itself: the release unit publishes `1.0.0`, every build before it is `1.0.0-SNAPSHOT`, and later units ship as feature releases"
+      "note": "the tracking issue moves no version itself: the release unit publishes `1.0.0`, every build before it is `1.0.0-SNAPSHOT`, and what lands later is released by issues of their own"
     },
     "none": null,
     "downstream": [
@@ -8074,7 +8132,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "kind": "repository",
         "system": null,
         "effect": "breaking",
-        "summary": "GKB2, GKB, BotTools and the private repositories are archived by the release unit, read-only, after their open issues are closed, each with a README pointer to `bottools`.",
+        "summary": "GKB2, GKB, BotTools and the private repositories are archived in an issue of its own, `predecessors-archived`, after MagicBot `1.0.0`: read-only, after their open issues are closed, each with a README pointer to `bottools`.",
         "link": "consequences.md#21-the-six-repositories-and-their-history"
       },
       {
@@ -8090,7 +8148,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "kind": "artifact",
         "system": null,
         "effect": "additive",
-        "summary": "New artifact ids, `io.github.spartanlaboratories:bottools-*`, six sharing one version; snapshots once they are enabled on the namespace, republished at least every 90 days; releases published by hand and signed.",
+        "summary": "New artifact ids, `io.github.spartanlaboratories:bottools-*`, six sharing one version. Snapshots come once they are enabled on the namespace, from a scheduled workflow of the organization's release process; releases are made by that process and signed. None of either is made by hand.",
         "link": "consequences.md#24-outside-github"
       }
     ],
@@ -8098,8 +8156,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       {
         "who": "WebTools",
         "system": null,
-        "need": "required",
-        "summary": "WebTools#55's stack, a JVM target of 21 or lower and its CI, changelog and tags gate `1.0.0`. The library consumes it as an `implementation` dependency of `bottools-http` alone, pinned exactly with `strictly` and built from a sibling checkout until it releases.",
+        "need": "none",
+        "summary": "Nothing more is asked of it: WebTools has released the stack. The library consumes `webtools-http` `1.0.0a` and `webtools-feeds` `1.0.0` from Maven Central as `implementation` dependencies of `bottools-http` alone, pinned exactly with `strictly`.",
         "link": "consequences.md#23-other-repositories-in-the-organisation"
       },
       {
@@ -8274,6 +8332,27 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "what": "MagicBot's legacy import settles what it does with an account, a subscription's target or a text the stores refuse.",
         "why": "The ports as built give stored texts limits, and refuse a text with U+0000 or a broken surrogate pair, so a write of one throws.",
         "ref": "4-phase-2-core-foundation/consequences.md#4-sibling-units-and-neighbouring-issues"
+      },
+      {
+        "entry": "downstream.3",
+        "what": "Snapshots are published by a scheduled workflow and releases by the organization's release process. Neither is made by hand.",
+        "why": "The organization has a release process since this plan was written, and the roadmap of #94 takes the library onto it.",
+        "when": "2026-12-26, the roadmap of #94",
+        "ref": "consequences.md#24-outside-github"
+      },
+      {
+        "entry": "downstream.1",
+        "what": "The predecessors are archived in an issue of its own after MagicBot `1.0.0`, not by the release unit.",
+        "why": "The release unit keeps the release alone.",
+        "when": "2026-12-26, the roadmap of #94",
+        "ref": "../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist"
+      },
+      {
+        "entry": "adaptation.0",
+        "what": "WebTools has nothing left to do for the library: its stack is released, and no sibling checkout is built.",
+        "why": "SpartanLaboratories/WebTools#55 is closed, and its two modules are on Maven Central.",
+        "when": "2026-12-26, the roadmap of #94",
+        "ref": "../94-bottools-and-magicbot/architecture.md#24-what-has-changed-since-the-first-roadmap"
       }
     ]
   },
@@ -8305,6 +8384,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "label": "Consequences",
       "path": "consequences.md",
       "note": "adoption, blast radius and follow-ups"
+    },
+    {
+      "label": "The roadmap of #94",
+      "path": "../94-bottools-and-magicbot/architecture.md",
+      "note": "the order of the units still open, what each waits for and the releases; a dated note stands under each place it changes in this folder's documents"
     }
   ],
   "notes": {
@@ -8331,6 +8415,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       {
         "what": "The command-model Row's declined option is named \"Kotlin annotations or a class per command\": the option weighed Kotlin annotations (architecture.md §13), and its earlier name read as a board term it does not mean.",
         "when": "2026-12-06"
+      },
+      {
+        "what": "What #10, #14, #15 and #18 wait for reads as their issues' links have it: #10, #14 and #15 wait for #9 as well, and #18 waits for #16 alone.",
+        "when": "2026-12-26"
       }
     ]
   },
@@ -8339,7 +8427,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "repoBoard": "../../dashboards/index.html"
   },
   "issueBoards": {
-    "64": "4-phase-2-core-foundation/64-failure-foundations/dashboard.html"
+    "64": "4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
+    "94": "../94-bottools-and-magicbot/dashboard.html"
   }
 }
 </script>
@@ -9635,7 +9724,7 @@ function renderWip(){
      unit's), else wip.landing (a tracking plan's own merge); never the pull request of one beside the merge of the other */
   const a0=PLAN.asBuilt||{}, Ld0=WIP.landing||{}, Lsrc=(a0.pr||a0.merge)?a0:Ld0;
   if(CLOSED) facts.push(`<span><span class="l">closed</span>${[PLAN.closed.at?when(PLAN.closed.at):"",`${EVERY_UNIT()}, no merge of its own`].filter(Boolean).join(" · ")}</span>`);
-  else if(LANDED) facts.push(`<span><span class="l">landed</span>${[Lsrc.pr?prlink(Lsrc.pr):"",Lsrc.merge?`merge ${clink(Lsrc.merge)}`:"",Lsrc.version?esc(Lsrc.version):"",Lsrc.date?when(Lsrc.date):""].filter(Boolean).join(" · ")}</span>`);
+  else if(LANDED) facts.push(`<span><span class="l">landed</span>${[Lsrc.pr?prlink(Lsrc.pr):"",Lsrc.merge?`merge ${clink(Lsrc.merge)}`:"",Lsrc.version?esc(Lsrc.version):"",Lsrc.date?when(Lsrc.date):"",landedWithText(a0.landedWith)].filter(Boolean).join(" · ")}</span>`);
   /* the open research questions, and how many have returned (plan/RULES.md §3) */
   const rf=LANDED||STOPPED?"":researchFact(WIP); if(rf) facts.unshift(rf);
   const factsHtml=facts.length?`<div class="wip-facts">${facts.join("")}</div>`:"";
@@ -9999,15 +10088,18 @@ const countLabel=(n,one,many)=>`<span class="count-label${Number(n)?"":" zero"}"
    chip, from unit.landing (embed.js copies it from the unit's own board) or, for a unit with no board, the row's asBuilt.pr and asBuilt.merge;
    "" on a row that is no unit, or a unit that records neither */
 const landingOf=r=>{ if(!r||!r.unit) return {}; const L=r.unit.landing&&typeof r.unit.landing==="object"?r.unit.landing:{}, b=r.asBuilt||{}, pr=L.pr||b.pr, m=L.merge||b.merge;
-  return {pr:Number.isInteger(+pr)&&+pr>0?+pr:null, merge:typeof m==="string"&&/^[0-9a-f]{7,40}$/i.test(m)?m:null}; };
-const landingChips=r=>{ const {pr,merge}=landingOf(r); if(!pr&&!merge) return "";
+  return {pr:Number.isInteger(+pr)&&+pr>0?+pr:null, merge:typeof m==="string"&&/^[0-9a-f]{7,40}$/i.test(m)?m:null, with:L.landedWith||null}; };
+const landingChips=r=>{ const {pr,merge,with:lw}=landingOf(r), lt=lw?landedWithText(lw,ikey(r.unit.issue)[1]):""; if(!pr&&!merge) return "";
   /* a unit in another repository landed there: its pull request and its merge are that repository's */
   const away=r.unit&&ikey(r.unit.issue)[1], at=away?`https://github.com/${away}`:REPO;
   const prC=pr?(at?`<a class="pr-chip" href="${esc(at)}/pull/${pr}" target="_blank" rel="noopener" title="the unit's pull request">PR #${pr}</a>`:`<span class="pr-chip" title="the unit's pull request">PR #${pr}</span>`):"";
   const mC=merge?(at?`<a class="merge-chip" href="${esc(at)}/commit/${esc(merge)}" target="_blank" rel="noopener" title="the unit's merge commit ${esc(merge)}">merge ${esc(merge.slice(0,7))}</a>`:`<span class="merge-chip" title="the unit's merge commit ${esc(merge)}">merge ${esc(merge.slice(0,7))}</span>`):"";
-  return `<div class="landing-chips">${prC}${mC}</div>`; };
+  return `<div class="landing-chips">${prC}${mC}${lt?`<span>${lt}</span>`:""}</div>`; };
 const whereChip=r=>r&&r.where?`<span class="where-chip" title="where">${codeOnly(r.where)}</span>`:"";
 const baselineChip=b=>{ const sha=b&&b.sha?String(b.sha):""; if(!sha) return ""; const t=`the baseline${b.ref?`: ${esc(b.ref)}`:""}`; return /^[0-9a-f]{7,40}$/i.test(sha)&&REPO?`<a class="baseline-chip" href="${esc(REPO)}/commit/${esc(sha)}" target="_blank" rel="noopener" title="${t}">at ${esc(sha)}</a>`:`<span class="baseline-chip" title="${t}">at ${esc(sha)}</span>`; };
+/* the issues that landed together with one (plan/RULES.md §5, "Landed together"): the other issues its pull request closed, in words, each linked;
+   never a chain's StepBar nor a nested line, as they are no sub-issues of it */
+const landedWithText=(list,repo)=>{ const L=(Array.isArray(list)?list:[]).filter(n=>Number.isInteger(n)&&n>0).map(n=>ilink(n,repo)); return L.length?`landed together with ${L.length>1?`${L.slice(0,-1).join(", ")} and `:""}${L[L.length-1]}`:""; };
 /* The bold lead splits the summary as written, so each part keeps its code spans whole: the first sentence ends at ".", "!" or "?" and
    a space, outside a code span and not after "e.g.", "i.e.", "vs." or "cf.", with more text after it; a one-sentence summary keeps
    none (bolding all of it would set nothing apart). */
@@ -10182,9 +10274,10 @@ let TESTS_SUB="added";
 /* the classes of a sub-Tab: the board's own, or on a tracking board every unit's, each with its unit */
 const testsOf=()=>PLAN.tests&&typeof PLAN.tests==="object"&&!Array.isArray(PLAN.tests)?PLAN.tests:null;
 /* a class named as a source file ("build.test.js", "gating/elements/build.test.js"): several files of a module may share the name, so its path,
-   else its test set, is part of what tells it apart (testslib.js testFile() and testKey() are the same rules) */
+   else its test set, is part of what tells it apart; a class named without its package is told apart by its test set, as two of a module may share
+   the name (testslib.js testFile(), bareClass() and testKey() are the same rules) */
 const testFile=c=>{ const s=String(c||""); return !/\s/.test(s)&&/\.(?:[cm]?[jt]sx?|kts?|java|py|sh|ps1|rb|go|rs)$/.test(s); };
-const testId=e=>`${e.module||""}::${e.class}${testFile(e.class)&&(e.path||e.testSet)?"::"+(e.path||e.testSet):""}`;
+const testId=e=>{ const at=testFile(e.class)?e.path||e.testSet:/^[^\s.]+$/.test(e.class)?e.testSet||e.testLevel:""; return `${e.module||""}::${e.class}${at?"::"+at:""}`; };
 const testKey=x=>`${x.u?x.u.id+"/":""}${x.sub}:${testId(x.e)}`;
 function testItems(sub){ const own=(T,u)=>(T&&Array.isArray(T[sub])?T[sub]:[]).filter(e=>e&&typeof e==="object"&&typeof e.class==="string"&&e.class).map(e=>({e,sub,u}));
   return TRACKING?ROWS.filter(r=>r.unit&&r.unit.tests&&typeof r.unit.tests==="object").flatMap(r=>own(r.unit.tests,r)):own(testsOf(),null); }
