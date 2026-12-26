@@ -57,9 +57,9 @@ window.dashboardLive&&window.dashboardLive("plan",
   ],
   "wip": {
     "step": "architecture",
-    "since": "2026-12-26T04:23:56Z",
-    "updated": "2026-12-26T05:46:17Z",
-    "detail": "The check walked the 39 entries and found no gap; it brought the places that still followed the first order in line, gave the texts of MagicBot#2 to #8 working links, and took in that SpartanLabsBuildFramework#23 has landed.",
+    "since": "2026-12-26T05:52:55Z",
+    "updated": "2026-12-26T05:52:55Z",
+    "detail": "The design stands: nine units and 39 entries in nine stages, MagicBot designed once the library's core is built, and each release after 1.0.0 a step of its own.",
     "steps": [
       "sizing",
       "interview",
@@ -75,74 +75,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "current": [
       "considered"
     ],
-    "questions": [
-      {
-        "question": "central-snapshot-repository",
-        "rows": [],
-        "findings": "research/central-snapshot-repository.md",
-        "state": "complete",
-        "started": "2026-12-26T00:30:24Z",
-        "returned": "2026-12-26T00:30:42Z"
-      },
-      {
-        "question": "snapshot-automation",
-        "rows": [],
-        "findings": "research/snapshot-automation.md",
-        "state": "complete",
-        "started": "2026-12-26T00:30:24Z",
-        "returned": "2026-12-26T01:05:53Z"
-      },
-      {
-        "question": "composite-with-the-build-framework",
-        "rows": [],
-        "findings": "research/composite-with-the-build-framework.md",
-        "state": "complete",
-        "started": "2026-12-26T00:30:24Z",
-        "returned": "2026-12-26T01:05:53Z"
-      },
-      {
-        "question": "discord-before-going-live",
-        "rows": [],
-        "findings": "research/discord-before-going-live.md",
-        "state": "complete",
-        "started": "2026-12-26T00:30:24Z",
-        "returned": "2026-12-26T01:05:53Z"
-      },
-      {
-        "question": "dota-2-sources-today",
-        "rows": [],
-        "findings": "research/dota-2-sources-today.md",
-        "state": "complete",
-        "started": "2026-12-26T00:30:24Z",
-        "returned": "2026-12-26T01:05:53Z"
-      },
-      {
-        "question": "later-game-and-weather-sources-today",
-        "rows": [],
-        "findings": "research/later-game-and-weather-sources-today.md",
-        "state": "complete",
-        "started": "2026-12-26T00:30:24Z",
-        "returned": "2026-12-26T01:05:53Z"
-      },
-      {
-        "question": "project-over-several-repositories",
-        "rows": [],
-        "findings": "research/project-over-several-repositories.md",
-        "state": "complete",
-        "started": "2026-12-26T00:30:24Z",
-        "returned": "2026-12-26T01:05:53Z"
-      }
-    ],
-    "research": {
-      "phase": "complete",
-      "drafted": 0,
-      "since": {
-        "planning": "2026-12-26T00:02:51Z",
-        "research": "2026-12-26T00:30:24Z",
-        "verification": "2026-12-26T01:07:34Z",
-        "complete": "2026-12-26T01:29:14Z"
-      }
-    },
+    "questions": [],
+    "research": null,
     "interview": [
       {
         "text": "What has to be tried live before the library's 1.0.0 goes out?",
@@ -194,8 +128,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "plan-stage",
-      "at": "2026-12-26T05:46:17Z"
+      "name": "architecture-signed-off",
+      "at": "2026-12-26T05:52:55Z"
     },
     "history": {
       "sizing": [
@@ -559,6 +493,122 @@ window.dashboardLive&&window.dashboardLive("plan",
               "answered": "2026-12-26T04:23:56Z"
             }
           ]
+        },
+        {
+          "since": "2026-12-26T04:23:56Z",
+          "ended": "2026-12-26T05:49:29Z",
+          "endedBy": "halted",
+          "to": "architecture",
+          "event": {
+            "name": "plan-stage",
+            "at": "2026-12-26T05:46:17Z"
+          },
+          "detail": "The check walked the 39 entries and found no gap; it brought the places that still followed the first order in line, gave the texts of MagicBot#2 to #8 working links, and took in that SpartanLabsBuildFramework#23 has landed.",
+          "architecture": {
+            "stages": [
+              {
+                "id": "write",
+                "state": "done",
+                "rounds": [
+                  {
+                    "started": "2026-12-26T01:29:14Z",
+                    "finished": "2026-12-26T02:51:22Z",
+                    "report": "The design is drafted: eight units and one order over 36 entries in four repositories, with every need marked as met by landing or by a published version, the releases with their tags, and the steps a person takes before an entry."
+                  }
+                ],
+                "started": "2026-12-26T04:29:44Z",
+                "finished": "2026-12-26T05:35:02Z",
+                "report": "The redrawn design stands in full: 39 entries in nine stages, with MagicBot designed after the library's core, an entry for what it still needs of the library, and an issue of its own for each later release of the library."
+              },
+              {
+                "id": "check",
+                "state": "done",
+                "rounds": [
+                  {
+                    "started": "2026-12-26T02:51:22Z",
+                    "finished": "2026-12-26T03:25:14Z",
+                    "report": "The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends.",
+                    "result": "accepted"
+                  }
+                ],
+                "started": "2026-12-26T05:35:02Z",
+                "finished": "2026-12-26T05:46:17Z",
+                "report": "The check walked the 39 entries and found no gap; it brought the places that still followed the first order in line, gave the texts of MagicBot#2 to #8 working links, and took in that SpartanLabsBuildFramework#23 has landed.",
+                "result": "accepted"
+              },
+              {
+                "id": "report",
+                "state": "current",
+                "rounds": [
+                  {
+                    "started": "2026-12-26T03:25:14Z",
+                    "finished": "2026-12-26T04:29:44Z",
+                    "report": "The design's shape stands and two of its points turn round: MagicBot is designed once the library's core has landed, and development versions go on being published after each release, so the order, the units and their links are drawn again."
+                  }
+                ],
+                "started": "2026-12-26T05:46:17Z"
+              },
+              {
+                "id": "consequences",
+                "state": "todo"
+              }
+            ]
+          },
+          "held": true,
+          "asked": [
+            {
+              "text": "After the library's 1.0.0, what starts a release of it?",
+              "options": [
+                "A step of its own, once something waits for it",
+                "Each landing that changes what is published",
+                "One release at the end"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T05:49:29Z",
+              "answered": "2026-12-26T05:52:55Z"
+            },
+            {
+              "text": "Who moves the default branch to the next snapshot version after a release?",
+              "options": [
+                "The release process, as its last step",
+                "The next library change that lands"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T05:49:29Z",
+              "answered": "2026-12-26T05:52:55Z"
+            },
+            {
+              "text": "How does what MagicBot's design finds missing reach the library and the roadmap?",
+              "options": [
+                "Through a tracking issue of its own under KotlinBottools#1",
+                "MagicBot's design does it all itself",
+                "KotlinBottools#1 is planned again as a whole"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T05:49:29Z",
+              "answered": "2026-12-26T05:52:55Z"
+            },
+            {
+              "text": "Does the redrawn list of issues stand?",
+              "options": [
+                "As proposed",
+                "Changed first"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T05:49:29Z",
+              "answered": "2026-12-26T05:52:55Z"
+            },
+            {
+              "text": "Do the redrawn links stand?",
+              "options": [
+                "As proposed",
+                "Changed first"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T05:49:29Z",
+              "answered": "2026-12-26T05:52:55Z"
+            }
+          ]
         }
       ]
     },
@@ -583,6 +633,12 @@ window.dashboardLive&&window.dashboardLive("plan",
         "step": "architecture",
         "since": "2026-12-26T03:33:19Z",
         "ended": "2026-12-26T04:23:56Z",
+        "by": "halted"
+      },
+      {
+        "step": "architecture",
+        "since": "2026-12-26T05:49:29Z",
+        "ended": "2026-12-26T05:52:55Z",
         "by": "halted"
       }
     ],
@@ -620,7 +676,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         },
         {
           "id": "report",
-          "state": "current",
+          "state": "done",
           "rounds": [
             {
               "started": "2026-12-26T03:25:14Z",
@@ -628,11 +684,14 @@ window.dashboardLive&&window.dashboardLive("plan",
               "report": "The design's shape stands and two of its points turn round: MagicBot is designed once the library's core has landed, and development versions go on being published after each release, so the order, the units and their links are drawn again."
             }
           ],
-          "started": "2026-12-26T05:46:17Z"
+          "started": "2026-12-26T05:46:17Z",
+          "finished": "2026-12-26T05:52:55Z",
+          "report": "The design stands: nine units and 39 entries in nine stages, MagicBot designed once the library's core is built, and each release after 1.0.0 a step of its own."
         },
         {
           "id": "consequences",
-          "state": "todo"
+          "state": "current",
+          "started": "2026-12-26T05:52:55Z"
         }
       ]
     },
@@ -760,6 +819,63 @@ window.dashboardLive&&window.dashboardLive("plan",
         "answer": null,
         "asked": "2026-12-26T03:33:19Z",
         "answered": "2026-12-26T04:23:56Z"
+      },
+      {
+        "step": "architecture",
+        "text": "After the library's 1.0.0, what starts a release of it?",
+        "options": [
+          "A step of its own, once something waits for it",
+          "Each landing that changes what is published",
+          "One release at the end"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T05:49:29Z",
+        "answered": "2026-12-26T05:52:55Z"
+      },
+      {
+        "step": "architecture",
+        "text": "Who moves the default branch to the next snapshot version after a release?",
+        "options": [
+          "The release process, as its last step",
+          "The next library change that lands"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T05:49:29Z",
+        "answered": "2026-12-26T05:52:55Z"
+      },
+      {
+        "step": "architecture",
+        "text": "How does what MagicBot's design finds missing reach the library and the roadmap?",
+        "options": [
+          "Through a tracking issue of its own under KotlinBottools#1",
+          "MagicBot's design does it all itself",
+          "KotlinBottools#1 is planned again as a whole"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T05:49:29Z",
+        "answered": "2026-12-26T05:52:55Z"
+      },
+      {
+        "step": "architecture",
+        "text": "Does the redrawn list of issues stand?",
+        "options": [
+          "As proposed",
+          "Changed first"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T05:49:29Z",
+        "answered": "2026-12-26T05:52:55Z"
+      },
+      {
+        "step": "architecture",
+        "text": "Do the redrawn links stand?",
+        "options": [
+          "As proposed",
+          "Changed first"
+        ],
+        "answer": null,
+        "asked": "2026-12-26T05:49:29Z",
+        "answered": "2026-12-26T05:52:55Z"
       }
     ]
   },
@@ -892,6 +1008,17 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "column": "considered",
       "label": "Architecture stage: report, round 2 · check/accept: accepted — The check walked the 39 entries and found no gap; it brought the places that still followed the first order in line, gave the texts of MagicBot#2 to #8 working links, and took in that SpartanLabsBuildFramework#23 has landed."
+    },
+    {
+      "date": "2026-12-26",
+      "column": "considered",
+      "label": "Halted at the architecture: waiting on you (Five decisions on the redrawn issue list)"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "considered",
+      "label": "Architecture signed off",
+      "ref": "architecture.md"
     }
   ],
   "rows": [
