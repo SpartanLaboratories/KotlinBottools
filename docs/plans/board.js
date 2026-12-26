@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-25T20:29:36Z",
+  "generated": "2026-12-25T23:29:11Z",
   "asOf": "2026-12-25",
   "tree": {
-    "ref": "main",
-    "sha": "a07a21a"
+    "ref": "docs/issue-94-bottools-and-magicbot",
+    "sha": "9af37da"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -78,46 +78,6 @@ window.dashboardLive&&window.dashboardLive("board",
       "board": null
     },
     {
-      "slug": "failure-and-result",
-      "name": "Failure model and Result helpers",
-      "slot": 8,
-      "top": "Failure model and Result helpers",
-      "status": "built",
-      "board": null
-    },
-    {
-      "slug": "ids-and-names",
-      "name": "Ids and names",
-      "slot": 9,
-      "top": "Ids and names",
-      "status": "built",
-      "board": "docs/dashboards/ids-and-names/index.html"
-    },
-    {
-      "slug": "text-codecs",
-      "name": "Text parsing and codecs",
-      "slot": 10,
-      "top": "Text parsing and codecs",
-      "status": "built",
-      "board": "docs/dashboards/text-codecs/index.html"
-    },
-    {
-      "slug": "logging-events",
-      "name": "Logging events",
-      "slot": 12,
-      "top": "Logging events",
-      "status": "built",
-      "board": "docs/dashboards/logging-events/index.html"
-    },
-    {
-      "slug": "settings",
-      "name": "Settings",
-      "slot": 11,
-      "top": "Settings",
-      "status": "built",
-      "board": "docs/dashboards/settings/index.html"
-    },
-    {
       "slug": "repository-swap",
       "name": "Repository swap",
       "slot": 0,
@@ -170,6 +130,46 @@ window.dashboardLive&&window.dashboardLive("board",
       "status": "planned",
       "board": null,
       "plain": true
+    },
+    {
+      "slug": "failure-and-result",
+      "name": "Failure model and Result helpers",
+      "slot": 8,
+      "top": "Failure model and Result helpers",
+      "status": "built",
+      "board": null
+    },
+    {
+      "slug": "ids-and-names",
+      "name": "Ids and names",
+      "slot": 9,
+      "top": "Ids and names",
+      "status": "built",
+      "board": "docs/dashboards/ids-and-names/index.html"
+    },
+    {
+      "slug": "text-codecs",
+      "name": "Text parsing and codecs",
+      "slot": 10,
+      "top": "Text parsing and codecs",
+      "status": "built",
+      "board": "docs/dashboards/text-codecs/index.html"
+    },
+    {
+      "slug": "logging-events",
+      "name": "Logging events",
+      "slot": 12,
+      "top": "Logging events",
+      "status": "built",
+      "board": "docs/dashboards/logging-events/index.html"
+    },
+    {
+      "slug": "settings",
+      "name": "Settings",
+      "slot": 11,
+      "top": "Settings",
+      "status": "built",
+      "board": "docs/dashboards/settings/index.html"
     }
   ],
   "groups": [
@@ -180,10 +180,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "board": "1-bottools-consolidation/dashboard.html"
     },
     {
-      "key": "4",
-      "issue": 4,
-      "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
-      "board": "1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
+      "key": "94",
+      "issue": 94,
+      "title": "Roadmap: bottools and MagicBot",
+      "board": "94-bottools-and-magicbot/dashboard.html"
     },
     {
       "key": "other",
@@ -206,9 +206,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "2 of 18 units landed; #4 in progress; #5 up next.",
+      "detail": "3 of 18 units landed; #5 up next.",
       "since": "2026-11-07T07:05:00Z",
-      "updated": "2026-12-21T22:10:35Z",
+      "updated": "2026-12-25T20:56:59Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -216,33 +216,23 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 2,
+        "landed": 3,
         "total": 18
       },
       "active": false,
       "chain": {
         "total": 18,
-        "landed": 2,
+        "landed": 3,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
         "planned": false,
         "done": false,
-        "current": [
-          {
-            "issue": 4,
-            "slug": "core-foundation",
-            "step": "implementation"
-          }
-        ],
+        "current": [],
         "next": {
           "issue": 5,
           "slug": "command-model",
-          "blockedBy": [
-            {
-              "issue": 4
-            }
-          ]
+          "blockedBy": []
         },
         "units": [
           {
@@ -261,7 +251,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 3,
             "issue": 4,
             "name": "Core foundation",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 4,
@@ -503,7 +493,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 4,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T20:43:58Z",
           "hold": "enables"
         }
       ],
@@ -1591,7 +1583,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 4,
       "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-10-20",
       "parent": 1,
       "waitsOn": [
@@ -1608,63 +1601,62 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 16,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 5,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 6,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 7,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 8,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
       "folder": "1-bottools-consolidation/4-phase-2-core-foundation/",
       "branch": null,
       "system": null,
-      "step": "implementation",
-      "detail": "8 of 9 units landed; #72 in progress.",
-      "since": "2026-12-07T00:33:53Z",
-      "updated": "2026-12-25T16:39:04Z",
+      "step": "landed",
+      "detail": "Landed: 9 of 9 units, the last #72 in PR #93.",
+      "since": "2026-12-25T20:43:57Z",
+      "updated": "2026-12-25T20:56:59Z",
       "qa": [],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 93,
+        "merge": "9af37daa20231e69b41b8e7ef01e8dfc0a0eaeee",
+        "version": null,
+        "date": "2026-12-25"
+      },
       "reconciliation": {
-        "state": "partial",
-        "landed": 8,
+        "state": "as-built",
+        "landed": 9,
         "total": 9
       },
       "active": false,
       "chain": {
         "total": 9,
-        "landed": 8,
+        "landed": 9,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
         "planned": false,
-        "done": false,
-        "current": [
-          {
-            "issue": 72,
-            "slug": "configuration",
-            "step": "document"
-          }
-        ],
+        "done": true,
+        "current": [],
         "next": null,
         "units": [
           {
@@ -1719,7 +1711,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 9,
             "issue": 72,
             "name": "Configuration",
-            "state": "current"
+            "state": "done"
           }
         ]
       },
@@ -1753,7 +1745,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 4,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T20:43:58Z",
           "build": "clear",
           "locality": "local-repository"
         }
@@ -1788,11 +1782,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "next": true,
-      "blockedBy": [
-        {
-          "issue": 4
-        }
-      ],
+      "blockedBy": [],
       "systemName": "Command model",
       "run": null,
       "group": "1",
@@ -1823,7 +1813,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 4,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T20:43:58Z",
           "build": "clear",
           "locality": "local-repository"
         }
@@ -1895,8 +1887,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 72,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T20:43:58Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1907,7 +1901,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 4,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T20:43:58Z",
           "build": "clear",
           "locality": "local-repository"
         }
@@ -2003,7 +1999,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 4,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T20:43:58Z",
           "build": "clear",
           "locality": "local-repository"
         }
@@ -2538,7 +2536,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 4,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T20:43:58Z",
           "build": "clear",
           "locality": "local-repository"
         },
@@ -2690,2480 +2690,45 @@ window.dashboardLive&&window.dashboardLive("board",
       "order": 18
     },
     {
-      "issue": 64,
-      "title": "Phase 2 · 1 — Failure base, Result helpers, suspendCatching and the inheritance marker",
-      "state": "CLOSED",
-      "stateReason": "COMPLETED",
-      "created": "2026-12-06",
-      "parent": 4,
-      "waitsOn": [],
-      "blocks": [
-        {
-          "issue": 8,
-          "state": "OPEN",
-          "hold": "enables"
-        },
-        {
-          "issue": 66,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-22T18:13:31Z",
-          "hold": "enables"
-        }
-      ],
-      "board": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
-      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/",
-      "branch": null,
-      "system": "failure-and-result",
-      "step": "landed",
-      "detail": "Landed in PR #73.",
-      "since": "2026-12-13T09:38:44Z",
-      "updated": "2026-12-13T09:38:44Z",
-      "qa": [
-        {
-          "note": "No defect in the production code; every test passes and none is skipped. Asked for: a component test of `suspendCatching` in which a cancelled caller receives the value of a block that finishes; the first two work commits passing the static analysis on their own, since the two loosened rules (`MaxLineLength` for comment lines, `InjectDispatcher` for test sources) arrive only with the third; the consequences matching the built ABI dump; and recorded decisions on the test sets the plan left open and on pinning the two loosened rules.",
-          "pass": 1,
-          "verdict": "changes-requested",
-          "date": "2026-12-13",
-          "at": "2026-12-13T05:06:38Z",
-          "findings": {
-            "test": 7,
-            "code": 4
-          },
-          "severity": {
-            "minor": 2,
-            "other": 9
-          },
-          "route": "re-plan-then-remediation",
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/ca070e8d/tests/index.html"
-        },
-        {
-          "pass": 2,
-          "verdict": "changes-requested",
-          "date": "2026-12-13",
-          "at": "2026-12-13T07:53:14Z",
-          "findings": {
-            "test": 2,
-            "code": 2
-          },
-          "severity": {
-            "minor": 2,
-            "other": 2
-          },
-          "route": "remediation",
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/949b5d33/tests/index.html",
-          "note": "No defect in the production code; all 231 tests pass, none is skipped, and each of the first two work commits now passes on its own. Asked for: a component test in which a cancellation captured as a failure passes through `recoverFailure` as a value, in `RecoverFailureTest`; two cancellation cases of the cross-module test, `ResultHelpersLinkageTest`, made independent of real elapsed time; and two corrections to the consequences document, which touch no Row."
-        },
-        {
-          "pass": 3,
-          "verdict": "changes-requested",
-          "date": "2026-12-13",
-          "at": "2026-12-13T08:11:06Z",
-          "findings": {
-            "test": 0,
-            "code": 2
-          },
-          "severity": {
-            "minor": 2,
-            "other": 0
-          },
-          "route": "on-the-spot",
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dda89436/tests/index.html",
-          "note": "No defect in the code or the tests; all 120 tests of the modules the fixes touched pass, none is skipped, and every test set is compliant. Two sentences of the record documents were corrected on the spot: the consequences document now names one more build-logic call site left as it is, `PublishedJvmVersionAttributeIntegrationTest`, which touches no Row; and the as-built record's deviation 4.8 now names both tests `RecoverFailureTest` holds beyond the plan's row, under its new heading, which the Row for the `Result` helpers now refers to.",
-          "inPlace": "fixed"
-        }
-      ],
-      "qaMax": 3,
-      "status": "landed",
-      "fixOf": null,
-      "landed": {
-        "pr": 73,
-        "merge": "d08368e1ea900371c2d33e8df98bc4c5a1ee988e",
-        "version": null,
-        "date": "2026-12-13"
-      },
-      "reconciliation": {
-        "state": "as-built",
-        "landed": null,
-        "total": null
-      },
-      "active": false,
-      "systemName": "Failure model and Result helpers",
-      "run": {
-        "visits": [
-          {
-            "step": "plan",
-            "label": "Plan · visit 1",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-07T00:33:53Z",
-            "to": "2026-12-07T00:55:19Z",
-            "ms": 1286000
-          },
-          {
-            "step": "research",
-            "label": "Research",
-            "family": "planning",
-            "shade": 50,
-            "from": "2026-12-07T00:55:19Z",
-            "to": "2026-12-07T01:13:11Z",
-            "ms": 1072000
-          },
-          {
-            "step": "plan",
-            "label": "Plan · visit 2",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-07T01:13:11Z",
-            "to": "2026-12-07T01:48:35Z",
-            "ms": 2124000
-          },
-          {
-            "step": "branch",
-            "label": "Branch",
-            "family": "build",
-            "shade": 0,
-            "from": "2026-12-07T01:48:35Z",
-            "to": "2026-12-07T01:49:59Z",
-            "ms": 84000
-          },
-          {
-            "step": "implementation",
-            "label": "Implementation · visit 1",
-            "family": "build",
-            "shade": 100,
-            "from": "2026-12-07T01:49:59Z",
-            "to": "2026-12-07T01:50:18Z",
-            "ms": 19000
-          },
-          {
-            "step": "implementation",
-            "label": "Implementation · visit 2",
-            "family": "build",
-            "shade": 100,
-            "from": "2026-12-07T04:45:50Z",
-            "to": "2026-12-07T05:12:26Z",
-            "ms": 1596000
-          },
-          {
-            "step": "implementation",
-            "label": "Implementation · visit 3",
-            "family": "build",
-            "shade": 100,
-            "from": "2026-12-07T18:13:01Z",
-            "to": "2026-12-13T04:44:38Z",
-            "ms": 469897000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 1",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-13T04:44:38Z",
-            "to": "2026-12-13T05:06:38Z",
-            "ms": 1320000
-          },
-          {
-            "step": "remediation",
-            "label": "Resolution",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-13T05:06:38Z",
-            "to": "2026-12-13T07:35:14Z",
-            "ms": 8916000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 2",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-13T07:35:14Z",
-            "to": "2026-12-13T07:53:14Z",
-            "ms": 1080000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction of Quality Review 2",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-13T07:53:14Z",
-            "to": "2026-12-13T07:59:01Z",
-            "ms": 347000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 3 · visit 1",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-13T07:59:01Z",
-            "to": "2026-12-13T08:11:06Z",
-            "ms": 725000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 3 · visit 2",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-13T08:11:06Z",
-            "to": "2026-12-13T08:11:06Z",
-            "ms": 0
-          },
-          {
-            "step": "document",
-            "label": "Document · visit 1",
-            "family": "landing",
-            "shade": 0,
-            "from": "2026-12-13T08:11:06Z",
-            "to": "2026-12-13T08:11:06Z",
-            "ms": 0
-          },
-          {
-            "step": "remediation",
-            "label": "Correction of Quality Review 3",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-13T08:11:06Z",
-            "to": "2026-12-13T08:24:21Z",
-            "ms": 795000
-          },
-          {
-            "step": "document",
-            "label": "Document · visit 2",
-            "family": "landing",
-            "shade": 0,
-            "from": "2026-12-13T08:24:21Z",
-            "to": "2026-12-13T09:22:52Z",
-            "ms": 3511000
-          },
-          {
-            "step": "landing",
-            "label": "Landing",
-            "family": "landing",
-            "shade": 50,
-            "from": "2026-12-13T09:22:52Z",
-            "to": "2026-12-13T09:23:34Z",
-            "ms": 42000
-          },
-          {
-            "step": "merge",
-            "label": "Merge",
-            "family": "landing",
-            "shade": 100,
-            "from": "2026-12-13T09:23:34Z",
-            "to": "2026-12-13T09:31:45Z",
-            "ms": 491000
-          }
-        ],
-        "activeMs": 493305000,
-        "untimed": 1,
-        "rows": 12,
-        "asBuilt": {
-          "amended": 6,
-          "deviated": 2,
-          "as-planned": 4
-        },
-        "qa": [
-          {
-            "pass": 1,
-            "verdict": "changes-requested",
-            "at": "2026-12-13T05:06:38Z",
-            "findings": {
-              "test": 7,
-              "code": 4
-            },
-            "route": "re-plan-then-remediation"
-          },
-          {
-            "pass": 2,
-            "verdict": "changes-requested",
-            "at": "2026-12-13T07:53:14Z",
-            "findings": {
-              "test": 2,
-              "code": 2
-            },
-            "route": "remediation"
-          },
-          {
-            "pass": 3,
-            "verdict": "changes-requested",
-            "at": "2026-12-13T08:11:06Z",
-            "findings": {
-              "test": 0,
-              "code": 2
-            },
-            "route": "on-the-spot"
-          }
-        ],
-        "sized": "2026-12-07T00:33:53Z",
-        "merged": "2026-12-13T09:31:45Z"
-      },
-      "group": "4",
-      "order": 1
-    },
-    {
-      "issue": 65,
-      "title": "Phase 2 · 2 — Unpublished test fixtures in the build conventions",
-      "state": "CLOSED",
-      "stateReason": "COMPLETED",
-      "created": "2026-12-06",
-      "parent": 4,
-      "waitsOn": [],
-      "blocks": [
-        {
-          "issue": 8,
-          "state": "OPEN",
-          "hold": "enables"
-        },
-        {
-          "issue": 69,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-24T04:13:21Z",
-          "hold": "enables"
-        }
-      ],
-      "board": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/dashboard.html",
-      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/",
-      "branch": null,
-      "system": "build-and-ci-skeleton",
-      "step": "landed",
-      "detail": "Landed in PR #75.",
-      "since": "2026-12-22T15:03:04Z",
-      "updated": "2026-12-22T15:03:04Z",
-      "qa": [
-        {
-          "pass": 1,
-          "verdict": "changes-requested",
-          "date": "2026-12-22",
-          "at": "2026-12-22T01:49:41Z",
-          "findings": {
-            "test": 4,
-            "code": 0
-          },
-          "severity": {
-            "minor": 0,
-            "other": 4
-          },
-          "route": "remediation",
-          "startUnrecorded": true,
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/ca070e8d/tests/index.html",
-          "note": "The tests this review ran passed: 161 tests in 21 build-logic classes, none failed or skipped. 4 findings (4 other; 4 test), none in the code. They touch the check of the `.module` file for test fixtures and the proofs on sample projects."
-        },
-        {
-          "pass": 2,
-          "verdict": "changes-requested",
-          "date": "2026-12-22",
-          "at": "2026-12-22T02:15:04Z",
-          "findings": {
-            "test": 1,
-            "code": 0
-          },
-          "severity": {
-            "minor": 0,
-            "other": 1
-          },
-          "route": "re-plan-then-remediation",
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/949b5d33/tests/index.html",
-          "note": "The tests this review ran passed: 168 tests in 21 build-logic classes, none failed or skipped. 1 finding (1 other; 1 test), none in the code. It touches the skip of the three test-fixtures variants and the proofs on sample projects; the plan is revised before the fixes."
-        },
-        {
-          "pass": 3,
-          "verdict": "changes-requested",
-          "date": "2026-12-22",
-          "at": "2026-12-22T02:51:22Z",
-          "findings": {
-            "test": 6,
-            "code": 0
-          },
-          "severity": {
-            "minor": 0,
-            "other": 6
-          },
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/dda89436/tests/index.html",
-          "note": "The tests this review ran passed: 168 tests in 21 build-logic classes, none failed or skipped. 6 findings (6 other; 6 test), none in the code. They touch the skip of the three test-fixtures variants, the check of the `.module` file for test fixtures, the `testFixtures` excludes in detekt's configuration and the proofs on sample projects. This was the last review pass allowed, so how the findings are settled waits on you.",
-          "route": "on-the-spot",
-          "inPlace": "fixed"
-        }
-      ],
-      "qaMax": 3,
-      "status": "landed",
-      "fixOf": null,
-      "landed": {
-        "pr": 75,
-        "merge": "d2ad6104362d5219aa2f84bb39476ecb723f4aa1",
-        "version": null,
-        "date": "2026-12-22"
-      },
-      "reconciliation": {
-        "state": "as-built",
-        "landed": null,
-        "total": null
-      },
-      "active": false,
-      "systemName": "Build and CI skeleton",
-      "run": {
-        "visits": [
-          {
-            "step": "interview",
-            "label": "Interview · visit 1",
-            "family": "planning",
-            "shade": 33,
-            "from": "2026-12-21T22:10:35Z",
-            "to": "2026-12-21T22:32:58Z",
-            "ms": 1343000
-          },
-          {
-            "step": "interview",
-            "label": "Interview · visit 2",
-            "family": "planning",
-            "shade": 33,
-            "from": "2026-12-21T23:36:23Z",
-            "to": "2026-12-21T23:40:50Z",
-            "ms": 267000
-          },
-          {
-            "step": "research",
-            "label": "Research",
-            "family": "planning",
-            "shade": 67,
-            "from": "2026-12-21T23:40:50Z",
-            "to": "2026-12-21T23:40:50Z",
-            "ms": 0
-          },
-          {
-            "step": "plan",
-            "label": "Plan",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-21T23:40:50Z",
-            "to": "2026-12-22T00:31:49Z",
-            "ms": 3059000
-          },
-          {
-            "step": "branch",
-            "label": "Branch",
-            "family": "build",
-            "shade": 0,
-            "from": "2026-12-22T00:31:49Z",
-            "to": "2026-12-22T00:33:23Z",
-            "ms": 94000
-          },
-          {
-            "step": "implementation",
-            "label": "Implementation",
-            "family": "build",
-            "shade": 100,
-            "from": "2026-12-22T00:33:23Z",
-            "to": "2026-12-22T01:49:41Z",
-            "ms": 4578000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 1",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-22T01:49:41Z",
-            "to": "2026-12-22T01:49:41Z",
-            "ms": 0
-          },
-          {
-            "step": "remediation",
-            "label": "Correction",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-22T01:49:41Z",
-            "to": "2026-12-22T01:54:25Z",
-            "ms": 284000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 2",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-22T01:54:25Z",
-            "to": "2026-12-22T02:15:04Z",
-            "ms": 1239000
-          },
-          {
-            "step": "remediation",
-            "label": "Resolution of Quality Review 2",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-22T02:15:04Z",
-            "to": "2026-12-22T02:32:42Z",
-            "ms": 1058000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 3",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-22T02:33:20Z",
-            "to": "2026-12-22T02:51:22Z",
-            "ms": 1082000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction of Quality Review 3",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-22T02:54:29Z",
-            "to": "2026-12-22T03:00:08Z",
-            "ms": 339000
-          },
-          {
-            "step": "document",
-            "label": "Document",
-            "family": "landing",
-            "shade": 0,
-            "from": "2026-12-22T03:00:08Z",
-            "to": "2026-12-22T04:23:35Z",
-            "ms": 5007000
-          },
-          {
-            "step": "landing",
-            "label": "Landing",
-            "family": "landing",
-            "shade": 50,
-            "from": "2026-12-22T14:38:42Z",
-            "to": "2026-12-22T14:39:33Z",
-            "ms": 51000
-          },
-          {
-            "step": "merge",
-            "label": "Merge",
-            "family": "landing",
-            "shade": 100,
-            "from": "2026-12-22T14:39:33Z",
-            "to": "2026-12-22T14:50:36Z",
-            "ms": 663000
-          }
-        ],
-        "activeMs": 19064000,
-        "untimed": 1,
-        "rows": 7,
-        "asBuilt": {
-          "as-planned": 5,
-          "amended": 2
-        },
-        "qa": [
-          {
-            "pass": 1,
-            "verdict": "changes-requested",
-            "at": "2026-12-22T01:49:41Z",
-            "findings": {
-              "test": 4,
-              "code": 0
-            },
-            "route": "remediation"
-          },
-          {
-            "pass": 2,
-            "verdict": "changes-requested",
-            "at": "2026-12-22T02:15:04Z",
-            "findings": {
-              "test": 1,
-              "code": 0
-            },
-            "route": "re-plan-then-remediation"
-          },
-          {
-            "pass": 3,
-            "verdict": "changes-requested",
-            "at": "2026-12-22T02:51:22Z",
-            "findings": {
-              "test": 6,
-              "code": 0
-            },
-            "route": "on-the-spot"
-          }
-        ],
-        "sized": "2026-12-21T22:10:35Z",
-        "merged": "2026-12-22T14:50:36Z"
-      },
-      "group": "4",
-      "order": 2
-    },
-    {
-      "issue": 66,
-      "title": "Phase 2 · 3 — Ids and validated names",
-      "state": "CLOSED",
-      "stateReason": "COMPLETED",
-      "created": "2026-12-06",
-      "parent": 4,
-      "waitsOn": [
-        {
-          "issue": 64,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-13T09:31:46Z",
-          "build": "clear",
-          "locality": "local-repository"
-        }
-      ],
-      "blocks": [
-        {
-          "issue": 69,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-24T04:13:21Z",
-          "hold": "enables"
-        },
-        {
-          "issue": 68,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-23T21:20:11Z",
-          "hold": "enables"
-        },
-        {
-          "issue": 67,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-22T22:07:42Z",
-          "hold": "enables"
-        }
-      ],
-      "board": "1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/dashboard.html",
-      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/",
-      "branch": null,
-      "system": "ids-and-names",
-      "step": "landed",
-      "detail": "Landed in PR #77.",
-      "since": "2026-12-22T18:17:50Z",
-      "updated": "2026-12-22T18:17:50Z",
-      "qa": [
-        {
-          "pass": 1,
-          "verdict": "approved",
-          "date": "2026-12-22",
-          "at": "2026-12-22T17:01:07Z",
-          "findings": {
-            "test": 0,
-            "code": 0
-          },
-          "severity": {
-            "minor": 0,
-            "other": 0
-          },
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/ca070e8d/tests/index.html"
-        }
-      ],
-      "qaMax": 3,
-      "status": "landed",
-      "fixOf": null,
-      "landed": {
-        "pr": 77,
-        "merge": "3a97b4a2a8de988f454c49c4bd7a98a143038309",
-        "version": null,
-        "date": "2026-12-22"
-      },
-      "reconciliation": {
-        "state": "as-built",
-        "landed": null,
-        "total": null
-      },
-      "active": false,
-      "systemName": "Ids and names",
-      "run": {
-        "visits": [
-          {
-            "step": "interview",
-            "label": "Interview · visit 1",
-            "family": "planning",
-            "shade": 33,
-            "from": "2026-12-22T15:20:20Z",
-            "to": "2026-12-22T15:33:09Z",
-            "ms": 769000
-          },
-          {
-            "step": "interview",
-            "label": "Interview · visit 2",
-            "family": "planning",
-            "shade": 33,
-            "from": "2026-12-22T16:12:01Z",
-            "to": "2026-12-22T16:14:53Z",
-            "ms": 172000
-          },
-          {
-            "step": "research",
-            "label": "Research",
-            "family": "planning",
-            "shade": 67,
-            "from": "2026-12-22T16:14:53Z",
-            "to": "2026-12-22T16:14:53Z",
-            "ms": 0
-          },
-          {
-            "step": "plan",
-            "label": "Plan",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-22T16:14:53Z",
-            "to": "2026-12-22T16:45:23Z",
-            "ms": 1830000
-          },
-          {
-            "step": "branch",
-            "label": "Branch",
-            "family": "build",
-            "shade": 0,
-            "from": "2026-12-22T16:45:23Z",
-            "to": "2026-12-22T16:46:22Z",
-            "ms": 59000
-          },
-          {
-            "step": "implementation",
-            "label": "Implementation",
-            "family": "build",
-            "shade": 100,
-            "from": "2026-12-22T16:46:22Z",
-            "to": "2026-12-22T16:57:47Z",
-            "ms": 685000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 1",
-            "family": "checking",
-            "shade": 50,
-            "from": "2026-12-22T16:57:47Z",
-            "to": "2026-12-22T17:01:07Z",
-            "ms": 200000
-          },
-          {
-            "step": "document",
-            "label": "Document",
-            "family": "landing",
-            "shade": 0,
-            "from": "2026-12-22T17:01:07Z",
-            "to": "2026-12-22T18:00:15Z",
-            "ms": 3548000
-          },
-          {
-            "step": "landing",
-            "label": "Landing",
-            "family": "landing",
-            "shade": 50,
-            "from": "2026-12-22T18:00:15Z",
-            "to": "2026-12-22T18:01:05Z",
-            "ms": 50000
-          },
-          {
-            "step": "merge",
-            "label": "Merge",
-            "family": "landing",
-            "shade": 100,
-            "from": "2026-12-22T18:01:05Z",
-            "to": "2026-12-22T18:13:30Z",
-            "ms": 745000
-          }
-        ],
-        "activeMs": 8058000,
-        "untimed": 1,
-        "rows": 10,
-        "asBuilt": {
-          "as-planned": 10
-        },
-        "qa": [
-          {
-            "pass": 1,
-            "verdict": "approved",
-            "at": "2026-12-22T17:01:07Z",
-            "findings": {
-              "test": 0,
-              "code": 0
-            },
-            "route": null
-          }
-        ],
-        "sized": "2026-12-22T15:20:20Z",
-        "merged": "2026-12-22T18:13:30Z"
-      },
-      "group": "4",
-      "order": 3
-    },
-    {
-      "issue": 67,
-      "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
-      "state": "CLOSED",
-      "stateReason": "COMPLETED",
-      "created": "2026-12-06",
-      "parent": 4,
-      "waitsOn": [
-        {
-          "issue": 66,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-22T18:13:31Z",
-          "build": "clear",
-          "locality": "local-repository"
-        }
-      ],
-      "blocks": [
-        {
-          "issue": 72,
-          "state": "OPEN",
-          "hold": "enables"
-        },
-        {
-          "issue": 70,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-25T06:48:35Z",
-          "hold": "enables"
-        }
-      ],
-      "board": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html",
-      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/",
-      "branch": null,
-      "system": "text-codecs",
-      "step": "landed",
-      "detail": "Landed in PR #78.",
-      "since": "2026-12-22T22:11:03Z",
-      "updated": "2026-12-22T22:11:03Z",
-      "qa": [
-        {
-          "pass": 1,
-          "verdict": "changes-requested",
-          "date": "2026-12-22",
-          "at": "2026-12-22T20:29:18Z",
-          "findings": {
-            "test": 5,
-            "code": 2
-          },
-          "severity": {
-            "minor": 5,
-            "other": 2
-          },
-          "route": "remediation",
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/ca070e8d/tests/index.html",
-          "note": "The tests this review ran passed: 293 tests, none failed or skipped. Asked for: a parser sample in the documentation corrected, because it throws where the contract says a parser never does; one assertion on a JDA mention; and four gaps in the tests closed. The findings touch the parse-only interface, the id codecs, the list codec and the round-trip tests."
-        },
-        {
-          "pass": 2,
-          "verdict": "changes-requested",
-          "date": "2026-12-22",
-          "at": "2026-12-22T20:37:38Z",
-          "findings": {
-            "test": 6,
-            "code": 0
-          },
-          "severity": {
-            "minor": 5,
-            "other": 1
-          },
-          "route": "remediation",
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/949b5d33/tests/index.html",
-          "note": "The tests this review ran passed: 295 tests, none failed or skipped, and no code defect was found. Asked for: six gaps in the tests closed. They are the gating set's refusals for the duration, enumeration and list codecs; a wire name function that throws; mentions with an empty body; a list and an enumeration checked across the module boundary; literal rows for the shared failure helpers; and the cost the list codec's documentation claims, for one huge item. The findings touch the scalar codecs, the id codecs, the list codec, the round-trip tests and the cross-module check."
-        },
-        {
-          "pass": 3,
-          "verdict": "approved",
-          "date": "2026-12-22",
-          "at": "2026-12-22T20:45:41Z",
-          "findings": {
-            "test": 0,
-            "code": 0
-          },
-          "severity": {
-            "minor": 0,
-            "other": 0
-          },
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dda89436/tests/index.html"
-        }
-      ],
-      "qaMax": 3,
-      "status": "landed",
-      "fixOf": null,
-      "landed": {
-        "pr": 78,
-        "merge": "a782cccedd6f705478107669cdbcb36bf5babee9",
-        "version": null,
-        "date": "2026-12-22"
-      },
-      "reconciliation": {
-        "state": "as-built",
-        "landed": null,
-        "total": null
-      },
-      "active": false,
-      "systemName": "Text parsing and codecs",
-      "run": {
-        "visits": [
-          {
-            "step": "plan",
-            "label": "Plan · visit 1",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-22T18:41:21Z",
-            "to": "2026-12-22T19:08:56Z",
-            "ms": 1655000
-          },
-          {
-            "step": "plan",
-            "label": "Plan · visit 2",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-22T19:16:44Z",
-            "to": "2026-12-22T19:54:49Z",
-            "ms": 2285000
-          },
-          {
-            "step": "branch",
-            "label": "Branch",
-            "family": "build",
-            "shade": 0,
-            "from": "2026-12-22T19:54:49Z",
-            "to": "2026-12-22T19:55:46Z",
-            "ms": 57000
-          },
-          {
-            "step": "implementation",
-            "label": "Implementation",
-            "family": "build",
-            "shade": 100,
-            "from": "2026-12-22T19:55:46Z",
-            "to": "2026-12-22T20:22:28Z",
-            "ms": 1602000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 1",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-22T20:22:28Z",
-            "to": "2026-12-22T20:29:18Z",
-            "ms": 410000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-22T20:29:18Z",
-            "to": "2026-12-22T20:32:10Z",
-            "ms": 172000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 2",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-22T20:32:10Z",
-            "to": "2026-12-22T20:37:38Z",
-            "ms": 328000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction of Quality Review 2",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-22T20:37:38Z",
-            "to": "2026-12-22T20:41:02Z",
-            "ms": 204000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 3",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-22T20:41:02Z",
-            "to": "2026-12-22T20:45:41Z",
-            "ms": 279000
-          },
-          {
-            "step": "document",
-            "label": "Document",
-            "family": "landing",
-            "shade": 0,
-            "from": "2026-12-22T20:45:41Z",
-            "to": "2026-12-22T21:57:44Z",
-            "ms": 4323000
-          },
-          {
-            "step": "landing",
-            "label": "Landing",
-            "family": "landing",
-            "shade": 50,
-            "from": "2026-12-22T21:57:44Z",
-            "to": "2026-12-22T21:58:16Z",
-            "ms": 32000
-          },
-          {
-            "step": "merge",
-            "label": "Merge",
-            "family": "landing",
-            "shade": 100,
-            "from": "2026-12-22T21:58:16Z",
-            "to": "2026-12-22T22:07:41Z",
-            "ms": 565000
-          }
-        ],
-        "activeMs": 11912000,
-        "untimed": 2,
-        "rows": 11,
-        "asBuilt": {
-          "as-planned": 9,
-          "amended": 2
-        },
-        "qa": [
-          {
-            "pass": 1,
-            "verdict": "changes-requested",
-            "at": "2026-12-22T20:29:18Z",
-            "findings": {
-              "test": 5,
-              "code": 2
-            },
-            "route": "remediation"
-          },
-          {
-            "pass": 2,
-            "verdict": "changes-requested",
-            "at": "2026-12-22T20:37:38Z",
-            "findings": {
-              "test": 6,
-              "code": 0
-            },
-            "route": "remediation"
-          },
-          {
-            "pass": 3,
-            "verdict": "approved",
-            "at": "2026-12-22T20:45:41Z",
-            "findings": {
-              "test": 0,
-              "code": 0
-            },
-            "route": null
-          }
-        ],
-        "sized": "2026-12-22T18:41:21Z",
-        "merged": "2026-12-22T22:07:41Z"
-      },
-      "group": "4",
-      "order": 4
-    },
-    {
-      "issue": 68,
-      "title": "Phase 2 · 5 — Named logging events and their emitter",
-      "state": "CLOSED",
-      "stateReason": "COMPLETED",
-      "created": "2026-12-06",
-      "parent": 4,
-      "waitsOn": [
-        {
-          "issue": 66,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-22T18:13:31Z",
-          "build": "clear",
-          "locality": "local-repository"
-        }
-      ],
-      "blocks": [
-        {
-          "issue": 6,
-          "state": "OPEN",
-          "hold": "enables"
-        },
-        {
-          "issue": 5,
-          "state": "OPEN",
-          "hold": "enables"
-        },
-        {
-          "issue": 72,
-          "state": "OPEN",
-          "hold": "enables"
-        }
-      ],
-      "board": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html",
-      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/",
-      "branch": null,
-      "system": "logging-events",
-      "step": "landed",
-      "detail": "Landed in PR #80.",
-      "since": "2026-12-23T21:42:06Z",
-      "updated": "2026-12-23T21:42:06Z",
-      "qa": [
-        {
-          "pass": 1,
-          "verdict": "changes-requested",
-          "date": "2026-12-23",
-          "at": "2026-12-23T18:38:40Z",
-          "findings": {
-            "test": 4,
-            "code": 0
-          },
-          "severity": {
-            "minor": 0,
-            "other": 4
-          },
-          "route": "remediation",
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/ca070e8d/tests/index.html",
-          "note": "The code matches the plan, with no finding. The test results this review read are those of the build's closing check, on the same sources, and none failed. Asked for: four gaps in the tests closed. `debug`, `info`, `warn` and `error` are not each tested with a message, a cause and a field; no test covers failures that come together in one event; some of the characters `logText` replaces are never given to it; and the gating set covers only the plain case. The findings touch the emitter and the typed fields."
-        },
-        {
-          "pass": 2,
-          "verdict": "changes-requested",
-          "date": "2026-12-23",
-          "at": "2026-12-23T18:47:29Z",
-          "findings": {
-            "test": 3,
-            "code": 0
-          },
-          "severity": {
-            "minor": 1,
-            "other": 2
-          },
-          "route": "remediation",
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/949b5d33/tests/index.html",
-          "note": "The code has no finding, and the four test gaps of Quality Review 1 are closed. All tests ran in this review and passed. Asked for: three small gaps in the tests closed. No test shows that a message longer than a text field's limit is logged whole; none shows that a level check that fails is reported; and the two characters beside the surrogate range are never given to `logText`. The first two touch the emitter, the third the typed fields."
-        },
-        {
-          "pass": 3,
-          "verdict": "changes-requested",
-          "date": "2026-12-23",
-          "at": "2026-12-23T18:55:41Z",
-          "findings": {
-            "test": 1,
-            "code": 0
-          },
-          "severity": {
-            "minor": 0,
-            "other": 1
-          },
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dda89436/tests/index.html",
-          "note": "The code has no finding, and the three test gaps of Quality Review 2 are closed. All tests ran in this review and passed. One finding is left: the gating set reaches only part of the logging package, through the two cases of `EventLogGatingTest`, and the component set covers the rest. It touches the emitter, the typed fields and the catalogue.",
-          "route": "on-the-spot",
-          "inPlace": "fixed"
-        }
-      ],
-      "qaMax": 3,
-      "status": "landed",
-      "fixOf": null,
-      "landed": {
-        "pr": 80,
-        "merge": "685a367e103163bb9b69908a9f488fcdf9249663",
-        "version": null,
-        "date": "2026-12-23"
-      },
-      "reconciliation": {
-        "state": "as-built",
-        "landed": null,
-        "total": null
-      },
-      "active": false,
-      "systemName": "Logging events",
-      "run": {
-        "visits": [
-          {
-            "step": "plan",
-            "label": "Plan · visit 1",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-23T13:10:14Z",
-            "to": "2026-12-23T13:37:43Z",
-            "ms": 1649000
-          },
-          {
-            "step": "plan",
-            "label": "Plan · visit 2",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-23T16:49:39Z",
-            "to": "2026-12-23T16:51:30Z",
-            "ms": 111000
-          },
-          {
-            "step": "research",
-            "label": "Research · visit 1",
-            "family": "planning",
-            "shade": 50,
-            "from": "2026-12-23T16:51:30Z",
-            "to": "2026-12-23T17:24:32Z",
-            "ms": 1982000
-          },
-          {
-            "step": "research",
-            "label": "Research · visit 2",
-            "family": "planning",
-            "shade": 50,
-            "from": "2026-12-23T17:28:27Z",
-            "to": "2026-12-23T17:29:33Z",
-            "ms": 66000
-          },
-          {
-            "step": "plan",
-            "label": "Plan · visit 3",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-23T17:29:33Z",
-            "to": "2026-12-23T18:12:34Z",
-            "ms": 2581000
-          },
-          {
-            "step": "branch",
-            "label": "Branch",
-            "family": "build",
-            "shade": 0,
-            "from": "2026-12-23T18:12:34Z",
-            "to": "2026-12-23T18:14:02Z",
-            "ms": 88000
-          },
-          {
-            "step": "implementation",
-            "label": "Implementation",
-            "family": "build",
-            "shade": 100,
-            "from": "2026-12-23T18:14:02Z",
-            "to": "2026-12-23T18:31:18Z",
-            "ms": 1036000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 1",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-23T18:31:18Z",
-            "to": "2026-12-23T18:38:40Z",
-            "ms": 442000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-23T18:38:40Z",
-            "to": "2026-12-23T18:40:34Z",
-            "ms": 114000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 2",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-23T18:40:34Z",
-            "to": "2026-12-23T18:47:29Z",
-            "ms": 415000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction of Quality Review 2",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-23T18:47:29Z",
-            "to": "2026-12-23T18:48:54Z",
-            "ms": 85000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 3",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-23T18:48:54Z",
-            "to": "2026-12-23T18:55:41Z",
-            "ms": 407000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction of Quality Review 3",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-23T19:45:16Z",
-            "to": "2026-12-23T19:56:09Z",
-            "ms": 653000
-          },
-          {
-            "step": "document",
-            "label": "Document · visit 1",
-            "family": "landing",
-            "shade": 0,
-            "from": "2026-12-23T19:56:09Z",
-            "to": "2026-12-23T20:12:30Z",
-            "ms": 981000
-          },
-          {
-            "step": "document",
-            "label": "Document · visit 2",
-            "family": "landing",
-            "shade": 0,
-            "from": "2026-12-23T20:27:12Z",
-            "to": "2026-12-23T21:09:59Z",
-            "ms": 2567000
-          },
-          {
-            "step": "landing",
-            "label": "Landing",
-            "family": "landing",
-            "shade": 50,
-            "from": "2026-12-23T21:09:59Z",
-            "to": "2026-12-23T21:10:43Z",
-            "ms": 44000
-          },
-          {
-            "step": "merge",
-            "label": "Merge",
-            "family": "landing",
-            "shade": 100,
-            "from": "2026-12-23T21:10:43Z",
-            "to": "2026-12-23T21:20:10Z",
-            "ms": 567000
-          }
-        ],
-        "activeMs": 13788000,
-        "untimed": 1,
-        "rows": 12,
-        "asBuilt": {
-          "as-planned": 12
-        },
-        "qa": [
-          {
-            "pass": 1,
-            "verdict": "changes-requested",
-            "at": "2026-12-23T18:38:40Z",
-            "findings": {
-              "test": 4,
-              "code": 0
-            },
-            "route": "remediation"
-          },
-          {
-            "pass": 2,
-            "verdict": "changes-requested",
-            "at": "2026-12-23T18:47:29Z",
-            "findings": {
-              "test": 3,
-              "code": 0
-            },
-            "route": "remediation"
-          },
-          {
-            "pass": 3,
-            "verdict": "changes-requested",
-            "at": "2026-12-23T18:55:41Z",
-            "findings": {
-              "test": 1,
-              "code": 0
-            },
-            "route": "on-the-spot"
-          }
-        ],
-        "sized": "2026-12-23T13:10:14Z",
-        "merged": "2026-12-23T21:20:10Z"
-      },
-      "group": "4",
-      "order": 5
-    },
-    {
-      "issue": 69,
-      "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
-      "state": "CLOSED",
-      "stateReason": "COMPLETED",
-      "created": "2026-12-06",
-      "parent": 4,
-      "waitsOn": [
-        {
-          "issue": 66,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-22T18:13:31Z",
-          "build": "clear",
-          "locality": "local-repository"
-        },
-        {
-          "issue": 65,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-22T14:50:39Z",
-          "build": "clear",
-          "locality": "local-repository"
-        }
-      ],
-      "blocks": [
-        {
-          "issue": 71,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-24T15:34:42Z",
-          "hold": "enables"
-        },
-        {
-          "issue": 70,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-25T06:48:35Z",
-          "hold": "enables"
-        }
-      ],
-      "board": "1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
-      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/",
-      "branch": null,
-      "system": "storage",
-      "step": "landed",
-      "detail": "Landed in PR #84.",
-      "since": "2026-12-24T04:18:35Z",
-      "updated": "2026-12-24T04:18:35Z",
-      "qa": [
-        {
-          "pass": 1,
-          "verdict": "changes-requested",
-          "date": "2026-12-24",
-          "at": "2026-12-24T02:37:58Z",
-          "findings": {
-            "test": 4,
-            "code": 0
-          },
-          "severity": {
-            "minor": 0,
-            "other": 4
-          },
-          "route": "remediation",
-          "note": "The code has no finding. All 457 tests of `bottools-core` ran in this review and passed. Asked for: four places where the tests are thin made stronger. The findings touch the contract suite, the in-memory store, the paging contract and the names of datasets."
-        },
-        {
-          "pass": 2,
-          "verdict": "changes-requested",
-          "date": "2026-12-24",
-          "at": "2026-12-24T02:46:11Z",
-          "findings": {
-            "test": 1,
-            "code": 0
-          },
-          "severity": {
-            "minor": 0,
-            "other": 1
-          },
-          "route": "remediation",
-          "note": "The code has no finding. The six test classes this review reports ran and passed, 46 cases. Asked for: the gating set made to cover more. Of the six kinds of `StorageException` it builds only `NotFound` and `Busy`, and it checks none of three refusals: a `Conflict` with a blank reason, a `Corrupt` with a blank detail and a `JobState` with a negative count of failures. The finding touches the storage failures and the job state store."
-        },
-        {
-          "pass": 3,
-          "verdict": "changes-requested",
-          "date": "2026-12-24",
-          "at": "2026-12-24T02:53:07Z",
-          "findings": {
-            "test": 4,
-            "code": 1
-          },
-          "severity": {
-            "minor": 1,
-            "other": 4
-          },
-          "note": "No defect was found in the code. All 480 tests of `bottools-core` ran in this review and passed. Asked for: four gaps in the tests closed, chiefly in the gating set, and one sentence of the as-built record, which claims too much, narrowed. Gaps in the tests of paging, of a job's times and of the scan of a guild's entries are among them. The findings touch the storage failures, the contract suite, the paging contract and the job state store.",
-          "route": "remediation"
-        }
-      ],
-      "qaMax": 3,
-      "status": "landed",
-      "fixOf": null,
-      "landed": {
-        "pr": 84,
-        "merge": "beedfda1add0302d131269eed6a24b318e115ba7",
-        "version": null,
-        "date": "2026-12-24"
-      },
-      "reconciliation": {
-        "state": "as-built",
-        "landed": null,
-        "total": null
-      },
-      "active": false,
-      "systemName": "Storage",
-      "run": {
-        "visits": [
-          {
-            "step": "interview",
-            "label": "Interview · visit 1",
-            "family": "planning",
-            "shade": 33,
-            "from": "2026-12-24T00:15:57Z",
-            "to": "2026-12-24T00:39:01Z",
-            "ms": 1384000
-          },
-          {
-            "step": "interview",
-            "label": "Interview · visit 2",
-            "family": "planning",
-            "shade": 33,
-            "from": "2026-12-24T01:02:07Z",
-            "to": "2026-12-24T01:02:50Z",
-            "ms": 43000
-          },
-          {
-            "step": "research",
-            "label": "Research",
-            "family": "planning",
-            "shade": 67,
-            "from": "2026-12-24T01:02:50Z",
-            "to": "2026-12-24T01:02:50Z",
-            "ms": 0
-          },
-          {
-            "step": "plan",
-            "label": "Plan",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-24T01:02:50Z",
-            "to": "2026-12-24T02:11:56Z",
-            "ms": 4146000
-          },
-          {
-            "step": "branch",
-            "label": "Branch",
-            "family": "build",
-            "shade": 0,
-            "from": "2026-12-24T02:11:56Z",
-            "to": "2026-12-24T02:13:11Z",
-            "ms": 75000
-          },
-          {
-            "step": "implementation",
-            "label": "Implementation",
-            "family": "build",
-            "shade": 100,
-            "from": "2026-12-24T02:13:11Z",
-            "to": "2026-12-24T02:29:34Z",
-            "ms": 983000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 1",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-24T02:29:34Z",
-            "to": "2026-12-24T02:37:58Z",
-            "ms": 504000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-24T02:37:58Z",
-            "to": "2026-12-24T02:40:58Z",
-            "ms": 180000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 2",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-24T02:40:58Z",
-            "to": "2026-12-24T02:46:11Z",
-            "ms": 313000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction of Quality Review 2",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-24T02:46:11Z",
-            "to": "2026-12-24T02:47:27Z",
-            "ms": 76000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 3",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-24T02:47:27Z",
-            "to": "2026-12-24T02:53:07Z",
-            "ms": 340000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction of Quality Review 3",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-24T02:56:21Z",
-            "to": "2026-12-24T02:58:55Z",
-            "ms": 154000
-          },
-          {
-            "step": "document",
-            "label": "Document",
-            "family": "landing",
-            "shade": 0,
-            "from": "2026-12-24T02:58:55Z",
-            "to": "2026-12-24T04:01:59Z",
-            "ms": 3784000
-          },
-          {
-            "step": "landing",
-            "label": "Landing",
-            "family": "landing",
-            "shade": 50,
-            "from": "2026-12-24T04:01:59Z",
-            "to": "2026-12-24T04:02:39Z",
-            "ms": 40000
-          },
-          {
-            "step": "merge",
-            "label": "Merge",
-            "family": "landing",
-            "shade": 100,
-            "from": "2026-12-24T04:02:39Z",
-            "to": "2026-12-24T04:13:20Z",
-            "ms": 641000
-          }
-        ],
-        "activeMs": 12663000,
-        "untimed": 1,
-        "rows": 13,
-        "asBuilt": {
-          "as-planned": 12,
-          "amended": 1
-        },
-        "qa": [
-          {
-            "pass": 1,
-            "verdict": "changes-requested",
-            "at": "2026-12-24T02:37:58Z",
-            "findings": {
-              "test": 4,
-              "code": 0
-            },
-            "route": "remediation"
-          },
-          {
-            "pass": 2,
-            "verdict": "changes-requested",
-            "at": "2026-12-24T02:46:11Z",
-            "findings": {
-              "test": 1,
-              "code": 0
-            },
-            "route": "remediation"
-          },
-          {
-            "pass": 3,
-            "verdict": "changes-requested",
-            "at": "2026-12-24T02:53:07Z",
-            "findings": {
-              "test": 4,
-              "code": 1
-            },
-            "route": "remediation"
-          }
-        ],
-        "sized": "2026-12-24T00:15:57Z",
-        "merged": "2026-12-24T04:13:20Z"
-      },
-      "group": "4",
-      "order": 6
-    },
-    {
-      "issue": 70,
-      "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
-      "state": "CLOSED",
-      "stateReason": "COMPLETED",
-      "created": "2026-12-06",
-      "parent": 4,
-      "waitsOn": [
-        {
-          "issue": 69,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-24T04:13:21Z",
-          "build": "clear",
-          "locality": "local-repository"
-        },
-        {
-          "issue": 67,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-22T22:07:42Z",
-          "build": "clear",
-          "locality": "local-repository"
-        }
-      ],
-      "blocks": [
-        {
-          "issue": 7,
-          "state": "OPEN",
-          "hold": "enables"
-        },
-        {
-          "issue": 5,
-          "state": "OPEN",
-          "hold": "enables"
-        }
-      ],
-      "board": "1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/dashboard.html",
-      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/",
-      "branch": null,
-      "system": "settings",
-      "step": "landed",
-      "detail": "Landed in PR #92.",
-      "since": "2026-12-25T06:54:23Z",
-      "updated": "2026-12-25T06:54:23Z",
-      "qa": [
-        {
-          "pass": 1,
-          "verdict": "changes-requested",
-          "date": "2026-12-25",
-          "at": "2026-12-25T02:26:22Z",
-          "findings": {},
-          "severity": {
-            "minor": 2,
-            "other": 1
-          },
-          "route": "remediation",
-          "note": "The code has no finding. All 722 tests of the three modules this review ran passed, and none was skipped. Asked for: three gaps in the tests closed. They are the refusals given to a caller that is already cancelled, the refusals in the gating set, and the message of a refused write. The findings touch the tests against `InMemoryStorage`."
-        },
-        {
-          "pass": 2,
-          "verdict": "approved",
-          "date": "2026-12-25",
-          "at": "2026-12-25T02:33:09Z",
-          "findings": {},
-          "severity": {
-            "minor": 0,
-            "other": 0
-          }
-        }
-      ],
-      "qaMax": 3,
-      "status": "landed",
-      "fixOf": null,
-      "landed": {
-        "pr": 92,
-        "merge": "29de98e2d7ac7ab9bfe9e753ead0417dcbd087ef",
-        "version": null,
-        "date": "2026-12-25"
-      },
-      "reconciliation": {
-        "state": "as-built",
-        "landed": null,
-        "total": null
-      },
-      "active": false,
-      "systemName": "Settings",
-      "run": {
-        "visits": [
-          {
-            "step": "interview",
-            "label": "Interview",
-            "family": "planning",
-            "shade": 33,
-            "from": "2026-12-24T16:27:52Z",
-            "to": "2026-12-24T16:45:30Z",
-            "ms": 1058000
-          },
-          {
-            "step": "research",
-            "label": "Research",
-            "family": "planning",
-            "shade": 67,
-            "from": "2026-12-24T16:45:30Z",
-            "to": "2026-12-24T16:45:30Z",
-            "ms": 0
-          },
-          {
-            "step": "plan",
-            "label": "Plan · visit 1",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-24T16:45:30Z",
-            "to": "2026-12-24T16:51:53Z",
-            "ms": 383000
-          },
-          {
-            "step": "plan",
-            "label": "Plan · visit 2",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-25T01:36:30Z",
-            "to": "2026-12-25T02:07:24Z",
-            "ms": 1854000
-          },
-          {
-            "step": "plan",
-            "label": "Plan · visit 3",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-25T02:09:04Z",
-            "to": "2026-12-25T02:11:37Z",
-            "ms": 153000
-          },
-          {
-            "step": "branch",
-            "label": "Branch",
-            "family": "build",
-            "shade": 0,
-            "from": "2026-12-25T02:11:37Z",
-            "to": "2026-12-25T02:13:30Z",
-            "ms": 113000
-          },
-          {
-            "step": "implementation",
-            "label": "Implementation",
-            "family": "build",
-            "shade": 100,
-            "from": "2026-12-25T02:13:30Z",
-            "to": "2026-12-25T02:21:17Z",
-            "ms": 467000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 1",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-25T02:21:17Z",
-            "to": "2026-12-25T02:26:22Z",
-            "ms": 305000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-25T02:26:22Z",
-            "to": "2026-12-25T02:28:45Z",
-            "ms": 143000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 2",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-25T02:28:45Z",
-            "to": "2026-12-25T02:33:09Z",
-            "ms": 264000
-          },
-          {
-            "step": "document",
-            "label": "Document",
-            "family": "landing",
-            "shade": 0,
-            "from": "2026-12-25T02:33:09Z",
-            "to": "2026-12-25T03:30:16Z",
-            "ms": 3427000
-          },
-          {
-            "step": "landing",
-            "label": "Landing",
-            "family": "landing",
-            "shade": 50,
-            "from": "2026-12-25T03:30:16Z",
-            "to": "2026-12-25T03:31:27Z",
-            "ms": 71000
-          },
-          {
-            "step": "merge",
-            "label": "Merge",
-            "family": "landing",
-            "shade": 100,
-            "from": "2026-12-25T03:31:27Z",
-            "to": "2026-12-25T06:48:34Z",
-            "ms": 11827000
-          }
-        ],
-        "activeMs": 20065000,
-        "untimed": 1,
-        "rows": 8,
-        "asBuilt": {
-          "as-planned": 7,
-          "amended": 1
-        },
-        "qa": [
-          {
-            "pass": 1,
-            "verdict": "changes-requested",
-            "at": "2026-12-25T02:26:22Z",
-            "findings": {},
-            "route": "remediation"
-          },
-          {
-            "pass": 2,
-            "verdict": "approved",
-            "at": "2026-12-25T02:33:09Z",
-            "findings": {},
-            "route": null
-          }
-        ],
-        "sized": "2026-12-24T16:27:52Z",
-        "merged": "2026-12-25T06:48:34Z"
-      },
-      "group": "4",
-      "order": 7
-    },
-    {
-      "issue": 71,
-      "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
-      "state": "CLOSED",
-      "stateReason": "COMPLETED",
-      "created": "2026-12-06",
-      "parent": 4,
-      "waitsOn": [
-        {
-          "issue": 69,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-24T04:13:21Z",
-          "build": "clear",
-          "locality": "local-repository"
-        }
-      ],
-      "blocks": [
-        {
-          "issue": 7,
-          "state": "OPEN",
-          "hold": "enables"
-        },
-        {
-          "issue": 6,
-          "state": "OPEN",
-          "hold": "enables"
-        }
-      ],
-      "board": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dashboard.html",
-      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/",
-      "branch": null,
-      "system": "storage",
-      "step": "landed",
-      "detail": "Landed in PR #90.",
-      "since": "2026-12-24T15:39:37Z",
-      "updated": "2026-12-24T15:39:37Z",
-      "qa": [
-        {
-          "pass": 1,
-          "verdict": "changes-requested",
-          "date": "2026-12-24",
-          "at": "2026-12-24T06:53:40Z",
-          "findings": {
-            "test": 4,
-            "code": 0
-          },
-          "severity": {
-            "minor": 0,
-            "other": 4
-          },
-          "route": "remediation",
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/ca070e8d/tests/index.html",
-          "note": "No fault in the code. Asked for: three more cases in the gating set, for the order of texts by their UTF-8 bytes, for a paused subscription that stays paused whatever is recorded for it, and for the cut of a stored time to its millisecond; and a load case that also times the pages read after a position, not only the first page of a scan."
-        },
-        {
-          "pass": 2,
-          "verdict": "changes-requested",
-          "date": "2026-12-24",
-          "at": "2026-12-24T07:01:19Z",
-          "findings": {
-            "test": 2,
-            "code": 0
-          },
-          "severity": {
-            "minor": 0,
-            "other": 2
-          },
-          "route": "remediation",
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/949b5d33/tests/index.html",
-          "note": "No fault in the code. Asked for: the load case also times the pages read after a position that stands deep in the data, for the two subscription reads, due and by guild, and for the two entry scans, by plugin and by guild."
-        },
-        {
-          "pass": 3,
-          "verdict": "changes-requested",
-          "date": "2026-12-24",
-          "at": "2026-12-24T07:13:33Z",
-          "findings": {
-            "test": 2,
-            "code": 0
-          },
-          "severity": {
-            "minor": 0,
-            "other": 2
-          },
-          "route": "remediation",
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dda89436/tests/index.html",
-          "note": "No fault in the code. Asked for: cases for the page helpers, on a collection that throws and on one that is buffered; and a case on the cost of a due read behind paused rows."
-        }
-      ],
-      "qaMax": 3,
-      "status": "landed",
-      "fixOf": null,
-      "landed": {
-        "pr": 90,
-        "merge": "8224a777693f7773dc284231bf987d31f00798c0",
-        "version": null,
-        "date": "2026-12-24"
-      },
-      "reconciliation": {
-        "state": "as-built",
-        "landed": null,
-        "total": null
-      },
-      "active": false,
-      "systemName": "Storage",
-      "run": {
-        "visits": [
-          {
-            "step": "interview",
-            "label": "Interview · visit 1",
-            "family": "planning",
-            "shade": 33,
-            "from": "2026-12-24T04:24:45Z",
-            "to": "2026-12-24T04:24:52Z",
-            "ms": 7000
-          },
-          {
-            "step": "interview",
-            "label": "Interview · visit 2",
-            "family": "planning",
-            "shade": 33,
-            "from": "2026-12-24T04:27:41Z",
-            "to": "2026-12-24T04:52:04Z",
-            "ms": 1463000
-          },
-          {
-            "step": "interview",
-            "label": "Interview · visit 3",
-            "family": "planning",
-            "shade": 33,
-            "from": "2026-12-24T05:06:23Z",
-            "to": "2026-12-24T05:07:00Z",
-            "ms": 37000
-          },
-          {
-            "step": "research",
-            "label": "Research",
-            "family": "planning",
-            "shade": 67,
-            "from": "2026-12-24T05:07:00Z",
-            "to": "2026-12-24T05:07:00Z",
-            "ms": 0
-          },
-          {
-            "step": "plan",
-            "label": "Plan",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-24T05:07:00Z",
-            "to": "2026-12-24T06:29:18Z",
-            "ms": 4938000
-          },
-          {
-            "step": "branch",
-            "label": "Branch",
-            "family": "build",
-            "shade": 0,
-            "from": "2026-12-24T06:29:18Z",
-            "to": "2026-12-24T06:30:37Z",
-            "ms": 79000
-          },
-          {
-            "step": "implementation",
-            "label": "Implementation",
-            "family": "build",
-            "shade": 100,
-            "from": "2026-12-24T06:30:37Z",
-            "to": "2026-12-24T06:47:09Z",
-            "ms": 992000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 1",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-24T06:47:09Z",
-            "to": "2026-12-24T06:53:40Z",
-            "ms": 391000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-24T06:53:40Z",
-            "to": "2026-12-24T06:54:42Z",
-            "ms": 62000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 2",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-24T06:54:42Z",
-            "to": "2026-12-24T07:01:19Z",
-            "ms": 397000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction of Quality Review 2",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-24T07:01:19Z",
-            "to": "2026-12-24T07:05:57Z",
-            "ms": 278000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 3",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-24T07:05:57Z",
-            "to": "2026-12-24T07:13:33Z",
-            "ms": 456000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction of Quality Review 3",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-24T14:13:14Z",
-            "to": "2026-12-24T14:16:28Z",
-            "ms": 194000
-          },
-          {
-            "step": "document",
-            "label": "Document",
-            "family": "landing",
-            "shade": 0,
-            "from": "2026-12-24T14:16:28Z",
-            "to": "2026-12-24T15:21:41Z",
-            "ms": 3913000
-          },
-          {
-            "step": "landing",
-            "label": "Landing",
-            "family": "landing",
-            "shade": 50,
-            "from": "2026-12-24T15:21:41Z",
-            "to": "2026-12-24T15:22:32Z",
-            "ms": 51000
-          },
-          {
-            "step": "merge",
-            "label": "Merge",
-            "family": "landing",
-            "shade": 100,
-            "from": "2026-12-24T15:22:32Z",
-            "to": "2026-12-24T15:34:41Z",
-            "ms": 729000
-          }
-        ],
-        "activeMs": 13987000,
-        "untimed": 1,
-        "rows": 13,
-        "asBuilt": {
-          "as-planned": 13
-        },
-        "qa": [
-          {
-            "pass": 1,
-            "verdict": "changes-requested",
-            "at": "2026-12-24T06:53:40Z",
-            "findings": {
-              "test": 4,
-              "code": 0
-            },
-            "route": "remediation"
-          },
-          {
-            "pass": 2,
-            "verdict": "changes-requested",
-            "at": "2026-12-24T07:01:19Z",
-            "findings": {
-              "test": 2,
-              "code": 0
-            },
-            "route": "remediation"
-          },
-          {
-            "pass": 3,
-            "verdict": "changes-requested",
-            "at": "2026-12-24T07:13:33Z",
-            "findings": {
-              "test": 2,
-              "code": 0
-            },
-            "route": "remediation"
-          }
-        ],
-        "sized": "2026-12-24T04:24:45Z",
-        "merged": "2026-12-24T15:34:41Z"
-      },
-      "group": "4",
-      "order": 8
-    },
-    {
-      "issue": 72,
-      "title": "Phase 2 · 9 — Configuration reader, Secret and BotConfig",
+      "issue": 94,
+      "title": "Roadmap: bottools and MagicBot",
       "state": "OPEN",
-      "created": "2026-12-06",
-      "parent": 4,
-      "waitsOn": [
-        {
-          "issue": 68,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-23T21:20:11Z",
-          "build": "clear",
-          "locality": "local-repository"
-        },
-        {
-          "issue": 67,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-22T22:07:42Z",
-          "build": "clear",
-          "locality": "local-repository"
-        }
-      ],
-      "blocks": [
-        {
-          "issue": 7,
-          "state": "OPEN",
-          "hold": "blocks"
-        }
-      ],
-      "board": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dashboard.html",
-      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/",
-      "branch": "feat/issue-72-configuration",
-      "system": "bot-runtime",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-25T19:11:17Z",
-      "updated": "2026-12-25T20:29:26Z",
-      "qa": [
-        {
-          "pass": 1,
-          "verdict": "changes-requested",
-          "date": "2026-12-25",
-          "at": "2026-12-25T18:53:05Z",
-          "findings": {
-            "test": 10,
-            "code": 0
-          },
-          "severity": {
-            "minor": 2,
-            "other": 8
-          },
-          "route": "remediation",
-          "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
-        },
-        {
-          "pass": 2,
-          "verdict": "changes-requested",
-          "date": "2026-12-25",
-          "at": "2026-12-25T19:03:20Z",
-          "findings": {
-            "test": 2,
-            "code": 2
-          },
-          "severity": {
-            "minor": 2,
-            "other": 2
-          },
-          "route": "remediation",
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/949b5d33/tests/index.html",
-          "note": "All 776 tests this review ran, in 109 classes of `bottools-core`, passed, and none was skipped. It had 4 findings, 2 of them minor. Two component cases were missing: that a schema made from another keeps its checks and its reserved namespaces, and that the shard range is read by its property name. The changelog and the as-built record did not yet say, as the KDoc and the README did, that a problem never holds the text read for a key."
-        },
-        {
-          "pass": 3,
-          "verdict": "changes-requested",
-          "date": "2026-12-25",
-          "at": "2026-12-25T19:10:12Z",
-          "findings": {
-            "test": 2,
-            "code": 1
-          },
-          "severity": {
-            "minor": 3,
-            "other": 0
-          },
-          "route": "on-the-spot",
-          "report": "build/reports/tests/index.html",
-          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dda89436/tests/index.html",
-          "note": "All 817 tests this review ran, in 112 classes of three modules, passed, and none was skipped. It had 3 findings, all minor, one of them counted under code though the review found no defect there. Two test cases were missing: one for the checks that a schema made from another keeps, and one for reading a properties file. They touch the declared keys, where a value comes from, and the configuration tests, and were to be added on the spot, with no further review.",
-          "inPlace": "fixed"
-        }
-      ],
+      "created": "2026-12-25",
+      "parent": null,
+      "spans": "repositories",
+      "waitsOn": [],
+      "blocks": [],
+      "board": "94-bottools-and-magicbot/dashboard.html",
+      "folder": "94-bottools-and-magicbot/",
+      "branch": null,
+      "system": null,
+      "step": "interview",
+      "detail": "One roadmap across the library, MagicBot and the shared build: the order of the units, the links between them, the releases and the shared work.",
+      "since": "2026-12-25T23:25:48Z",
+      "updated": "2026-12-25T23:25:48Z",
+      "qa": [],
       "qaMax": 3,
-      "status": "building",
+      "status": "planning",
       "fixOf": null,
       "landed": null,
-      "reconciliation": {
-        "state": "partial",
-        "landed": null,
-        "total": null
+      "reconciliation": null,
+      "active": false,
+      "chain": {
+        "total": 0,
+        "landed": 0,
+        "dropped": 0,
+        "deferred": 0,
+        "left": 0,
+        "planned": true,
+        "done": false,
+        "current": [],
+        "next": null,
+        "units": []
       },
-      "active": true,
-      "systemName": "Bot runtime",
-      "run": {
-        "visits": [
-          {
-            "step": "interview",
-            "label": "Interview · visit 1",
-            "family": "planning",
-            "shade": 33,
-            "from": "2026-12-25T16:39:04Z",
-            "to": "2026-12-25T17:06:14Z",
-            "ms": 1630000
-          },
-          {
-            "step": "interview",
-            "label": "Interview · visit 2",
-            "family": "planning",
-            "shade": 33,
-            "from": "2026-12-25T17:11:02Z",
-            "to": "2026-12-25T17:11:34Z",
-            "ms": 32000
-          },
-          {
-            "step": "research",
-            "label": "Research",
-            "family": "planning",
-            "shade": 67,
-            "from": "2026-12-25T17:11:34Z",
-            "to": "2026-12-25T17:11:34Z",
-            "ms": 0
-          },
-          {
-            "step": "plan",
-            "label": "Plan",
-            "family": "planning",
-            "shade": 100,
-            "from": "2026-12-25T17:11:34Z",
-            "to": "2026-12-25T18:24:08Z",
-            "ms": 4354000
-          },
-          {
-            "step": "branch",
-            "label": "Branch",
-            "family": "build",
-            "shade": 0,
-            "from": "2026-12-25T18:24:08Z",
-            "to": "2026-12-25T18:29:50Z",
-            "ms": 342000
-          },
-          {
-            "step": "implementation",
-            "label": "Implementation",
-            "family": "build",
-            "shade": 100,
-            "from": "2026-12-25T18:29:50Z",
-            "to": "2026-12-25T18:46:15Z",
-            "ms": 985000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 1",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-25T18:46:15Z",
-            "to": "2026-12-25T18:53:05Z",
-            "ms": 410000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-25T18:53:05Z",
-            "to": "2026-12-25T18:55:58Z",
-            "ms": 173000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 2",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-25T18:55:58Z",
-            "to": "2026-12-25T19:03:20Z",
-            "ms": 442000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction of Quality Review 2",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-25T19:03:20Z",
-            "to": "2026-12-25T19:04:29Z",
-            "ms": 69000
-          },
-          {
-            "step": "qa",
-            "label": "Quality Review 3",
-            "family": "checking",
-            "shade": 0,
-            "from": "2026-12-25T19:04:29Z",
-            "to": "2026-12-25T19:10:12Z",
-            "ms": 343000
-          },
-          {
-            "step": "remediation",
-            "label": "Correction of Quality Review 3",
-            "family": "checking",
-            "shade": 100,
-            "from": "2026-12-25T19:10:12Z",
-            "to": "2026-12-25T19:11:17Z",
-            "ms": 65000
-          }
-        ],
-        "activeMs": 8845000,
-        "untimed": 1,
-        "rows": 13,
-        "asBuilt": {
-          "as-planned": 10,
-          "amended": 2,
-          "pending": 1
-        },
-        "qa": [
-          {
-            "pass": 1,
-            "verdict": "changes-requested",
-            "at": "2026-12-25T18:53:05Z",
-            "findings": {
-              "test": 10,
-              "code": 0
-            },
-            "route": "remediation"
-          },
-          {
-            "pass": 2,
-            "verdict": "changes-requested",
-            "at": "2026-12-25T19:03:20Z",
-            "findings": {
-              "test": 2,
-              "code": 2
-            },
-            "route": "remediation"
-          },
-          {
-            "pass": 3,
-            "verdict": "changes-requested",
-            "at": "2026-12-25T19:10:12Z",
-            "findings": {
-              "test": 2,
-              "code": 1
-            },
-            "route": "on-the-spot"
-          }
-        ],
-        "sized": "2026-12-25T16:39:04Z",
-        "merged": null
-      },
-      "group": "4",
-      "order": 9
+      "systemName": "",
+      "run": null,
+      "group": "94",
+      "order": 0
     },
     {
       "issue": 21,
@@ -7923,6 +5488,2518 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "group": "other",
       "order": 11
+    },
+    {
+      "issue": 64,
+      "title": "Phase 2 · 1 — Failure base, Result helpers, suspendCatching and the inheritance marker",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 8,
+          "state": "OPEN",
+          "hold": "enables"
+        },
+        {
+          "issue": 66,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T18:13:31Z",
+          "hold": "enables"
+        }
+      ],
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/",
+      "branch": null,
+      "system": "failure-and-result",
+      "step": "landed",
+      "detail": "Landed in PR #73.",
+      "since": "2026-12-13T09:38:44Z",
+      "updated": "2026-12-13T09:38:44Z",
+      "qa": [
+        {
+          "note": "No defect in the production code; every test passes and none is skipped. Asked for: a component test of `suspendCatching` in which a cancelled caller receives the value of a block that finishes; the first two work commits passing the static analysis on their own, since the two loosened rules (`MaxLineLength` for comment lines, `InjectDispatcher` for test sources) arrive only with the third; the consequences matching the built ABI dump; and recorded decisions on the test sets the plan left open and on pinning the two loosened rules.",
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-13",
+          "at": "2026-12-13T05:06:38Z",
+          "findings": {
+            "test": 7,
+            "code": 4
+          },
+          "severity": {
+            "minor": 2,
+            "other": 9
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/ca070e8d/tests/index.html"
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-13",
+          "at": "2026-12-13T07:53:14Z",
+          "findings": {
+            "test": 2,
+            "code": 2
+          },
+          "severity": {
+            "minor": 2,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/949b5d33/tests/index.html",
+          "note": "No defect in the production code; all 231 tests pass, none is skipped, and each of the first two work commits now passes on its own. Asked for: a component test in which a cancellation captured as a failure passes through `recoverFailure` as a value, in `RecoverFailureTest`; two cancellation cases of the cross-module test, `ResultHelpersLinkageTest`, made independent of real elapsed time; and two corrections to the consequences document, which touch no Row."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-13",
+          "at": "2026-12-13T08:11:06Z",
+          "findings": {
+            "test": 0,
+            "code": 2
+          },
+          "severity": {
+            "minor": 2,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dda89436/tests/index.html",
+          "note": "No defect in the code or the tests; all 120 tests of the modules the fixes touched pass, none is skipped, and every test set is compliant. Two sentences of the record documents were corrected on the spot: the consequences document now names one more build-logic call site left as it is, `PublishedJvmVersionAttributeIntegrationTest`, which touches no Row; and the as-built record's deviation 4.8 now names both tests `RecoverFailureTest` holds beyond the plan's row, under its new heading, which the Row for the `Result` helpers now refers to.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "landed",
+      "fixOf": null,
+      "landed": {
+        "pr": 73,
+        "merge": "d08368e1ea900371c2d33e8df98bc4c5a1ee988e",
+        "version": null,
+        "date": "2026-12-13"
+      },
+      "reconciliation": {
+        "state": "as-built",
+        "landed": null,
+        "total": null
+      },
+      "active": false,
+      "systemName": "Failure model and Result helpers",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-07T00:33:53Z",
+            "to": "2026-12-07T00:55:19Z",
+            "ms": 1286000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-12-07T00:55:19Z",
+            "to": "2026-12-07T01:13:11Z",
+            "ms": 1072000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-07T01:13:11Z",
+            "to": "2026-12-07T01:48:35Z",
+            "ms": 2124000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-07T01:48:35Z",
+            "to": "2026-12-07T01:49:59Z",
+            "ms": 84000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 1",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-07T01:49:59Z",
+            "to": "2026-12-07T01:50:18Z",
+            "ms": 19000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 2",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-07T04:45:50Z",
+            "to": "2026-12-07T05:12:26Z",
+            "ms": 1596000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 3",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-07T18:13:01Z",
+            "to": "2026-12-13T04:44:38Z",
+            "ms": 469897000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-13T04:44:38Z",
+            "to": "2026-12-13T05:06:38Z",
+            "ms": 1320000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-13T05:06:38Z",
+            "to": "2026-12-13T07:35:14Z",
+            "ms": 8916000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-13T07:35:14Z",
+            "to": "2026-12-13T07:53:14Z",
+            "ms": 1080000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-13T07:53:14Z",
+            "to": "2026-12-13T07:59:01Z",
+            "ms": 347000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3 · visit 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-13T07:59:01Z",
+            "to": "2026-12-13T08:11:06Z",
+            "ms": 725000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3 · visit 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-13T08:11:06Z",
+            "to": "2026-12-13T08:11:06Z",
+            "ms": 0
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-13T08:11:06Z",
+            "to": "2026-12-13T08:11:06Z",
+            "ms": 0
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-13T08:11:06Z",
+            "to": "2026-12-13T08:24:21Z",
+            "ms": 795000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-13T08:24:21Z",
+            "to": "2026-12-13T09:22:52Z",
+            "ms": 3511000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-13T09:22:52Z",
+            "to": "2026-12-13T09:23:34Z",
+            "ms": 42000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-13T09:23:34Z",
+            "to": "2026-12-13T09:31:45Z",
+            "ms": 491000
+          }
+        ],
+        "activeMs": 493305000,
+        "untimed": 1,
+        "rows": 12,
+        "asBuilt": {
+          "amended": 6,
+          "deviated": 2,
+          "as-planned": 4
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-13T05:06:38Z",
+            "findings": {
+              "test": 7,
+              "code": 4
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-13T07:53:14Z",
+            "findings": {
+              "test": 2,
+              "code": 2
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-13T08:11:06Z",
+            "findings": {
+              "test": 0,
+              "code": 2
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-07T00:33:53Z",
+        "merged": "2026-12-13T09:31:45Z"
+      },
+      "group": "other",
+      "order": 12
+    },
+    {
+      "issue": 65,
+      "title": "Phase 2 · 2 — Unpublished test fixtures in the build conventions",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 8,
+          "state": "OPEN",
+          "hold": "enables"
+        },
+        {
+          "issue": 69,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T04:13:21Z",
+          "hold": "enables"
+        }
+      ],
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/",
+      "branch": null,
+      "system": "build-and-ci-skeleton",
+      "step": "landed",
+      "detail": "Landed in PR #75.",
+      "since": "2026-12-22T15:03:04Z",
+      "updated": "2026-12-22T15:03:04Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T01:49:41Z",
+          "findings": {
+            "test": 4,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 4
+          },
+          "route": "remediation",
+          "startUnrecorded": true,
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/ca070e8d/tests/index.html",
+          "note": "The tests this review ran passed: 161 tests in 21 build-logic classes, none failed or skipped. 4 findings (4 other; 4 test), none in the code. They touch the check of the `.module` file for test fixtures and the proofs on sample projects."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T02:15:04Z",
+          "findings": {
+            "test": 1,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 1
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/949b5d33/tests/index.html",
+          "note": "The tests this review ran passed: 168 tests in 21 build-logic classes, none failed or skipped. 1 finding (1 other; 1 test), none in the code. It touches the skip of the three test-fixtures variants and the proofs on sample projects; the plan is revised before the fixes."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T02:51:22Z",
+          "findings": {
+            "test": 6,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 6
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/dda89436/tests/index.html",
+          "note": "The tests this review ran passed: 168 tests in 21 build-logic classes, none failed or skipped. 6 findings (6 other; 6 test), none in the code. They touch the skip of the three test-fixtures variants, the check of the `.module` file for test fixtures, the `testFixtures` excludes in detekt's configuration and the proofs on sample projects. This was the last review pass allowed, so how the findings are settled waits on you.",
+          "route": "on-the-spot",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "landed",
+      "fixOf": null,
+      "landed": {
+        "pr": 75,
+        "merge": "d2ad6104362d5219aa2f84bb39476ecb723f4aa1",
+        "version": null,
+        "date": "2026-12-22"
+      },
+      "reconciliation": {
+        "state": "as-built",
+        "landed": null,
+        "total": null
+      },
+      "active": false,
+      "systemName": "Build and CI skeleton",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-21T22:10:35Z",
+            "to": "2026-12-21T22:32:58Z",
+            "ms": 1343000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-21T23:36:23Z",
+            "to": "2026-12-21T23:40:50Z",
+            "ms": 267000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-21T23:40:50Z",
+            "to": "2026-12-21T23:40:50Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-21T23:40:50Z",
+            "to": "2026-12-22T00:31:49Z",
+            "ms": 3059000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-22T00:31:49Z",
+            "to": "2026-12-22T00:33:23Z",
+            "ms": 94000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-22T00:33:23Z",
+            "to": "2026-12-22T01:49:41Z",
+            "ms": 4578000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T01:49:41Z",
+            "to": "2026-12-22T01:49:41Z",
+            "ms": 0
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T01:49:41Z",
+            "to": "2026-12-22T01:54:25Z",
+            "ms": 284000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T01:54:25Z",
+            "to": "2026-12-22T02:15:04Z",
+            "ms": 1239000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T02:15:04Z",
+            "to": "2026-12-22T02:32:42Z",
+            "ms": 1058000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T02:33:20Z",
+            "to": "2026-12-22T02:51:22Z",
+            "ms": 1082000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T02:54:29Z",
+            "to": "2026-12-22T03:00:08Z",
+            "ms": 339000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T03:00:08Z",
+            "to": "2026-12-22T04:23:35Z",
+            "ms": 5007000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-22T14:38:42Z",
+            "to": "2026-12-22T14:39:33Z",
+            "ms": 51000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-22T14:39:33Z",
+            "to": "2026-12-22T14:50:36Z",
+            "ms": 663000
+          }
+        ],
+        "activeMs": 19064000,
+        "untimed": 1,
+        "rows": 7,
+        "asBuilt": {
+          "as-planned": 5,
+          "amended": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T01:49:41Z",
+            "findings": {
+              "test": 4,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T02:15:04Z",
+            "findings": {
+              "test": 1,
+              "code": 0
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T02:51:22Z",
+            "findings": {
+              "test": 6,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-21T22:10:35Z",
+        "merged": "2026-12-22T14:50:36Z"
+      },
+      "group": "other",
+      "order": 13
+    },
+    {
+      "issue": 66,
+      "title": "Phase 2 · 3 — Ids and validated names",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 64,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-13T09:31:46Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 69,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T04:13:21Z",
+          "hold": "enables"
+        },
+        {
+          "issue": 68,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T21:20:11Z",
+          "hold": "enables"
+        },
+        {
+          "issue": 67,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T22:07:42Z",
+          "hold": "enables"
+        }
+      ],
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/",
+      "branch": null,
+      "system": "ids-and-names",
+      "step": "landed",
+      "detail": "Landed in PR #77.",
+      "since": "2026-12-22T18:17:50Z",
+      "updated": "2026-12-22T18:17:50Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "approved",
+          "date": "2026-12-22",
+          "at": "2026-12-22T17:01:07Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/ca070e8d/tests/index.html"
+        }
+      ],
+      "qaMax": 3,
+      "status": "landed",
+      "fixOf": null,
+      "landed": {
+        "pr": 77,
+        "merge": "3a97b4a2a8de988f454c49c4bd7a98a143038309",
+        "version": null,
+        "date": "2026-12-22"
+      },
+      "reconciliation": {
+        "state": "as-built",
+        "landed": null,
+        "total": null
+      },
+      "active": false,
+      "systemName": "Ids and names",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-22T15:20:20Z",
+            "to": "2026-12-22T15:33:09Z",
+            "ms": 769000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-22T16:12:01Z",
+            "to": "2026-12-22T16:14:53Z",
+            "ms": 172000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-22T16:14:53Z",
+            "to": "2026-12-22T16:14:53Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-22T16:14:53Z",
+            "to": "2026-12-22T16:45:23Z",
+            "ms": 1830000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-22T16:45:23Z",
+            "to": "2026-12-22T16:46:22Z",
+            "ms": 59000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-22T16:46:22Z",
+            "to": "2026-12-22T16:57:47Z",
+            "ms": 685000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 50,
+            "from": "2026-12-22T16:57:47Z",
+            "to": "2026-12-22T17:01:07Z",
+            "ms": 200000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T17:01:07Z",
+            "to": "2026-12-22T18:00:15Z",
+            "ms": 3548000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-22T18:00:15Z",
+            "to": "2026-12-22T18:01:05Z",
+            "ms": 50000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-22T18:01:05Z",
+            "to": "2026-12-22T18:13:30Z",
+            "ms": 745000
+          }
+        ],
+        "activeMs": 8058000,
+        "untimed": 1,
+        "rows": 10,
+        "asBuilt": {
+          "as-planned": 10
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "approved",
+            "at": "2026-12-22T17:01:07Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-22T15:20:20Z",
+        "merged": "2026-12-22T18:13:30Z"
+      },
+      "group": "other",
+      "order": 14
+    },
+    {
+      "issue": 67,
+      "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 66,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T18:13:31Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 72,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T20:43:58Z",
+          "hold": "enables"
+        },
+        {
+          "issue": 70,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T06:48:35Z",
+          "hold": "enables"
+        }
+      ],
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/",
+      "branch": null,
+      "system": "text-codecs",
+      "step": "landed",
+      "detail": "Landed in PR #78.",
+      "since": "2026-12-22T22:11:03Z",
+      "updated": "2026-12-22T22:11:03Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T20:29:18Z",
+          "findings": {
+            "test": 5,
+            "code": 2
+          },
+          "severity": {
+            "minor": 5,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/ca070e8d/tests/index.html",
+          "note": "The tests this review ran passed: 293 tests, none failed or skipped. Asked for: a parser sample in the documentation corrected, because it throws where the contract says a parser never does; one assertion on a JDA mention; and four gaps in the tests closed. The findings touch the parse-only interface, the id codecs, the list codec and the round-trip tests."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-22",
+          "at": "2026-12-22T20:37:38Z",
+          "findings": {
+            "test": 6,
+            "code": 0
+          },
+          "severity": {
+            "minor": 5,
+            "other": 1
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/949b5d33/tests/index.html",
+          "note": "The tests this review ran passed: 295 tests, none failed or skipped, and no code defect was found. Asked for: six gaps in the tests closed. They are the gating set's refusals for the duration, enumeration and list codecs; a wire name function that throws; mentions with an empty body; a list and an enumeration checked across the module boundary; literal rows for the shared failure helpers; and the cost the list codec's documentation claims, for one huge item. The findings touch the scalar codecs, the id codecs, the list codec, the round-trip tests and the cross-module check."
+        },
+        {
+          "pass": 3,
+          "verdict": "approved",
+          "date": "2026-12-22",
+          "at": "2026-12-22T20:45:41Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dda89436/tests/index.html"
+        }
+      ],
+      "qaMax": 3,
+      "status": "landed",
+      "fixOf": null,
+      "landed": {
+        "pr": 78,
+        "merge": "a782cccedd6f705478107669cdbcb36bf5babee9",
+        "version": null,
+        "date": "2026-12-22"
+      },
+      "reconciliation": {
+        "state": "as-built",
+        "landed": null,
+        "total": null
+      },
+      "active": false,
+      "systemName": "Text parsing and codecs",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-22T18:41:21Z",
+            "to": "2026-12-22T19:08:56Z",
+            "ms": 1655000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-22T19:16:44Z",
+            "to": "2026-12-22T19:54:49Z",
+            "ms": 2285000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-22T19:54:49Z",
+            "to": "2026-12-22T19:55:46Z",
+            "ms": 57000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-22T19:55:46Z",
+            "to": "2026-12-22T20:22:28Z",
+            "ms": 1602000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T20:22:28Z",
+            "to": "2026-12-22T20:29:18Z",
+            "ms": 410000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T20:29:18Z",
+            "to": "2026-12-22T20:32:10Z",
+            "ms": 172000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T20:32:10Z",
+            "to": "2026-12-22T20:37:38Z",
+            "ms": 328000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T20:37:38Z",
+            "to": "2026-12-22T20:41:02Z",
+            "ms": 204000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-22T20:41:02Z",
+            "to": "2026-12-22T20:45:41Z",
+            "ms": 279000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T20:45:41Z",
+            "to": "2026-12-22T21:57:44Z",
+            "ms": 4323000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-22T21:57:44Z",
+            "to": "2026-12-22T21:58:16Z",
+            "ms": 32000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-22T21:58:16Z",
+            "to": "2026-12-22T22:07:41Z",
+            "ms": 565000
+          }
+        ],
+        "activeMs": 11912000,
+        "untimed": 2,
+        "rows": 11,
+        "asBuilt": {
+          "as-planned": 9,
+          "amended": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T20:29:18Z",
+            "findings": {
+              "test": 5,
+              "code": 2
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-22T20:37:38Z",
+            "findings": {
+              "test": 6,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "approved",
+            "at": "2026-12-22T20:45:41Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-22T18:41:21Z",
+        "merged": "2026-12-22T22:07:41Z"
+      },
+      "group": "other",
+      "order": 15
+    },
+    {
+      "issue": 68,
+      "title": "Phase 2 · 5 — Named logging events and their emitter",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 66,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T18:13:31Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 6,
+          "state": "OPEN",
+          "hold": "enables"
+        },
+        {
+          "issue": 5,
+          "state": "OPEN",
+          "hold": "enables"
+        },
+        {
+          "issue": 72,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T20:43:58Z",
+          "hold": "enables"
+        }
+      ],
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/",
+      "branch": null,
+      "system": "logging-events",
+      "step": "landed",
+      "detail": "Landed in PR #80.",
+      "since": "2026-12-23T21:42:06Z",
+      "updated": "2026-12-23T21:42:06Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-23",
+          "at": "2026-12-23T18:38:40Z",
+          "findings": {
+            "test": 4,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 4
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/ca070e8d/tests/index.html",
+          "note": "The code matches the plan, with no finding. The test results this review read are those of the build's closing check, on the same sources, and none failed. Asked for: four gaps in the tests closed. `debug`, `info`, `warn` and `error` are not each tested with a message, a cause and a field; no test covers failures that come together in one event; some of the characters `logText` replaces are never given to it; and the gating set covers only the plain case. The findings touch the emitter and the typed fields."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-23",
+          "at": "2026-12-23T18:47:29Z",
+          "findings": {
+            "test": 3,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/949b5d33/tests/index.html",
+          "note": "The code has no finding, and the four test gaps of Quality Review 1 are closed. All tests ran in this review and passed. Asked for: three small gaps in the tests closed. No test shows that a message longer than a text field's limit is logged whole; none shows that a level check that fails is reported; and the two characters beside the surrogate range are never given to `logText`. The first two touch the emitter, the third the typed fields."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-23",
+          "at": "2026-12-23T18:55:41Z",
+          "findings": {
+            "test": 1,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 1
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dda89436/tests/index.html",
+          "note": "The code has no finding, and the three test gaps of Quality Review 2 are closed. All tests ran in this review and passed. One finding is left: the gating set reaches only part of the logging package, through the two cases of `EventLogGatingTest`, and the component set covers the rest. It touches the emitter, the typed fields and the catalogue.",
+          "route": "on-the-spot",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "landed",
+      "fixOf": null,
+      "landed": {
+        "pr": 80,
+        "merge": "685a367e103163bb9b69908a9f488fcdf9249663",
+        "version": null,
+        "date": "2026-12-23"
+      },
+      "reconciliation": {
+        "state": "as-built",
+        "landed": null,
+        "total": null
+      },
+      "active": false,
+      "systemName": "Logging events",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-23T13:10:14Z",
+            "to": "2026-12-23T13:37:43Z",
+            "ms": 1649000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-23T16:49:39Z",
+            "to": "2026-12-23T16:51:30Z",
+            "ms": 111000
+          },
+          {
+            "step": "research",
+            "label": "Research · visit 1",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-12-23T16:51:30Z",
+            "to": "2026-12-23T17:24:32Z",
+            "ms": 1982000
+          },
+          {
+            "step": "research",
+            "label": "Research · visit 2",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-12-23T17:28:27Z",
+            "to": "2026-12-23T17:29:33Z",
+            "ms": 66000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-23T17:29:33Z",
+            "to": "2026-12-23T18:12:34Z",
+            "ms": 2581000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-23T18:12:34Z",
+            "to": "2026-12-23T18:14:02Z",
+            "ms": 88000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-23T18:14:02Z",
+            "to": "2026-12-23T18:31:18Z",
+            "ms": 1036000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-23T18:31:18Z",
+            "to": "2026-12-23T18:38:40Z",
+            "ms": 442000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-23T18:38:40Z",
+            "to": "2026-12-23T18:40:34Z",
+            "ms": 114000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-23T18:40:34Z",
+            "to": "2026-12-23T18:47:29Z",
+            "ms": 415000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-23T18:47:29Z",
+            "to": "2026-12-23T18:48:54Z",
+            "ms": 85000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-23T18:48:54Z",
+            "to": "2026-12-23T18:55:41Z",
+            "ms": 407000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-23T19:45:16Z",
+            "to": "2026-12-23T19:56:09Z",
+            "ms": 653000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-23T19:56:09Z",
+            "to": "2026-12-23T20:12:30Z",
+            "ms": 981000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-23T20:27:12Z",
+            "to": "2026-12-23T21:09:59Z",
+            "ms": 2567000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-23T21:09:59Z",
+            "to": "2026-12-23T21:10:43Z",
+            "ms": 44000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-23T21:10:43Z",
+            "to": "2026-12-23T21:20:10Z",
+            "ms": 567000
+          }
+        ],
+        "activeMs": 13788000,
+        "untimed": 1,
+        "rows": 12,
+        "asBuilt": {
+          "as-planned": 12
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-23T18:38:40Z",
+            "findings": {
+              "test": 4,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-23T18:47:29Z",
+            "findings": {
+              "test": 3,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-23T18:55:41Z",
+            "findings": {
+              "test": 1,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-23T13:10:14Z",
+        "merged": "2026-12-23T21:20:10Z"
+      },
+      "group": "other",
+      "order": 16
+    },
+    {
+      "issue": 69,
+      "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 66,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T18:13:31Z",
+          "build": "clear",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 65,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T14:50:39Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 71,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T15:34:42Z",
+          "hold": "enables"
+        },
+        {
+          "issue": 70,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-25T06:48:35Z",
+          "hold": "enables"
+        }
+      ],
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/",
+      "branch": null,
+      "system": "storage",
+      "step": "landed",
+      "detail": "Landed in PR #84.",
+      "since": "2026-12-24T04:18:35Z",
+      "updated": "2026-12-24T04:18:35Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T02:37:58Z",
+          "findings": {
+            "test": 4,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 4
+          },
+          "route": "remediation",
+          "note": "The code has no finding. All 457 tests of `bottools-core` ran in this review and passed. Asked for: four places where the tests are thin made stronger. The findings touch the contract suite, the in-memory store, the paging contract and the names of datasets."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T02:46:11Z",
+          "findings": {
+            "test": 1,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 1
+          },
+          "route": "remediation",
+          "note": "The code has no finding. The six test classes this review reports ran and passed, 46 cases. Asked for: the gating set made to cover more. Of the six kinds of `StorageException` it builds only `NotFound` and `Busy`, and it checks none of three refusals: a `Conflict` with a blank reason, a `Corrupt` with a blank detail and a `JobState` with a negative count of failures. The finding touches the storage failures and the job state store."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T02:53:07Z",
+          "findings": {
+            "test": 4,
+            "code": 1
+          },
+          "severity": {
+            "minor": 1,
+            "other": 4
+          },
+          "note": "No defect was found in the code. All 480 tests of `bottools-core` ran in this review and passed. Asked for: four gaps in the tests closed, chiefly in the gating set, and one sentence of the as-built record, which claims too much, narrowed. Gaps in the tests of paging, of a job's times and of the scan of a guild's entries are among them. The findings touch the storage failures, the contract suite, the paging contract and the job state store.",
+          "route": "remediation"
+        }
+      ],
+      "qaMax": 3,
+      "status": "landed",
+      "fixOf": null,
+      "landed": {
+        "pr": 84,
+        "merge": "beedfda1add0302d131269eed6a24b318e115ba7",
+        "version": null,
+        "date": "2026-12-24"
+      },
+      "reconciliation": {
+        "state": "as-built",
+        "landed": null,
+        "total": null
+      },
+      "active": false,
+      "systemName": "Storage",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T00:15:57Z",
+            "to": "2026-12-24T00:39:01Z",
+            "ms": 1384000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T01:02:07Z",
+            "to": "2026-12-24T01:02:50Z",
+            "ms": 43000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-24T01:02:50Z",
+            "to": "2026-12-24T01:02:50Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-24T01:02:50Z",
+            "to": "2026-12-24T02:11:56Z",
+            "ms": 4146000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-24T02:11:56Z",
+            "to": "2026-12-24T02:13:11Z",
+            "ms": 75000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-24T02:13:11Z",
+            "to": "2026-12-24T02:29:34Z",
+            "ms": 983000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T02:29:34Z",
+            "to": "2026-12-24T02:37:58Z",
+            "ms": 504000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T02:37:58Z",
+            "to": "2026-12-24T02:40:58Z",
+            "ms": 180000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T02:40:58Z",
+            "to": "2026-12-24T02:46:11Z",
+            "ms": 313000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T02:46:11Z",
+            "to": "2026-12-24T02:47:27Z",
+            "ms": 76000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T02:47:27Z",
+            "to": "2026-12-24T02:53:07Z",
+            "ms": 340000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T02:56:21Z",
+            "to": "2026-12-24T02:58:55Z",
+            "ms": 154000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-24T02:58:55Z",
+            "to": "2026-12-24T04:01:59Z",
+            "ms": 3784000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-24T04:01:59Z",
+            "to": "2026-12-24T04:02:39Z",
+            "ms": 40000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-24T04:02:39Z",
+            "to": "2026-12-24T04:13:20Z",
+            "ms": 641000
+          }
+        ],
+        "activeMs": 12663000,
+        "untimed": 1,
+        "rows": 13,
+        "asBuilt": {
+          "as-planned": 12,
+          "amended": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T02:37:58Z",
+            "findings": {
+              "test": 4,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T02:46:11Z",
+            "findings": {
+              "test": 1,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T02:53:07Z",
+            "findings": {
+              "test": 4,
+              "code": 1
+            },
+            "route": "remediation"
+          }
+        ],
+        "sized": "2026-12-24T00:15:57Z",
+        "merged": "2026-12-24T04:13:20Z"
+      },
+      "group": "other",
+      "order": 17
+    },
+    {
+      "issue": 70,
+      "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 69,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T04:13:21Z",
+          "build": "clear",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 67,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T22:07:42Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 7,
+          "state": "OPEN",
+          "hold": "enables"
+        },
+        {
+          "issue": 5,
+          "state": "OPEN",
+          "hold": "enables"
+        }
+      ],
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/",
+      "branch": null,
+      "system": "settings",
+      "step": "landed",
+      "detail": "Landed in PR #92.",
+      "since": "2026-12-25T06:54:23Z",
+      "updated": "2026-12-25T06:54:23Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T02:26:22Z",
+          "findings": {},
+          "severity": {
+            "minor": 2,
+            "other": 1
+          },
+          "route": "remediation",
+          "note": "The code has no finding. All 722 tests of the three modules this review ran passed, and none was skipped. Asked for: three gaps in the tests closed. They are the refusals given to a caller that is already cancelled, the refusals in the gating set, and the message of a refused write. The findings touch the tests against `InMemoryStorage`."
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "date": "2026-12-25",
+          "at": "2026-12-25T02:33:09Z",
+          "findings": {},
+          "severity": {
+            "minor": 0,
+            "other": 0
+          }
+        }
+      ],
+      "qaMax": 3,
+      "status": "landed",
+      "fixOf": null,
+      "landed": {
+        "pr": 92,
+        "merge": "29de98e2d7ac7ab9bfe9e753ead0417dcbd087ef",
+        "version": null,
+        "date": "2026-12-25"
+      },
+      "reconciliation": {
+        "state": "as-built",
+        "landed": null,
+        "total": null
+      },
+      "active": false,
+      "systemName": "Settings",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T16:27:52Z",
+            "to": "2026-12-24T16:45:30Z",
+            "ms": 1058000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-24T16:45:30Z",
+            "to": "2026-12-24T16:45:30Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-24T16:45:30Z",
+            "to": "2026-12-24T16:51:53Z",
+            "ms": 383000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-25T01:36:30Z",
+            "to": "2026-12-25T02:07:24Z",
+            "ms": 1854000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-25T02:09:04Z",
+            "to": "2026-12-25T02:11:37Z",
+            "ms": 153000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-25T02:11:37Z",
+            "to": "2026-12-25T02:13:30Z",
+            "ms": 113000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-25T02:13:30Z",
+            "to": "2026-12-25T02:21:17Z",
+            "ms": 467000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T02:21:17Z",
+            "to": "2026-12-25T02:26:22Z",
+            "ms": 305000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T02:26:22Z",
+            "to": "2026-12-25T02:28:45Z",
+            "ms": 143000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T02:28:45Z",
+            "to": "2026-12-25T02:33:09Z",
+            "ms": 264000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-25T02:33:09Z",
+            "to": "2026-12-25T03:30:16Z",
+            "ms": 3427000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-25T03:30:16Z",
+            "to": "2026-12-25T03:31:27Z",
+            "ms": 71000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-25T03:31:27Z",
+            "to": "2026-12-25T06:48:34Z",
+            "ms": 11827000
+          }
+        ],
+        "activeMs": 20065000,
+        "untimed": 1,
+        "rows": 8,
+        "asBuilt": {
+          "as-planned": 7,
+          "amended": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T02:26:22Z",
+            "findings": {},
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-12-25T02:33:09Z",
+            "findings": {},
+            "route": null
+          }
+        ],
+        "sized": "2026-12-24T16:27:52Z",
+        "merged": "2026-12-25T06:48:34Z"
+      },
+      "group": "other",
+      "order": 18
+    },
+    {
+      "issue": 71,
+      "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 69,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-24T04:13:21Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 7,
+          "state": "OPEN",
+          "hold": "enables"
+        },
+        {
+          "issue": 6,
+          "state": "OPEN",
+          "hold": "enables"
+        }
+      ],
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/",
+      "branch": null,
+      "system": "storage",
+      "step": "landed",
+      "detail": "Landed in PR #90.",
+      "since": "2026-12-24T15:39:37Z",
+      "updated": "2026-12-24T15:39:37Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T06:53:40Z",
+          "findings": {
+            "test": 4,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 4
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/ca070e8d/tests/index.html",
+          "note": "No fault in the code. Asked for: three more cases in the gating set, for the order of texts by their UTF-8 bytes, for a paused subscription that stays paused whatever is recorded for it, and for the cut of a stored time to its millisecond; and a load case that also times the pages read after a position, not only the first page of a scan."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T07:01:19Z",
+          "findings": {
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/949b5d33/tests/index.html",
+          "note": "No fault in the code. Asked for: the load case also times the pages read after a position that stands deep in the data, for the two subscription reads, due and by guild, and for the two entry scans, by plugin and by guild."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T07:13:33Z",
+          "findings": {
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dda89436/tests/index.html",
+          "note": "No fault in the code. Asked for: cases for the page helpers, on a collection that throws and on one that is buffered; and a case on the cost of a due read behind paused rows."
+        }
+      ],
+      "qaMax": 3,
+      "status": "landed",
+      "fixOf": null,
+      "landed": {
+        "pr": 90,
+        "merge": "8224a777693f7773dc284231bf987d31f00798c0",
+        "version": null,
+        "date": "2026-12-24"
+      },
+      "reconciliation": {
+        "state": "as-built",
+        "landed": null,
+        "total": null
+      },
+      "active": false,
+      "systemName": "Storage",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T04:24:45Z",
+            "to": "2026-12-24T04:24:52Z",
+            "ms": 7000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T04:27:41Z",
+            "to": "2026-12-24T04:52:04Z",
+            "ms": 1463000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 3",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T05:06:23Z",
+            "to": "2026-12-24T05:07:00Z",
+            "ms": 37000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-24T05:07:00Z",
+            "to": "2026-12-24T05:07:00Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-24T05:07:00Z",
+            "to": "2026-12-24T06:29:18Z",
+            "ms": 4938000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-24T06:29:18Z",
+            "to": "2026-12-24T06:30:37Z",
+            "ms": 79000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-24T06:30:37Z",
+            "to": "2026-12-24T06:47:09Z",
+            "ms": 992000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T06:47:09Z",
+            "to": "2026-12-24T06:53:40Z",
+            "ms": 391000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T06:53:40Z",
+            "to": "2026-12-24T06:54:42Z",
+            "ms": 62000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T06:54:42Z",
+            "to": "2026-12-24T07:01:19Z",
+            "ms": 397000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T07:01:19Z",
+            "to": "2026-12-24T07:05:57Z",
+            "ms": 278000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T07:05:57Z",
+            "to": "2026-12-24T07:13:33Z",
+            "ms": 456000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T14:13:14Z",
+            "to": "2026-12-24T14:16:28Z",
+            "ms": 194000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-24T14:16:28Z",
+            "to": "2026-12-24T15:21:41Z",
+            "ms": 3913000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-24T15:21:41Z",
+            "to": "2026-12-24T15:22:32Z",
+            "ms": 51000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-24T15:22:32Z",
+            "to": "2026-12-24T15:34:41Z",
+            "ms": 729000
+          }
+        ],
+        "activeMs": 13987000,
+        "untimed": 1,
+        "rows": 13,
+        "asBuilt": {
+          "as-planned": 13
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T06:53:40Z",
+            "findings": {
+              "test": 4,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T07:01:19Z",
+            "findings": {
+              "test": 2,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T07:13:33Z",
+            "findings": {
+              "test": 2,
+              "code": 0
+            },
+            "route": "remediation"
+          }
+        ],
+        "sized": "2026-12-24T04:24:45Z",
+        "merged": "2026-12-24T15:34:41Z"
+      },
+      "group": "other",
+      "order": 19
+    },
+    {
+      "issue": 72,
+      "title": "Phase 2 · 9 — Configuration reader, Secret and BotConfig",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "parent": 4,
+      "waitsOn": [
+        {
+          "issue": 68,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-23T21:20:11Z",
+          "build": "clear",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 67,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-22T22:07:42Z",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 7,
+          "state": "OPEN",
+          "hold": "enables"
+        }
+      ],
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/",
+      "branch": null,
+      "system": "bot-runtime",
+      "step": "landed",
+      "detail": "Landed in PR #93.",
+      "since": "2026-12-25T20:56:59Z",
+      "updated": "2026-12-25T20:56:59Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T18:53:05Z",
+          "findings": {
+            "test": 10,
+            "code": 0
+          },
+          "severity": {
+            "minor": 2,
+            "other": 8
+          },
+          "route": "remediation",
+          "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T19:03:20Z",
+          "findings": {
+            "test": 2,
+            "code": 2
+          },
+          "severity": {
+            "minor": 2,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/949b5d33/tests/index.html",
+          "note": "All 776 tests this review ran, in 109 classes of `bottools-core`, passed, and none was skipped. It had 4 findings, 2 of them minor. Two component cases were missing: that a schema made from another keeps its checks and its reserved namespaces, and that the shard range is read by its property name. The changelog and the as-built record did not yet say, as the KDoc and the README did, that a problem never holds the text read for a key."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T19:10:12Z",
+          "findings": {
+            "test": 2,
+            "code": 1
+          },
+          "severity": {
+            "minor": 3,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dda89436/tests/index.html",
+          "note": "All 817 tests this review ran, in 112 classes of three modules, passed, and none was skipped. It had 3 findings, all minor, one of them counted under code though the review found no defect there. Two test cases were missing: one for the checks that a schema made from another keeps, and one for reading a properties file. They touch the declared keys, where a value comes from, and the configuration tests, and were to be added on the spot, with no further review.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "landed",
+      "fixOf": null,
+      "landed": {
+        "pr": 93,
+        "merge": "9af37daa20231e69b41b8e7ef01e8dfc0a0eaeee",
+        "version": null,
+        "date": "2026-12-25"
+      },
+      "reconciliation": {
+        "state": "as-built",
+        "landed": null,
+        "total": null
+      },
+      "active": false,
+      "systemName": "Bot runtime",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-25T16:39:04Z",
+            "to": "2026-12-25T17:06:14Z",
+            "ms": 1630000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-25T17:11:02Z",
+            "to": "2026-12-25T17:11:34Z",
+            "ms": 32000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-25T17:11:34Z",
+            "to": "2026-12-25T17:11:34Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-25T17:11:34Z",
+            "to": "2026-12-25T18:24:08Z",
+            "ms": 4354000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-25T18:24:08Z",
+            "to": "2026-12-25T18:29:50Z",
+            "ms": 342000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-25T18:29:50Z",
+            "to": "2026-12-25T18:46:15Z",
+            "ms": 985000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T18:46:15Z",
+            "to": "2026-12-25T18:53:05Z",
+            "ms": 410000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T18:53:05Z",
+            "to": "2026-12-25T18:55:58Z",
+            "ms": 173000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T18:55:58Z",
+            "to": "2026-12-25T19:03:20Z",
+            "ms": 442000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T19:03:20Z",
+            "to": "2026-12-25T19:04:29Z",
+            "ms": 69000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T19:04:29Z",
+            "to": "2026-12-25T19:10:12Z",
+            "ms": 343000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T19:10:12Z",
+            "to": "2026-12-25T19:11:17Z",
+            "ms": 65000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-25T19:11:17Z",
+            "to": "2026-12-25T20:33:40Z",
+            "ms": 4943000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-25T20:33:40Z",
+            "to": "2026-12-25T20:34:51Z",
+            "ms": 71000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-25T20:34:51Z",
+            "to": "2026-12-25T20:43:57Z",
+            "ms": 546000
+          }
+        ],
+        "activeMs": 14405000,
+        "untimed": 1,
+        "rows": 13,
+        "asBuilt": {
+          "as-planned": 11,
+          "amended": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T18:53:05Z",
+            "findings": {
+              "test": 10,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T19:03:20Z",
+            "findings": {
+              "test": 2,
+              "code": 2
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T19:10:12Z",
+            "findings": {
+              "test": 2,
+              "code": 1
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-25T16:39:04Z",
+        "merged": "2026-12-25T20:43:57Z"
+      },
+      "group": "other",
+      "order": 20
     }
   ],
   "roadmap": [
@@ -7947,7 +8024,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 4,
           "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 5,
@@ -8027,65 +8105,12 @@ window.dashboardLive&&window.dashboardLive("board",
       ]
     },
     {
-      "issue": 4,
-      "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
+      "issue": 94,
+      "title": "Roadmap: bottools and MagicBot",
       "state": "OPEN",
-      "board": "1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
-      "items": [
-        {
-          "issue": 64,
-          "title": "Phase 2 · 1 — Failure base, Result helpers, suspendCatching and the inheritance marker",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 65,
-          "title": "Phase 2 · 2 — Unpublished test fixtures in the build conventions",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 66,
-          "title": "Phase 2 · 3 — Ids and validated names",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 67,
-          "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 68,
-          "title": "Phase 2 · 5 — Named logging events and their emitter",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 69,
-          "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 70,
-          "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 71,
-          "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
-          "state": "CLOSED",
-          "stateReason": "COMPLETED"
-        },
-        {
-          "issue": 72,
-          "title": "Phase 2 · 9 — Configuration reader, Secret and BotConfig",
-          "state": "OPEN"
-        }
-      ]
+      "spans": "repositories",
+      "board": "94-bottools-and-magicbot/dashboard.html",
+      "items": []
     }
   ],
   "unscheduled": [

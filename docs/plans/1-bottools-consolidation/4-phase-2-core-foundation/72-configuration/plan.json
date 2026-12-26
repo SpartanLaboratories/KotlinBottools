@@ -8,7 +8,7 @@
   "title": "Configuration",
   "issueTitle": "Phase 2 · 9 — Configuration reader, Secret and BotConfig",
   "function": "The earlier bot reads its token from a `key.txt` file and checks nothing before it logs in. This run adds the `com.spartanlabs.bottools.config` package to `bottools-core`. `BotConfig.load` reads a bot's start-up configuration from the environment and an optional properties file, under a prefix the application chooses, and returns every problem in one `Result`. `Secret` holds the token and never prints it. The reader beneath is public and Experimental, so an application reads its own keys in the same pass. A mistyped key is logged as a warning, through the first two events of core's own catalogue. The bot runtime (#7) starts from `BotConfig`. Unit 9 of #4, the last of the phase, with the version kept at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-25T16:39:04Z",
   "parent": {
     "issue": 4,
@@ -21,7 +21,674 @@
     "sha": "29de98e2d7ac7ab9bfe9e753ead0417dcbd087ef",
     "date": "2026-12-25"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "9af37daa20231e69b41b8e7ef01e8dfc0a0eaeee",
+    "merge": "9af37daa20231e69b41b8e7ef01e8dfc0a0eaeee",
+    "pr": 93,
+    "date": "2026-12-25",
+    "at": "2026-12-25T20:43:57Z",
+    "footprint": {
+      "computed": {
+        "base": "29de98e",
+        "merge": "9af37da",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 90,
+        "add": 55318,
+        "del": 6285,
+        "byKind": {
+          "code": {
+            "files": 24,
+            "add": 1875,
+            "del": 0
+          },
+          "tests": {
+            "files": 17,
+            "add": 2185,
+            "del": 0
+          },
+          "dump": {
+            "files": 1,
+            "add": 138,
+            "del": 0
+          },
+          "build": {
+            "files": 1,
+            "add": 11,
+            "del": 0
+          },
+          "documents": {
+            "files": 11,
+            "add": 3548,
+            "del": 6
+          },
+          "boards": {
+            "files": 36,
+            "add": 47561,
+            "del": 6279
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 44,
+          "add": 51010,
+          "del": 6279,
+          "kinds": {
+            "documents": 3449,
+            "boards": 53840
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 22,
+              "add": 44792,
+              "del": 6005,
+              "kinds": {
+                "documents": 3424,
+                "boards": 47373
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 19,
+                  "add": 43868,
+                  "del": 5823,
+                  "kinds": {
+                    "documents": 3424,
+                    "boards": 46267
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/",
+                      "files": 16,
+                      "add": 43224,
+                      "del": 5761,
+                      "kinds": {
+                        "documents": 3424,
+                        "boards": 45561
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 21,
+              "add": 6193,
+              "del": 274,
+              "kinds": {
+                "boards": 6467
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/configuration/",
+                  "files": 4,
+                  "add": 5561,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 5561
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/logging-events/",
+                  "files": 4,
+                  "add": 200,
+                  "del": 68,
+                  "kinds": {
+                    "boards": 268
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/ids-and-names/",
+                  "files": 2,
+                  "add": 22,
+                  "del": 20,
+                  "kinds": {
+                    "boards": 42
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/settings/",
+                  "files": 2,
+                  "add": 22,
+                  "del": 20,
+                  "kinds": {
+                    "boards": 42
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/text-codecs/",
+                  "files": 2,
+                  "add": 22,
+                  "del": 20,
+                  "kinds": {
+                    "boards": 42
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/storage/",
+                  "files": 2,
+                  "add": 16,
+                  "del": 16,
+                  "kinds": {
+                    "boards": 32
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 43,
+          "add": 4209,
+          "del": 0,
+          "kinds": {
+            "code": 1875,
+            "tests": 2185,
+            "dump": 138,
+            "build": 11
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 41,
+              "add": 4060,
+              "del": 0,
+              "kinds": {
+                "code": 1875,
+                "tests": 2185
+              },
+              "system": null,
+              "systems": 2,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 17,
+                  "add": 2185,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 2185
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 17,
+                      "add": 2185,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 2185
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 24,
+                  "add": 1875,
+                  "del": 0,
+                  "kinds": {
+                    "code": 1875
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 24,
+                      "add": 1875,
+                      "del": 0,
+                      "kinds": {
+                        "code": 1875
+                      },
+                      "system": null,
+                      "systems": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "bottools-core/api/",
+              "files": 1,
+              "add": 138,
+              "del": 0,
+              "kinds": {
+                "dump": 138
+              },
+              "system": null
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dashboard.html",
+          "add": 11563,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+          "add": 4323,
+          "del": 1725,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.js",
+          "add": 4252,
+          "del": 1687,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/plan.json",
+          "add": 4252,
+          "del": 1687,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/plan.js",
+          "add": 5859,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/plan.json",
+          "add": 5856,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/configuration/index.html",
+          "add": 3967,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/plan.md",
+          "add": 2924,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/configuration/content.json",
+          "add": 1471,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/plan.js",
+          "add": 1234,
+          "del": 223,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/plan.json",
+          "add": 1234,
+          "del": 223,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/dashboard.html",
+          "add": 1227,
+          "del": 216,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 320,
+          "del": 70,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 302,
+          "del": 56,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 302,
+          "del": 56,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 262,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/BotConfig.kt",
+          "add": 301,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "configuration"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/config/ConfigGatingTest.kt",
+          "add": 256,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/final-implementation.md",
+          "add": 255,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 175,
+          "del": 65,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigLoadTest.kt",
+          "add": 213,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigReadTest.kt",
+          "add": 213,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/consequences.md",
+          "add": 213,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigSchemaTest.kt",
+          "add": 211,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigEventsTest.kt",
+          "add": 203,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigTest.kt",
+          "add": 202,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 191,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 191,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 142,
+          "del": 44,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigSchema.kt",
+          "add": 173,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "configuration"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/ConfigNamesDeterministicTest.kt",
+          "add": 152,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigKey.kt",
+          "add": 139,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "configuration"
+        },
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "add": 138,
+          "del": 0,
+          "bin": false,
+          "kind": "dump",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/BotConfigKeys.kt",
+          "add": 136,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "configuration"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/config/ConfigPrivacyNonFunctionalTest.kt",
+          "add": 136,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/logging-events/index.html",
+          "add": 100,
+          "del": 34,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/config/ConfigFilesIntegrationTest.kt",
+          "add": 131,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigNames.kt",
+          "add": 122,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "configuration"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/BotConfigRules.kt",
+          "add": 115,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "configuration"
+        },
+        {
+          "path": "docs/dashboards/configuration/workspace.dsl",
+          "add": 112,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/KeyResolver.kt",
+          "add": 104,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "configuration"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/logging/LoggingEventsTableGatingTest.kt",
+          "add": 102,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/logging-events/content.json",
+          "add": 80,
+          "del": 20,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/BotConfigRulesDeterministicTest.kt",
+          "add": 91,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigPropertiesTest.kt",
+          "add": 88,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 80,
+          "del": 3,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigProperties.kt",
+          "add": 79,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "configuration"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/UnknownNames.kt",
+          "add": 70,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "configuration"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigFailureTest.kt",
+          "add": 63,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/Secret.kt",
+          "add": 61,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "configuration"
+        }
+      ],
+      "rest": {
+        "files": 40,
+        "add": 932,
+        "del": 114
+      }
+    }
+  },
   "systems": [
     {
       "slug": "bot-runtime",
@@ -49,10 +716,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-25T19:11:17Z",
-    "updated": "2026-12-25T20:32:19Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-25T20:56:59Z",
+    "updated": "2026-12-25T20:56:59Z",
+    "detail": "Landed in PR #93.",
     "steps": [
       "sizing",
       "interview",
@@ -67,9 +734,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -389,9 +1054,8 @@
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-25T20:32:19Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-25T20:56:59Z"
     },
     "history": {
       "sizing": [
@@ -1104,6 +1768,98 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-25T19:11:17Z",
+          "ended": "2026-12-25T20:33:40Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-25T20:32:19Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-25T19:11:17Z",
+                "finished": "2026-12-25T19:29:21Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-25T19:29:21Z",
+                "finished": "2026-12-25T19:44:31Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-25T19:44:31Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-25T19:44:31Z",
+                "finished": "2026-12-25T20:06:53Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-25T20:06:53Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-25T20:14:43Z",
+                "finished": "2026-12-25T20:29:26Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-25T20:29:26Z",
+                "finished": "2026-12-25T20:32:19Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-25T20:33:40Z",
+          "ended": "2026-12-25T20:34:51Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-25T20:33:40Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-25T20:34:51Z",
+          "ended": "2026-12-25T20:56:59Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-25T20:45:01Z"
+          },
+          "detail": "Landed in PR #93."
+        }
       ]
     },
     "next": null,
@@ -1250,6 +2006,13 @@
       "date": "2026-12-25",
       "ref": "plan.md",
       "note": "seven stages, from the secret and the failure to a last one that proves the module and the API reference, with the consequences; the plan adds the options it weighed on the problems' text, the places a value comes from, the library's own keys, the timeouts, the events and the tests, and the phase design carries a dated note on the points this unit settles"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-25",
+      "ref": "PR #93",
+      "note": "merged as 9af37da"
     }
   ],
   "trail": [
@@ -1428,6 +2191,22 @@
       "date": "2026-12-25",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Landed in PR #93, merge 9af37da",
+      "ref": "PR #93"
     }
   ],
   "rows": [
@@ -1474,33 +2253,6 @@
           "link": "../research/configuration-reader.md#f11-secret-prior-art"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/Secret.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/SecretTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/config/ConfigPrivacyNonFunctionalTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "`Secret` was built as a final class that prints as `Secret(***)`, whatever text it holds. A test found the text in nothing that holds a secret: the configuration, its builder, the values read, the inputs, a key with a secret default and its schema.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`expose()` was made the only way to the text.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Two secrets were made equal by their text.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Every secret was given one and the same hash.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1586,6 +2338,33 @@
         ],
         "source": "plan.md §6.1, §8.2, §9",
         "link": "plan.md#61-secret-configproblem-configfailure"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/Secret.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/SecretTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/config/ConfigPrivacyNonFunctionalTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "`Secret` was built as a final class that prints as `Secret(***)`, whatever text it holds. A test found the text in nothing that holds a secret: the configuration, its builder, the values read, the inputs, a key with a secret default and its schema.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`expose()` was made the only way to the text.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Two secrets were made equal by their text.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Every secret was given one and the same hash.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1647,54 +2426,6 @@
           "link": "plan.md#54-resolving-one-key"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigProblem.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigFailure.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigFailureTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/config/ConfigPrivacyNonFunctionalTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/config/ConfigGatingTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "One `ConfigFailure` held every problem of a read, the keys' in the order they are declared and then the checks'.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A problem named the variable or the property to set and what was expected of it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No problem held the text that was read for a key, but what was expected can follow from the value of another key: a shard range outside its total is told the highest shard id, one below the total that was read. A test gave a marked text to 12 reads that fail, the path in a `_FILE` variable among them, and found it in no problem, no failure and no stack trace.",
-            "state": "amended",
-            "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
-            "excerpt": {
-              "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
-              "heading": "What the documentation says a problem never holds",
-              "paragraph": "Departs from: · plan §7, by which the message of a problem \"never holds a value that was read\"; · plan §6.13, by which the README says \"never with a value that was read\" and the changelog \"never with a value\". · As built: the KDoc of `ConfigFailure` and of `ConfigProblem.message` says that neither holds the text that was read for a key, and that what was expected can follow from the value of another key. The README and the changelog say \"never with the text read for a key\", and the lines of the changelog's entry break elsewhere. No message differs from the plan's. · Reasoning: one message …",
-              "hash": "c58fd1449cb4"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of `ConfigFailure` also shows an example of the message, and that of `ConfigProblem` also says that a problem is immutable.",
-            "why": "The example shows what an operator reads. That a problem is immutable is a fact of the design.",
-            "when": "recorded at stage s7, Proof",
-            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text",
-            "link": "plan.md#7-documentation-impact"
-          },
-          {
-            "what": "The KDoc of `ConfigFailure` and of `ConfigProblem.message` promises that neither holds the text that was read for a key, where the plan promises no value that was read. It adds that what was expected can follow from the value of another key. No message differs.",
-            "why": "The message for a shard range outside its total, as the plan words it, states the highest shard id, which is one below the total that was read.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
-            "link": "plan.md#7-documentation-impact"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1770,6 +2501,54 @@
         ],
         "source": "plan.md §5.5, §5.14, §6.1",
         "link": "plan.md#55-problems-and-their-messages"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigProblem.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigFailure.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigFailureTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/config/ConfigPrivacyNonFunctionalTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/config/ConfigGatingTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "One `ConfigFailure` held every problem of a read, the keys' in the order they are declared and then the checks'.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A problem named the variable or the property to set and what was expected of it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No problem held the text that was read for a key, but what was expected can follow from the value of another key: a shard range outside its total is told the highest shard id, one below the total that was read. A test gave a marked text to 12 reads that fail, the path in a `_FILE` variable among them, and found it in no problem, no failure and no stack trace.",
+            "state": "amended",
+            "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
+            "excerpt": {
+              "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
+              "heading": "What the documentation says a problem never holds",
+              "paragraph": "Departs from: · plan §7, by which the message of a problem \"never holds a value that was read\"; · plan §6.13, by which the README says \"never with a value that was read\" and the changelog \"never with a value\". · As built: the KDoc of `ConfigFailure` and of `ConfigProblem.message` says that neither holds the text that was read for a key, and that what was expected can follow from the value of another key. The README and the changelog say \"never with the text read for a key\", and the lines of the changelog's entry break elsewhere. No message differs from the plan's. · Reasoning: one message …",
+              "hash": "c58fd1449cb4"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of `ConfigFailure` also shows an example of the message, and that of `ConfigProblem` also says that a problem is immutable.",
+            "why": "The example shows what an operator reads. That a problem is immutable is a fact of the design.",
+            "when": "recorded at stage s7, Proof",
+            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text",
+            "link": "plan.md#7-documentation-impact"
+          },
+          {
+            "what": "The KDoc of `ConfigFailure` and of `ConfigProblem.message` promises that neither holds the text that was read for a key, where the plan promises no value that was read. It adds that what was expected can follow from the value of another key. No message differs.",
+            "why": "The message for a shard range outside its total, as the plan words it, states the highest shard id, which is one below the total that was read.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
+            "link": "plan.md#7-documentation-impact"
+          }
+        ]
       }
     },
     {
@@ -1831,71 +2610,6 @@
           "link": "../architecture.md#79-configuration"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`ConfigKey` was built with its required, defaulted and secret forms, and `ConfigSchema.read` reads every key in one pass on the calling thread. Its result holds every value or one failure with every problem.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A secret key was given the same parser and default as any other key. A test reads one into an application's own type, and gets the very default when the secret is not set.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No type for a key that may be missing was added: a key is required or has a default.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`checking` was built to run a rule only when each key it names has a value, a default included. The rule sees and reports those keys alone, and an exception it throws leaves the read.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The schema was made to throw `IllegalArgumentException` when one variable would set two of its keys, two joined schemas and a secret's `_FILE` variable included. The message names both keys and the variable.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigKey.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigInputs.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigValues.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigCheck.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigReport.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigSchema.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigSchemaTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigReadTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of `ConfigKey` and of `ConfigSchema` each also holds a short example, and says that the type is immutable and how far it is thread-safe. The KDoc of `ConfigValues` also says that the values are immutable.",
-            "why": "The example shows how the declaration is used. The rest is a fact of the design.",
-            "when": "recorded at stage s7, Proof",
-            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text",
-            "link": "plan.md#7-documentation-impact"
-          },
-          {
-            "what": "More test cases than the plan's: `ConfigGatingTest` shows that two keys with one variable, and a key's name outside its grammar, are refused; `ConfigNamesDeterministicTest` lists the names that are accepted and refused; and the case of the copied inputs in `ConfigSchemaTest` also changes the properties map.",
-            "why": "Each holds a promise of the KDoc or a path of the code that no planned case met.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "link": "plan.md#8-the-tests"
-          },
-          {
-            "what": "`ConfigSchemaTest` has a case beyond the plan's: two schemas, each with a check, are joined, and the joined schema still runs both checks.",
-            "why": "Quality Review 2 found that no test showed it.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "link": "plan.md#8-the-tests"
-          },
-          {
-            "what": "The case of `ConfigSchemaTest` on two joined schemas now gives one of them a second check, and shows that the joined schema runs all three.",
-            "why": "Quality Review 3 found that no test showed it.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "link": "plan.md#8-the-tests"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2012,6 +2726,71 @@
         ],
         "source": "plan.md §5.2, §5.6, §6.3 to §6.5, §9",
         "link": "plan.md#52-a-read-in-order"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`ConfigKey` was built with its required, defaulted and secret forms, and `ConfigSchema.read` reads every key in one pass on the calling thread. Its result holds every value or one failure with every problem.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A secret key was given the same parser and default as any other key. A test reads one into an application's own type, and gets the very default when the secret is not set.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No type for a key that may be missing was added: a key is required or has a default.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`checking` was built to run a rule only when each key it names has a value, a default included. The rule sees and reports those keys alone, and an exception it throws leaves the read.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The schema was made to throw `IllegalArgumentException` when one variable would set two of its keys, two joined schemas and a secret's `_FILE` variable included. The message names both keys and the variable.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigKey.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigInputs.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigValues.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigCheck.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigReport.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigSchema.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigSchemaTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigReadTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of `ConfigKey` and of `ConfigSchema` each also holds a short example, and says that the type is immutable and how far it is thread-safe. The KDoc of `ConfigValues` also says that the values are immutable.",
+            "why": "The example shows how the declaration is used. The rest is a fact of the design.",
+            "when": "recorded at stage s7, Proof",
+            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text",
+            "link": "plan.md#7-documentation-impact"
+          },
+          {
+            "what": "More test cases than the plan's: `ConfigGatingTest` shows that two keys with one variable, and a key's name outside its grammar, are refused; `ConfigNamesDeterministicTest` lists the names that are accepted and refused; and the case of the copied inputs in `ConfigSchemaTest` also changes the properties map.",
+            "why": "Each holds a promise of the KDoc or a path of the code that no planned case met.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#8-the-tests"
+          },
+          {
+            "what": "`ConfigSchemaTest` has a case beyond the plan's: two schemas, each with a check, are joined, and the joined schema still runs both checks.",
+            "why": "Quality Review 2 found that no test showed it.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#8-the-tests"
+          },
+          {
+            "what": "The case of `ConfigSchemaTest` on two joined schemas now gives one of them a second check, and shows that the joined schema runs all three.",
+            "why": "Quality Review 3 found that no test showed it.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#8-the-tests"
+          }
+        ]
       }
     },
     {
@@ -2089,70 +2868,6 @@
           "link": "plan.md#no-limit-on-a-secret-file-and-no-wiping"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigNames.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/SecretFiles.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/Resolution.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/KeyResolver.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigReadTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/ConfigNamesDeterministicTest.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigProperties.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigPropertiesTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/config/ConfigFilesIntegrationTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "One rule made a key's name its variable and its property under the prefix, in any locale.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The environment won over the properties file, and the file over the default.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A secret was read from its variable or from the file its `_FILE` variable names. One in the properties file was not taken.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Both forms of one secret set at once were a problem that names the two.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A blank value counted as not set.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`ConfigProperties` was built to read the properties file, from a path or from an open reader, which it leaves open.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of `ConfigInputs` and of `ConfigProperties` each also holds a short example. That of `ConfigInputs` also says that the inputs are immutable and how far they are thread-safe, and that the phrase of a reading function's failure must hold neither the path nor the text.",
-            "why": "The examples show how the two are called. The rest is a fact of the design.",
-            "when": "recorded at stage s7, Proof",
-            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text",
-            "link": "plan.md#7-documentation-impact"
-          },
-          {
-            "what": "More test cases than the plan's. `ConfigNamesDeterministicTest` lists the variables that set a key. `ConfigReadTest` has a secret file whose text the parser refuses. `ConfigFilesIntegrationTest` reads a properties file with a broken escape, and the process's environment through `ConfigInputs` of a prefix alone. `ConfigGatingTest` reads a properties text, a broken one and a token in a real file, and shows that a wrong prefix is refused.",
-            "why": "Each holds a promise of the KDoc or a path of the code that no planned case met.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "link": "plan.md#8-the-tests"
-          },
-          {
-            "what": "`ConfigGatingTest` has one more case beyond the plan's: `ConfigProperties.read` reads a properties file from the disk, and a missing file is a problem that names its path.",
-            "why": "Quality Review 3 found that the class had no case that reads a properties file.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "link": "plan.md#8-the-tests"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2290,6 +3005,70 @@
         ],
         "source": "plan.md §5.3, §5.4, §5.9, §6.2, §6.4, §6.10",
         "link": "plan.md#54-resolving-one-key"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigNames.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/SecretFiles.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/Resolution.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/KeyResolver.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigReadTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/ConfigNamesDeterministicTest.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigProperties.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigPropertiesTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/config/ConfigFilesIntegrationTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "One rule made a key's name its variable and its property under the prefix, in any locale.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The environment won over the properties file, and the file over the default.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A secret was read from its variable or from the file its `_FILE` variable names. One in the properties file was not taken.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Both forms of one secret set at once were a problem that names the two.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A blank value counted as not set.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`ConfigProperties` was built to read the properties file, from a path or from an open reader, which it leaves open.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of `ConfigInputs` and of `ConfigProperties` each also holds a short example. That of `ConfigInputs` also says that the inputs are immutable and how far they are thread-safe, and that the phrase of a reading function's failure must hold neither the path nor the text.",
+            "why": "The examples show how the two are called. The rest is a fact of the design.",
+            "when": "recorded at stage s7, Proof",
+            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text",
+            "link": "plan.md#7-documentation-impact"
+          },
+          {
+            "what": "More test cases than the plan's. `ConfigNamesDeterministicTest` lists the variables that set a key. `ConfigReadTest` has a secret file whose text the parser refuses. `ConfigFilesIntegrationTest` reads a properties file with a broken escape, and the process's environment through `ConfigInputs` of a prefix alone. `ConfigGatingTest` reads a properties text, a broken one and a token in a real file, and shows that a wrong prefix is refused.",
+            "why": "Each holds a promise of the KDoc or a path of the code that no planned case met.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#8-the-tests"
+          },
+          {
+            "what": "`ConfigGatingTest` has one more case beyond the plan's: `ConfigProperties.read` reads a properties file from the disk, and a missing file is a problem that names its path.",
+            "why": "Quality Review 3 found that the class had no case that reads a properties file.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#8-the-tests"
+          }
+        ]
       }
     },
     {
@@ -2334,47 +3113,6 @@
           "link": "../research/configuration-reader.md#f5-unknown-key-detection-works-under-a-prefix-and-the-comparable-libraries-default-to-different-severities"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "A read was made to log one `config.unknown_key` for each name under the prefix that no declared key accounts for, the variables first and then the properties. None of them is a problem of the read.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The hint was built as the closest declared name within two edits, ignoring case, and is left out when none is that close. A secret's name in the properties file has words of its own and the variable to set as its hint.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`reserving` was built to silence the warning for a namespace and for everything below it. A test shows that a declared key inside one is still read.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/UnknownNames.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/NearestName.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigSchema.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigSchemaTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigEventsTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/ConfigNamesDeterministicTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "More test cases than the plan's: `ConfigGatingTest` shows that a reserved namespace is not warned of, and `ConfigNamesDeterministicTest` lists which variables and which properties are under the prefix.",
-            "why": "Each holds a promise of the KDoc or a path of the code that no planned case met.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "link": "plan.md#8-the-tests"
-          },
-          {
-            "what": "The same new case of `ConfigSchemaTest` shows that a joined schema keeps the reserved namespaces of both: only the name outside them is warned of.",
-            "why": "Quality Review 2 found that no test showed it.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "link": "plan.md#8-the-tests"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2442,6 +3180,47 @@
         ],
         "source": "plan.md §5.7, §6.5, §9",
         "link": "plan.md#57-unknown-names"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "A read was made to log one `config.unknown_key` for each name under the prefix that no declared key accounts for, the variables first and then the properties. None of them is a problem of the read.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The hint was built as the closest declared name within two edits, ignoring case, and is left out when none is that close. A secret's name in the properties file has words of its own and the variable to set as its hint.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`reserving` was built to silence the warning for a namespace and for everything below it. A test shows that a declared key inside one is still read.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/UnknownNames.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/NearestName.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigSchema.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigSchemaTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigEventsTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/ConfigNamesDeterministicTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "More test cases than the plan's: `ConfigGatingTest` shows that a reserved namespace is not warned of, and `ConfigNamesDeterministicTest` lists which variables and which properties are under the prefix.",
+            "why": "Each holds a promise of the KDoc or a path of the code that no planned case met.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#8-the-tests"
+          },
+          {
+            "what": "The same new case of `ConfigSchemaTest` shows that a joined schema keeps the reserved namespaces of both: only the name outside them is warned of.",
+            "why": "Quality Review 2 found that no test showed it.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#8-the-tests"
+          }
+        ]
       }
     },
     {
@@ -2504,54 +3283,6 @@
           "link": "plan.md#no-single-keys-of-the-library"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/BotConfig.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigLoadTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/config/ConfigGatingTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "`BotConfig` was built as a final class with no public constructor.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`Builder.build()` and `load` gave an instance only when every rule held, and the problems otherwise.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Both held a configuration to the same rules, which a gating test compares.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`load` took the prefix, the environment and the properties, in that order. With the prefix alone it read the environment of the process.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`load` returned every problem of a configuration in one `Result`.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of `BotConfig`, of its `Builder` and of `BotConfig.keys` each also holds a short example, and that of `Builder` also says that a property takes any value and that `build` is what checks it.",
-            "why": "The examples show how each is called. The rest is a fact of the design.",
-            "when": "recorded at stage s7, Proof",
-            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text",
-            "link": "plan.md#7-documentation-impact"
-          },
-          {
-            "what": "`BotConfigLoadTest` has a case beyond the plan's: `BotConfig.keys` is the same schema at every call.",
-            "why": "It holds a promise that no planned case met.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "link": "plan.md#8-the-tests"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2648,6 +3379,54 @@
         ],
         "source": "plan.md §5.8, §5.12, §6.9, §8.2",
         "link": "plan.md#69-botconfig"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/BotConfig.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigLoadTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/config/ConfigGatingTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "`BotConfig` was built as a final class with no public constructor.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`Builder.build()` and `load` gave an instance only when every rule held, and the problems otherwise.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Both held a configuration to the same rules, which a gating test compares.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`load` took the prefix, the environment and the properties, in that order. With the prefix alone it read the environment of the process.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`load` returned every problem of a configuration in one `Result`.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of `BotConfig`, of its `Builder` and of `BotConfig.keys` each also holds a short example, and that of `Builder` also says that a property takes any value and that `build` is what checks it.",
+            "why": "The examples show how each is called. The rest is a fact of the design.",
+            "when": "recorded at stage s7, Proof",
+            "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text",
+            "link": "plan.md#7-documentation-impact"
+          },
+          {
+            "what": "`BotConfigLoadTest` has a case beyond the plan's: `BotConfig.keys` is the same schema at every call.",
+            "why": "It holds a promise that no planned case met.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#8-the-tests"
+          }
+        ]
       }
     },
     {
@@ -2709,47 +3488,6 @@
           "link": "plan.md#58-the-bots-twelve-keys-and-their-rules"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The twelve keys were built in one schema. The token is required, and the other eleven take their defaults from the builder.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The four timeouts were given one rule, from 1 ms to 1 day, both ends included.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A shard range was made a problem beside a recommended total, and beside a fixed one that it does not lie inside, the lower id first. It is judged only when the total itself is valid.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`PrivilegedIntents` was given the three names as texts, and a test holds each to JDA's own constant. A list that is read may write them in any ASCII case.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ShardTotal.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ShardSelection.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/CommandRegistration.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/PrivilegedIntents.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/BotConfigRules.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/BotConfigKeys.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/BotConfigRulesDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/PrivilegedIntentsTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigLoadTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "The case of `BotConfigLoadTest` on the shard range also reads each range by its property name, `bot.sharding.range`, beside the variable `BOT_SHARDING_RANGE`.",
-            "why": "Quality Review 2 found that no test showed it.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "link": "plan.md#8-the-tests"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2841,6 +3579,47 @@
         ],
         "source": "plan.md §5.8, §6.7, §6.8",
         "link": "plan.md#58-the-bots-twelve-keys-and-their-rules"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The twelve keys were built in one schema. The token is required, and the other eleven take their defaults from the builder.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The four timeouts were given one rule, from 1 ms to 1 day, both ends included.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A shard range was made a problem beside a recommended total, and beside a fixed one that it does not lie inside, the lower id first. It is judged only when the total itself is valid.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`PrivilegedIntents` was given the three names as texts, and a test holds each to JDA's own constant. A list that is read may write them in any ASCII case.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ShardTotal.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ShardSelection.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/CommandRegistration.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/PrivilegedIntents.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/BotConfigRules.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/BotConfigKeys.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/BotConfigRulesDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/PrivilegedIntentsTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigLoadTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "The case of `BotConfigLoadTest` on the shard range also reads each range by its property name, `bot.sharding.range`, beside the variable `BOT_SHARDING_RANGE`.",
+            "why": "Quality Review 2 found that no test showed it.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#8-the-tests"
+          }
+        ]
       }
     },
     {
@@ -2886,43 +3665,6 @@
           "link": "plan.md#no-test-that-event-names-are-unique-across-catalogues"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`CoreEvents` was added to the logging package as an Experimental catalogue of the two names, `config.loaded` and `config.unknown_key`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`config.loaded` was made the last record of each read, at INFO. A read with problems logs it too, with their count.",
-            "state": "as-planned"
-          },
-          {
-            "text": "One field for each place was built, listing the keys whose value came from there. A place with no key is left out, and a key without a value is in no list.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The two records were given the prefix, the names of keys, the count of problems, and an unknown name with its hint, and no value that was read.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/logging/CoreEvents.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigSchema.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/Resolution.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigEventsTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/LoggingSurfaceTest.kt"
-        ],
-        "changes": [
-          {
-            "what": "`ConfigEventsTest` has a case beyond the plan's: each of the four lists of keys in `config.loaded` is cut at 4096 characters, its mark included.",
-            "why": "It holds a path of the code that no planned case met.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "link": "plan.md#8-the-tests"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3000,6 +3742,43 @@
         ],
         "source": "plan.md §5.10, §6.6",
         "link": "plan.md#510-events-and-the-operators-table"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`CoreEvents` was added to the logging package as an Experimental catalogue of the two names, `config.loaded` and `config.unknown_key`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`config.loaded` was made the last record of each read, at INFO. A read with problems logs it too, with their count.",
+            "state": "as-planned"
+          },
+          {
+            "text": "One field for each place was built, listing the keys whose value came from there. A place with no key is left out, and a key without a value is in no list.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The two records were given the prefix, the names of keys, the count of problems, and an unknown name with its hint, and no value that was read.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/logging/CoreEvents.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/ConfigSchema.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/config/Resolution.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigEventsTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/logging/LoggingSurfaceTest.kt"
+        ],
+        "changes": [
+          {
+            "what": "`ConfigEventsTest` has a case beyond the plan's: each of the four lists of keys in `config.loaded` is cut at 4096 characters, its mark included.",
+            "why": "It holds a path of the code that no planned case met.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#8-the-tests"
+          }
+        ]
       }
     },
     {
@@ -3045,73 +3824,6 @@
           "link": "plan.md#no-third-cross-module-test"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "files": [
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/config/ConfigFailures.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/SecretTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigFailureTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigSchemaTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigReadTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigEventsTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigLoadTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/PrivilegedIntentsTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigPropertiesTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/ConfigNamesDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/BotConfigRulesDeterministicTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/config/ConfigFilesIntegrationTest.kt",
-          "bottools-core/build.gradle.kts",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/config/ConfigGatingTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/config/ConfigPrivacyNonFunctionalTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/logging/LoggingEventsTableGatingTest.kt"
-        ],
-        "statements": [
-          {
-            "text": "The reader was tested over plain maps. Real secret and properties files are read by five integration cases and two gating cases, where the file is what is tested.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Fourteen reads were each given a marked text, and the test found it in no record, no failure and no printed text.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The change brought 94 test cases in the 15 planned classes, 17 more than planned: 15 in the gating set, 59 in the component set, 10 in the deterministic set, 7 in the integration set and 3 in the nonfunctional set. The module's `test` task passed with 780 tests in 109 classes.",
-            "state": "amended",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "excerpt": {
-              "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-              "heading": "More test cases than the plan lists",
-              "paragraph": "Departs from: · plan §8.2 to §8.5, the cases of nine classes, and plan §8.7, their counts; · plan §8, by which only the integration class uses JUnit's `@TempDir`. · As built: the seventeen further cases: · in `ConfigGatingTest`, the last two with `@TempDir`: · `a reserved namespace is not warned of`; · `a schema with two keys of one variable, and a name outside its grammar, are refused`, with a prefix outside its form; · `a properties text is read by name, and a broken escape in it is a problem`; · `a properties file is read by name, and a missing one is a problem`; · `a secret's file is read …",
-              "hash": "b5aeae578736"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "Thirteen test cases were added beyond the plan: four each in `ConfigGatingTest` and `ConfigNamesDeterministicTest`, two in `ConfigFilesIntegrationTest`, and one each in `ConfigReadTest`, `ConfigEventsTest` and `BotConfigLoadTest`. A case of `ConfigSchemaTest` checks more. `ConfigGatingTest` uses JUnit's `@TempDir`, which the plan has in the integration class only.",
-            "why": "Quality Review 1 found gaps in the tests. Each case holds a promise of the KDoc or a path of the code that no planned case met.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "link": "plan.md#87-sets-and-counts"
-          },
-          {
-            "what": "One more test case was added beyond the plan, in `ConfigSchemaTest`: a schema keeps the checks and the reserved namespaces of what it is made from. The case of `BotConfigLoadTest` on the shard range checks more.",
-            "why": "Quality Review 2 found that no test showed either.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "link": "plan.md#87-sets-and-counts"
-          },
-          {
-            "what": "One more test case was added beyond the plan, in `ConfigGatingTest`: a properties file is read from the disk, and a missing one is a problem. The case of `ConfigSchemaTest` on joined schemas checks more.",
-            "why": "Quality Review 3 found that these two were missing.",
-            "when": "at the Correction, answering Quality Review 3",
-            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
-            "link": "plan.md#87-sets-and-counts"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3193,6 +3905,73 @@
         ],
         "source": "plan.md §6.11, §8",
         "link": "plan.md#8-the-tests"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "files": [
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/config/ConfigFailures.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/SecretTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigFailureTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigSchemaTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigReadTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigEventsTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/BotConfigLoadTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/PrivilegedIntentsTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/config/ConfigPropertiesTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/ConfigNamesDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/config/BotConfigRulesDeterministicTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/config/ConfigFilesIntegrationTest.kt",
+          "bottools-core/build.gradle.kts",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/config/ConfigGatingTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/config/ConfigPrivacyNonFunctionalTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/logging/LoggingEventsTableGatingTest.kt"
+        ],
+        "statements": [
+          {
+            "text": "The reader was tested over plain maps. Real secret and properties files are read by five integration cases and two gating cases, where the file is what is tested.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Fourteen reads were each given a marked text, and the test found it in no record, no failure and no printed text.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The change brought 94 test cases in the 15 planned classes, 17 more than planned: 15 in the gating set, 59 in the component set, 10 in the deterministic set, 7 in the integration set and 3 in the nonfunctional set. The module's `test` task passed with 780 tests in 109 classes.",
+            "state": "amended",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "excerpt": {
+              "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+              "heading": "More test cases than the plan lists",
+              "paragraph": "Departs from: · plan §8.2 to §8.5, the cases of nine classes, and plan §8.7, their counts; · plan §8, by which only the integration class uses JUnit's `@TempDir`. · As built: the seventeen further cases: · in `ConfigGatingTest`, the last two with `@TempDir`: · `a reserved namespace is not warned of`; · `a schema with two keys of one variable, and a name outside its grammar, are refused`, with a prefix outside its form; · `a properties text is read by name, and a broken escape in it is a problem`; · `a properties file is read by name, and a missing one is a problem`; · `a secret's file is read …",
+              "hash": "b5aeae578736"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "Thirteen test cases were added beyond the plan: four each in `ConfigGatingTest` and `ConfigNamesDeterministicTest`, two in `ConfigFilesIntegrationTest`, and one each in `ConfigReadTest`, `ConfigEventsTest` and `BotConfigLoadTest`. A case of `ConfigSchemaTest` checks more. `ConfigGatingTest` uses JUnit's `@TempDir`, which the plan has in the integration class only.",
+            "why": "Quality Review 1 found gaps in the tests. Each case holds a promise of the KDoc or a path of the code that no planned case met.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#87-sets-and-counts"
+          },
+          {
+            "what": "One more test case was added beyond the plan, in `ConfigSchemaTest`: a schema keeps the checks and the reserved namespaces of what it is made from. The case of `BotConfigLoadTest` on the shard range checks more.",
+            "why": "Quality Review 2 found that no test showed either.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#87-sets-and-counts"
+          },
+          {
+            "what": "One more test case was added beyond the plan, in `ConfigGatingTest`: a properties file is read from the disk, and a missing one is a problem. The case of `ConfigSchemaTest` on joined schemas checks more.",
+            "why": "Quality Review 3 found that these two were missing.",
+            "when": "at the Correction, answering Quality Review 3",
+            "ref": "final-implementation.md#more-test-cases-than-the-plan-lists",
+            "link": "plan.md#87-sets-and-counts"
+          }
+        ]
       }
     },
     {
@@ -3221,25 +4000,6 @@
           "link": "../architecture.md#710-logging-events"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "docs/logging-events.md",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/logging/LoggingEventsTableGatingTest.kt",
-          "bottools-core/build.gradle.kts"
-        ],
-        "statements": [
-          {
-            "text": "`docs/logging-events.md` was written with the two events, each with its level, when it is logged and its fields.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A gating test was added that logs every event and compares the names, levels and fields with the table. The table is an input of the module's test tasks, so a change to it runs them again.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3295,6 +4055,25 @@
         ],
         "source": "plan.md §5.10, §6.11, §6.12, §8.5",
         "link": "plan.md#612-the-events-table"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "docs/logging-events.md",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/logging/LoggingEventsTableGatingTest.kt",
+          "bottools-core/build.gradle.kts"
+        ],
+        "statements": [
+          {
+            "text": "`docs/logging-events.md` was written with the two events, each with its level, when it is logged and its fields.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A gating test was added that logs every event and compares the names, levels and fields with the table. The table is an input of the module's test tasks, so a change to it runs them again.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3324,49 +4103,6 @@
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The README gained a section on configuring a bot, with the twelve keys and an application's own keys.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The README advised an application to keep its keys under a namespace of its own.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The changelog gained two entries, one for the configuration and one for the events.",
-            "state": "as-planned"
-          },
-          {
-            "text": "CONTRIBUTING said that an event of `CoreEvents` has a row in the table of events. Its table of modules named the configuration too.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "README.md",
-          "CHANGELOG.md",
-          "CONTRIBUTING.md"
-        ],
-        "changes": [
-          {
-            "what": "The README says that a problem never comes with the text read for a key, where the plan's text says with a value that was read.",
-            "why": "It says the same as the KDoc of `ConfigFailure`: what was expected can follow from the value of another key.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
-            "link": "plan.md#613-readme-changelog-and-contributing"
-          },
-          {
-            "what": "The changelog's entry on the configuration says that a problem never comes with the text read for a key, where the plan's text says never with a value.",
-            "why": "It says the same as the README and the KDoc of `ConfigFailure`: what was expected can follow from the value of another key.",
-            "when": "at the Correction, answering Quality Review 2",
-            "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
-            "link": "plan.md#613-readme-changelog-and-contributing"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3432,6 +4168,49 @@
         ],
         "source": "plan.md §6.13, §8.9",
         "link": "plan.md#613-readme-changelog-and-contributing"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The README gained a section on configuring a bot, with the twelve keys and an application's own keys.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The README advised an application to keep its keys under a namespace of its own.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The changelog gained two entries, one for the configuration and one for the events.",
+            "state": "as-planned"
+          },
+          {
+            "text": "CONTRIBUTING said that an event of `CoreEvents` has a row in the table of events. Its table of modules named the configuration too.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "README.md",
+          "CHANGELOG.md",
+          "CONTRIBUTING.md"
+        ],
+        "changes": [
+          {
+            "what": "The README says that a problem never comes with the text read for a key, where the plan's text says with a value that was read.",
+            "why": "It says the same as the KDoc of `ConfigFailure`: what was expected can follow from the value of another key.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
+            "link": "plan.md#613-readme-changelog-and-contributing"
+          },
+          {
+            "what": "The changelog's entry on the configuration says that a problem never comes with the text read for a key, where the plan's text says never with a value.",
+            "why": "It says the same as the README and the KDoc of `ConfigFailure`: what was expected can follow from the value of another key.",
+            "when": "at the Correction, answering Quality Review 2",
+            "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
+            "link": "plan.md#613-readme-changelog-and-contributing"
+          }
+        ]
       }
     },
     {
@@ -3461,23 +4240,6 @@
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "bottools-core/api/bottools-core.api"
-        ],
-        "statements": [
-          {
-            "text": "The ABI dump grew by 138 lines for the Stable Core part, from 631 to 769, and no landed line changed. The module's check passed with it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The version was left at `1.0.0-SNAPSHOT`.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3543,6 +4305,23 @@
         ],
         "source": "plan.md §6.15, §8.8, §9",
         "link": "plan.md#615-the-abi-dump-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "bottools-core/api/bottools-core.api"
+        ],
+        "statements": [
+          {
+            "text": "The ABI dump grew by 138 lines for the Stable Core part, from 631 to 769, and no landed line changed. The module's check passed with it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The version was left at `1.0.0-SNAPSHOT`.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -3579,9 +4358,6 @@
           "link": "plan.md#no-use-of-the-configuration"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3604,11 +4380,27 @@
         ],
         "source": "plan.md §3, §4",
         "link": "plan.md#no-use-of-the-configuration"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No use of the configuration was added: `BotConfig` names no JDA type, and no built code outside its own package takes one. Starting a bot from it, the intent mapping, the fall back to mention mode and the measuring of the four timeouts stay with the bot runtime (#7).",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Left by this change (plan §4 and §12), each open, with its owner:",
+              "hash": "5d799a4113bf"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.config`. `Secret`, the failure, and `BotConfig` with its builder, its values and `load` are Stable Core. The reader beneath them and `CoreEvents` are Experimental. The ABI dump grows from 631 to 769 lines and no line of it changes. The library logs its first two events, and no dependency is added. Nothing is published and the version stays at `1.0.0-SNAPSHOT`.",
     "release": {
       "bump": "none",
@@ -3647,7 +4439,7 @@
         "kind": "system",
         "system": null,
         "effect": "additive",
-        "summary": "`:bottools-core:check` gains 77 test cases, none of them heavy. The test tasks take the events table as an input, so an edit of it runs core's tests again.",
+        "summary": "`:bottools-core:check` gains 94 test cases, none of them heavy. The test tasks take the events table as an input, so an edit of it runs core's tests again.",
         "link": "consequences.md#21-this-repository"
       },
       {
@@ -3727,7 +4519,7 @@
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "bot-runtime",
-        "summary": "A text that must not be shown, such as a token. It prints as `Secret(***)`, and `expose()` is the only way to its text.",
+        "summary": "A text that must not be shown, such as a token. It prints as `Secret(***)`, and `expose()` is the only way to its text. Two secrets are equal only when every character of their texts is the same.",
         "link": "plan.md#61-secret-configproblem-configfailure"
       },
       {
@@ -3736,7 +4528,7 @@
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "bot-runtime",
-        "summary": "Every problem of a read in one failure, whose message can be shown to an operator. Their constructors are internal: an application adds a problem through a check.",
+        "summary": "Every problem of a read in one failure, whose message can be shown to an operator: it never holds the text read for a key, and what it expected can follow from another key's value. Their constructors are internal: an application adds a problem through a check.",
         "link": "plan.md#61-secret-configproblem-configfailure"
       },
       {
@@ -3799,7 +4591,7 @@
         "tier": "experimental",
         "extendTier": "closed",
         "system": "bot-runtime",
-        "summary": "A properties file, or an open reader, as a map of names and texts. Behind `@ExperimentalBotToolsApi`.",
+        "summary": "A properties file, or an open reader, as a map of names and texts. A text that is missing, cannot be read or holds a broken escape is a problem. Behind `@ExperimentalBotToolsApi`.",
         "link": "plan.md#610-files"
       },
       {
@@ -3832,8 +4624,292 @@
         "entry": "downstream.3",
         "system": null,
         "ref": "final-implementation.md#more-test-cases-than-the-plan-lists"
+      },
+      {
+        "what": "Two secrets are equal only when their texts are the same character for character, unpaired surrogates included.",
+        "why": "The plan compared the UTF-8 bytes, by which two malformed texts could be equal. The API reference promises equality for the same text only.",
+        "entry": "api.0",
+        "ref": "final-implementation.md#two-secrets-are-compared-by-their-characters",
+        "when": "#72 landing",
+        "system": "bot-runtime"
+      },
+      {
+        "what": "An `IllegalArgumentException` that a caller's own `Reader` throws is the problem of a text that cannot be read, not of a broken escape.",
+        "why": "A problem that names a broken escape sends the operator to look for one, and there is none when the reader failed.",
+        "entry": "api.8",
+        "ref": "final-implementation.md#a-properties-text-is-read-whole-before-it-is-parsed",
+        "when": "#72 landing",
+        "system": "bot-runtime"
+      },
+      {
+        "what": "The documentation promises that a problem never holds the text read for a key, and says that what was expected can follow from the value of another key.",
+        "why": "The plan promised no value that was read, but the problem of a shard range outside its total states the highest shard id, which follows from the total.",
+        "entry": "api.1",
+        "ref": "final-implementation.md#what-the-documentation-says-a-problem-never-holds",
+        "when": "#72 landing",
+        "system": "bot-runtime"
+      },
+      {
+        "what": "The API reference says what blocks and on which thread, what is immutable and how far it is thread-safe. That of `Secret` promises nothing about how long a comparison takes and names no method.",
+        "why": "A consumer reads the API reference without the plan, so what a caller meets stands there.",
+        "ref": "final-implementation.md#the-kdoc-says-more-than-the-plans-text",
+        "when": "#72 landing",
+        "system": "bot-runtime"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "29de98e",
+        "merge": "9af37da",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": true,
+          "before": {
+            "lines": 631,
+            "classes": 70,
+            "members": 421
+          },
+          "after": {
+            "lines": 769,
+            "classes": 86,
+            "members": 511
+          },
+          "classes": {
+            "added": [
+              "BotConfig",
+              "BotConfig$Builder",
+              "BotConfig$Companion",
+              "CommandRegistration",
+              "CommandRegistration$Global",
+              "CommandRegistration$Guild",
+              "ConfigFailure",
+              "ConfigProblem",
+              "PrivilegedIntents",
+              "Secret",
+              "ShardSelection",
+              "ShardSelection$All",
+              "ShardSelection$Range",
+              "ShardTotal",
+              "ShardTotal$Fixed",
+              "ShardTotal$Recommended"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 90,
+            "removed": []
+          },
+          "addedKinds": {
+            "final": 5,
+            "nested": 8,
+            "interface": 3
+          },
+          "seams": [
+            {
+              "name": "CommandRegistration",
+              "kind": "interface",
+              "members": 0,
+              "implementations": [
+                {
+                  "name": "CommandRegistration.Global",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "CommandRegistration.Guild",
+                  "nested": true,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [
+                "BotConfig.Builder.setCommandRegistration"
+              ],
+              "returnedBy": [
+                "BotConfig.getCommandRegistration",
+                "BotConfig.Builder.getCommandRegistration"
+              ]
+            },
+            {
+              "name": "ShardSelection",
+              "kind": "interface",
+              "members": 0,
+              "implementations": [
+                {
+                  "name": "ShardSelection.All",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "ShardSelection.Range",
+                  "nested": true,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [
+                "BotConfig.Builder.setShardSelection"
+              ],
+              "returnedBy": [
+                "BotConfig.getShardSelection",
+                "BotConfig.Builder.getShardSelection"
+              ]
+            },
+            {
+              "name": "ShardTotal",
+              "kind": "interface",
+              "members": 0,
+              "implementations": [
+                {
+                  "name": "ShardTotal.Fixed",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "ShardTotal.Recommended",
+                  "nested": true,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [
+                "BotConfig.Builder.setShardTotal"
+              ],
+              "returnedBy": [
+                "BotConfig.getShardTotal",
+                "BotConfig.Builder.getShardTotal"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-25T19:11:17Z",

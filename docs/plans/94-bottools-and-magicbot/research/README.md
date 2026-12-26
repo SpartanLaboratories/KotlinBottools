@@ -303,8 +303,11 @@ one is 30 days old ([automation, §6](snapshot-automation.md#6-recommendation-fo
   timestamp and build number, and writes the version's metadata last, the umbrella's at the very end, so a consumer sees one
   build or the one before ([snapshot repository, §6](central-snapshot-repository.md#6-recommendation-for-this-repo)).
 - **What has to change first** is the release process: the rehearsal's two refusals, the organization's written rules on
-  publishing, which exclude a `-SNAPSHOT` too, the next `-SNAPSHOT` version on a library's default branch after each
-  release, and the "Publishing" section of the library's `CONTRIBUTING.md`, which still describes a publish by hand.
+  publishing, which exclude a `-SNAPSHOT` too, and the "Publishing" section of the library's `CONTRIBUTING.md`, which
+  still describes a publish by hand.
+- **After a release** the default branch carries the released version and gets no snapshot. The findings would give it the
+  next `-SNAPSHOT` version after each release; that step is worth taking once someone builds against the library ahead of
+  a release, and MagicBot, which builds through the composite, does not.
 - **One step only the owner can take:** "Enable SNAPSHOTs" for `io.github.spartanlaboratories` in the Portal. Whether it is
   on cannot be seen without signing in.
 - **A snapshot names released versions only** outside the set. A library whose default branch needs unreleased code of

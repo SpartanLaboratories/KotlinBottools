@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Core foundation",
   "issueTitle": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
   "function": "Phase 2 of the BotTools consolidation lays the foundation every later module of the library stands on, in `bottools-core`, with no Discord behaviour of its own: the ids, `BotToolsException` and its failure kinds, the `Result` helpers and `suspendCatching`, `Setting<T>` and its codecs, the storage ports with `InMemoryStorage` and the port contract suite, `BotConfig` and `Secret`, and the closed list of logging events. Its parts span two systems of the library's design, Storage and the Bot runtime's configuration, so its architecture comes first and its units after it. It is done when the port contract suite passes against `InMemoryStorage` and `BotConfig.load` returns every configuration problem in one `Result`; the version stays `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-06T16:13:43Z",
   "parent": {
     "issue": 1,
@@ -23,7 +23,13 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "400f9d25055b4dd8305b27f817f4d437baa5a73c",
     "date": "2026-12-06"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "9af37daa20231e69b41b8e7ef01e8dfc0a0eaeee",
+    "merge": "9af37daa20231e69b41b8e7ef01e8dfc0a0eaeee",
+    "pr": 93,
+    "date": "2026-12-25",
+    "at": "2026-12-25T20:43:57Z"
+  },
   "systems": [
     {
       "slug": "kotlinbottools",
@@ -107,10 +113,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "implementation",
-    "since": "2026-12-07T00:33:53Z",
-    "updated": "2026-12-25T16:39:04Z",
-    "detail": "8 of 9 units landed; #72 in progress.",
+    "step": "landed",
+    "since": "2026-12-25T20:43:57Z",
+    "updated": "2026-12-25T20:56:59Z",
+    "detail": "Landed: 9 of 9 units, the last #72 in PR #93.",
     "steps": [
       "sizing",
       "interview",
@@ -123,9 +129,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "implementation",
       "landed"
     ],
-    "current": [
-      "configuration.built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -134,9 +138,9 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "sub-issues-filed",
-      "at": "2026-12-06T20:32:39Z",
-      "note": "final: filing done"
+      "name": "landed",
+      "at": "2026-12-25T20:56:59Z",
+      "note": "#72, its last unit, landed in PR #93"
     },
     "history": {
       "sizing": [
@@ -557,6 +561,20 @@ window.dashboardLive&&window.dashboardLive("plan",
             "total": 9
           }
         }
+      ],
+      "implementation": [
+        {
+          "since": "2026-12-07T00:33:53Z",
+          "ended": "2026-12-25T20:43:57Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "sub-issues-filed",
+            "at": "2026-12-06T20:32:39Z",
+            "note": "final: filing done"
+          },
+          "detail": "9 of 9 units landed."
+        }
       ]
     },
     "next": null,
@@ -718,6 +736,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-06",
       "ref": "architecture.md",
       "note": "nine units in landing order (§13.1), what the later phases need of them (§13.2) and the risks at the systems level (§14), with no consideration left open; the consequences written, and the parent design amended by dated notes"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-25",
+      "ref": "PR #93",
+      "note": "merged as 9af37da"
     }
   ],
   "trail": [
@@ -1033,6 +1058,17 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "built",
       "label": "#72 started"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "#72 landed"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Landed: every unit, the last #72 in PR #93, merge 9af37da",
+      "ref": "PR #93"
     }
   ],
   "rows": [
@@ -8542,1202 +8578,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         },
         "board": "72-configuration/dashboard.html",
         "folder": "72-configuration/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-25T19:11:17Z",
-          "updated": "2026-12-25T20:32:19Z",
-          "detail": "Document: 7 of 7 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-25",
-              "at": "2026-12-25T18:53:05Z",
-              "findings": {
-                "test": 10,
-                "code": 0
-              },
-              "severity": {
-                "minor": 2,
-                "other": 8
-              },
-              "route": "remediation",
-              "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-25",
-              "at": "2026-12-25T19:03:20Z",
-              "findings": {
-                "test": 2,
-                "code": 2
-              },
-              "severity": {
-                "minor": 2,
-                "other": 2
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/949b5d33/tests/index.html",
-              "note": "All 776 tests this review ran, in 109 classes of `bottools-core`, passed, and none was skipped. It had 4 findings, 2 of them minor. Two component cases were missing: that a schema made from another keeps its checks and its reserved namespaces, and that the shard range is read by its property name. The changelog and the as-built record did not yet say, as the KDoc and the README did, that a problem never holds the text read for a key."
-            },
-            {
-              "pass": 3,
-              "verdict": "changes-requested",
-              "date": "2026-12-25",
-              "at": "2026-12-25T19:10:12Z",
-              "findings": {
-                "test": 2,
-                "code": 1
-              },
-              "severity": {
-                "minor": 3,
-                "other": 0
-              },
-              "route": "on-the-spot",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dda89436/tests/index.html",
-              "note": "All 817 tests this review ran, in 112 classes of three modules, passed, and none was skipped. It had 3 findings, all minor, one of them counted under code though the review found no defect there. Two test cases were missing: one for the checks that a schema made from another keeps, and one for reading a properties file. They touch the declared keys, where a value comes from, and the configuration tests, and were to be added on the spot, with no further review."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-72-configuration",
-          "event": {
-            "name": "document",
-            "at": "2026-12-25T20:32:19Z",
-            "note": "7 of 7 stages done"
-          },
-          "interview": [
-            {
-              "text": "May a secret key carry a default, so that an application can declare a secret that may be absent?",
-              "options": [
-                "Yes, with the application's own type (recommended)",
-                "Yes, and the library also ships the type",
-                "No, a secret is always required"
-              ],
-              "answer": "Yes: a secret key may carry a default of the application's own type",
-              "asked": "2026-12-25T17:06:14Z",
-              "answered": "2026-12-25T17:11:02Z"
-            },
-            {
-              "text": "Which durations do the four timeouts accept?",
-              "options": [
-                "One wide range for all four, 1 ms to 1 day (recommended)",
-                "A tight range for each",
-                "Any finite duration above zero"
-              ],
-              "answer": "One range for all four, from 1 ms to 1 day",
-              "asked": "2026-12-25T17:06:14Z",
-              "answered": "2026-12-25T17:11:02Z"
-            },
-            {
-              "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
-              "options": [
-                "Yes, with this change (recommended)",
-                "No"
-              ],
-              "answer": "Yes: this change adds a dated note to section 7.9",
-              "asked": "2026-12-25T17:06:14Z",
-              "answered": "2026-12-25T17:11:02Z"
-            }
-          ],
-          "stages": [
-            {
-              "id": "s1",
-              "name": "The secret and the failure",
-              "state": "done",
-              "rows": [
-                "secret",
-                "config-failure",
-                "abi-dump-and-version"
-              ],
-              "brief": "A secret never shows its text, and a failed configuration lists every problem",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "values",
-                  "name": "Secret, ConfigProblem and ConfigFailure",
-                  "state": "done",
-                  "finished": "2026-12-25T18:30:52Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "SecretTest and ConfigFailureTest",
-                  "state": "done",
-                  "finished": "2026-12-25T18:31:15Z"
-                },
-                {
-                  "id": "dump",
-                  "name": "the ABI dump",
-                  "state": "done",
-                  "finished": "2026-12-25T18:31:24Z"
-                }
-              ],
-              "started": "2026-12-25T18:29:50Z",
-              "finished": "2026-12-25T18:31:25Z",
-              "report": "Secret, ConfigProblem and ConfigFailure are in place with their documentation. Their 8 component cases pass. The ABI dump grew by 22 lines, from 631 to 653, exactly the lines the plan lists, and no landed line changed."
-            },
-            {
-              "id": "s2",
-              "name": "The reader",
-              "state": "done",
-              "rows": [
-                "declared-keys",
-                "names-and-sources",
-                "unknown-keys",
-                "core-events",
-                "configuration-tests"
-              ],
-              "brief": "Declared keys are read in one pass from the environment, a properties file and their defaults",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "names",
-                  "name": "ConfigNames and ConfigKey",
-                  "state": "done",
-                  "finished": "2026-12-25T18:32:04Z"
-                },
-                {
-                  "id": "inputs",
-                  "name": "ConfigInputs, SecretFiles and ConfigValues",
-                  "state": "done",
-                  "finished": "2026-12-25T18:32:25Z"
-                },
-                {
-                  "id": "resolving",
-                  "name": "KeyResolver, ConfigCheck and ConfigReport",
-                  "state": "done",
-                  "finished": "2026-12-25T18:32:50Z"
-                },
-                {
-                  "id": "schema",
-                  "name": "ConfigSchema, the unknown names and CoreEvents",
-                  "state": "done",
-                  "finished": "2026-12-25T18:33:37Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "the reader's component and deterministic classes",
-                  "state": "done",
-                  "finished": "2026-12-25T18:35:50Z"
-                }
-              ],
-              "started": "2026-12-25T18:31:25Z",
-              "finished": "2026-12-25T18:35:51Z",
-              "report": "The reader is in place: names, keys, inputs, resolving, checks, unknown names, the schema and the two events of CoreEvents. Its code is the plan's listings. The 27 component cases and 3 deterministic cases pass, the logging surface test covers CoreEvents, detekt reports nothing and the ABI dump is unchanged, because the reader is Experimental."
-            },
-            {
-              "id": "s3",
-              "name": "The bot's configuration",
-              "state": "done",
-              "rows": [
-                "bot-config",
-                "fields-and-rules",
-                "abi-dump-and-version"
-              ],
-              "brief": "Twelve keys, their defaults and their rules make one configuration, loaded or built in code",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "values",
-                  "name": "the shard, registration and intent values",
-                  "state": "done",
-                  "finished": "2026-12-25T18:36:17Z"
-                },
-                {
-                  "id": "rules",
-                  "name": "BotConfigRules and BotConfigKeys",
-                  "state": "done",
-                  "finished": "2026-12-25T18:36:51Z"
-                },
-                {
-                  "id": "config",
-                  "name": "BotConfig with its builder and load",
-                  "state": "done",
-                  "finished": "2026-12-25T18:37:24Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "the component and deterministic classes of the bot's configuration",
-                  "state": "done",
-                  "finished": "2026-12-25T18:39:14Z"
-                },
-                {
-                  "id": "dump",
-                  "name": "the ABI dump",
-                  "state": "done",
-                  "finished": "2026-12-25T18:39:29Z"
-                }
-              ],
-              "started": "2026-12-25T18:35:51Z",
-              "finished": "2026-12-25T18:39:30Z",
-              "report": "BotConfig is in place with its builder, load, the twelve keys and the rules both share, beside the shard, registration and intent values. The 15 component cases and 3 deterministic cases pass and detekt reports nothing. The ABI dump grew by 116 lines, from 653 to 769: the added classes are exactly those the plan lists, and no landed line changed."
-            },
-            {
-              "id": "s4",
-              "name": "Files",
-              "state": "done",
-              "rows": [
-                "names-and-sources",
-                "configuration-tests"
-              ],
-              "brief": "A properties file and real secret files feed a read",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "properties",
-                  "name": "ConfigProperties",
-                  "state": "done",
-                  "finished": "2026-12-25T18:39:51Z"
-                },
-                {
-                  "id": "build",
-                  "name": "the variable the tests' process holds",
-                  "state": "done",
-                  "finished": "2026-12-25T18:40:10Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "ConfigPropertiesTest and the integration class",
-                  "state": "done",
-                  "finished": "2026-12-25T18:40:55Z"
-                }
-              ],
-              "started": "2026-12-25T18:39:30Z",
-              "finished": "2026-12-25T18:40:56Z",
-              "report": "ConfigProperties reads a properties text or file, and the module's test tasks hold the variable that one test reads from the process's own environment. The 3 component cases and the 5 integration cases with real files pass, and detekt reports nothing."
-            },
-            {
-              "id": "s5",
-              "name": "The events table, smoke and privacy",
-              "state": "done",
-              "rows": [
-                "secret",
-                "config-failure",
-                "bot-config",
-                "configuration-tests",
-                "events-table"
-              ],
-              "brief": "The operator's table matches the code, each promise has a smoke case and no value is shown",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "table",
-                  "name": "docs/logging-events.md and the test that holds it to the code",
-                  "state": "done",
-                  "finished": "2026-12-25T18:41:24Z"
-                },
-                {
-                  "id": "smoke",
-                  "name": "ConfigGatingTest",
-                  "state": "done",
-                  "finished": "2026-12-25T18:41:43Z"
-                },
-                {
-                  "id": "privacy",
-                  "name": "ConfigPrivacyNonFunctionalTest",
-                  "state": "done",
-                  "finished": "2026-12-25T18:42:33Z"
-                }
-              ],
-              "started": "2026-12-25T18:40:56Z",
-              "finished": "2026-12-25T18:42:34Z",
-              "report": "The operator's table docs/logging-events.md is written, and a gating test keeps it equal to the code. The 10 gating cases and the 3 privacy cases pass, over 14 reads that are each given a secret or a value nothing may show, and detekt reports nothing."
-            },
-            {
-              "id": "s6",
-              "name": "Documents",
-              "state": "done",
-              "rows": [
-                "readme-changelog"
-              ],
-              "brief": "The repository's documents describe the configuration and its events",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "documents",
-                  "name": "README.md, CHANGELOG.md and CONTRIBUTING.md",
-                  "state": "done",
-                  "finished": "2026-12-25T18:43:00Z"
-                }
-              ],
-              "started": "2026-12-25T18:42:34Z",
-              "finished": "2026-12-25T18:43:01Z",
-              "report": "The README has the section on configuring a bot with its twelve keys, the changelog has two new entries, and the contributing guide has the rule on the events table. The text is the plan's. Both README examples compile against the module."
-            },
-            {
-              "id": "s7",
-              "name": "Proof",
-              "state": "done",
-              "rows": [
-                "configuration-tests",
-                "events-table",
-                "abi-dump-and-version"
-              ],
-              "brief": "The module, the root scripts' agreement and the API reference pass with the change",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "core",
-                  "name": "check bottools-core",
-                  "state": "done",
-                  "finished": "2026-12-25T18:43:58Z"
-                },
-                {
-                  "id": "sets",
-                  "name": "run each set's task",
-                  "state": "done",
-                  "finished": "2026-12-25T18:44:18Z"
-                },
-                {
-                  "id": "scripts",
-                  "name": "the root scripts' agreement test",
-                  "state": "done",
-                  "finished": "2026-12-25T18:44:29Z"
-                },
-                {
-                  "id": "reference",
-                  "name": "the umbrella's jars and the aggregated reference",
-                  "state": "done",
-                  "finished": "2026-12-25T18:45:08Z"
-                }
-              ],
-              "started": "2026-12-25T18:43:01Z",
-              "finished": "2026-12-25T18:45:21Z",
-              "report": "Everything passes. The check of bottools-core ran 763 tests in 109 classes with none failed or skipped: gating 64, component 558, deterministic 94, integration 20, nonfunctional 27. Those are the plan's counts. Each new class has a result under its own set's task. The root scripts' agreement test passes with 17 cases. The umbrella's jars and the aggregated API reference build and verify, and the reference has the pages of the config package.",
-              "result": "passed"
-            }
-          ],
-          "remediation": {
-            "pass": 3,
-            "route": "on-the-spot",
-            "steps": [
-              {
-                "id": "fixes",
-                "name": "Fixes for Quality Review 3's findings",
-                "state": "done",
-                "finished": "2026-12-25T19:11:17Z",
-                "report": "The two minor test gaps are filled. The core module's tests and test lint pass with 778 tests."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-25T19:11:17Z",
-                "finished": "2026-12-25T19:29:21Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-25T19:29:21Z",
-                "finished": "2026-12-25T19:44:31Z"
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "finished": "2026-12-25T19:44:31Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-25T19:44:31Z",
-                "finished": "2026-12-25T20:06:53Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "finished": "2026-12-25T20:06:53Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-25T20:14:43Z",
-                "finished": "2026-12-25T20:29:26Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-25T20:29:26Z",
-                "finished": "2026-12-25T20:32:19Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-25T16:39:04Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-25T16:39:04Z",
-                "ended": "2026-12-25T17:06:14Z",
-                "endedBy": "halted",
-                "to": "interview",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-25T16:39:04Z"
-                },
-                "detail": "Sized; the interview starts.",
-                "interview": [
-                  {
-                    "text": "May a secret key carry a default, so that an application can declare a secret that may be absent?",
-                    "options": [
-                      "Yes, with the application's own type (recommended)",
-                      "Yes, and the library also ships the type",
-                      "No, a secret is always required"
-                    ],
-                    "answer": "Yes: a secret key may carry a default of the application's own type",
-                    "asked": "2026-12-25T17:06:14Z",
-                    "answered": "2026-12-25T17:11:02Z"
-                  },
-                  {
-                    "text": "Which durations do the four timeouts accept?",
-                    "options": [
-                      "One wide range for all four, 1 ms to 1 day (recommended)",
-                      "A tight range for each",
-                      "Any finite duration above zero"
-                    ],
-                    "answer": "One range for all four, from 1 ms to 1 day",
-                    "asked": "2026-12-25T17:06:14Z",
-                    "answered": "2026-12-25T17:11:02Z"
-                  },
-                  {
-                    "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
-                    "options": [
-                      "Yes, with this change (recommended)",
-                      "No"
-                    ],
-                    "answer": "Yes: this change adds a dated note to section 7.9",
-                    "asked": "2026-12-25T17:06:14Z",
-                    "answered": "2026-12-25T17:11:02Z"
-                  }
-                ],
-                "held": true
-              },
-              {
-                "since": "2026-12-25T17:11:02Z",
-                "ended": "2026-12-25T17:11:34Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-25T17:11:02Z"
-                },
-                "detail": "All three recommendations taken: a secret key may carry a default of the application's own type; one range of 1 ms to 1 day for the four timeouts; a dated note on the phase design's section 7.9.",
-                "interview": [
-                  {
-                    "text": "May a secret key carry a default, so that an application can declare a secret that may be absent?",
-                    "options": [
-                      "Yes, with the application's own type (recommended)",
-                      "Yes, and the library also ships the type",
-                      "No, a secret is always required"
-                    ],
-                    "answer": "Yes: a secret key may carry a default of the application's own type",
-                    "asked": "2026-12-25T17:06:14Z",
-                    "answered": "2026-12-25T17:11:02Z"
-                  },
-                  {
-                    "text": "Which durations do the four timeouts accept?",
-                    "options": [
-                      "One wide range for all four, 1 ms to 1 day (recommended)",
-                      "A tight range for each",
-                      "Any finite duration above zero"
-                    ],
-                    "answer": "One range for all four, from 1 ms to 1 day",
-                    "asked": "2026-12-25T17:06:14Z",
-                    "answered": "2026-12-25T17:11:02Z"
-                  },
-                  {
-                    "text": "Does this change add a dated note to the phase design's section 7.9, recording what the unit settles beyond its text?",
-                    "options": [
-                      "Yes, with this change (recommended)",
-                      "No"
-                    ],
-                    "answer": "Yes: this change adds a dated note to section 7.9",
-                    "asked": "2026-12-25T17:06:14Z",
-                    "answered": "2026-12-25T17:11:02Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-25T17:11:34Z",
-                "ended": "2026-12-25T18:24:08Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-25T18:23:09Z"
-                },
-                "detail": "The consequences record the first events that core logs, the inputs its test tasks gain, what the bot runtime and MagicBot take, nine gaps that stay and each follow-up with its owner.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-25T17:11:34Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-25T17:11:34Z",
-                      "finished": "2026-12-25T17:57:34Z",
-                      "report": "The parsers, the logging events, the failure base and the ids that this unit builds on match the phase design as built, so its scope, seams and tiers stand."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-25T17:57:34Z",
-                      "finished": "2026-12-25T18:09:30Z",
-                      "report": "The draft holds seven stages, every main file in full, the exact document texts, the ABI dump and 77 test cases in 15 classes."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "rounds": [
-                        {
-                          "started": "2026-12-25T18:09:30Z",
-                          "finished": "2026-12-25T18:16:34Z",
-                          "report": "The plan is accepted: its listings build, its 77 test cases pass, and the check added comments to the patterns, made two descriptions exact and gave each follow-up one home.",
-                          "result": "accepted"
-                        }
-                      ],
-                      "started": "2026-12-25T18:18:52Z",
-                      "reopened": "A key that a later release adds can meet one that an application already declares, and the plan did not say what follows or how to avoid it.",
-                      "finished": "2026-12-25T18:19:23Z",
-                      "report": "The plan is accepted: its README text, its KDoc and its risks now say that an application keeps its keys under a namespace of its own, because a later release can add keys.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "rounds": [
-                        {
-                          "started": "2026-12-25T18:16:34Z",
-                          "finished": "2026-12-25T18:18:52Z",
-                          "report": "The change's surroundings are gone through, and the record of them is not written yet."
-                        }
-                      ],
-                      "started": "2026-12-25T18:19:23Z",
-                      "finished": "2026-12-25T18:23:09Z",
-                      "report": "The consequences record the first events that core logs, the inputs its test tasks gain, what the bot runtime and MagicBot take, nine gaps that stay and each follow-up with its owner."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-25T18:23:09Z",
-                      "finished": "2026-12-25T18:24:08Z",
-                      "report": "The plan is accepted, with seven stages and nothing left open."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-25T18:24:08Z",
-                "ended": "2026-12-25T18:29:50Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-25T18:24:08Z"
-                },
-                "detail": "The plan is accepted, with seven stages and nothing left open.",
-                "branch": "feat/issue-72-configuration"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-25T18:29:50Z",
-                "ended": "2026-12-25T18:46:15Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-25T18:45:21Z",
-                  "note": "s7 reported done; Quality Review next"
-                },
-                "detail": "Everything passes. The check of bottools-core ran 763 tests in 109 classes with none failed or skipped: gating 64, component 558, deterministic 94, integration 20, nonfunctional 27. Those are the plan's counts. Each new class has a result under its own set's task. The root scripts' agreement test passes with 17 cases. The umbrella's jars and the aggregated API reference build and verify, and the reference has the pages of the config package.",
-                "stages": [
-                  {
-                    "id": "s1",
-                    "name": "The secret and the failure",
-                    "state": "done",
-                    "rows": [
-                      "secret",
-                      "config-failure",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "A secret never shows its text, and a failed configuration lists every problem",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "values",
-                        "name": "Secret, ConfigProblem and ConfigFailure",
-                        "state": "done",
-                        "finished": "2026-12-25T18:30:52Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "SecretTest and ConfigFailureTest",
-                        "state": "done",
-                        "finished": "2026-12-25T18:31:15Z"
-                      },
-                      {
-                        "id": "dump",
-                        "name": "the ABI dump",
-                        "state": "done",
-                        "finished": "2026-12-25T18:31:24Z"
-                      }
-                    ],
-                    "started": "2026-12-25T18:29:50Z",
-                    "finished": "2026-12-25T18:31:25Z",
-                    "report": "Secret, ConfigProblem and ConfigFailure are in place with their documentation. Their 8 component cases pass. The ABI dump grew by 22 lines, from 631 to 653, exactly the lines the plan lists, and no landed line changed."
-                  },
-                  {
-                    "id": "s2",
-                    "name": "The reader",
-                    "state": "done",
-                    "rows": [
-                      "declared-keys",
-                      "names-and-sources",
-                      "unknown-keys",
-                      "core-events",
-                      "configuration-tests"
-                    ],
-                    "brief": "Declared keys are read in one pass from the environment, a properties file and their defaults",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "names",
-                        "name": "ConfigNames and ConfigKey",
-                        "state": "done",
-                        "finished": "2026-12-25T18:32:04Z"
-                      },
-                      {
-                        "id": "inputs",
-                        "name": "ConfigInputs, SecretFiles and ConfigValues",
-                        "state": "done",
-                        "finished": "2026-12-25T18:32:25Z"
-                      },
-                      {
-                        "id": "resolving",
-                        "name": "KeyResolver, ConfigCheck and ConfigReport",
-                        "state": "done",
-                        "finished": "2026-12-25T18:32:50Z"
-                      },
-                      {
-                        "id": "schema",
-                        "name": "ConfigSchema, the unknown names and CoreEvents",
-                        "state": "done",
-                        "finished": "2026-12-25T18:33:37Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "the reader's component and deterministic classes",
-                        "state": "done",
-                        "finished": "2026-12-25T18:35:50Z"
-                      }
-                    ],
-                    "started": "2026-12-25T18:31:25Z",
-                    "finished": "2026-12-25T18:35:51Z",
-                    "report": "The reader is in place: names, keys, inputs, resolving, checks, unknown names, the schema and the two events of CoreEvents. Its code is the plan's listings. The 27 component cases and 3 deterministic cases pass, the logging surface test covers CoreEvents, detekt reports nothing and the ABI dump is unchanged, because the reader is Experimental."
-                  },
-                  {
-                    "id": "s3",
-                    "name": "The bot's configuration",
-                    "state": "done",
-                    "rows": [
-                      "bot-config",
-                      "fields-and-rules",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "Twelve keys, their defaults and their rules make one configuration, loaded or built in code",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "values",
-                        "name": "the shard, registration and intent values",
-                        "state": "done",
-                        "finished": "2026-12-25T18:36:17Z"
-                      },
-                      {
-                        "id": "rules",
-                        "name": "BotConfigRules and BotConfigKeys",
-                        "state": "done",
-                        "finished": "2026-12-25T18:36:51Z"
-                      },
-                      {
-                        "id": "config",
-                        "name": "BotConfig with its builder and load",
-                        "state": "done",
-                        "finished": "2026-12-25T18:37:24Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "the component and deterministic classes of the bot's configuration",
-                        "state": "done",
-                        "finished": "2026-12-25T18:39:14Z"
-                      },
-                      {
-                        "id": "dump",
-                        "name": "the ABI dump",
-                        "state": "done",
-                        "finished": "2026-12-25T18:39:29Z"
-                      }
-                    ],
-                    "started": "2026-12-25T18:35:51Z",
-                    "finished": "2026-12-25T18:39:30Z",
-                    "report": "BotConfig is in place with its builder, load, the twelve keys and the rules both share, beside the shard, registration and intent values. The 15 component cases and 3 deterministic cases pass and detekt reports nothing. The ABI dump grew by 116 lines, from 653 to 769: the added classes are exactly those the plan lists, and no landed line changed."
-                  },
-                  {
-                    "id": "s4",
-                    "name": "Files",
-                    "state": "done",
-                    "rows": [
-                      "names-and-sources",
-                      "configuration-tests"
-                    ],
-                    "brief": "A properties file and real secret files feed a read",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "properties",
-                        "name": "ConfigProperties",
-                        "state": "done",
-                        "finished": "2026-12-25T18:39:51Z"
-                      },
-                      {
-                        "id": "build",
-                        "name": "the variable the tests' process holds",
-                        "state": "done",
-                        "finished": "2026-12-25T18:40:10Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "ConfigPropertiesTest and the integration class",
-                        "state": "done",
-                        "finished": "2026-12-25T18:40:55Z"
-                      }
-                    ],
-                    "started": "2026-12-25T18:39:30Z",
-                    "finished": "2026-12-25T18:40:56Z",
-                    "report": "ConfigProperties reads a properties text or file, and the module's test tasks hold the variable that one test reads from the process's own environment. The 3 component cases and the 5 integration cases with real files pass, and detekt reports nothing."
-                  },
-                  {
-                    "id": "s5",
-                    "name": "The events table, smoke and privacy",
-                    "state": "done",
-                    "rows": [
-                      "secret",
-                      "config-failure",
-                      "bot-config",
-                      "configuration-tests",
-                      "events-table"
-                    ],
-                    "brief": "The operator's table matches the code, each promise has a smoke case and no value is shown",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "table",
-                        "name": "docs/logging-events.md and the test that holds it to the code",
-                        "state": "done",
-                        "finished": "2026-12-25T18:41:24Z"
-                      },
-                      {
-                        "id": "smoke",
-                        "name": "ConfigGatingTest",
-                        "state": "done",
-                        "finished": "2026-12-25T18:41:43Z"
-                      },
-                      {
-                        "id": "privacy",
-                        "name": "ConfigPrivacyNonFunctionalTest",
-                        "state": "done",
-                        "finished": "2026-12-25T18:42:33Z"
-                      }
-                    ],
-                    "started": "2026-12-25T18:40:56Z",
-                    "finished": "2026-12-25T18:42:34Z",
-                    "report": "The operator's table docs/logging-events.md is written, and a gating test keeps it equal to the code. The 10 gating cases and the 3 privacy cases pass, over 14 reads that are each given a secret or a value nothing may show, and detekt reports nothing."
-                  },
-                  {
-                    "id": "s6",
-                    "name": "Documents",
-                    "state": "done",
-                    "rows": [
-                      "readme-changelog"
-                    ],
-                    "brief": "The repository's documents describe the configuration and its events",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "documents",
-                        "name": "README.md, CHANGELOG.md and CONTRIBUTING.md",
-                        "state": "done",
-                        "finished": "2026-12-25T18:43:00Z"
-                      }
-                    ],
-                    "started": "2026-12-25T18:42:34Z",
-                    "finished": "2026-12-25T18:43:01Z",
-                    "report": "The README has the section on configuring a bot with its twelve keys, the changelog has two new entries, and the contributing guide has the rule on the events table. The text is the plan's. Both README examples compile against the module."
-                  },
-                  {
-                    "id": "s7",
-                    "name": "Proof",
-                    "state": "done",
-                    "rows": [
-                      "configuration-tests",
-                      "events-table",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "The module, the root scripts' agreement and the API reference pass with the change",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "core",
-                        "name": "check bottools-core",
-                        "state": "done",
-                        "finished": "2026-12-25T18:43:58Z"
-                      },
-                      {
-                        "id": "sets",
-                        "name": "run each set's task",
-                        "state": "done",
-                        "finished": "2026-12-25T18:44:18Z"
-                      },
-                      {
-                        "id": "scripts",
-                        "name": "the root scripts' agreement test",
-                        "state": "done",
-                        "finished": "2026-12-25T18:44:29Z"
-                      },
-                      {
-                        "id": "reference",
-                        "name": "the umbrella's jars and the aggregated reference",
-                        "state": "done",
-                        "finished": "2026-12-25T18:45:08Z"
-                      }
-                    ],
-                    "started": "2026-12-25T18:43:01Z",
-                    "finished": "2026-12-25T18:45:21Z",
-                    "report": "Everything passes. The check of bottools-core ran 763 tests in 109 classes with none failed or skipped: gating 64, component 558, deterministic 94, integration 20, nonfunctional 27. Those are the plan's counts. Each new class has a result under its own set's task. The root scripts' agreement test passes with 17 cases. The umbrella's jars and the aggregated API reference build and verify, and the reference has the pages of the config package.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-25T18:46:15Z",
-                "ended": "2026-12-25T18:53:05Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-25T18:46:15Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T18:53:05Z",
-                    "findings": {
-                      "test": 10,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 8
-                    },
-                    "route": "remediation",
-                    "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-25T18:55:58Z",
-                "ended": "2026-12-25T19:03:20Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-25T18:55:58Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T19:03:20Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 2
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/949b5d33/tests/index.html",
-                    "note": "All 776 tests this review ran, in 109 classes of `bottools-core`, passed, and none was skipped. It had 4 findings, 2 of them minor. Two component cases were missing: that a schema made from another keeps its checks and its reserved namespaces, and that the shard range is read by its property name. The changelog and the as-built record did not yet say, as the KDoc and the README did, that a problem never holds the text read for a key."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-25T19:04:29Z",
-                "ended": "2026-12-25T19:10:12Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-25T19:04:29Z",
-                  "note": "Quality Review 3: running"
-                },
-                "detail": "Quality Review 3 running.",
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T19:10:12Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 3,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dda89436/tests/index.html",
-                    "note": "All 817 tests this review ran, in 112 classes of three modules, passed, and none was skipped. It had 3 findings, all minor, one of them counted under code though the review found no defect there. Two test cases were missing: one for the checks that a schema made from another keeps, and one for reading a properties file. They touch the declared keys, where a value comes from, and the configuration tests, and were to be added on the spot, with no further review."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-25T18:53:05Z",
-                "ended": "2026-12-25T18:55:58Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-25T18:55:58Z",
-                  "note": "1 of 2 stages done; the next current"
-                },
-                "detail": "Thirteen test cases were added for the gaps found, and the comments and README now say that a problem never holds the text read for a key. The core module's checks pass with 776 tests.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 1's findings",
-                      "state": "done",
-                      "finished": "2026-12-25T18:55:58Z",
-                      "report": "Thirteen test cases were added for the gaps found, and the comments and README now say that a problem never holds the text read for a key. The core module's checks pass with 776 tests."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 2",
-                      "state": "current",
-                      "started": "2026-12-25T18:55:58Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T18:53:05Z",
-                    "findings": {
-                      "test": 10,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 8
-                    },
-                    "route": "remediation",
-                    "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-25T19:03:20Z",
-                "ended": "2026-12-25T19:04:29Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-25T19:04:29Z",
-                  "note": "1 of 2 stages done; the next current"
-                },
-                "detail": "One component case was added for what a derived schema keeps, the shard range case now also reads the property name, and the changelog and the as-built record carry the narrowed wording. The core module's checks pass with 777 tests.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 2's findings",
-                      "state": "done",
-                      "finished": "2026-12-25T19:04:29Z",
-                      "report": "One component case was added for what a derived schema keeps, the shard range case now also reads the property name, and the changelog and the as-built record carry the narrowed wording. The core module's checks pass with 777 tests."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 3",
-                      "state": "current",
-                      "started": "2026-12-25T19:04:29Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T19:03:20Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 2
-                    },
-                    "severity": {
-                      "minor": 2,
-                      "other": 2
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/949b5d33/tests/index.html",
-                    "note": "All 776 tests this review ran, in 109 classes of `bottools-core`, passed, and none was skipped. It had 4 findings, 2 of them minor. Two component cases were missing: that a schema made from another keeps its checks and its reserved namespaces, and that the shard range is read by its property name. The changelog and the as-built record did not yet say, as the KDoc and the README did, that a problem never holds the text read for a key."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-25T19:10:12Z",
-                "ended": "2026-12-25T19:11:17Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-25T19:11:17Z",
-                  "note": "1 of 1 stage done"
-                },
-                "detail": "The two minor test gaps are filled. The core module's tests and test lint pass with 778 tests.",
-                "remediation": {
-                  "pass": 3,
-                  "route": "on-the-spot",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 3's findings",
-                      "state": "done",
-                      "finished": "2026-12-25T19:11:17Z",
-                      "report": "The two minor test gaps are filled. The core module's tests and test lint pass with 778 tests."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 3,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-25",
-                    "at": "2026-12-25T19:10:12Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 1
-                    },
-                    "severity": {
-                      "minor": 3,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dda89436/tests/index.html",
-                    "note": "All 817 tests this review ran, in 112 classes of three modules, passed, and none was skipped. It had 3 findings, all minor, one of them counted under code though the review found no defect there. Two test cases were missing: one for the checks that a schema made from another keeps, and one for reading a properties file. They touch the declared keys, where a value comes from, and the configuration tests, and were to be added on the spot, with no further review."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "secret": "`Secret`, the value that never prints itself",
-            "config-failure": "`ConfigFailure` and `ConfigProblem`, every problem at once",
-            "declared-keys": "The reader: declared keys, one pass",
-            "names-and-sources": "Where a value comes from, and under which name",
-            "unknown-keys": "Unknown keys under the prefix",
-            "bot-config": "`BotConfig`, its builder and `load`",
-            "fields-and-rules": "The twelve fields, their keys and the start-up rules",
-            "core-events": "`CoreEvents`, with `config.loaded` and `config.unknown_key`",
-            "configuration-tests": "The configuration tests and the canary",
-            "events-table": "The operator's table of events",
-            "readme-changelog": "The README and the changelog",
-            "abi-dump-and-version": "The ABI dump and the version"
-          },
-          "recon": {
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-25",
-              "trail": [
-                {
-                  "date": "2026-12-25",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-06",
-                  "label": "Research verified, in #4's run",
-                  "ref": "../research/README.md",
-                  "note": "written on this board at sized from #4's research summary, its findings on the configuration reader and architecture §2.1, with this unit's row in §13.1, and from the code at the baseline, which holds the parsers of #67 and the logging events of #68"
-                }
-              ]
-            }
-          }
-        },
         "tests": {
           "updated": "2026-12-25T19:11:17Z",
           "added": [
@@ -11746,15 +10586,32 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-25T19:10:12Z",
               "to": "2026-12-25T19:11:17Z",
               "ms": 65000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-25T19:11:17Z",
+              "to": "2026-12-25T20:33:40Z",
+              "ms": 4943000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-25T20:33:40Z",
+              "to": "2026-12-25T20:34:51Z",
+              "ms": 71000
             }
           ],
-          "activeMs": 8845000,
+          "activeMs": 13859000,
           "untimed": 1,
           "rows": 13,
           "asBuilt": {
-            "as-planned": 10,
-            "amended": 2,
-            "pending": 1
+            "as-planned": 11,
+            "amended": 2
           },
           "qa": [
             {
@@ -11789,7 +10646,36 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-25T16:39:04Z",
-          "merged": null
+          "merged": "2026-12-25T20:43:57Z"
+        },
+        "dump": {
+          "merge": "9af37da",
+          "dumps": 6,
+          "changed": true,
+          "lines": [
+            631,
+            769
+          ],
+          "classes": [
+            70,
+            86
+          ],
+          "members": [
+            421,
+            511
+          ],
+          "added": {
+            "classes": 16,
+            "members": 90
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 93,
+          "merge": "9af37daa20231e69b41b8e7ef01e8dfc0a0eaeee"
         }
       },
       "gap": {
@@ -11983,14 +10869,14 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#79-configuration"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#72's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #93 as 9af37da. `bottools-core` holds the package `config`: at Stable Core, `Secret`, `ConfigFailure` with every `ConfigProblem`, and `BotConfig` with its builder, its values and `load`; and, Experimental, the reader for an application's own keys. `BotConfig.load` returns every problem of a configuration in one failure, which meets the second acceptance criterion of #4. `CoreEvents` names the library's first two events, listed in `docs/logging-events.md`. The ABI dump grows from 631 to 769 lines and loses no declaration, and nothing is published."
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "`bottools-core` gains the foundation every later module compiles against, in nine units, while nothing is published and the version stays `1.0.0-SNAPSHOT`. Names that later versions and operators read are fixed before any release: the ids' packages, the six stored names and their grammar, the setting keys, the dataset names and `BotConfig`'s twelve configuration keys. The test fixtures stay unpublished, and four later phases wait on the units they need instead of the whole phase.",
+    "basis": "as-built",
+    "summary": "`bottools-core` gains the foundation every later module compiles against, in nine units, while nothing is published and the version stays `1.0.0-SNAPSHOT`. Names that later versions and operators read are fixed before any release: the ids' packages, the six stored names and their grammar, the setting keys, the dataset names and `BotConfig`'s twelve configuration keys. The test fixtures stay unpublished, and the later phases that waited on units of this one have all they need from it.",
     "release": {
       "bump": "none",
       "version": "1.0.0-SNAPSHOT",
@@ -12012,7 +10898,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "operator",
         "system": "bot-runtime",
         "effect": "additive",
-        "summary": "`BotConfig`'s twelve keys and the names they map to, such as `MAGICBOT_SHUTDOWN_CANCEL_TIMEOUT` and `magicbot.shutdown.cancel-timeout`, are fixed before any release. Each logging event carries its name under `event.name`, which logback's default layout prints and a custom pattern shows only with `%kvp`.",
+        "summary": "`BotConfig`'s twelve keys and the names they map to, such as `MAGICBOT_SHUTDOWN_CANCEL_TIMEOUT` and `magicbot.shutdown.cancel-timeout`, are fixed before any release. The library logs its first two events, `config.loaded` and `config.unknown_key`, listed in `docs/logging-events.md`. Each logging event carries its name under `event.name`, which logback's default layout prints and a custom pattern shows only with `%kvp`.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -12028,7 +10914,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "system": "kotlinbottools",
         "effect": "additive",
-        "summary": "Each is blocked by the units it needs instead of by #4 as a whole, and builds on them: the command model on `Setting<T>` and the emitter, the SQLite storage on every port and the contract suite, the bot runtime on `BotConfig`, and the HTTP call surface on the failure base and the fixtures conventions. The release (#16) stays blocked by #4.",
+        "summary": "Each was blocked by the units it needs instead of by #4 as a whole, and all of those have landed; the bot runtime (#7) still waits for the command model (#5). They build on them: the command model on `Setting<T>` and the emitter, the SQLite storage on every port and the contract suite, the bot runtime on `BotConfig`, and the HTTP call surface on the failure base and the fixtures conventions.",
         "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
       },
       {
@@ -12177,7 +11063,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "bot-runtime",
-        "summary": "`Secret` with a constant `toString`; `BotConfig` with its `Builder`, `build` and `load`, which share one validation; `ShardTotal`, `ShardSelection` and `CommandRegistration`; and the failure that lists every problem.",
+        "summary": "`Secret` with a constant `toString`; `BotConfig` with its `Builder`, `build` and `load`, which share one validation, take each of the four timeouts from 1 ms to 1 day and refuse a prefix outside its form with `IllegalArgumentException`; `ShardTotal`, `ShardSelection` and `CommandRegistration`; and the failure that lists every problem.",
         "link": "architecture.md#79-configuration"
       },
       {
@@ -12186,7 +11072,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "tier": "experimental",
         "extendTier": "closed",
         "system": "bot-runtime",
-        "summary": "`ConfigKey`, `ConfigSchema`, `ConfigInputs`, `ConfigValues`, `ConfigReport`, `ConfigProperties`, `BotConfig.keys` and `BotConfig.from`: final classes, Experimental until an application has built against them.",
+        "summary": "`ConfigKey`, `ConfigSchema`, `ConfigInputs`, `ConfigValues`, `ConfigReport`, `ConfigProperties`, `BotConfig.keys` and `BotConfig.from`: final classes, Experimental until an application has built against them. A secret key can have a parser and a default, a reserved namespace is not warned of, and an exception that an application's own check throws leaves the read.",
         "link": "architecture.md#79-configuration"
       },
       {
@@ -12204,7 +11090,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "tier": "experimental",
         "extendTier": "closed",
         "system": "kotlinbottools",
-        "summary": "The event name, core's catalogue with `config.loaded` and `config.unknown_key`, and the emitter with its typed fields, which keeps kotlin-logging and slf4j out of every signature. No `Exception` reaches the caller of a logging call; an `Error` passes through.",
+        "summary": "The event name, core's catalogue with `config.loaded`, logged for a read that fails too, and `config.unknown_key`, and the emitter with its typed fields, which keeps kotlin-logging and slf4j out of every signature. No `Exception` reaches the caller of a logging call; an `Error` passes through.",
         "link": "architecture.md#710-logging-events"
       }
     ],
@@ -12483,7 +11369,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       {
         "unit": "configuration",
-        "basis": "plan",
+        "basis": "as-built",
         "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.config`. `Secret`, `ConfigFailure`, and `BotConfig` with its builder, its values and `load` are Stable Core; the reader for an application's own keys and `CoreEvents` are Experimental. `BotConfig.load` returns every problem of a configuration in one `Result`, which meets the second acceptance criterion of #4. The library logs its first two events, listed in `docs/logging-events.md`. The ABI dump grows from 631 to 769 lines, and no dependency is added. Nothing is published.",
         "release": {
           "bump": "none",
@@ -12493,7 +11379,38 @@ window.dashboardLive&&window.dashboardLive("plan",
         },
         "source": "72-configuration/consequences.md §1 to §4",
         "link": "72-configuration/consequences.md#1-published-artifacts",
-        "changes": []
+        "changes": [
+          {
+            "what": "Two secrets are equal only when their texts are the same character for character, unpaired surrogates included.",
+            "why": "The plan compared the UTF-8 bytes, by which two malformed texts could be equal. The API reference promises equality for the same text only.",
+            "when": "#72 landing",
+            "ref": "72-configuration/final-implementation.md#two-secrets-are-compared-by-their-characters"
+          },
+          {
+            "what": "An `IllegalArgumentException` that a caller's own `Reader` throws is the problem of a text that cannot be read, not of a broken escape.",
+            "why": "A problem that names a broken escape sends the operator to look for one, and there is none when the reader failed.",
+            "when": "#72 landing",
+            "ref": "72-configuration/final-implementation.md#a-properties-text-is-read-whole-before-it-is-parsed"
+          },
+          {
+            "what": "The documentation promises that a problem never holds the text read for a key, and says that what was expected can follow from the value of another key.",
+            "why": "The plan promised no value that was read, but the problem of a shard range outside its total states the highest shard id, which follows from the total.",
+            "when": "#72 landing",
+            "ref": "72-configuration/final-implementation.md#what-the-documentation-says-a-problem-never-holds"
+          },
+          {
+            "what": "The API reference says what blocks and on which thread, what is immutable and how far it is thread-safe. That of `Secret` promises nothing about how long a comparison takes and names no method.",
+            "why": "A consumer reads the API reference without the plan, so what a caller meets stands there.",
+            "when": "#72 landing",
+            "ref": "72-configuration/final-implementation.md#the-kdoc-says-more-than-the-plans-text"
+          },
+          {
+            "what": "The module's check gains 94 test cases, 17 more than the plan's 77.",
+            "why": "Three Quality Reviews found gaps in the tests: 13 cases were added for the first, and one each for the second and the third. Two more hold the two fixes made after them.",
+            "when": "#72 landing",
+            "ref": "72-configuration/final-implementation.md#more-test-cases-than-the-plan-lists"
+          }
+        ]
       }
     ],
     "changes": [
@@ -12762,6 +11679,96 @@ window.dashboardLive&&window.dashboardLive("plan",
         "what": "`writeParsed` throws `IllegalArgumentException` for typed text of a list whose element codec, a consumer's own, reads an item as a value with an empty stored form.",
         "why": "The design has a parsed value always held. The landed list codec accepts such an item in `parse` and refuses the list in `encode`; #91 holds the defect.",
         "ref": "70-typed-settings/consequences.md#5-known-gaps"
+      },
+      {
+        "unit": "configuration",
+        "when": "#72 landing",
+        "entry": "api.12",
+        "system": "bot-runtime",
+        "what": "A secret key takes a parser and a default like any other key, so an application can declare a secret that may be absent, with a default of its own type.",
+        "why": "The design had a key be required, defaulted or secret. It carries a dated note of 2026-12-25 on what the configuration settles beyond it.",
+        "ref": "architecture.md#79-configuration"
+      },
+      {
+        "unit": "configuration",
+        "when": "#72 landing",
+        "entry": "api.11",
+        "system": "bot-runtime",
+        "what": "Each of the four timeouts is from 1 ms to 1 day, in a read and in `build()`.",
+        "why": "The design asked for a finite and positive duration, which also takes values that no start or stop can use. The same dated note covers it.",
+        "ref": "architecture.md#79-configuration"
+      },
+      {
+        "unit": "configuration",
+        "when": "#72 landing",
+        "entry": "api.11",
+        "system": "bot-runtime",
+        "what": "The prefix is words of capital letters and digits joined by single underscores, each starting with a letter, and any other form throws `IllegalArgumentException`.",
+        "why": "The design gave the prefix no form. The same dated note covers it.",
+        "ref": "architecture.md#79-configuration"
+      },
+      {
+        "unit": "configuration",
+        "when": "#72 landing",
+        "entry": "api.12",
+        "system": "bot-runtime",
+        "what": "A secret file is UTF-8 text, a byte-order mark at its start is dropped, and a problem never holds the file's path.",
+        "why": "The path is the value of the `_FILE` variable, and the design did not name the file's encoding. The same dated note covers it.",
+        "ref": "architecture.md#79-configuration"
+      },
+      {
+        "unit": "configuration",
+        "when": "#72 landing",
+        "entry": "api.12",
+        "system": "bot-runtime",
+        "what": "A reserved namespace covers its own name and everything below it, and silences the warning only.",
+        "why": "The design named reserved namespaces and not their reach. The same dated note covers it.",
+        "ref": "architecture.md#79-configuration"
+      },
+      {
+        "unit": "configuration",
+        "when": "#72 landing",
+        "entry": "api.12",
+        "system": "bot-runtime",
+        "what": "`ConfigProperties` reads an open reader or a path, and a file that is missing, is not UTF-8 or holds a broken escape is a `ConfigFailure` of one problem without a key.",
+        "why": "The design left the inputs and their failures open. The same dated note covers it.",
+        "ref": "architecture.md#79-configuration"
+      },
+      {
+        "unit": "configuration",
+        "when": "#72 landing",
+        "entry": "api.12",
+        "system": "bot-runtime",
+        "what": "An exception that an application's own check throws leaves `read`.",
+        "why": "The check is given values already read, so its exception is a fault of the check. The design said that the reader never throws on input, which holds for the keys, their parsers and the files. The same dated note covers it.",
+        "ref": "architecture.md#79-configuration"
+      },
+      {
+        "unit": "configuration",
+        "when": "#72 landing",
+        "entry": "api.14",
+        "system": "logging-events",
+        "what": "`config.loaded` also carries the prefix and the number of problems, and is logged for a read that fails.",
+        "why": "The design had it name each key and its source. The same dated note covers it.",
+        "ref": "architecture.md#79-configuration"
+      },
+      {
+        "unit": "configuration",
+        "when": "#72 landing",
+        "entry": "api.14",
+        "system": "logging-events",
+        "what": "`config.unknown_key` names the nearest declared name only within two edits.",
+        "why": "The design set no distance for the hint. The same dated note covers it.",
+        "ref": "architecture.md#79-configuration"
+      },
+      {
+        "unit": "configuration",
+        "when": "#72 landing",
+        "entry": "api.11",
+        "system": "bot-runtime",
+        "what": "The API reference of `Secret` does not name the comparison. It says that equality is by the text and that nothing is promised about how long a comparison takes.",
+        "why": "How a comparison is made is left to the code. The design had the reference name it. The same dated note covers it.",
+        "ref": "72-configuration/final-implementation.md#the-kdoc-says-more-than-the-plans-text"
       }
     ]
   },
