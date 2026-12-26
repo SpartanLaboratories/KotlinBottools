@@ -214,3 +214,219 @@ the API, and which need a person?**
   views and built-in workflows, on an issue in several Projects, on issue dependencies and sub-issues in a Project, and on
   the limits.
 - **Findings:** [`project-over-several-repositories.md`](project-over-several-repositories.md)
+
+---
+
+## Verification results
+
+The load-bearing claims of the seven findings files are claims about the outside world: Maven Central, GitHub, Gradle,
+Kotlin, Discord, the game and weather services, and other projects. Each was checked against its source on 2026-12-26.
+
+| Findings | Claims | Hold | Unclear | Fail |
+| --- | --- | --- | --- | --- |
+| [`central-snapshot-repository.md`](central-snapshot-repository.md) §7 | 1 to 21 | 20 | 5 | – |
+| [`snapshot-automation.md`](snapshot-automation.md) §7 | 1 to 17 | all | – | – |
+| [`composite-with-the-build-framework.md`](composite-with-the-build-framework.md) §7 | 1 to 9 | all | – | – |
+| [`discord-before-going-live.md`](discord-before-going-live.md) §7 | 1 to 19 | 18 | 6 | – |
+| [`dota-2-sources-today.md`](dota-2-sources-today.md) §7 | 1 to 20 | all | – | – |
+| [`later-game-and-weather-sources-today.md`](later-game-and-weather-sources-today.md) §7 | 1 to 18 | 16 | 8, 9 | – |
+| [`project-over-several-repositories.md`](project-over-several-repositories.md) "Load-bearing claims" | 1 to 18 | all | – | – |
+
+- **Unclear: `central-snapshot-repository.md`, claim 5.** Builds disappear at about 90 days; from when the days count is
+  open. One build answered 404 between 01:14 and 01:17 UTC, 90.8 days after its upload and 90.0 days after its version's
+  metadata was last written; another, uploaded seven hours later with metadata written on 2026-09-28, was still served.
+  That leans towards the last write of the metadata. A renewal after 30 days holds under both readings.
+- **Unclear: `discord-before-going-live.md`, claim 6.** The 75 servers are Discord's figure of 2020; a Spanish-language
+  record says 76, and the English article no longer gives one. Nothing current confirms or contradicts it. A watch at 75
+  servers leaves room either way, since the limit is at 100.
+- **Unclear: `later-game-and-weather-sources-today.md`, claims 8 and 9.** `poe.ninja/docs/api` refused the check with 403.
+  Another project states the same rules in its own words
+  ([poestash-workers#33](https://github.com/sdelanos/poestash-workers/pull/33), 2026-11-19): the economy endpoints only,
+  with a User-Agent that says who calls. They are read again when the Path of Exile 2 phase starts.
+
+**Claims that hold, but reach further or less far than their quote:**
+
+| Claim | What to take from it |
+| --- | --- |
+| `snapshot-automation.md` 8 | The sentence is about public repositories. SpartanLaboratories/.github is one. |
+| `snapshot-automation.md` 10 | An environment used without a deployment record cannot have custom deployment protection rules. `maven-central` has none. |
+| `snapshot-automation.md` 11 | It describes the default. `queue: max` keeps up to 100 runs pending. |
+| `composite-with-the-build-framework.md` 9 | The line is the same in the final Kotlin 2.5.0. |
+| `discord-before-going-live.md` 14 | One developer's report of 2022, confirmed by a comment of 2025-07-30; not in the documentation. |
+| `dota-2-sources-today.md` 8 | The fault was fixed on 2026-11-11 ([odota/core#3003](https://github.com/odota/core/issues/3003)). It shows that the daily limit is enforced, not how the service behaves today. |
+| `dota-2-sources-today.md` 9 | The same comment says that things are looking better. |
+| `project-over-several-repositories.md` 4 | One other project saw the workflows that use `Status` turn off when its options were written without their ids. |
+
+**Four more statements were checked**, which the findings make outside their lists. All hold:
+
+- a scheduled workflow runs on the default branch, and that branch is its `GITHUB_REF`, so the environment's branch rule
+  admits it;
+- Sonatype's publishing limits are in force since 2026-10-01, and passing one starts a grace period of 30 days
+  ([Sonatype](https://www.sonatype.com/blog/open-publishing-commercial-scale));
+- with a Project's `Auto-close issue` on, setting an item to `Done` closes the issue
+  ([changelog, 2024-04-25](https://github.blog/changelog/2024-04-25-github-issues-projects-auto-close-issue-project-workflow/));
+- JDA 6.7.0, which the library pins, knows Discord's channel obfuscation
+  ([release notes](https://github.com/discord-jda/JDA/releases/tag/v6.7.0)); 6.8.0 is the newest release.
+
+**On the repositories' own side**, read or tried on 2026-12-26:
+
+- **What moved since the baseline.** SpartanLaboratories/.github is at `5bf7b82d36`. A library's release workflow now
+  calls the shared one from its `main`, no longer at a fixed commit, and GitHub lets no workflow tag a commit whose
+  workflow files differ from the default branch's. `library-publish.yml` and `library-rehearse.yml` are as at the baseline.
+  SpartanLaboratories/SpartanLabsBuildFramework is at `c60fbcfb07`; its roadmap now also moves the framework's own build
+  onto its releases. In WebTools, at `1a484a4842`, only the release workflow changed.
+- **The rehearsal refuses a `-SNAPSHOT` in two places:** in its check of the inputs and in its check of the files, where it
+  also asks Maven Central whether the version exists.
+- **The library's metadata check does not stand in the way.** `ReleasableMetadataScan` reports a dependency on a
+  `-SNAPSHOT` only when the published version is a release. A snapshot that names another library's snapshot is therefore
+  the shared workflow's to refuse.
+- **`main` of SpartanLaboratories/.github has no ruleset yet,** and the environment `maven-central` admits that branch
+  alone.
+- **In both existing roadmap Projects every workflow that uses `Status` is off,** and their options carry new ids, as the
+  findings say.
+
+---
+
+## Summary
+
+### Snapshots before `1.0.0`
+
+**A scheduled workflow in SpartanLaboratories/.github publishes them; a library only stands on its list.** Every few hours
+it looks at the default branch of each listed library and publishes a snapshot when there is a new commit, or when the last
+one is 30 days old ([automation, §6](snapshot-automation.md#6-recommendation-for-this-repo)).
+
+- **Three jobs.** One finds what is due and holds no secret. One builds the library in the read-only workflow the releases
+  already use, in a new snapshot mode. One runs in the environment `maven-central`, holds the token, runs none of the
+  library's code and uploads the files.
+- **The upload is a script of the organization's own** that writes the files with plain HTTP requests. The snapshot
+  repository is an ordinary Maven repository: no bundle, no signature, no validation. The script gives all six artifacts one
+  timestamp and build number, and writes the version's metadata last, the umbrella's at the very end, so a consumer sees one
+  build or the one before ([snapshot repository, §6](central-snapshot-repository.md#6-recommendation-for-this-repo)).
+- **What has to change first** is the release process: the rehearsal's two refusals, the organization's written rules on
+  publishing, which exclude a `-SNAPSHOT` too, the next `-SNAPSHOT` version on a library's default branch after each
+  release, and the "Publishing" section of the library's `CONTRIBUTING.md`, which still describes a publish by hand.
+- **One step only the owner can take:** "Enable SNAPSHOTs" for `io.github.spartanlaboratories` in the Portal. Whether it is
+  on cannot be seen without signing in.
+- **A snapshot names released versions only** outside the set. A library whose default branch needs unreleased code of
+  another library gets none until that code is released.
+- **Nothing before the check against published files needs a snapshot,** since MagicBot's daily work rests on the composite
+  build. The automation has to stand before SpartanLaboratories/KotlinBottools#16.
+- **A missing renewal shows in MagicBot:** its check against published files fails when the build it finds is older than
+  45 days.
+- **What does not fit:** a library that uploads by itself needs the token in its reach; one that asks
+  SpartanLaboratories/.github to publish needs a permission that could also start a release or change that repository's
+  `main`; Maven Central offers no publishing without a stored secret; the bundle upload of the releases refuses snapshots;
+  `deploy:deploy-file` stamps each artifact with a time of its own.
+
+### MagicBot and the library in one build
+
+**The composite works with the released plugins of the build framework, so MagicBot's work before `1.0.0` rests on it.** A
+trial built both sides at `1.0.0`, ran the test sets and the application, reused the configuration cache and saw a change in
+the library without a publication ([composite, §3.2](composite-with-the-build-framework.md#32-the-runs)).
+
+- **Each repository takes a framework release when it likes.** Two conditions replace a common order: MagicBot's Gradle,
+  which runs both builds, is not older than the library needs, and MagicBot's Kotlin compiler reads what the library's
+  wrote (2.4.0 or later for a library at 2.5).
+- **MagicBot's first code brings a `gradle.properties`** with
+  `org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8`. On Gradle's default memory the composite runs
+  out of it after a few builds.
+- **A green MagicBot build proves nothing about the library's own checks.** They stay in the library's own workflow.
+- **What does not fit:** one common framework version for both, which would make every framework release an order across two
+  repositories; snapshots alone, which put a publication and hours between a change in the library and its use.
+
+### The library on the released WebTools
+
+**What the library needs of WebTools is on Maven Central, so no WebTools work stands on this roadmap.** The library's HTTP
+module takes `webtools-http` `1.0.0a` and `webtools-feeds` `1.0.0` with strict pins. A trial with Gradle 9.7.1 resolved that
+pair both in a library with those pins and in a consumer that reaches it through an umbrella module. `webtools-feeds`
+`1.0.0` asks for `webtools-http` `1.0.0`, and the strict pin settles it at `1.0.0a`.
+
+- The first step of SpartanLaboratories/KotlinBottools#16, a WebTools release, is met.
+- With these versions the library's default branch needs no unreleased WebTools code, so nothing there keeps a snapshot
+  back.
+
+### What Discord asks, and when
+
+**Nothing from Discord decides the order; one step comes before the live check and one with going into service**
+([Discord, §6](discord-before-going-live.md#6-recommendation-for-this-repo)).
+
+| When | What has to exist | Who |
+| --- | --- | --- |
+| MagicBot's first start (SpartanLaboratories/MagicBot#2) | one application under a Developer Team, private; the token; `Server Members Intent`; a test server that holds the owner alone | the owner, in minutes |
+| Before the live check | the privacy policy and the terms served and entered in the portal; the command that deletes a person's data; a second account; a contact address | MagicBot's phases, and the owner for the portal, the pages setting, the account and the address |
+| Going into service | name, icon and description; the public switch; the install link; a new token | the owner |
+| At 75 servers | the identity check and App Verification | the owner |
+
+- **The phases do not wait for the application; the live check does.** With it in place from the first phase on, each phase
+  can also start the bot for real.
+- **The application stays private until the bot goes into service.** SpartanLaboratories/MagicBot#1 calls it public from the
+  start; private is the safer form, because the duty to publish a privacy policy has no exception for tests.
+- **The first pages say something true and short,** not a placeholder, once they are served.
+- **The watch on the number of servers starts at 75,** not at 90, because Discord publishes no time for its review.
+- **What the live check covers** is a list of nine points in the findings.
+- **What does not fit:** two applications from the start, which would leave the one that goes public unchecked; an
+  application created only for the live check, which would find intent and permission faults last; verification as a
+  condition of `1.0.0`.
+
+### The Dota 2 sources
+
+**The design stands, and nothing is needed before the phases that use it**
+([Dota 2, §6](dota-2-sources-today.md#6-recommendation-for-this-repo)).
+
+- **No key is needed,** save for one thing: a profile address of the form `steamcommunity.com/id/<name>` needs a Steam Web
+  API key. The same key serves No More Room in Hell later, so it is worth getting once, before the live check. It asks for
+  an account that has spent US$5 and for a domain name.
+- **Three changes to SpartanLaboratories/MagicBot#3.** A patch post is recognised by its tag, a version number in its title
+  or a link to `dota2.com/patches/`. Fields that only a parsed match has default to `null`. A match of an event mode is
+  posted with its mode, and a parse of it without a key answers with a failure.
+- **One addition to SpartanLaboratories/KotlinBottools#10:** a news item carries its tags, its title and its full text.
+- **The live check needs** a Dota account that shows its matches, someone to play one, and a way to post a patch note that
+  was already published.
+
+### The later games and the weather
+
+**The order Path of Exile 2, No More Room in Hell, Marvel Rivals fits the sources better than Marvel Rivals first**
+([later games, §6](later-game-and-weather-sources-today.md#6-recommendation-for-this-repo)).
+
+| Game | What its source gives today | What the owner does first |
+| --- | --- | --- |
+| Path of Exile 2 (SpartanLaboratories/MagicBot#7) | economy data without a key; profiles and ladders stay closed | names a public contact for the User-Agent |
+| No More Room in Hell (SpartanLaboratories/MagicBot#8) | playtime and achievements through the Steam Web API | gets the Steam Web API key |
+| Marvel Rivals (SpartanLaboratories/MagicBot#6) | patch notes without a key; playtime and achievements for Steam players with one; no rank and no matches | – |
+
+- **Marvel Rivals cannot be built as scoped.** The community's API has not loaded since July 2026 at the latest, the maker
+  offers none, and the one other source forbids automated reading. It can ship in the smaller shape, on the provider that
+  No More Room in Hell brings, or leave the release order until a permitted source exists. The order is the same either way,
+  and nothing else depends on it.
+- **The first two follow `1.0.0` with the capabilities they are the first users of:** economy, then achievements.
+- **The weather plugin's design stands.** Its call budget gains the monthly figure of 300,000; the service's new rate-limit
+  headers are read when present and never required. The free tier covers a bot without subscriptions and advertising.
+
+### One Project for the roadmap
+
+**The roadmap gets a new, private Project of its own**
+([Project, "Recommendation for this repo"](project-over-several-repositories.md#recommendation-for-this-repo)). An issue has
+one place and one set of values per Project, and three issues of this roadmap also stand in the build framework's.
+
+- **It moves closed issues to `Done` by itself** when the options of `Status` are changed with the ids of the three existing
+  ones. The workflows are read again after the change; one that is off is one step in the web interface.
+- **`Status` has the five values of the organization's other roadmap Projects,** `Todo`, `Planned`, `In progress`, `Blocked`
+  and `Done`. The findings would leave out `Planned` and `Blocked`, which nothing sets by itself. They are kept, so that the
+  roadmaps read alike, and are set together with the work on each issue. What is blocked at any moment is read from the
+  links, in a view filtered by `is:open is:blocked`.
+- **Every unit and every existing sub-issue is added once,** with `Done` set for those already closed.
+- **What does not fit:** a value in an existing Project; a view grouped by milestone, which merges the `1.0.0` of two
+  repositories into one group; the synchronised statuses, which are a preview and would tie the three roadmaps together.
+
+### What stays open
+
+- **No snapshot has been uploaded.** Whether the repository takes the script's files as described is first seen with the
+  first real upload, followed by a resolution without a credential from a build elsewhere. Whether snapshots count against
+  the monthly limits is then read in the Portal's Usage Center.
+- **Before a second library joins the snapshot list** it has to be settled whether one library's build could place files
+  under another's name in the same run.
+- **The composite has not run with two versions of the framework,** because only `1.0.0` exists, nor on GitHub's runners.
+- **What the Developer Portal shows only after signing in** is unread: the verification checklist, and what it demands when
+  an application is created. None of it bears on the order.
+- **Where the bot will run is undecided.** It decides neither the live check, which runs on the owner's computer, nor
+  `1.0.0`, but it does decide going into service and the import of the real data.
