@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-26T03:35:04Z",
+  "generated": "2026-12-26T06:02:38Z",
   "asOf": "2026-12-26",
   "tree": {
     "ref": "main",
-    "sha": "8a506b7"
+    "sha": "6e45ae0"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -2711,9 +2711,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "architecture",
-      "detail": "The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends.",
-      "since": "2026-12-26T01:29:14Z",
-      "updated": "2026-12-26T03:25:14Z",
+      "detail": "The design stands: nine units and 39 entries in nine stages, MagicBot designed once the library's core is built, and each release after 1.0.0 a step of its own.",
+      "since": "2026-12-26T05:52:55Z",
+      "updated": "2026-12-26T05:52:55Z",
       "qa": [],
       "qaMax": 3,
       "status": "planning",
@@ -2737,62 +2737,62 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "next": {
-          "issue": 1,
-          "repo": "SpartanLaboratories/MagicBot",
-          "slug": "magicbot",
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github",
+          "slug": "release-process",
           "blockedBy": []
         },
         "units": [
           {
             "n": 1,
-            "issue": 1,
-            "repo": "SpartanLaboratories/MagicBot",
-            "name": "MagicBot: its design, its phases and its `1.0.0`",
-            "state": "todo"
-          },
-          {
-            "n": 2,
             "issue": 36,
             "repo": "SpartanLaboratories/.github",
             "name": "The release process and the publishing plugin",
             "state": "todo"
           },
           {
-            "n": 3,
+            "n": 2,
             "issue": null,
             "name": "A library's snapshots, published on a schedule",
             "state": "todo"
           },
           {
-            "n": 4,
+            "n": 3,
             "issue": 67,
             "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
             "name": "The framework's plugin for a JVM application",
             "state": "todo"
           },
           {
-            "n": 5,
+            "n": 4,
             "issue": 91,
             "name": "`TextCodecs.list` and an item whose stored form is empty",
             "state": "todo"
           },
           {
-            "n": 6,
+            "n": 5,
             "issue": 83,
             "name": "The logo and the version row on the site's dark headers",
             "state": "todo"
           },
           {
-            "n": 7,
+            "n": 6,
             "issue": 89,
             "name": "The library's build on the framework",
             "state": "todo"
           },
           {
-            "n": 8,
+            "n": 7,
             "issue": 1,
             "name": "The library: `bottools` to `1.0.0` and after",
             "state": "current"
+          },
+          {
+            "n": 8,
+            "issue": 1,
+            "repo": "SpartanLaboratories/MagicBot",
+            "name": "MagicBot: its design, its phases and its `1.0.0`",
+            "state": "todo"
           },
           {
             "n": 9,
@@ -8289,33 +8289,28 @@ window.dashboardLive&&window.dashboardLive("board",
       "board": "94-bottools-and-magicbot/dashboard.html",
       "items": [
         {
-          "issue": 1,
-          "repo": "SpartanLaboratories/MagicBot",
-          "title": null
-        },
-        {
           "issue": 36,
           "repo": "SpartanLaboratories/.github",
-          "title": null
+          "title": "The release process recognises a module the publishing plugin publishes"
         },
         {
           "issue": 67,
           "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-          "title": null
+          "title": "Conventions for a JVM application"
         },
         {
           "issue": 91,
-          "title": null,
+          "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
           "state": "OPEN"
         },
         {
           "issue": 83,
-          "title": null,
+          "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
           "state": "OPEN"
         },
         {
           "issue": 89,
-          "title": null,
+          "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
           "state": "OPEN"
         },
         {
@@ -8324,9 +8319,14 @@ window.dashboardLive&&window.dashboardLive("board",
           "state": "OPEN"
         },
         {
+          "issue": 1,
+          "repo": "SpartanLaboratories/MagicBot",
+          "title": "MagicBot: a public game-stats bot on bottools (tracking)"
+        },
+        {
           "issue": 9,
           "repo": "SpartanLaboratories/MagicBot",
-          "title": null
+          "title": "Adopt the organization's Dokka and project site standard"
         }
       ]
     }
