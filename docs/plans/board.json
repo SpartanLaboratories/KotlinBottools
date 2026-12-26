@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-26T06:02:38Z",
+  "generated": "2026-12-26T06:32:42Z",
   "asOf": "2026-12-26",
   "tree": {
     "ref": "main",
-    "sha": "6e45ae0"
+    "sha": "b5326af"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -2706,18 +2706,22 @@
       "blocks": [],
       "board": "94-bottools-and-magicbot/dashboard.html",
       "folder": "94-bottools-and-magicbot/",
-      "branch": null,
+      "branch": "docs/issue-94-bottools-and-magicbot",
       "system": null,
-      "step": "architecture",
-      "detail": "The design stands: nine units and 39 entries in nine stages, MagicBot designed once the library's core is built, and each release after 1.0.0 a step of its own.",
-      "since": "2026-12-26T05:52:55Z",
-      "updated": "2026-12-26T05:52:55Z",
+      "step": "document",
+      "detail": "Planning branch `docs/issue-94-bottools-and-magicbot` confirmed; the plan's documents and its land are next.",
+      "since": "2026-12-26T06:25:06Z",
+      "updated": "2026-12-26T06:27:49Z",
       "qa": [],
       "qaMax": 3,
       "status": "planning",
       "fixOf": null,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": 0,
+        "total": 9
+      },
       "active": false,
       "chain": {
         "total": 9,

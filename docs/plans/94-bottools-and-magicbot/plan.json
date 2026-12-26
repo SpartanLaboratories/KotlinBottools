@@ -910,7 +910,8 @@
       "column": "verdict",
       "label": "Architecture final",
       "date": "2026-12-26",
-      "ref": "architecture.md"
+      "ref": "architecture.md",
+      "note": "what is decided for each of the nine units in four repositories, with what defends it and what it risks; the 39 entries stand in one order, and one unit, `snapshots`, has no issue yet"
     }
   ],
   "trail": [
@@ -1140,7 +1141,9 @@
               "hash": "e0632c00adb0"
             }
           }
-        ]
+        ],
+        "defense": "The organization's release process, in one issue that stands as it is. Nothing holds it back, and the library's move needs it: all six modules go onto the publishing plugin there. It stands first because the snapshot automation changes the same rehearsal and comes after it.",
+        "risks": []
       },
       "asBuilt": {
         "state": "pending",
@@ -1333,7 +1336,8 @@
               "hash": "42b25e5cd85b"
             }
           }
-        ]
+        ],
+        "defense": "One workflow in the organization's repository, where the release credentials already stand, so no library holds a token or can start a release. It stands in the first stage because it rests on settings and an upload nobody has tried, and a fault found there has time before #16 needs it."
       },
       "asBuilt": {
         "state": "pending",
@@ -1425,7 +1429,8 @@
               "hash": "f3b391c5a9c1"
             }
           }
-        ]
+        ],
+        "defense": "The build framework's own work, in one issue that stands as it is. MagicBot's first code takes the plugin from Maven Central, so a release has to be made and served before that code is reached. MagicBot then needs no build conventions of its own."
       },
       "asBuilt": {
         "state": "pending",
@@ -1519,7 +1524,9 @@
               "hash": "68ab11273c19"
             }
           }
-        ]
+        ],
+        "defense": "A bug fix to one codec of the library's core. No entry needs it, and it is cheapest now, before the admin plugin (#13) builds commands on a setting that holds a list.",
+        "risks": []
       },
       "asBuilt": {
         "state": "pending",
@@ -1613,7 +1620,9 @@
               "hash": "01cce1e7f5b7"
             }
           }
-        ]
+        ],
+        "defense": "A bug fix to the site's styles. Both defects stand in the same dark headers, so one change takes both, and MagicBot's site then copies a theme that is right.",
+        "risks": []
       },
       "asBuilt": {
         "state": "pending",
@@ -1822,7 +1831,8 @@
               "hash": "68ab11273c19"
             }
           }
-        ]
+        ],
+        "defense": "The library's build, moved before its first release. The move changes the package of the extension marker and the compiler, and `1.0.0` fixes both: while nothing is released, no consumer sees either change. No phase waits for it, so the framework's first fix release has until `ready-for-1-0-0`."
       },
       "asBuilt": {
         "state": "pending",
@@ -1846,7 +1856,7 @@
         "reading": {
           "status": "building",
           "step": "implementation",
-          "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/dashboard.html",
+          "board": null,
           "asOf": "2026-12-26",
           "created": "2026-10-20",
           "chain": {
@@ -2225,7 +2235,8 @@
               "hash": "68ab11273c19"
             }
           }
-        ]
+        ],
+        "defense": "The library's design stands, so #1 is kept and amended, not planned anew. Three things come ahead of a release that cannot be taken back: what MagicBot's design finds missing, the last changes to what is published, and a bot a person has tried on that state. After it each release is an issue of its own, so MagicBot waits for one it can name."
       },
       "asBuilt": {
         "state": "in-progress",
@@ -2513,7 +2524,8 @@
               "hash": "68ab11273c19"
             }
           }
-        ]
+        ],
+        "defense": "One application, designed on a library core that exists: its design uses what is built and names what is missing, where an earlier one would guess at both. Builds and tests prove its first four phases, and one live check covers what only a person in Discord can. The predecessors' personal data stays out of all of it."
       },
       "asBuilt": {
         "state": "pending",
@@ -2633,7 +2645,9 @@
               "hash": "01cce1e7f5b7"
             }
           }
-        ]
+        ],
+        "defense": "One site for the repository, in one issue. It needs a build and a source to document, so it follows the bot's first start. The privacy policy and the terms stand on it, so it comes before the public-bot obligations.",
+        "risks": []
       },
       "asBuilt": {
         "state": "pending",
@@ -2641,7 +2655,116 @@
       }
     }
   ],
-  "impact": null,
+  "impact": {
+    "basis": "plan",
+    "summary": "The roadmap is documents: by being written it changes no module, no published file and no version. What follows is its filing, twelve new issues and the links and texts of those that exist, and then its units. No consumer is broken, since the library has released nothing and MagicBot is its first consumer. Thirteen steps are the owner's, and five of them hold an entry back.",
+    "none": null,
+    "release": {
+      "bump": "none",
+      "version": null,
+      "nothingPublished": true,
+      "note": "documents alone; the releases the order leads to are each an entry's own (`architecture.md` §10.5)"
+    },
+    "downstream": [
+      {
+        "who": "Consumers of `bottools`",
+        "kind": "consumer",
+        "system": "kotlinbottools",
+        "effect": "none",
+        "summary": "Nothing breaks for anyone. What changes in the library's public surface before `1.0.0`, the marker's package and the tiers among it, reaches no released version. From `1.0.0` on a consumer needs Kotlin 2.4.0 or later and Java 21.",
+        "link": "consequences.md#4-downstream-consumers"
+      },
+      {
+        "who": "The issues of the repositories",
+        "kind": "repository",
+        "system": null,
+        "effect": "additive",
+        "summary": "The filing opens twelve issues in three repositories, eleven of them in the order, and gives twenty-three a new text. The links between the entries are set, #47 is closed, #19 leaves #1, and a private Project holds the order.",
+        "link": "consequences.md#22-on-github"
+      },
+      {
+        "who": "The library's first roadmap and its design",
+        "kind": "system",
+        "system": "kotlinbottools",
+        "effect": "none",
+        "summary": "Six documents of #1 and its landed phases get dated notes and keep their own text. They stay the library's design; the order, the links and the releases are kept here.",
+        "link": "consequences.md#21-in-this-repository"
+      },
+      {
+        "who": "The roadmaps that share units",
+        "kind": "repository",
+        "system": null,
+        "effect": "none",
+        "summary": "SpartanLaboratories/SpartanLabsBuildFramework#65 shares units 1, 3 and 6 with this one, and SpartanLaboratories/SpartanGraphics#22 shares unit 1. Each is worked once, and its closing counts in every one of them.",
+        "link": "consequences.md#6-neighbouring-issues"
+      },
+      {
+        "who": "The predecessors' repositories",
+        "kind": "repository",
+        "system": null,
+        "effect": "behaviour",
+        "summary": "Their open issues are closed, each README gets a pointer, and each repository is then archived, in `predecessors-archived`, after MagicBot `1.0.0`.",
+        "link": "consequences.md#23-in-other-repositories"
+      }
+    ],
+    "adaptation": [
+      {
+        "who": "KotlinBottools",
+        "system": "kotlinbottools",
+        "need": "required",
+        "summary": "Its build takes the framework's plugins, `markers-core` and the shared release workflow with #89, automatic snapshots with `snapshots`, and the framework's setting for test fixtures with #17.",
+        "link": "consequences.md#3-adoption"
+      },
+      {
+        "who": "MagicBot",
+        "system": null,
+        "need": "required",
+        "summary": "Its first code, SpartanLaboratories/MagicBot#2, takes the framework's application plugin, the composite with the library and the library's secret scan. It takes the released library with `magicbot-1-0-0` and the published test fixtures with `fixtures-adopted`.",
+        "link": "consequences.md#3-adoption"
+      },
+      {
+        "who": "The organization's release process",
+        "system": null,
+        "need": "required",
+        "summary": "It recognises the publishing plugin's modules with SpartanLaboratories/.github#36, and publishes snapshots of a listed library with `snapshots`. Every other library keeps the way it releases today.",
+        "link": "consequences.md#3-adoption"
+      },
+      {
+        "who": "The owner, before `snapshots`",
+        "system": null,
+        "need": "required",
+        "summary": "H1: the organization's written rules take in a listed library's snapshots and its version between two releases. H2: snapshots switched on for the namespace, a valid token for the upload, and a ruleset on `main` of `SpartanLaboratories/.github`. Both hold the entry back, and both can be done now.",
+        "link": "consequences.md#72-the-owners-steps"
+      },
+      {
+        "who": "The owner, before MagicBot's obligations and the live check",
+        "system": null,
+        "need": "required",
+        "summary": "H7, a contact address for the privacy policy, holds SpartanLaboratories/MagicBot#5 back. H4, the Discord application with its test server, and H9, what the check is gone through with, hold `live-check` back. All can be done now but one part of H9: the addresses of the policy and the terms, which exist once the site is served.",
+        "link": "consequences.md#72-the-owners-steps"
+      },
+      {
+        "who": "The owner, as an entry lands or first runs",
+        "system": null,
+        "need": "required",
+        "summary": "None of these holds an entry back. H3, before #89 lands, only if it renames or drops a required check; H5, a ruleset, before SpartanLaboratories/MagicBot#2 lands; H6, the source of the site's pages; H12, a public contact, before SpartanLaboratories/MagicBot#7 runs; H10, each MagicBot release started by hand; H11, the writes in the predecessors' repositories.",
+        "link": "consequences.md#72-the-owners-steps"
+      },
+      {
+        "who": "The owner, at any time",
+        "system": null,
+        "need": "optional",
+        "summary": "H8, a Steam key, is recommended before `live-check` and needed before SpartanLaboratories/MagicBot#8 is tried live. H13, where the bot runs, is settled before the bot goes into service and before the import of the real data. No entry of the order waits for either.",
+        "link": "consequences.md#72-the-owners-steps"
+      }
+    ],
+    "api": [],
+    "conversion": [],
+    "units": [],
+    "changes": [],
+    "source": "consequences.md",
+    "link": "consequences.md#2-blast-radius"
+  },
   "tests": null,
   "roadmap": null,
   "followUps": [
@@ -2731,6 +2854,10 @@
     {
       "name": "A warning for an ignored `Result`, Mermaid in the API reference, and the theme's storage key shared by two sites",
       "note": "outside: no issue holds them, and each can come in a later release without a break"
+    },
+    {
+      "name": "The rule for working several entries at once",
+      "note": "it lets an entry start once the one it comes after is closed. An entry that comes after a design has to start once that design is done, since its tracking issue stays open. Worked one entry at a time, the order holds either way"
     }
   ],
   "documents": [
@@ -2745,6 +2872,11 @@
       "note": "the order itself: the units (§10.1), the 39 entries (§10.2), what waits for a published version (§10.3), the releases (§10.5), the owner's steps (§10.7), what follows MagicBot's design (§7.5), the alternatives weighed (§9) and the risks (§11)"
     },
     {
+      "label": "Consequences",
+      "path": "consequences.md",
+      "note": "what the roadmap changes by being written, the filing that follows it (§7.1), the owner's thirteen steps (§7.2), what the written rules have to say of snapshots (§7.3), the known gaps (§8) and where each assumption stands (§9)"
+    },
+    {
       "label": "The issues it amends",
       "path": "architecture.md#104-what-changes-in-the-issues-that-exist",
       "note": "the links and texts that change: #1, #7, #9 to #18, #83 and #89; SpartanLaboratories/MagicBot#1 to SpartanLaboratories/MagicBot#9; #19, which leaves #1; #47, which is closed; and a comment on SpartanLaboratories/SpartanLabsBuildFramework#65"
@@ -2752,7 +2884,7 @@
     {
       "label": "What is new",
       "path": "architecture.md#106-what-is-new",
-      "note": "the twelve issues still to be filed: `snapshots` as unit 2, six under #1, four under MagicBot's tracking issue, and the real import outside"
+      "note": "the twelve issues still to be filed: `snapshots` as unit 2, six under #1, four under MagicBot's tracking issue, and the real import outside the order"
     },
     {
       "label": "Research",
@@ -2807,7 +2939,7 @@
     {
       "label": "The first roadmap's consequences",
       "path": "../1-bottools-consolidation/consequences.md",
-      "note": "the follow-ups this order gives a carrier"
+      "note": "the follow-ups this order gives a carrier; its three landed phases' own documents are noted the same way"
     },
     {
       "label": "The build framework's roadmap",
