@@ -1818,8 +1818,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "wip": {
     "step": "document",
     "since": "2026-12-26T06:25:06Z",
-    "updated": "2026-12-26T06:27:49Z",
-    "detail": "Planning branch `docs/issue-94-bottools-and-magicbot` confirmed; the plan's documents and its land are next.",
+    "updated": "2026-12-26T06:44:32Z",
+    "detail": "The design and its consequences are final, with no open point and every link resolving.",
     "steps": [
       "sizing",
       "interview",
@@ -1888,8 +1888,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "remediation": null,
     "open": [],
     "event": {
-      "name": "branch-cut",
-      "at": "2026-12-26T06:27:49Z"
+      "name": "document",
+      "at": "2026-12-26T06:44:32Z",
+      "note": "1 of 3 stages done"
     },
     "history": {
       "sizing": [
@@ -2651,7 +2652,29 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "asked": "2026-12-26T05:49:29Z",
         "answered": "2026-12-26T05:52:55Z"
       }
-    ]
+    ],
+    "document": {
+      "tasks": [
+        {
+          "id": "reconcile-plan",
+          "name": "Reconcile the plan",
+          "state": "done",
+          "started": "2026-12-26T06:34:45Z",
+          "finished": "2026-12-26T06:44:32Z",
+          "report": "The design and its consequences are final, with no open point and every link resolving."
+        },
+        {
+          "id": "state-boards",
+          "name": "State boards",
+          "state": "todo"
+        },
+        {
+          "id": "document-landing",
+          "name": "Document commit",
+          "state": "todo"
+        }
+      ]
+    }
   },
   "milestones": [
     {
@@ -2811,6 +2834,16 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-26",
       "column": "verdict",
       "label": "Planning branch `docs/issue-94-bottools-and-magicbot` confirmed"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: Reconcile the plan current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: 1 of 3 stages done"
     }
   ],
   "rows": [
@@ -3618,7 +3651,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "reading": {
           "status": "building",
           "step": "implementation",
-          "board": null,
+          "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/dashboard.html",
           "asOf": "2026-12-26",
           "created": "2026-10-20",
           "chain": {
@@ -6023,7 +6056,7 @@ function renderWip(){
      unit's), else wip.landing (a tracking plan's own merge); never the pull request of one beside the merge of the other */
   const a0=PLAN.asBuilt||{}, Ld0=WIP.landing||{}, Lsrc=(a0.pr||a0.merge)?a0:Ld0;
   if(CLOSED) facts.push(`<span><span class="l">closed</span>${[PLAN.closed.at?when(PLAN.closed.at):"",`${EVERY_UNIT()}, no merge of its own`].filter(Boolean).join(" · ")}</span>`);
-  else if(LANDED) facts.push(`<span><span class="l">landed</span>${[Lsrc.pr?prlink(Lsrc.pr):"",Lsrc.merge?`merge ${clink(Lsrc.merge)}`:"",Lsrc.version?esc(Lsrc.version):"",Lsrc.date?when(Lsrc.date):"",landedWithText(a0.landedWith)].filter(Boolean).join(" · ")}</span>`);
+  else if(LANDED) facts.push(`<span><span class="l">landed</span>${[Lsrc.pr?prlink(Lsrc.pr):"",Lsrc.merge?`merge ${clink(Lsrc.merge)}`:"",Lsrc.version?esc(Lsrc.version):"",Lsrc.date?when(Lsrc.date):""].filter(Boolean).join(" · ")}</span>`);
   /* the open research questions, and how many have returned (plan/RULES.md §3) */
   const rf=LANDED||STOPPED?"":researchFact(WIP); if(rf) facts.unshift(rf);
   const factsHtml=facts.length?`<div class="wip-facts">${facts.join("")}</div>`:"";
@@ -6387,18 +6420,15 @@ const countLabel=(n,one,many)=>`<span class="count-label${Number(n)?"":" zero"}"
    chip, from unit.landing (embed.js copies it from the unit's own board) or, for a unit with no board, the row's asBuilt.pr and asBuilt.merge;
    "" on a row that is no unit, or a unit that records neither */
 const landingOf=r=>{ if(!r||!r.unit) return {}; const L=r.unit.landing&&typeof r.unit.landing==="object"?r.unit.landing:{}, b=r.asBuilt||{}, pr=L.pr||b.pr, m=L.merge||b.merge;
-  return {pr:Number.isInteger(+pr)&&+pr>0?+pr:null, merge:typeof m==="string"&&/^[0-9a-f]{7,40}$/i.test(m)?m:null, with:L.landedWith||null}; };
-const landingChips=r=>{ const {pr,merge,with:lw}=landingOf(r), lt=lw?landedWithText(lw,ikey(r.unit.issue)[1]):""; if(!pr&&!merge) return "";
+  return {pr:Number.isInteger(+pr)&&+pr>0?+pr:null, merge:typeof m==="string"&&/^[0-9a-f]{7,40}$/i.test(m)?m:null}; };
+const landingChips=r=>{ const {pr,merge}=landingOf(r); if(!pr&&!merge) return "";
   /* a unit in another repository landed there: its pull request and its merge are that repository's */
   const away=r.unit&&ikey(r.unit.issue)[1], at=away?`https://github.com/${away}`:REPO;
   const prC=pr?(at?`<a class="pr-chip" href="${esc(at)}/pull/${pr}" target="_blank" rel="noopener" title="the unit's pull request">PR #${pr}</a>`:`<span class="pr-chip" title="the unit's pull request">PR #${pr}</span>`):"";
   const mC=merge?(at?`<a class="merge-chip" href="${esc(at)}/commit/${esc(merge)}" target="_blank" rel="noopener" title="the unit's merge commit ${esc(merge)}">merge ${esc(merge.slice(0,7))}</a>`:`<span class="merge-chip" title="the unit's merge commit ${esc(merge)}">merge ${esc(merge.slice(0,7))}</span>`):"";
-  return `<div class="landing-chips">${prC}${mC}${lt?`<span>${lt}</span>`:""}</div>`; };
+  return `<div class="landing-chips">${prC}${mC}</div>`; };
 const whereChip=r=>r&&r.where?`<span class="where-chip" title="where">${codeOnly(r.where)}</span>`:"";
 const baselineChip=b=>{ const sha=b&&b.sha?String(b.sha):""; if(!sha) return ""; const t=`the baseline${b.ref?`: ${esc(b.ref)}`:""}`; return /^[0-9a-f]{7,40}$/i.test(sha)&&REPO?`<a class="baseline-chip" href="${esc(REPO)}/commit/${esc(sha)}" target="_blank" rel="noopener" title="${t}">at ${esc(sha)}</a>`:`<span class="baseline-chip" title="${t}">at ${esc(sha)}</span>`; };
-/* the issues that landed together with one (plan/RULES.md §5, "Landed together"): the other issues its pull request closed, in words, each linked;
-   never a chain's StepBar nor a nested line, as they are no sub-issues of it */
-const landedWithText=(list,repo)=>{ const L=(Array.isArray(list)?list:[]).filter(n=>Number.isInteger(n)&&n>0).map(n=>ilink(n,repo)); return L.length?`landed together with ${L.length>1?`${L.slice(0,-1).join(", ")} and `:""}${L[L.length-1]}`:""; };
 /* The bold lead splits the summary as written, so each part keeps its code spans whole: the first sentence ends at ".", "!" or "?" and
    a space, outside a code span and not after "e.g.", "i.e.", "vs." or "cf.", with more text after it; a one-sentence summary keeps
    none (bolding all of it would set nothing apart). */
@@ -6573,10 +6603,9 @@ let TESTS_SUB="added";
 /* the classes of a sub-Tab: the board's own, or on a tracking board every unit's, each with its unit */
 const testsOf=()=>PLAN.tests&&typeof PLAN.tests==="object"&&!Array.isArray(PLAN.tests)?PLAN.tests:null;
 /* a class named as a source file ("build.test.js", "gating/elements/build.test.js"): several files of a module may share the name, so its path,
-   else its test set, is part of what tells it apart; a class named without its package is told apart by its test set, as two of a module may share
-   the name (testslib.js testFile(), bareClass() and testKey() are the same rules) */
+   else its test set, is part of what tells it apart (testslib.js testFile() and testKey() are the same rules) */
 const testFile=c=>{ const s=String(c||""); return !/\s/.test(s)&&/\.(?:[cm]?[jt]sx?|kts?|java|py|sh|ps1|rb|go|rs)$/.test(s); };
-const testId=e=>{ const at=testFile(e.class)?e.path||e.testSet:/^[^\s.]+$/.test(e.class)?e.testSet||e.testLevel:""; return `${e.module||""}::${e.class}${at?"::"+at:""}`; };
+const testId=e=>`${e.module||""}::${e.class}${testFile(e.class)&&(e.path||e.testSet)?"::"+(e.path||e.testSet):""}`;
 const testKey=x=>`${x.u?x.u.id+"/":""}${x.sub}:${testId(x.e)}`;
 function testItems(sub){ const own=(T,u)=>(T&&Array.isArray(T[sub])?T[sub]:[]).filter(e=>e&&typeof e==="object"&&typeof e.class==="string"&&e.class).map(e=>({e,sub,u}));
   return TRACKING?ROWS.filter(r=>r.unit&&r.unit.tests&&typeof r.unit.tests==="object").flatMap(r=>own(r.unit.tests,r)):own(testsOf(),null); }

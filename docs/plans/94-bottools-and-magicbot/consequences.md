@@ -158,7 +158,7 @@ entry that comes after a design would wait for everything the design leads to. W
 
 ### 7.4 What comes after the order, or stands outside it
 
-- **With an issue:** `real-import`, on the machine that will host the bot, and the deletion of the copies once its
+- **Each gets an issue:** `real-import`, on the machine that will host the bot, and the deletion of the copies once its
   report has been checked; `roots-adopt`, in the framework's roadmap, for the library's root build.
 - **With no issue yet:**
   - going into service: the public switch, the install link, a new token, name, icon and description, and the policy's

@@ -511,10 +511,10 @@ roadmap changes points here.
 | | Sections 5.2, 5.4, 7.4, 9, 10.7, 13, 15 and 16 | The released WebTools, as above; the points that waited on WebTools#55 are answered; JDA 6.8.0 or later |
 | | Sections 1.1, 3, 9 and 13 to 16, on snapshots and on later versions | Snapshots are published automatically, before `1.0.0` and between the later releases; none by hand, none every 90 days. A later unit's landing is no release (section 10.5) |
 | | Sections 7.5, 7.6 and 12 | A news item's fields; the weather budget; `FeedParser` in `bottools-http`; the marker from `markers-core` after #89 |
-| | Section 11 | The data copies are kept until the real import's report is checked, outside this roadmap |
+| | Section 1.4, criteria 4, 5 and 7; section 11 | Where each criterion is met: in `live-check` and MagicBot's check against published files; in MagicBot#4 and, after MagicBot `1.0.0`, the real import; in the library's one CI build. The data copies are kept until the real import's report is checked, outside this roadmap |
 | | Section 14, units 6b and 17 to 19; section 17 | As section 10.4 here |
 | [`consequences.md`][first-cons] | Sections 2.4, 3.1 and 3.2 | Snapshots and releases are the release process's, none by hand (section 10.5). What they say of MagicBot is input to MagicBot#1's design. The two capabilities graduate together |
-| The four `consequences.md` of #1 and of its landed phases | Each follow-up in section 4's table | Its carrier |
+| The four `consequences.md` of #1 and of its landed phases | Each follow-up section 4 gives a place or a carrier; in Phase 1's, the checks of #9 as well | That place or carrier |
 
 ### 7.3 MagicBot: what binds its design, what it starts from, and what it reuses
 
@@ -957,8 +957,10 @@ reached. A step is done when a comment on its entry's issue says it is.
   schedule switches itself off after 60 quiet days in SpartanLaboratories/.github; MagicBot's check at 45 days is what
   notices. `main` of that repository has no ruleset, and the environment that holds the credentials trusts that
   branch: H2 guards it before the first scheduled upload.
-- **Owner's steps hold three entries back,** 2, 24 and 26, and `1.0.0` waits for all three. Each of those steps can be
-  done at any time before, and section 10.2 says what goes on without it.
+- **Owner's steps hold three entries back,** 2, 24 and 26, and `1.0.0` waits for all three; section 10.2 says what goes
+  on without them. Each can be done at any time before its entry, save one part of H9, the addresses of the policy and
+  the terms, which exist once MagicBot#9's site is served. Of the other steps, H3, H5, H10 and H11 wait for the work
+  they belong to.
 - **`bottools` `1.0.0` may be the first upload that Maven Central validates through the framework's publishing plugin,**
   in a release that cannot be taken back. The shared rehearsal checks its files on #16's pull request, and the snapshot
   has shown the same build's files beforehand.

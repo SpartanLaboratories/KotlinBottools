@@ -58,8 +58,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "document",
     "since": "2026-12-26T06:25:06Z",
-    "updated": "2026-12-26T06:27:49Z",
-    "detail": "Planning branch `docs/issue-94-bottools-and-magicbot` confirmed; the plan's documents and its land are next.",
+    "updated": "2026-12-26T06:44:32Z",
+    "detail": "The design and its consequences are final, with no open point and every link resolving.",
     "steps": [
       "sizing",
       "interview",
@@ -128,8 +128,9 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "branch-cut",
-      "at": "2026-12-26T06:27:49Z"
+      "name": "document",
+      "at": "2026-12-26T06:44:32Z",
+      "note": "1 of 3 stages done"
     },
     "history": {
       "sizing": [
@@ -891,7 +892,29 @@ window.dashboardLive&&window.dashboardLive("plan",
         "asked": "2026-12-26T05:49:29Z",
         "answered": "2026-12-26T05:52:55Z"
       }
-    ]
+    ],
+    "document": {
+      "tasks": [
+        {
+          "id": "reconcile-plan",
+          "name": "Reconcile the plan",
+          "state": "done",
+          "started": "2026-12-26T06:34:45Z",
+          "finished": "2026-12-26T06:44:32Z",
+          "report": "The design and its consequences are final, with no open point and every link resolving."
+        },
+        {
+          "id": "state-boards",
+          "name": "State boards",
+          "state": "todo"
+        },
+        {
+          "id": "document-landing",
+          "name": "Document commit",
+          "state": "todo"
+        }
+      ]
+    }
   },
   "milestones": [
     {
@@ -1051,6 +1074,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "column": "verdict",
       "label": "Planning branch `docs/issue-94-bottools-and-magicbot` confirmed"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: Reconcile the plan current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: 1 of 3 stages done"
     }
   ],
   "rows": [
@@ -1858,7 +1891,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "reading": {
           "status": "building",
           "step": "implementation",
-          "board": null,
+          "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/dashboard.html",
           "asOf": "2026-12-26",
           "created": "2026-10-20",
           "chain": {
