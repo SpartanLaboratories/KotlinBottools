@@ -307,6 +307,9 @@ this change ([plan, S15](plan.md#s15--the-landing) and [S16](plan.md#s16--settin
 - **The two project sites share one theme preference.** The site's script keeps WebTools' theme storage key, `webtools-theme`, and
   both sites are served from the origin `spartanlaboratories.github.io`, so a theme chosen on one applies on the other.
 
+  > **Dated note, 2026-12-26.** No issue holds this. It can change in a later release without a break
+  > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
+
 **Not exercised by any stage:**
 
 - the ruleset's refusal of a direct push to `main`;
@@ -327,22 +330,47 @@ still open:
     any case before the first release: the four version strings, the clean-clone build again, and everything the release
     candidate built rebuilt, with the "-RC" leaving the README's, the changelog's and the parent documents' wording. Before a
     release it is checked by hand, as a step of `CONTRIBUTING.md`'s publishing section; the build has no guard for it.
+
+    > **Dated note, 2026-12-26.** #89 brings Kotlin 2.5.0 with the build framework, and the hand check goes with it
+    > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
 - **Until the pins move:**
   - **Dokka to the first release that carries pull request 4628,** the fix of regression 4620, re-evaluated against the real
     modules with `failOnWarning` on; until then later units avoid the shape §4 names.
+
+    > **Dated note, 2026-12-26.** #89 reads whether the build framework's Dokka carries that pull request. The rule in
+    > `CONTRIBUTING.md` stays until it does
+    > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
   - **detekt to the first release built on Kotlin 2.5.0** (detekt#9786, draft #9888), or a stable 2.x. Each bump goes with the
     convention plugin's seeded-violation integration test passing. The move ends the reduced accuracy on Kotlin 2.5's language
     features; by itself it does not end the serialization compiler plugin's case (§5).
+
+    > **Dated note, 2026-12-26.** #89 brings detekt 2.0.0-alpha.7 with the build framework, and the tests of its
+    > configuration run again
+    > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
 - **The first snapshot.** Once the maintainer turns on "Enable SNAPSHOTs" for the namespace
   ([parent consequences §3.1](../consequences.md#31-for-the-maintainer), item 3), publish a `1.0.0-SNAPSHOT` by hand from a clean `main`.
+
+  > **Dated note, 2026-12-26.** Replaced by `snapshots`: the release process publishes what has landed as a snapshot,
+  > none by hand. The switch is a step of the owner before it
+  > ([the roadmap of #94, section 10.6](../../94-bottools-and-magicbot/architecture.md#106-what-is-new)).
 - **MagicBot on Kotlin 2.4.0 or newer,** the library's consumer floor: MagicBot's own work, in its own repository (§3).
+
+  > **Dated note, 2026-12-26.** MagicBot#2 carries it: the build framework's catalog brings Kotlin 2.5.0
+  > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
 - **Deleting `legacy/` (Phase 17, #16).** Remove the folder, remove the README's paragraph on it, and write the full README for `1.0.0`.
+
+  > **Dated note, 2026-12-26.** `ready-for-1-0-0` carries it. #16 is the release alone
+  > ([the roadmap of #94, section 10.6](../../94-bottools-and-magicbot/architecture.md#106-what-is-new)).
 - **The five files with their own verdicts follow them when their phases arrive**
   ([architecture §10.6](../architecture.md#106-tests-resources-build-files-readme); [plan, The `legacy/` folder](plan.md#the-legacy-folder)):
   - `Main.kt`, `TestBot.kt` and `DotaCommand.kt`: nothing carries them, and they leave with `legacy/` in Phase 17;
   - `ReactionRoles.xml`: the reaction-roles plugin's stored defaults take over its role (Phase 8, #11);
   - `logback.xml`: the first module whose tests need a logback configuration adds one to its test resources, and MagicBot adds its own in
     Phase 13 (MagicBot#2).
+
+  > **Dated note, 2026-12-26.** All five files leave with `legacy/`, in `ready-for-1-0-0`. #11 and MagicBot#2 take over
+  > the two roles above
+  > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
 - **MockK, `kotlinx-coroutines-test`, kotlin-logging and slf4j-api** are declared by #4, each with the first code that needs it;
   **the WebTools composite and its checks** are #9's.
 
@@ -350,13 +378,26 @@ still open:
   > first code that needs it. No unit of #4 mocks a collaborator, so MockK passes to the first later unit whose tests do, in the
   > parent's order the command model (#5)
   > ([Phase 2's consequences, §6](../4-phase-2-core-foundation/consequences.md#6-follow-ups)).
+
+  > **Dated note, 2026-12-26.** #9 takes the released WebTools under strict pins and builds no composite with it. The
+  > checks of the pins and of the classpath stay its own
+  > ([the roadmap of #94, section 10.4](../../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist)).
 - **The first release's tag (#16).** The roadmap names `v1.0.0`, while the release process tags a bare `X.Y.Z` in a repository with no
   tags. `release.yml` matches both forms; which one the first release takes is Phase 17's to settle.
+
+  > **Dated note, 2026-12-26.** The first release is tagged `1.0.0`
+  > ([the roadmap of #94, section 10.5](../../94-bottools-and-magicbot/architecture.md#105-the-releases-and-what-waits-for-each)).
 - **[#60](https://github.com/SpartanLaboratories/KotlinBottools/issues/60), filed.** Ten planning documents committed earlier,
   the parent's research files and its superseded draft, still name commits by ids from before the history rewrite. This change
   replaced such ids in the parent architecture, the roadmap and their superseded copies with the wording "a commit from before
   the history rewrite"; #60 brings the rest to the same wording.
+
+  > **Dated note, 2026-12-26.** #60 stands outside the order and can be done at any time
+  > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
 - **[#58](https://github.com/SpartanLaboratories/KotlinBottools/issues/58):** the imports of the repository's other Kotlin files.
+
+  > **Dated note, 2026-12-26.** #58 ends with `legacy/`, in `ready-for-1-0-0`
+  > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
 - **WebTools#55's comment.** Its metadata condition, Kotlin metadata readable by 2.2.x, is stricter than the library now needs, and
   its Ktor argument no longer holds (§4); the parent architecture and roadmap already state the condition the library needs.
   Whether the comment is brought in line is WebTools' to decide, outside this repository.

@@ -193,6 +193,18 @@ archived GKB2, keep it for reference.
   > **Dated note, 2026-11-07.** The copies sit in an ordinary local folder under the user
   > profile, `%USERPROFILE%\BotLegacyData`, not in an access-restricted location.
 
+> **Dated note, 2026-12-26 — Maven Central, Discord, the data providers and the copies**
+> ([the roadmap of #94, section 10.5](../94-bottools-and-magicbot/architecture.md#105-the-releases-and-what-waits-for-each)).
+>
+> - **Maven Central:** releases are made by the organization's release process, and snapshots by its scheduled workflow,
+>   which renews one that is 30 days old. None of either is made by hand.
+> - **Discord:** what this section says of MagicBot is input to MagicBot#1's design
+>   ([section 7.3](../94-bottools-and-magicbot/architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses)).
+>   The application stays private until the bot goes into service. App Verification opens above 75 servers. MagicBot is
+>   invited to the legacy servers with the import of the real data, which follows MagicBot `1.0.0`.
+> - **Data providers:** the Marvel Rivals community API is not used.
+> - **The copies** are deleted once the report of that import has been checked.
+
 ### 2.5 Documentation
 
 - **KotlinBottools.**
@@ -267,6 +279,22 @@ archived GKB2, keep it for reference.
 9. **Architecture §17 C1, the published test fixtures.** It is decided after `1.0.0`, and
    Phase 18 waits for it.
 
+> **Dated note, 2026-12-26 — where these items stand**
+> ([the roadmap of #94, section 10.7](../94-bottools-and-magicbot/architecture.md#107-where-the-units-land-how-they-are-marked-and-what-a-person-does-first)).
+>
+> - **Item 2** is met as far as the library needs it: WebTools has released the stack. What is left of #58 stays
+>   WebTools' own.
+> - **Item 3:** the switch is a step of the owner before `snapshots`. That automation renews the snapshots; none is
+>   published by hand.
+> - **Item 5:** the application, under its Developer Team, is a step of the owner before `live-check`. The identity
+>   check is due at 75 servers.
+> - **Item 6** is a step of the owner before MagicBot#5.
+> - **Item 7** holds back no entry of the order. It is due before the bot goes into service and before the import of the
+>   real data.
+> - **Item 8:** the Steam Web API key is useful from `live-check` on and needed before MagicBot#8 is tried. An OpenDota
+>   key is worth getting only near the keyless budget.
+> - **Item 9** is settled when #17 is planned.
+
 ### 3.2 Recorded for later phases
 
 - **Phase 1, `build-skeleton` (#3):** what it leaves for the units after it is in
@@ -282,3 +310,13 @@ archived GKB2, keep it for reference.
 - **Level 5 (UAT)** is deferred to a separate, later plan.
 - **Closed surfaces:** reopening a surface that shipped closed is weighed per surface, and batched
   into the next major release.
+
+> **Dated note, 2026-12-26 — what carries these**
+> ([the roadmap of #94, section 4](../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
+>
+> - **Phase 20** comes last of the later games. Its sources have been read: it takes patch notes, and the playtime and
+>   achievements of Steam players.
+> - **Graduations:** both capabilities graduate together, in `capabilities-graduate`, and `poker-released` releases the
+>   change.
+> - **Poker:** MagicBot installs the plugin in `poker-installed`, once `poker-released` is on Maven Central.
+> - **Level 5 (UAT)** is `live-check`, before the library's `1.0.0`.

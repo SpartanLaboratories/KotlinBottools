@@ -268,7 +268,7 @@
             "t": "Build and CI skeleton",
             "s": "built · build-logic, root build, .github",
             "d": {
-              "role": "The six-module build at 1.0.0-SNAPSHOT: build-logic, an included build, with BotToolsBuild and the two convention plugins, bottools.kotlin-library (explicit API, Kotlin 2.5, the JDK 21 toolchain and a Java floor of 21, the ABI check, detekt with its two source guards, which leaves src/testFixtures alone in ten rules, the seven test-set tasks) and bottools.published-library (the publication, Dokka as the javadoc jar, the skip that keeps a module's three test-fixtures variants out of every publication, and the Java-floor, logging-backend, release-metadata and test-fixtures checks); the umbrella's two jar guards; the root's aggregated API reference and its check; the project site with the organisation's Dokka theme; and the CI, GitHub Pages and Release workflows (architecture §6, §14). The WebTools composite with its published lane and the release to Maven Central are planned. Its own tests number 396 in 47 classes in six of the seven sets. On GitHub, CI has run 33 times and GitHub Pages 15; the Release workflow has not run yet (read on 2026-12-25)."
+              "role": "The six-module build at 1.0.0-SNAPSHOT: build-logic, an included build, with BotToolsBuild and the two convention plugins, bottools.kotlin-library (explicit API, Kotlin 2.5, the JDK 21 toolchain and a Java floor of 21, the ABI check, detekt with its two source guards, which leaves src/testFixtures alone in ten rules, the seven test-set tasks) and bottools.published-library (the publication, Dokka as the javadoc jar, the skip that keeps a module's three test-fixtures variants out of every publication, and the Java-floor, logging-backend, release-metadata and test-fixtures checks); the umbrella's two jar guards; the root's aggregated API reference and its check; the project site with the organisation's Dokka theme; and the CI, GitHub Pages and Release workflows (architecture §6, §14). The move onto the organization's build framework, the strict pins on the released WebTools and the release to Maven Central are planned. Its own tests number 396 in 47 classes in six of the seven sets. On GitHub, CI has run 33 times and GitHub Pages 15; the Release workflow has not run yet (read on 2026-12-25)."
             }
           },
           {
@@ -2564,7 +2564,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "4 items · 39 issues · 2026-12-25",
+      "sub": "5 items · 47 issues · 2026-12-26",
       "body": [
         {
           "id": "roadmap",
@@ -2576,12 +2576,12 @@
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "[BotTools consolidation & MagicBot (tracking)](board:1) {small|tracking issue · its phases in the [roadmap](file:docs/plans/1-bottools-consolidation/roadmap.md)}",
               "chain": {
-                "landed": 2,
+                "landed": 3,
                 "total": 18,
                 "units": [
                   {"name": "History rewrite", "state": "done"},
                   {"name": "Build skeleton", "state": "done"},
-                  {"name": "Core foundation", "state": "current"},
+                  {"name": "Core foundation", "state": "done"},
                   {"name": "Command model", "state": "todo"},
                   {"name": "SQLite storage", "state": "todo"},
                   {"name": "Bot runtime", "state": "todo"},
@@ -2644,7 +2644,7 @@
                         {"id": "settings", "text": "settings", "system": "settings"},
                         {"id": "logging-events", "text": "logging-events", "system": "logging-events"},
                         {"id": "configuration", "text": "configuration", "system": "configuration"},
-                        {"id": "open", "text": "open"}
+                        {"id": "closed", "text": "closed"}
                       ]
                     },
                     {
@@ -2774,6 +2774,105 @@
                   "kind": "text",
                   "text": "[#3](issue:3), the consolidation's first library unit, built the Build and CI skeleton in the repository: the six-module build at 1.0.0-SNAPSHOT with its two convention plugins and their checks, the project site with the organisation's Dokka theme, and the CI, GitHub Pages and Release workflows; its build-logic tests number 294 in 37 classes, and `bottools-core`'s and `bottools-stats`' 18 more check the two stability markers and the JDA and serialization linkage. It moved the 7.x sources, unchanged, to an unbuilt `legacy/`, and changed Repository hygiene's files in comments, help and message text only, with no scan behaving differently. The library's six other systems stayed planned ([as built](file:docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/final-implementation.md) §1, §3). [#4](issue:4)'s design plans the core of Storage (its ports, the in-memory implementation and the port contract suite), the configuration part of Bot runtime, the Build and CI skeleton's conventions for unpublished test fixtures, and five new systems in `bottools-core` ([its design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) §6). Its first unit, [#64](issue:64), built the first of the five, the failure model and Result helpers, and its second, [#65](issue:65), the conventions for unpublished test fixtures; its third, [#66](issue:66), the second of the five, the ids and names; its fourth, [#67](issue:67), the third of the five, the text parsing vocabulary; its fifth, [#68](issue:68), the fourth of the five, the logging events; its sixth, [#69](issue:69), the first part of Storage's core, the four keyed stores and the in-memory store; its eighth, [#71](issue:71), the rest of that core, the subscriptions and the erasure of a user's or a guild's data; its seventh, [#70](issue:70), the last of the five, the typed settings; [#72](issue:72), its ninth and last, builds the configuration part of Bot runtime.",
                   "role": "more"
+                }
+              ]
+            },
+            {
+              "id": "kotlinbottools-94",
+              "issue": 94,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Roadmap: bottools and MagicBot",
+              "board": true,
+              "note": "roadmap over four repositories · its units in landing order",
+              "badges": [{"id": "open", "text": "open"}],
+              "chain": {
+                "landed": 0,
+                "total": 9,
+                "units": [
+                  {"name": "The release process and the publishing plugin", "state": "todo"},
+                  {"name": "A library's snapshots, published on a schedule", "state": "todo"},
+                  {"name": "The framework's plugin for a JVM application", "state": "todo"},
+                  {"name": "TextCodecs.list and an item whose stored form is empty", "state": "todo"},
+                  {"name": "The logo and the version row on the site's dark headers", "state": "todo"},
+                  {"name": "The library's build on the framework", "state": "todo"},
+                  {"name": "The library: bottools to 1.0.0 and after", "state": "current"},
+                  {"name": "MagicBot: its design, its phases and its 1.0.0", "state": "todo"},
+                  {"name": "MagicBot's one site", "state": "todo"}
+                ]
+              },
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "github-36",
+                      "issue": 36,
+                      "repo": "SpartanLaboratories/.github",
+                      "title": "The release process recognises a module the publishing plugin publishes",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-67",
+                      "issue": 67,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "Conventions for a JVM application",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-91",
+                      "issue": 91,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
+                      "board": true,
+                      "badges": [{"id": "text-codecs", "text": "text-codecs", "system": "text-codecs"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-83",
+                      "issue": 83,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+                      "board": true,
+                      "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-89",
+                      "issue": 89,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
+                      "board": true,
+                      "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-1",
+                      "issue": 1,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "BotTools consolidation & MagicBot (tracking)",
+                      "board": true,
+                      "note": "the item above",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "magicbot-1",
+                      "issue": 1,
+                      "repo": "SpartanLaboratories/MagicBot",
+                      "title": "MagicBot: a public game-stats bot on bottools (tracking)",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "magicbot-9",
+                      "issue": 9,
+                      "repo": "SpartanLaboratories/MagicBot",
+                      "title": "Adopt the organization's Dokka and project site standard",
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "other-units",
+                  "kind": "text",
+                  "role": "more",
+                  "text": "Its second unit, `snapshots`, has no issue yet. The order it sets over the open phases of [#1](issue:1), MagicBot's phases and the releases is in its [architecture](file:docs/plans/94-bottools-and-magicbot/architecture.md)."
                 }
               ]
             },
@@ -2982,7 +3081,7 @@
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "[Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration](board:4) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 8,
+                "landed": 9,
                 "total": 9,
                 "units": [
                   {"name": "failure-foundations", "state": "done"},
@@ -2993,10 +3092,10 @@
                   {"name": "storage-keyed-stores", "state": "done"},
                   {"name": "typed-settings", "state": "done"},
                   {"name": "storage-subscriptions-and-erasure", "state": "done"},
-                  {"name": "configuration", "state": "current"}
+                  {"name": "configuration", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -3095,9 +3194,9 @@
                       "badges": [
                         {"id": "configuration", "text": "configuration", "system": "configuration"},
                         {"id": "logging-events", "text": "logging-events", "system": "logging-events"},
-                        {"id": "open", "text": "open"}
+                        {"id": "closed", "text": "closed"}
                       ],
-                      "note": "its branch is what this board shows"
+                      "note": "landed"
                     }
                   ]
                 },
@@ -3116,41 +3215,17 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "11 open · 2026-12-25",
+      "sub": "8 open · 2026-12-26",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
             {
-              "id": "kotlinbottools-91",
-              "issue": 91,
-              "repo": "SpartanLaboratories/KotlinBottools",
-              "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
-              "board": true,
-              "badges": [{"id": "text-codecs", "text": "text-codecs", "system": "text-codecs"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "kotlinbottools-89",
-              "issue": 89,
-              "repo": "SpartanLaboratories/KotlinBottools",
-              "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
-              "board": true,
-              "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
-            },
-            {
               "id": "kotlinbottools-85",
               "issue": 85,
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
-              "board": true,
-              "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "kotlinbottools-83",
-              "issue": 83,
-              "repo": "SpartanLaboratories/KotlinBottools",
-              "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
               "board": true,
               "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
             },
@@ -3228,7 +3303,11 @@
             },
             {
               "id": "1-architecture-roadmap-consequences-consolidation",
-              "text": "[#1 architecture](file:docs/plans/1-bottools-consolidation/architecture.md) · [roadmap](file:docs/plans/1-bottools-consolidation/roadmap.md) · [consequences](file:docs/plans/1-bottools-consolidation/consequences.md) — the consolidation's design and its phases, rewritten for Kotlin 2.5 with their landed versions kept under `superseded/`"
+              "text": "[#1 architecture](file:docs/plans/1-bottools-consolidation/architecture.md) · [roadmap](file:docs/plans/1-bottools-consolidation/roadmap.md) · [consequences](file:docs/plans/1-bottools-consolidation/consequences.md) — the consolidation's design and its phases, rewritten for Kotlin 2.5 with their landed versions kept under `superseded/`, and with a dated note under each place the roadmap of [#94](issue:94) changes"
+            },
+            {
+              "id": "94-architecture-consequences-research",
+              "text": "[#94 architecture](file:docs/plans/94-bottools-and-magicbot/architecture.md) · [consequences](file:docs/plans/94-bottools-and-magicbot/consequences.md) · [research](file:docs/plans/94-bottools-and-magicbot/research/README.md) — the roadmap of `bottools` and MagicBot over four repositories: its nine units (§10.1), the one order of their work (§10.2), the releases and what waits for each (§10.5), and what is still to be filed (§10.6)"
             },
             {
               "id": "4-design-consequences-research-core",
@@ -3320,7 +3399,7 @@
             },
             {
               "id": "repository-work-board-every-planning",
-              "text": "[Repository work board](work-board:) — every planning and development run · [#1](issue:1) tracking board — the eighteen units of the consolidation · [#2](issue:2) tracking board — the eight units of the history rewrite · [#21](issue:21) issue board — the preparation unit · [#22](issue:22) issue board — the transfer rehearsal · [#23](issue:23) issue board — the rewrite and swap · [#24](issue:24) issue board — the repository hygiene · [#25](issue:25) issue board — the change to public · [#26](issue:26) issue board — GKB2's and GKB's rewrites · [#27](issue:27) tracking board — the four units of BotTools' and the private repositories' rewrites and the clone replacement · [#39](issue:39) issue board — the workspace tools · [#40](issue:40) issue board — the rewrites · [#41](issue:41) issue board — the residual measurement · [#42](issue:42) issue board — the clone replacement · [#28](issue:28) issue board — the residual report and cleanup · [#3](issue:3) issue board — the build skeleton · [#4](issue:4) tracking board — the nine units of the core foundation · [#64](issue:64) issue board — the failure foundations · [#65](issue:65) issue board — the unpublished test fixtures · [#66](issue:66) issue board — the ids and names · [#67](issue:67) issue board — the text parsing vocabulary · [#68](issue:68) issue board — the logging events · [#69](issue:69) issue board — the keyed stores · [#71](issue:71) issue board — the subscriptions and the erasure · [#70](issue:70) issue board — the typed settings · [#72](issue:72) issue board — the configuration, which last amended this board"
+              "text": "[Repository work board](work-board:) — every planning and development run · [#1](issue:1) tracking board — the eighteen units of the consolidation · [#2](issue:2) tracking board — the eight units of the history rewrite · [#21](issue:21) issue board — the preparation unit · [#22](issue:22) issue board — the transfer rehearsal · [#23](issue:23) issue board — the rewrite and swap · [#24](issue:24) issue board — the repository hygiene · [#25](issue:25) issue board — the change to public · [#26](issue:26) issue board — GKB2's and GKB's rewrites · [#27](issue:27) tracking board — the four units of BotTools' and the private repositories' rewrites and the clone replacement · [#39](issue:39) issue board — the workspace tools · [#40](issue:40) issue board — the rewrites · [#41](issue:41) issue board — the residual measurement · [#42](issue:42) issue board — the clone replacement · [#28](issue:28) issue board — the residual report and cleanup · [#3](issue:3) issue board — the build skeleton · [#4](issue:4) tracking board — the nine units of the core foundation · [#64](issue:64) issue board — the failure foundations · [#65](issue:65) issue board — the unpublished test fixtures · [#66](issue:66) issue board — the ids and names · [#67](issue:67) issue board — the text parsing vocabulary · [#68](issue:68) issue board — the logging events · [#69](issue:69) issue board — the keyed stores · [#71](issue:71) issue board — the subscriptions and the erasure · [#70](issue:70) issue board — the typed settings · [#72](issue:72) issue board — the configuration · [#94](issue:94) tracking board — the nine units of the roadmap, which last amended this board"
             },
             {
               "id": "readme-six-artifacts-what-consumer",
@@ -3363,7 +3442,8 @@
       "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores",
       "70": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings",
       "71": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure",
-      "72": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration"
+      "72": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration",
+      "94": "at:docs/plans/94-bottools-and-magicbot"
     }
   },
   "record": ["divergences from the template: none"]

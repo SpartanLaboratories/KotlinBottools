@@ -2098,7 +2098,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "resources-to-close",
       "title": "Resources to close",
-      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close-no-type", "text": "Nothing to close: no type holds a resource, a thread or a file."}]}]
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "nothing-to-close-no-type", "text": "Nothing to close: no type holds a resource, a thread or a file."}]
+        }
+      ]
     },
     {
       "id": "on-your-classpath",
@@ -2125,7 +2131,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-25",
+      "sub": "3 items · 2026-12-26",
       "body": [
         {
           "id": "roadmap",
@@ -2137,7 +2143,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "[Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration](board:4) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 8,
+                "landed": 9,
                 "total": 9,
                 "units": [
                   {"name": "failure-foundations", "state": "done"},
@@ -2148,10 +2154,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "storage-keyed-stores", "state": "done"},
                   {"name": "typed-settings", "state": "done"},
                   {"name": "storage-subscriptions-and-erasure", "state": "done"},
-                  {"name": "configuration", "state": "current"}
+                  {"name": "configuration", "state": "done"}
                 ]
               },
-              "badges": [{"id": "open", "text": "open"}],
+              "badges": [{"id": "closed", "text": "closed"}],
               "holds": [
                 {
                   "id": "issues",
@@ -2191,12 +2197,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "[BotTools consolidation & MagicBot (tracking)](board:1) {small|tracking issue · its phases in landing order}",
               "chain": {
-                "landed": 2,
+                "landed": 3,
                 "total": 18,
                 "units": [
                   {"name": "History rewrite", "state": "done"},
                   {"name": "Build skeleton", "state": "done"},
-                  {"name": "Core foundation", "state": "current"},
+                  {"name": "Core foundation", "state": "done"},
                   {"name": "Command model", "state": "todo"},
                   {"name": "SQLite storage", "state": "todo"},
                   {"name": "Bot runtime", "state": "todo"},
@@ -2227,7 +2233,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
                       "board": true,
                       "note": "the item above",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -2238,6 +2244,53 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   "role": "more"
                 }
               ]
+            },
+            {
+              "id": "kotlinbottools-94",
+              "issue": 94,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Roadmap: bottools and MagicBot",
+              "board": true,
+              "note": "roadmap over four repositories · its units in landing order",
+              "badges": [{"id": "open", "text": "open"}],
+              "chain": {
+                "landed": 0,
+                "total": 9,
+                "units": [
+                  {"name": "The release process and the publishing plugin", "state": "todo"},
+                  {"name": "A library's snapshots, published on a schedule", "state": "todo"},
+                  {"name": "The framework's plugin for a JVM application", "state": "todo"},
+                  {"name": "TextCodecs.list and an item whose stored form is empty", "state": "todo"},
+                  {"name": "The logo and the version row on the site's dark headers", "state": "todo"},
+                  {"name": "The library's build on the framework", "state": "todo"},
+                  {"name": "The library: bottools to 1.0.0 and after", "state": "current"},
+                  {"name": "MagicBot: its design, its phases and its 1.0.0", "state": "todo"},
+                  {"name": "MagicBot's one site", "state": "todo"}
+                ]
+              },
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "kotlinbottools-91",
+                      "issue": 91,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}],
+                      "note": "in `ListCodec`"
+                    }
+                  ]
+                },
+                {
+                  "id": "other-units",
+                  "kind": "text",
+                  "role": "more",
+                  "text": "Its eight other units touch other systems. The library's phases above are ordered in its [architecture](file:docs/plans/94-bottools-and-magicbot/architecture.md)."
+                }
+              ]
             }
           ]
         }
@@ -2246,21 +2299,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "2 open · 2026-12-25",
+      "sub": "1 open · 2026-12-26",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
-            {
-              "id": "kotlinbottools-91",
-              "issue": 91,
-              "repo": "SpartanLaboratories/KotlinBottools",
-              "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
-              "board": true,
-              "note": "in `ListCodec`",
-              "badges": [{"id": "open", "text": "open"}]
-            },
             {
               "id": "kotlinbottools-74",
               "issue": 74,
@@ -2313,7 +2357,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "4": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation",
       "67": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs",
       "70": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings",
-      "72": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration"
+      "72": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration",
+      "94": "at:docs/plans/94-bottools-and-magicbot"
     }
   },
   "record": ["divergences from the template: none"]

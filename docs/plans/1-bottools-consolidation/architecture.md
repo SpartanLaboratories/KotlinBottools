@@ -2,6 +2,17 @@
 
 ## Header / Association
 
+> **Dated note, 2026-12-26 — the order, and what is said here of MagicBot**
+> ([the roadmap of #94](../94-bottools-and-magicbot/architecture.md)).
+>
+> - **The order of the units still open,** what each of them waits for, and the releases are kept in the roadmap of #94.
+>   A dated note stands under each place it changes here. The issues it adds go by their short names there, such as
+>   `ready-for-1-0-0` ([section 10.6](../94-bottools-and-magicbot/architecture.md#106-what-is-new)).
+> - **What this document says of MagicBot** is input to MagicBot#1's design, which is written in MagicBot's repository
+>   on the library's core as built. What binds that design is in
+>   [section 7.3](../94-bottools-and-magicbot/architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses)
+>   there.
+
 - **Covers:** [SpartanLaboratories/KotlinBottools#1](https://github.com/SpartanLaboratories/KotlinBottools/issues/1),
   *"BotTools consolidation & MagicBot (tracking)"*: one modern Discord-bot library published to
   Maven Central as `io.github.spartanlaboratories:bottools-*`, and MagicBot, a public game-stats
@@ -145,6 +156,17 @@
 >   place of "the five-level test hierarchy" above
 >   ([the build skeleton's plan](3-phase-1-build-skeleton/plan.md#the-test-sets-and-their-tasks)).
 
+> **Dated note, 2026-12-26 — WebTools, snapshots and later versions**
+> ([the roadmap of #94, section 10.5](../94-bottools-and-magicbot/architecture.md#105-the-releases-and-what-waits-for-each)).
+>
+> - **WebTools** has released the stack. The library takes it from Maven Central and builds no composite with it.
+> - **Feeds:** WebTools parses RSS and Atom, in `webtools-feeds`. The `FeedParser` port and its default, an adapter over
+>   that module, are in `bottools-http`.
+> - **Snapshots** are published by a scheduled workflow of the organization's release process, before `1.0.0` and
+>   between the later releases, none by hand.
+> - **Later additions** land between two releases, under a `-SNAPSHOT` version. A landing is then no release: a release
+>   is an issue of its own, which takes `-SNAPSHOT` off and carries whatever has landed since the last one.
+
 ### 1.2 MagicBot
 
 - A public bot anyone can invite, running as a new Discord application, installing every plugin
@@ -187,6 +209,20 @@
   subscription in that channel, and GKB2's patch-notes channel becomes a `GameNews`
   subscription. The import writes data owned by the reaction-roles plugin, the stats framework
   and the Dota 2 registration, so it lands after them.
+
+> **Dated note, 2026-12-26 — input to MagicBot's design**
+> ([the roadmap of #94, section 7.3](../94-bottools-and-magicbot/architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses)).
+>
+> - **This section** is input to MagicBot#1's design. What binds that design is in the roadmap of #94.
+> - **Games:** Dota 2 is followed by Path of Exile 2, No More Room in Hell and Marvel Rivals. Marvel Rivals comes in a
+>   smaller shape, patch notes and the playtime and achievements of Steam players: no permitted source gives rank or
+>   matches.
+> - **Discord:** the application stays private until the bot goes into service, which follows MagicBot `1.0.0`. The
+>   watch on the number of servers stands at 75, where App Verification opens.
+> - **Consumption:** a snapshot of the library names released versions of WebTools alone, so the snapshot path waits for
+>   nothing there.
+> - **Legacy import:** MagicBot#4 ends at an importer proven on made-up data. The import of the real data follows
+>   MagicBot `1.0.0`, outside the roadmap of #94.
 
 ### 1.3 History and repositories
 
@@ -246,6 +282,17 @@
 > ticket, no rewrite can clear GKB2's and BotTools' pull-request refs. The criterion is that every
 > branch and tag of the six repositories is clean on a fresh mirror; the purged blobs still
 > reachable through GKB2's and BotTools' pull-request refs are counted and reported.
+
+> **Dated note, 2026-12-26 — criteria 4, 5 and 7**
+> ([the roadmap of #94, section 6](../94-bottools-and-magicbot/architecture.md#6-interactions)).
+>
+> - **Criterion 4.** A person tries what it lists in `live-check`, in a Discord test server, on MagicBot built with the
+>   library beside it. The snapshot path is a build of its own: MagicBot's check against published files, which #16
+>   reads before the release.
+> - **Criterion 5** is met in two parts. MagicBot#4 proves the importer on made-up data, before `1.0.0`. The import of
+>   the merged copies follows MagicBot `1.0.0`, outside the roadmap of #94.
+> - **Criterion 7** is met by the library's one CI build. It resolves the released WebTools from Maven Central on JDK
+>   21, and there is no composite to switch off.
 
 ---
 
@@ -328,6 +375,13 @@ Each is relied on and not yet confirmed; the consequence names what changes if i
 | `VACUUM INTO` runs on the writer lane without disturbing it; whether it may run on a read-only connection is not established | Only the lane the backup runs on changes |
 | `retrieveMembersByPrefix` resolves the legacy member names without `GUILD_MEMBERS` | The import runs with the intent MagicBot already holds; no design change |
 | The host chosen later offers a local disk, encryption at rest and a written service-provider agreement | The deployment, not the library, changes; the privacy policy's country and transfer clauses wait for it |
+
+> **Dated note, 2026-12-26 — two rows above**
+> ([the roadmap of #94, section 10.7](../94-bottools-and-magicbot/architecture.md#107-where-the-units-land-how-they-are-marked-and-what-a-person-does-first)).
+>
+> - **"Enable SNAPSHOTs"** is a step of the owner before `snapshots`, the issue that automates the snapshots. The
+>   automation renews a snapshot that is 30 days old.
+> - **WebTools** has released the stack, so that row holds nothing back.
 
 ---
 
@@ -503,6 +557,13 @@ Solid edges are `api`, dotted edges `implementation`.
   nested include through MagicBot resolves to the same build
   (`research/webtools-consumption.md` §2, §6).
 
+> **Dated note, 2026-12-26 — the WebTools edge**
+> ([the roadmap of #94, section 10.4](../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist)).
+> `bottools-http` takes `io.github.spartanlaboratories:webtools-http` `1.0.0a` and
+> `io.github.spartanlaboratories:webtools-feeds` `1.0.0` from Maven Central, exact and `strictly`. The library's
+> `settings.gradle.kts` includes no `../WebTools` and reads no `-D` switch; an unreleased WebTools is tried with
+> Gradle's `--include-build`. The plugins have no edge to Rome.
+
 ### 5.3 What each module exposes, and at which tier
 
 | Module | Stable Core | `@SupportedExtension` | Experimental (`@ExperimentalBotToolsApi`) | Internal |
@@ -570,6 +631,14 @@ no bottools declaration.
 >   capture log records with logback's `ListAppender`. No published runtime classpath gains it.
 > - **`kotlinx-coroutines-test` and JUnit Jupiter, with `kotlin-test`,** are also `testFixturesApi` of `bottools-core`, whose
 >   unpublished test fixtures hold the port contract suite, written on `runTest`.
+
+> **Dated note, 2026-12-26 — the WebTools, Rome and JDA rows**
+> ([the roadmap of #94, section 10.4](../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist)).
+>
+> - **WebTools:** `webtools-http` `1.0.0a` and `webtools-feeds` `1.0.0`, both on Maven Central, exact and `strictly`.
+>   Its fakes are the test-fixtures variant of `webtools-http`.
+> - **`com.rometools:rome`** is not declared by the library: `webtools-feeds` does the parsing.
+> - **`net.dv8tion:JDA`** is 6.8.0 or later from the bot runtime (#7) on.
 
 The library's `build-logic` declares the pins of `okhttp-jvm`, `kotlinx-coroutines-core`,
 Caffeine and okio once as constraints and asserts them per resolved runtime classpath in
@@ -1014,6 +1083,14 @@ crosses the surface. `RateLimited` carries the delay a job turns into `RetryAfte
 retried. If WebTools declines #55, the draft stack returns as `internal` classes of this module
 behind the same surface (§13), and no provider, plugin or consumer changes.
 
+> **Dated note, 2026-12-26 — the provisional points are answered**
+> ([the roadmap of #94, section 10.4](../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist)).
+>
+> - **The modules and their versions:** `webtools-http` `1.0.0a` and `webtools-feeds` `1.0.0`, from Maven Central.
+> - **The fakes:** the test-fixtures variant of `webtools-http`, on this module's test classpath alone.
+> - **Feed parsing:** `FeedParser` and its default, an adapter over `webtools-feeds`, are in this module.
+> - **The other points** reach the adapter and the build alone. #9 reads them from WebTools' releases.
+
 ### 7.5 Stats framework
 
 **Consumes.** `ApiClient` from `bottools-http` (§7.4); no WebTools type. Per provider the
@@ -1081,6 +1158,11 @@ that can miss never return null.
 > an account kind defines its constant, as an extension property on the name's companion. `AccountRef` and `AccountRefParser` stay
 > in the stats framework.
 
+> **Dated note, 2026-12-26 — news items and two Experimental parts**
+> ([the roadmap of #94, section 10.4](../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist)).
+> A news item carries its tags, its title and its full text. The plan of #10 says whether `1.0.0` holds
+> `LadderCapability` and the `UserOAuth` scheme, which no game of the roadmap of #94 uses.
+
 ### 7.6 Plugins
 
 Each is a `Plugin` value installed in code; each declares its needs; each stores through its KV
@@ -1122,6 +1204,14 @@ confirmation and logged, never thrown on the event path.
 > A setting key is a stored name with its owner as the first segment: the two settings are `reactionroles.default_role`
 > (`Setting<RoleId>`) and `reactionroles.welcome_message` (`Setting<String>`). `defaultRole` and `welcomeMessage` in §7.7 name
 > the elements of the legacy data, which the importer reads and writes under these keys.
+
+> **Dated note, 2026-12-26 — weather and feeds**
+> ([the roadmap of #94, section 10.4](../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist)).
+>
+> - **Weather:** the call budget holds the service's monthly figure of 300,000 as well. Its rate-limit headers are read
+>   when present and never required.
+> - **Feeds:** `FeedParser` and its default, an adapter over `webtools-feeds`, are in `bottools-http`, and Rome is not
+>   used.
 
 ### 7.7 MagicBot
 
@@ -1220,6 +1310,18 @@ budget absorbs the keyless/keyed choice: a key is configuration, not code.
 > feed host lists) in a `ConfigSchema`, combines it with `BotConfig.keys`, and reads both in one pass of the configuration reader
 > under the prefix `MAGICBOT`. `BotConfig.from` takes the library's values from the result, and one problem list covers MagicBot's
 > keys and the library's. The reader stays Experimental until an application has built against it.
+
+> **Dated note, 2026-12-26 — input to MagicBot's design**
+> ([the roadmap of #94, section 7.3](../94-bottools-and-magicbot/architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses)).
+>
+> - **This section** is input to MagicBot#1's design, which may change what it says. What binds that design is in the
+>   roadmap of #94.
+> - **Both consumption paths are open:** the library needs released versions of WebTools alone. MagicBot's CI reads no
+>   `webtools.ref`, and a snapshot of the library resolves without a sibling checkout.
+> - **Discord:** the application stays private until the bot goes into service, and the watch on the number of servers
+>   stands at 75.
+> - **The importer** is proven on made-up data. The real import follows MagicBot `1.0.0`, outside the roadmap of #94,
+>   and the copies are deleted once its report has been checked.
 
 ---
 
@@ -1515,6 +1617,15 @@ sequenceDiagram
 > the same instance. A captured cancellation, an inner timeout's above all, is mapped to a failure kind before a chain ends in
 > `foldFailure`.
 
+> **Dated note, 2026-12-26 — CI, the marker and the releases**
+> ([the roadmap of #94, section 8](../94-bottools-and-magicbot/architecture.md#8-extension-and-stability)).
+>
+> - **Testing by level:** the library's CI has one build, on the released WebTools. There is no published lane beside a
+>   composite one, and no nested include to test.
+> - **Stability tiers:** from #89 on, `@SupportedExtension` is the marker of
+>   `io.github.spartanlaboratories:markers-core`. The two experimental markers stay the library's own.
+> - **Releases and snapshots** are made by the organization's release process, none by hand.
+
 ---
 
 ## 10. Integration with existing systems and adoption
@@ -1647,6 +1758,13 @@ means the surface is kept and rewritten; **replace** means a new system takes th
   `1.0.0` (§11), once their open issues are closed: GKB2 #2 to #5 as obsolete
   (`codebase-inventory-and-fate.md` §7), BotTools #1 and the first private repository #1 as replaced (§1.3).
 
+> **Dated note, 2026-12-26 — WebTools and the predecessors**
+> ([the roadmap of #94, section 4](../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
+>
+> - **WebTools** has released what the library takes, each version with its tag and its changelog entry. The library
+>   asks nothing more of it, and its own release waits for none of WebTools'.
+> - **The predecessors** are archived in `predecessors-archived`, after MagicBot `1.0.0`.
+
 ---
 
 ## 11. The history rewrite as a system boundary
@@ -1710,6 +1828,11 @@ report has been checked.
 >   commits, three of them merges. KotlinBottools' rewrite replaces machine-local paths with
 >   neutral forms.
 
+> **Dated note, 2026-12-26 — the data copies**
+> ([the roadmap of #94, section 7.3](../94-bottools-and-magicbot/architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses)).
+> The copies are kept until the report of the real import has been checked. That import follows MagicBot `1.0.0`,
+> outside the roadmap of #94, and nothing else reads them.
+
 ---
 
 ## 12. Extension and stability
@@ -1757,6 +1880,16 @@ next major, never done mid-phase.
 > - **`AccountKind`** is a core type; the `AccountRef` row holds `AccountRef` and `AccountRefParser`.
 > - **Core's further surface** takes the tiers the note under §5.3 lists.
 
+> **Dated note, 2026-12-26 — when the tiers change**
+> ([the roadmap of #94, section 8](../94-bottools-and-magicbot/architecture.md#8-extension-and-stability)).
+>
+> - **`FeedParser`** is `@SupportedExtension` in `bottools-http`, with an adapter over `webtools-feeds` as its default.
+> - **The marker** of that tier is the one of `io.github.spartanlaboratories:markers-core` from #89 on.
+> - **Before `1.0.0`,** `ready-for-1-0-0` graduates what a consumer has built against by then: implementing the storage
+>   ports, the configuration reader, the logging events and the `Flow` page helpers.
+> - **After it,** `capabilities-graduate` moves `EconomyCapability` and `AchievementsCapability` to Stable Core
+>   together.
+
 ---
 
 ## 13. Alternatives considered
@@ -1788,6 +1921,14 @@ next major, never done mid-phase.
 | CI publishing of snapshots | needs a Portal token in CI with no scope narrower than the account | a scoped token appearing (then it is a workflow change only) |
 | GitHub Packages, Gradle source dependencies | a token even for public reads; source dependencies assume `master` and lack a current user-guide chapter | — |
 | BFG for the purge | matches names anywhere, deleting the `services` source packages; protects the current commit | — |
+
+> **Dated note, 2026-12-26 — two rows above**
+> ([the roadmap of #94, section 9](../94-bottools-and-magicbot/architecture.md#9-alternatives-considered)).
+>
+> - **"CI publishing of snapshots":** a scheduled workflow in `SpartanLaboratories/.github` publishes them, where the
+>   organization's release credentials stand once. No library holds a token.
+> - **"A WebTools `-SNAPSHOT` from Central as the development route":** the library builds on released versions of
+>   WebTools and needs no development route.
 
 ---
 
@@ -1860,6 +2001,19 @@ released and does not publish as a snapshot, so MagicBot's no-sibling path canno
 library until the WebTools release is on Maven Central; until then MagicBot builds through the
 composite beside the library, locally and in CI, and never includes `../WebTools` itself.
 
+> **Dated note, 2026-12-26 — the units still open**
+> ([the roadmap of #94, section 10.2](../94-bottools-and-magicbot/architecture.md#102-the-one-order-with-what-each-entry-needs)).
+>
+> - **Their order and their links** are in the roadmap of #94.
+> - **Unit 6b** builds on the released WebTools: no nested include, no `-D` switches, no `webtools.ref`, no lanes and no
+>   drift build.
+> - **Unit 12:** `FeedParser` and its default are in `bottools-http`, and Rome is not used.
+> - **Units 13 to 16 and 20 to 22** are input to MagicBot#1's design. The later games follow in the order 21, 22, 20.
+> - **Unit 17** is the release alone. What else it held is `ready-for-1-0-0`, `live-check`, `magicbot-1-0-0` and
+>   `predecessors-archived`.
+> - **Units 18 and 19** land between two releases. `fixtures-released` and `poker-released` release them.
+> - **Snapshots** are published by the release process's scheduled workflow and wait for no WebTools release.
+
 ---
 
 ## 15. Risks at the systems level
@@ -1892,6 +2046,16 @@ composite beside the library, locally and in CI, and never includes `../WebTools
 >   measured.
 > - **The old data copies** sit in an ordinary local folder under the user profile. They are read
 >   once by the import and deleted after its report has been checked.
+
+> **Dated note, 2026-12-26 — four rows above**
+> ([the roadmap of #94, section 11](../94-bottools-and-magicbot/architecture.md#11-risks-at-the-systems-level)).
+>
+> - **The dependency on WebTools:** the stack is released, so its timing is no risk to `1.0.0`. The strict pins and
+>   their checks stay, since `1.0.0a` sorts below `1.0.0`.
+> - **Snapshots** are renewed by a scheduled workflow, and MagicBot's check against published files fails when they
+>   stop.
+> - **Marvel Rivals** comes last and in a smaller shape, without the community API.
+> - **Cross-repository coupling:** nothing pins WebTools by commit any longer.
 
 Every requirement in §1 is met by this design; none had to be set aside.
 
@@ -1929,6 +2093,12 @@ each reaches.
 | Versioning (`1.N.0` or `2.0.0`) | The WebTools version `bottools-http` pins (§5.4); a lettered WebTools fix is carried by the strict pin (§1.1) | the pin only |
 | Stability tiers | Whether the adapter carries an `@OptIn` for an Experimental WebTools port (§5.3, §12) | the adapter only; no bottools tier changes |
 | Reach (JVM-only or common-code-ready ports) | Nothing in the library's build today | — |
+
+> **Dated note, 2026-12-26 — the table above**
+> ([the roadmap of #94, section 2.4](../94-bottools-and-magicbot/architecture.md#24-what-has-changed-since-the-first-roadmap)).
+> WebTools#55 is closed and its stack is released, so no point of the table waits any longer. The library takes
+> `webtools-http` `1.0.0a`, whose fakes are a test-fixtures variant, and `webtools-feeds` `1.0.0`, which parses RSS and
+> Atom.
 
 ### Other gaps
 
@@ -1991,6 +2161,15 @@ each reaches.
   > Phase 0 measures and reports what stays reachable instead ([`2-phase-0-history-rewrite/architecture.md`](2-phase-0-history-rewrite/architecture.md) §6.6).
 - **Level 5 (UAT)** is deferred to a separate, later plan.
 
+> **Dated note, 2026-12-26 — where these gaps stand**
+> ([the roadmap of #94, section 2.3](../94-bottools-and-magicbot/architecture.md#23-outside-facts-the-order-rests-on)).
+>
+> - **Marvel Rivals' sources** have been read: no permitted one gives rank or matches.
+> - **Central Portal snapshots** no longer wait for WebTools. The switch is a step of the owner before `snapshots`, and
+>   whether snapshots count against the monthly limits is read after the first upload.
+> - **WebTools** has release tags, a changelog and a CI.
+> - **Level 5 (UAT)** is `live-check`, an issue of MagicBot.
+
 ---
 
 ## 17. Considerations
@@ -2021,3 +2200,9 @@ fakes question, while its surface stays library-owned (no WebTools type is expos
   write their own.
 - Recommendation: (a), once #55 has landed; (b) is the fallback if WebTools' fakes ship in a
   shape the fixtures cannot depend on without exposing them.
+
+> **Dated note, 2026-12-26 — C1**
+> ([the roadmap of #94, section 10.4](../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist)).
+> C1 is settled when #17 is planned, after the build framework's setting for test fixtures
+> (SpartanLaboratories/SpartanLabsBuildFramework#69), which #17 publishes through. WebTools publishes its fakes as a
+> test-fixtures variant of `webtools-http`, which option (a) needs.

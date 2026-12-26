@@ -248,6 +248,11 @@ outcome of its plan's assumptions and of the design's assumptions that concern i
   - it carries every legacy account link, two members who recorded one account included;
   - a rerun resets no cursor, because `subscribe` keeps a live row.
 
+> **Dated note, 2026-12-26 — who takes it**
+> ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)). Each
+> phase takes its part when it is planned. MagicBot#2's part goes to MagicBot#1's design first. The rules for the legacy
+> import are MagicBot#4's, which ends at an importer proven on made-up data.
+
 **Neighbouring issues:**
 
 - **#1** stays open; this phase is its unit 2.
@@ -292,15 +297,37 @@ outcome of its plan's assumptions and of the design's assumptions that concern i
 - **MockK,** at 1.14.13 or newer, is declared by the first later unit whose tests mock a collaborator. In the parent's order
   that is the command model (#5); a unit that needs no mock passes it on under the same rule. The build skeleton's
   consequences record the hand-over in a dated note on their §6.
+
+  > **Dated note, 2026-12-26.** #5 declares it
+  > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
 - **The event-capture helper** moves from core's test sources to core's test fixtures with the first module outside core that
   asserts an event: the SQLite storage (#6) or the WebTools adapter (#9).
+
+  > **Dated note, 2026-12-26.** #6 moves it: it is the first module outside core that logs
+  > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
 - **The runtime's event names** (`plugin.installed`, `intents.resolved`, `shard.ready`, `bot.ready`, `commands.registered`,
   `job.degraded`, `job.recovered`, `bot.stopped`, `bot.failed`) join `CoreEvents` with the code that emits them (#7).
 - **Each module that adds an event catalogue** joins the uniqueness test and the drift test of the operator's table.
+
+  > **Dated note, 2026-12-26.** #6 is the first of them
+  > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
 - **Graduations,** each recorded in the changelog:
   - implementing the ports, to `@SupportedExtension`, once the SQLite storage and an application have built against them;
   - the configuration reader, once an application has built against it;
   - the logging events, once a consumer has built against them;
   - the `Flow` page helpers, once the match tracker and the feed poll use them.
+
+  > **Dated note, 2026-12-26.** All four graduate in `ready-for-1-0-0`, once #6, #10, #15 and MagicBot#2 have built
+  > against them
+  > ([the roadmap of #94, section 8](../../94-bottools-and-magicbot/architecture.md#8-extension-and-stability)).
 - **The Kotlin, Dokka and detekt pins** stay the build skeleton's follow-ups
   ([its consequences, §6](../3-phase-1-build-skeleton/consequences.md#6-follow-ups)).
+
+  > **Dated note, 2026-12-26.** #89 takes them up
+  > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
+
+> **Dated note, 2026-12-26 — two follow-ups of a storage unit**
+> ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)). No issue
+> holds a warning for an ignored `Result` or Mermaid on the API pages, which
+> [the keyed stores leave](69-storage-keyed-stores/consequences.md#6-follow-ups). Each can come in a later release
+> without a break.

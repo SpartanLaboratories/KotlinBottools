@@ -46,6 +46,9 @@ The rewrite itself changes two source files on `main` through the path scrub
     `feature/pokercommand`) carry the rewritten history.
   - Their visibility does not change: GKB2, GKB and BotTools stay public, and the private repositories stay private.
   - Their archiving with README pointers is Phase 17's.
+
+    > **Dated note, 2026-12-26.** The archiving is an issue of its own, `predecessors-archived`, after MagicBot `1.0.0`
+    > ([the roadmap of #94, section 10.6](../../94-bottools-and-magicbot/architecture.md#106-what-is-new)).
 - **KotlinBottools is not force-pushed.** Its rewritten history goes to a fresh repository that
   takes the name and becomes public (§2.2).
 - **The content of KotlinBottools' commits changes too.** Every file and commit message that names
@@ -195,6 +198,10 @@ The rewrite itself changes two source files on `main` through the path scrub
 - **MagicBot's own CI is Phase 13's.** The workflow pattern of architecture §10 is the one it can
   adopt: a pinned and checksum-verified binary, a wrapper that proves the scan ran, and counts-only
   logs.
+
+  > **Dated note, 2026-12-26.** MagicBot#2 brings both: the scan configuration of the library, without a global
+  > allowlist and with the two path rules, and the workflow in this pattern
+  > ([the roadmap of #94, section 7.3](../../94-bottools-and-magicbot/architecture.md#73-magicbot-what-binds-its-design-what-it-starts-from-and-what-it-reuses)).
 - **Phase 1** finds a `CHANGELOG.md` to extend, and adds its `ci.yml` beside the secret-scan
   workflow.
 - **Phase 17** archives the five predecessor repositories on top of their purged histories.
@@ -239,6 +246,9 @@ The rewrite itself changes two source files on `main` through the path scrub
   repository.
 - **#16, Phase 17.** It archives GKB2, GKB, BotTools and the private repositories once all six purges are
   done.
+
+  > **Dated note, 2026-12-26.** `predecessors-archived` archives them, after MagicBot `1.0.0`. #16 is the release alone
+  > ([the roadmap of #94, section 10.6](../../94-bottools-and-magicbot/architecture.md#106-what-is-new)).
 - **MagicBot#2, Phase 13.** It waits on unit 5, and receives the `.gitleaks.toml` comment.
 - **WebTools #55.** Its relationships to #9 and #16 are kept.
 
@@ -343,6 +353,10 @@ The rewrite itself changes two source files on `main` through the path scrub
   > **Dated note, 2026-11-13.** The publication unit (#25) pointed the links in the bodies of #1 to #19 at `main`. A plain mention of the branch's name in a comment on #1, 16 links in MagicBot #1 to #8 and 1 in WebTools #55 remain ([its consequences, §6](25-kotlinbottools-publish/consequences.md#6-follow-ups)).
 
   > **Dated note, 2026-11-17.** Final state: the remaining traces are open, the owner's ([unit 8's consequences, §6](28-residual-report-and-cleanup/consequences.md#6-follow-ups)).
+
+  > **Dated note, 2026-12-26.** The sixteen links in MagicBot#1 to MagicBot#8 change with the filing of the roadmap of
+  > #94, and two more in MagicBot's README with MagicBot#2. The one in WebTools#55 stays, since that issue is closed
+  > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
 - **Make the issue edits of §2.6.**
 
   > **Dated note, 2026-11-13.** #2's plan-folder line reads `2-phase-0-history-rewrite`, and #1's clause that placed the documents on the planning branch now places them on `main`, both edited by the publication unit (#25).
