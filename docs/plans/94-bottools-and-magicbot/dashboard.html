@@ -1769,7 +1769,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "kind": "tracking",
   "title": "Bottools and magicbot",
   "issueTitle": "Roadmap: bottools and MagicBot",
-  "function": "The library and its first consumer are planned together but tracked apart. #1 holds the library's phases and a roadmap for both; SpartanLaboratories/MagicBot#1 holds MagicBot's phases and has no plan in its own repository. Each side waits on the other: #16 needs MagicBot's first four phases, and those need the library's. What this run does is being written from the documents.",
+  "function": "KotlinBottools #94 puts the work on the `bottools` library and on MagicBot, the bot built on it, into one order over four repositories, to the `1.0.0` of each and through the releases planned after it. It waits on nine units: #1 and SpartanLaboratories/MagicBot#1, the two tracking issues, which keep their own phases, and seven issues beside them for the release process, the shared build, two corrections in the library and MagicBot's site. Walked one by one the order has 36 entries in eight stages: groundwork, the library's core, the bot's first start, statistics, plugins, the bot complete, the release of `1.0.0`, and what follows it. A person tries the bot in a test server before the library is released, and the predecessors' real data stays outside. The roadmap builds nothing itself and closes once its units have.",
   "status": "planned",
   "sized": "2026-12-25T23:25:48Z",
   "parent": null,
@@ -1781,7 +1781,40 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "date": "2026-12-25"
   },
   "asBuilt": null,
-  "systems": [],
+  "systems": [
+    {
+      "slug": "kotlinbottools",
+      "name": "KotlinBottools",
+      "slot": 0,
+      "top": "KotlinBottools",
+      "status": "built",
+      "board": "docs/dashboards/index.html"
+    },
+    {
+      "slug": "build-and-ci-skeleton",
+      "name": "Build and CI skeleton",
+      "slot": 7,
+      "top": "Build and CI skeleton",
+      "status": "built",
+      "board": null
+    },
+    {
+      "slug": "text-codecs",
+      "name": "Text parsing and codecs",
+      "slot": 10,
+      "top": "Text parsing and codecs",
+      "status": "built",
+      "board": "docs/dashboards/text-codecs/index.html"
+    },
+    {
+      "slug": "another-repository",
+      "name": "Another repository",
+      "slot": 0,
+      "top": "Another repository",
+      "status": "built",
+      "board": null
+    }
+  ],
   "wip": {
     "step": "architecture",
     "since": "2026-12-26T01:29:14Z",
@@ -2132,7 +2165,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ]
     },
-    "next": null,
+    "next": "magicbot",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -2179,7 +2212,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       ]
     }
   },
-  "milestones": [],
+  "milestones": [
+    {
+      "column": "gap",
+      "label": "Research verified",
+      "date": "2026-12-26",
+      "ref": "research/README.md",
+      "note": "seven questions, each with its findings file; every claim they rest on was checked at its source, none fails, and four are unclear"
+    },
+    {
+      "column": "considered",
+      "label": "Alternatives weighed",
+      "date": "2026-12-26",
+      "ref": "architecture.md#9-alternatives-considered",
+      "note": "the orders and scopes weighed for the nine units, each with what would make it win"
+    }
+  ],
   "trail": [
     {
       "date": "2026-12-25",
@@ -2270,24 +2318,1028 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "label": "Architecture stage: report · check/accept: accepted — The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends."
     }
   ],
-  "rows": [],
+  "rows": [
+    {
+      "id": "magicbot",
+      "group": "MagicBot",
+      "name": "MagicBot: its design, its phases and its `1.0.0`",
+      "system": "another-repository",
+      "where": "MagicBot · the whole repository",
+      "unit": {
+        "n": 1,
+        "slug": "magicbot",
+        "title": "MagicBot: a public game-stats bot on bottools (tracking)",
+        "issue": "SpartanLaboratories/MagicBot#1",
+        "blockedBy": [],
+        "versions": "MagicBot `1.0.0`, then a release for each later game and one for the poker plugin",
+        "prior": "open",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "MagicBot has no code and no design. Its repository holds three files, its phases are described in the library's repository alone, and a sub-issue of a tracking issue without a design is not taken up. Its issues also ask for what no longer holds: a public application from the start, the real import before `1.0.0`, and Marvel Rivals as the first of the later games.",
+        "evidence": [
+          "`architecture.md:90` — no code, no workflow, no ruleset, no milestone and no tag",
+          "`architecture.md:341` — without a design none of its sub-issues is taken up",
+          "`architecture.md:134` — Marvel Rivals has no permitted source of rank or matches",
+          "`architecture.md:114` — Path of Exile 2 waits for Marvel Rivals today, and No More Room in Hell for Path of Exile 2"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "design-first",
+          "name": "Its design first, before the library's core, then its sub-issues, the live check and its release among them",
+          "verdict": "accepted",
+          "summary": "The design waits for nothing and reaches #5 to #8 before they are built. SpartanLaboratories/MagicBot#2 to SpartanLaboratories/MagicBot#5 end at code that builds and tests prove, and one live check follows them. The later games come after `1.0.0`: Path of Exile 2, No More Room in Hell, then Marvel Rivals in a smaller shape.",
+          "source": "architecture.md §6",
+          "link": "architecture.md#6-interactions"
+        },
+        {
+          "id": "design-after-the-core",
+          "name": "Its design after #8, when the library's core stands as built",
+          "verdict": "declined",
+          "why": "It could then ask nothing of #5 to #8 any more, and a phase reached before its tracking issue has a design ends the work.",
+          "wins": "If the design has to rest on the core as built more than the core on MagicBot's needs.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "release-without-parent",
+          "name": "The live check and MagicBot `1.0.0` as units with no parent",
+          "verdict": "declined",
+          "why": "The links that guard the release exist from the first day either way. As sub-issues they stand where MagicBot's own list of stages already has its release, and the tracking issue closes when its \"Done when\" holds.",
+          "wins": "If the tracking issue is to close before its release.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "marvel-rivals-first",
+          "name": "Marvel Rivals first of the later games, as first planned",
+          "verdict": "declined",
+          "why": "It has no permitted source of matches, and it would hold two releases that can be built.",
+          "wins": "If such a source appears before MagicBot `1.0.0`.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "marvel-rivals-outside",
+          "name": "Marvel Rivals out of the order, open by itself",
+          "verdict": "declined",
+          "why": "Its smaller shape costs little and needs no new key.",
+          "wins": "If patch notes and Steam figures alone are not worth a phase; entry 34 then goes and nothing else moves.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "snapshots-without-composite",
+          "name": "MagicBot built on snapshots of the library alone, with no composite build",
+          "verdict": "declined",
+          "why": "A publication and hours would stand between a change in the library and its use.",
+          "source": "research/README.md, Summary",
+          "link": "research/README.md#magicbot-and-the-library-in-one-build"
+        }
+      ],
+      "verdict": {
+        "steps": [
+          {
+            "id": "Entry 1",
+            "what": "Stage 1: SpartanLaboratories/MagicBot#1's own design. It needs nothing."
+          },
+          {
+            "id": "Entry 13",
+            "what": "Stage 3: SpartanLaboratories/MagicBot#2, the first start. It needs #6, #7, #8 and #9, and SpartanLaboratories/SpartanLabsBuildFramework#67 by a published version of `io.github.spartanlaboratories:build-catalog`."
+          },
+          {
+            "id": "Entry 16",
+            "what": "Stage 4: SpartanLaboratories/MagicBot#3, Dota 2. It needs SpartanLaboratories/MagicBot#2, #9 and #10."
+          },
+          {
+            "id": "Entry 22",
+            "what": "Stage 6: SpartanLaboratories/MagicBot#4, the importer. It needs SpartanLaboratories/MagicBot#2, SpartanLaboratories/MagicBot#3, #6, #10 and #11."
+          },
+          {
+            "id": "Entry 23",
+            "what": "Stage 6: SpartanLaboratories/MagicBot#5, the public-bot obligations. It needs SpartanLaboratories/MagicBot#2, SpartanLaboratories/MagicBot#3, SpartanLaboratories/MagicBot#9, #6, #7 and #11 to #15. The owner's step H7, a contact address for the policy, holds it back."
+          },
+          {
+            "id": "Entry 25",
+            "what": "Stage 7: `live-check`, not filed yet. It needs SpartanLaboratories/MagicBot#2 to SpartanLaboratories/MagicBot#5, SpartanLaboratories/MagicBot#9 and `ready-for-1-0-0`. The owner's steps H4 and H9, the Discord application and what the check is gone through with, hold it back."
+          },
+          {
+            "id": "Entry 27",
+            "what": "Stage 7: `magicbot-1-0-0`, not filed yet. It needs #16 by a published version of `io.github.spartanlaboratories:bottools`."
+          },
+          {
+            "id": "Entry 30",
+            "what": "Stage 8: `fixtures-adopted`, not filed yet. It needs #17 by a published version of `io.github.spartanlaboratories:bottools`, and `magicbot-1-0-0`."
+          },
+          {
+            "id": "Entry 31",
+            "what": "Stage 8: SpartanLaboratories/MagicBot#7, Path of Exile 2. It needs #10 and `magicbot-1-0-0`."
+          },
+          {
+            "id": "Entry 32",
+            "what": "Stage 8: SpartanLaboratories/MagicBot#8, No More Room in Hell. It needs #10 and `magicbot-1-0-0`."
+          },
+          {
+            "id": "Entry 34",
+            "what": "Stage 8: SpartanLaboratories/MagicBot#6, Marvel Rivals. It needs #10, #16 and SpartanLaboratories/MagicBot#8."
+          },
+          {
+            "id": "Entry 36",
+            "what": "Stage 8: `poker-installed`, not filed yet. It needs #18 by a published version of `io.github.spartanlaboratories:bottools`, and `magicbot-1-0-0`."
+          }
+        ],
+        "risks": [
+          "All of MagicBot waits for its design, which may find that a sub-issue is cut wrongly. It then changes the roadmap's document first (assumption A5).",
+          "The owner's steps hold entries 23 and 25 back, and the library's `1.0.0` waits for both. Each step can be done at any time before.",
+          "The services are not the organization's: OpenDota was under load in November 2026, Discord may suspend a token unused for 30 days, and Marvel Rivals' sources may change again (assumption A9).",
+          "The copies of the predecessors' data hold personal data. No entry reads them, and the tests of SpartanLaboratories/MagicBot#4 use made-up data alone."
+        ],
+        "source": "architecture.md §10.2; the risks §11",
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as SpartanLaboratories/MagicBot#1; its run has not started. It starts first."
+      }
+    },
+    {
+      "id": "release-process",
+      "group": "The release process",
+      "name": "The release process and the publishing plugin",
+      "system": "another-repository",
+      "where": "SpartanLaboratories/.github · the organization's release process",
+      "unit": {
+        "n": 2,
+        "slug": "release-process",
+        "title": "The release process recognises a module the publishing plugin publishes",
+        "issue": "SpartanLaboratories/.github#36",
+        "blockedBy": [],
+        "versions": "no artifact: the organization's release process",
+        "prior": "open",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The organization's release process does not recognise a module the framework's publishing plugin publishes. The library's move onto the framework puts all six of its modules on that plugin, so none of them could be released after it.",
+        "evidence": [
+          "`architecture.md:348` — the process learns it before the library moves onto the plugin",
+          "`architecture.md:107` — the library's move is blocked by it today"
+        ],
+        "source": "architecture.md §6",
+        "link": "architecture.md#6-interactions"
+      },
+      "options": [
+        {
+          "id": "recognise-before-the-move",
+          "name": "The process recognises the plugin's modules before the library moves onto it",
+          "verdict": "accepted",
+          "summary": "The issue stands as it is. It is a unit of the build framework's roadmap and of the roadmap of the game client's split too; it is worked once, and its closing frees what waits for it in each.",
+          "source": "architecture.md §7.1",
+          "link": "architecture.md#71-the-build-frameworks-roadmap"
+        }
+      ],
+      "verdict": {
+        "steps": [
+          {
+            "id": "Entry 2",
+            "what": "Stage 1: SpartanLaboratories/.github#36. It needs nothing."
+          }
+        ],
+        "source": "architecture.md §10.2; the risks §11",
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as SpartanLaboratories/.github#36; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "snapshots",
+      "group": "The release process",
+      "name": "A library's snapshots, published on a schedule",
+      "system": "another-repository",
+      "where": "SpartanLaboratories/.github · the shared rehearsal and a new scheduled workflow",
+      "unit": {
+        "n": 3,
+        "slug": "snapshots",
+        "blockedBy": [],
+        "after": [
+          "SpartanLaboratories/.github#36"
+        ],
+        "versions": "`bottools` `1.0.0-SNAPSHOT`, renewed; no release"
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "No pre-release build of the library reaches Maven Central. The release process excludes a `-SNAPSHOT` in its written rules, and its shared rehearsal refuses one in two places, so MagicBot cannot be checked against published files before `1.0.0` is out.",
+        "evidence": [
+          "`architecture.md:126` — the written rules exclude one, and the rehearsal refuses one twice",
+          "`architecture.md:53` — the automation stands before #16, whose check of MagicBot uses a real snapshot",
+          "`architecture.md:856` — neither the script nor the namespace's switch has been tried"
+        ],
+        "source": "architecture.md §2.3",
+        "link": "architecture.md#23-outside-facts-the-order-rests-on"
+      },
+      "options": [
+        {
+          "id": "scheduled-in-one-place",
+          "name": "A scheduled workflow in the organization's repository, early in the order, with KotlinBottools first on its list",
+          "verdict": "accepted",
+          "summary": "Three jobs: one finds what is due and holds no secret, one builds the library in the read-only rehearsal, and one uploads the files and runs none of the library's code. A snapshot is due when the default branch has moved or the last one is 30 days old, and only while its version ends in `-SNAPSHOT`.",
+          "source": "architecture.md §6",
+          "link": "architecture.md#6-interactions"
+        },
+        {
+          "id": "just-before-the-release",
+          "name": "The snapshots just before #16, their only user",
+          "verdict": "declined",
+          "why": "They rest on settings and an upload nobody has tried. Early in the order a fault found there has time, and passing over the entry costs nothing.",
+          "wins": "If the automation is not to run for months without a reader.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "each-library-publishes",
+          "name": "A library that publishes its own snapshot on each landing",
+          "verdict": "declined",
+          "why": "The credentials would stand in the library's reach.",
+          "wins": "If Maven Central offers publishing without a stored secret.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "library-asks-for-one",
+          "name": "A library that asks the organization's repository to publish its snapshot",
+          "verdict": "declined",
+          "why": "It needs a permission that could also start a release or change that repository's default branch.",
+          "source": "research/README.md, Summary",
+          "link": "research/README.md#snapshots-before-100"
+        },
+        {
+          "id": "maven-deploy-file",
+          "name": "The upload by Maven's `deploy:deploy-file`",
+          "verdict": "declined",
+          "why": "It stamps each of the six artifacts with a time of its own.",
+          "wins": "If the snapshot repository does not take the script's files as the findings describe (assumption A1).",
+          "source": "research/README.md, Summary",
+          "link": "research/README.md#snapshots-before-100"
+        },
+        {
+          "id": "next-snapshot-after-release",
+          "name": "The next `-SNAPSHOT` version on the default branch after each release",
+          "verdict": "declined",
+          "why": "MagicBot develops through the composite build, so those snapshots would have no consumer, and every landing would get its version in a new way.",
+          "wins": "If someone outside the organization asks for builds ahead of a release.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "steps": [
+          {
+            "id": "Entry 3",
+            "what": "Stage 1: `snapshots`, not filed yet. It needs nothing and comes after SpartanLaboratories/.github#36. The owner's steps H1 and H2, the written rules and the namespace's switch, hold it back."
+          }
+        ],
+        "risks": [
+          "No snapshot has been uploaded yet: the first upload is the proof of the script and of the switch.",
+          "The workflow's schedule switches itself off after 60 quiet days in its repository. MagicBot's check, which fails on a build older than 45 days, is what notices.",
+          "`main` of SpartanLaboratories/.github has no ruleset, and the environment that holds the credentials trusts that branch. The owner's step H2 guards it before the first scheduled upload."
+        ],
+        "source": "architecture.md §10.2; the risks §11",
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Not filed yet: its issue belongs in `SpartanLaboratories/.github`. It comes after SpartanLaboratories/.github#36, and two of the owner's steps hold it back."
+      }
+    },
+    {
+      "id": "application-conventions",
+      "group": "The shared build",
+      "name": "The framework's plugin for a JVM application",
+      "system": "another-repository",
+      "where": "SpartanLabsBuildFramework · a new plugin beside `build-jvm-library`",
+      "unit": {
+        "n": 4,
+        "slug": "application-conventions",
+        "title": "Conventions for a JVM application",
+        "issue": "SpartanLaboratories/SpartanLabsBuildFramework#67",
+        "blockedBy": [],
+        "versions": "the framework's line: a feature release, with the plugin's alias in `build-catalog`",
+        "prior": "open",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-26",
+          "created": "2026-12-25"
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The build framework has no plugin for an application. MagicBot is one, and its first code would write build conventions of its own.",
+        "evidence": [
+          "`architecture.md:91` — the released parts serve a library: base, JVM library, publishing, catalog and markers",
+          "`architecture.md:109` — MagicBot's first code is blocked by it today"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "early-in-the-order",
+          "name": "The plugin early in the order, so that its release is served before MagicBot's first code",
+          "verdict": "accepted",
+          "summary": "The issue stands as it is. The framework's roadmap binds it to MagicBot's first code; here it stands in the first stage. SpartanLaboratories/MagicBot#2 needs it as a published version.",
+          "source": "architecture.md §7.1",
+          "link": "architecture.md#71-the-build-frameworks-roadmap"
+        }
+      ],
+      "verdict": {
+        "steps": [
+          {
+            "id": "Entry 4",
+            "what": "Stage 1: SpartanLaboratories/SpartanLabsBuildFramework#67. It needs nothing."
+          }
+        ],
+        "risks": [
+          "A release that fails or is deferred holds SpartanLaboratories/MagicBot#2, which waits for the catalog's published version. The namespace's seven releases a month are shared with every other library published under it."
+        ],
+        "source": "architecture.md §10.2; the risks §11",
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as SpartanLaboratories/SpartanLabsBuildFramework#67; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "list-codec",
+      "group": "The library",
+      "name": "`TextCodecs.list` and an item whose stored form is empty",
+      "system": "text-codecs",
+      "where": "`bottools-core` · `TextCodecs.list`",
+      "unit": {
+        "n": 5,
+        "slug": "list-codec",
+        "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
+        "issue": 91,
+        "blockedBy": [],
+        "versions": "none: the library stays at `1.0.0-SNAPSHOT`",
+        "prior": "open",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        }
+      },
+      "gap": {
+        "kind": "bug",
+        "summary": "`TextCodecs.list` parses a value it cannot store. `parse` accepts an item whose stored form is empty, and `encode` then throws for it, so a setting typed by a person can fail on the write instead of being refused.",
+        "evidence": [
+          "`bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/ListCodec.kt:59` — `parse` reads each item with the element's `parse` and does not look at its stored form",
+          "#91 — found by reading the code, not by running it; no supplied element codec is known to reach it",
+          "`architecture.md:754` — the admin plugin's commands over a list setting would meet it"
+        ],
+        "source": "architecture.md §10.1",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "options": [
+        {
+          "id": "before-more-is-built",
+          "name": "Corrected in the first stage, before more is built on it",
+          "verdict": "accepted",
+          "summary": "The issue stands as it is. No entry needs it; #13, the admin plugin, comes after it.",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "verdict": {
+        "steps": [
+          {
+            "id": "Entry 5",
+            "what": "Stage 1: #91. It needs nothing."
+          }
+        ],
+        "source": "architecture.md §10.2; the risks §11",
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as #91; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "site-headers",
+      "group": "The library",
+      "name": "The logo and the version row on the site's dark headers",
+      "system": "build-and-ci-skeleton",
+      "where": "`website/assets/styles.css` · `docs/dokka/styles/dokka-styles.css`",
+      "unit": {
+        "n": 6,
+        "slug": "site-headers",
+        "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+        "issue": 83,
+        "blockedBy": [],
+        "versions": "none: the library stays at `1.0.0-SNAPSHOT`",
+        "prior": "open",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-24"
+        }
+      },
+      "gap": {
+        "kind": "bug",
+        "summary": "The logo's word cannot be read on the site's two dark headers. On narrow screens the API reference's version row also stands as a black block beside the navy header (#85). MagicBot's site is to copy this theme.",
+        "evidence": [
+          "`website/assets/styles.css:144` — the landing page's logo has a glow behind it and no outline",
+          "`docs/dokka/styles/dokka-styles.css:228` — the API reference's logo, the same; the file has no rule for the version row",
+          "`architecture.md:623` — MagicBot's site copies the theme this unit corrects"
+        ],
+        "source": "architecture.md §10.1",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "options": [
+        {
+          "id": "one-change-with-85",
+          "name": "Both corrected in one change, before MagicBot's site copies the theme",
+          "verdict": "accepted",
+          "summary": "#83 also brings the rule of #85 and closes it. MagicBot's site comes after it and does not need it.",
+          "source": "architecture.md §10.4",
+          "link": "architecture.md#104-what-changes-in-the-issues-that-exist"
+        }
+      ],
+      "verdict": {
+        "steps": [
+          {
+            "id": "Entry 6",
+            "what": "Stage 1: #83 with #85. It needs nothing."
+          }
+        ],
+        "source": "architecture.md §10.2; the risks §11",
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as #83; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "library-on-the-framework",
+      "group": "The shared build",
+      "name": "The library's build on the framework",
+      "system": "build-and-ci-skeleton",
+      "where": "`build-logic` · the six modules · `release.yml`",
+      "unit": {
+        "n": 7,
+        "slug": "library-on-the-framework",
+        "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
+        "issue": 89,
+        "blockedBy": [
+          "SpartanLaboratories/.github#36"
+        ],
+        "versions": "none: the library stays at `1.0.0-SNAPSHOT`",
+        "prior": "open",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-24"
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "The library builds on conventions of its own and on a Kotlin release candidate. The organization's framework now gives the same conventions as published plugins, `release.yml` checks a pushed tag and creates nothing, and `CONTRIBUTING.md` still tells a person to publish by hand.",
+        "evidence": [
+          "`settings.gradle.kts:7` — Kotlin 2.5.0-RC",
+          "`CONTRIBUTING.md:111` — releases published by hand from the merged default branch",
+          "`architecture.md:89` — its own `build-logic`; `release.yml` checks a pushed tag and creates nothing",
+          "`architecture.md:142` — the first roadmap has the library publish by hand with conventions of its own"
+        ],
+        "source": "architecture.md §2.4",
+        "link": "architecture.md#24-what-has-changed-since-the-first-roadmap"
+      },
+      "options": [
+        {
+          "id": "before-the-phases",
+          "name": "The move before the library's phases, none of which waits for it; each repository takes a framework release when it likes",
+          "verdict": "accepted",
+          "summary": "It replaces the library's extension marker with the one of `markers-core` and brings the released Kotlin, both of which `1.0.0` fixes. `ready-for-1-0-0` and #16 need it. It comes after SpartanLaboratories/SpartanLabsBuildFramework#23 and the framework's first fix release, which stay that roadmap's work.",
+          "source": "architecture.md §6",
+          "link": "architecture.md#6-interactions"
+        },
+        {
+          "id": "framework-units-here",
+          "name": "The framework's first units as units of this roadmap",
+          "verdict": "declined",
+          "why": "They would include a unit of three issues, one of which stays open for a long time.",
+          "wins": "If the framework's roadmap stops being worked.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "one-framework-version",
+          "name": "One common framework version for the library and MagicBot",
+          "verdict": "declined",
+          "why": "Every framework release would become an order across two repositories.",
+          "wins": "If a composite build does not work with two framework versions (assumption A4).",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "existing-project",
+          "name": "The roadmap as a value in an existing GitHub Project",
+          "verdict": "declined",
+          "why": "An issue has one item per Project, and three units, this one among them, stand in the framework's.",
+          "wins": "If no unit is shared.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "steps": [
+          {
+            "id": "Entry 7",
+            "what": "Stage 1: #89. It needs SpartanLaboratories/.github#36. It comes after SpartanLaboratories/SpartanLabsBuildFramework#23 and the framework's first fix release, which holds SpartanLaboratories/SpartanLabsBuildFramework#63, SpartanLaboratories/SpartanLabsBuildFramework#73 and half of SpartanLaboratories/SpartanLabsBuildFramework#37, and itself comes after SpartanLaboratories/SpartanLabsBuildFramework#57."
+          }
+        ],
+        "risks": [
+          "The library's release waits on another roadmap: this unit comes after two units of the framework's, and #16 needs it. Every entry up to 23 is free of it; when nothing else is free, those units are worked in the framework's repository.",
+          "The library is built by a release candidate of Kotlin until this lands. #16's need of it keeps a release from being cut on the candidate.",
+          "The library's skip of its test-fixtures variants has to work on top of the publishing plugin (assumption A3)."
+        ],
+        "source": "architecture.md §10.2; the risks §11",
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as #89; its run has not started. It starts once SpartanLaboratories/.github#36 has landed."
+      }
+    },
+    {
+      "id": "bottools",
+      "group": "The library",
+      "name": "The library: `bottools` to `1.0.0` and after",
+      "system": "kotlinbottools",
+      "where": "the six modules, `bottools-core` to `bottools`",
+      "unit": {
+        "n": 8,
+        "slug": "bottools",
+        "title": "BotTools consolidation & MagicBot (tracking)",
+        "issue": 1,
+        "blockedBy": [],
+        "prior": "in-progress",
+        "versions": "`bottools` `1.0.0`, its first release, then a feature release each for the test fixtures, the two capabilities and the poker plugin",
+        "reading": {
+          "status": "building",
+          "step": "implementation",
+          "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/dashboard.html",
+          "asOf": "2026-12-25",
+          "created": "2026-10-20",
+          "chain": {
+            "landed": 3,
+            "total": 18,
+            "started": true
+          }
+        },
+        "dates": {
+          "created": "2026-10-20",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "The library's open phases follow a plan the work around it has overtaken. Phases 0 to 2 have landed, with code in `bottools-core` alone. #9 still builds for an unreleased WebTools, #16 settles the tiers and removes the old code inside the release itself, and nothing holds the release for a bot that has run.",
+        "evidence": [
+          "`build-logic/src/main/kotlin/BotToolsBuild.kt:45` — six modules at `1.0.0-SNAPSHOT`, never released",
+          "`architecture.md:140` — what #9 was to build for an unreleased WebTools has no purpose left",
+          "`architecture.md:104` — #16 is blocked by the phases alone: no live check, no snapshot, no build move",
+          "`architecture.md:45` — `1.0.0` waits for a person to have gone through the bot in a test server"
+        ],
+        "source": "architecture.md §2.4",
+        "link": "architecture.md#24-what-has-changed-since-the-first-roadmap"
+      },
+      "options": [
+        {
+          "id": "phases-stay-sub-issues",
+          "name": "The phases stay sub-issues of #1, each with its own needs, and `1.0.0` is cut from a state the live check ran on",
+          "verdict": "accepted",
+          "summary": "`ready-for-1-0-0` lands the last changes to what is published, the live check runs on that state, and #16 changes the version alone. #1 as a whole carries no need: #16 waits for MagicBot's phases and MagicBot's release waits for #16.",
+          "source": "architecture.md §6",
+          "link": "architecture.md#6-interactions"
+        },
+        {
+          "id": "every-phase-a-unit",
+          "name": "Every phase a unit of this roadmap",
+          "verdict": "declined",
+          "why": "It repeats two hierarchies that exist, gives the roadmap some forty links, and lets MagicBot's phases run under a tracking issue with no design.",
+          "wins": "If the two tracking issues are closed and replaced.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "release-in-one-landing",
+          "name": "#16 as one landing that also settles the tiers and deletes `legacy/`",
+          "verdict": "declined",
+          "why": "The check against a snapshot would then prove a state the release changes again.",
+          "wins": "If a snapshot could be made of a branch.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "webtools-composite",
+          "name": "#9 with the nested composite, `webtools.ref` and three lanes",
+          "verdict": "declined",
+          "why": "They served an unreleased WebTools, and WebTools has released what the library needs.",
+          "wins": "If the library comes to need WebTools code ahead of a WebTools release; Gradle's `--include-build` then covers a trial.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "settle-ladder-here",
+          "name": "`LadderCapability` and the `UserOAuth` scheme settled in the roadmap",
+          "verdict": "declined",
+          "why": "No game of this roadmap uses either, and the design in force has both as Experimental, a tier that binds nobody. #10 says when it is planned whether `1.0.0` holds them.",
+          "wins": "If another entry comes to depend on the answer.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "tag-with-v",
+          "name": "The tag `v1.0.0`, as the first roadmap and #16 say",
+          "verdict": "declined",
+          "why": "The release process tags a repository that has no tag yet, and one version for all its modules, with the bare version.",
+          "wins": "If that rule changes for this repository first; `release.yml` takes both forms today.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "steps": [
+          {
+            "id": "Entry 8",
+            "what": "Stage 2: #5, the command model. It needs nothing."
+          },
+          {
+            "id": "Entry 9",
+            "what": "Stage 2: #6, the SQLite storage. It needs nothing."
+          },
+          {
+            "id": "Entry 10",
+            "what": "Stage 2: #7, the bot runtime. It needs #5."
+          },
+          {
+            "id": "Entry 11",
+            "what": "Stage 2: #8, the HTTP call surface. It needs nothing."
+          },
+          {
+            "id": "Entry 12",
+            "what": "Stage 2: #9, the WebTools adapter. It needs #8."
+          },
+          {
+            "id": "Entry 15",
+            "what": "Stage 4: #10, the stats provider framework. It needs #7, #8 and #9."
+          },
+          {
+            "id": "Entry 17",
+            "what": "Stage 5: #11, reaction roles. It needs #7."
+          },
+          {
+            "id": "Entry 18",
+            "what": "Stage 5: #12, math. It needs #7."
+          },
+          {
+            "id": "Entry 19",
+            "what": "Stage 5: #13, admin. It needs #7 and comes after #91."
+          },
+          {
+            "id": "Entry 20",
+            "what": "Stage 5: #14, weather. It needs #7, #8 and #9."
+          },
+          {
+            "id": "Entry 21",
+            "what": "Stage 5: #15, feeds. It needs #7, #8 and #9."
+          },
+          {
+            "id": "Entry 24",
+            "what": "Stage 7: `ready-for-1-0-0`, not filed yet. It needs #5 to #15, #89 and SpartanLaboratories/MagicBot#2 to SpartanLaboratories/MagicBot#5."
+          },
+          {
+            "id": "Entry 26",
+            "what": "Stage 7: #16, the library's release. It needs `live-check`, `ready-for-1-0-0`, `snapshots`, #89, #5 to #15 and SpartanLaboratories/MagicBot#2 to SpartanLaboratories/MagicBot#5."
+          },
+          {
+            "id": "Entry 28",
+            "what": "Stage 7: `predecessors-archived`, not filed yet. It needs `magicbot-1-0-0`."
+          },
+          {
+            "id": "Entry 29",
+            "what": "Stage 8: #17, the published test fixtures. It needs #16 and comes after the release of SpartanLaboratories/SpartanLabsBuildFramework#69."
+          },
+          {
+            "id": "Entry 33",
+            "what": "Stage 8: `capabilities-graduate`, not filed yet. It needs SpartanLaboratories/MagicBot#7 and SpartanLaboratories/MagicBot#8."
+          },
+          {
+            "id": "Entry 35",
+            "what": "Stage 8: #18, the poker plugin. It needs #16."
+          }
+        ],
+        "risks": [
+          "`bottools` `1.0.0` may be the first upload that Maven Central validates through the framework's publishing plugin, in a release that cannot be taken back. The shared rehearsal checks its files on #16's pull request, and the snapshot has shown the same build's files beforehand.",
+          "A release that fails or is deferred holds `magicbot-1-0-0`, and with it most of the last stage.",
+          "A lettered WebTools version sorts below the plain one. #9's strict pins and their assertion hold `1.0.0a`.",
+          "Nothing here breaks a consumer: the library has released nothing, and the marker's package, the tag's form and the tiers all change before `1.0.0`."
+        ],
+        "source": "architecture.md §10.2; the risks §11",
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+      },
+      "asBuilt": {
+        "state": "in-progress",
+        "summary": "#1's run has started; it is not merged yet."
+      }
+    },
+    {
+      "id": "magicbot-site",
+      "group": "MagicBot",
+      "name": "MagicBot's one site",
+      "system": "another-repository",
+      "where": "MagicBot · its landing page, its API reference, the policy and the terms",
+      "unit": {
+        "n": 9,
+        "slug": "magicbot-site",
+        "title": "Adopt the organization's Dokka and project site standard",
+        "issue": "SpartanLaboratories/MagicBot#9",
+        "blockedBy": [
+          "SpartanLaboratories/MagicBot#2"
+        ],
+        "after": [
+          83
+        ],
+        "versions": "none",
+        "prior": "open",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "MagicBot has no site, and two of its issues ask for one. Nothing is served from its repository, its own site issue has no parent and no links, and its first phase was to bring skeletons of the site as well. The privacy policy and the terms need an address before the live check.",
+        "evidence": [
+          "`architecture.md:90` — nothing is served as a site",
+          "`architecture.md:115` — no parent and no links today",
+          "`architecture.md:591` — two entries would build the one site"
+        ],
+        "source": "architecture.md §2.2",
+        "link": "architecture.md#22-the-links-that-exist-today"
+      },
+      "options": [
+        {
+          "id": "one-site-after-the-first-start",
+          "name": "One site of its own, after the bot's first start and before the public-bot obligations",
+          "verdict": "accepted",
+          "summary": "It needs SpartanLaboratories/MagicBot#2, for a build and a source to document, and SpartanLaboratories/MagicBot#5 needs it for the policy and the terms. It comes after #83, whose theme it copies.",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        },
+        {
+          "id": "sub-issue-of-magicbot",
+          "name": "The site as a sub-issue of MagicBot's tracking issue",
+          "verdict": "declined",
+          "why": "It meets a standard of the organization, as #83 does here, and the link of the public-bot obligations holds it in its place with a parent or without one.",
+          "wins": "If MagicBot's design is to own the site.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "page-skeletons-first",
+          "name": "Skeletons of the site in MagicBot's first phase",
+          "verdict": "declined",
+          "why": "Two entries would build the one site.",
+          "wins": "If the site's own issue is dropped.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "steps": [
+          {
+            "id": "Entry 14",
+            "what": "Stage 3: SpartanLaboratories/MagicBot#9. It needs SpartanLaboratories/MagicBot#2 and comes after #83."
+          }
+        ],
+        "source": "architecture.md §10.2; the risks §11",
+        "link": "architecture.md#102-the-one-order-with-what-each-entry-needs"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as SpartanLaboratories/MagicBot#9; its run has not started. It starts once SpartanLaboratories/MagicBot#2 and #83 have landed."
+      }
+    }
+  ],
   "impact": null,
   "tests": null,
   "roadmap": null,
-  "followUps": [],
-  "documents": [],
-  "notes": {},
-  "spans": "repositories",
-  "foundation": {
-    "at": "2026-12-25T23:25:48Z",
-    "function": "The library and its first consumer are planned together but tracked apart. #1 holds the library's phases and a roadmap for both; SpartanLaboratories/MagicBot#1 holds MagicBot's phases and has no plan in its own repository. Each side waits on the other: #16 needs MagicBot's first four phases, and those need the library's. What this run does is being written from the documents."
+  "followUps": [
+    {
+      "issue": 19,
+      "title": "Phase 23 — Desktop manager on SpartanUI and SpartanGraphics (unscheduled)",
+      "note": "leaves #1 and stays open, with no place in this order"
+    },
+    {
+      "issue": 47,
+      "title": "Workspace clone tools: the deletion and move-back requests carry the replacement's check sentences",
+      "note": "outside: no later work uses those tools"
+    },
+    {
+      "issue": 60,
+      "title": "Planning documents name commits from before the history rewrite",
+      "note": "outside, at any time; it changes no entry"
+    },
+    {
+      "issue": 74,
+      "title": "Record the system type and adoption state of each system",
+      "note": "outside, at any time; #89 changes what it records of the build"
+    },
+    {
+      "issue": 56,
+      "title": "Log through kotlin-logging instead of slf4j directly",
+      "note": "ends with `legacy/`, in `ready-for-1-0-0`"
+    },
+    {
+      "issue": 58,
+      "title": "Group imports as the Commenting page sets out",
+      "note": "ends with `legacy/`, in `ready-for-1-0-0`"
+    },
+    {
+      "issue": 76,
+      "title": "The failure message of verifyNoPublishedTestFixtures credits java-test-fixtures with all three variants",
+      "note": "ends with #17, which replaces the check"
+    },
+    {
+      "issue": 79,
+      "title": "The published POM's SCM connection uses git://, which GitHub no longer serves",
+      "note": "ends with #89: the publishing plugin writes the `https` address"
+    },
+    {
+      "issue": 85,
+      "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
+      "note": "ends with #83, in the same stylesheet"
+    },
+    {
+      "issue": 58,
+      "repo": "SpartanLaboratories/WebTools",
+      "title": "Repository practices: CI, CONTRIBUTING.md, CHANGELOG.md, release tags, and the foojay resolver for Gradle 9",
+      "note": "what is left of it stays WebTools' own; the library takes two released versions and asks nothing more"
+    },
+    {
+      "name": "The import of the predecessors' real data",
+      "note": "`real-import`, an issue of MagicBot outside this roadmap: after `magicbot-1-0-0`, on the machine that will host the bot; the copies are deleted once its report has been checked"
+    },
+    {
+      "name": "MagicBot going into service",
+      "note": "the public switch, the install link, a new token, name, icon and description, and where the bot runs; no issue holds it, and settling the host opens that work"
+    },
+    {
+      "name": "App Verification and the application for the privileged intent",
+      "note": "steps of a bot in service, the first at 75 servers"
+    },
+    {
+      "name": "The library's root on the framework's conventions",
+      "note": "`roots-adopt`, the last unit of SpartanLaboratories/SpartanLabsBuildFramework#65, which gets an issue in each moved library; no entry waits for it"
+    },
+    {
+      "name": "The published test fixtures and the poker plugin out of Experimental",
+      "note": "each in a later feature release of the library, once MagicBot has built against the first and a full game has been played on the second; no issue holds either yet"
+    },
+    {
+      "name": "A second Discord application",
+      "note": "for work after the bot is in service"
+    },
+    {
+      "name": "An OpenDota key",
+      "note": "worth getting only near the keyless budget"
+    },
+    {
+      "name": "The follow-ups of the landed phases",
+      "note": "each has a carrier among the entries or stays outside with its reason, in `architecture.md` §4: the Kotlin, detekt and Dokka pins with #89, the tiers with `ready-for-1-0-0`, the importer's rules with SpartanLaboratories/MagicBot#4"
+    },
+    {
+      "name": "A warning for an ignored `Result`, Mermaid in the API reference, and the theme's storage key shared by two sites",
+      "note": "outside: no issue holds them, and each can come in a later release without a break"
+    }
+  ],
+  "documents": [
+    {
+      "label": "Issue #94",
+      "path": "https://github.com/SpartanLaboratories/KotlinBottools/issues/94",
+      "note": "what the roadmap was asked to order and settle"
+    },
+    {
+      "label": "Architecture",
+      "path": "architecture.md",
+      "note": "the order itself: the units (§10.1), the 36 entries (§10.2), what waits for a published version (§10.3), the releases (§10.5), the owner's steps (§10.7), the alternatives weighed (§9) and the risks (§11)"
+    },
+    {
+      "label": "The issues it amends",
+      "path": "architecture.md#104-what-changes-in-the-issues-that-exist",
+      "note": "the links and texts that change: #1, #7, #9, #10, #13 to #18, #83 and #89; SpartanLaboratories/MagicBot#1 to SpartanLaboratories/MagicBot#9; #19, which leaves #1; and a comment on SpartanLaboratories/SpartanLabsBuildFramework#65"
+    },
+    {
+      "label": "What is new",
+      "path": "architecture.md#106-what-is-new",
+      "note": "the nine issues still to be filed: `snapshots` as unit 3, three under #1, four under MagicBot's tracking issue, and the real import outside"
+    },
+    {
+      "label": "Research",
+      "path": "research/README.md",
+      "note": "the seven questions, the check of their claims and the summary"
+    },
+    {
+      "label": "Findings: the snapshot repository",
+      "path": "research/central-snapshot-repository.md",
+      "note": "what Maven Central's snapshot repository asks of an upload, and what it keeps"
+    },
+    {
+      "label": "Findings: publishing snapshots",
+      "path": "research/snapshot-automation.md",
+      "note": "what publishes them, what starts it, and where the credentials stand"
+    },
+    {
+      "label": "Findings: the composite build",
+      "path": "research/composite-with-the-build-framework.md",
+      "note": "MagicBot and the library in one build, each on the framework's plugins"
+    },
+    {
+      "label": "Findings: Discord",
+      "path": "research/discord-before-going-live.md",
+      "note": "what Discord asks at each step, and the live check's nine points"
+    },
+    {
+      "label": "Findings: Dota 2",
+      "path": "research/dota-2-sources-today.md",
+      "note": "what OpenDota and Steam give today"
+    },
+    {
+      "label": "Findings: the later games and the weather",
+      "path": "research/later-game-and-weather-sources-today.md",
+      "note": "why Path of Exile 2 comes first and Marvel Rivals last"
+    },
+    {
+      "label": "Findings: one GitHub Project",
+      "path": "research/project-over-several-repositories.md",
+      "note": "what a Project over several repositories keeps current by itself"
+    },
+    {
+      "label": "The library's first roadmap",
+      "path": "../1-bottools-consolidation/roadmap.md",
+      "note": "its text stays; a dated note under each place this roadmap changes points here"
+    },
+    {
+      "label": "The library's design",
+      "path": "../1-bottools-consolidation/architecture.md",
+      "note": "stays the design of `bottools`, noted the same way"
+    },
+    {
+      "label": "The first roadmap's consequences",
+      "path": "../1-bottools-consolidation/consequences.md",
+      "note": "the follow-ups this order gives a carrier"
+    },
+    {
+      "label": "The build framework's roadmap",
+      "path": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/65-roadmap-after-1-0-0/architecture.md",
+      "note": "three units are shared with it: units 2, 4 and 7"
+    },
+    {
+      "label": "The roadmap of the game client's split",
+      "path": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/22-split-game-client/architecture.md",
+      "note": "shares unit 2"
+    }
+  ],
+  "notes": {
+    "paths": "A path with no repository named is in this repository. A Row's number is its unit's in `architecture.md` §10.1; a step of a Row is an entry of the one order in §10.2, by that entry's number, and says what it needs first. A need is met by a landing unless the step names a published version."
   },
+  "spans": "repositories",
   "issueBoards": {
     "1": "../1-bottools-consolidation/dashboard.html"
   },
   "links": {
     "workBoard": "../index.html",
-    "repoBoard": "../../dashboards/index.html"
+    "repoBoard": "../../dashboards/index.html",
+    "boards": {
+      "kotlinbottools": "../../dashboards/index.html",
+      "text-codecs": "../../dashboards/text-codecs/index.html"
+    }
   }
 }
 </script>
@@ -3583,7 +4635,7 @@ function renderWip(){
      unit's), else wip.landing (a tracking plan's own merge); never the pull request of one beside the merge of the other */
   const a0=PLAN.asBuilt||{}, Ld0=WIP.landing||{}, Lsrc=(a0.pr||a0.merge)?a0:Ld0;
   if(CLOSED) facts.push(`<span><span class="l">closed</span>${[PLAN.closed.at?when(PLAN.closed.at):"",`${EVERY_UNIT()}, no merge of its own`].filter(Boolean).join(" · ")}</span>`);
-  else if(LANDED) facts.push(`<span><span class="l">landed</span>${[Lsrc.pr?prlink(Lsrc.pr):"",Lsrc.merge?`merge ${clink(Lsrc.merge)}`:"",Lsrc.version?esc(Lsrc.version):"",Lsrc.date?when(Lsrc.date):""].filter(Boolean).join(" · ")}</span>`);
+  else if(LANDED) facts.push(`<span><span class="l">landed</span>${[Lsrc.pr?prlink(Lsrc.pr):"",Lsrc.merge?`merge ${clink(Lsrc.merge)}`:"",Lsrc.version?esc(Lsrc.version):"",Lsrc.date?when(Lsrc.date):"",landedWithText(a0.landedWith)].filter(Boolean).join(" · ")}</span>`);
   /* the open research questions, and how many have returned (plan/RULES.md §3) */
   const rf=LANDED||STOPPED?"":researchFact(WIP); if(rf) facts.unshift(rf);
   const factsHtml=facts.length?`<div class="wip-facts">${facts.join("")}</div>`:"";
@@ -3947,15 +4999,18 @@ const countLabel=(n,one,many)=>`<span class="count-label${Number(n)?"":" zero"}"
    chip, from unit.landing (embed.js copies it from the unit's own board) or, for a unit with no board, the row's asBuilt.pr and asBuilt.merge;
    "" on a row that is no unit, or a unit that records neither */
 const landingOf=r=>{ if(!r||!r.unit) return {}; const L=r.unit.landing&&typeof r.unit.landing==="object"?r.unit.landing:{}, b=r.asBuilt||{}, pr=L.pr||b.pr, m=L.merge||b.merge;
-  return {pr:Number.isInteger(+pr)&&+pr>0?+pr:null, merge:typeof m==="string"&&/^[0-9a-f]{7,40}$/i.test(m)?m:null}; };
-const landingChips=r=>{ const {pr,merge}=landingOf(r); if(!pr&&!merge) return "";
+  return {pr:Number.isInteger(+pr)&&+pr>0?+pr:null, merge:typeof m==="string"&&/^[0-9a-f]{7,40}$/i.test(m)?m:null, with:L.landedWith||null}; };
+const landingChips=r=>{ const {pr,merge,with:lw}=landingOf(r), lt=lw?landedWithText(lw,ikey(r.unit.issue)[1]):""; if(!pr&&!merge) return "";
   /* a unit in another repository landed there: its pull request and its merge are that repository's */
   const away=r.unit&&ikey(r.unit.issue)[1], at=away?`https://github.com/${away}`:REPO;
   const prC=pr?(at?`<a class="pr-chip" href="${esc(at)}/pull/${pr}" target="_blank" rel="noopener" title="the unit's pull request">PR #${pr}</a>`:`<span class="pr-chip" title="the unit's pull request">PR #${pr}</span>`):"";
   const mC=merge?(at?`<a class="merge-chip" href="${esc(at)}/commit/${esc(merge)}" target="_blank" rel="noopener" title="the unit's merge commit ${esc(merge)}">merge ${esc(merge.slice(0,7))}</a>`:`<span class="merge-chip" title="the unit's merge commit ${esc(merge)}">merge ${esc(merge.slice(0,7))}</span>`):"";
-  return `<div class="landing-chips">${prC}${mC}</div>`; };
+  return `<div class="landing-chips">${prC}${mC}${lt?`<span>${lt}</span>`:""}</div>`; };
 const whereChip=r=>r&&r.where?`<span class="where-chip" title="where">${codeOnly(r.where)}</span>`:"";
 const baselineChip=b=>{ const sha=b&&b.sha?String(b.sha):""; if(!sha) return ""; const t=`the baseline${b.ref?`: ${esc(b.ref)}`:""}`; return /^[0-9a-f]{7,40}$/i.test(sha)&&REPO?`<a class="baseline-chip" href="${esc(REPO)}/commit/${esc(sha)}" target="_blank" rel="noopener" title="${t}">at ${esc(sha)}</a>`:`<span class="baseline-chip" title="${t}">at ${esc(sha)}</span>`; };
+/* the issues that landed together with one (plan/RULES.md §5, "Landed together"): the other issues its pull request closed, in words, each linked;
+   never a chain's StepBar nor a nested line, as they are no sub-issues of it */
+const landedWithText=(list,repo)=>{ const L=(Array.isArray(list)?list:[]).filter(n=>Number.isInteger(n)&&n>0).map(n=>ilink(n,repo)); return L.length?`landed together with ${L.length>1?`${L.slice(0,-1).join(", ")} and `:""}${L[L.length-1]}`:""; };
 /* The bold lead splits the summary as written, so each part keeps its code spans whole: the first sentence ends at ".", "!" or "?" and
    a space, outside a code span and not after "e.g.", "i.e.", "vs." or "cf.", with more text after it; a one-sentence summary keeps
    none (bolding all of it would set nothing apart). */
@@ -4130,9 +5185,10 @@ let TESTS_SUB="added";
 /* the classes of a sub-Tab: the board's own, or on a tracking board every unit's, each with its unit */
 const testsOf=()=>PLAN.tests&&typeof PLAN.tests==="object"&&!Array.isArray(PLAN.tests)?PLAN.tests:null;
 /* a class named as a source file ("build.test.js", "gating/elements/build.test.js"): several files of a module may share the name, so its path,
-   else its test set, is part of what tells it apart (testslib.js testFile() and testKey() are the same rules) */
+   else its test set, is part of what tells it apart; a class named without its package is told apart by its test set, as two of a module may share
+   the name (testslib.js testFile(), bareClass() and testKey() are the same rules) */
 const testFile=c=>{ const s=String(c||""); return !/\s/.test(s)&&/\.(?:[cm]?[jt]sx?|kts?|java|py|sh|ps1|rb|go|rs)$/.test(s); };
-const testId=e=>`${e.module||""}::${e.class}${testFile(e.class)&&(e.path||e.testSet)?"::"+(e.path||e.testSet):""}`;
+const testId=e=>{ const at=testFile(e.class)?e.path||e.testSet:/^[^\s.]+$/.test(e.class)?e.testSet||e.testLevel:""; return `${e.module||""}::${e.class}${at?"::"+at:""}`; };
 const testKey=x=>`${x.u?x.u.id+"/":""}${x.sub}:${testId(x.e)}`;
 function testItems(sub){ const own=(T,u)=>(T&&Array.isArray(T[sub])?T[sub]:[]).filter(e=>e&&typeof e==="object"&&typeof e.class==="string"&&e.class).map(e=>({e,sub,u}));
   return TRACKING?ROWS.filter(r=>r.unit&&r.unit.tests&&typeof r.unit.tests==="object").flatMap(r=>own(r.unit.tests,r)):own(testsOf(),null); }

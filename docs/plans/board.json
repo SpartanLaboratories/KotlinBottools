@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-25T23:29:11Z",
-  "asOf": "2026-12-25",
+  "generated": "2026-12-26T03:35:04Z",
+  "asOf": "2026-12-26",
   "tree": {
-    "ref": "docs/issue-94-bottools-and-magicbot",
-    "sha": "9af37da"
+    "ref": "main",
+    "sha": "8a506b7"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -565,6 +565,14 @@
         "total": null
       },
       "active": false,
+      "landedWith": {
+        "pr": 61,
+        "issues": [
+          29,
+          33,
+          57
+        ]
+      },
       "systemName": "Build and CI skeleton",
       "run": {
         "visits": [
@@ -2700,10 +2708,10 @@
       "folder": "94-bottools-and-magicbot/",
       "branch": null,
       "system": null,
-      "step": "interview",
-      "detail": "One roadmap across the library, MagicBot and the shared build: the order of the units, the links between them, the releases and the shared work.",
-      "since": "2026-12-25T23:25:48Z",
-      "updated": "2026-12-25T23:25:48Z",
+      "step": "architecture",
+      "detail": "The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends.",
+      "since": "2026-12-26T01:29:14Z",
+      "updated": "2026-12-26T03:25:14Z",
       "qa": [],
       "qaMax": 3,
       "status": "planning",
@@ -2712,18 +2720,88 @@
       "reconciliation": null,
       "active": false,
       "chain": {
-        "total": 0,
+        "total": 9,
         "landed": 0,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
-        "planned": true,
+        "planned": false,
         "done": false,
-        "current": [],
-        "next": null,
-        "units": []
+        "current": [
+          {
+            "issue": 1,
+            "slug": "bottools",
+            "step": "implementation"
+          }
+        ],
+        "next": {
+          "issue": 1,
+          "repo": "SpartanLaboratories/MagicBot",
+          "slug": "magicbot",
+          "blockedBy": []
+        },
+        "units": [
+          {
+            "n": 1,
+            "issue": 1,
+            "repo": "SpartanLaboratories/MagicBot",
+            "name": "MagicBot: its design, its phases and its `1.0.0`",
+            "state": "todo"
+          },
+          {
+            "n": 2,
+            "issue": 36,
+            "repo": "SpartanLaboratories/.github",
+            "name": "The release process and the publishing plugin",
+            "state": "todo"
+          },
+          {
+            "n": 3,
+            "issue": null,
+            "name": "A library's snapshots, published on a schedule",
+            "state": "todo"
+          },
+          {
+            "n": 4,
+            "issue": 67,
+            "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+            "name": "The framework's plugin for a JVM application",
+            "state": "todo"
+          },
+          {
+            "n": 5,
+            "issue": 91,
+            "name": "`TextCodecs.list` and an item whose stored form is empty",
+            "state": "todo"
+          },
+          {
+            "n": 6,
+            "issue": 83,
+            "name": "The logo and the version row on the site's dark headers",
+            "state": "todo"
+          },
+          {
+            "n": 7,
+            "issue": 89,
+            "name": "The library's build on the framework",
+            "state": "todo"
+          },
+          {
+            "n": 8,
+            "issue": 1,
+            "name": "The library: `bottools` to `1.0.0` and after",
+            "state": "current"
+          },
+          {
+            "n": 9,
+            "issue": 9,
+            "repo": "SpartanLaboratories/MagicBot",
+            "name": "MagicBot's one site",
+            "state": "todo"
+          }
+        ]
       },
-      "systemName": "",
+      "systemName": "KotlinBottools, Build and CI skeleton, Text parsing and codecs, Another repository",
       "run": null,
       "group": "94",
       "order": 0
@@ -7998,6 +8076,105 @@
       },
       "group": "other",
       "order": 20
+    },
+    {
+      "issue": 83,
+      "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+      "state": "OPEN",
+      "created": "2026-12-24",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "build-and-ci-skeleton",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Build and CI skeleton",
+      "run": null,
+      "group": "other",
+      "order": 21
+    },
+    {
+      "issue": 89,
+      "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
+      "state": "OPEN",
+      "created": "2026-12-24",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 65,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "build-and-ci-skeleton",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Build and CI skeleton",
+      "run": null,
+      "group": "other",
+      "order": 22
+    },
+    {
+      "issue": 91,
+      "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
+      "state": "OPEN",
+      "created": "2026-12-25",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "text-codecs",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "Text parsing and codecs",
+      "run": null,
+      "group": "other",
+      "order": 23
     }
   ],
   "roadmap": [
@@ -8108,34 +8285,54 @@
       "state": "OPEN",
       "spans": "repositories",
       "board": "94-bottools-and-magicbot/dashboard.html",
-      "items": []
+      "items": [
+        {
+          "issue": 1,
+          "repo": "SpartanLaboratories/MagicBot",
+          "title": null
+        },
+        {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github",
+          "title": null
+        },
+        {
+          "issue": 67,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": null
+        },
+        {
+          "issue": 91,
+          "title": null,
+          "state": "OPEN"
+        },
+        {
+          "issue": 83,
+          "title": null,
+          "state": "OPEN"
+        },
+        {
+          "issue": 89,
+          "title": null,
+          "state": "OPEN"
+        },
+        {
+          "issue": 1,
+          "title": "BotTools consolidation & MagicBot (tracking)",
+          "state": "OPEN"
+        },
+        {
+          "issue": 9,
+          "repo": "SpartanLaboratories/MagicBot",
+          "title": null
+        }
+      ]
     }
   ],
   "unscheduled": [
     {
-      "issue": 91,
-      "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
-      "labels": [],
-      "created": "2026-12-25",
-      "system": "text-codecs"
-    },
-    {
-      "issue": 89,
-      "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
-      "labels": [],
-      "created": "2026-12-24",
-      "system": "build-and-ci-skeleton"
-    },
-    {
       "issue": 85,
       "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
-      "labels": [],
-      "created": "2026-12-24",
-      "system": "build-and-ci-skeleton"
-    },
-    {
-      "issue": 83,
-      "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
       "labels": [],
       "created": "2026-12-24",
       "system": "build-and-ci-skeleton"
