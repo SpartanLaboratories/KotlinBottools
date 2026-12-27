@@ -326,6 +326,11 @@ outcome of its plan's assumptions and of the design's assumptions that concern i
   > **Dated note, 2026-12-26.** #89 takes them up
   > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
 
+  > **Dated note, 2026-12-27.** `library-on-the-framework` (#89) closes the first two: the build framework brings Kotlin
+  > 2.5.0, and Dokka 2.3.1 with the fix of regression 4620. The tests that this phase's units name for such a move have
+  > run on the new versions. detekt has moved to 2.0.0-alpha.7, and its follow-up stays open
+  > ([the consequences of #89, section 6](../../89-library-on-the-framework/consequences.md#6-follow-ups)).
+
 > **Dated note, 2026-12-26 — two follow-ups of a storage unit**
 > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)). No issue
 > holds a warning for an ignored `Result` or Mermaid on the API pages, which

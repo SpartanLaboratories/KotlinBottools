@@ -1205,7 +1205,7 @@ files, 3 to 5 for the dumps, the core's run and the old pins and names. Acceptan
 | 1, API contracts | the KDoc of `EventLog` and of `BotToolsBuild` |
 | 1, comments in build scripts, workflow and tests | every comment and test KDoc that names a removed convention, constant or test, as listed by file above |
 | 2, the API reference | follows from level 1 and the sources: `SupportedExtension`'s page goes, the source links change |
-| 3 | `README.md` needs its update (the markers, the toolchain line, the release candidate); `CONTRIBUTING.md`; `CHANGELOG.md`; this plan and the issue's `consequences.md` |
+| 3 | `README.md` needs its update (the markers, the toolchain line, the release candidate); `CONTRIBUTING.md`; `CHANGELOG.md`; this plan and the issue's `consequences.md`; dated notes on the follow-ups this change closes, in the consequences of the [build skeleton](../1-bottools-consolidation/3-phase-1-build-skeleton/consequences.md#6-follow-ups) (sections 5 and 6) and of the [core foundation](../1-bottools-consolidation/4-phase-2-core-foundation/consequences.md#6-follow-ups) (section 6) |
 | 4 | the state board, updated with the landing; no file change of this plan |
 
 ## Test plan
@@ -1309,7 +1309,7 @@ in the issue's `consequences.md`:
 
 | Left by | Follow-up | This change |
 |---|---|---|
-| [Build skeleton, §6](../1-bottools-consolidation/3-phase-1-build-skeleton/consequences.md#6-follow-ups) | the Kotlin pin to 2.5.0, with the hand check before a release | closes it: the catalog brings `2.5.0`, the "-RC" leaves the README and the changelog, the hand check goes. Nothing published was built from the candidate. The parent documents keep their text under their dated notes |
+| [Build skeleton, §6](../1-bottools-consolidation/3-phase-1-build-skeleton/consequences.md#6-follow-ups) | the Kotlin pin to 2.5.0, with the hand check before a release | closes it: the catalog brings `2.5.0`, the "-RC" leaves the README and the changelog, the hand check goes. Nothing published was built from the candidate. The parent documents keep their wording, which names `2.5.0` as the version after it |
 | [Build skeleton, §5](../1-bottools-consolidation/3-phase-1-build-skeleton/consequences.md#5-known-gaps) | no guard against a release on the release candidate | ends: there is no release candidate |
 | [Build skeleton, §6](../1-bottools-consolidation/3-phase-1-build-skeleton/consequences.md#6-follow-ups) | Dokka to the release that carries pull request 4628 | closes it: Dokka `2.3.1`, and the rule goes. The modules' pages build with `failOnWarning`; none has the shape the rule barred |
 | [Build skeleton, §6](../1-bottools-consolidation/3-phase-1-build-skeleton/consequences.md#6-follow-ups) | detekt to a release built on Kotlin 2.5.0, or a stable 2.x | stays open: `alpha.7` is built on `2.4.10`. The bump's tests run |

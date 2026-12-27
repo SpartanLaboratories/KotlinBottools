@@ -81,7 +81,13 @@ None is released and no version moves: the six artifacts stay at `1.0.0-SNAPSHOT
 ### 2.3 Documents and boards
 
 - **Earlier plan documents keep their text.** Where they name the old conventions, checks or pins, they describe the
-  build of their time. Which of their follow-ups this change closes is in [section 6](#6-follow-ups).
+  build of their time. The follow-ups that this change closes ([section 6](#6-follow-ups)) carry dated notes of
+  2026-12-27 in the two consequences documents that collect them: sections 5 and 6 of
+  [the build skeleton's](../1-bottools-consolidation/3-phase-1-build-skeleton/consequences.md#6-follow-ups) and
+  section 6 of
+  [the core foundation's](../1-bottools-consolidation/4-phase-2-core-foundation/consequences.md#6-follow-ups). The
+  documents of the core foundation's units take none: their entries on the pins link to the build skeleton's
+  section 6.
 - **[The roadmap's consequences](../94-bottools-and-magicbot/consequences.md)** take this unit's line in their section 5
   once it has landed. Of the assumptions in their section 9, A3, the skip on top of the publishing plugin, is settled
   by this change, and A2 is met: the framework's first fix release is `1.0.1`.
@@ -189,8 +195,9 @@ What later units find here is in [the plan](plan.md#interfaces-with-sibling-unit
 **Of earlier units.** [The plan](plan.md#sequencing-and-follow-ups) lists each one that waited for a move of Kotlin,
 detekt, JUnit, Logback or Dokka, with its document and what this change does with it:
 
-- **Closed:** the Kotlin pin to `2.5.0` with the hand check before a release, the missing guard against a release on the
-  release candidate, Dokka's pull request 4628 with its rule in `CONTRIBUTING.md`, and the form of the release's tag.
+- **Closed,** with a dated note at each ([section 2.3](#23-documents-and-boards)): the Kotlin pin to `2.5.0` with the
+  hand check before a release, the missing guard against a release on the release candidate, Dokka's pull request 4628
+  with its rule in `CONTRIBUTING.md`, and the form of the release's tag.
 - **Run again on the new versions:** the tests that the units of the core foundation name for such a move. They run
   again whenever the framework's version moves.
 - **Still open:** detekt on a release built on Kotlin 2.5.0, or a stable 2.x. A later release of the framework brings
