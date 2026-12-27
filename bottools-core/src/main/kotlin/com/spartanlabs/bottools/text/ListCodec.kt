@@ -65,6 +65,7 @@ internal class ListCodec<T : Any>(
     override fun parse(input: String): Result<List<T>> =
         read(input.trim(), trimItems = true) { part ->
             element.parse(part).flatMap { item ->
+                // An item encode would refuse fails here, so that encode takes every list parse returns.
                 if (element.storesNonEmpty(item)) Result.success(item) else CodecSupport.failure(expects)
             }
         }
@@ -162,6 +163,7 @@ internal class ListCodec<T : Any>(
 
 /** Whether [encode][TextCodec.encode] writes [value] as a text that is not empty; `false` if it refuses [value]. */
 private fun <T : Any> TextCodec<T>.storesNonEmpty(value: T): Boolean =
+    // TextCodec offers no check that does not throw: encode refuses a value only by its IllegalArgumentException.
     try {
         encode(value).isNotEmpty()
     } catch (ignored: IllegalArgumentException) {
