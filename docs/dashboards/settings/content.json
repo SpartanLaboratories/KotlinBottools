@@ -19,7 +19,7 @@
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs in the caller's coroutine"},
     {"id": "contracts", "label": "Contracts", "value": "1 class, 4 functions", "note": "at most one call of the store each"},
     {"id": "tests", "label": "Tests", "value": "6 classes", "note": "52 tests across 4 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "0 bugs · 0 features · 2 untyped"}
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "1 bug · 1 feature · 0 untyped"}
   ],
   "sides": {
     "server": "the setting",
@@ -861,10 +861,7 @@
               "text": "Thrown: `IllegalArgumentException` by the constructor for a default the codec cannot hold or read back, and by `write` for such a value or one whose text no store takes; and the store's `CancellationException` for a cancelled caller."
             },
             {"id": "no-text", "text": "No message holds a stored text, a typed text, a value or a default. Nothing is retried or logged."},
-            {
-              "id": "gaps",
-              "text": "{gap|`writeParsed` throws for a list whose element codec gives an item with an empty stored text ([#91](issue:91)). What a codec throws against its contract reaches the caller. An ignored `Result` goes unnoticed.}"
-            }
+            {"id": "gaps", "text": "{gap|What a codec throws against its contract reaches the caller. An ignored `Result` goes unnoticed.}"}
           ]
         }
       ]
@@ -1095,13 +1092,13 @@
               "note": "roadmap over four repositories · its units in landing order",
               "badges": [{"id": "open", "text": "open"}],
               "chain": {
-                "landed": 0,
+                "landed": 1,
                 "total": 9,
                 "units": [
-                  {"name": "The release process and the publishing plugin", "state": "todo"},
+                  {"name": "The release process and the publishing plugin", "state": "done"},
                   {"name": "A library's snapshots, published on a schedule", "state": "todo"},
                   {"name": "The framework's plugin for a JVM application", "state": "todo"},
-                  {"name": "TextCodecs.list and an item whose stored form is empty", "state": "todo"},
+                  {"name": "TextCodecs.list and an item whose stored form is empty", "state": "current"},
                   {"name": "The logo and the version row on the site's dark headers", "state": "todo"},
                   {"name": "The library's build on the framework", "state": "todo"},
                   {"name": "The library: bottools to 1.0.0 and after", "state": "current"},
@@ -1121,7 +1118,7 @@
                       "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
                       "board": true,
                       "badges": [{"id": "open", "text": "open"}],
-                      "note": "in the list codec; `writeParsed` reaches it"
+                      "note": "in the list codec, which `writeParsed` may call · its branch is what this board shows"
                     }
                   ]
                 },
@@ -1140,7 +1137,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-26",
+      "sub": "1 open · 2026-12-27",
       "body": [
         {
           "id": "issues",
@@ -1181,7 +1178,7 @@
             {"id": "dsl", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
             {
               "id": "boards",
-              "text": "Issue board that shaped the system: [#70](issue:70) · the systems it is built on: [text-codecs](at:docs/dashboards/text-codecs), [storage](at:docs/dashboards/storage) and [ids-and-names](at:docs/dashboards/ids-and-names)"
+              "text": "Issue board that shaped the system: [#70](issue:70) · its last amendment, in the list codec that typed text may pass through: [#91](issue:91) · the systems it is built on: [text-codecs](at:docs/dashboards/text-codecs), [storage](at:docs/dashboards/storage) and [ids-and-names](at:docs/dashboards/ids-and-names)"
             },
             {"id": "work-board", "text": "[Repository work board](work-board:) — every planning and development run in the repository"}
           ]
@@ -1208,6 +1205,7 @@
       "69": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores",
       "70": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings",
       "72": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration",
+      "91": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec",
       "94": "at:docs/plans/94-bottools-and-magicbot"
     }
   },

@@ -1,5 +1,5 @@
 // text-codecs — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/text-codecs/index.html.
-// As-is at KotlinBottools feat/issue-70-typed-settings 1b36133 (2026-12-25), the text parsing vocabulary inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): the interfaces TextParser and TextCodec, the object TextCodecs that supplies the codecs, their seven internal classes and the internal helpers they share. Code is authoritative on any conflict.
+// As-is at KotlinBottools fix/issue-91-list-codec fed629f (2026-12-27), the text parsing vocabulary inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): the interfaces TextParser and TextCodec, the object TextCodecs that supplies the codecs, their seven internal classes and the internal helpers they share. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -32,6 +32,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.text.supplied -> kbt.ids "Builds and prints the ids in their stored form"
         kbt.text.classes -> kbt.text.codec "Implement"
         kbt.text.classes -> kbt.text.support "Build failures and read digits and case"
+        kbt.text.classes -> kbt.failure "Chain the check of a typed list item with flatMap"
         kbt.text.support -> kbt.failure "Fails a read with ValueFormatException"
         kbt.settings -> kbt.text.codec "Decodes and encodes each setting with its TextCodec"
         kbt.settings -> kbt.text.support "Words the refusal of a value"
@@ -48,7 +49,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        component kbt.text "Components" "The text parsing vocabulary as built at 1b36133; the planned system that will use it is drawn dashed." {
+        component kbt.text "Components" "The text parsing vocabulary as built at fed629f; the planned system that will use it is drawn dashed." {
             include *
             autoLayout tb
         }

@@ -679,7 +679,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ]
     },
-    "next": "release-process",
+    "next": "snapshots",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1121,7 +1121,15 @@ window.dashboardLive&&window.dashboardLive("plan",
         "versions": "no artifact: the organization's release process",
         "prior": "open",
         "reading": {
-          "unread": true
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/.github/blob/main/docs/plans/36-release-process/dashboard.html",
+          "asOf": "2026-12-26",
+          "created": "2026-12-25",
+          "landed": {
+            "pr": 48,
+            "merge": "e9cae6a21d5d1d2cc80e3f0516bba93794d95871",
+            "date": "2026-12-26"
+          }
         }
       },
       "gap": {
@@ -1201,7 +1209,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Open as SpartanLaboratories/.github#36; its run has not started. It starts first."
+        "summary": "SpartanLaboratories/.github#36 landed through PR #48 as e9cae6a."
       }
     },
     {
@@ -1415,7 +1423,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "reading": {
           "status": "not-started",
           "board": null,
-          "asOf": "2026-12-26",
+          "asOf": "2026-12-27",
           "created": "2026-12-25"
         }
       },
@@ -1506,9 +1514,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "versions": "none: the library stays at `1.0.0-SNAPSHOT`",
         "prior": "open",
         "reading": {
-          "status": "not-started",
+          "status": "building",
+          "step": "document",
           "board": null,
-          "asOf": "2026-12-26",
+          "asOf": "2026-12-27",
           "created": "2026-12-25"
         },
         "dates": {
@@ -1584,7 +1593,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Open as #91; its run has not started. No other unit blocks it."
+        "summary": "#91's run has started; it is not merged yet."
       }
     },
     {
@@ -1604,7 +1613,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "reading": {
           "status": "not-started",
           "board": null,
-          "asOf": "2026-12-26",
+          "asOf": "2026-12-27",
           "created": "2026-12-24"
         },
         "dates": {
@@ -1702,7 +1711,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "reading": {
           "status": "not-started",
           "board": null,
-          "asOf": "2026-12-26",
+          "asOf": "2026-12-27",
           "created": "2026-12-24"
         },
         "dates": {
@@ -1911,7 +1920,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           "status": "building",
           "step": "implementation",
           "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/dashboard.html",
-          "asOf": "2026-12-26",
+          "asOf": "2026-12-27",
           "created": "2026-10-20",
           "chain": {
             "landed": 3,
@@ -3028,7 +3037,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "1": "../1-bottools-consolidation/dashboard.html",
     "2": "../1-bottools-consolidation/2-phase-0-history-rewrite/dashboard.html",
     "3": "../1-bottools-consolidation/3-phase-1-build-skeleton/dashboard.html",
-    "4": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
+    "4": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+    "91": "../1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/dashboard.html"
   },
   "links": {
     "workBoard": "../index.html",
