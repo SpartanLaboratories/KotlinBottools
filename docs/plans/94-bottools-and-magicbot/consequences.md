@@ -79,6 +79,10 @@ shapes the order itself: MagicBot's design states what it still needs of the lib
 ([section 7.5][a-after]). What a unit leaves for the units after it is recorded in its own documents, and as each
 one lands, a line here links to it.
 
+- `list-codec` ([#91](https://github.com/SpartanLaboratories/KotlinBottools/issues/91)), fixed on the branch
+  `fix/issue-91-list-codec`: [its as-built record](../1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/final-implementation.md).
+  It leaves nothing for a later unit.
+
 ## 6. Neighbouring issues
 
 | Issue | What it has to do with this roadmap |

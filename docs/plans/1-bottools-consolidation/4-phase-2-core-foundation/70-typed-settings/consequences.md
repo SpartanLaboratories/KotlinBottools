@@ -176,6 +176,10 @@ What the change provides to other units, and what each of them takes, is in
   ([`final-implementation.md` §3.3](final-implementation.md#33-what-was-tried-by-hand)). None of the codecs of `TextCodecs`
   gives such a value as an element. The case is the exception to the phase design's
   [§7.4](../architecture.md#74-text-parsing-and-codecs), by which a parsed value is always held.
+
+  > **Dated note, 2026-12-27.** Closed by `list-codec` (#91), fixed on the branch `fix/issue-91-list-codec`
+  > ([its as-built record](../67-text-codecs/91-list-codec/final-implementation.md#the-code)). The list codec's `parse`
+  > fails such an item, so the exception to the phase design's §7.4 is gone.
 - **What a codec throws against its contract reaches the caller of `read`, of `write` and of the constructor with a default
   unannounced.** They pass on what its `decode` or `encode` throws
   ([`final-implementation.md` §3.3](final-implementation.md#33-what-was-tried-by-hand)), and their KDoc does not say so, as
@@ -217,6 +221,9 @@ its owner:
   of its own: the change that needs it.
 - **The list codec's `parse`, which accepts what its `encode` refuses** ([§5](#5-known-gaps)):
   [#91](https://github.com/SpartanLaboratories/KotlinBottools/issues/91), in the codecs of #67.
+
+  > **Dated note, 2026-12-27.** Closed by `list-codec` (#91), fixed on the branch `fix/issue-91-list-codec`
+  > ([its as-built record](../67-text-codecs/91-list-codec/final-implementation.md#the-code)).
 - **Four that other units left stay open.** This change meets none of their conditions:
   - `mapFailure`, as [#64 leaves it](../64-failure-foundations/consequences.md#6-follow-ups): the change that brings the
     second call site;
