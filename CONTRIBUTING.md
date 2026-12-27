@@ -9,10 +9,11 @@ adds what is specific to this repository.
 - Code follows the organisation's policy and design manifesto.
 - Tests sit in `com.spartanlabs.testing.<set>.bottools.*`, one package per test set: gating, component, deterministic,
   integration, e2e, nonfunctional and uat. Each set has its own task (below).
-- The Experimental tier's opt-in marker is `@ExperimentalBotToolsApi`; the Supported Extension tier's marker is
-  `@SupportedExtension`; the marker that gates implementing a seam is `ExperimentalForInheritanceBotToolsApi`, which is
-  the argument of `@SubclassOptInRequired` and `@OptIn` and is never applied to a declaration directly. All three are in
-  `com.spartanlabs.bottools.annotation`, in `bottools-core`.
+- The Experimental tier's opt-in marker is `@ExperimentalBotToolsApi`; the marker that gates implementing a seam is
+  `ExperimentalForInheritanceBotToolsApi`, which is the argument of `@SubclassOptInRequired` and `@OptIn` and is never
+  applied to a declaration directly. Both are in `com.spartanlabs.bottools.annotation`, in `bottools-core`. The
+  Supported Extension tier's marker is the organization's `@SupportedExtension`, from
+  `io.github.spartanlaboratories:markers-core`, which `bottools-core` brings.
 - Every public declaration has KDoc. Dokka fails the build on a missing one.
 - A library module declares no logging backend; `verifyNoLoggingBackend` fails the build if one reaches its runtime
   classpath.
@@ -21,7 +22,7 @@ adds what is specific to this repository.
   A plain diagnostic line goes through a top-level `private val logger`, in a module that declares kotlin-logging and
   slf4j-api as `implementation`.
 - Test fixtures stay out of every publication. A module may apply `java-test-fixtures`: `bottools.published-library`
-  skips the two variants that plugin adds and the fixtures' sources variant the publishing plugin adds, and
+  skips the two variants that plugin adds and the fixtures' sources variant the Maven publish plugin adds, and
   `verifyNoPublishedTestFixtures` fails the build on a variant named `testFixtures…` or a capability named
   `…-test-fixtures` in any generated `.module` file. There is no per-module opt-out; publishing the fixtures is a later
   change to the convention.
@@ -30,14 +31,15 @@ adds what is specific to this repository.
 - `bottools-core` uses the `kotlin.time` types `Instant`, `Clock` and `Duration` (other `java.time` types stay allowed
   at calendar and JDA edges). detekt's `ForbiddenImport` fails the build on an import of `java.time.Instant`, `Clock`
   or `Duration` in `bottools-core`.
-- `config/detekt/detekt.yml` holds the call ban and the import ban beside `SuspendFunSwallowedCancellation`, and
-  loosens eleven of detekt's default rules. `InjectDispatcher` leaves test sources and test fixtures alone, and
-  `MaxLineLength` leaves comment lines alone, since a KDoc table row cannot wrap. The other nine, which test code trips
-  (`FunctionNaming`, `TooManyFunctions`, `MagicNumber`, `UnsafeCallOnNullableType`,
-  `ThrowingExceptionsWithoutMessageOrCause`, `TooGenericExceptionCaught`, `InstanceOfCheckForException`, `ForEachOnRange`
-  and `SpreadOperator`), leave `src/testFixtures` alone, each restating detekt's list of test paths, which stops at
-  `**/test/**`. Neither source guard has an exemption, so fixtures are held to both. `SampleProject`, in the build-logic
-  tests' support, keeps a copy of the file that a gating test keeps equal.
+- `config/detekt/detekt.yml` holds what this repository adds to detekt's default rules and to the build framework's own
+  configuration, which switches `SuspendFunSwallowedCancellation` on: the call ban, the import ban and eleven loosened
+  rules. `InjectDispatcher` leaves test sources and test fixtures alone, and `MaxLineLength` leaves comment lines
+  alone, since a KDoc table row cannot wrap. The other nine, which test code trips (`FunctionNaming`,
+  `TooManyFunctions`, `MagicNumber`, `UnsafeCallOnNullableType`, `ThrowingExceptionsWithoutMessageOrCause`,
+  `TooGenericExceptionCaught`, `InstanceOfCheckForException`, `ForEachOnRange` and `SpreadOperator`), leave
+  `src/testFixtures` alone, each restating detekt's list of test paths, which stops at `**/test/**`. Neither source
+  guard has an exemption, so fixtures are held to both. `SampleProject`, in the build-logic tests' support, keeps a
+  copy of the file that a gating test keeps equal.
 
 ## Module layout
 
@@ -45,19 +47,26 @@ Module directories equal artifact ids. Every artifact is published under `io.git
 
 | Directory | Coordinate | Package root | Contents today | Depends on |
 |---|---|---|---|---|
-| `bottools-core` | `io.github.spartanlaboratories:bottools-core` | `com.spartanlabs.bottools.*` | the stability markers; the failure base and the `Result` helpers; the snowflake ids and the validated names; the text parsing vocabulary; the named logging events; the keyed stores, their failures, the erasure of a person's or a guild's data, and the in-memory store; the typed settings; the configuration of a bot and its reader | JDA, kotlinx-coroutines (`api`); jda-ktx, kotlin-logging, slf4j-api (`implementation`) |
+| `bottools-core` | `io.github.spartanlaboratories:bottools-core` | `com.spartanlabs.bottools.*` | the experimental markers; the failure base and the `Result` helpers; the snowflake ids and the validated names; the text parsing vocabulary; the named logging events; the keyed stores, their failures, the erasure of a person's or a guild's data, and the in-memory store; the typed settings; the configuration of a bot and its reader | JDA, kotlinx-coroutines, markers-core (`api`); jda-ktx, kotlin-logging, slf4j-api (`implementation`) |
 | `bottools-data-sqlite` | `io.github.spartanlaboratories:bottools-data-sqlite` | `com.spartanlabs.bottools.sqlite` | nothing yet | `bottools-core` |
 | `bottools-http` | `io.github.spartanlaboratories:bottools-http` | `com.spartanlabs.bottools.http` | nothing yet | `bottools-core` |
 | `bottools-stats` | `io.github.spartanlaboratories:bottools-stats` | `com.spartanlabs.bottools.stats` | nothing yet | `bottools-core`, `bottools-http` (`api`); kotlinx-serialization-json (`implementation`) |
 | `bottools-plugins` | `io.github.spartanlaboratories:bottools-plugins` | `com.spartanlabs.bottools.plugins` | nothing yet | `bottools-core`, `bottools-http` |
 | `bottools` | `io.github.spartanlaboratories:bottools` | none: no source | the umbrella | the five above, as `api`, each pinned strictly to this version |
 
-The shared build configuration lives in `build-logic/`: `bottools.kotlin-library` for every Kotlin module and
-`bottools.published-library` for every published one.
+The build runs on the organization's
+[JVM build framework](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework): its JVM library plugin
+compiles, checks and tests a module, and its publishing plugin publishes it. `build-logic/` holds the one convention
+every module applies, `bottools.published-library`: both plugins, the values the six modules share (the Java floor, the
+experimental marker, the test packages, the repository's address, the POM's inception year, the footer of the API
+reference), and the skip that keeps test fixtures out of every publication, with its check.
 
 To add a module: add its directory, a line in `settings.gradle.kts`, a `plugins {}` block applying
-`bottools.published-library`, and its POM name and description. A module with no public declaration has a zero-byte ABI
-dump under `api/`; when the first declaration arrives, run `./gradlew apiDump` and review the dump with the change.
+`bottools.published-library`, its POM name and description in `spartanBuild { pom { … } }`, and its name in
+`BotToolsBuild.FEATURE_MODULES`, the root script's `featureModules` and the `modules` of
+`.github/workflows/release.yml`; gating tests keep those three equal. The list of artifacts that `ci.yml` checks is kept
+by hand. A module with no public declaration has a zero-byte ABI dump under `api/`; when the first declaration arrives,
+run `./gradlew apiDump` and review the dump with the change.
 
 `legacy/` holds the 7.x sources. It is not built, tested or documented, and it is deleted in Phase 17.
 
@@ -86,12 +95,13 @@ network on their first run.
 
 ## Kotlin
 
-The build is on Kotlin 2.5, at language and API version 2.5 (set in `bottools.kotlin-library`). Consumers compile with
-Kotlin 2.4.0 or newer.
+The build is on Kotlin 2.5, at language and API version 2.5. Consumers compile with Kotlin 2.4.0 or newer.
 
-- The Kotlin version is named in four lines: in `build-logic/build.gradle.kts`, the `org.jetbrains.kotlin.jvm` and
-  `org.jetbrains.kotlin.plugin.serialization` markers; in the root `settings.gradle.kts`, the same two ids in
-  `pluginManagement`. `RootScriptsAgreementGatingTest` keeps them equal.
+- The build framework sets the versions of Kotlin, Dokka, detekt, the binary-compatibility validator, the Maven publish
+  plugin, JUnit and the tests' Logback. Its own version stands in two lines, the import of its catalog in the root
+  `settings.gradle.kts` and in `build-logic/settings.gradle.kts`, which `RootScriptsAgreementGatingTest` keeps equal.
+  Moving to another release of the framework changes those two lines and runs every test again, `build-logic`'s own
+  included.
 - Library code may use language features that exist only from Kotlin 2.5. In a file that uses one, detekt's output
   carries "There were N compiler errors found during analysis. This affects accuracy of reporting." and its rules run
   with reduced accuracy there, with no build failure, until detekt moves to a release built on Kotlin 2.5.0.
@@ -101,30 +111,32 @@ Kotlin 2.4.0 or newer.
 - No Kotlin context parameters in a public signature. Context arguments and callable references to such functions are
   still experimental, and adding one to a published function later changes its signature. Internal code may use their
   stable form.
-- Until the Dokka pin moves to the first release that carries pull request 4628, no documented class inherits, from a
-  class in another module, a private member whose type comes from that module's `implementation` dependency: a
-  class-level logger in a `bottools-core` class that another module's documented class extends, for one. A top-level
-  `private val logger` is fine.
 
 ## Publishing
 
-Releases are published by hand from the merged default branch with `./gradlew publishAndReleaseToMavenCentral`, with the
-Central credentials and a signing key as Gradle properties, never committed. The release process itself pushes the tag
-and creates the GitHub release; `release.yml` only verifies the tagged commit. The first snapshot waits for the
-namespace's snapshots switch.
+Nothing of this library is published yet. A release goes out through GitHub Actions, never from a computer:
 
-**Before a release, check by hand** that the Kotlin pin is a released Kotlin:
+1. This repository's `Release` workflow rehearses it: it builds and tests one commit and checks the files that would go
+   to Maven Central, unsigned. It runs on a pull request that changes the workflow or the root's `gradle.properties`,
+   where the version stands, and by hand for a commit of the default branch that holds a release's version (it refuses a
+   `-SNAPSHOT` one).
+2. The organization's workflow
+   [Publish a library](https://github.com/SpartanLaboratories/.github/actions/workflows/library-publish.yml) builds and
+   tests the merged commit, signs the six artifacts and publishes them as one deployment. It holds the signing key and
+   the Central account, and this repository holds neither.
+3. The `Release` workflow, started with `releases`, then makes the tag, which is the version alone (`1.0.0`), and its
+   GitHub release.
 
-- the Kotlin version in `build-logic/build.gradle.kts` and in the root `settings.gradle.kts` is 2.5.0 or later; and
-- the published module metadata's `kotlin-stdlib` requirement carries no pre-release qualifier: open a `.module` file
-  under the Maven Local or staging output and read the `requires` of `kotlin-stdlib`.
+A version on Maven Central cannot be changed, removed or uploaded again.
 
-`verifyReleasableMetadata` refuses `-SNAPSHOT` only, so nothing in the build stops a release cut on the release
-candidate. What the release candidate built is rebuilt on 2.5.0, never reused.
+No snapshot is published, by hand or by a workflow: publishing them from the default branch is a later step of the
+[roadmap](docs/plans/94-bottools-and-magicbot/architecture.md). Until the first release a consumer builds against a
+checkout of this repository, with Gradle's `--include-build`.
 
 ## Versioning
 
-BotTools follows the organization's [versioning standard](https://github.com/SpartanLaboratories/.github/blob/main/policy/version/README.md).
-The version lives in `BotToolsBuild.VERSION` in `build-logic/src/main/kotlin/BotToolsBuild.kt`; the build sets it on
-every module. The six artifacts (`bottools-core`, `bottools-data-sqlite`, `bottools-http`, `bottools-stats`,
-`bottools-plugins` and `bottools`) share it.
+BotTools follows the organization's
+[versioning standard](https://github.com/SpartanLaboratories/.github/blob/main/policy/public-surface/versioning.md).
+The group and the version stand once, in the root's `gradle.properties`. The six artifacts (`bottools-core`,
+`bottools-data-sqlite`, `bottools-http`, `bottools-stats`, `bottools-plugins` and `bottools`) share the version. A
+`build:` or `ci:` change moves no version.

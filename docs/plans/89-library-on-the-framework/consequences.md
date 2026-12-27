@@ -30,7 +30,10 @@
 None is released and no version moves: the six artifacts stay at `1.0.0-SNAPSHOT`.
 
 - **What the build writes for them** changes as [the plan's acceptance](plan.md#acceptance) lists, file by file, and in
-  nothing else.
+  some places more, none of which changes what the library does: the KDoc of `EventLog` in the sources jars, the line
+  numbers of its two classes in `bottools-core`'s jar, and, in the javadoc jars, the pages of `EventLog`, the references
+  to constructor parameters that the newer Dokka links on six pages, a hash that changes from run to run, and the head
+  comment of the style sheet ([the record of what was built](final-implementation.md) lists them all).
 - **The public API of `bottools-core`** changes in one name. `TextParser` and `TextCodec` carry
   `com.spartanlabs.annotation.SupportedExtension` in place of the library's own annotation, which the ABI dump no
   longer lists.
@@ -165,7 +168,7 @@ What later units find here is in [the plan](plan.md#interfaces-with-sibling-unit
   framework that shows only in a build of this one's shape would show in the build itself, with no test to name it.
 - **The published files are compared once.** No test repeats [the comparison](plan.md#acceptance), nor the compile of a
   consumer on Kotlin 2.4. A later release of the framework that changes a POM field or a jar is noticed only where a
-  check or `PublishToMavenLocalEndToEndTest` reads it.
+  check, `PublishToMavenLocalEndToEndTest` or `StrictPinConsumerEndToEndTest` reads it.
 - **Nothing of this library has been uploaded.** The rehearsal checks unsigned files, and Maven Central's own
   validation meets them first at the release (#16).
 - **The API reference no longer explains the marker.** The page of `@SupportedExtension` goes with the old annotation,

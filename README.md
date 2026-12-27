@@ -9,36 +9,34 @@ Six artifacts under `io.github.spartanlaboratories`, one version:
 
 | Artifact | Contents |
 |---|---|
-| `bottools-core` | the command model, bot runtime, storage ports and the stability markers |
+| `bottools-core` | the command model, bot runtime, storage ports and the experimental markers |
 | `bottools-data-sqlite` | the SQLite storage implementation |
 | `bottools-http` | the outbound HTTP call surface |
 | `bottools-stats` | the game-statistics framework |
 | `bottools-plugins` | the built-in plugins |
 | `bottools` | the umbrella: re-exports the five |
 
-This describes the planned shape; each module's code arrives phase by phase ([roadmap](docs/plans/1-bottools-consolidation/roadmap.md)). Today
-`bottools-core` holds the three stability markers, `@SupportedExtension`, `@ExperimentalBotToolsApi` and
-`ExperimentalForInheritanceBotToolsApi`, the failure model: `BotToolsException`, `ValueFormatException`, `foldFailure`, `flatMap`,
-`recoverFailure` and `suspendCatching`; the five snowflake ids `GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId`; the
-six validated names `SubscriptionKind`, `GameId`, `AccountKind`, `PluginId`, `JobId` and `SettingKey`; the text parsing
-vocabulary: `TextParser`, `TextCodec` and the supplied codecs of `TextCodecs` (booleans, bounded text, whole numbers, the five ids,
-durations, enums and lists); the named logging events: `EventName`, `EventCatalogue`, `EventLog` and `EventFields`; and the keyed
-stores: `AccountLinkStore`, `GuildSettingStore`, `JobStateStore`, `PluginKvStore` and `SubscriptionStore`, the failures they return
-(`StorageException`), the names of their data (`DataSetName`), `UserDataEraser`, which removes everything the stores hold of a person
-or a guild and reports what went (`ErasureReport`), and `InMemoryStorage`, which implements them all in memory. Extension functions
-read the paged lists as a `Flow` and are Experimental. Typed settings work over `GuildSettingStore`: a `Setting` holds a key, a
-`TextCodec` and an optional default, and `read`, `write`, `readFormatted` and `writeParsed` read and change a guild's value in the
-setting's type or as a person's text. `BotConfig` holds what a bot is started with, read from environment variables and from a
-properties file; [Configuring a bot](#configuring-a-bot) has its keys.
+This describes the planned shape; each module's code arrives phase by phase ([roadmap](docs/plans/1-bottools-consolidation/roadmap.md)).
+Today `bottools-core` holds the two experimental markers, `@ExperimentalBotToolsApi` and `ExperimentalForInheritanceBotToolsApi`, the
+failure model: `BotToolsException`, `ValueFormatException`, `foldFailure`, `flatMap`, `recoverFailure` and `suspendCatching`; the five
+snowflake ids `GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId`; the six validated names `SubscriptionKind`, `GameId`,
+`AccountKind`, `PluginId`, `JobId` and `SettingKey`; the text parsing vocabulary: `TextParser`, `TextCodec` and the supplied codecs of
+`TextCodecs` (booleans, bounded text, whole numbers, the five ids, durations, enums and lists); the named logging events: `EventName`,
+`EventCatalogue`, `EventLog` and `EventFields`; and the keyed stores: `AccountLinkStore`, `GuildSettingStore`, `JobStateStore`,
+`PluginKvStore` and `SubscriptionStore`, the failures they return (`StorageException`), the names of their data (`DataSetName`),
+`UserDataEraser`, which removes everything the stores hold of a person or a guild and reports what went (`ErasureReport`), and
+`InMemoryStorage`, which implements them all in memory. Extension functions read the paged lists as a `Flow` and are Experimental. Typed
+settings work over `GuildSettingStore`: a `Setting` holds a key, a `TextCodec` and an optional default, and `read`, `write`,
+`readFormatted` and `writeParsed` read and change a guild's value in the setting's type or as a person's text. `BotConfig` holds what a
+bot is started with, read from environment variables and from a properties file; [Configuring a bot](#configuring-a-bot) has its keys. A
+seam an application may implement carries the organization's `@SupportedExtension`, from `markers-core`, which `bottools-core` brings.
 
 ## What a consumer needs
 
 BotTools is compiled with Kotlin 2.5, at language and API version 2.5. A consumer compiles with **Kotlin 2.4.0 or newer** and gets
-`kotlin-stdlib` 2.5 at compile and run time: every module asks for it, and Gradle raises a consumer's standard library to it. The
-build is on the Kotlin 2.5 release candidate (`kotlin-stdlib` 2.5.0-RC) until Kotlin 2.5.0 is released, and moves to 2.5.0 before the
-first release. A compiler reads Kotlin metadata up to its own minor version plus one, so Kotlin 2.4 reads it, and Kotlin states that
-reading one version ahead is preferred, not guaranteed; Kotlin 2.3 and older stop with "compiled with an incompatible version of
-Kotlin".
+`kotlin-stdlib` 2.5 at compile and run time: every module asks for it, and Gradle raises a consumer's standard library to it. A compiler
+reads Kotlin metadata up to its own minor version plus one, so Kotlin 2.4 reads it, and Kotlin states that reading one version ahead is
+preferred, not guaranteed; Kotlin 2.3 and older stop with "compiled with an incompatible version of Kotlin".
 
 ## Configuring a bot
 
@@ -165,7 +163,9 @@ Phase 17 ([#16](https://github.com/SpartanLaboratories/KotlinBottools/issues/16)
 
 ## Build
 
-JDK 21 or newer runs Gradle; the toolchain and the Java floor are 21; the Kotlin Gradle plugin is 2.5.0-RC.
+JDK 21 or newer runs Gradle; the toolchain and the Java floor are 21. The build runs on the organization's
+[JVM build framework](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework), which sets the versions of
+Kotlin, Dokka and detekt.
 
     ./gradlew build
 
