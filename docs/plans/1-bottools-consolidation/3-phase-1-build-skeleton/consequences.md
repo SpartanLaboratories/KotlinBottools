@@ -318,6 +318,23 @@ this change ([plan, S15](plan.md#s15--the-landing) and [S16](plan.md#s16--settin
 - the consumer floor on Kotlin 2.4.0 itself: the consumer build runs Kotlin 2.4.21, the newest of that line, once, and no test
   runs on every build.
 
+> **Dated note, 2026-12-27.** Since the fix of #83 with #85
+> ([as built](29-dokka-and-project-site/83-site-headers/final-implementation.md)), a test holds the stylesheets'
+> declarations for the two headers' logo outline and for the reference header's transparent second row. It renders nothing,
+> so how the theme and the landing page look is still checked by a person.
+
+**Left by the fix of the dark headers** ([#83](https://github.com/SpartanLaboratories/KotlinBottools/issues/83) with
+[#85](https://github.com/SpartanLaboratories/KotlinBottools/issues/85),
+[as built](29-dokka-and-project-site/83-site-headers/final-implementation.md)):
+
+- **The narrow header's layout** ([#104](https://github.com/SpartanLaboratories/KotlinBottools/issues/104)). Below 900 px
+  the page's edge cuts off the top 1.4 px of the logo, and the version starts flush at the screen's left edge. Both were so
+  before the fix.
+- **"LABORATORIES" keeps less contrast than before:** the cream outline that makes "SPARTAN" readable stands around the
+  smaller lettering too ([measured](29-dokka-and-project-site/83-site-headers/final-implementation.md#acceptance-and-measurements)).
+- **The headers' test holds declarations, not rendering.** `HeaderStylesheetNonFunctionalTest` passes while the rules
+  declare them, whatever a browser paints.
+
 ---
 
 ## 6. Follow-ups
@@ -421,3 +438,15 @@ Also closed, with no note because no consequences document records it: the old b
 which the hygiene plan left for this phase
 ([hygiene plan, Sequencing and follow-ups](../2-phase-0-history-rewrite/24-repository-hygiene/plan.md#sequencing-and-follow-ups)).
 The new build resolves everything from Maven Central and the Gradle Plugin Portal (§2.2).
+
+**Left by the fix of the dark headers** ([#83](https://github.com/SpartanLaboratories/KotlinBottools/issues/83) with
+[#85](https://github.com/SpartanLaboratories/KotlinBottools/issues/85)):
+
+- **[#104](https://github.com/SpartanLaboratories/KotlinBottools/issues/104), filed:** the narrow header's two layout
+  faults (§5).
+- **The shared theme.** The one of
+  [SpartanLabsBuildFramework#22](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/22), still open and
+  not naming the file it starts from, is to replace this repository's copy. Before it does, it has to carry the cream outline
+  and both transparent rules. `HeaderStylesheetNonFunctionalTest` reads the copy, so the replacing change moves or removes
+  it. The framework's own reference theme already clears both blocks
+  ([SpartanLabsBuildFramework#61](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/61), closed).
