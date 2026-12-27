@@ -224,8 +224,8 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .msg .num{font-family:var(--mono);font-size:9px;fill:var(--muted)}
 .msg.cur line,.msg.cur path{stroke:var(--on);stroke-width:2.5}
 .msg.cur text{fill:var(--ink);font-weight:600}
-.msg.future{opacity:.3}
-.msg.planned line,.msg.planned path{stroke-dasharray:6 4}.msg.planned:not(.future){opacity:.6}
+.msg.future>:not(.lbg){opacity:.3}
+.msg.planned line,.msg.planned path{stroke-dasharray:6 4}.msg.planned:not(.future)>:not(.lbg){opacity:.6}
 
 /* C4 model tab — rendered from the DSL. A level ladder on the left (C4 is about zooming in), typed element
    cards whose header colour comes from the DSL's styles block, relationships routed orthogonally in lanes,
@@ -2400,6 +2400,76 @@ const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
+/* ---------- Text measured, and the drawings laid out from it (system/RULES.md §3, "Room for every text") ----------
+   A drawing's columns and rows take the room its texts need, so no board lays its data out around a label. tw() is a text's width in the font
+   it is drawn in, at its heaviest (a lit label is bold); fitTo() and wrapTo() cut and break a text at a width, never at a count of letters.
+   flowLayout() and seqLayout() touch no document: they take the data and a measure, and give every box, line and label its place, which the
+   renderers below draw and system/scripts/drawinglib.js reads on its own to check a board with no browser. */
+const tw=(()=>{ let c=null; const seen=new Map(); return (s,font,space)=>{ const k=font+"|"+s; if(!seen.has(k)){ if(!c) c=document.createElement("canvas").getContext("2d"); const R=getComputedStyle(document.documentElement); c.font=font.replace(/\b(mono|sans)$/,(_,f)=>R.getPropertyValue("--"+f).trim()); seen.set(k,c.measureText(s).width); } return seen.get(k)+(space||0)*String(s).length; }; })();
+/* drawing-layout:begin */
+const FONT={flabel:"600 9.5px mono",fnode:"10.5px sans",fend:"8.5px mono",lane:"700 10.5px mono",msg:"600 10px sans",phase:"9.5px mono"};
+/* a text cut at a width, its cut shown */
+const fitTo=(s,w,px)=>{ s=String(s); if(w(s)<=px) return s; let n=s.length; while(n>0&&w(s.slice(0,n).trimEnd()+"…")>px) n--; return s.slice(0,n).trimEnd()+"…"; };
+/* a word broken at a width, after a sign inside it where one stands in the later half of the line */
+function breakTo(x,w,px){ const out=[]; while(x.length>1&&w(x)>px){ let n=x.length-1; while(n>1&&w(x.slice(0,n))>px) n--; const m=/^.*[./:_,;()-]/.exec(x.slice(0,n)); if(m&&m[0].length*2>n) n=m[0].length; out.push(x.slice(0,n)); x=x.slice(n); } return [...out,x]; }
+/* a text broken into lines at a width, a word wider than it alone on its line, or with hard broken itself; with max, the lines past it cut and the cut shown */
+function wrapTo(s,w,px,max,hard){ const out=[]; let cur=""; String(s).split(/\s+/).filter(Boolean).flatMap(x=>hard?breakTo(x,w,px):[x]).forEach(x=>{ if(cur&&w(cur+" "+x)>px){ out.push(cur); cur=x; } else cur=cur?cur+" "+x:x; }); if(cur) out.push(cur);
+  if(max!==undefined&&out.length>max) return max<1?[]:[...out.slice(0,max-1),fitTo(out.slice(max-1).join(" "),w,px)]; return out; }
+/* the area two rectangles share, each {x,y,w,h} */
+const overlapArea=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+/* The decision path on its grid (a node's c and r). A label stands beside its own line: over or under a level one, beside an upright one, in the gap between
+   two columns or two rows, where no box is; so each gap is as wide or as high as its labels need, past the turn of a line that bends in it and
+   short of the arrowheads that end in it. A line whose straight way is behind a box between its two goes round it: beside its column (bow), or along the
+   gap between two rows (round). The first place that meets no box, label or other line is taken. tag(n) is an end's small words. */
+function flowLayout(F,w,tag){
+  const N=F.nodes, ids=Object.keys(N), LH=11, HEAD=15, TURN=10, X0=12, Y0=12, fl=s=>w(s,FONT.flabel), top=n=>n.k==="t"&&tag(n)?23+(n.t.length>1?0:6):n.t.length>1?21:28;
+  const cols=Math.max(...ids.map(i=>N[i].c))+1, rows=Math.max(...ids.map(i=>N[i].r))+1;
+  const NW=Math.ceil(Math.max(118,...ids.map(i=>Math.max(...[].concat(N[i].t).map(l=>w(l,FONT.fnode)))+(N[i].k==="d"?26:16)),...ids.map(i=>N[i].k==="t"?w(tag(N[i]),FONT.fend)+16:0)));
+  const NH=Math.max(50,...ids.map(i=>top(N[i])+12*(N[i].t.length-1)+8));
+  const held=new Set(ids.map(i=>N[i].c+","+N[i].r)), behind=(a,b,at)=>{ for(let i=Math.min(a,b)+1;i<Math.max(a,b);i++) if(held.has(at(i))) return true; return false; };
+  const E=F.edges.filter(([a,b])=>N[a]&&N[b]).map(([a,b,label])=>{ const A=N[a], B=N[b], kind=A.c===B.c?(behind(A.r,B.r,r=>A.c+","+r)?"bow":B.r>A.r?"col":"colup"):B.c<A.c?(A.r===B.r?"rowback":"turnback"):behind(A.c,B.c,c=>c+","+B.r)?"round":A.r===B.r?"row":"turn", lines=label?wrapTo(label,fl,90):[];
+    return {a,b,A,B,kind,label,lines,w:Math.ceil(Math.max(0,...lines.map(fl))),h:lines.length*LH,gap:["row","turn","bow","round"].includes(kind)?A.c:kind==="rowback"||kind==="turnback"?A.c-1:null,along:B.r>A.r?B.r-1:B.r}; });
+  const upright=e=>e.kind==="col"||e.kind==="colup", bends=e=>["turn","bow","round"].includes(e.kind), lies=(r)=>E.some(e=>e.kind==="round"&&e.along===r),
+    at=(e,r)=>e.kind==="round"?(e.B.r<e.A.r?e.along<=r&&r<e.A.r:e.A.r<=r&&r<=e.along):Math.min(e.A.r,e.B.r)<=r&&r<Math.max(e.A.r,e.B.r), under=e=>e.kind==="col"?e.A.r:e.A.r-1;
+  /* each gap after a column: where its lines turn (stub), where its labels start (from) and its width; each gap under a row: its height */
+  const gapX=[], stub=[], from=[], gapY=[];
+  for(let c=0;c<cols;c++){
+    const turns=E.filter(e=>bends(e)&&e.gap===c), backs=E.some(e=>["rowback","turnback","bow"].includes(e.kind)&&e.B.c===c), rises=E.some(e=>e.kind==="round"&&e.B.c-1===c), beside=E.filter(e=>upright(e)&&e.A.c===c&&e.w), wide=Math.max(0,...E.filter(e=>e.gap===c).map(e=>e.w));
+    stub[c]=Math.max(TURN,backs?HEAD:0,...beside.filter(e=>turns.some(t=>at(t,under(e)))).map(e=>e.w-NW/2+13)); from[c]=turns.length?stub[c]+5:backs?HEAD:5;
+    gapX[c]=Math.max(20,turns.length||backs?stub[c]+HEAD:0,wide?from[c]+wide+HEAD:0,...beside.map(e=>e.w+22-NW),...(rises?beside:[]).map(e=>e.w+27-NW/2));
+  }
+  for(let r=0;r<rows;r++) gapY[r]=Math.max(20,...E.filter(e=>upright(e)&&under(e)===r&&e.h).map(e=>e.h+9+(lies(r)?8:0)));
+  const X=[X0], Y=[Y0]; for(let c=1;c<cols;c++) X[c]=X[c-1]+NW+gapX[c-1]; for(let r=1;r<rows;r++) Y[r]=Y[r-1]+NH+gapY[r-1];
+  const boxes=ids.map(id=>({id,x:X[N[id].c],y:Y[N[id].r],w:NW,h:NH,top:top(N[id])}));
+  E.forEach(e=>{ const ax=X[e.A.c], ay=Y[e.A.r], bx=X[e.B.c], by=Y[e.B.r], am=ay+NH/2, bm=by+NH/2, mid=ax+NW/2;
+    e.pts=e.kind==="row"?[[ax+NW,am],[bx,bm]]:e.kind==="rowback"?[[ax,am],[bx+NW,bm]]:e.kind==="col"?[[mid,ay+NH],[mid,by]]:e.kind==="colup"?[[mid,ay],[mid,by+NH]]:e.kind==="bow"?(t=>[[ax+NW,am],[t,am],[t,bm],[bx+NW,bm]])(ax+NW+stub[e.A.c]):e.kind==="round"?((t,u,g)=>[[ax+NW,am],[t,am],[t,g],[u,g],[u,bm],[bx,bm]])(ax+NW+stub[e.A.c],bx-14,Y[e.along]+NH+5):(t=>[[e.kind==="turn"?ax+NW:ax,am],[t,am],[t,bm],[e.kind==="turn"?bx:bx+NW,bm]])(e.kind==="turn"?ax+NW+stub[e.A.c]:ax-8); });
+  const segs=e=>e.pts.slice(1).map((p,i)=>{ const q=e.pts[i], x=Math.min(p[0],q[0]), y=Math.min(p[1],q[1]); return {e,x:x-1.5,y:y-1.5,w:Math.abs(p[0]-q[0])+3,h:Math.abs(p[1]-q[1])+3}; }), S=E.flatMap(segs), labels=[];
+  const heads=E.map(e=>{ const [p,q]=[e.pts[e.pts.length-2],e.pts[e.pts.length-1]], dx=Math.sign(q[0]-p[0]), dy=Math.sign(q[1]-p[1]); return dx?{x:Math.min(q[0],q[0]-dx*12),y:q[1]-6.5,w:12,h:13}:{x:q[0]-6.5,y:Math.min(q[1],q[1]-dy*12),w:13,h:12}; });
+  E.filter(e=>e.lines.length).sort((p,q)=>(upright(q)-upright(p))||(bends(p)-bends(q))).forEach(e=>{
+    const P=[]; if(upright(e)){ const cx=X[e.A.c]+NW/2, u=lies(under(e))?8:0, y=Y[under(e)]+NH+u+(gapY[under(e)]-u-e.h)/2; P.push([cx+9,y],[cx-9-e.w,y]); }
+    else { const x=X[e.gap]+NW+from[e.gap], a=e.pts[0][1], b=e.kind==="round"?e.pts[2][1]:e.pts[e.pts.length-1][1]; if(e.kind==="bow") P.push([x,b-e.h/2]); (e.kind==="round"?[a,b]:[b,a]).forEach(l=>P.push([x,l-3-e.h],[x,l+4])); for(let y=Math.min(a,b)+4;y+e.h<=Math.max(a,b)-3;y+=4) P.push([x,y]); [1,2,3].forEach(k=>P.push([x,b-3-e.h-k*LH],[x,b+4+k*LH])); }
+    let best=null; for(const [x,y] of P){ const R={x,y,w:e.w,h:e.h}, cost=boxes.reduce((s,o)=>s+100*overlapArea(R,o),0)+labels.reduce((s,o)=>s+20*overlapArea(R,o),0)+S.reduce((s,o)=>s+overlapArea(R,o),0)+heads.reduce((s,o)=>s+overlapArea(R,o),0); if(!best||cost<best.cost) best={R,cost}; if(!cost) break; }
+    labels.push({...best.R,edge:e.a+">"+e.b,lines:e.lines}); });
+  /* a label higher than the row it stands over: the whole drawing down by what it needs */
+  const down=Math.max(0,6-Math.min(...labels.map(l=>l.y),6)); boxes.concat(labels).forEach(o=>o.y+=down); E.forEach(e=>e.pts.forEach(p=>p[1]+=down));
+  const right=Math.max(...boxes.map(b=>b.x+b.w),...labels.map(l=>l.x+l.w),...E.flatMap(e=>e.pts.map(p=>p[0]))), foot=Math.max(Y[rows-1]+NH+down+gapY[rows-1],...labels.map(l=>l.y+l.h+4));
+  return {boxes,labels,edges:E.map(e=>({a:e.a,b:e.b,planned:[e.A,e.B],d:"M"+e.pts.map(p=>p.join(",")).join(" L")})),width:Math.ceil(right+X0),height:foot+22,foot:foot+12};
+}
+/* Lifelines side by side, each as far from the one before as its heading (heads, a width each) and the texts between two of them (spans, [from, to, width])
+   need, and never nearer than pitch. */
+function lanesAt(first,pitch,heads,spans){ const x=[]; heads.forEach((h,j)=>{ x[j]=j?Math.max(x[j-1]+pitch,x[j-1]+(heads[j-1]+h)/2+12):Math.max(first,h/2+16); spans.forEach(([a,b,need])=>{ if(b===j&&a<j) x[j]=Math.max(x[j],x[a]+need); }); }); return x.map(Math.ceil); }
+/* The sequence: the lifelines from left to right and one row per step, each row as high as its text. A step's text stands over its arrow, between its two
+   lifelines; a step a lifeline takes on itself has it to the right of its loop, short of the next lifeline. names: the lifelines' own. */
+function seqLayout(S,names,w){
+  const LH=11, m=s=>w(s,FONT.msg), heads=names.map(n=>Math.ceil(Math.max(128,w(n,FONT.lane)+16))), T=S.steps.map(s=>{ const self=!!s.self||s.f===s.t, lines=wrapTo(s.l,m,self?120:Math.max(120,140*Math.abs(s.t-s.f)-36)); return {self,lines,w:Math.ceil(Math.max(0,...lines.map(m)))}; });
+  const x=lanesAt(80,140,heads,S.steps.map((s,i)=>T[i].self?[s.f,s.f+1,T[i].w+52]:[Math.min(s.f,s.t),Math.max(s.f,s.t),T[i].w+36]).filter(([,b])=>b<names.length));
+  let y=70; const rows=T.map((t,i)=>{ const more=(t.lines.length-1)*LH, over=t.self?0:more, below=t.self?more:0; if(i) y+=40+over; else y+=over; const R={y,top:y-24-over,bottom:y+16+below}; y+=below; return R; });
+  const labels=S.steps.map((s,i)=>{ const t=T[i], h=t.lines.length*LH, Y=rows[i].y; return t.self?{step:i,x:x[s.f]+42,y:Y-6.5,w:t.w,h,lines:t.lines,self:true}:{step:i,x:(x[s.f]+x[s.t]-t.w)/2,y:Y-4-h,w:t.w,h,lines:t.lines}; });
+  const last=x[x.length-1], right=l=>l.x+l.w, phases=S.phases.filter(p=>rows[p[1]]&&rows[Math.min(p[2],rows.length-1)]).map(([label,a,b])=>({label,y:rows[a].top,h:rows[Math.min(b,rows.length-1)].bottom-rows[a].top,w:w(label,FONT.phase,.76),first:a}));
+  const width=Math.ceil(Math.max(1000,last+heads[heads.length-1]/2+16,...labels.map(l=>right(l)+16),...phases.map(p=>Math.max(last,right(labels[p.first]))+p.w+22)));
+  return {x,heads,rows,labels,phases,boxes:names.map((n,i)=>({id:n,x:x[i]-heads[i]/2,y:8,w:heads[i],h:28})),width,height:Math.ceil((rows.length?rows[rows.length-1].bottom:70)+34)};
+}
+/* drawing-layout:end */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>`:`<code>${f}</code>`;
@@ -2457,7 +2527,8 @@ function linkIssues(root){ const r=root||document;
   r.querySelectorAll("a[data-issue]").forEach(a=>{ const n=a.dataset.issue, b=boardOf(n); a.href=b||ghIssue(n); if(b) a.title=`#${n}: its issue board`; else { a.target="_blank"; a.rel="noopener"; } }); }
 window.addEventListener("DOMContentLoaded",()=>linkIssues());
 function inspect(html){ $("#insp-body").innerHTML=html; }
-function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker",{id,viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10 z",fill:color||"var(--ink-2)"},m); const mo=mk("marker",{id:id+"-open",viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10",fill:"none",stroke:color||"var(--ink-2)","stroke-width":"1.5"},mo); const mon=mk("marker",{id:id+"-on",viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10 z",fill:"var(--on)"},mon); }
+/* an arrowhead keeps its size on a line drawn wider (a lit path, the step on screen), so it never reaches the text beside it */
+function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker",{id,viewBox:"0 0 10 10",refX:"9",refY:"5",markerUnits:"userSpaceOnUse",markerWidth:"11",markerHeight:"11",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10 z",fill:color||"var(--ink-2)"},m); const mo=mk("marker",{id:id+"-open",viewBox:"0 0 10 10",refX:"9",refY:"5",markerUnits:"userSpaceOnUse",markerWidth:"11",markerHeight:"11",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10",fill:"none",stroke:color||"var(--ink-2)","stroke-width":"1.5"},mo); const mon=mk("marker",{id:id+"-on",viewBox:"0 0 10 10",refX:"9",refY:"5",markerUnits:"userSpaceOnUse",markerWidth:"11",markerHeight:"11",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10 z",fill:"var(--on)"},mon); }
 
 /* ---------- MODEL ----------
    What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
@@ -2530,8 +2601,8 @@ function childIn(id,scope){ let e=el(id); while(e){ if(e.parent===scope) return 
 function styleFor(e){ const st={background:"#dddddd",color:"#000000",border:"solid",shape:"box",opacity:"100"}; e.tags.forEach(tag=>C4.styles.forEach(s=>{ if(s.tag===tag) Object.assign(st,s.props); })); return st; }
 const TYPE_LABEL={person:"Person",softwareSystem:"Software System",container:"Container",component:"Component"};
 const LEVEL={systemContext:["1","System Context"],container:["2","Containers"],component:["3","Components"],dynamic:["⟲","Dynamic"]};
-const fit=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
-function wrap(s,maxChars){ const out=[]; let cur=""; s.split(/\s+/).forEach(w=>{ if((cur+" "+w).trim().length>maxChars){ if(cur) out.push(cur); cur=w; } else cur=(cur+" "+w).trim(); }); if(cur) out.push(cur); return out; }
+/* a text of a C4 view cut at the width it has, in the font it is drawn in (CSS above, .c4el and .c4rel) */
+const C4F={n:"700 12px sans",m:"9.5px mono",d:"10px sans",tg:"8.5px mono",rel:"600 9.5px sans",bound:"700 10px mono"}, c4w=(k,space)=>s=>tw(s,C4F[k],space), c4fit=(s,k,px,space)=>fitTo(s,c4w(k,space),px);
 function edgePoint(box,tx,ty){ const [x,y,w,h]=box,cx=x+w/2,cy=y+h/2,dx=tx-cx,dy=ty-cy; if(!dx&&!dy) return [cx,cy]; const t=Math.min(Math.abs(w/2/(dx||1e-9)),Math.abs(h/2/(dy||1e-9))); return [cx+dx*t,cy+dy*t]; }
 
 /* Which elements a view shows and how the model's relationships map onto them (Structurizr's "include *" with implied relationships). */
@@ -2554,7 +2625,7 @@ function resolveView(v){
 const bandOf=id=>{ const t=el(id).tags; return t.includes("Planned")||t.includes("Standalone")?2:t.includes("Internal")?1:0; };
 const BAND_NAMES={component:["PUBLIC SURFACE","INTERNALS","OUTSIDE THE STACK · PLANNED"],container:["SYSTEMS","INTERNAL","PLANNED"],systemContext:["","",""]};
 function layoutC4(R,vtype){
-  const W=184,H=118,GX=22,GY=20,PAD=18,LANE=12,LABEL=26;
+  const W=184,H=118,GX=22,GY=20,PAD=18,LANE=14,LABEL=26;
   const scoped=R.scoped.filter(id=>R.els.includes(id));
   const left=R.els.filter(id=>!scoped.includes(id)&&el(id).type==="person");
   const right=R.els.filter(id=>!scoped.includes(id)&&el(id).type!=="person");
@@ -2567,7 +2638,7 @@ function layoutC4(R,vtype){
   const laneCount=new Array(bands.length+1).fill(0);
   const plans=R.rels.map(r=>{
     const ia=bandIndex[r.a], ib=bandIndex[r.b], p={r};
-    if(ia===undefined&&ib===undefined){ p.kind="ext"; p.sides=[]; }
+    if(ia===undefined&&ib===undefined){ const across=left.includes(r.a)!==left.includes(r.b); p.kind=across?"across":"ext"; p.sides=across?[[r.a,"inner"],[r.b,"inner"]]:[]; if(across) p.region=0; }
     else if(ia===undefined){ p.kind="fromExt"; p.region=ib; p.sides=[[r.a,"inner"],[r.b,"top"]]; }
     else if(ib===undefined){ p.kind="toExt"; p.region=ia; p.sides=[[r.a,"top"],[r.b,"inner"]]; }
     else if(ia===ib){ p.kind="same"; p.below=ia!==0; p.region=ia===0?0:ia+1; const s=p.below?"bottom":"top"; p.sides=[[r.a,s],[r.b,s]]; }
@@ -2603,7 +2674,8 @@ function drawRoutes(svg,L){
   L.plans.forEach(p=>{
     const r=p.r, A=box(r.a), B=box(r.b); let d, seg;
     switch(p.kind){
-      case "ext": { const [ax,ay]=edgePoint(P[r.a],B.cx,B.cy),[bx,by]=edgePoint(P[r.b],A.cx,A.cy); d=`M${ax},${ay} L${bx},${by}`; seg=[(ax+bx)/2,(ay+by)/2]; break; }
+      case "ext": { const [ax,ay]=edgePoint(P[r.a],B.cx,B.cy),[bx,by]=edgePoint(P[r.b],A.cx,A.cy); d=`M${ax},${ay} L${bx},${by}`; seg=[A.cx,B.cy>A.cy?A.bottom+10:A.top-10]; break; } /* one column: in the gap beside its own card, never on a card between the two */
+      case "across": { const ly=laneY(0,p.lane), ay=A.cy+take(r.a,"inner"), by=B.cy+take(r.b,"inner"), ax=innerX(r.a), bx=innerX(r.b), xa=turnX(r.a,p.lane), xb=turnX(r.b,p.lane); d=`M${ax},${ay} L${xa},${ay} L${xa},${ly} L${xb},${ly} L${xb},${by} L${bx},${by}`; seg=[(xa+xb)/2,ly]; break; }
       case "same": { const ly=laneY(p.region,p.lane), s=p.below?"bottom":"top", ax=A.cx+take(r.a,s), bx=B.cx+take(r.b,s), ya=p.below?A.bottom:A.top, yb=p.below?B.bottom:B.top; d=`M${ax},${ya} L${ax},${ly} L${bx},${ly} L${bx},${yb}`; seg=[(ax+bx)/2,ly]; break; }
       case "down": { const ly=laneY(p.region,p.lane), ax=A.cx+take(r.a,"bottom"), bx=B.cx+take(r.b,"top"); d=`M${ax},${A.bottom} L${ax},${ly} L${bx},${ly} L${bx},${B.top}`; seg=[(ax+bx)/2,ly]; break; }
       case "up": { const ly=laneY(p.region,p.lane), ax=A.cx+take(r.a,"top"), bx=B.cx+take(r.b,"bottom"); d=`M${ax},${A.top} L${ax},${ly} L${bx},${ly} L${bx},${B.bottom}`; seg=[(ax+bx)/2,ly]; break; }
@@ -2613,13 +2685,14 @@ function drawRoutes(svg,L){
     }
     const g=mk("g",{class:"c4rel"+(r.dashed?" dashed":""),"data-a":r.a,"data-b":r.b},svg);
     mk("path",{d,"marker-end":"url(#c4arr)"},g);
-    const label=fit(r.desc.split(/[—;:]/)[0].trim(),30), lw=label.length*5.1+12;
+    const label=c4fit(r.desc.split(/[—;:]/)[0].trim(),"rel",153), lw=c4w("rel")(label)+12;
+    if(p.kind!=="ext") seg[0]=Math.min(Math.max(seg[0],L.bx0+lw/2),L.bx0+L.innerW-lw/2); /* a lane's label stays between the two outer columns, off their cards */
     mk("rect",{class:"lbg",x:seg[0]-lw/2,y:seg[1]-7,width:lw,height:13,rx:6.5},g);
     txt(g,seg[0],seg[1]+3,label,"","middle");
   });
 }
 function drawFrame(svg,L){
-  if(L.boundary){ const b=L.boundary; mk("rect",{class:"c4bound",x:b.x,y:b.y,width:b.w,height:b.h,rx:10},svg); const g=mk("g",{class:"c4boundl"},svg); const tw=b.label.length*6.3+18; mk("rect",{x:b.x+12,y:b.y-10,width:tw,height:20,rx:10},g); txt(g,b.x+21,b.y+4,b.label,""); }
+  if(L.boundary){ const b=L.boundary; mk("rect",{class:"c4bound",x:b.x,y:b.y,width:b.w,height:b.h,rx:10},svg); const g=mk("g",{class:"c4boundl"},svg); const bw=c4w("bound")(b.label)+18; mk("rect",{x:b.x+12,y:b.y-10,width:bw,height:20,rx:10},g); txt(g,b.x+21,b.y+4,b.label,""); }
   if(L.bands.length>1) L.bands.forEach((b,i)=>txt(svg,L.bx0+14,L.bandBox[i][0]-6,L.names[i],"c4band"));
 }
 /* One element card: header band in the DSL style's colour with a type glyph (UML component, container, system, person), body in the board's own ink. */
@@ -2641,30 +2714,34 @@ function drawCard(svg,id,box){
   mk("rect",{class:"card",x,y,width:w,height:h,rx:7,"stroke-dasharray":dash},g);
   mk("path",{class:"hdr",d:`M${x+7},${y} H${x+w-7} a7,7 0 0 1 7,7 V${y+30} H${x} V${y+7} a7,7 0 0 1 7,-7 Z`,fill:st.background},g);
   glyph(g,e.type,x+10,y+8,st.color);
-  const name=mk("text",{x:x+30,y:y+20,class:"n",fill:st.color},g); name.textContent=fit(e.name,24);
-  txt(g,x+10,y+46,fit(`[${TYPE_LABEL[e.type]}${e.tech?" · "+e.tech:""}]`,38),"m");
-  const room=Math.floor((h-60-16)/12), lines=wrap(e.desc,38).slice(0,Math.max(0,room)); if(lines.length) txt(g,x+10,y+60,lines,"d",null,12);
-  const tags=e.tags.slice(2); if(tags.length) txt(g,x+10,y+h-7,fit(tags.join(" · "),40),"tg");
+  const name=mk("text",{x:x+30,y:y+20,class:"n",fill:st.color},g); name.textContent=c4fit(e.name,"n",w-38);
+  txt(g,x+10,y+46,c4fit(`[${TYPE_LABEL[e.type]}${e.tech?" · "+e.tech:""}]`,"m",w-20),"m");
+  const room=Math.floor((h-60-16)/12), lines=wrapTo(e.desc,c4w("d"),w-20,Math.max(0,room),true); if(lines.length) txt(g,x+10,y+60,lines,"d",null,12);
+  const tags=e.tags.slice(2); if(tags.length) txt(g,x+10,y+h-7,c4fit(tags.join(" · "),"tg",w-20,.34),"tg");
   cardEvents(g,id);
 }
 /* The dynamic view is a sequence, so it is drawn as one: the elements as lifelines in order of first appearance, the steps as numbered messages. */
 function renderDynamic(R,svg){
-  const cols=R.els, X=i=>112+i*150, Y0=98, DY=44, H=Y0+R.rels.length*DY+14, W=112+(cols.length-1)*150+112;
+  /* laid out as the Sequence Tab's: the lifelines as far apart as their headings and the texts between them need */
+  const cols=R.els, heads=cols.map(id=>Math.ceil(Math.min(220,Math.max(132,c4w("n")(el(id).name)+36)))), said=R.rels.map(r=>{ const self=r.a===r.b, w=c4w("rel"), lines=wrapTo(self?r.desc:r.desc.split(/[—;]/)[0].trim(),w,self?120:Math.max(120,150*Math.abs(cols.indexOf(r.b)-cols.indexOf(r.a))-44),4); return {self,lines,w:Math.ceil(Math.max(0,...lines.map(w)))}; });
+  const xs=lanesAt(112,150,heads,R.rels.map((r,k)=>{ const i=cols.indexOf(r.a), j=cols.indexOf(r.b); return said[k].self?[i,i+1,said[k].w+66]:[Math.min(i,j),Math.max(i,j),said[k].w+44]; }).filter(s=>s[1]<cols.length)), X=i=>xs[i];
+  let H=54; const Ys=said.map(t=>{ const more=(t.lines.length-1)*11; H+=44+(t.self?0:more); const y=H; if(t.self) H+=more; return y; }); H+=58;
+  const W=Math.ceil(Math.max(X(cols.length-1)+112,...R.rels.map((r,k)=>said[k].self?X(cols.indexOf(r.a))+said[k].w+54:0)));
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   cols.forEach((id,i)=>{ const x=X(i); mk("line",{x1:x,y1:68,x2:x,y2:H-6,class:"c4life"+(el(id).tags.includes("Planned")?" planned":"")},svg); });
   R.rels.forEach(r=>{
-    const i=cols.indexOf(r.a), j=cols.indexOf(r.b), y=Y0+(r.num-1)*DY, a=X(i), b=X(j), g=mk("g",{class:"c4rel"+(el(r.a).tags.includes("Planned")||el(r.b).tags.includes("Planned")?" planned":""),"data-a":r.a,"data-b":r.b,"data-num":r.num},svg);
-    if(i===j){ mk("path",{d:`M${a},${y-10} L${a+34},${y-10} L${a+34},${y+8} L${a+2},${y+8}`,"marker-end":"url(#c4arr)"},g); txt(g,a+42,y+2,fit(r.desc,40),""); }
-    else { const dir=b>a?1:-1; mk("path",{d:`M${a},${y} L${b-dir*3},${y}`,"marker-end":"url(#c4arr)"},g); const label=fit(r.desc.split(/[—;]/)[0].trim(),44), mx=(a+b)/2, lw=label.length*5.2+12; mk("rect",{class:"lbg",x:mx-lw/2,y:y-18,width:lw,height:14,rx:7},g); txt(g,mx,y-8,label,"","middle"); }
+    const i=cols.indexOf(r.a), j=cols.indexOf(r.b), t=said[r.num-1], y=Ys[r.num-1], a=X(i), b=X(j), g=mk("g",{class:"c4rel"+(el(r.a).tags.includes("Planned")||el(r.b).tags.includes("Planned")?" planned":""),"data-a":r.a,"data-b":r.b,"data-num":r.num},svg);
+    if(i===j){ mk("path",{d:`M${a},${y-10} L${a+34},${y-10} L${a+34},${y+8} L${a+2},${y+8}`,"marker-end":"url(#c4arr)"},g); mk("rect",{class:"lbg",x:a+37,y:y-8,width:t.w+10,height:t.lines.length*11+3,rx:7},g); txt(g,a+42,y+2,t.lines,"","start",11); }
+    else { const dir=b>a?1:-1; mk("path",{d:`M${a},${y} L${b-dir*3},${y}`,"marker-end":"url(#c4arr)"},g); const mx=(a+b)/2, h=t.lines.length*11+3; mk("rect",{class:"lbg",x:mx-t.w/2-6,y:y-4-h,width:t.w+12,height:h,rx:7},g); txt(g,mx,y+5-h,t.lines,"","middle",11); }
     const nb=mk("g",{class:"num"},g); mk("circle",{cx:Math.min(a,b)-13,cy:y,r:9},nb); txt(nb,Math.min(a,b)-13,y+3.5,String(r.num),"","middle");
     g.style.cursor="pointer"; g.addEventListener("click",()=>selectC4Step(r.num));
   });
-  cols.forEach((id,i)=>{ const e=el(id), st=styleFor(e), x=X(i), g=mk("g",{class:"c4el"+(e.tags.includes("Planned")?" planned":""),tabindex:0,role:"button","data-id":id,"aria-label":e.name,opacity:(+st.opacity||100)/100},svg);
-    mk("rect",{class:"card",x:x-66,y:14,width:132,height:50,rx:6},g);
-    mk("path",{class:"hdr",d:`M${x-60},14 H${x+60} a6,6 0 0 1 6,6 V40 H${x-66} V20 a6,6 0 0 1 6,-6 Z`,fill:st.background},g);
-    glyph(g,e.type,x-60,20,st.color);
-    const n=mk("text",{x:x-42,y:32,class:"n",fill:st.color},g); n.textContent=fit(e.name,15);
-    txt(g,x,56,fit(`[${TYPE_LABEL[e.type]}]`,22),"m","middle");
+  cols.forEach((id,i)=>{ const e=el(id), st=styleFor(e), x=X(i), hw=heads[i]/2, g=mk("g",{class:"c4el"+(e.tags.includes("Planned")?" planned":""),tabindex:0,role:"button","data-id":id,"aria-label":e.name,opacity:(+st.opacity||100)/100},svg);
+    mk("rect",{class:"card",x:x-hw,y:14,width:2*hw,height:50,rx:6},g);
+    mk("path",{class:"hdr",d:`M${x-hw+6},14 H${x+hw-6} a6,6 0 0 1 6,6 V40 H${x-hw} V20 a6,6 0 0 1 6,-6 Z`,fill:st.background},g);
+    glyph(g,e.type,x-hw+6,20,st.color);
+    const n=mk("text",{x:x-hw+24,y:32,class:"n",fill:st.color},g); n.textContent=c4fit(e.name,"n",2*hw-32);
+    txt(g,x,56,c4fit(`[${TYPE_LABEL[e.type]}]`,"m",2*hw-12),"m","middle");
     cardEvents(g,id); });
   return W;
 }
@@ -2679,7 +2756,7 @@ function c4Key(R){
 }
 function renderC4(vi){
   const v=C4.views[vi], R=resolveView(v), svg=$("#svg-c4"); c4View={v,R}; c4Sel=null; svg.innerHTML="";
-  const d=mk("defs",{},svg); const m=mk("marker",{id:"c4arr",viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"8",markerHeight:"8",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10 z",fill:"var(--rel)"},m);
+  const d=mk("defs",{},svg); const m=mk("marker",{id:"c4arr",viewBox:"0 0 10 10",refX:"9",refY:"5",markerUnits:"userSpaceOnUse",markerWidth:"11",markerHeight:"11",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10 z",fill:"var(--rel)"},m);
   const s=el(v.scope), [lv,lname]=LEVEL[v.type];
   $("#c4-head").innerHTML=`<span class="lvl">LEVEL ${lv} · ${lname.toUpperCase()}</span><span class="ttl">${esc(s.name)} — ${esc(v.key)}</span><span class="desc">${esc(v.desc||"")}</span><span class="zoom" role="group" aria-label="Zoom"><button data-z="fit">fit</button><button data-z="1">1:1</button></span>`;
   document.querySelectorAll("#c4-head .zoom button").forEach(b=>b.addEventListener("click",()=>{ c4Zoom=b.dataset.z; applyZoom(); }));
@@ -2788,8 +2865,6 @@ document.querySelectorAll(".thread").forEach(x=>{ x.addEventListener("click",()=
 /* ---------- Decision path (MODEL.flows) ----------
    Each flow variant carries its own controls, nodes, edges and a rules(state) function; the board draws the
    grid, builds the controls, and lights the path the rules return. Nothing here is specific to one system. */
-const CW=138,CH=70,NW=118,NH=50,X0=12,Y0=12;
-const fx=n=>X0+n.c*CW, fy=n=>Y0+n.r*CH;
 /* An end's stripe takes its status colour (system/RULES.md §2, flows; §4): its status when it is one of the five, else its level's,
    DELIVER good, WARN serious, any other neutral; a status colour drawn with its glyph and a word beside it, the level's, else the status's
    (GUIDANCE.md §1, "Status"), neutral with no glyph. */
@@ -2811,25 +2886,19 @@ function buildFlowControls(){
 function renderFlow(){
   const F=flowOf(), svg=$("#svg-flow"); svg.innerHTML=""; buildFlowControls();
   arrowDefs(svg,"farr","var(--line)");
-  let maxC=0,maxR=0; Object.values(F.nodes).forEach(n=>{ maxC=Math.max(maxC,n.c); maxR=Math.max(maxR,n.r); });
-  svg.setAttribute("viewBox",`0 0 ${X0*2+(maxC+1)*CW} ${Y0+(maxR+1)*CH+22}`);
-  F.edges.forEach(([a,b,label])=>{
-    const A=F.nodes[a],B=F.nodes[b]; let d, lx, ly, anchor="start";
-    if(A.r===B.r){ d=`M${fx(A)+NW},${fy(A)+NH/2} L${fx(B)},${fy(B)+NH/2}`; lx=(fx(A)+NW+fx(B))/2; ly=fy(A)+NH/2-5; anchor="middle"; }
-    else if(A.c===B.c){ d=`M${fx(A)+NW/2},${fy(A)+NH} L${fx(B)+NW/2},${fy(B)}`; lx=fx(A)+NW/2+6; ly=(fy(A)+NH+fy(B))/2+3; }
-    else { const tx=fx(A)+NW+10, ty=fy(B)+NH/2; d=`M${fx(A)+NW},${fy(A)+NH/2} L${tx},${fy(A)+NH/2} L${tx},${ty} L${fx(B)},${ty}`; lx=tx+4; ly=ty-5; }
-    mk("path",{d,class:"fedge"+(isPlanned(A)||isPlanned(B)?" planned":""),"marker-end":"url(#farr)","data-e":a+">"+b},svg);
-    if(label){ const t=txt(svg,lx,ly,label,"flabel",anchor); t.dataset.e=a+">"+b; }
-  });
-  Object.entries(F.nodes).forEach(([id,n])=>{
-    const x=fx(n),y=fy(n), g=mk("g",{class:"fnode "+n.k+(isPlanned(n)?" planned":""),"data-id":id},svg);
-    if(n.k==="d") mk("polygon",{points:`${x+12},${y} ${x+NW-12},${y} ${x+NW},${y+NH/2} ${x+NW-12},${y+NH} ${x+12},${y+NH} ${x},${y+NH/2}`},g);
-    else mk("rect",{x,y,width:NW,height:NH,rx:n.k==="t"?3:6},g);
+  const L=flowLayout(F,tw,endTag);
+  svg.setAttribute("viewBox",`0 0 ${L.width} ${L.height}`);
+  L.edges.forEach(e=>mk("path",{d:e.d,class:"fedge"+(e.planned.some(isPlanned)?" planned":""),"marker-end":"url(#farr)","data-e":e.a+">"+e.b},svg));
+  L.labels.forEach(l=>{ const t=txt(svg,l.x,l.y+8.5,l.lines,"flabel","start",11); t.dataset.e=l.edge; });
+  L.boxes.forEach(({id,x,y,w,h,top})=>{
+    const n=F.nodes[id], g=mk("g",{class:"fnode "+n.k+(isPlanned(n)?" planned":""),"data-id":id},svg);
+    if(n.k==="d") mk("polygon",{points:`${x+12},${y} ${x+w-12},${y} ${x+w},${y+h/2} ${x+w-12},${y+h} ${x+12},${y+h} ${x},${y+h/2}`},g);
+    else mk("rect",{x,y,width:w,height:h,rx:n.k==="t"?3:6},g);
     // The stripe's colour goes in style, not the fill attribute: .fnode.t rect would otherwise repaint it surface-grey.
-    if(n.k==="t"){ mk("rect",{x,y,width:4,height:NH,rx:1,class:"stripe",style:`fill:${endCol(n)}`},g); if(endTag(n)) txt(g,x+NW-6,y+10,endTag(n),"lvl","end"); }
-    txt(g,x+NW/2+(n.k==="t"?2:0),y+(n.t.length>1?21:28),n.t,"","middle",12);
+    if(n.k==="t"){ mk("rect",{x,y,width:4,height:h,rx:1,class:"stripe",style:`fill:${endCol(n)}`},g); if(endTag(n)) txt(g,x+w-6,y+10,endTag(n),"lvl","end"); }
+    txt(g,x+w/2+(n.k==="t"?2:0),y+top,n.t,"","middle",12);
   });
-  if(F.foot) txt(svg,X0,Y0+(maxR+1)*CH+12,F.foot,"flabel");
+  if(F.foot) txt(svg,12,L.foot,F.foot,"flabel");
   flowKey(F);
   highlightFlow();
 }
@@ -2856,15 +2925,16 @@ const seq={cur:0,timer:null};
 const lane=l=>typeof l==="string"?{n:l}:l;
 function renderSeq(){
   const svg=$("#svg-seq"); if(svg.dataset.done) return; svg.dataset.done="1";
-  const S=MODEL.sequence, LX=i=>80+i*140, Y0=70, DY=40, H=Y0+S.steps.length*DY+10;
-  svg.setAttribute("viewBox",`0 0 1000 ${H}`);
+  const S=MODEL.sequence, L=seqLayout(S,S.lifelines.map(l=>lane(l).n),tw), LX=i=>L.x[i], LW=i=>L.heads[i], H=L.height;
+  svg.setAttribute("viewBox",`0 0 ${L.width} ${H}`);
   arrowDefs(svg,"sarr2","var(--ink-2)");
-  S.phases.forEach(([label,a,b])=>{ const g=mk("g",{class:"phase"},svg); const y=Y0+a*DY-24, h=(b-a+1)*DY; mk("rect",{x:4,y,width:992,height:h,rx:4},g); txt(g,990,y+11,label,"","end"); });
-  S.lifelines.map(lane).forEach((l,i)=>{ mk("line",{x1:LX(i),y1:40,x2:LX(i),y2:H-4,class:"life"+(isPlanned(l)?" planned":"")},svg); const g=mk("g",{class:"lh"+(l.side?" "+l.side:"")+(isPlanned(l)?" planned":"")},svg); mk("rect",{x:LX(i)-64,y:8,width:128,height:28,rx:4},g); txt(g,LX(i),26,l.n,"","middle"); });
+  L.phases.forEach(p=>{ const g=mk("g",{class:"phase"},svg); mk("rect",{x:4,y:p.y,width:L.width-8,height:p.h,rx:4},g); txt(g,L.width-10,p.y+11,p.label,"","end"); });
+  S.lifelines.map(lane).forEach((l,i)=>{ mk("line",{x1:LX(i),y1:40,x2:LX(i),y2:H-4,class:"life"+(isPlanned(l)?" planned":"")},svg); const g=mk("g",{class:"lh"+(l.side?" "+l.side:"")+(isPlanned(l)?" planned":"")},svg); mk("rect",{x:LX(i)-LW(i)/2,y:8,width:LW(i),height:28,rx:4},g); txt(g,LX(i),26,l.n,"","middle"); });
   S.steps.forEach((s,i)=>{
-    const y=Y0+i*DY, g=mk("g",{class:"msg"+(s.ret?" ret":"")+(isPlanned(s)?" planned":""),"data-i":i,tabindex:0,role:"button","aria-label":`step ${i+1}: ${s.l}`},svg);
-    if(s.self){ const x=LX(s.f); mk("path",{d:`M${x},${y-10} L${x+34},${y-10} L${x+34},${y+8} L${x+2},${y+8}`,"marker-end":"url(#sarr2)"},g); txt(g,x+42,y+2,s.l,""); txt(g,x+42,y-8,`${i+1}`,"num"); }
-    else { const a=LX(s.f), b=LX(s.t), dir=b>a?1:-1; mk("line",{x1:a,y1:y,x2:b-dir*2,y2:y,"marker-end":s.ret?"url(#sarr2-open)":"url(#sarr2)"},g); const mx=(a+b)/2, w=s.l.length*5.3+10; mk("rect",{class:"lbg",x:mx-w/2,y:y-17,width:w,height:14,rx:2},g); txt(g,mx,y-6,s.l,"","middle"); txt(g,Math.min(a,b)-8,y+3,`${i+1}`,"num","end"); }
+    const y=L.rows[i].y, l=L.labels[i], g=mk("g",{class:"msg"+(s.ret?" ret":"")+(isPlanned(s)?" planned":""),"data-i":i,tabindex:0,role:"button","aria-label":`step ${i+1}: ${s.l}`},svg);
+    mk("rect",{class:"lbg",x:l.x-5,y:l.y-1.5,width:l.w+10,height:l.h+2,rx:2},g);
+    if(l.self){ const x=LX(s.f); mk("path",{d:`M${x},${y-10} L${x+34},${y-10} L${x+34},${y+8} L${x+2},${y+8}`,"marker-end":"url(#sarr2)"},g); txt(g,l.x,l.y+8.5,l.lines,"","start",11); txt(g,x+42,y-8,`${i+1}`,"num"); }
+    else { const a=LX(s.f), b=LX(s.t), dir=b>a?1:-1; mk("line",{x1:a,y1:y,x2:b-dir*2,y2:y,"marker-end":s.ret?"url(#sarr2-open)":"url(#sarr2)"},g); txt(g,l.x+l.w/2,l.y+8.5,l.lines,"","middle",11); txt(g,Math.min(a,b)-8,y+3,`${i+1}`,"num","end"); }
     g.addEventListener("click",()=>gotoStep(i)); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); gotoStep(i); } });
   });
   seqKey(S);

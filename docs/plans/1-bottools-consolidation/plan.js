@@ -9,7 +9,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "kind": "tracking",
   "title": "BotTools consolidation",
   "issueTitle": "BotTools consolidation & MagicBot (tracking)",
-  "function": "KotlinBottools #1 consolidates the organisation's bot code into one modern Discord-bot library, published to Maven Central as `io.github.spartanlaboratories:bottools-*`, with MagicBot, a public game-stats bot in its own repository, as its first consumer. The work is eighteen units, each a sub-issue planned and landed on its own: the history rewrite of the six bot repositories first, then the build skeleton, the core foundation, the command model, SQLite storage, the bot runtime, outbound HTTP in two halves, the stats framework and five plugins, then the `1.0.0` release with the predecessor repositories archived, and after it published test fixtures, a poker plugin and an unscheduled desktop manager. MagicBot's own units are planned and tracked in its repository. The order of the units still open, what each waits for and the releases are kept in the roadmap of #94.",
+  "function": "KotlinBottools #1 consolidates the organisation's bot code into one modern Discord-bot library, published to Maven Central as `io.github.spartanlaboratories:bottools-*`, with MagicBot, a public game-stats bot in its own repository, as its first consumer. The work is twenty-three units, each a sub-issue planned and landed on its own: the history rewrite of the six bot repositories first, then the build skeleton, the core foundation, the command model, SQLite storage, the bot runtime, outbound HTTP in two halves, what MagicBot's design still needs, the stats framework and five plugins, the last settling before the `1.0.0` release, the release itself and the archiving of the predecessor repositories, and after it published test fixtures, a poker plugin, two capabilities out of Experimental and the two feature releases that carry them. MagicBot's own units are planned and tracked in its repository. The order of the units still open, what each waits for and the releases are kept in the roadmap of #94.",
   "status": "building",
   "sized": null,
   "parent": null,
@@ -25,8 +25,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-11-07T07:05:00Z",
-    "updated": "2026-12-25T20:56:59Z",
-    "detail": "3 of 18 units landed; #5 up next.",
+    "updated": "2026-12-26T07:16:15Z",
+    "detail": "24 of 24 units filed as sub-issues.",
     "steps": [
       "sizing",
       "interview",
@@ -47,7 +47,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     "stages": [],
     "remediation": null,
     "open": [],
-    "event": null,
+    "event": {
+      "name": "sub-issues-filed",
+      "at": "2026-12-26T07:16:15Z"
+    },
     "history": {},
     "next": "command-model",
     "qa": [],
@@ -118,6 +121,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "built",
       "label": "#4 landed"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "considered",
+      "label": "18 of 18 units filed as sub-issues"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "considered",
+      "label": "24 of 24 units filed as sub-issues"
     }
   ],
   "rows": [
@@ -3406,10 +3419,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         },
         "board": "4-phase-2-core-foundation/dashboard.html",
         "folder": "4-phase-2-core-foundation/",
-        "landing": {
-          "pr": 93,
-          "merge": "9af37daa20231e69b41b8e7ef01e8dfc0a0eaeee"
-        },
         "runs": [
           {
             "issue": 64,
@@ -4984,7 +4993,11 @@ window.dashboardLive&&window.dashboardLive("plan",
               "merged": "2026-12-25T20:43:57Z"
             }
           }
-        ]
+        ],
+        "landing": {
+          "pr": 93,
+          "merge": "9af37daa20231e69b41b8e7ef01e8dfc0a0eaeee"
+        }
       },
       "gap": {
         "kind": "missing",
@@ -5428,7 +5441,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "unit": {
         "n": 8,
         "slug": "webtools-adapter",
-        "title": "Phase 6b — WebTools adapter: the internal adapter, composite build, strict pin, alignment checks and CI lanes",
+        "title": "Phase 6b — WebTools adapter: the internal adapter, strict pins and alignment checks",
         "blockedBy": [
           8
         ],
@@ -5533,13 +5546,111 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     },
     {
+      "id": "library-additions",
+      "group": "MagicBot's needs",
+      "name": "What MagicBot's design still needs",
+      "system": "kotlinbottools",
+      "where": "the library's phases still open · the documents of #1 and #94",
+      "unit": {
+        "n": 9,
+        "slug": "library-additions",
+        "title": "What MagicBot's design still needs from the library",
+        "issue": 96,
+        "blockedBy": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "MagicBot is designed once the library's core stands, and what it then finds missing in the library has no place in this plan.",
+        "evidence": [
+          "`docs/plans/94-bottools-and-magicbot/architecture.md:573` — `library-additions` answers the needs MagicBot's design states (at `14b0a0e`)"
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "options": [
+        {
+          "id": "library-additions-own-issue",
+          "name": "A tracking issue of its own, designed after MagicBot's design, whose sub-issues are what the library adds",
+          "verdict": "accepted",
+          "source": "the roadmap of #94, §10.6",
+          "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+        },
+        {
+          "id": "filed-by-magicbots-design",
+          "name": "The library's issues filed by MagicBot's design itself",
+          "verdict": "declined",
+          "why": "That design lands in MagicBot's repository, and a landing spans one repository; the library's seams and tiers are the library's to design.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "loose-sub-issues",
+          "name": "The additions as loose sub-issues of #1",
+          "verdict": "declined",
+          "why": "`ready-for-1-0-0` would wait for issues nobody can name today, and nothing in the order would say when MagicBot's needs are all answered.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "plan-anew",
+          "name": "#1 planned anew as a whole",
+          "verdict": "declined",
+          "why": "Its design would stop being in force while it is redone, and the phases no need touches would wait for it.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "defense": "The first consumer shows what is missing before the phases a need could still change are built.",
+        "statements": [
+          {
+            "text": "Answer each need MagicBot's design states: an open issue takes it, a new sub-issue takes it, or it is declined with the reason.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          },
+          {
+            "text": "Go over the plans of #1 and of #94 again, and close with the last sub-issue.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          }
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #96, a tracking issue; its run has not started. It starts once #5, #6, #7, #8 and #9 have landed, and comes after MagicBot's design."
+      }
+    },
+    {
       "id": "stats-provider-framework",
       "group": "Stats and plugins",
       "name": "Stats provider framework",
       "system": "stats-framework",
       "where": "bottools-stats",
       "unit": {
-        "n": 9,
+        "n": 10,
         "slug": "stats-provider-framework",
         "title": "Phase 7 — Stats provider framework: provider SPI, account links, match tracker and game news",
         "blockedBy": [
@@ -5635,7 +5746,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "system": "plugins",
       "where": "bottools-plugins, reactionroles",
       "unit": {
-        "n": 10,
+        "n": 11,
         "slug": "plugin-reaction-roles",
         "title": "Phase 8 — Reaction-roles plugin, with the default role and welcome message on join",
         "blockedBy": [
@@ -5713,7 +5824,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "system": "plugins",
       "where": "bottools-plugins, math",
       "unit": {
-        "n": 11,
+        "n": 12,
         "slug": "plugin-math",
         "title": "Phase 9 — Math plugin",
         "blockedBy": [
@@ -5783,7 +5894,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "system": "plugins",
       "where": "bottools-plugins, admin",
       "unit": {
-        "n": 12,
+        "n": 13,
         "slug": "plugin-admin",
         "title": "Phase 10 — Admin plugin: typed get and set over guild settings",
         "blockedBy": [
@@ -5853,7 +5964,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "system": "plugins",
       "where": "bottools-plugins, weather",
       "unit": {
-        "n": 13,
+        "n": 14,
         "slug": "plugin-weather",
         "title": "Phase 11 — Weather plugin: conditions and forecast from Open-Meteo",
         "blockedBy": [
@@ -5925,7 +6036,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "system": "plugins",
       "where": "bottools-plugins, feeds",
       "unit": {
-        "n": 14,
+        "n": 15,
         "slug": "plugin-feeds",
         "title": "Phase 12 — Feeds plugin: RSS and Atom subscriptions with content safeguards",
         "blockedBy": [
@@ -5999,15 +6110,120 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     },
     {
+      "id": "ready-for-1-0-0",
+      "group": "Release",
+      "name": "Ready for 1.0.0",
+      "system": "kotlinbottools",
+      "where": "the tiers · `legacy/` · the README and the project site",
+      "unit": {
+        "n": 16,
+        "slug": "ready-for-1-0-0",
+        "title": "Ready for 1.0.0: the tiers settled and `legacy/` removed",
+        "issue": 97,
+        "blockedBy": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          96,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          89,
+          "SpartanLaboratories/MagicBot#2",
+          "SpartanLaboratories/MagicBot#3",
+          "SpartanLaboratories/MagicBot#4",
+          "SpartanLaboratories/MagicBot#5"
+        ],
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "Several seams are Experimental until something has built against them, `legacy/` still stands in the repository, and the README is not written in full.",
+        "evidence": [
+          "`README.md:163` — the old framework in `legacy/`, not built, tested or documented (at `14b0a0e`)",
+          "`bottools-core/src/main/kotlin/com/spartanlabs/bottools/annotation/ExperimentalForInheritanceBotToolsApi.kt:27` — the marker that keeps implementing the storage interfaces Experimental (at `14b0a0e`)"
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "options": [
+        {
+          "id": "ready-for-1-0-0-own-issue",
+          "name": "The last change to what is published, landed before the live check and the release",
+          "verdict": "accepted",
+          "source": "the roadmap of #94, §10.6",
+          "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+        },
+        {
+          "id": "one-landing-with-the-release",
+          "name": "The release as one landing that also settles the tiers and deletes `legacy/`",
+          "verdict": "declined",
+          "why": "The check against a snapshot would then prove a state the release changes again.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "defense": "The live check and the release then rest on the state that is released.",
+        "statements": [
+          {
+            "text": "Settle the tiers, each change recorded in the changelog and in the API dump.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          },
+          {
+            "text": "Delete `legacy/`, which closes #56 and #58, and write the README and the project site in full.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          },
+          {
+            "text": "Leave the version at `1.0.0-SNAPSHOT`.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          }
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #97; its run has not started. It starts once #5 to #15, #89 and #96 have landed, and SpartanLaboratories/MagicBot#2 to SpartanLaboratories/MagicBot#5 with them."
+      }
+    },
+    {
       "id": "release-1-0-0-and-archive",
       "group": "Release",
-      "name": "Release 1.0.0 and archive the predecessors",
+      "name": "Release 1.0.0",
       "system": "kotlinbottools",
       "where": "the release · Maven Central · the predecessor repositories",
       "unit": {
-        "n": 15,
+        "n": 17,
         "slug": "release-1.0.0-and-archive",
-        "title": "Phase 17 — Release 1.0.0 to Maven Central and archive the predecessor repositories",
+        "title": "Phase 17 — Release 1.0.0 to Maven Central",
         "blockedBy": [
           2,
           3,
@@ -6022,7 +6238,15 @@ window.dashboardLive&&window.dashboardLive("plan",
           12,
           13,
           14,
-          15
+          15,
+          97,
+          89,
+          "SpartanLaboratories/.github#47",
+          "SpartanLaboratories/MagicBot#2",
+          "SpartanLaboratories/MagicBot#3",
+          "SpartanLaboratories/MagicBot#4",
+          "SpartanLaboratories/MagicBot#5",
+          "SpartanLaboratories/MagicBot#10"
         ],
         "issue": 16,
         "dates": {
@@ -6107,15 +6331,85 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #16; its run has not started. It starts once #5, #6, #7, #8, #9, #10, #11, #12, #13, #14 and #15 have landed.",
+        "summary": "Filed as #16; its run has not started. It starts once #97 has landed with everything it waits for, and SpartanLaboratories/.github#47 and SpartanLaboratories/MagicBot#10, the live check, have landed.",
         "changes": [
           {
-            "what": "#16 is the release alone, made by the organization's release process and tagged `1.0.0`. What else the unit held becomes issues of its own, not filed yet: `ready-for-1-0-0` and `live-check` before it, `magicbot-1-0-0` and `predecessors-archived` after it.",
+            "what": "#16 is the release alone, made by the organization's release process and tagged `1.0.0`. What else the unit held stands in issues of its own: #97 and SpartanLaboratories/MagicBot#10, the live check, before it; SpartanLaboratories/MagicBot#11, MagicBot `1.0.0`, and #98, the archiving, after it.",
             "why": "The check of a bot by a person and the check against a snapshot have to run on the state that is released, so nothing else may change in the release itself.",
             "when": "2026-12-26, the roadmap of #94",
             "link": "../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist"
           }
         ]
+      }
+    },
+    {
+      "id": "predecessors-archived",
+      "group": "Release",
+      "name": "The predecessors archived",
+      "system": "kotlinbottools",
+      "where": "the predecessor repositories",
+      "unit": {
+        "n": 18,
+        "slug": "predecessors-archived",
+        "title": "Archive the predecessor repositories",
+        "issue": 98,
+        "blockedBy": [
+          "SpartanLaboratories/MagicBot#11"
+        ],
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The predecessor repositories stay open, with open issues and no pointer to what replaces them.",
+        "evidence": [
+          "`docs/plans/1-bottools-consolidation/architecture.md:1766` — the predecessors are archived after MagicBot `1.0.0` (at `14b0a0e`)"
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "options": [
+        {
+          "id": "predecessors-archived-own-issue",
+          "name": "An issue of its own after MagicBot `1.0.0`, in place of a part of the release",
+          "verdict": "accepted",
+          "source": "the roadmap of #94, §10.6",
+          "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "defense": "An archived repository takes no edit, so the switch comes last, once what replaces it is released.",
+        "statements": [
+          {
+            "text": "Close the predecessors' open issues, each with a pointer to what replaces it, commit a README pointer in each, then archive each.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          },
+          {
+            "text": "Keep the record of it in this repository.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          }
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #98; its run has not started. It starts once SpartanLaboratories/MagicBot#11, MagicBot `1.0.0`, has landed."
       }
     },
     {
@@ -6125,7 +6419,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "system": "kotlinbottools",
       "where": "the test fixtures of bottools-http, bottools-core and bottools-stats",
       "unit": {
-        "n": 16,
+        "n": 19,
         "slug": "test-fixtures-artifact",
         "title": "Phase 18 — Published test fixtures for plugin and provider authors (Experimental)",
         "blockedBy": [
@@ -6205,13 +6499,160 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     },
     {
+      "id": "fixtures-released",
+      "group": "After 1.0.0",
+      "name": "The test fixtures released",
+      "system": "kotlinbottools",
+      "where": "Maven Central, the six artifacts",
+      "unit": {
+        "n": 20,
+        "slug": "fixtures-released",
+        "title": "Release the published test fixtures to Maven Central",
+        "issue": 99,
+        "blockedBy": [
+          17
+        ],
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "After `1.0.0` a landing is no release, so the test fixtures of #17 reach no consumer with their landing.",
+        "evidence": [
+          "`docs/plans/94-bottools-and-magicbot/architecture.md:504` — between two releases a later phase's landing is no release (at `14b0a0e`)"
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "options": [
+        {
+          "id": "fixtures-released-own-issue",
+          "name": "A feature release of its own, before the poker plugin's",
+          "verdict": "accepted",
+          "source": "the roadmap of #94, §10.6",
+          "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+        },
+        {
+          "id": "one-release-at-the-end",
+          "name": "One release at the end, after the poker plugin",
+          "verdict": "declined",
+          "why": "The later games' tests on the library's fixtures would wait for the poker plugin.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "every-landing-a-release",
+          "name": "Every landing after `1.0.0` a release of its own",
+          "verdict": "declined",
+          "why": "MagicBot's check could not show a release beforehand, and each landing would take one of the namespace's seven releases a month.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "defense": "MagicBot takes the fixtures from the published library, and they do not wait there for the poker plugin.",
+        "statements": [
+          {
+            "text": "Check a snapshot of the default branch in MagicBot first, then take `-SNAPSHOT` off as a feature release.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          }
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #99; its run has not started. It starts once #17 has landed."
+      }
+    },
+    {
+      "id": "capabilities-graduate",
+      "group": "After 1.0.0",
+      "name": "Two capabilities out of Experimental",
+      "system": "stats-framework",
+      "where": "bottools-stats, `EconomyCapability` and `AchievementsCapability`",
+      "unit": {
+        "n": 21,
+        "slug": "capabilities-graduate",
+        "title": "The economy and achievements capabilities leave Experimental",
+        "issue": 100,
+        "blockedBy": [
+          "SpartanLaboratories/MagicBot#7",
+          "SpartanLaboratories/MagicBot#8"
+        ],
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The two capabilities stay Experimental in `1.0.0`, since no game has shipped against either.",
+        "evidence": [
+          "`docs/plans/1-bottools-consolidation/architecture.md:1863` — no `1.0.0` provider implements them (at `14b0a0e`)"
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "options": [
+        {
+          "id": "capabilities-graduate-own-issue",
+          "name": "Both to Stable Core once the first game on each has landed",
+          "verdict": "accepted",
+          "source": "the roadmap of #94, §10.6",
+          "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "defense": "A capability is proven by the first game that uses it.",
+        "statements": [
+          {
+            "text": "Take both capabilities to Stable Core, recorded in the changelog and in the API dump.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          },
+          {
+            "text": "Raise the version by a feature, which `poker-released` releases.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          }
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #100; its run has not started. It starts once SpartanLaboratories/MagicBot#7 and SpartanLaboratories/MagicBot#8 have landed."
+      }
+    },
+    {
       "id": "poker",
       "group": "After 1.0.0",
       "name": "Poker plugin",
       "system": "plugins",
       "where": "bottools-plugins, poker",
       "unit": {
-        "n": 17,
+        "n": 22,
         "slug": "poker",
         "title": "Phase 19 — Poker plugin: playable Texas hold 'em (Experimental)",
         "blockedBy": [
@@ -6283,13 +6724,82 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     },
     {
+      "id": "poker-released",
+      "group": "After 1.0.0",
+      "name": "The poker plugin released",
+      "system": "kotlinbottools",
+      "where": "Maven Central, the six artifacts",
+      "unit": {
+        "n": 23,
+        "slug": "poker-released",
+        "title": "Release the poker plugin and the two settled capabilities to Maven Central",
+        "issue": 101,
+        "blockedBy": [
+          100,
+          18
+        ],
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "After `1.0.0` a landing is no release, so neither the poker plugin nor the two settled capabilities reach a consumer with their landing.",
+        "evidence": [
+          "`docs/plans/94-bottools-and-magicbot/architecture.md:504` — between two releases a later phase's landing is no release (at `14b0a0e`)"
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "options": [
+        {
+          "id": "poker-released-own-issue",
+          "name": "One feature release for the plugin and the two capabilities",
+          "verdict": "accepted",
+          "source": "the roadmap of #94, §10.6",
+          "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+        },
+        {
+          "id": "capabilities-alone",
+          "name": "A release for the two capabilities alone",
+          "verdict": "declined",
+          "why": "One more of the seven monthly releases and one more entry, for a change nothing waits for.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "defense": "MagicBot installs the plugin from the published library, so it waits for this release.",
+        "statements": [
+          {
+            "text": "Check a snapshot of the default branch in MagicBot first, then take `-SNAPSHOT` off as a feature release of #18 and #100.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          }
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #101; its run has not started. It starts once #100 and #18 have landed."
+      }
+    },
+    {
       "id": "desktop-manager",
       "group": "After 1.0.0",
       "name": "Desktop manager",
       "system": "kotlinbottools",
       "where": "SpartanUI and SpartanGraphics · not designed",
       "unit": {
-        "n": 18,
+        "n": 24,
         "slug": "desktop-manager",
         "title": "Phase 23 — Desktop manager on SpartanUI and SpartanGraphics (unscheduled)",
         "blockedBy": [],
@@ -6336,16 +6846,17 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "roadmap.md#phase-23--desktop-manager"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #19; its run has not started. It is unscheduled: it waits on SpartanUI and SpartanGraphics holding something usable.",
+        "state": "deferred",
+        "summary": "#19 is no part of #1 any more: it was taken out on 2026-12-26 and stays open by itself, with no place in the order. It waits on SpartanUI and SpartanGraphics holding something usable.",
         "changes": [
           {
-            "what": "#19 leaves #1 when the roadmap of #94 is filed. It stays open by itself, with no place in the order.",
+            "what": "#19 left #1 on 2026-12-26. It stays open by itself, with no place in the order.",
             "why": "It waits on two other repositories, and left here it would be an open part of #1 with no place in the order.",
-            "when": "2026-12-26, the roadmap of #94",
+            "when": "2026-12-26, the filing of the roadmap of #94",
             "link": "../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups"
           }
-        ]
+        ],
+        "issue": 19
       }
     }
   ],
@@ -6659,6 +7170,10 @@ window.dashboardLive&&window.dashboardLive("plan",
       {
         "what": "What #10, #14, #15 and #18 wait for reads as their issues' links have it: #10, #14 and #15 wait for #9 as well, and #18 waits for #16 alone.",
         "when": "2026-12-26"
+      },
+      {
+        "what": "The units read as #1's sub-issues on GitHub: #96 to #101, filed on 2026-12-26, have their Rows, #19 is out of #1, and #9 and #16 carry their amended titles, the #16 Row named for the release alone. The units are numbered anew in their landing order, as #1 lists them. The #16 Row's change named four issues as not filed yet; they are named by their numbers.",
+        "when": "2026-12-27"
       }
     ]
   },

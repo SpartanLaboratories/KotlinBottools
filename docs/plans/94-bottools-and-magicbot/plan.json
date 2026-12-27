@@ -8,7 +8,7 @@
   "title": "bottools and MagicBot",
   "issueTitle": "Roadmap: bottools and MagicBot",
   "function": "KotlinBottools #94 puts the work on the `bottools` library and on MagicBot, the bot built on it, into one order over four repositories, to the `1.0.0` of each and through the releases planned after it. It waits on nine units: #1 and SpartanLaboratories/MagicBot#1, the two tracking issues, which keep their own phases, and seven issues beside them for the release process, the shared build, two corrections in the library and MagicBot's site. Walked one by one the order has 39 entries in nine stages: groundwork, the library's core, MagicBot's design and its needs, the bot's first start, statistics, plugins, the bot complete, the release of `1.0.0`, and what follows it. MagicBot is designed on the core as built, a person tries the bot in a test server before the library is released, and the predecessors' real data stays outside. The roadmap builds nothing itself and closes once its units have.",
-  "status": "planned",
+  "status": "building",
   "sized": "2026-12-25T23:25:48Z",
   "parent": null,
   "fixOf": null,
@@ -54,10 +54,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-26T06:25:06Z",
-    "updated": "2026-12-26T06:55:04Z",
-    "detail": "Document: 3 of 3 stages done; every stage done.",
+    "step": "implementation",
+    "since": "2026-12-26T16:22:39Z",
+    "updated": "2026-12-27T07:09:49Z",
+    "detail": "2 of 9 units landed; #83, #1 in progress; SpartanLaboratories/.github#47 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -70,9 +70,7 @@
       "implementation",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -126,9 +124,9 @@
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-26T06:55:04Z",
-      "note": "3 of 3 stages done"
+      "name": "sub-issues-filed",
+      "at": "2026-12-26T07:13:09Z",
+      "note": "final: filing done"
     },
     "history": {
       "sizing": [
@@ -675,6 +673,77 @@
             ]
           }
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-26T06:25:06Z",
+          "ended": "2026-12-26T07:08:39Z",
+          "endedBy": "landed",
+          "to": "merge",
+          "event": {
+            "name": "document",
+            "at": "2026-12-26T06:55:04Z",
+            "note": "3 of 3 stages done"
+          },
+          "detail": "Document: 3 of 3 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile the plan",
+                "state": "done",
+                "started": "2026-12-26T06:34:45Z",
+                "finished": "2026-12-26T06:44:32Z",
+                "report": "The design and its consequences are final, with no open point and every link resolving."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-26T06:47:30Z",
+                "finished": "2026-12-26T06:53:48Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-26T06:53:48Z",
+                "finished": "2026-12-26T06:55:04Z"
+              }
+            ]
+          }
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-26T07:08:39Z",
+          "ended": "2026-12-26T07:13:09Z",
+          "endedBy": "sub-issues-filed",
+          "to": "sub-issues",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-26T07:08:39Z"
+          },
+          "detail": "The plan landed in PR #95; its units are filed next."
+        }
+      ],
+      "sub-issues": [
+        {
+          "since": "2026-12-26T07:13:09Z",
+          "ended": "2026-12-26T16:22:39Z",
+          "endedBy": "landed",
+          "to": "implementation",
+          "event": {
+            "name": "sub-issues-filed",
+            "at": "2026-12-26T07:13:09Z",
+            "note": "final: filing done"
+          },
+          "detail": "1 of 9 units filed, 3 kept, 5 amended; each unit's board appears when its run starts.",
+          "units": {
+            "done": 9,
+            "total": 9
+          }
+        }
       ]
     },
     "next": "snapshots",
@@ -686,7 +755,10 @@
       "waitsOn": [],
       "blocks": []
     },
-    "landing": null,
+    "landing": {
+      "pr": 95,
+      "merge": "f4b27b021115f7510790822ab4f214bb96b22242"
+    },
     "waits": [
       {
         "step": "interview",
@@ -1101,6 +1173,27 @@
       "date": "2026-12-26",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "The plan landed in PR #95, merge f4b27b0",
+      "ref": "PR #95"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "considered",
+      "label": "1 of 9 units filed, 3 kept, 5 amended; filing done"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "SpartanLaboratories/.github#36 landed"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "#91 landed"
     }
   ],
   "rows": [
@@ -1118,6 +1211,7 @@
         "blockedBy": [],
         "versions": "no artifact: the organization's release process",
         "prior": "open",
+        "entry": "kept",
         "reading": {
           "status": "landed",
           "board": "https://github.com/SpartanLaboratories/.github/blob/main/docs/plans/36-release-process/dashboard.html",
@@ -1206,8 +1300,10 @@
         "risks": []
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "SpartanLaboratories/.github#36 landed through PR #48 as e9cae6a."
+        "state": "landed",
+        "summary": "SpartanLaboratories/.github#36 landed through PR #48 as e9cae6a on 2026-12-26. The shared rehearsal now asks for the marker of each Gradle plugin id a module declares, at the module's version, and for a version catalog's `.toml`; one that is missing fails the rehearsal, and so the publish. No version moved.",
+        "merge": "e9cae6a21d5d1d2cc80e3f0516bba93794d95871",
+        "pr": 48
       }
     },
     {
@@ -1223,7 +1319,15 @@
         "after": [
           "SpartanLaboratories/.github#36"
         ],
-        "versions": "snapshots of `bottools` `1.0.0-SNAPSHOT` and of each later version under way; no release"
+        "versions": "snapshots of `bottools` `1.0.0-SNAPSHOT` and of each later version under way; no release",
+        "issue": "SpartanLaboratories/.github#47",
+        "title": "Automatic snapshots of a library's default branch",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-26",
+          "created": "2026-12-26"
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1401,7 +1505,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Not filed yet: its issue belongs in `SpartanLaboratories/.github`. It comes after SpartanLaboratories/.github#36, and two of the owner's steps hold it back."
+        "summary": "Filed as SpartanLaboratories/.github#47; its run has not started. SpartanLaboratories/.github#36, which it comes after, has landed. Two of the owner's steps hold it back: the written rules on snapshots (H1), and the namespace, the token and the ruleset (H2)."
       }
     },
     {
@@ -1418,6 +1522,7 @@
         "blockedBy": [],
         "versions": "the framework's line: a feature release, with the plugin's alias in `build-catalog`",
         "prior": "open",
+        "entry": "kept",
         "reading": {
           "status": "not-started",
           "board": null,
@@ -1494,7 +1599,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Open as SpartanLaboratories/SpartanLabsBuildFramework#67; its run has not started. No other unit blocks it."
+        "summary": "Kept as SpartanLaboratories/SpartanLabsBuildFramework#67; its run has not started. No other unit blocks it."
       }
     },
     {
@@ -1511,16 +1616,21 @@
         "blockedBy": [],
         "versions": "none: the library stays at `1.0.0-SNAPSHOT`",
         "prior": "open",
-        "reading": {
-          "status": "building",
-          "step": "document",
-          "board": null,
-          "asOf": "2026-12-27",
-          "created": "2026-12-25"
-        },
         "dates": {
           "created": "2026-12-25",
-          "landed": null
+          "landed": "2026-12-27"
+        },
+        "entry": "kept",
+        "reading": {
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/dashboard.html",
+          "asOf": "2026-12-27",
+          "created": "2026-12-25",
+          "landed": {
+            "pr": 103,
+            "merge": "14b0a0eecb8cff15ae8774fa3258577ebc136162",
+            "date": "2026-12-27"
+          }
         }
       },
       "gap": {
@@ -1590,8 +1700,10 @@
         "risks": []
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#91's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "#91 landed through PR #103 as 14b0a0e on 2026-12-27. A list's `parse` now fails an item that its `encode` would refuse, so every list it returns can be stored. The public API, the ABI dump and the stored form are unchanged, and the library stays at `1.0.0-SNAPSHOT`.",
+        "merge": "14b0a0eecb8cff15ae8774fa3258577ebc136162",
+        "pr": 103
       }
     },
     {
@@ -1608,15 +1720,17 @@
         "blockedBy": [],
         "versions": "none: the library stays at `1.0.0-SNAPSHOT`",
         "prior": "open",
-        "reading": {
-          "status": "not-started",
-          "board": null,
-          "asOf": "2026-12-27",
-          "created": "2026-12-24"
-        },
         "dates": {
           "created": "2026-12-24",
           "landed": null
+        },
+        "entry": "amended",
+        "reading": {
+          "status": "building",
+          "step": "document",
+          "board": null,
+          "asOf": "2026-12-27",
+          "created": "2026-12-24"
         }
       },
       "gap": {
@@ -1687,7 +1801,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Open as #83; its run has not started. No other unit blocks it."
+        "summary": "#83's run has built the fix on its branch, `fix/issue-83-site-headers`, and closes #85 with it; it is not merged yet. The narrow header's two layout faults are filed as #104."
       }
     },
     {
@@ -1706,15 +1820,16 @@
         ],
         "versions": "none: the library stays at `1.0.0-SNAPSHOT`",
         "prior": "open",
+        "dates": {
+          "created": "2026-12-24",
+          "landed": null
+        },
+        "entry": "amended",
         "reading": {
           "status": "not-started",
           "board": null,
           "asOf": "2026-12-27",
           "created": "2026-12-24"
-        },
-        "dates": {
-          "created": "2026-12-24",
-          "landed": null
         }
       },
       "gap": {
@@ -1897,7 +2012,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Open as #89; its run has not started. It starts once SpartanLaboratories/.github#36, SpartanLaboratories/SpartanLabsBuildFramework#63 and SpartanLaboratories/SpartanLabsBuildFramework#73 are closed."
+        "summary": "Amended as #89; its run has not started. What it waited for is closed: SpartanLaboratories/.github#36, SpartanLaboratories/SpartanLabsBuildFramework#63 and SpartanLaboratories/SpartanLabsBuildFramework#73."
       }
     },
     {
@@ -1914,6 +2029,11 @@
         "blockedBy": [],
         "prior": "in-progress",
         "versions": "`bottools` `1.0.0`, its first release, then two feature releases: the test fixtures, and the poker plugin with the two settled capabilities",
+        "dates": {
+          "created": "2026-10-20",
+          "landed": null
+        },
+        "entry": "amended",
         "reading": {
           "status": "building",
           "step": "implementation",
@@ -1922,13 +2042,9 @@
           "created": "2026-10-20",
           "chain": {
             "landed": 3,
-            "total": 18,
+            "total": 23,
             "started": true
           }
-        },
-        "dates": {
-          "created": "2026-10-20",
-          "landed": null
         }
       },
       "gap": {
@@ -2301,7 +2417,7 @@
       },
       "asBuilt": {
         "state": "in-progress",
-        "summary": "#1 is a tracking issue, and it lands with its last sub-issue. Its design is on `main`, and 3 of its 18 sub-issues have landed: #2, #3 and #4."
+        "summary": "#1 is a tracking issue, and it lands with its last sub-issue. Its design is on `main`, and 3 of its 23 sub-issues have landed: #2, #3 and #4. The filing of this roadmap gave it #96 to #101 and took #19 out."
       }
     },
     {
@@ -2324,6 +2440,7 @@
         ],
         "versions": "MagicBot `1.0.0`, then a release for each later game and one for the poker plugin",
         "prior": "open",
+        "entry": "amended",
         "reading": {
           "unread": true
         }
@@ -2590,7 +2707,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Open as SpartanLaboratories/MagicBot#1; its run has not started. It starts once #5, #6, #7, #8 and #9 have landed."
+        "summary": "Amended as SpartanLaboratories/MagicBot#1; its run has not started. It starts once #5, #6, #7, #8 and #9 have landed."
       }
     },
     {
@@ -2612,6 +2729,7 @@
         ],
         "versions": "none",
         "prior": "open",
+        "entry": "amended",
         "reading": {
           "unread": true
         }
@@ -2712,7 +2830,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Open as SpartanLaboratories/MagicBot#9; its run has not started. It starts once SpartanLaboratories/MagicBot#2 and #83 have landed."
+        "summary": "Amended as SpartanLaboratories/MagicBot#9; its run has not started. It starts once SpartanLaboratories/MagicBot#2 and #83 have landed."
       }
     }
   ],
@@ -2821,8 +2939,49 @@
     ],
     "api": [],
     "conversion": [],
-    "units": [],
-    "changes": [],
+    "units": [
+      {
+        "unit": "release-process",
+        "basis": "as-built",
+        "summary": "Every library that calls the shared rehearsal gets the two demands from the merge on, since each calls the workflow from `main`. A build that passed fails only where a plugin's marker or a catalog's file is missing. The published `1.0.0` files of SpartanLabsBuildFramework pass, and its rehearsal of 2026-12-26 ran the check on GitHub and passed. No version moved.",
+        "release": {
+          "bump": "none",
+          "nothingPublished": true,
+          "note": "the workflow is called from `main`; no version moves"
+        },
+        "source": "the consequences of .github#36, §1 and §4, and the framework's release run of 2026-12-26",
+        "link": "https://github.com/SpartanLaboratories/.github/blob/main/docs/plans/36-release-process/consequences.md#1-what-the-change-reaches",
+        "changes": []
+      },
+      {
+        "unit": "list-codec",
+        "basis": "as-built",
+        "summary": "Only a list over an element codec of a consumer's own can see the difference: its `parse` returns the usual failure for an item the list could not store. `writeParsed` of such a list setting then fails where it threw, and the configuration reader reports a problem where it took the value. The public API does not change.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "`bottools-core` has never been released: the corrected `parse` reaches consumers with its first release"
+        },
+        "source": "#91's plan.md, Risks, and final-implementation.md",
+        "link": "../1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/plan.md#risks",
+        "changes": []
+      }
+    ],
+    "changes": [
+      {
+        "unit": "release-process",
+        "when": "SpartanLaboratories/.github#36 landing",
+        "none": true,
+        "why": "The release process recognises the publishing plugin's modules, as the plan has it."
+      },
+      {
+        "unit": "list-codec",
+        "when": "#91 landing",
+        "none": true,
+        "why": "The fix changes no consumer of a released version, as the plan has it."
+      }
+    ],
     "source": "consequences.md",
     "link": "consequences.md#2-blast-radius"
   },
@@ -3036,6 +3195,7 @@
     "2": "../1-bottools-consolidation/2-phase-0-history-rewrite/dashboard.html",
     "3": "../1-bottools-consolidation/3-phase-1-build-skeleton/dashboard.html",
     "4": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+    "83": "../1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/dashboard.html",
     "91": "../1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/dashboard.html"
   },
   "links": {
