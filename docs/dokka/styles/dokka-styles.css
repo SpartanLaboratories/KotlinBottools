@@ -132,6 +132,16 @@
     color: var(--sl-bronze-soft);
 }
 
+/* Below 900px Dokka moves the version to the header's second row and paints it black; the header shows through instead. */
+.library-version {
+    background: transparent;
+}
+
+/* Below 900px Dokka also paints the buttons beside it flat, in the page's text colour; the header shows through instead. */
+.navigation-controls {
+    background: transparent;
+}
+
 /* Sidebar: bronze edge instead of Dokka's grey hairline. */
 .sidebar {
     border-right: 1px solid var(--border-color);
@@ -198,7 +208,8 @@ code.block.monospace {
 /* region backgrounds
  * One calm treatment per surface, distinct but from the same navy/bronze family:
  *   header  - slow horizontal wash, ink into a deep navy tint
- *   logo    - soft bronze/cream glow so the navy lettering stays legible on the always-dark header
+ *   logo    - soft bronze/cream glow and a cream outline so the navy lettering stays legible on the
+ *             always-dark header
  *   sidebar - faint Greek-key (meander) texture over a slightly deeper tone
  *   content - gentle vertical gradient, fixed while the page scrolls
  * Every layer stays low-contrast so text and code keep their normal legibility.
@@ -224,13 +235,15 @@ code.block.monospace {
 }
 
 /* The glow is painted behind the logo image itself: the logo's own background layer comes
-   first (on top), the glow second. */
+   first (on top), the glow second. The filter outlines the logo's shape in cream, so the navy
+   lettering stays legible where the glow has faded. */
 .library-name--link:before {
     background: var(--dokka-logo-image-url) center / var(--dokka-logo-width) var(--dokka-logo-height) no-repeat,
                 var(--sl-logo-glow) center / 100% 100% no-repeat;
     /* No border-radius: it would clip the logo's corners. The glow already fades out
        before the box edge, so the square box never shows. */
     border-radius: 0;
+    filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9));
 }
 
 .sidebar {
