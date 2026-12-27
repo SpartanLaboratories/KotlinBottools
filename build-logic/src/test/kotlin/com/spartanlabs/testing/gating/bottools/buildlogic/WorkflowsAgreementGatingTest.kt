@@ -2,6 +2,7 @@ package com.spartanlabs.testing.gating.bottools.buildlogic
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import BotToolsBuild
 import com.spartanlabs.testing.support.bottools.buildlogic.ModuleSource
 //endregion
 
@@ -18,10 +19,13 @@ import org.junit.jupiter.api.Test
  * the four required jobs exist under their exact names; no workflow name, job name or concurrency group is
  * shared between files; the CI workflow has no path filter and no job-level condition, which would leave a
  * required check pending or report it passed without running; every action uses one of the six
- * pinned action commits; the Release workflow holds no write permission, triggers only on the four version-tag
- * patterns and on no branch; and the GitHub Pages workflow grants its deploy scopes to the deploy job alone
- * and assembles the site with `docs/brand/` under `assets/brand/` and the Dokka output under `api/`, the two
- * folders the project site's own checks take as published.
+ * pinned action commits, but for the organization's shared workflow, which the Release workflow calls from its
+ * default branch; the Release workflow starts by hand and on a pull request that changes it or
+ * `gradle.properties`, grants a write permission to its calling job alone, releases the feature modules and the
+ * umbrella by default, is never cut off by another run and passes on the releases it is given; and the GitHub
+ * Pages workflow grants its deploy scopes to the deploy job alone and assembles the site with `docs/brand/`
+ * under `assets/brand/` and the Dokka output under `api/`, the two folders the project site's own checks take
+ * as published.
  *
  * No YAML parser is on the classpath, so the files are read by their shape, line by line. It starts no build.
  */
@@ -75,24 +79,61 @@ class WorkflowsAgreementGatingTest {
 
     @Test
     fun `every action is pinned to one of the six planned commits`() {
-        val uses = NEW_WORKFLOWS.flatMap { name ->
+        val uses = NEW_WORKFLOWS.associateWith { name ->
             Regex(/*language=RegExp*/ """(?m)uses: (\S+)""").findAll(workflow(name)).map { it.groupValues[1] }.toList()
         }
+        // The one exception: the Release workflow calls the organization's shared workflow from its default branch.
+        val pinned = uses.flatMap { (name, used) -> if (name == "release") used - SHARED_RELEASE_WORKFLOW else used }
 
-        assertTrue(uses.isNotEmpty())
-        uses.forEach { use -> assertTrue(Regex(/*language=RegExp*/ """^[\w.-]+/[\w./-]+@[0-9a-f]{40}$""").matches(use), "not pinned to a commit: $use") }
-        assertEquals(PINNED_COMMITS, uses.map { it.substringAfter('@') }.toSet())
+        assertEquals(1, uses.getValue("release").count { it == SHARED_RELEASE_WORKFLOW }, "${uses.getValue("release")}")
+        assertTrue(pinned.isNotEmpty())
+        pinned.forEach { use -> assertTrue(Regex(/*language=RegExp*/ """^[\w.-]+/[\w./-]+@[0-9a-f]{40}$""").matches(use), "not pinned to a commit: $use") }
+        assertEquals(PINNED_COMMITS, pinned.map { it.substringAfter('@') }.toSet())
+    }
+
+    //region the Release workflow
+    // The Release workflow with its comments taken out. A `#` starts one at a line's start or after a space.
+    private fun releaseCode(): String = workflow("release").replace(Regex(/*language=RegExp*/ """(?m)(?:^|\s)#.*$"""), "")
+
+    @Test
+    fun `the Release workflow starts by hand and on a pull request that changes it or gradle properties, and on nothing else`() {
+        val triggers = releaseCode().substringAfter("\non:\n", "").substringBefore("\npermissions:")
+        // A trigger is a key two spaces in; the paths are the entries of the one list among the triggers.
+        val keys = Regex(/*language=RegExp*/ """(?m)^ {2}([\w-]+):""").findAll(triggers).map { it.groupValues[1] }.toList()
+        val paths = Regex(/*language=RegExp*/ """(?m)^\s+- (\S+)$""").findAll(triggers.substringAfter("\n    paths:\n", "")).map { it.groupValues[1] }.toList()
+
+        assertEquals(setOf("workflow_dispatch", "pull_request"), keys.toSet(), triggers)
+        assertEquals(setOf(".github/workflows/release.yml", "gradle.properties"), paths.toSet(), triggers)
+        assertEquals(2, paths.size, triggers)
     }
 
     @Test
-    fun `the Release workflow holds no write permission and triggers only on the four version tags`() {
-        val release = workflow("release")
-        val tags = Regex(/*language=RegExp*/ """(?m)^\s+- '([^']+)'""").findAll(release.substringBefore("permissions:")).map { it.groupValues[1] }.toList()
+    fun `only the calling job of the Release workflow may write`() {
+        val release = releaseCode()
+        val beforeJobs = release.substringBefore("\njobs:")
+        val writes = release.lines().filter { "write" in it }.map { it.trim() }
 
-        assertFalse("write" in release.lines().filterNot { it.trimStart().startsWith("#") }.joinToString("\n"), "a write permission")
-        assertEquals(TAG_PATTERNS, tags)
-        assertFalse(Regex(/*language=RegExp*/ """(?m)^\s+branches:""").containsMatchIn(release), "a branches trigger")
+        assertTrue(Regex(/*language=RegExp*/ """(?m)^permissions:\n {2}contents: read\n(?! )""").containsMatchIn(beforeJobs), "the workflow's permissions are not contents: read alone")
+        assertEquals(listOf("contents: write"), writes)
+        assertFalse("write" in beforeJobs, "write is granted outside the job")
     }
+
+    @Test
+    fun `the Release workflow releases the feature modules and the umbrella by default`() {
+        // The text after `||` in the `modules` the job passes on: what an empty input stands for.
+        val default = Regex(/*language=RegExp*/ """(?m)^ {6}modules: \$\{\{ inputs\.modules \|\| '([^']*)' \}\}$""").find(releaseCode())?.groupValues?.get(1)
+
+        assertEquals((BotToolsBuild.FEATURE_MODULES + BotToolsBuild.UMBRELLA).joinToString(" ") { ":$it" }, default)
+    }
+
+    @Test
+    fun `no run of the Release workflow cuts off another, and the releases it is given reach the shared workflow`() {
+        val release = releaseCode()
+
+        assertTrue(Regex(/*language=RegExp*/ """(?m)^ {2}cancel-in-progress: false$""").containsMatchIn(release), "a release may be cut off by another")
+        assertTrue(Regex(/*language=RegExp*/ """(?m)^ {6}releases: \$\{\{ inputs\.releases \|\| '' \}\}$""").containsMatchIn(release), "the releases are not passed on")
+    }
+    //endregion
 
     @Test
     fun `the GitHub Pages workflow grants its deploy scopes to the deploy job alone`() {
@@ -138,11 +179,7 @@ class WorkflowsAgreementGatingTest {
             "cf430e030ddbb5b0abf93d22962f4752f3646cd9", // actions/upload-artifact v7.0.2
         )
 
-        val TAG_PATTERNS: List<String> = listOf(
-            "v[0-9]+.[0-9]+.[0-9]+",
-            "[0-9]+.[0-9]+.[0-9]+",
-            "v[0-9]+.[0-9]+.[0-9]+[a-z]",
-            "[0-9]+.[0-9]+.[0-9]+[a-z]",
-        )
+        // The organization's release workflow, which the Release workflow calls.
+        const val SHARED_RELEASE_WORKFLOW: String = "SpartanLaboratories/.github/.github/workflows/library-release.yml@main"
     }
 }
