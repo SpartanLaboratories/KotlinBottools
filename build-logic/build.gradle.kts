@@ -142,17 +142,20 @@ registerBuildLogicTestSetTask(
 }
 registerBuildLogicTestSetTask(
     "nonfunctional",
-    "Non-functional - configuration-cache reuse of the convention plugins (nested builds; first run needs the network) and the project site's accessibility.",
+    "Non-functional - configuration-cache reuse of the convention plugins (nested builds; first run needs the network), the project site's accessibility and the header rules of the site's and the API reference's stylesheets.",
     startsNestedBuilds = true,
 ).configure {
     systemProperty("bottools.root.dir", repositoryRootDir)
     // The site's accessibility tests read the hand-written pages, look up the brand files the pages
-    // name and the modules' Kotlin sources behind their API links, so all of them are inputs of the task.
+    // name and the modules' Kotlin sources behind their API links, and the header tests read the
+    // stylesheets of the site and of the API reference, so all of them are inputs of the task.
     inputs.files(
         fileTree("../website") { include("*.html") },
         fileTree("../docs/brand"),
         fileTree("..") { include("bottools*/src/main/kotlin/**/*.kt") },
     ).withPropertyName("sitePages").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files("../website/assets/styles.css", "../docs/dokka/styles/dokka-styles.css")
+        .withPropertyName("headerStylesheets").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 // `test` is the fast aggregate and build-logic's pre-commit gate: the sets that start no nested

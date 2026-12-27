@@ -1769,7 +1769,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "kind": "tracking",
   "title": "BotTools consolidation",
   "issueTitle": "BotTools consolidation & MagicBot (tracking)",
-  "function": "KotlinBottools #1 consolidates the organisation's bot code into one modern Discord-bot library, published to Maven Central as `io.github.spartanlaboratories:bottools-*`, with MagicBot, a public game-stats bot in its own repository, as its first consumer. The work is eighteen units, each a sub-issue planned and landed on its own: the history rewrite of the six bot repositories first, then the build skeleton, the core foundation, the command model, SQLite storage, the bot runtime, outbound HTTP in two halves, the stats framework and five plugins, then the `1.0.0` release with the predecessor repositories archived, and after it published test fixtures, a poker plugin and an unscheduled desktop manager. MagicBot's own units are planned and tracked in its repository. The order of the units still open, what each waits for and the releases are kept in the roadmap of #94.",
+  "function": "KotlinBottools #1 consolidates the organisation's bot code into one modern Discord-bot library, published to Maven Central as `io.github.spartanlaboratories:bottools-*`, with MagicBot, a public game-stats bot in its own repository, as its first consumer. The work is twenty-three units, each a sub-issue planned and landed on its own: the history rewrite of the six bot repositories first, then the build skeleton, the core foundation, the command model, SQLite storage, the bot runtime, outbound HTTP in two halves, what MagicBot's design still needs, the stats framework and five plugins, the last settling before the `1.0.0` release, the release itself and the archiving of the predecessor repositories, and after it published test fixtures, a poker plugin, two capabilities out of Experimental and the two feature releases that carry them. MagicBot's own units are planned and tracked in its repository. The order of the units still open, what each waits for and the releases are kept in the roadmap of #94.",
   "status": "building",
   "sized": null,
   "parent": null,
@@ -1785,8 +1785,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "wip": {
     "step": "implementation",
     "since": "2026-11-07T07:05:00Z",
-    "updated": "2026-12-25T20:56:59Z",
-    "detail": "3 of 18 units landed; #5 up next.",
+    "updated": "2026-12-26T07:16:15Z",
+    "detail": "24 of 24 units filed as sub-issues.",
     "steps": [
       "sizing",
       "interview",
@@ -1807,7 +1807,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "stages": [],
     "remediation": null,
     "open": [],
-    "event": null,
+    "event": {
+      "name": "sub-issues-filed",
+      "at": "2026-12-26T07:16:15Z"
+    },
     "history": {},
     "next": "command-model",
     "qa": [],
@@ -1878,6 +1881,16 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-25",
       "column": "built",
       "label": "#4 landed"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "considered",
+      "label": "18 of 18 units filed as sub-issues"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "considered",
+      "label": "24 of 24 units filed as sub-issues"
     }
   ],
   "rows": [
@@ -5166,10 +5179,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         "board": "4-phase-2-core-foundation/dashboard.html",
         "folder": "4-phase-2-core-foundation/",
-        "landing": {
-          "pr": 93,
-          "merge": "9af37daa20231e69b41b8e7ef01e8dfc0a0eaeee"
-        },
         "runs": [
           {
             "issue": 64,
@@ -6744,7 +6753,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
               "merged": "2026-12-25T20:43:57Z"
             }
           }
-        ]
+        ],
+        "landing": {
+          "pr": 93,
+          "merge": "9af37daa20231e69b41b8e7ef01e8dfc0a0eaeee"
+        }
       },
       "gap": {
         "kind": "missing",
@@ -7188,7 +7201,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "unit": {
         "n": 8,
         "slug": "webtools-adapter",
-        "title": "Phase 6b — WebTools adapter: the internal adapter, composite build, strict pin, alignment checks and CI lanes",
+        "title": "Phase 6b — WebTools adapter: the internal adapter, strict pins and alignment checks",
         "blockedBy": [
           8
         ],
@@ -7293,13 +7306,111 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       }
     },
     {
+      "id": "library-additions",
+      "group": "MagicBot's needs",
+      "name": "What MagicBot's design still needs",
+      "system": "kotlinbottools",
+      "where": "the library's phases still open · the documents of #1 and #94",
+      "unit": {
+        "n": 9,
+        "slug": "library-additions",
+        "title": "What MagicBot's design still needs from the library",
+        "issue": 96,
+        "blockedBy": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "MagicBot is designed once the library's core stands, and what it then finds missing in the library has no place in this plan.",
+        "evidence": [
+          "`docs/plans/94-bottools-and-magicbot/architecture.md:573` — `library-additions` answers the needs MagicBot's design states (at `14b0a0e`)"
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "options": [
+        {
+          "id": "library-additions-own-issue",
+          "name": "A tracking issue of its own, designed after MagicBot's design, whose sub-issues are what the library adds",
+          "verdict": "accepted",
+          "source": "the roadmap of #94, §10.6",
+          "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+        },
+        {
+          "id": "filed-by-magicbots-design",
+          "name": "The library's issues filed by MagicBot's design itself",
+          "verdict": "declined",
+          "why": "That design lands in MagicBot's repository, and a landing spans one repository; the library's seams and tiers are the library's to design.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "loose-sub-issues",
+          "name": "The additions as loose sub-issues of #1",
+          "verdict": "declined",
+          "why": "`ready-for-1-0-0` would wait for issues nobody can name today, and nothing in the order would say when MagicBot's needs are all answered.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "plan-anew",
+          "name": "#1 planned anew as a whole",
+          "verdict": "declined",
+          "why": "Its design would stop being in force while it is redone, and the phases no need touches would wait for it.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "defense": "The first consumer shows what is missing before the phases a need could still change are built.",
+        "statements": [
+          {
+            "text": "Answer each need MagicBot's design states: an open issue takes it, a new sub-issue takes it, or it is declined with the reason.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          },
+          {
+            "text": "Go over the plans of #1 and of #94 again, and close with the last sub-issue.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          }
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #96, a tracking issue; its run has not started. It starts once #5, #6, #7, #8 and #9 have landed, and comes after MagicBot's design."
+      }
+    },
+    {
       "id": "stats-provider-framework",
       "group": "Stats and plugins",
       "name": "Stats provider framework",
       "system": "stats-framework",
       "where": "bottools-stats",
       "unit": {
-        "n": 9,
+        "n": 10,
         "slug": "stats-provider-framework",
         "title": "Phase 7 — Stats provider framework: provider SPI, account links, match tracker and game news",
         "blockedBy": [
@@ -7395,7 +7506,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "system": "plugins",
       "where": "bottools-plugins, reactionroles",
       "unit": {
-        "n": 10,
+        "n": 11,
         "slug": "plugin-reaction-roles",
         "title": "Phase 8 — Reaction-roles plugin, with the default role and welcome message on join",
         "blockedBy": [
@@ -7473,7 +7584,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "system": "plugins",
       "where": "bottools-plugins, math",
       "unit": {
-        "n": 11,
+        "n": 12,
         "slug": "plugin-math",
         "title": "Phase 9 — Math plugin",
         "blockedBy": [
@@ -7543,7 +7654,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "system": "plugins",
       "where": "bottools-plugins, admin",
       "unit": {
-        "n": 12,
+        "n": 13,
         "slug": "plugin-admin",
         "title": "Phase 10 — Admin plugin: typed get and set over guild settings",
         "blockedBy": [
@@ -7613,7 +7724,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "system": "plugins",
       "where": "bottools-plugins, weather",
       "unit": {
-        "n": 13,
+        "n": 14,
         "slug": "plugin-weather",
         "title": "Phase 11 — Weather plugin: conditions and forecast from Open-Meteo",
         "blockedBy": [
@@ -7685,7 +7796,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "system": "plugins",
       "where": "bottools-plugins, feeds",
       "unit": {
-        "n": 14,
+        "n": 15,
         "slug": "plugin-feeds",
         "title": "Phase 12 — Feeds plugin: RSS and Atom subscriptions with content safeguards",
         "blockedBy": [
@@ -7759,15 +7870,120 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       }
     },
     {
+      "id": "ready-for-1-0-0",
+      "group": "Release",
+      "name": "Ready for 1.0.0",
+      "system": "kotlinbottools",
+      "where": "the tiers · `legacy/` · the README and the project site",
+      "unit": {
+        "n": 16,
+        "slug": "ready-for-1-0-0",
+        "title": "Ready for 1.0.0: the tiers settled and `legacy/` removed",
+        "issue": 97,
+        "blockedBy": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          96,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          89,
+          "SpartanLaboratories/MagicBot#2",
+          "SpartanLaboratories/MagicBot#3",
+          "SpartanLaboratories/MagicBot#4",
+          "SpartanLaboratories/MagicBot#5"
+        ],
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "Several seams are Experimental until something has built against them, `legacy/` still stands in the repository, and the README is not written in full.",
+        "evidence": [
+          "`README.md:163` — the old framework in `legacy/`, not built, tested or documented (at `14b0a0e`)",
+          "`bottools-core/src/main/kotlin/com/spartanlabs/bottools/annotation/ExperimentalForInheritanceBotToolsApi.kt:27` — the marker that keeps implementing the storage interfaces Experimental (at `14b0a0e`)"
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "options": [
+        {
+          "id": "ready-for-1-0-0-own-issue",
+          "name": "The last change to what is published, landed before the live check and the release",
+          "verdict": "accepted",
+          "source": "the roadmap of #94, §10.6",
+          "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+        },
+        {
+          "id": "one-landing-with-the-release",
+          "name": "The release as one landing that also settles the tiers and deletes `legacy/`",
+          "verdict": "declined",
+          "why": "The check against a snapshot would then prove a state the release changes again.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "defense": "The live check and the release then rest on the state that is released.",
+        "statements": [
+          {
+            "text": "Settle the tiers, each change recorded in the changelog and in the API dump.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          },
+          {
+            "text": "Delete `legacy/`, which closes #56 and #58, and write the README and the project site in full.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          },
+          {
+            "text": "Leave the version at `1.0.0-SNAPSHOT`.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          }
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #97; its run has not started. It starts once #5 to #15, #89 and #96 have landed, and SpartanLaboratories/MagicBot#2 to SpartanLaboratories/MagicBot#5 with them."
+      }
+    },
+    {
       "id": "release-1-0-0-and-archive",
       "group": "Release",
-      "name": "Release 1.0.0 and archive the predecessors",
+      "name": "Release 1.0.0",
       "system": "kotlinbottools",
       "where": "the release · Maven Central · the predecessor repositories",
       "unit": {
-        "n": 15,
+        "n": 17,
         "slug": "release-1.0.0-and-archive",
-        "title": "Phase 17 — Release 1.0.0 to Maven Central and archive the predecessor repositories",
+        "title": "Phase 17 — Release 1.0.0 to Maven Central",
         "blockedBy": [
           2,
           3,
@@ -7782,7 +7998,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           12,
           13,
           14,
-          15
+          15,
+          97,
+          89,
+          "SpartanLaboratories/.github#47",
+          "SpartanLaboratories/MagicBot#2",
+          "SpartanLaboratories/MagicBot#3",
+          "SpartanLaboratories/MagicBot#4",
+          "SpartanLaboratories/MagicBot#5",
+          "SpartanLaboratories/MagicBot#10"
         ],
         "issue": 16,
         "dates": {
@@ -7867,15 +8091,85 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #16; its run has not started. It starts once #5, #6, #7, #8, #9, #10, #11, #12, #13, #14 and #15 have landed.",
+        "summary": "Filed as #16; its run has not started. It starts once #97 has landed with everything it waits for, and SpartanLaboratories/.github#47 and SpartanLaboratories/MagicBot#10, the live check, have landed.",
         "changes": [
           {
-            "what": "#16 is the release alone, made by the organization's release process and tagged `1.0.0`. What else the unit held becomes issues of its own, not filed yet: `ready-for-1-0-0` and `live-check` before it, `magicbot-1-0-0` and `predecessors-archived` after it.",
+            "what": "#16 is the release alone, made by the organization's release process and tagged `1.0.0`. What else the unit held stands in issues of its own: #97 and SpartanLaboratories/MagicBot#10, the live check, before it; SpartanLaboratories/MagicBot#11, MagicBot `1.0.0`, and #98, the archiving, after it.",
             "why": "The check of a bot by a person and the check against a snapshot have to run on the state that is released, so nothing else may change in the release itself.",
             "when": "2026-12-26, the roadmap of #94",
             "link": "../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist"
           }
         ]
+      }
+    },
+    {
+      "id": "predecessors-archived",
+      "group": "Release",
+      "name": "The predecessors archived",
+      "system": "kotlinbottools",
+      "where": "the predecessor repositories",
+      "unit": {
+        "n": 18,
+        "slug": "predecessors-archived",
+        "title": "Archive the predecessor repositories",
+        "issue": 98,
+        "blockedBy": [
+          "SpartanLaboratories/MagicBot#11"
+        ],
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The predecessor repositories stay open, with open issues and no pointer to what replaces them.",
+        "evidence": [
+          "`docs/plans/1-bottools-consolidation/architecture.md:1766` — the predecessors are archived after MagicBot `1.0.0` (at `14b0a0e`)"
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "options": [
+        {
+          "id": "predecessors-archived-own-issue",
+          "name": "An issue of its own after MagicBot `1.0.0`, in place of a part of the release",
+          "verdict": "accepted",
+          "source": "the roadmap of #94, §10.6",
+          "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "defense": "An archived repository takes no edit, so the switch comes last, once what replaces it is released.",
+        "statements": [
+          {
+            "text": "Close the predecessors' open issues, each with a pointer to what replaces it, commit a README pointer in each, then archive each.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          },
+          {
+            "text": "Keep the record of it in this repository.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          }
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #98; its run has not started. It starts once SpartanLaboratories/MagicBot#11, MagicBot `1.0.0`, has landed."
       }
     },
     {
@@ -7885,7 +8179,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "system": "kotlinbottools",
       "where": "the test fixtures of bottools-http, bottools-core and bottools-stats",
       "unit": {
-        "n": 16,
+        "n": 19,
         "slug": "test-fixtures-artifact",
         "title": "Phase 18 — Published test fixtures for plugin and provider authors (Experimental)",
         "blockedBy": [
@@ -7965,13 +8259,160 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       }
     },
     {
+      "id": "fixtures-released",
+      "group": "After 1.0.0",
+      "name": "The test fixtures released",
+      "system": "kotlinbottools",
+      "where": "Maven Central, the six artifacts",
+      "unit": {
+        "n": 20,
+        "slug": "fixtures-released",
+        "title": "Release the published test fixtures to Maven Central",
+        "issue": 99,
+        "blockedBy": [
+          17
+        ],
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "After `1.0.0` a landing is no release, so the test fixtures of #17 reach no consumer with their landing.",
+        "evidence": [
+          "`docs/plans/94-bottools-and-magicbot/architecture.md:504` — between two releases a later phase's landing is no release (at `14b0a0e`)"
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "options": [
+        {
+          "id": "fixtures-released-own-issue",
+          "name": "A feature release of its own, before the poker plugin's",
+          "verdict": "accepted",
+          "source": "the roadmap of #94, §10.6",
+          "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+        },
+        {
+          "id": "one-release-at-the-end",
+          "name": "One release at the end, after the poker plugin",
+          "verdict": "declined",
+          "why": "The later games' tests on the library's fixtures would wait for the poker plugin.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "every-landing-a-release",
+          "name": "Every landing after `1.0.0` a release of its own",
+          "verdict": "declined",
+          "why": "MagicBot's check could not show a release beforehand, and each landing would take one of the namespace's seven releases a month.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "defense": "MagicBot takes the fixtures from the published library, and they do not wait there for the poker plugin.",
+        "statements": [
+          {
+            "text": "Check a snapshot of the default branch in MagicBot first, then take `-SNAPSHOT` off as a feature release.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          }
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #99; its run has not started. It starts once #17 has landed."
+      }
+    },
+    {
+      "id": "capabilities-graduate",
+      "group": "After 1.0.0",
+      "name": "Two capabilities out of Experimental",
+      "system": "stats-framework",
+      "where": "bottools-stats, `EconomyCapability` and `AchievementsCapability`",
+      "unit": {
+        "n": 21,
+        "slug": "capabilities-graduate",
+        "title": "The economy and achievements capabilities leave Experimental",
+        "issue": 100,
+        "blockedBy": [
+          "SpartanLaboratories/MagicBot#7",
+          "SpartanLaboratories/MagicBot#8"
+        ],
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The two capabilities stay Experimental in `1.0.0`, since no game has shipped against either.",
+        "evidence": [
+          "`docs/plans/1-bottools-consolidation/architecture.md:1863` — no `1.0.0` provider implements them (at `14b0a0e`)"
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "options": [
+        {
+          "id": "capabilities-graduate-own-issue",
+          "name": "Both to Stable Core once the first game on each has landed",
+          "verdict": "accepted",
+          "source": "the roadmap of #94, §10.6",
+          "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "defense": "A capability is proven by the first game that uses it.",
+        "statements": [
+          {
+            "text": "Take both capabilities to Stable Core, recorded in the changelog and in the API dump.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          },
+          {
+            "text": "Raise the version by a feature, which `poker-released` releases.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          }
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #100; its run has not started. It starts once SpartanLaboratories/MagicBot#7 and SpartanLaboratories/MagicBot#8 have landed."
+      }
+    },
+    {
       "id": "poker",
       "group": "After 1.0.0",
       "name": "Poker plugin",
       "system": "plugins",
       "where": "bottools-plugins, poker",
       "unit": {
-        "n": 17,
+        "n": 22,
         "slug": "poker",
         "title": "Phase 19 — Poker plugin: playable Texas hold 'em (Experimental)",
         "blockedBy": [
@@ -8043,13 +8484,82 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       }
     },
     {
+      "id": "poker-released",
+      "group": "After 1.0.0",
+      "name": "The poker plugin released",
+      "system": "kotlinbottools",
+      "where": "Maven Central, the six artifacts",
+      "unit": {
+        "n": 23,
+        "slug": "poker-released",
+        "title": "Release the poker plugin and the two settled capabilities to Maven Central",
+        "issue": 101,
+        "blockedBy": [
+          100,
+          18
+        ],
+        "dates": {
+          "created": "2026-12-26",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "After `1.0.0` a landing is no release, so neither the poker plugin nor the two settled capabilities reach a consumer with their landing.",
+        "evidence": [
+          "`docs/plans/94-bottools-and-magicbot/architecture.md:504` — between two releases a later phase's landing is no release (at `14b0a0e`)"
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "options": [
+        {
+          "id": "poker-released-own-issue",
+          "name": "One feature release for the plugin and the two capabilities",
+          "verdict": "accepted",
+          "source": "the roadmap of #94, §10.6",
+          "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+        },
+        {
+          "id": "capabilities-alone",
+          "name": "A release for the two capabilities alone",
+          "verdict": "declined",
+          "why": "One more of the seven monthly releases and one more entry, for a change nothing waits for.",
+          "source": "the roadmap of #94, §9",
+          "link": "../94-bottools-and-magicbot/architecture.md#9-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "defense": "MagicBot installs the plugin from the published library, so it waits for this release.",
+        "statements": [
+          {
+            "text": "Check a snapshot of the default branch in MagicBot first, then take `-SNAPSHOT` off as a feature release of #18 and #100.",
+            "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+            "excerpt": {
+              "ref": "../94-bottools-and-magicbot/architecture.md#106-what-is-new",
+              "heading": "10.6 What is new",
+              "paragraph": "Each row is work with no issue. This document files none.",
+              "hash": "0330c32e58e1"
+            }
+          }
+        ],
+        "source": "the roadmap of #94, §10.6",
+        "link": "../94-bottools-and-magicbot/architecture.md#106-what-is-new"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #101; its run has not started. It starts once #100 and #18 have landed."
+      }
+    },
+    {
       "id": "desktop-manager",
       "group": "After 1.0.0",
       "name": "Desktop manager",
       "system": "kotlinbottools",
       "where": "SpartanUI and SpartanGraphics · not designed",
       "unit": {
-        "n": 18,
+        "n": 24,
         "slug": "desktop-manager",
         "title": "Phase 23 — Desktop manager on SpartanUI and SpartanGraphics (unscheduled)",
         "blockedBy": [],
@@ -8096,16 +8606,17 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "link": "roadmap.md#phase-23--desktop-manager"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #19; its run has not started. It is unscheduled: it waits on SpartanUI and SpartanGraphics holding something usable.",
+        "state": "deferred",
+        "summary": "#19 is no part of #1 any more: it was taken out on 2026-12-26 and stays open by itself, with no place in the order. It waits on SpartanUI and SpartanGraphics holding something usable.",
         "changes": [
           {
-            "what": "#19 leaves #1 when the roadmap of #94 is filed. It stays open by itself, with no place in the order.",
+            "what": "#19 left #1 on 2026-12-26. It stays open by itself, with no place in the order.",
             "why": "It waits on two other repositories, and left here it would be an open part of #1 with no place in the order.",
-            "when": "2026-12-26, the roadmap of #94",
+            "when": "2026-12-26, the filing of the roadmap of #94",
             "link": "../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups"
           }
-        ]
+        ],
+        "issue": 19
       }
     }
   ],
@@ -8419,6 +8930,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       {
         "what": "What #10, #14, #15 and #18 wait for reads as their issues' links have it: #10, #14 and #15 wait for #9 as well, and #18 waits for #16 alone.",
         "when": "2026-12-26"
+      },
+      {
+        "what": "The units read as #1's sub-issues on GitHub: #96 to #101, filed on 2026-12-26, have their Rows, #19 is out of #1, and #9 and #16 carry their amended titles, the #16 Row named for the release alone. The units are numbered anew in their landing order, as #1 lists them. The #16 Row's change named four issues as not filed yet; they are named by their numbers.",
+        "when": "2026-12-27"
       }
     ]
   },
@@ -8550,7 +9065,7 @@ function refHtml(ref,label){
   m=s.match(/^#(\d+)$/); if(m) return ilink(m[1]);
   m=s.match(/^([\w.-]+\/[\w.-]+)#(\d+)$/); if(m) return ilink(m[2],m[1]);
   if(/^https?:\/\//.test(s)) return ext(s,esc(label||s.replace(/^https?:\/\/(www\.)?github\.com\//,"")));
-  m=s.match(/^([\w./-]+\.(?:md|html|json|kt|kts|dsl|txt))(#[\w-]+)?(.*)$/); if(m) return `<a href="${esc(m[1]+(m[2]||""))}">${esc(label||m[1])}</a>${esc(m[3])}`;
+  m=s.match(/^([\w./-]+\.(?:md|html|json|kts|kt|dsl|txt)(?!\w))(#[\w-]+)?(.*)$/); if(m) return `<a href="${esc(m[1]+(m[2]||""))}">${esc(label||m[1])}</a>${esc(m[3])}`;
   m=s.match(/^([\w./-]+\/)$/); if(m) return `<a href="${esc(m[1])}">${esc(label||m[1])}</a>`;
   return rich(s);
 }
@@ -8743,7 +9258,9 @@ const blockerOf=x=>{ if(x&&typeof x==="object"&&Number.isInteger(x.unit)){ const
   const b=ROWS.find(r=>r.unit&&r.unit.issue===x)||null; return {issue:isUnitIssue(x)?x:null,row:b,n:b?b.unit.n:null}; };
 const blockersOf=r=>(r&&r.unit&&r.unit.blockedBy||[]).map(blockerOf);
 const bref=x=>x.issue?ilink(x.issue):`unit ${esc(x.n)}${x.row?` · ${esc(x.row.unit.slug||x.row.id)}`:""}`;
-const unitDeps=r=>blockersOf(r).map(x=>({...x,build:x.row?(unitLanded(x.row)?"clear":(x.row.asBuilt||{}).state==="dropped"?"dropped":"blocking"):undefined,...(ikey(x.issue)[1]?{repo:ikey(x.issue)[1]}:{locality:"local-repository"})}));
+/* a blocker that is no unit of the board and is closed (unit.closedOutside; lib.js readOutside()) holds nothing up */
+const outClosed=(r,x)=>!x.row&&(r.unit.closedOutside||[]).includes(x.issue);
+const unitDeps=r=>blockersOf(r).map(x=>({...x,build:x.row?(unitLanded(x.row)?"clear":(x.row.asBuilt||{}).state==="dropped"?"dropped":"blocking"):outClosed(r,x)?"clear":undefined,...(ikey(x.issue)[1]?{repo:ikey(x.issue)[1]}:{locality:"local-repository"})}));
 const unitHolds=r=>r&&r.unit?ROWS.filter(x=>x.unit&&x!==r&&blockersOf(x).some(b=>b.row===r)).map(x=>({issue:x.unit.issue||null,row:x,n:x.unit.n})):[];
 /* the legend entries of the dependency pills a view drew */
 function depKeys(deps,holds){ const ks=[], bs=new Set(deps.map(x=>x.build).filter(k=>DEP[k])), ls=new Set(deps.map(locOf).filter(Boolean).map(L=>L.k)), hs=new Set(holds.filter(k=>HOLD[k]));
@@ -8881,12 +9398,13 @@ function readingText(r){ const x=readingOf(r); if(!x) return ""; const rp=ikey(r
   if(x.unread) return `its progress is not read on this board: ${esc(rp)}'s own work board has it`;
   return [`in ${esc(rp)}: <b>${esc(readWord(r))}</b>${readGoing(r)&&x.step&&!["halted","escalated"].includes(x.step)?` (${esc(stepLabel(x.step,{}))})`:""}`,x.chain&&x.chain.total?`${esc(x.chain.landed)} of ${plural(x.chain.total,"unit")} of its own landed`:"",x.asOf?`as of ${day(x.asOf)}`:""].filter(Boolean).join(" · "); }
 /* What holds a roadmap's unit back until its run starts (unit.needs, unit.after; plan/RULES.md §3, "A unit held back"; lib.js heldNeeds(), orderWaits()): the
-   published version it waits for with the unit that gives it, and the units it comes after with nothing linking them. */
+   published version it waits for with the unit that gives it, and the units it comes after with nothing linking them, with the work outside the board
+   ({ issue, closed? }) until it is closed. */
 function heldText(r){ if(PLAN.spans!=="repositories"||!r||!r.unit||stateOf(r)!=="pending"||readGoing(r)||(readingOf(r)||{}).status==="landed") return "";
-  const gone=x=>unitLanded(x)||stateOf(x)==="dropped"||(readingOf(x)||{}).status==="landed", nd=(r.unit.needs||[]).filter(x=>x&&x.out!==true), af=(r.unit.after||[]).map(blockerOf).filter(x=>x.row&&x.row!==r&&!gone(x.row));
+  const gone=x=>unitLanded(x)||stateOf(x)==="dropped"||(readingOf(x)||{}).status==="landed", nd=(r.unit.needs||[]).filter(x=>x&&x.out!==true), af=(r.unit.after||[]).filter(x=>x&&x.closed!==true).map(x=>typeof x==="object"&&!("unit" in x)?{issue:x.issue,out:true}:blockerOf(x)).filter(x=>x.out||x.row&&x.row!==r&&!gone(x.row));
   return [...nd.map(x=>`<b>held</b>: waits for ${x.version?`<code>${esc(x.artifact)}:${esc(x.version)}</code>`:`the next version of <code>${esc(x.artifact)}</code>`} to be published, from ${bref(blockerOf(x.from))}`),af.length?`comes after ${af.map(bref).join(", ")}`:""].filter(Boolean).join(" · "); }
 const readingLine=r=>[heldText(r),readingText(r)].filter(Boolean).map(t=>`<div class="run"><span>${t}</span></div>`).join("");
-function openBlockers(r){ if(!r||!r.unit) return []; return blockersOf(r).filter(x=>!(x.row&&unitLanded(x.row))); }
+function openBlockers(r){ if(!r||!r.unit) return []; return blockersOf(r).filter(x=>!(x.row&&unitLanded(x.row))&&!outClosed(r,x)); }
 const isNext=r=>!!NEXT_ROW&&r===NEXT_ROW;
 /* A merged branch is not shown (plan/RULES.md §3, "Branches"): an issue board stops naming its branch once it has landed, and a
    tracking board once its own plan has landed: its wip.step (or the step a halt resumes at) is past "landing", its status is
@@ -9381,7 +9899,7 @@ function ownRun(){ const S=["halted","escalated"].includes(STEP)?WIP.resume:STEP
 const planDocOf=()=>{ const d=(PLAN.documents||[]).find(x=>x&&typeof x.path==="string"&&/(^|\/)plan(-[\w-]+)?\.md(#.*)?$/.test(x.path)); return d?d.path:null; };
 /* A reference written on another board (a unit's mirror, plan/RULES.md §3): a relative path is read from that board's folder, base;
    a place in the file ("plan.md:12") stays after the link, as refHtml() draws it. */
-const refAt=(ref,label,base)=>base&&typeof ref==="string"&&/^[\w.-][\w./-]*\.(?:md|html|json|kt|kts|dsl|txt)(#[\w-]+)?/.test(ref)&&!/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(ref)?refHtml(base+ref,label||ref.replace(/[:#].*$/,"")):refHtml(ref,label);
+const refAt=(ref,label,base)=>base&&typeof ref==="string"&&/^[\w.-][\w./-]*\.(?:md|html|json|kts|kt|dsl|txt)(?!\w)(#[\w-]+)?/.test(ref)&&!/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(ref)?refHtml(base+ref,label||ref.replace(/[:#].*$/,"")):refHtml(ref,label);
 const unitBase=r=>r&&r.unit&&relLink(r.unit.board)&&r.unit.board.includes("/")?r.unit.board.replace(/[^/]*$/,""):"";
 
 /* ---------- Finished steps (plan/RULES.md §3, "Finished steps") ----------
@@ -10908,6 +11426,9 @@ try{ (function(){
   const entryFor=name=>{ const xs=api(); let i=xs.findIndex(x=>x&&x.change==="added"&&namesOf(x).includes(name)); if(i<0) i=xs.findIndex(x=>x&&x.change!=="removed"&&namesOf(x).includes(name)); return i; };
   const seamsAll=()=>{ const D=dumpOf(), out=[]; if(!D) return out; D.dumps.forEach((d,di)=>{ if(d&&d.changed) list(d.seams).forEach(s=>{ if(s&&typeof s.name==="string"&&s.name) out.push({d,di,s,key:"dump-seam:"+(d.path||di)+"|"+s.name}); }); }); return out; };
   const lostOf=d=>({c:num(d.classes&&d.classes.removed),m:num(d.members&&d.members.removed)});
+  /* the classes that stand in another dump than before, their module's: a move, neither lost nor new; what a dump gained and gave, in classes and members */
+  const movedOf=(d,k)=>list(d&&d.moved&&d.moved[k]).filter(x=>x&&typeof x==="object"), movedN=(d,k,f)=>movedOf(d,k).reduce((n,x)=>n+num(x[f]),0);
+  const movedText=d=>[["in","in from"],["out","out to"]].flatMap(([k,w])=>movedOf(d,k).map(x=>`${plural(num(x.classes),"class","classes")} moved ${w} <code>${esc(x.path||"")}</code>`)).join(", ");
   const recorded=()=>api().some(x=>x&&(x.change==="removed"||compatOf("api",x)==="breaking"));
   const callWord=x=>x&&IMP_TIER[x.tier]?IMP_TIER[x.tier]:UNSTATED, implWord=x=>x&&EXT_TIER[x.extendTier]?EXT_TIER[x.extendTier]:UNSTATED;
   const badges=(x,key)=>`<span class="badge tier-call" title="the tier to call it">call · ${esc(callWord(x))}</span><span class="badge tier-implement"${key?` data-sel-key="${esc(key)}"`:""} title="the tier to implement or subclass it">implement · ${esc(implWord(x))}</span>`;
@@ -10918,6 +11439,7 @@ try{ (function(){
     const what=`The dump lost ${plural(lost.c,"class","classes")} and ${plural(lost.m,"member")}`;
     return recorded()?`<div class="dump-check">${pill({g:"!",label:"a recorded removal",cls:"warning"})}<span>${what}; an API entry records a removal or a breaking change.</span></div>`
       :`<div class="dump-check">${pill({g:"✕",label:"an unrecorded removal",cls:"critical"})}<span>${what}, and no API entry records a removal or a breaking change.</span></div>`; }
+  /* the Bar's base is what the dump held, with what moved into it and without what moved out */
   function barHtml(before,added,rm){ const kept=Math.max(0,before-rm), seg=(cls,n)=>n>0?`<i class="${cls}" style="flex:${n} 1 0"></i>`:"";
     return `<div class="dump-bar" role="img" aria-label="members: ${before} at the base, ${added} added, ${rm} removed">${seg("base",kept)}${seg("removed",rm)}${seg("added",added)}</div>`; }
   function seamRow(o){ const s=o.s, ei=entryFor(s.name), x=ei>=0?api()[ei]:null, gate=x?gateOf(x):"", gap=gapOf(x,gate), slug=x?impSlug(x):"";
@@ -10934,7 +11456,8 @@ try{ (function(){
     const top=addC.map(String).filter(n=>!n.includes("$")), fac=top.filter(n=>/Kt$/.test(n)), types=top.filter(n=>!/Kt$/.test(n)), named=new Set(api().flatMap(namesOf)), un=types.filter(n=>!named.has(n));
     const seams=seamsAll().filter(o=>o.di===di);
     return `<div class="dump-card"><div class="dump-labels"><code>${esc(d.path||"")}</code><span>${num(b.lines)} → ${num(a.lines)} lines</span><span><b>${num(b.classes)} → ${num(a.classes)}</b> classes (+${addC.length} −${lost.c})</span><span><b>${num(b.members)} → ${num(a.members)}</b> members (+${addM} −${lost.m})</span></div>`
-      +barHtml(num(b.members),addM,lost.m)
+      +(movedText(d)?`<p class="dump-kinds">${movedText(d)}: not counted as added or removed.</p>`:"")
+      +barHtml(Math.max(0,num(b.members)+movedN(d,"in","members")-movedN(d,"out","members")),addM,lost.m)
       +(kinds.length?`<p class="dump-kinds">New classes: ${esc(kinds.join(" · "))}.</p>`:"")
       +checkHtml(lost)
       +(types.length||fac.length?`<p class="dump-named"><b>Named by an entry:</b> ${types.length-un.length} of the ${plural(types.length,"new top-level type")}${fac.length?` (and ${plural(fac.length,"file facade")} for top-level functions)`:""}.${un.length?` Not named by any entry: ${codes(un)}.`:""}</p>`:"")
@@ -10944,12 +11467,15 @@ try{ (function(){
     if(!D) return !TRACKING&&IMPACT&&landed()?`<div class="dump-block"><p class="dump-lede">The ABI dumps' change is not recorded on this board.</p></div>`:"";
     const C=D.computed||{}, from=C.base&&C.merge?` Read from the dumps at the base <code>${esc(C.base)}</code> and at the merge <code>${esc(C.merge)}</code>.`:"";
     if(!D.dumps.length) return `<div class="dump-block"><p class="dump-lede">No ABI dump in this repository: no figure to draw and nothing for the check to compare.</p></div>`;
-    const ds=D.dumps.filter(d=>d&&typeof d==="object"), ch=ds.filter(d=>d.changed), same=ds.filter(d=>!d.changed);
-    const sameLine=same.length?`${ch.length?`${plural(same.length,"other dump")} did not change`:"The dumps did not change"}: ${same.map(d=>`<code>${esc(d.path||"")}</code> ${plural(num((d.after||{}).classes),"class","classes")}`).join(", ")}; nothing added or removed.`:"";
-    if(!ch.length) return `<div class="dump-block"><div class="dump-card"><p class="dump-lede">${sameLine}${from}</p>${checkHtml({c:0,m:0})}</div></div>`;
+    const ds=D.dumps.filter(d=>d&&typeof d==="object"), ch=ds.filter(d=>d.changed), rest=ds.filter(d=>!d.changed), hasMoved=d=>movedOf(d,"in").length+movedOf(d,"out").length>0, same=rest.filter(d=>!hasMoved(d));
+    /* a dump whose classes only moved: said once, from the dump they moved into; into a changed one, its Card says it */
+    const moves=rest.flatMap(d=>movedOf(d,"in").map(x=>`${plural(num(x.classes),"class","classes")} from <code>${esc(x.path||"")}</code> to <code>${esc(d.path||"")}</code>`)), movedLine=moves.length?`Moved to another module, no declaration changed: ${moves.join("; ")}.`:"";
+    const sameLine=same.length?`${ch.length||movedLine?`${plural(same.length,"other dump")} did not change`:"The dumps did not change"}: ${same.map(d=>`<code>${esc(d.path||"")}</code> ${plural(num((d.after||{}).classes),"class","classes")}`).join(", ")}; nothing added or removed.`:"";
+    if(!ch.length) return `<div class="dump-block"><div class="dump-card"><p class="dump-lede">${[movedLine,sameLine].filter(Boolean).join(" ")}${from}</p>${checkHtml({c:0,m:0})}</div></div>`;
     const newTop=new Set(ch.flatMap(d=>list(d.classes&&d.classes.added).map(String).filter(n=>!n.includes("$"))));
     const notNew=[...new Set(api().filter(x=>x&&x.change==="added"&&x.tier!=="internal").flatMap(namesOf))].filter(n=>!newTop.has(n));
     return `<div class="dump-block"><p class="dump-lede">The ABI dumps compared: what the public surface gained and lost.${from}</p>${ds.map((d,di)=>d.changed?dumpCard(d,D.dumps.indexOf(d)):"").join("")}`
+      +(movedLine?`<p class="dump-lede">${movedLine}</p>`:"")
       +(sameLine?`<p class="dump-lede">${sameLine}</p>`:"")
       +(notNew.length?`<p class="dump-named"><b>Named by an added entry, not a new class in the dump:</b> ${codes(notNew)}.</p>`:"")+`</div>`; }
   function legendHtml(){ const xs=api(), S=seamsAll(), D=dumpOf(), out=[];

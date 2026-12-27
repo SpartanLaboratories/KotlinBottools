@@ -1770,7 +1770,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "title": "List codec",
   "issueTitle": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
   "function": "`TextCodecs.list` (`bottools-core`, `com.spartanlabs.bottools.text`) reads and writes a list whose items another codec holds. Its `parse` turns away an item whose typed text is empty, but not one whose parsed value has an empty stored form, and its `encode` then throws for that list. This breaks the contract of `TextCodec`, by which a value from `parse` is always held, and `writeParsed` throws for what a person typed instead of returning a failure. Only an element codec that a consumer writes is known to reach it. This run corrects `parse`, so that such an item is the list's usual failure, and adds the component test that holds it.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-27T06:12:55Z",
   "parent": null,
   "fixOf": {
@@ -1784,7 +1784,508 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "sha": "f4b27b021115f7510790822ab4f214bb96b22242",
     "date": "2026-12-26"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "14b0a0eecb8cff15ae8774fa3258577ebc136162",
+    "merge": "14b0a0eecb8cff15ae8774fa3258577ebc136162",
+    "pr": 103,
+    "date": "2026-12-27",
+    "at": "2026-12-27T07:09:49Z",
+    "commits": [
+      {
+        "sha": "f1849bb",
+        "at": "2026-12-27T06:26:33Z",
+        "step": "plan"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "f4b27b0",
+        "merge": "14b0a0e",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 35,
+        "add": 11526,
+        "del": 431,
+        "byKind": {
+          "code": {
+            "files": 2,
+            "add": 29,
+            "del": 7
+          },
+          "tests": {
+            "files": 4,
+            "add": 54,
+            "del": 10
+          },
+          "documents": {
+            "files": 7,
+            "add": 277,
+            "del": 0
+          },
+          "boards": {
+            "files": 22,
+            "add": 11166,
+            "del": 414
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 28,
+          "add": 11438,
+          "del": 414,
+          "kinds": {
+            "documents": 272,
+            "boards": 11580
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 15,
+              "add": 11104,
+              "del": 234,
+              "kinds": {
+                "documents": 272,
+                "boards": 11066
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 8,
+                  "add": 9402,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 268,
+                    "boards": 9134
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/",
+                      "files": 8,
+                      "add": 9402,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 268,
+                        "boards": 9134
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/94-bottools-and-magicbot/",
+                  "files": 4,
+                  "add": 67,
+                  "del": 33,
+                  "kinds": {
+                    "documents": 4,
+                    "boards": 96
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 13,
+              "add": 334,
+              "del": 180,
+              "kinds": {
+                "boards": 514
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/text-codecs/",
+                  "files": 4,
+                  "add": 106,
+                  "del": 76,
+                  "kinds": {
+                    "boards": 182
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/settings/",
+                  "files": 4,
+                  "add": 36,
+                  "del": 40,
+                  "kinds": {
+                    "boards": 76
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 6,
+          "add": 83,
+          "del": 17,
+          "kinds": {
+            "code": 36,
+            "tests": 64
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 6,
+              "add": 83,
+              "del": 17,
+              "kinds": {
+                "code": 36,
+                "tests": 64
+              },
+              "system": null,
+              "systems": 1,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 4,
+                  "add": 54,
+                  "del": 10,
+                  "kinds": {
+                    "tests": 64
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 4,
+                      "add": 54,
+                      "del": 10,
+                      "kinds": {
+                        "tests": 64
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 2,
+                  "add": 29,
+                  "del": 7,
+                  "kinds": {
+                    "code": 36
+                  },
+                  "system": "text-codecs",
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 2,
+                      "add": 29,
+                      "del": 7,
+                      "kinds": {
+                        "code": 36
+                      },
+                      "system": "text-codecs"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/dashboard.html",
+          "add": 6851,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/plan.js",
+          "add": 1143,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/plan.json",
+          "add": 1140,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 545,
+          "del": 67,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 545,
+          "del": 67,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 545,
+          "del": 67,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/plan.md",
+          "add": 163,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 96,
+          "del": 32,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 84,
+          "del": 20,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/text-codecs/index.html",
+          "add": 53,
+          "del": 38,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/final-implementation.md",
+          "add": 88,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/text-codecs/content.json",
+          "add": 43,
+          "del": 29,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/settings/index.html",
+          "add": 18,
+          "del": 20,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/94-bottools-and-magicbot/dashboard.html",
+          "add": 21,
+          "del": 11,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/94-bottools-and-magicbot/plan.js",
+          "add": 21,
+          "del": 11,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/94-bottools-and-magicbot/plan.json",
+          "add": 21,
+          "del": 11,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/ListCodec.kt",
+          "add": 26,
+          "del": 5,
+          "bin": false,
+          "kind": "code",
+          "system": "text-codecs"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecsListTest.kt",
+          "add": 19,
+          "del": 3,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/text/CleaningCodec.kt",
+          "add": 21,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/settings/content.json",
+          "add": 9,
+          "del": 11,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/text/TextCodecsGatingTest.kt",
+          "add": 13,
+          "del": 2,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/settings/state.json",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/text-codecs/state.json",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 5,
+          "del": 5,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/consequences.md",
+          "add": 7,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/setting/SettingTextAccessTest.kt",
+          "add": 1,
+          "del": 5,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 5,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/TextCodecs.kt",
+          "add": 3,
+          "del": 2,
+          "bin": false,
+          "kind": "code",
+          "system": "text-codecs"
+        },
+        {
+          "path": "docs/dashboards/text-codecs/workspace.dsl",
+          "add": 3,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/consequences.md",
+          "add": 5,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/consequences.md",
+          "add": 5,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/settings/workspace.dsl",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/94-bottools-and-magicbot/consequences.md",
+          "add": 4,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "text-codecs",
@@ -1796,10 +2297,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-27T06:36:11Z",
-    "updated": "2026-12-27T06:58:38Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-27T07:31:08Z",
+    "updated": "2026-12-27T07:31:08Z",
+    "detail": "Landed in PR #103.",
     "steps": [
       "sizing",
       "plan",
@@ -1812,9 +2313,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -1823,9 +2322,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-27T06:58:38Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-27T07:31:08Z"
     },
     "history": {
       "sizing": [
@@ -1989,6 +2487,99 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-27T06:36:11Z",
+          "ended": "2026-12-27T07:00:10Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-27T06:58:38Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-27T06:36:43Z",
+                "finished": "2026-12-27T06:40:21Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-27T06:40:21Z",
+                "finished": "2026-12-27T06:45:46Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-27T06:45:46Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-27T06:40:21Z",
+                "finished": "2026-12-27T06:45:46Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-27T06:45:46Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-27T06:45:46Z",
+                "finished": "2026-12-27T06:54:29Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-27T06:54:29Z",
+                "finished": "2026-12-27T06:58:38Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-27T07:00:10Z",
+          "ended": "2026-12-27T07:00:58Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-27T07:00:10Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-27T07:00:58Z",
+          "ended": "2026-12-27T07:31:08Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-27T07:00:58Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        }
       ]
     },
     "next": null,
@@ -2104,6 +2695,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-27",
       "ref": "plan.md",
       "note": "one change with no stages: the check in `parse`, its component test, the changelog entry and the closed marks on the earlier records"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-27",
+      "ref": "PR #103",
+      "note": "merged as 14b0a0e"
     }
   ],
   "trail": [
@@ -2177,6 +2775,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-27",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Landed in PR #103, merge 14b0a0e",
+      "ref": "PR #103"
     }
   ],
   "rows": [
@@ -2685,7 +3299,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "A bug fix with no change to the public API. A list codec's `parse` returns its usual failure for a typed item that the list could not store, where it returned a list that `encode` then refused. Only a list over an element codec of a consumer's own can see the difference. Nothing is published, and the version stays at `1.0.0-SNAPSHOT`.",
     "none": null,
     "release": {
@@ -2724,8 +3338,167 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "api": [],
     "conversion": [],
     "changes": [],
-    "source": "plan.md, Risks",
-    "link": "plan.md#risks"
+    "source": "final-implementation.md, The code and CHANGELOG and version; plan.md, Risks",
+    "link": "plan.md#risks",
+    "dump": {
+      "computed": {
+        "base": "f4b27b0",
+        "merge": "14b0a0e",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": false,
+          "before": {
+            "lines": 769,
+            "classes": 86,
+            "members": 511
+          },
+          "after": {
+            "lines": 769,
+            "classes": 86,
+            "members": 511
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-27T06:36:11Z",

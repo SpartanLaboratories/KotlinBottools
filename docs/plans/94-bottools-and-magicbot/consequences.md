@@ -82,6 +82,12 @@ one lands, a line here links to it.
 - `list-codec` ([#91](https://github.com/SpartanLaboratories/KotlinBottools/issues/91)), fixed on the branch
   `fix/issue-91-list-codec`: [its as-built record](../1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/final-implementation.md).
   It leaves nothing for a later unit.
+- `site-headers` ([#83](https://github.com/SpartanLaboratories/KotlinBottools/issues/83) with
+  [#85](https://github.com/SpartanLaboratories/KotlinBottools/issues/85)), fixed on the branch
+  `fix/issue-83-site-headers`:
+  [its as-built record](../1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/final-implementation.md).
+  `magicbot-site` takes its theme from these stylesheets; the reference's still has the narrow header's two layout faults
+  ([#104](https://github.com/SpartanLaboratories/KotlinBottools/issues/104)).
 
 ## 6. Neighbouring issues
 

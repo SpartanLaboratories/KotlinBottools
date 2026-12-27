@@ -140,10 +140,14 @@ img { max-width: 100%; height: auto; }
   letter-spacing: .04em; text-transform: uppercase;
 }
 .brand:hover { text-decoration: none; color: var(--accent); }
-/* Square logo over a soft bronze glow. No border-radius: it would clip the logo's corners. */
+/* Square logo over a soft bronze glow, with a cream outline that follows its shape so the navy
+   lettering stays legible on the dark header. No border-radius: it would clip the logo's corners. */
 .brand-mark {
   width: 56px; height: 56px; flex: none; display: block;
   background: var(--logo-glow) center / 100% 100% no-repeat;
+  /* The blur is narrow enough to stay an outline at the logo's 56px, and the cream nearly opaque so
+     that the navy word stands out. */
+  filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9));
 }
 .brand-version {
   font: 600 .7rem/1 var(--mono);

@@ -140,3 +140,7 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 
 - `TextCodecs.list`: `parse` returns the list's failure for a typed item whose value the element codec stores as the
   empty text or refuses to encode, instead of a list that `encode` then refused.
+- The project site and the API reference: the header's logo has a cream outline, so that its word "SPARTAN" can be read on
+  the dark header.
+- The API reference: below 900 px the version and the theme and search buttons in the header no longer stand on flat
+  blocks.

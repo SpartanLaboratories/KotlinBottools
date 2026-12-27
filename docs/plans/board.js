@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-27T06:54:48Z",
+  "generated": "2026-12-27T17:40:22Z",
   "asOf": "2026-12-27",
   "tree": {
     "ref": "main",
-    "sha": "7374992"
+    "sha": "709fd73"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -212,9 +212,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "3 of 18 units landed; #5 up next.",
+      "detail": "24 of 24 units filed as sub-issues.",
       "since": "2026-11-07T07:05:00Z",
-      "updated": "2026-12-25T20:56:59Z",
+      "updated": "2026-12-26T07:16:15Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -223,14 +223,14 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": {
         "state": "partial",
         "landed": 3,
-        "total": 18
+        "total": 23
       },
       "active": false,
       "chain": {
-        "total": 18,
+        "total": 23,
         "landed": 3,
         "dropped": 0,
-        "deferred": 0,
+        "deferred": 1,
         "left": 0,
         "planned": false,
         "done": false,
@@ -291,62 +291,92 @@ window.dashboardLive&&window.dashboardLive("board",
           },
           {
             "n": 9,
+            "issue": 96,
+            "name": "What MagicBot's design still needs",
+            "state": "todo"
+          },
+          {
+            "n": 10,
             "issue": 10,
             "name": "Stats provider framework",
             "state": "todo"
           },
           {
-            "n": 10,
+            "n": 11,
             "issue": 11,
             "name": "Reaction-roles plugin",
             "state": "todo"
           },
           {
-            "n": 11,
+            "n": 12,
             "issue": 12,
             "name": "Math plugin",
             "state": "todo"
           },
           {
-            "n": 12,
+            "n": 13,
             "issue": 13,
             "name": "Admin plugin",
             "state": "todo"
           },
           {
-            "n": 13,
+            "n": 14,
             "issue": 14,
             "name": "Weather plugin",
             "state": "todo"
           },
           {
-            "n": 14,
+            "n": 15,
             "issue": 15,
             "name": "Feeds plugin",
             "state": "todo"
           },
           {
-            "n": 15,
-            "issue": 16,
-            "name": "Release 1.0.0 and archive the predecessors",
+            "n": 16,
+            "issue": 97,
+            "name": "Ready for 1.0.0",
             "state": "todo"
           },
           {
-            "n": 16,
+            "n": 17,
+            "issue": 16,
+            "name": "Release 1.0.0",
+            "state": "todo"
+          },
+          {
+            "n": 18,
+            "issue": 98,
+            "name": "The predecessors archived",
+            "state": "todo"
+          },
+          {
+            "n": 19,
             "issue": 17,
             "name": "Published test fixtures",
             "state": "todo"
           },
           {
-            "n": 17,
+            "n": 20,
+            "issue": 99,
+            "name": "The test fixtures released",
+            "state": "todo"
+          },
+          {
+            "n": 21,
+            "issue": 100,
+            "name": "Two capabilities out of Experimental",
+            "state": "todo"
+          },
+          {
+            "n": 22,
             "issue": 18,
             "name": "Poker plugin",
             "state": "todo"
           },
           {
-            "n": 18,
-            "issue": 19,
-            "name": "Desktop manager",
+            "n": 23,
+            "issue": 101,
+            "name": "The poker plugin released",
             "state": "todo"
           }
         ]
@@ -2220,6 +2250,68 @@ window.dashboardLive&&window.dashboardLive("board",
       "order": 8
     },
     {
+      "issue": 96,
+      "title": "What MagicBot's design still needs from the library",
+      "state": "OPEN",
+      "created": "2026-12-26",
+      "parent": 1,
+      "waitsOn": [
+        {
+          "issue": 9,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 8,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 7,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 6,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 5,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 97,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "kotlinbottools",
+      "step": null,
+      "detail": "Filed as #96, a tracking issue; its run has not started. It starts once #5, #6, #7, #8 and #9 have landed, and comes after MagicBot's design.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "KotlinBottools",
+      "run": null,
+      "group": "1",
+      "order": 9
+    },
+    {
       "issue": 10,
       "title": "Phase 7 — Stats provider framework: provider SPI, account links, match tracker and game news",
       "state": "OPEN",
@@ -2302,7 +2394,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "systemName": "Stats framework",
       "run": null,
       "group": "1",
-      "order": 9
+      "order": 10
     },
     {
       "issue": 11,
@@ -2357,7 +2449,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "systemName": "Plugins",
       "run": null,
       "group": "1",
-      "order": 10
+      "order": 11
     },
     {
       "issue": 12,
@@ -2406,7 +2498,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "systemName": "Plugins",
       "run": null,
       "group": "1",
-      "order": 11
+      "order": 12
     },
     {
       "issue": 13,
@@ -2455,7 +2547,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "systemName": "Plugins",
       "run": null,
       "group": "1",
-      "order": 12
+      "order": 13
     },
     {
       "issue": 14,
@@ -2516,7 +2608,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "systemName": "Plugins",
       "run": null,
       "group": "1",
-      "order": 13
+      "order": 14
     },
     {
       "issue": 15,
@@ -2577,7 +2669,151 @@ window.dashboardLive&&window.dashboardLive("board",
       "systemName": "Plugins",
       "run": null,
       "group": "1",
-      "order": 14
+      "order": 15
+    },
+    {
+      "issue": 97,
+      "title": "Ready for 1.0.0: the tiers settled and `legacy/` removed",
+      "state": "OPEN",
+      "created": "2026-12-26",
+      "parent": 1,
+      "waitsOn": [
+        {
+          "issue": 5,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 4,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 3,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 2,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 89,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 15,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 14,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 13,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 12,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 11,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 10,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 96,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 9,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 8,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 7,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 6,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 5,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 10,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 16,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "kotlinbottools",
+      "step": null,
+      "detail": "Filed as #97; its run has not started. It starts once #5 to #15, #89 and #96 have landed, and SpartanLaboratories/MagicBot#2 to SpartanLaboratories/MagicBot#5 with them.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "KotlinBottools",
+      "run": null,
+      "group": "1",
+      "order": 16
     },
     {
       "issue": 16,
@@ -2769,7 +3005,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": "kotlinbottools",
       "step": null,
-      "detail": "Filed as #16; its run has not started. It starts once #5, #6, #7, #8, #9, #10, #11, #12, #13, #14 and #15 have landed.",
+      "detail": "Filed as #16; its run has not started. It starts once #97 has landed with everything it waits for, and SpartanLaboratories/.github#47 and SpartanLaboratories/MagicBot#10, the live check, have landed.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
@@ -2779,7 +3015,40 @@ window.dashboardLive&&window.dashboardLive("board",
       "systemName": "KotlinBottools",
       "run": null,
       "group": "1",
-      "order": 15
+      "order": 17
+    },
+    {
+      "issue": 98,
+      "title": "Archive the predecessor repositories",
+      "state": "OPEN",
+      "created": "2026-12-26",
+      "parent": 1,
+      "waitsOn": [
+        {
+          "issue": 11,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        }
+      ],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "kotlinbottools",
+      "step": null,
+      "detail": "Filed as #98; its run has not started. It starts once SpartanLaboratories/MagicBot#11, MagicBot `1.0.0`, has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "KotlinBottools",
+      "run": null,
+      "group": "1",
+      "order": 18
     },
     {
       "issue": 17,
@@ -2817,7 +3086,92 @@ window.dashboardLive&&window.dashboardLive("board",
       "systemName": "KotlinBottools",
       "run": null,
       "group": "1",
-      "order": 16
+      "order": 19
+    },
+    {
+      "issue": 99,
+      "title": "Release the published test fixtures to Maven Central",
+      "state": "OPEN",
+      "created": "2026-12-26",
+      "parent": 1,
+      "waitsOn": [
+        {
+          "issue": 17,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 12,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "kotlinbottools",
+      "step": null,
+      "detail": "Filed as #99; its run has not started. It starts once #17 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "KotlinBottools",
+      "run": null,
+      "group": "1",
+      "order": 20
+    },
+    {
+      "issue": 100,
+      "title": "The economy and achievements capabilities leave Experimental",
+      "state": "OPEN",
+      "created": "2026-12-26",
+      "parent": 1,
+      "waitsOn": [
+        {
+          "issue": 8,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 7,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 101,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "stats-framework",
+      "step": null,
+      "detail": "Filed as #100; its run has not started. It starts once SpartanLaboratories/MagicBot#7 and SpartanLaboratories/MagicBot#8 have landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Stats framework",
+      "run": null,
+      "group": "1",
+      "order": 21
     },
     {
       "issue": 18,
@@ -2855,22 +3209,42 @@ window.dashboardLive&&window.dashboardLive("board",
       "systemName": "Plugins",
       "run": null,
       "group": "1",
-      "order": 17
+      "order": 22
     },
     {
-      "issue": 19,
-      "title": "Phase 23 — Desktop manager on SpartanUI and SpartanGraphics (unscheduled)",
+      "issue": 101,
+      "title": "Release the poker plugin and the two settled capabilities to Maven Central",
       "state": "OPEN",
-      "created": "2026-10-20",
+      "created": "2026-12-26",
       "parent": 1,
-      "waitsOn": [],
-      "blocks": [],
+      "waitsOn": [
+        {
+          "issue": 18,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 100,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 13,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
       "board": null,
       "folder": null,
       "branch": null,
       "system": "kotlinbottools",
       "step": null,
-      "detail": "Filed as #19; its run has not started. It is unscheduled: it waits on SpartanUI and SpartanGraphics holding something usable.",
+      "detail": "Filed as #101; its run has not started. It starts once #100 and #18 have landed.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
@@ -2880,7 +3254,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "systemName": "KotlinBottools",
       "run": null,
       "group": "1",
-      "order": 18
+      "order": 23
     },
     {
       "issue": 94,
@@ -2924,8 +3298,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 91,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-27T07:09:50Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -2955,26 +3331,26 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [],
       "board": "94-bottools-and-magicbot/dashboard.html",
       "folder": "94-bottools-and-magicbot/",
-      "branch": "docs/issue-94-bottools-and-magicbot",
+      "branch": null,
       "system": null,
-      "step": "document",
-      "detail": "Document: 3 of 3 stages done; every stage done.",
-      "since": "2026-12-26T06:25:06Z",
-      "updated": "2026-12-26T06:55:04Z",
+      "step": "implementation",
+      "detail": "2 of 9 units landed; #83, #1 in progress; SpartanLaboratories/.github#47 up next.",
+      "since": "2026-12-26T16:22:39Z",
+      "updated": "2026-12-27T07:09:49Z",
       "qa": [],
       "qaMax": 3,
-      "status": "planning",
+      "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
-        "state": "planned",
-        "landed": 0,
+        "state": "partial",
+        "landed": 2,
         "total": 9
       },
       "active": false,
       "chain": {
         "total": 9,
-        "landed": 0,
+        "landed": 2,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -2982,8 +3358,8 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 91,
-            "slug": "list-codec",
+            "issue": 83,
+            "slug": "site-headers",
             "step": "document"
           },
           {
@@ -2993,7 +3369,8 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "next": {
-          "issue": null,
+          "issue": 47,
+          "repo": "SpartanLaboratories/.github",
           "slug": "snapshots",
           "blockedBy": []
         },
@@ -3003,11 +3380,12 @@ window.dashboardLive&&window.dashboardLive("board",
             "issue": 36,
             "repo": "SpartanLaboratories/.github",
             "name": "The release process and the publishing plugin",
-            "state": "todo"
+            "state": "done"
           },
           {
             "n": 2,
-            "issue": null,
+            "issue": 47,
+            "repo": "SpartanLaboratories/.github",
             "name": "A library's snapshots, published on a schedule",
             "state": "todo"
           },
@@ -3022,13 +3400,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 4,
             "issue": 91,
             "name": "`TextCodecs.list` and an item whose stored form is empty",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 5,
             "issue": 83,
             "name": "The logo and the version row on the site's dark headers",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 6,
@@ -8348,23 +8726,111 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/dashboard.html",
+      "folder": "1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/",
+      "branch": "fix/issue-83-site-headers",
       "system": "build-and-ci-skeleton",
-      "step": null,
-      "detail": "",
-      "qa": [],
-      "status": "not-started",
-      "tracker": {
-        "branch": null,
-        "pr": null
-      },
-      "active": false,
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-27T17:16:38Z",
+      "updated": "2026-12-27T17:40:02Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "approved",
+          "date": "2026-12-27",
+          "at": "2026-12-27T17:16:38Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          }
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": 29,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Build and CI skeleton",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-27T14:41:09Z",
+            "to": "2026-12-27T14:57:27Z",
+            "ms": 978000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-27T16:59:28Z",
+            "to": "2026-12-27T17:02:08Z",
+            "ms": 160000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-27T17:02:08Z",
+            "to": "2026-12-27T17:04:25Z",
+            "ms": 137000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-27T17:04:25Z",
+            "to": "2026-12-27T17:14:00Z",
+            "ms": 575000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 50,
+            "from": "2026-12-27T17:14:00Z",
+            "to": "2026-12-27T17:16:38Z",
+            "ms": 158000
+          }
+        ],
+        "activeMs": 2008000,
+        "untimed": 1,
+        "rows": 7,
+        "asBuilt": {
+          "as-planned": 5,
+          "pending": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "approved",
+            "at": "2026-12-27T17:16:38Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-27T14:41:09Z",
+        "merged": null
+      },
       "group": "other",
       "order": 21
     },
@@ -8431,7 +8897,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 91,
       "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-25",
       "parent": null,
       "waitsOn": [],
@@ -8439,17 +8906,17 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 94,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/dashboard.html",
       "folder": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/",
-      "branch": "fix/issue-91-list-codec",
+      "branch": null,
       "system": "text-codecs",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-27T06:36:11Z",
-      "updated": "2026-12-27T06:54:29Z",
+      "step": "landed",
+      "detail": "Landed in PR #103.",
+      "since": "2026-12-27T07:31:08Z",
+      "updated": "2026-12-27T07:31:08Z",
       "qa": [
         {
           "pass": 1,
@@ -8483,15 +8950,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": 67,
-      "landed": null,
+      "landed": {
+        "pr": 103,
+        "merge": "14b0a0eecb8cff15ae8774fa3258577ebc136162",
+        "version": null,
+        "date": "2026-12-27"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Text parsing and codecs",
       "run": {
         "visits": [
@@ -8548,9 +9020,36 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-27T06:34:08Z",
             "to": "2026-12-27T06:36:11Z",
             "ms": 123000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-27T06:36:11Z",
+            "to": "2026-12-27T07:00:10Z",
+            "ms": 1439000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-27T07:00:10Z",
+            "to": "2026-12-27T07:00:58Z",
+            "ms": 48000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-27T07:00:58Z",
+            "to": "2026-12-27T07:09:49Z",
+            "ms": 531000
           }
         ],
-        "activeMs": 1396000,
+        "activeMs": 3414000,
         "untimed": 1,
         "rows": 4,
         "asBuilt": {
@@ -8580,7 +9079,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-27T06:12:55Z",
-        "merged": null
+        "merged": "2026-12-27T07:09:49Z"
       },
       "group": "other",
       "order": 23
@@ -8750,7 +9249,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 91,
           "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 67,
@@ -8782,6 +9282,15 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 104,
+      "title": "Below 900 px the API reference's header cuts the logo's top edge and starts the version at the screen's edge",
+      "labels": [
+        "type: bug"
+      ],
+      "created": "2026-12-27",
+      "system": "build-and-ci-skeleton"
+    },
     {
       "issue": 102,
       "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
