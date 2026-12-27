@@ -145,6 +145,8 @@ img { max-width: 100%; height: auto; }
 .brand-mark {
   width: 56px; height: 56px; flex: none; display: block;
   background: var(--logo-glow) center / 100% 100% no-repeat;
+  /* The blur is narrow enough to stay an outline at the logo's 56px, and the cream nearly opaque so
+     that the navy word stands out. */
   filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9));
 }
 .brand-version {

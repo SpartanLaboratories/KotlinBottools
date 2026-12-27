@@ -243,6 +243,8 @@ code.block.monospace {
     /* No border-radius: it would clip the logo's corners. The glow already fades out
        before the box edge, so the square box never shows. */
     border-radius: 0;
+    /* The blur is narrow enough to stay an outline at the logo's 56px, and the cream nearly opaque
+       so that the navy word stands out. */
     filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9));
 }
 

@@ -21,8 +21,7 @@ import org.junit.jupiter.api.Test
  * - the version and the buttons of the reference's header have no background of their own, so that below
  *   900px, where Dokka moves them to a second row and paints them flat, the header shows through.
  *
- * The stylesheets are read with [ModuleSource], by their shape: a rule's selector starts its line. The tests
- * hold the declarations, not how a browser paints them. They start no build.
+ * The tests hold the declarations, not how a browser paints them. They start no build.
  */
 class HeaderStylesheetNonFunctionalTest {
 
@@ -37,6 +36,8 @@ class HeaderStylesheetNonFunctionalTest {
 
     @Test
     fun `each rule that paints the logo outlines it in cream`() {
+        // The reference has two `.library-name--link:before` rules; only the one that paints the logo names
+        // `--dokka-logo-image-url`.
         val painted = rules(site, ".brand-mark") +
             rules(reference, ".library-name--link:before").filter { "--dokka-logo-image-url" in it }
 
