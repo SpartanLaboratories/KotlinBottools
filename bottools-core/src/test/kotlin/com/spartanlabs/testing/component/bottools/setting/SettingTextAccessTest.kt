@@ -22,6 +22,7 @@ import com.spartanlabs.testing.support.bottools.storage.UNSTORABLE_TEXTS
 import com.spartanlabs.testing.support.bottools.storage.assertCancelled
 import com.spartanlabs.testing.support.bottools.storage.assertNotFound
 import com.spartanlabs.testing.support.bottools.text.AnyTextCodec
+import com.spartanlabs.testing.support.bottools.text.CleaningCodec
 import com.spartanlabs.testing.support.bottools.text.CodecCase
 import com.spartanlabs.testing.support.bottools.text.Shade
 //endregion
@@ -257,11 +258,6 @@ class SettingTextAccessTest {
     // Takes every text as it is typed, where AnyTextCodec's inherited parse trims it.
     private object AsTypedCodec : TextCodec<String> by AnyTextCodec {
         override fun parse(input: String): Result<String> = Result.success(input)
-    }
-
-    // Takes U+0000 out of a typed text, so that the typed text breaks the store's rule and the stored text does not.
-    private object CleaningCodec : TextCodec<String> by AnyTextCodec {
-        override fun parse(input: String): Result<String> = Result.success(input.replace("\u0000", ""))
     }
 
     private object UnshownCodec : TextCodec<String> by AnyTextCodec {

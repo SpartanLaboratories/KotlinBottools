@@ -6,6 +6,7 @@ import com.spartanlabs.bottools.failure.ValueFormatException
 import com.spartanlabs.bottools.id.UserId
 import com.spartanlabs.bottools.text.TextCodecs
 import com.spartanlabs.bottools.text.TextParser
+import com.spartanlabs.testing.support.bottools.text.CleaningCodec
 import com.spartanlabs.testing.support.bottools.text.CodecCase
 import com.spartanlabs.testing.support.bottools.text.Shade
 //endregion
@@ -30,8 +31,9 @@ import kotlin.test.assertIs
  * Gating tests - the smoke cases of the text parsing vocabulary: every supplied codec, through [CodecCase.ALL], stores
  * its first value, reads it back and shows it so a person can type it again, and rejects its invalid texts with its
  * phrase alone; `parse` reads a mention, a yes-or-no word and a leading `+`; a lambda is a parser and a failure says
- * what was expected and never the input; every supplied codec, through [CodecCase.ALL], refuses the values it cannot
- * hold; and a factory of each family refuses an argument it cannot use. The component tests hold the rest.
+ * what was expected and never the input; a list's `parse` refuses an item whose stored form is empty; every supplied
+ * codec, through [CodecCase.ALL], refuses the values it cannot hold; and a factory of each family refuses an argument it
+ * cannot use. The component tests hold the rest.
  */
 class TextCodecsGatingTest {
 
@@ -60,6 +62,15 @@ class TextCodecsGatingTest {
         assertIs<ValueFormatException>(failure)
         assertEquals("a whole number from 1 to 10", failure.expected)
         assertFalse(failure.message.orEmpty().contains(CodecCase.SENTINEL))
+    }
+
+    @Test
+    fun `a list's parse refuses an item whose stored form is empty`() {
+        val texts = TextCodecs.list(CleaningCodec, 0..3)
+        val failure = texts.parse("\u0000").exceptionOrNull()
+
+        assertIs<ValueFormatException>(failure)
+        assertEquals(texts.expects, failure.expected)
     }
 
     @Test

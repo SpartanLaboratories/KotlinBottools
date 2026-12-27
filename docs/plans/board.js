@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-26T06:54:04Z",
-  "asOf": "2026-12-26",
+  "generated": "2026-12-27T06:54:48Z",
+  "asOf": "2026-12-27",
   "tree": {
     "ref": "main",
-    "sha": "7045f8f"
+    "sha": "7374992"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -200,7 +200,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "created": "2026-10-20",
       "parent": null,
       "waitsOn": [],
-      "blocks": [],
+      "blocks": [
+        {
+          "issue": 94,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
       "board": "1-bottools-consolidation/dashboard.html",
       "folder": "1-bottools-consolidation/",
       "branch": null,
@@ -1762,6 +1768,22 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "blocks": [
         {
+          "issue": 97,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 96,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 1,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 16,
           "state": "OPEN",
           "hold": "blocks"
@@ -1824,6 +1846,22 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "blocks": [
+        {
+          "issue": 97,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 96,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 1,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
         {
           "issue": 5,
           "repo": "SpartanLaboratories/MagicBot",
@@ -1912,6 +1950,22 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "blocks": [
+        {
+          "issue": 97,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 96,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 1,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
         {
           "issue": 5,
           "repo": "SpartanLaboratories/MagicBot",
@@ -2011,6 +2065,22 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "blocks": [
         {
+          "issue": 97,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 96,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 1,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 2,
           "repo": "SpartanLaboratories/MagicBot",
           "state": "OPEN",
@@ -2061,7 +2131,7 @@ window.dashboardLive&&window.dashboardLive("board",
     },
     {
       "issue": 9,
-      "title": "Phase 6b — WebTools adapter: the internal adapter, composite build, strict pin, alignment checks and CI lanes",
+      "title": "Phase 6b — WebTools adapter: the internal adapter, strict pins and alignment checks",
       "state": "OPEN",
       "created": "2026-10-20",
       "parent": 1,
@@ -2083,6 +2153,28 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "blocks": [
+        {
+          "issue": 2,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 97,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 96,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 1,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
         {
           "issue": 3,
           "repo": "SpartanLaboratories/MagicBot",
@@ -2155,6 +2247,11 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "blocks": [
         {
+          "issue": 97,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 8,
           "repo": "SpartanLaboratories/MagicBot",
           "state": "OPEN",
@@ -2223,6 +2320,17 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "blocks": [
         {
+          "issue": 5,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 97,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 4,
           "repo": "SpartanLaboratories/MagicBot",
           "state": "OPEN",
@@ -2267,6 +2375,17 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "blocks": [
         {
+          "issue": 5,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 97,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 16,
           "state": "OPEN",
           "hold": "blocks"
@@ -2304,6 +2423,17 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "blocks": [
+        {
+          "issue": 5,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 97,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
         {
           "issue": 16,
           "state": "OPEN",
@@ -2355,6 +2485,17 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "blocks": [
         {
+          "issue": 5,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 97,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 16,
           "state": "OPEN",
           "hold": "blocks"
@@ -2405,6 +2546,17 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "blocks": [
         {
+          "issue": 5,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 97,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 16,
           "state": "OPEN",
           "hold": "blocks"
@@ -2429,11 +2581,37 @@ window.dashboardLive&&window.dashboardLive("board",
     },
     {
       "issue": 16,
-      "title": "Phase 17 — Release 1.0.0 to Maven Central and archive the predecessor repositories",
+      "title": "Phase 17 — Release 1.0.0 to Maven Central",
       "state": "OPEN",
       "created": "2026-10-20",
       "parent": 1,
       "waitsOn": [
+        {
+          "issue": 10,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 47,
+          "repo": "SpartanLaboratories/.github",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 89,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 97,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
         {
           "issue": 5,
           "repo": "SpartanLaboratories/MagicBot",
@@ -2564,6 +2742,12 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "blocks": [
         {
+          "issue": 11,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 6,
           "repo": "SpartanLaboratories/MagicBot",
           "state": "OPEN",
@@ -2611,7 +2795,13 @@ window.dashboardLive&&window.dashboardLive("board",
           "locality": "local-repository"
         }
       ],
-      "blocks": [],
+      "blocks": [
+        {
+          "issue": 99,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
       "board": null,
       "folder": null,
       "branch": null,
@@ -2643,7 +2833,13 @@ window.dashboardLive&&window.dashboardLive("board",
           "locality": "local-repository"
         }
       ],
-      "blocks": [],
+      "blocks": [
+        {
+          "issue": 101,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
       "board": null,
       "folder": null,
       "branch": null,
@@ -2693,16 +2889,78 @@ window.dashboardLive&&window.dashboardLive("board",
       "created": "2026-12-25",
       "parent": null,
       "spans": "repositories",
-      "waitsOn": [],
+      "waitsOn": [
+        {
+          "issue": 9,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 1,
+          "repo": "SpartanLaboratories/MagicBot",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 1,
+          "state": "OPEN",
+          "build": "clear",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 89,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 83,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 91,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 67,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 47,
+          "repo": "SpartanLaboratories/.github",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T16:22:40Z",
+          "build": "clear",
+          "locality": "local-organization"
+        }
+      ],
       "blocks": [],
       "board": "94-bottools-and-magicbot/dashboard.html",
       "folder": "94-bottools-and-magicbot/",
       "branch": "docs/issue-94-bottools-and-magicbot",
       "system": null,
       "step": "document",
-      "detail": "Document: 2 of 3 stages done; Document commit current.",
+      "detail": "Document: 3 of 3 stages done; every stage done.",
       "since": "2026-12-26T06:25:06Z",
-      "updated": "2026-12-26T06:53:48Z",
+      "updated": "2026-12-26T06:55:04Z",
       "qa": [],
       "qaMax": 3,
       "status": "planning",
@@ -2724,15 +2982,19 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
+            "issue": 91,
+            "slug": "list-codec",
+            "step": "document"
+          },
+          {
             "issue": 1,
             "slug": "bottools",
             "step": "implementation"
           }
         ],
         "next": {
-          "issue": 36,
-          "repo": "SpartanLaboratories/.github",
-          "slug": "release-process",
+          "issue": null,
+          "slug": "snapshots",
           "blockedBy": []
         },
         "units": [
@@ -2760,7 +3022,7 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 4,
             "issue": 91,
             "name": "`TextCodecs.list` and an item whose stored form is empty",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 5,
@@ -8079,7 +8341,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "created": "2026-12-24",
       "parent": null,
       "waitsOn": [],
-      "blocks": [],
+      "blocks": [
+        {
+          "issue": 94,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
       "board": null,
       "folder": null,
       "branch": null,
@@ -8110,12 +8378,29 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 36,
           "repo": "SpartanLaboratories/.github",
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T16:22:40Z",
+          "build": "clear",
           "locality": "local-organization"
         }
       ],
       "blocks": [
+        {
+          "issue": 16,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 97,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 94,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
         {
           "issue": 65,
           "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
@@ -8150,24 +8435,153 @@ window.dashboardLive&&window.dashboardLive("board",
       "created": "2026-12-25",
       "parent": null,
       "waitsOn": [],
-      "blocks": [],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "blocks": [
+        {
+          "issue": 94,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/dashboard.html",
+      "folder": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/",
+      "branch": "fix/issue-91-list-codec",
       "system": "text-codecs",
-      "step": null,
-      "detail": "",
-      "qa": [],
-      "status": "not-started",
-      "tracker": {
-        "branch": null,
-        "pr": null
-      },
-      "active": false,
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-27T06:36:11Z",
+      "updated": "2026-12-27T06:54:29Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-27",
+          "at": "2026-12-27T06:32:40Z",
+          "findings": {
+            "test": 1,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 1
+          },
+          "route": "remediation",
+          "note": "The code is correct as planned. All 821 tests of the six modules passed. Asked for: one case in the gating set, for an item that `encode` would refuse. The component tests cover that case in full. The finding touches the test of a typed item stored as empty text."
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "date": "2026-12-27",
+          "at": "2026-12-27T06:36:11Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          }
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": 67,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Text parsing and codecs",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-27T06:12:55Z",
+            "to": "2026-12-27T06:26:35Z",
+            "ms": 820000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-27T06:26:35Z",
+            "to": "2026-12-27T06:27:50Z",
+            "ms": 75000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-27T06:27:50Z",
+            "to": "2026-12-27T06:29:00Z",
+            "ms": 70000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T06:29:00Z",
+            "to": "2026-12-27T06:32:40Z",
+            "ms": 220000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-27T06:32:40Z",
+            "to": "2026-12-27T06:34:08Z",
+            "ms": 88000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T06:34:08Z",
+            "to": "2026-12-27T06:36:11Z",
+            "ms": 123000
+          }
+        ],
+        "activeMs": 1396000,
+        "untimed": 1,
+        "rows": 4,
+        "asBuilt": {
+          "as-planned": 3,
+          "amended": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-27T06:32:40Z",
+            "findings": {
+              "test": 1,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-12-27T06:36:11Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-27T06:12:55Z",
+        "merged": null
+      },
       "group": "other",
       "order": 23
     }
@@ -8219,7 +8633,7 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 9,
-          "title": "Phase 6b — WebTools adapter: the internal adapter, composite build, strict pin, alignment checks and CI lanes",
+          "title": "Phase 6b — WebTools adapter: the internal adapter, strict pins and alignment checks",
           "state": "OPEN"
         },
         {
@@ -8254,7 +8668,7 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 16,
-          "title": "Phase 17 — Release 1.0.0 to Maven Central and archive the predecessor repositories",
+          "title": "Phase 17 — Release 1.0.0 to Maven Central",
           "state": "OPEN"
         },
         {
@@ -8268,8 +8682,33 @@ window.dashboardLive&&window.dashboardLive("board",
           "state": "OPEN"
         },
         {
-          "issue": 19,
-          "title": "Phase 23 — Desktop manager on SpartanUI and SpartanGraphics (unscheduled)",
+          "issue": 96,
+          "title": "What MagicBot's design still needs from the library",
+          "state": "OPEN"
+        },
+        {
+          "issue": 97,
+          "title": "Ready for 1.0.0: the tiers settled and `legacy/` removed",
+          "state": "OPEN"
+        },
+        {
+          "issue": 98,
+          "title": "Archive the predecessor repositories",
+          "state": "OPEN"
+        },
+        {
+          "issue": 99,
+          "title": "Release the published test fixtures to Maven Central",
+          "state": "OPEN"
+        },
+        {
+          "issue": 100,
+          "title": "The economy and achievements capabilities leave Experimental",
+          "state": "OPEN"
+        },
+        {
+          "issue": 101,
+          "title": "Release the poker plugin and the two settled capabilities to Maven Central",
           "state": "OPEN"
         }
       ]
@@ -8282,28 +8721,15 @@ window.dashboardLive&&window.dashboardLive("board",
       "board": "94-bottools-and-magicbot/dashboard.html",
       "items": [
         {
-          "issue": 36,
-          "repo": "SpartanLaboratories/.github",
-          "title": "The release process recognises a module the publishing plugin publishes"
-        },
-        {
-          "issue": 67,
-          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-          "title": "Conventions for a JVM application"
-        },
-        {
-          "issue": 91,
-          "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
+          "issue": 9,
+          "repo": "SpartanLaboratories/MagicBot",
+          "title": "Adopt the organization's Dokka and project site standard",
           "state": "OPEN"
         },
         {
-          "issue": 83,
-          "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
-          "state": "OPEN"
-        },
-        {
-          "issue": 89,
-          "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
+          "issue": 1,
+          "repo": "SpartanLaboratories/MagicBot",
+          "title": "MagicBot: a public game-stats bot on bottools (tracking)",
           "state": "OPEN"
         },
         {
@@ -8312,51 +8738,99 @@ window.dashboardLive&&window.dashboardLive("board",
           "state": "OPEN"
         },
         {
-          "issue": 1,
-          "repo": "SpartanLaboratories/MagicBot",
-          "title": "MagicBot: a public game-stats bot on bottools (tracking)"
+          "issue": 89,
+          "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
+          "state": "OPEN"
         },
         {
-          "issue": 9,
-          "repo": "SpartanLaboratories/MagicBot",
-          "title": "Adopt the organization's Dokka and project site standard"
+          "issue": 83,
+          "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+          "state": "OPEN"
+        },
+        {
+          "issue": 91,
+          "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
+          "state": "OPEN"
+        },
+        {
+          "issue": 67,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": "Conventions for a JVM application",
+          "state": "OPEN"
+        },
+        {
+          "issue": 47,
+          "repo": "SpartanLaboratories/.github",
+          "title": "Automatic snapshots of a library's default branch",
+          "state": "OPEN"
+        },
+        {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github",
+          "title": "The release process recognises a module the publishing plugin publishes",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         }
       ]
+    },
+    {
+      "issue": 96,
+      "title": "What MagicBot's design still needs from the library",
+      "state": "OPEN",
+      "board": null,
+      "items": []
     }
   ],
   "unscheduled": [
     {
+      "issue": 102,
+      "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
+      "labels": [],
+      "created": "2026-12-26",
+      "system": "build-and-ci-skeleton"
+    },
+    {
       "issue": 85,
       "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
-      "labels": [],
+      "labels": [
+        "type: bug"
+      ],
       "created": "2026-12-24",
       "system": "build-and-ci-skeleton"
     },
     {
       "issue": 79,
       "title": "The published POM's SCM connection uses git://, which GitHub no longer serves",
-      "labels": [],
+      "labels": [
+        "type: bug"
+      ],
       "created": "2026-12-23",
       "system": "build-and-ci-skeleton"
     },
     {
       "issue": 76,
       "title": "The failure message of verifyNoPublishedTestFixtures credits java-test-fixtures with all three variants",
-      "labels": [],
+      "labels": [
+        "type: bug"
+      ],
       "created": "2026-12-22",
       "system": "build-and-ci-skeleton"
     },
     {
       "issue": 74,
       "title": "Record the system type and adoption state of each system",
-      "labels": [],
+      "labels": [
+        "type: feature"
+      ],
       "created": "2026-12-13",
       "system": "kotlinbottools"
     },
     {
       "issue": 60,
       "title": "Planning documents name commits from before the history rewrite",
-      "labels": [],
+      "labels": [
+        "type: bug"
+      ],
       "created": "2026-12-05",
       "system": null,
       "unassigned": true
@@ -8364,25 +8838,29 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 58,
       "title": "Group imports as the Commenting page sets out",
-      "labels": [],
+      "labels": [
+        "type: bug"
+      ],
       "created": "2026-11-21",
       "system": "kotlinbottools"
     },
     {
       "issue": 56,
       "title": "Log through kotlin-logging instead of slf4j directly",
-      "labels": [],
+      "labels": [
+        "type: bug"
+      ],
       "created": "2026-11-21",
       "system": "kotlinbottools"
     },
     {
-      "issue": 47,
-      "title": "Workspace clone tools: the deletion and move-back requests carry the replacement's check sentences",
+      "issue": 19,
+      "title": "Phase 23 — Desktop manager on SpartanUI and SpartanGraphics (unscheduled)",
       "labels": [
-        "type: bug"
+        "type: feature"
       ],
-      "created": "2026-11-16",
-      "system": "toolchain"
+      "created": "2026-10-20",
+      "system": "kotlinbottools"
     }
   ]
 }

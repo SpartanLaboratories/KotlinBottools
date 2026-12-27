@@ -1,5 +1,5 @@
 // settings — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/settings/index.html.
-// As-is at KotlinBottools feat/issue-70-typed-settings 1b36133 (2026-12-25), the typed settings inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): the class Setting, the four extension functions on GuildSettingStore that read and change a guild's value, and the internal check of a typed value. Code is authoritative on any conflict.
+// As-is at KotlinBottools fix/issue-91-list-codec fed629f (2026-12-27), the typed settings inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): the class Setting, the four extension functions on GuildSettingStore that read and change a guild's value, and the internal check of a typed value. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -53,7 +53,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        component kbt.settings "Components" "The typed settings as built at 1b36133; the planned systems that will use them are drawn dashed." {
+        component kbt.settings "Components" "The typed settings as built at fed629f; the planned systems that will use them are drawn dashed." {
             include *
             autoLayout tb
         }

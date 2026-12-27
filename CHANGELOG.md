@@ -135,3 +135,8 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 ### Removed
 
 - The 7.x build: its build files, its `application` entry point and its dependencies, the logging backend among them.
+
+### Fixed
+
+- `TextCodecs.list`: `parse` returns the list's failure for a typed item whose value the element codec stores as the
+  empty text or refuses to encode, instead of a list that `encode` then refused.

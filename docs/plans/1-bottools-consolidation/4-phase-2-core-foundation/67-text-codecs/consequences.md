@@ -162,6 +162,11 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   > - a parsed value is not always held, although [§1](#1-published-artifacts) and this entry say so. The list codec's
   >   `parse` accepts an item that its element codec parses to a value with an empty stored form, and its `encode` refuses
   >   that list ([the consequences of #70, §5](../70-typed-settings/consequences.md#5-known-gaps)). #91 is to correct it.
+
+  > **Dated note, 2026-12-27.** Closed by `list-codec` (#91), fixed on the branch `fix/issue-91-list-codec`
+  > ([its as-built record](91-list-codec/final-implementation.md#the-code)). The third point of the note above is no
+  > longer true: the list codec's `parse` fails such an item, so what [§1](#1-published-artifacts) and this entry say,
+  > that a parsed value is held, is true of it again.
 - **#71 `storage-subscriptions-and-erasure`** uses nothing of this change.
 - **#72 `configuration`:**
   - `ConfigKey<T>` holds a `TextParser<T>`, so a key and a setting of one type read the same spellings;

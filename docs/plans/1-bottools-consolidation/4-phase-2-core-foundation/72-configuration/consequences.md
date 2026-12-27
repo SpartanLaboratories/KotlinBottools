@@ -150,6 +150,11 @@ What the change takes from other units, and what it provides to them, is in
 - **Published test fixtures (#17).** This change adds nothing to core's test fixtures.
 - **The list codec's defect (#91)** does no harm to a configuration. It shows when a parsed list is encoded, and the reader
   encodes nothing.
+
+  > **Dated note, 2026-12-27.** Closed by `list-codec` (#91), fixed on the branch `fix/issue-91-list-codec`
+  > ([its as-built record](../67-text-codecs/91-list-codec/final-implementation.md#the-code)). The list codec's `parse`
+  > now fails an item that its element codec stores as the empty text or refuses to encode, so a key read through such a
+  > list codec has a problem for that text where it took a value.
 - **#58** asks that imports be grouped as the organisation's Commenting page sets out; the new files group theirs that way.
 - **WebTools** is unchanged.
 
