@@ -144,7 +144,7 @@ class VerifyNoPublishedTestFixturesIntegrationTest {
         const val TASK: String = "verifyNoPublishedTestFixtures"
         const val REPORT: String = "build/reports/published-test-fixtures/verifyNoPublishedTestFixtures.txt"
 
-        // The plugin's group as a Maven Local path, written out: an independent oracle for BotToolsBuild.GROUP.
+        // The group as a Maven Local path, written out: an independent oracle for the group of gradle.properties.
         const val GROUP_PATH: String = "io/github/spartanlaboratories"
 
         const val PLAIN: String = "plain"

@@ -7,9 +7,10 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
 }
 
-mavenPublishing {
+spartanBuild {
     pom {
-        name.set("BotTools SQLite storage")
-        description.set("SQLite storage for BotTools: every storage port on sqlite-jdbc, with migrations, backups and erasure.")
+        name = "BotTools SQLite storage"
+        description =
+            "SQLite storage for BotTools: every storage port on sqlite-jdbc, with migrations, backups and erasure."
     }
 }

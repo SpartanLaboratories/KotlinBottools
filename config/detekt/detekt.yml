@@ -1,8 +1,8 @@
 # Only the overrides live here: buildUponDefaultConfig keeps the rest of detekt's default rule set.
-# Three rules are switched on, each inactive by default:
-# - SuspendFunSwallowedCancellation needs type resolution, which the per-compilation tasks have (detektMain,
-#   detektTest and, in a module with test fixtures, detektTestFixtures); the convention plugin puts each on `check`.
-# - ForbiddenMethodCall is a source guard and needs type resolution as well; the plain `detekt` task drops it.
+# The build framework's own configuration switches SuspendFunSwallowedCancellation on. Two more rules are switched on
+# here, each inactive by default:
+# - ForbiddenMethodCall is a source guard and needs type resolution, which the per-compilation tasks have (detektMain,
+#   detektTest and, in a module with test fixtures, detektTestFixtures); the plain `detekt` task drops it.
 # - ForbiddenImport is a source guard that reads import lines only, so every detekt task runs it.
 # Eleven default rules are loosened. Two of them:
 # - InjectDispatcher leaves test sources and test fixtures alone: a test may name the real dispatcher it runs on.
@@ -14,8 +14,6 @@
 # list, so each of the nine restates detekt's eight paths, keeps any other default entry and ends with
 # `**/testFixtures/**`. Neither source guard has an `excludes`: fixtures are held to both.
 coroutines:
-  SuspendFunSwallowedCancellation:
-    active: true
   InjectDispatcher:
     excludes: ['**/src/test/**', '**/src/testFixtures/**']
 
@@ -36,13 +34,15 @@ naming:
     excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
 
 performance:
-  ForEachOnRange:
-    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
   SpreadOperator:
     excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
 
 potential-bugs:
   UnsafeCallOnNullableType:
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
+
+standard-library:
+  ForEachOnRange:
     excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**', '**/testFixtures/**']
 
 style:

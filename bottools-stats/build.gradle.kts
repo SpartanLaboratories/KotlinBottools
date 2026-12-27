@@ -9,9 +9,10 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 }
 
-mavenPublishing {
+spartanBuild {
     pom {
-        name.set("BotTools stats")
-        description.set("The BotTools game-statistics framework: provider SPI, account links, match tracker and game news.")
+        name = "BotTools stats"
+        description =
+            "The BotTools game-statistics framework: provider SPI, account links, match tracker and game news."
     }
 }

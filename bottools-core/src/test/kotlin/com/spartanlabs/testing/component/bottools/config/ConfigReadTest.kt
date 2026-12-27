@@ -71,6 +71,7 @@ class ConfigReadTest {
 
     @Test
     fun `a secret from a file loses its trailing line ends only`() {
+        val twoLines = "s\nt"
         val expected = mapOf(
             "s" to "s",
             "s\n" to "s",
@@ -78,7 +79,7 @@ class ConfigReadTest {
             "s\n\r\n" to "s",
             " s \n" to " s ",
             "\ns" to "\ns",
-            "s\nt\n" to "s\nt",
+            "$twoLines\n" to twoLines,
         )
 
         expected.forEach { (text, kept) ->

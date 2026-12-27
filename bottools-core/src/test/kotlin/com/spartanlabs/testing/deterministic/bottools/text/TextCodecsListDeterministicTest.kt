@@ -65,13 +65,13 @@ class TextCodecsListDeterministicTest {
 
     @Test
     fun `the text table`() {
-        assertEquals("a\\,b,c\\\\d", texts.encode(listOf("a,b", "c\\d")))
+        assertEquals("""a\,b,c\\d""", texts.encode(listOf("a,b", """c\d""")))
         assertEquals("a", texts.encode(listOf("a")))
         assertEquals("", texts.encode(emptyList()))
-        assertEquals(Result.success(listOf("a,b", "c\\d")), texts.decode("a\\,b,c\\\\d"))
+        assertEquals(Result.success(listOf("a,b", """c\d""")), texts.decode("""a\,b,c\\d"""))
         listOf("a\\", "a\\x", "a\\ b", "\\", "a,\\").forEach { assertFailure(texts, texts.decode(it), it) }
-        assertEquals("a\\,b, c\\\\d", texts.format(listOf("a,b", "c\\d")))
-        assertEquals(Result.success(listOf("a,b", "c\\d")), texts.parse("a\\,b, c\\\\d"))
+        assertEquals("""a\,b, c\\d""", texts.format(listOf("a,b", """c\d""")))
+        assertEquals(Result.success(listOf("a,b", """c\d""")), texts.parse("""a\,b, c\\d"""))
     }
 
     @Test

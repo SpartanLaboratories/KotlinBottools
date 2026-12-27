@@ -8,15 +8,14 @@ import java.io.File
 
 plugins {
     base
-    // Dokka and the two Kotlin Gradle plugins, Kotlin/JVM and the serialization compiler plugin, share one plugin classloader on
-    // the root classpath. Without the Kotlin plugin there, the aggregate renders every module empty and the build still passes;
-    // verifyDocsAggregate guards the page.
-    id("org.jetbrains.kotlin.jvm") apply false
-    id("org.jetbrains.kotlin.plugin.serialization") apply false
-    id("org.jetbrains.dokka")
+    // The framework's two plugins stand here, applied to nothing, so that the root and the modules share one classloader
+    // with Dokka and the Kotlin plugin they bring. Without them the aggregate renders every module empty and the build
+    // still passes; verifyDocsAggregate guards the page.
+    alias(spartan.plugins.build.jvm.library) apply false
+    alias(spartan.plugins.build.publishing) apply false
+    kotlin("plugin.serialization") version spartan.versions.kotlin apply false
+    alias(spartan.plugins.dokka)
 }
-
-repositories { mavenCentral() }
 
 // The root applies no convention plugin, so it cannot read BotToolsBuild.FEATURE_MODULES; the list is written out here and a
 // gating test keeps it equal to that constant.

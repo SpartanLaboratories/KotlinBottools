@@ -7,9 +7,9 @@ dependencies {
     api(project(":bottools-http"))
 }
 
-mavenPublishing {
+spartanBuild {
     pom {
-        name.set("BotTools plugins")
-        description.set("Ready-made BotTools plugins: reaction roles, math, weather, admin and feeds.")
+        name = "BotTools plugins"
+        description = "Ready-made BotTools plugins: reaction roles, math, weather, admin and feeds."
     }
 }

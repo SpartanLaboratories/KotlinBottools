@@ -22,7 +22,7 @@ import org.junit.jupiter.api.TestInstance
 
 /**
  * Integration tests - TestKit checks that detekt's `ForbiddenMethodCall` rule, which `config/detekt/detekt.yml`
- * switches on with a ban on `mapCatching` and `recoverCatching`, runs in `check` through `bottools.kotlin-library`.
+ * switches on with a ban on `mapCatching` and `recoverCatching`, runs in `check` through `bottools.published-library`.
  * The rule needs type resolution, which only the per-compilation tasks (`detektMain`, `detektTest` and, in a sample
  * with test fixtures, `detektTestFixtures`) have, so:
  * - a call of either function in main sources fails `check` at `detektMain`, one in test sources fails it at
@@ -60,7 +60,7 @@ class DetektForbiddenMethodCallIntegrationTest {
     @BeforeAll
     fun runBuilds() {
         val seeded = SEEDS.entries.fold(
-            SampleProject.kotlinLibrary("sample")
+            SampleProject.publishedLibrary("sample")
                 .withTestFixtures()
                 .appendedTo("build.gradle.kts", DEBUG)
                 .withFile("$MAIN/$ALLOWED_FILE", ALLOWED_CALLS),

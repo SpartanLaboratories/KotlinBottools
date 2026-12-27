@@ -45,7 +45,7 @@ class EventLogOutputIntegrationTest {
             guild(GuildId(42))
             count("attempts", 2)
             flag("dry_run", false)
-            text("reason", "x\" event.name=\"config.loaded\nINFO forged")
+            text("reason", """x" event.name="config.loaded${'\n'}INFO forged""")
         }
     }.single()
 
@@ -80,12 +80,12 @@ class EventLogOutputIntegrationTest {
     }
 
     @Test
-    fun `the JSON encoder keeps each value one string`() {
+    fun `the JSON encoder keeps a count a number, a flag a boolean and a text one string`() {
         val encoder = JsonEncoder().also { it.context = context; it.start() }
 
         val line = oneLine(encoder.encode(record).toString(Charsets.UTF_8))
 
-        assertTrue(/*language=JSON*/ """{"attempts":"2"},{"dry_run":"false"}""" in line, line)
+        assertTrue(/*language=JSON*/ """{"attempts":2},{"dry_run":false}""" in line, line)
         assertTrue(/*language=JSON*/ """{"reason":"x\" event.name=\"config.loaded\\nINFO forged"}""" in line, line)
         assertTrue(/*language=JSON*/ """"message":"A panel failed"""" in line, line)
     }

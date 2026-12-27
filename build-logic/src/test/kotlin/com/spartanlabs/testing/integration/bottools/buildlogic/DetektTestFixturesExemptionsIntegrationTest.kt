@@ -64,7 +64,7 @@ class DetektTestFixturesExemptionsIntegrationTest {
 
     @BeforeAll
     fun runBuilds() {
-        val sample = SampleProject.kotlinLibrary("sample").withTestFixtures().appendedTo("build.gradle.kts", DEBUG)
+        val sample = SampleProject.publishedLibrary("sample").withTestFixtures().appendedTo("build.gradle.kts", DEBUG)
             .withFile("$MAIN/SeedFailure.kt", SEED_FAILURE)
         val seeded = SEEDS.fold(sample) { project, seed ->
             project.withFile("$MAIN/${seed.stem}$IN_MAIN.kt", seed.source(IN_MAIN))

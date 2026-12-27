@@ -9,21 +9,21 @@ plugins {
     `kotlin-dsl`
 }
 
+// The marker artifact of a plugin of the catalog, as a dependency.
+fun marker(plugin: Provider<PluginDependency>): Provider<String> =
+    plugin.map { "${it.pluginId}:${it.pluginId}.gradle.plugin:${it.version}" }
+
 dependencies {
-    // Plugin marker artifacts, so the convention plugins can apply these by id with no version.
-    implementation("org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.5.0-RC")
-    implementation("org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin:2.5.0-RC")
-    implementation("org.jetbrains.dokka:org.jetbrains.dokka.gradle.plugin:2.3.0")
-    implementation("com.vanniktech.maven.publish:com.vanniktech.maven.publish.gradle.plugin:0.37.0")
-    implementation("org.jetbrains.kotlinx.binary-compatibility-validator:org.jetbrains.kotlinx.binary-compatibility-validator.gradle.plugin:0.18.2")
-    // Exact version: a pre-release. A bump goes with the seeded-violation test.
-    implementation("dev.detekt:dev.detekt.gradle.plugin:2.0.0-alpha.6")
+    // Marker artifacts, so that the convention can apply the framework's plugins by id with no version. The Maven
+    // publish plugin's gives the convention the types of its `mavenPublishing` block.
+    implementation(marker(spartan.plugins.build.jvm.library))
+    implementation(marker(spartan.plugins.build.publishing))
+    implementation(marker(spartan.plugins.vanniktech.maven.publish))
 
     // Test - JUnit 5. kotlin-dsl applies java-gradle-plugin, which already adds gradleTestKit() and
     // the plugin-under-test metadata to the `test` source set, so nothing else is declared. Gradle 9
-    // needs an explicit launcher for JUnit 5 in a plain `test` source set. No version catalog:
-    // literal coordinates.
-    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    // needs an explicit launcher for JUnit 5 in a plain `test` source set.
+    testImplementation(platform(spartan.junit.bom))
     testImplementation("org.junit.jupiter:junit-jupiter")
     // kotlin.test's assertions, running on JUnit 5. Its version follows the Kotlin plugin that
     // kotlin-dsl applies to this build, not the JUnit BOM.
@@ -34,10 +34,10 @@ dependencies {
 //region build-logic's own test sets
 // build-logic's tests follow the organisation's test sets: one package per set,
 // com.spartanlabs.testing.<set>.bottools.buildlogic, and one task per set that has tests (there
-// are no uat tests here, so there is no uatTest). The modules' own task registration is not used
-// here: a build's own classes are not on its build script's classpath. Unlike a module's test-set
-// task, each of these fails on an empty run: every one of them has tests, so an empty run means a
-// broken filter or a lost test class.
+// are no uat tests here, so there is no uatTest). This build applies no plugin of the build
+// framework, so it registers its own tasks. Unlike a module's test-set task, each of these fails on
+// an empty run: every one of them has tests, so an empty run means a broken filter or a lost test
+// class.
 
 // Read by the test harness: generated projects live here, not in @TempDir (Windows file locks).
 val testKitProjects: String = layout.buildDirectory.dir("testkit/projects").get().asFile.absolutePath
@@ -75,10 +75,11 @@ fun Test.configureNestedBuilds() {
     timeout.set(Duration.ofMinutes(30))
 }
 
-// The gating tests compare the root scripts, the modules' build files, the version catalog, the
-// detekt configuration, the stability markers and the workflows with this build's own scripts and
-// convention plugins, so the files they read are inputs of the tasks that run them. A directory is
-// declared as a fileTree (inputs.dir fails the task when the directory is missing).
+// The gating tests compare the root scripts, the modules' build files, the version catalog,
+// gradle.properties, the detekt configuration, the stability markers and the workflows with this
+// build's own scripts and convention plugin, so the files they read are inputs of the tasks that
+// run them. A directory is declared as a fileTree (inputs.dir fails the task when the directory is
+// missing).
 fun Test.readsRootScripts() {
     systemProperty("bottools.buildlogic.dir", buildLogicDir)
     systemProperty("bottools.root.dir", repositoryRootDir)
@@ -86,6 +87,7 @@ fun Test.readsRootScripts() {
         "settings.gradle.kts", "build.gradle.kts",
         fileTree("src/main/kotlin") { include("*.gradle.kts") },
         "../settings.gradle.kts", "../build.gradle.kts", "../gradle/libs.versions.toml",
+        "../gradle.properties",
         "../config/detekt/detekt.yml",
         fileTree("..") { include("bottools*/build.gradle.kts") },
         fileTree("../bottools-core/src/main/kotlin/com/spartanlabs/bottools/annotation"),
@@ -109,22 +111,22 @@ fun registerBuildLogicTestSetTask(set: String, summary: String, startsNestedBuil
 
 registerBuildLogicTestSetTask(
     "gating",
-    "Gating - build-logic's pre-commit checks of the root scripts, the convention plugin files and the workflows.",
+    "Gating - build-logic's pre-commit checks of the root scripts, the convention plugin's file and the workflows.",
     startsNestedBuilds = false,
 ).configure { readsRootScripts() }
 registerBuildLogicTestSetTask(
     "component",
-    "Component - the build's constants, scans and check tasks in isolation.",
+    "Component - the fixtures check and its scan, and the test harness, in isolation.",
     startsNestedBuilds = false,
 )
 registerBuildLogicTestSetTask(
     "integration",
-    "Integration - TestKit checks of the convention plugins (nested builds; first run needs the network).",
+    "Integration - TestKit checks of the convention plugin (nested builds; first run needs the network).",
     startsNestedBuilds = true,
 )
 registerBuildLogicTestSetTask(
     "deterministic",
-    "Deterministic - pure checks of the build's constants and test-set list.",
+    "Deterministic - pure checks of the feature modules' list and of the test-fixtures scan.",
     startsNestedBuilds = false,
 )
 registerBuildLogicTestSetTask(
@@ -142,7 +144,7 @@ registerBuildLogicTestSetTask(
 }
 registerBuildLogicTestSetTask(
     "nonfunctional",
-    "Non-functional - configuration-cache reuse of the convention plugins (nested builds; first run needs the network), the project site's accessibility and the header rules of the site's and the API reference's stylesheets.",
+    "Non-functional - configuration-cache reuse of the convention plugin (nested builds; first run needs the network), the project site's accessibility and the header rules of the site's and the API reference's stylesheets.",
     startsNestedBuilds = true,
 ).configure {
     systemProperty("bottools.root.dir", repositoryRootDir)

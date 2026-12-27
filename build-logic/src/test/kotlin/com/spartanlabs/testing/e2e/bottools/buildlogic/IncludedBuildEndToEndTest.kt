@@ -22,8 +22,8 @@ import org.junit.jupiter.api.TestInstance
 //endregion
 
 /**
- * End-to-end tests - the convention plugins reached the way the repository reaches them, and a consumer
- * that includes a library built with them. One workspace holds three builds side by side:
+ * End-to-end tests - the convention plugin reached the way the repository reaches it, and a consumer
+ * that includes a library built with it. One workspace holds three builds side by side:
  * - `build-logic/`, a copy of this build's settings, build script and main sources ([BuildLogicSource]);
  * - `library/`, a multi-module published library like the repository: its settings include
  *   `../build-logic` through `pluginManagement`, its root requests the plugin with `apply false`, and
@@ -31,8 +31,8 @@ import org.junit.jupiter.api.TestInstance
  * - `consumer/`, a plain `java-library` build that includes `../library` and asks for the umbrella and
  *   every module at a version the library does not have.
  *
- * The library's builds run with no injected plugin classpath, so the plugins come from the included
- * sources alone: the library compiles them and both plugins apply. The consumer's dependency report shows
+ * The library's builds run with no injected plugin classpath, so the plugin comes from the included
+ * sources alone: the library compiles them and applies it. The consumer's dependency report shows
  * the umbrella and every module substituted by the library's projects, the requested version ignored and
  * the umbrella's strict pins no obstacle. Every build runs with [NestedBuild.run], so that each test fails
  * on its own assertion. The first run downloads what build-logic's own build needs.
@@ -73,13 +73,13 @@ class IncludedBuildEndToEndTest {
     }
 
     @Test
-    fun `the library compiles the included build-logic and applies both plugins from it`() {
+    fun `the library compiles the included build-logic and applies its convention plugin from it`() {
         // pluginDescriptors belongs to the plugin-development plugin that only build-logic applies.
         assertTrue(libraryRun.tasks.any { it.path.endsWith(":pluginDescriptors") }, libraryRun.output)
 
-        // jar of a module with source, through bottools.kotlin-library.
+        // jar of a module with source, through bottools.published-library.
         assertEquals(TaskOutcome.SUCCESS, libraryRun.task(":lib-a:jar")?.outcome, libraryRun.output)
-        // the published metadata of every module, through bottools.published-library.
+        // the published metadata of every module, through it too.
         (MODULES + UMBRELLA).forEach { module ->
             assertEquals(TaskOutcome.SUCCESS, libraryRun.task(":$module:generateMetadataFileForMavenPublication")?.outcome, "$module:\n${libraryRun.output}")
         }
@@ -104,7 +104,7 @@ class IncludedBuildEndToEndTest {
         const val UMBRELLA: String = "umbrella"
         val MODULES: List<String> = listOf("lib-a", "lib-b")
 
-        // The plugin's group, written out: an independent oracle for BotToolsBuild.GROUP.
+        // The library's group, written out: an independent oracle for the group of gradle.properties.
         const val GROUP: String = "io.github.spartanlaboratories"
 
         // A version the library does not have; it publishes 1.0.0-SNAPSHOT.
@@ -114,10 +114,18 @@ class IncludedBuildEndToEndTest {
         val LIBRARY_SETTINGS: String = """
             pluginManagement {
                 includeBuild("../build-logic")
+                repositories {
+                    mavenCentral()
+                    gradlePluginPortal()
+                }
             }
 
             plugins {
                 id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+            }
+
+            dependencyResolutionManagement {
+                repositories { mavenCentral() }
             }
 
             rootProject.name = "$LIBRARY"
@@ -130,11 +138,13 @@ class IncludedBuildEndToEndTest {
                 id("bottools.published-library")
             }
 
+            spartanBuild { pom { description = "The sample umbrella." } }
+
             val pin = version.toString()
             dependencies {
                 listOf(${MODULES.joinToString { "\"$it\"" }}).forEach { m ->
                     api(project(":${'$'}m"))
-                    constraints { api("${'$'}{BotToolsBuild.GROUP}:${'$'}m") { version { strictly(pin) } } }
+                    constraints { api("${'$'}group:${'$'}m") { version { strictly(pin) } } }
                 }
             }
             """.trimIndent() + "\n"

@@ -6,9 +6,9 @@ dependencies {
     api(project(":bottools-core"))
 }
 
-mavenPublishing {
+spartanBuild {
     pom {
-        name.set("BotTools HTTP")
-        description.set("The outbound HTTP call surface that BotTools stats providers and plugins program against.")
+        name = "BotTools HTTP"
+        description = "The outbound HTTP call surface that BotTools stats providers and plugins program against."
     }
 }

@@ -54,7 +54,7 @@ class DetektLoosenedRulesIntegrationTest {
     @BeforeAll
     fun runBuilds() {
         val seeded = SEEDS.entries.fold(
-            SampleProject.kotlinLibrary("sample").withTestFixtures().appendedTo("build.gradle.kts", COROUTINES_AND_DEBUG),
+            SampleProject.publishedLibrary("sample").withTestFixtures().appendedTo("build.gradle.kts", COROUTINES_AND_DEBUG),
         ) { project, (path, source) -> project.withFile(path, source) }
 
         NestedBuild(workspace("dlr", seeded)).also { build ->

@@ -7,23 +7,25 @@ dependencies {
     // JDA is a plain requirement of the catalog's version, never a range.
     api(libs.jda)
     api(libs.kotlinx.coroutines.core)
+    api(libs.spartan.markers.core)
     implementation(libs.jda.ktx)
     implementation(libs.kotlin.logging)
     implementation(libs.slf4j.api)
     testImplementation(libs.kotlinx.coroutines.test)
+    // The tests read what is logged, so they compile against the tests' logging backend.
+    testImplementation(spartan.logback.classic)
     // The suite of the stores' contract is in the test fixtures, which are never published.
-    testFixturesApi(platform("org.junit:junit-bom:${BotToolsBuild.JUNIT_BOM_VERSION}"))
+    testFixturesApi(platform(spartan.junit.bom))
     testFixturesApi("org.junit.jupiter:junit-jupiter-api")
     testFixturesApi(kotlin("test"))
     testFixturesApi(libs.kotlinx.coroutines.test)
 }
 
-mavenPublishing {
+spartanBuild {
     pom {
-        name.set("BotTools core")
-        description.set(
-            "The command model, bot runtime, storage ports, settings and failure model of the BotTools Discord-bot library.",
-        )
+        name = "BotTools core"
+        description =
+            "The command model, bot runtime, storage ports, settings and failure model of the BotTools Discord-bot library."
     }
 }
 

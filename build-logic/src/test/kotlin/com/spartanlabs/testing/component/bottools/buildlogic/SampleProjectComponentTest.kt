@@ -36,10 +36,10 @@ class SampleProjectComponentTest {
 
     @Test
     fun `AFTER_CONVENTION, the default, puts java-test-fixtures on the line after the convention plugin's`() {
-        val library = SampleProject.kotlinLibrary("sample")
+        val library = SampleProject.publishedLibrary("sample")
 
-        assertEquals(listOf(KOTLIN_LINE, FIXTURES_LINE), pluginLines(library.withTestFixtures(order = FixturesOrder.AFTER_CONVENTION), "build.gradle.kts"))
-        assertEquals(listOf(KOTLIN_LINE, FIXTURES_LINE), pluginLines(library.withTestFixtures(), "build.gradle.kts"))
+        assertEquals(listOf(PUBLISHED_LINE, FIXTURES_LINE), pluginLines(library.withTestFixtures(order = FixturesOrder.AFTER_CONVENTION), "build.gradle.kts"))
+        assertEquals(listOf(PUBLISHED_LINE, FIXTURES_LINE), pluginLines(library.withTestFixtures(), "build.gradle.kts"))
     }
 
     @Test
@@ -59,7 +59,6 @@ class SampleProjectComponentTest {
 
     private companion object {
         const val FIXTURES_LINE: String = "    id(\"java-test-fixtures\")"
-        const val KOTLIN_LINE: String = "    id(\"bottools.kotlin-library\")"
         const val PUBLISHED_LINE: String = "    id(\"bottools.published-library\")"
     }
 }
