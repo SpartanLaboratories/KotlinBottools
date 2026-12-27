@@ -7,6 +7,7 @@ import com.spartanlabs.bottools.id.RoleId
 import com.spartanlabs.bottools.text.TextCodec
 import com.spartanlabs.bottools.text.TextCodecs
 import com.spartanlabs.testing.support.bottools.text.AnyTextCodec
+import com.spartanlabs.testing.support.bottools.text.CleaningCodec
 //endregion
 
 //region 4. Programming Infrastructure and Support
@@ -22,9 +23,9 @@ import kotlin.test.assertTrue
  * Component tests - [TextCodecs.list]: the factory refuses an empty size range and one starting below zero; the empty
  * list is held only when the range includes zero; `encode` refuses a wrong size, a refused item and an item with an
  * empty stored form; `decode` splits without trimming and `parse` trims; a bad escape and an empty item, one empty
- * only after trimming included, fail; every failure carries the list's phrase alone; a list of role ids reads mentions
- * through `parse` only; the result is an immutable copy; a nested list round-trips; and a text of a million items fails
- * without building them.
+ * only after trimming included, fail; `parse` refuses an item that `encode` would refuse; every failure carries the
+ * list's phrase alone; a list of role ids reads mentions through `parse` only; the result is an immutable copy; a nested
+ * list round-trips; and a text of a million items fails without building them.
  */
 class TextCodecsListTest {
 
@@ -77,6 +78,21 @@ class TextCodecsListTest {
         }
         val anyTexts = TextCodecs.list(AnyTextCodec, 0..3)
         assertFailure(anyTexts, anyTexts.parse("a, ,b"), "an item empty only after trimming")
+    }
+
+    @Test
+    fun `parse refuses an item that encode would refuse`() {
+        val texts = TextCodecs.list(CleaningCodec, 0..3)
+        // Reads any number and holds 1 to 9 only.
+        val loose = object : TextCodec<Int> by TextCodecs.int(1..9) {
+            override fun parse(input: String): Result<Int> = Result.success(input.toInt())
+        }
+        val numbers = TextCodecs.list(loose, 0..3)
+
+        assertFailure(texts, texts.parse("\u0000"), "a lone item left empty")
+        assertFailure(texts, texts.parse("a,\u0000"), "a later item left empty")
+        assertFailure(numbers, numbers.parse("10"), "an item the element refuses to encode")
+        assertEquals(Result.success(listOf("ab")), texts.parse("a\u0000b"))
     }
 
     @Test

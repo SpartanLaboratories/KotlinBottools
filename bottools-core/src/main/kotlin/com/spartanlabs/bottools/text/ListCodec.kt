@@ -1,5 +1,10 @@
 package com.spartanlabs.bottools.text
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlabs.bottools.result.flatMap
+//endregion
+
 //region 3. Utility / Catch-all
 // 3.1 Java Standard library
 import java.util.Collections
@@ -10,9 +15,9 @@ import java.util.Collections
  * joined by `,`, with `\` written `\\` and `,` written `\,` inside an item.
  *
  * The empty list is the empty text. An item whose stored form is empty is not held, since `[""]` and `[]` would share
- * that text. A list text with more items than the largest size is refused, and the number of items read is bounded
- * however many the text holds; the cost of one item grows with its length. Every failure carries the list's [expects]
- * alone, whichever item failed.
+ * that text, and [parse] fails for a typed item read as such a value. A list text with more items than the largest size
+ * is refused, and the number of items read is bounded however many the text holds; the cost of one item grows with its
+ * length. Every failure carries the list's [expects] alone, whichever item failed.
  *
  * @param T the type of an item.
  * @property element the codec of each item.
@@ -51,12 +56,18 @@ internal class ListCodec<T : Any>(
     override fun decode(text: String): Result<List<T>> = read(text, trimItems = false) { element.decode(it) }
 
     /**
-     * Reads the trimmed [input] split on unescaped `,`, each item trimmed and read by [element]'s `parse`.
+     * Reads the trimmed [input] split on unescaped `,`, each item trimmed and read by [element]'s `parse`. An item whose
+     * value [element] stores as the empty text or refuses to encode fails, so [encode] takes every list read.
      *
      * @param input the typed text.
      * @return an immutable list of the items, or a failure of [expects].
      */
-    override fun parse(input: String): Result<List<T>> = read(input.trim(), trimItems = true) { element.parse(it) }
+    override fun parse(input: String): Result<List<T>> =
+        read(input.trim(), trimItems = true) { part ->
+            element.parse(part).flatMap { item ->
+                if (element.storesNonEmpty(item)) Result.success(item) else CodecSupport.failure(expects)
+            }
+        }
 
     /**
      * The items' escaped shown forms joined by `, `.
@@ -148,3 +159,11 @@ internal class ListCodec<T : Any>(
     /** [text] with `\` written `\\` and `,` written `\,`. */
     private fun escape(text: String): String = text.replace("\\", "\\\\").replace(",", "\\,")
 }
+
+/** Whether [encode][TextCodec.encode] writes [value] as a text that is not empty; `false` if it refuses [value]. */
+private fun <T : Any> TextCodec<T>.storesNonEmpty(value: T): Boolean =
+    try {
+        encode(value).isNotEmpty()
+    } catch (ignored: IllegalArgumentException) {
+        false
+    }

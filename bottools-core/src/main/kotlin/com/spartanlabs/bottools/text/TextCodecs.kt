@@ -184,8 +184,9 @@ public object TextCodecs {
      * reads mentions. [TextCodec.format] joins each item's `format` by `, `, with `,` and `\` still escaped, and
      * [TextCodec.expects] is `a list of <first> to <last> items separated by commas, each ` and [element]'s phrase.
      *
-     * A `\` before anything but `,` or `\`, a trailing lone `\` and an empty item are failures. Every failure, of the
-     * size or of any item, carries the list's phrase alone. The lists read are immutable.
+     * A `\` before anything but `,` or `\`, a trailing lone `\` and an empty item are failures. [TextCodec.parse] also
+     * fails for an item whose value [element] stores as the empty text or refuses to encode. Every failure, of the size
+     * or of any item, carries the list's phrase alone. The lists read are immutable.
      *
      * @param T the type of an item.
      * @param element the codec of each item.
