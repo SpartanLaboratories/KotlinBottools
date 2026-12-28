@@ -25,8 +25,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-11-07T07:05:00Z",
-    "updated": "2026-12-26T07:16:15Z",
-    "detail": "24 of 24 units filed as sub-issues.",
+    "updated": "2026-12-28T01:23:02Z",
+    "detail": "3 of 23 units landed; #5 in progress; #6 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -39,7 +39,9 @@ window.dashboardLive&&window.dashboardLive("plan",
       "implementation",
       "landed"
     ],
-    "current": [],
+    "current": [
+      "command-model.built"
+    ],
     "questions": [],
     "research": null,
     "interview": [],
@@ -52,7 +54,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "at": "2026-12-26T07:16:15Z"
     },
     "history": {},
-    "next": "command-model",
+    "next": "storage-sqlite",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -131,6 +133,11 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "column": "considered",
       "label": "24 of 24 units filed as sub-issues"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "#5 started"
     }
   ],
   "rows": [
@@ -1382,7 +1389,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#14-decomposition",
               "heading": "14. Decomposition",
               "paragraph": "Each unit is one system or one coherent cluster that can be planned and implemented on its own. The roadmap turns this list into phases, sub-issues and target versions; the landing order below is a dependency order, not a schedule.",
-              "hash": "d573e5dacba9"
+              "hash": "aeeab3c65e53"
             }
           },
           {
@@ -1402,7 +1409,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#14-decomposition",
               "heading": "14. Decomposition",
               "paragraph": "Each unit is one system or one coherent cluster that can be planned and implemented on its own. The roadmap turns this list into phases, sub-issues and target versions; the landing order below is a dependency order, not a schedule.",
-              "hash": "d573e5dacba9"
+              "hash": "aeeab3c65e53"
             }
           }
         ],
@@ -5086,6 +5093,749 @@ window.dashboardLive&&window.dashboardLive("plan",
         "dates": {
           "created": "2026-10-20",
           "landed": null
+        },
+        "board": "5-phase-3-command-model/dashboard.html",
+        "folder": "5-phase-3-command-model/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-28T22:39:40Z",
+          "updated": "2026-12-28T22:57:10Z",
+          "detail": "Document: 3 of 3 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "architecture",
+            "document",
+            "landing",
+            "merge",
+            "sub-issues",
+            "implementation",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [],
+          "qaMax": 3,
+          "status": "planned",
+          "branch": "docs/issue-5-command-model",
+          "event": {
+            "name": "document",
+            "at": "2026-12-28T22:57:10Z",
+            "note": "3 of 3 stages done"
+          },
+          "interview": [
+            {
+              "text": "A plugin author adds a setting for a server, such as the default role, and says nothing about who may use its commands. Who may read it, and who may change it?",
+              "options": [
+                "Administrators only, for both, until the definition opens one or both.",
+                "Everyone may read it and only administrators change it, until the definition says otherwise.",
+                "There is no default, and every definition must state both.",
+                "Everyone may do both, as in the old code, until the definition restricts it."
+              ],
+              "answer": "Administrators only; a plugin author may only restrict a setting further.",
+              "asked": "2026-12-28T01:49:14Z",
+              "answered": "2026-12-28T02:31:54Z"
+            },
+            {
+              "text": "May someone who has Discord's \"Manage Server\" permission, but not \"Administrator\", run an administrator-only command such as `/feeds subscribe`? Either way, whoever builds a bot can name another permission for the whole bot.",
+              "options": [
+                "Yes. \"Administrator-only\" means Manage Server, and Administrator passes too. A command that needs more checks that as well: one that has the bot give out roles also checks Manage Roles.",
+                "No. It means Discord's Administrator permission."
+              ],
+              "answer": "Administrator is Discord's Administrator permission, and Manager is Manage Server.",
+              "asked": "2026-12-28T01:49:14Z",
+              "answered": "2026-12-28T02:31:54Z"
+            },
+            {
+              "text": "Some settings belong to one person, such as the units their weather is shown in. What may you do with someone else's: `/weather units get @Alex`, `/weather units set metric @Alex`?",
+              "options": [
+                "See anyone's; change only your own.",
+                "Only your own, unless the definition lets others see it; nobody changes another person's.",
+                "See anyone's and change your own; administrators may also change a member's setting for their server.",
+                "See and change anyone's, as in the old code."
+              ],
+              "answer": "Everyone sees another person's setting unless the definition hides it; an administrator changes only values that belong to their own server.",
+              "asked": "2026-12-28T01:49:14Z",
+              "answered": "2026-12-28T02:31:54Z"
+            },
+            {
+              "text": "What does an administrator type to set the default role?",
+              "options": [
+                "`/reactionroles defaultrole set @Member`, and `… defaultrole get`.",
+                "`/reactionroles setdefaultrole @Member`, and `… getdefaultrole`.",
+                "Each definition picks one of the two, with the first as the default."
+              ],
+              "answer": "`defaultrole set` and `defaultrole get`.",
+              "asked": "2026-12-28T01:49:14Z",
+              "answered": "2026-12-28T02:31:54Z"
+            },
+            {
+              "text": "After setting a default role, how does an administrator stop it being given?",
+              "options": [
+                "Every generated set of commands also has `clear`, which returns the setting to its default or to \"not configured\".",
+                "`clear` exists only where the definition asks for it.",
+                "There is no way to take a value back; the administrator turns the whole plugin off."
+              ],
+              "answer": "Any command can add `clear`.",
+              "asked": "2026-12-28T01:49:14Z",
+              "answered": "2026-12-28T02:31:54Z"
+            },
+            {
+              "text": "Should this issue let commands offer suggestions as a person types? For example, `/feeds unsubscribe` would list this server's feeds instead of asking for an id.",
+              "options": [
+                "Yes. An option can supply suggestions, the command model answers Discord's requests for them, and the test fake covers it.",
+                "No. People type ids and names, and suggestions can be added later."
+              ],
+              "answer": "Yes, suggestions while typing are part of this issue.",
+              "asked": "2026-12-28T01:49:14Z",
+              "answered": "2026-12-28T02:31:54Z"
+            },
+            {
+              "text": "The library provides `/dota` with `profile`, `link` and so on. May MagicBot, or another plugin, add a subcommand of its own under the same name, such as `/dota patch`?",
+              "options": [
+                "Yes, automatically. Two declarations of `dota` are joined, and only the same subcommand twice is an error.",
+                "No. Each top-level name has one owner, and MagicBot's own commands go under another name.",
+                "Yes, when the second declaration says that it extends `dota`; a plain second declaration of the name is an error.",
+                "No, except that the part that builds the game commands accepts extra subcommands from the application."
+              ],
+              "answer": "The application declares its own game command and puts the library's ready-made subcommands in it.",
+              "asked": "2026-12-28T01:49:14Z",
+              "answered": "2026-12-28T02:31:54Z"
+            }
+          ],
+          "asked": [
+            {
+              "step": "architecture",
+              "text": "At 1.0.0, which promise do the open command classes carry?",
+              "options": [
+                "Stable Core, with their set of members closed at 1.0.0; Experimental if none of the library's own plugins is written on them by then",
+                "Experimental until a consumer outside the library has built on them"
+              ],
+              "answer": "Stable Core, with their set of members closed at 1.0.0; Experimental there if none of the library's own plugins is written on them by then.",
+              "asked": "2026-12-28T05:10:45Z",
+              "answered": "2026-12-28T20:03:10Z"
+            },
+            {
+              "step": "architecture",
+              "text": "Which promise do the routes for buttons and select menus carry?",
+              "options": [
+                "@SupportedExtension from the day they land, as the parent design has it",
+                "Experimental until a shipped plugin is built on a route, then @SupportedExtension"
+              ],
+              "answer": "Experimental until a shipped plugin is built on a route, then `@SupportedExtension`.",
+              "asked": "2026-12-28T05:10:45Z",
+              "answered": "2026-12-28T20:03:10Z"
+            },
+            {
+              "step": "architecture",
+              "text": "Which stability tier does OnlineCommand carry?",
+              "options": [
+                "Stable Core, like the other command classes",
+                "Supported Extension: the same promise, marked as an extra beside what bottools-http is for"
+              ],
+              "answer": "Supported Extension, with its set of members closed at 1.0.0; Experimental there if no command is written on it by then.",
+              "asked": "2026-12-28T20:49:30Z",
+              "answered": "2026-12-28T21:02:40Z"
+            },
+            {
+              "step": "architecture",
+              "text": "Which stability tier does GameStatsCommand carry?",
+              "options": [
+                "Stable Core, with its set of members closed at 1.0.0; Experimental if no command is written on it by then",
+                "Experimental until a second game's command is written on it"
+              ],
+              "answer": "The tier of `OnlineCommand` and never a higher one: a Supported Extension, with its set of members closed at 1.0.0; Experimental there where `OnlineCommand` is, or if no command is written on it by then.",
+              "asked": "2026-12-28T20:49:30Z",
+              "answered": "2026-12-28T21:02:40Z"
+            },
+            {
+              "step": "document",
+              "text": "Do the library's own profile and lastmatch commands count as proof of OnlineCommand?",
+              "options": [
+                "Yes: they or the weather command prove it",
+                "No: only a command outside the stats framework, such as weather, proves it"
+              ],
+              "answer": null,
+              "asked": "2026-12-28T21:57:10Z",
+              "answered": "2026-12-28T22:39:40Z"
+            }
+          ],
+          "document": {
+            "tasks": [
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-28T21:18:50Z",
+                "finished": "2026-12-28T22:39:45Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-28T22:39:45Z",
+                "finished": "2026-12-28T22:52:14Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-28T22:52:14Z",
+                "finished": "2026-12-28T22:57:10Z"
+              }
+            ]
+          },
+          "open": [
+            {
+              "text": "The approved design of the library says that no command is a class, names a setting's commands `get<name>` and `set<name>`, has the stats framework install a game's whole command group, and leaves reserving a channel to a later release. The design of the command model changes all four and proposes the dated notes for sections 7.1, 7.5, 10.1 and 13 of that document.",
+              "raised": "research-planning",
+              "ref": "../architecture.md#71-command-model",
+              "shownOpen": "2026-12-28T03:07:28Z",
+              "resolved": "2026-12-28T21:16:00Z"
+            }
+          ],
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-28T01:23:02Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-28T01:23:02Z",
+                "ended": "2026-12-28T01:49:14Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-28T01:23:02Z"
+                },
+                "detail": "Sized; the interview starts.",
+                "interview": [
+                  {
+                    "text": "A plugin author adds a setting for a server, such as the default role, and says nothing about who may use its commands. Who may read it, and who may change it?",
+                    "options": [
+                      "Administrators only, for both, until the definition opens one or both.",
+                      "Everyone may read it and only administrators change it, until the definition says otherwise.",
+                      "There is no default, and every definition must state both.",
+                      "Everyone may do both, as in the old code, until the definition restricts it."
+                    ],
+                    "answer": "Administrators only; a plugin author may only restrict a setting further.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  },
+                  {
+                    "text": "May someone who has Discord's \"Manage Server\" permission, but not \"Administrator\", run an administrator-only command such as `/feeds subscribe`? Either way, whoever builds a bot can name another permission for the whole bot.",
+                    "options": [
+                      "Yes. \"Administrator-only\" means Manage Server, and Administrator passes too. A command that needs more checks that as well: one that has the bot give out roles also checks Manage Roles.",
+                      "No. It means Discord's Administrator permission."
+                    ],
+                    "answer": "Administrator is Discord's Administrator permission, and Manager is Manage Server.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  },
+                  {
+                    "text": "Some settings belong to one person, such as the units their weather is shown in. What may you do with someone else's: `/weather units get @Alex`, `/weather units set metric @Alex`?",
+                    "options": [
+                      "See anyone's; change only your own.",
+                      "Only your own, unless the definition lets others see it; nobody changes another person's.",
+                      "See anyone's and change your own; administrators may also change a member's setting for their server.",
+                      "See and change anyone's, as in the old code."
+                    ],
+                    "answer": "Everyone sees another person's setting unless the definition hides it; an administrator changes only values that belong to their own server.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  },
+                  {
+                    "text": "What does an administrator type to set the default role?",
+                    "options": [
+                      "`/reactionroles defaultrole set @Member`, and `… defaultrole get`.",
+                      "`/reactionroles setdefaultrole @Member`, and `… getdefaultrole`.",
+                      "Each definition picks one of the two, with the first as the default."
+                    ],
+                    "answer": "`defaultrole set` and `defaultrole get`.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  },
+                  {
+                    "text": "After setting a default role, how does an administrator stop it being given?",
+                    "options": [
+                      "Every generated set of commands also has `clear`, which returns the setting to its default or to \"not configured\".",
+                      "`clear` exists only where the definition asks for it.",
+                      "There is no way to take a value back; the administrator turns the whole plugin off."
+                    ],
+                    "answer": "Any command can add `clear`.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  },
+                  {
+                    "text": "Should this issue let commands offer suggestions as a person types? For example, `/feeds unsubscribe` would list this server's feeds instead of asking for an id.",
+                    "options": [
+                      "Yes. An option can supply suggestions, the command model answers Discord's requests for them, and the test fake covers it.",
+                      "No. People type ids and names, and suggestions can be added later."
+                    ],
+                    "answer": "Yes, suggestions while typing are part of this issue.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  },
+                  {
+                    "text": "The library provides `/dota` with `profile`, `link` and so on. May MagicBot, or another plugin, add a subcommand of its own under the same name, such as `/dota patch`?",
+                    "options": [
+                      "Yes, automatically. Two declarations of `dota` are joined, and only the same subcommand twice is an error.",
+                      "No. Each top-level name has one owner, and MagicBot's own commands go under another name.",
+                      "Yes, when the second declaration says that it extends `dota`; a plain second declaration of the name is an error.",
+                      "No, except that the part that builds the game commands accepts extra subcommands from the application."
+                    ],
+                    "answer": "The application declares its own game command and puts the library's ready-made subcommands in it.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  }
+                ],
+                "held": true
+              },
+              {
+                "since": "2026-12-28T02:31:54Z",
+                "ended": "2026-12-28T03:07:27Z",
+                "endedBy": "research-planning",
+                "to": "research",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-28T02:31:54Z"
+                },
+                "detail": "Server settings are for administrators, and a plugin author may only restrict them further. Administrator is Discord's Administrator permission and Manager is Manage Server. Everyone sees another person's personal setting unless the definition hides it, and an administrator changes only values that belong to their own server. A setting reads as `defaultrole set` and `defaultrole get`, and any command can add `clear`. Suggestions while typing are part of this issue. An application declares its own game command and puts the library's ready-made subcommands in it. Commands are defined by classes or by the builder, and the command kinds of the old library carry over.",
+                "interview": [
+                  {
+                    "text": "A plugin author adds a setting for a server, such as the default role, and says nothing about who may use its commands. Who may read it, and who may change it?",
+                    "options": [
+                      "Administrators only, for both, until the definition opens one or both.",
+                      "Everyone may read it and only administrators change it, until the definition says otherwise.",
+                      "There is no default, and every definition must state both.",
+                      "Everyone may do both, as in the old code, until the definition restricts it."
+                    ],
+                    "answer": "Administrators only; a plugin author may only restrict a setting further.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  },
+                  {
+                    "text": "May someone who has Discord's \"Manage Server\" permission, but not \"Administrator\", run an administrator-only command such as `/feeds subscribe`? Either way, whoever builds a bot can name another permission for the whole bot.",
+                    "options": [
+                      "Yes. \"Administrator-only\" means Manage Server, and Administrator passes too. A command that needs more checks that as well: one that has the bot give out roles also checks Manage Roles.",
+                      "No. It means Discord's Administrator permission."
+                    ],
+                    "answer": "Administrator is Discord's Administrator permission, and Manager is Manage Server.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  },
+                  {
+                    "text": "Some settings belong to one person, such as the units their weather is shown in. What may you do with someone else's: `/weather units get @Alex`, `/weather units set metric @Alex`?",
+                    "options": [
+                      "See anyone's; change only your own.",
+                      "Only your own, unless the definition lets others see it; nobody changes another person's.",
+                      "See anyone's and change your own; administrators may also change a member's setting for their server.",
+                      "See and change anyone's, as in the old code."
+                    ],
+                    "answer": "Everyone sees another person's setting unless the definition hides it; an administrator changes only values that belong to their own server.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  },
+                  {
+                    "text": "What does an administrator type to set the default role?",
+                    "options": [
+                      "`/reactionroles defaultrole set @Member`, and `… defaultrole get`.",
+                      "`/reactionroles setdefaultrole @Member`, and `… getdefaultrole`.",
+                      "Each definition picks one of the two, with the first as the default."
+                    ],
+                    "answer": "`defaultrole set` and `defaultrole get`.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  },
+                  {
+                    "text": "After setting a default role, how does an administrator stop it being given?",
+                    "options": [
+                      "Every generated set of commands also has `clear`, which returns the setting to its default or to \"not configured\".",
+                      "`clear` exists only where the definition asks for it.",
+                      "There is no way to take a value back; the administrator turns the whole plugin off."
+                    ],
+                    "answer": "Any command can add `clear`.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  },
+                  {
+                    "text": "Should this issue let commands offer suggestions as a person types? For example, `/feeds unsubscribe` would list this server's feeds instead of asking for an id.",
+                    "options": [
+                      "Yes. An option can supply suggestions, the command model answers Discord's requests for them, and the test fake covers it.",
+                      "No. People type ids and names, and suggestions can be added later."
+                    ],
+                    "answer": "Yes, suggestions while typing are part of this issue.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  },
+                  {
+                    "text": "The library provides `/dota` with `profile`, `link` and so on. May MagicBot, or another plugin, add a subcommand of its own under the same name, such as `/dota patch`?",
+                    "options": [
+                      "Yes, automatically. Two declarations of `dota` are joined, and only the same subcommand twice is an error.",
+                      "No. Each top-level name has one owner, and MagicBot's own commands go under another name.",
+                      "Yes, when the second declaration says that it extends `dota`; a plain second declaration of the name is an error.",
+                      "No, except that the part that builds the game commands accepts extra subcommands from the application."
+                    ],
+                    "answer": "The application declares its own game command and puts the library's ready-made subcommands in it.",
+                    "asked": "2026-12-28T01:49:14Z",
+                    "answered": "2026-12-28T02:31:54Z"
+                  }
+                ]
+              }
+            ],
+            "research": [
+              {
+                "since": "2026-12-28T03:07:27Z",
+                "ended": "2026-12-28T04:07:06Z",
+                "endedBy": "researched",
+                "to": "architecture",
+                "event": {
+                  "name": "verification-started",
+                  "at": "2026-12-28T03:37:01Z"
+                },
+                "detail": "Research: verifying 9 findings.",
+                "open": [
+                  {
+                    "text": "The approved design of the library says that no command is a class, names a setting's commands `get<name>` and `set<name>`, has the stats framework install a game's whole command group, and leaves reserving a channel to a later release. The design of the command model changes all four and proposes the dated notes for sections 7.1, 7.5, 10.1 and 13 of that document.",
+                    "raised": "research-planning",
+                    "ref": "../architecture.md#71-command-model",
+                    "shownOpen": "2026-12-28T03:07:28Z"
+                  }
+                ],
+                "research": {
+                  "phase": "complete",
+                  "drafted": 9,
+                  "since": {
+                    "planning": "2026-12-28T03:07:27Z",
+                    "research": "2026-12-28T03:07:15Z",
+                    "verification": "2026-12-28T03:37:01Z",
+                    "complete": "2026-12-28T04:07:06Z"
+                  }
+                },
+                "questions": [
+                  {
+                    "question": "two-definition-styles",
+                    "rows": [],
+                    "findings": "research/two-definition-styles.md",
+                    "state": "complete",
+                    "started": "2026-12-28T03:07:15Z",
+                    "returned": "2026-12-28T03:15:34Z"
+                  },
+                  {
+                    "question": "open-command-classes-in-kotlin",
+                    "rows": [],
+                    "findings": "research/open-command-classes-in-kotlin.md",
+                    "state": "complete",
+                    "started": "2026-12-28T03:07:15Z",
+                    "returned": "2026-12-28T03:23:49Z"
+                  },
+                  {
+                    "question": "suggestions-while-typing",
+                    "rows": [],
+                    "findings": "research/suggestions-while-typing.md",
+                    "state": "complete",
+                    "started": "2026-12-28T03:07:15Z",
+                    "returned": "2026-12-28T03:14:12Z"
+                  },
+                  {
+                    "question": "command-access",
+                    "rows": [],
+                    "findings": "research/command-access.md",
+                    "state": "complete",
+                    "started": "2026-12-28T03:07:15Z",
+                    "returned": "2026-12-28T03:15:22Z"
+                  },
+                  {
+                    "question": "acknowledgement-on-a-deadline",
+                    "rows": [],
+                    "findings": "research/acknowledgement-on-a-deadline.md",
+                    "state": "complete",
+                    "started": "2026-12-28T03:07:15Z",
+                    "returned": "2026-12-28T03:16:16Z"
+                  },
+                  {
+                    "question": "component-routes",
+                    "rows": [],
+                    "findings": "research/component-routes.md",
+                    "state": "complete",
+                    "started": "2026-12-28T03:07:15Z",
+                    "returned": "2026-12-28T03:16:30Z"
+                  },
+                  {
+                    "question": "channel-reservation",
+                    "rows": [],
+                    "findings": "research/channel-reservation.md",
+                    "state": "complete",
+                    "started": "2026-12-28T03:07:15Z",
+                    "returned": "2026-12-28T03:13:36Z"
+                  },
+                  {
+                    "question": "testing-without-discord",
+                    "rows": [],
+                    "findings": "research/testing-without-discord.md",
+                    "state": "complete",
+                    "started": "2026-12-28T03:07:15Z",
+                    "returned": "2026-12-28T03:14:51Z"
+                  },
+                  {
+                    "question": "old-archetypes-and-blast-radius",
+                    "rows": [],
+                    "findings": "research/old-archetypes-and-blast-radius.md",
+                    "state": "complete",
+                    "started": "2026-12-28T03:07:15Z",
+                    "returned": "2026-12-28T03:15:38Z"
+                  }
+                ]
+              }
+            ],
+            "architecture": [
+              {
+                "since": "2026-12-28T04:07:06Z",
+                "ended": "2026-12-28T05:10:45Z",
+                "endedBy": "halted",
+                "to": "architecture",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-28T05:09:11Z"
+                },
+                "detail": "The review found the design sound; one unit's dependency was corrected and the property command's ready-made verbs redrawn, and eight questions on the class style, two tiers, option values and what is carried of the old library go to the maintainer.",
+                "open": [
+                  {
+                    "text": "The approved design of the library says that no command is a class, names a setting's commands `get<name>` and `set<name>`, has the stats framework install a game's whole command group, and leaves reserving a channel to a later release. The design of the command model changes all four and proposes the dated notes for sections 7.1, 7.5, 10.1 and 13 of that document.",
+                    "raised": "research-planning",
+                    "ref": "../architecture.md#71-command-model",
+                    "shownOpen": "2026-12-28T03:07:28Z"
+                  }
+                ],
+                "architecture": {
+                  "stages": [
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-28T04:07:06Z",
+                      "finished": "2026-12-28T04:54:43Z",
+                      "report": "The design draws seventeen systems around one description of a command and splits the work into twenty-one units, with ten considerations left open."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-28T04:54:43Z",
+                      "finished": "2026-12-28T05:09:11Z",
+                      "report": "The review found the design sound; one unit's dependency was corrected and the property command's ready-made verbs redrawn, and eight questions on the class style, two tiers, option values and what is carried of the old library go to the maintainer.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "report",
+                      "state": "current",
+                      "started": "2026-12-28T05:09:11Z"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "At 1.0.0, which promise do the open command classes carry?",
+                    "options": [
+                      "Stable Core, with their set of members closed at 1.0.0; Experimental if none of the library's own plugins is written on them by then",
+                      "Experimental until a consumer outside the library has built on them"
+                    ],
+                    "answer": "Stable Core, with their set of members closed at 1.0.0; Experimental there if none of the library's own plugins is written on them by then.",
+                    "asked": "2026-12-28T05:10:45Z",
+                    "answered": "2026-12-28T20:03:10Z"
+                  },
+                  {
+                    "text": "Which promise do the routes for buttons and select menus carry?",
+                    "options": [
+                      "@SupportedExtension from the day they land, as the parent design has it",
+                      "Experimental until a shipped plugin is built on a route, then @SupportedExtension"
+                    ],
+                    "answer": "Experimental until a shipped plugin is built on a route, then `@SupportedExtension`.",
+                    "asked": "2026-12-28T05:10:45Z",
+                    "answered": "2026-12-28T20:03:10Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-28T20:03:10Z",
+                "ended": "2026-12-28T20:49:30Z",
+                "endedBy": "halted",
+                "to": "architecture",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-28T20:03:10Z"
+                },
+                "detail": "Resumed at the architecture.",
+                "open": [
+                  {
+                    "text": "The approved design of the library says that no command is a class, names a setting's commands `get<name>` and `set<name>`, has the stats framework install a game's whole command group, and leaves reserving a channel to a later release. The design of the command model changes all four and proposes the dated notes for sections 7.1, 7.5, 10.1 and 13 of that document.",
+                    "raised": "research-planning",
+                    "ref": "../architecture.md#71-command-model",
+                    "shownOpen": "2026-12-28T03:07:28Z"
+                  }
+                ],
+                "architecture": {
+                  "stages": [
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-28T04:07:06Z",
+                      "finished": "2026-12-28T04:54:43Z",
+                      "report": "The design draws seventeen systems around one description of a command and splits the work into twenty-one units, with ten considerations left open."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-28T04:54:43Z",
+                      "finished": "2026-12-28T05:09:11Z",
+                      "report": "The review found the design sound; one unit's dependency was corrected and the property command's ready-made verbs redrawn, and eight questions on the class style, two tiers, option values and what is carried of the old library go to the maintainer.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "report",
+                      "state": "current",
+                      "started": "2026-12-28T05:09:11Z"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "Which stability tier does OnlineCommand carry?",
+                    "options": [
+                      "Stable Core, like the other command classes",
+                      "Supported Extension: the same promise, marked as an extra beside what bottools-http is for"
+                    ],
+                    "answer": "Supported Extension, with its set of members closed at 1.0.0; Experimental there if no command is written on it by then.",
+                    "asked": "2026-12-28T20:49:30Z",
+                    "answered": "2026-12-28T21:02:40Z"
+                  },
+                  {
+                    "text": "Which stability tier does GameStatsCommand carry?",
+                    "options": [
+                      "Stable Core, with its set of members closed at 1.0.0; Experimental if no command is written on it by then",
+                      "Experimental until a second game's command is written on it"
+                    ],
+                    "answer": "The tier of `OnlineCommand` and never a higher one: a Supported Extension, with its set of members closed at 1.0.0; Experimental there where `OnlineCommand` is, or if no command is written on it by then.",
+                    "asked": "2026-12-28T20:49:30Z",
+                    "answered": "2026-12-28T21:02:40Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-28T21:02:40Z",
+                "ended": "2026-12-28T21:17:00Z",
+                "endedBy": "plan-accepted",
+                "to": "document",
+                "event": {
+                  "name": "architecture-signed-off",
+                  "at": "2026-12-28T21:03:20Z"
+                },
+                "detail": "The design is approved with its 21 units: commands are written as classes or with the builder over one description, and the online, game stats and property commands have their places and tiers.",
+                "open": [
+                  {
+                    "text": "The approved design of the library says that no command is a class, names a setting's commands `get<name>` and `set<name>`, has the stats framework install a game's whole command group, and leaves reserving a channel to a later release. The design of the command model changes all four and proposes the dated notes for sections 7.1, 7.5, 10.1 and 13 of that document.",
+                    "raised": "research-planning",
+                    "ref": "../architecture.md#71-command-model",
+                    "shownOpen": "2026-12-28T03:07:28Z"
+                  }
+                ],
+                "architecture": {
+                  "stages": [
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-28T04:07:06Z",
+                      "finished": "2026-12-28T04:54:43Z",
+                      "report": "The design draws seventeen systems around one description of a command and splits the work into twenty-one units, with ten considerations left open."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-28T04:54:43Z",
+                      "finished": "2026-12-28T05:09:11Z",
+                      "report": "The review found the design sound; one unit's dependency was corrected and the property command's ready-made verbs redrawn, and eight questions on the class style, two tiers, option values and what is carried of the old library go to the maintainer.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-28T05:09:11Z",
+                      "finished": "2026-12-28T21:03:20Z",
+                      "report": "The design is approved with its 21 units: commands are written as classes or with the builder over one description, and the online, game stats and property commands have their places and tiers."
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-28T21:03:20Z",
+                      "finished": "2026-12-28T21:17:00Z",
+                      "report": "What the command model changes for the other phases is written down, and the earlier documents carry dated notes where this design changes them."
+                    }
+                  ]
+                }
+              }
+            ],
+            "document": [
+              {
+                "since": "2026-12-28T21:17:00Z",
+                "ended": "2026-12-28T21:57:10Z",
+                "endedBy": "halted",
+                "to": "document",
+                "event": {
+                  "name": "document",
+                  "at": "2026-12-28T21:18:50Z",
+                  "note": "0 of 3 stages done"
+                },
+                "detail": "Document: 0 of 3 stages done; Reconcile plan current.",
+                "document": {
+                  "tasks": [
+                    {
+                      "id": "reconcile-plan",
+                      "name": "Reconcile plan",
+                      "state": "current",
+                      "started": "2026-12-28T21:18:50Z"
+                    },
+                    {
+                      "id": "state-boards",
+                      "name": "State boards",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "document-landing",
+                      "name": "Document commit",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "Do the library's own profile and lastmatch commands count as proof of OnlineCommand?",
+                    "options": [
+                      "Yes: they or the weather command prove it",
+                      "No: only a command outside the stats framework, such as weather, proves it"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-28T21:57:10Z",
+                    "answered": "2026-12-28T22:39:40Z"
+                  }
+                ]
+              }
+            ]
+          }
         }
       },
       "gap": {
@@ -5142,7 +5892,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#71-command-model",
               "heading": "7.1 Command model",
               "paragraph": "Owns. The definition language and the immutable tree; the platform validator; the alias table; the typed parser and prefix policy; the per-invocation context with its reply surface and acknowledgement state; the dispatcher (path resolution, binding, preconditions, handler, error presentation, automatic deferral); help; the component route registry.",
-              "hash": "258af2fc568f"
+              "hash": "c19aa7ade80d"
             }
           },
           {
@@ -5152,7 +5902,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "roadmap.md#phase-3--command-model",
               "heading": "Phase 3 — Command model",
               "paragraph": "Scope (architecture §7.1, §14 unit 3): · the tree and its DSL; · the validator and the slash projection; · the alias table; · the typed parser and the prefix policy; · the context, with its three acknowledgement modes: `Automatic`, `Manual` and `Immediate`; · the dispatcher and automatic deferral; · preconditions, `CommandMessages`, help and components; · `FakeCommandContext`. · Depends on: Phase 2. · Version: `1.0.0-SNAPSHOT`. · Done when: · Level 2: · the parser, alias resolution, the validator and help pass as pure functions; · the deferral timer passes on a controllable clock. · Level 4a: …",
-              "hash": "50e5a4759262"
+              "hash": "f02251bde061"
             }
           }
         ],
@@ -5161,7 +5911,21 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #5; its run has not started. It starts first."
+        "summary": "#5's run has started; it is not merged yet.",
+        "changes": [
+          {
+            "what": "A class for each command is offered beside the builder. Both styles write one description, and one `build()` returns the tree or every violation. Binding by Kotlin annotations stays declined.",
+            "why": "The defect the declined option names, an invocation kept in a shared object's fields, is ruled out by the context, which carries everything of one invocation.",
+            "when": "2026-12-28, the design of #5",
+            "link": "5-phase-3-command-model/architecture.md#111-the-parent-architecture"
+          },
+          {
+            "what": "The unit also brings the access decision, suggestions while a person types, the commands of a setting and channel reservation. It is carried out as twenty-one units of #5's own.",
+            "why": "Each of the old command kinds has a home in the command model or in the issue that owns what it needs, and the bot itself decides who may run a command, since a typed message passes Discord's own permissions by.",
+            "when": "2026-12-28, the design of #5",
+            "link": "5-phase-3-command-model/architecture.md#112-the-roadmap-and-the-consequences"
+          }
+        ]
       }
     },
     {
@@ -5240,7 +6004,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #6; its run has not started. No other unit blocks it."
+        "summary": "Filed as #6; its run has not started. It starts next."
       }
     },
     {
@@ -5316,7 +6080,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#72-bot-runtime",
               "heading": "7.2 Bot runtime",
               "paragraph": "Owns. `BotConfig` and `Secret`; the plugin host; the frozen event registry and the single router; gateway resolution (intents, cache flags, member policy, chunking) and the `DefaultShardManagerBuilder`; the lifecycle and its order; the registrar; jobs; the channel messenger; the built-in `help` and `privacy` commands; the jda-ktx bridge.",
-              "hash": "a06eba0a1b4a"
+              "hash": "cbfd22947a86"
             }
           },
           {
@@ -5326,7 +6090,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "roadmap.md#phase-5--bot-runtime",
               "heading": "Phase 5 — Bot runtime",
               "paragraph": "Scope (architecture §7.2, §14 unit 5): · the plugin host; · the event registry and router; · gateway resolution and the shard manager; · the lifecycle; · the registrar; · jobs and the channel messenger; · the jda-ktx bridge; · the built-in `help` and `privacy` commands; · the fake `Gateway`. · Depends on: Phases 2 and 3. · Version: `1.0.0-SNAPSHOT`. · Done when: · against the fake `Gateway`, the runtime starts, answers a command, ticks a job and stops within its timeouts (Level 4b); · one definition answers a slash, a typed and a context-menu invocation through one handler (acceptance …",
-              "hash": "aa962ef3946c"
+              "hash": "fbf73684f8d5"
             }
           }
         ],
@@ -5335,7 +6099,15 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #7; its run has not started. It starts once #5 has landed."
+        "summary": "Filed as #7; its run has not started. It starts once #5 has landed.",
+        "changes": [
+          {
+            "what": "The runtime also routes requests for suggestions and clicks, implements the command model's two ports, for what is sent outside an event and for who owns the bot, and takes the application's own `PluginId`. A game's registration brings no command.",
+            "why": "The command model is built first and never connects, so what needs the gateway is left to the runtime.",
+            "when": "2026-12-28, the design of #5",
+            "link": "5-phase-3-command-model/architecture.md#83-the-seam-to-the-bot-runtime"
+          }
+        ]
       }
     },
     {
@@ -5410,7 +6182,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "roadmap.md#phase-6a--http-call-surface",
               "heading": "Phase 6a — HTTP call surface",
               "paragraph": "Scope (architecture §5.2, §7.4, §12, §14 unit 6a). The public half of `bottools-http`: · `ApiClient` and `ApiClientFactory`; · `ApiClientSpec` and `HttpConfig`; · `Endpoint<T>`, `Lane` and `UrlTrust`; · `RateSignalsReader` and `RateSignals`; · `HttpFailure`; · the request and response views; · `FakeApiClient`, in the module's test-fixtures source set. That source set is unpublished and is consumed by the sibling modules' tests inside the build; · the module's Dokka and ABI dump, and the check that the dump names no WebTools package. · Depends on: Phase 2. It needs no WebTools checkout. · …",
-              "hash": "16db58c30c2e"
+              "hash": "3e0a59c6cc63"
             }
           },
           {
@@ -5420,7 +6192,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "roadmap.md#phase-6a--http-call-surface",
               "heading": "Phase 6a — HTTP call surface",
               "paragraph": "Scope (architecture §5.2, §7.4, §12, §14 unit 6a). The public half of `bottools-http`: · `ApiClient` and `ApiClientFactory`; · `ApiClientSpec` and `HttpConfig`; · `Endpoint<T>`, `Lane` and `UrlTrust`; · `RateSignalsReader` and `RateSignals`; · `HttpFailure`; · the request and response views; · `FakeApiClient`, in the module's test-fixtures source set. That source set is unpublished and is consumed by the sibling modules' tests inside the build; · the module's Dokka and ABI dump, and the check that the dump names no WebTools package. · Depends on: Phase 2. It needs no WebTools checkout. · …",
-              "hash": "16db58c30c2e"
+              "hash": "3e0a59c6cc63"
             }
           }
         ],
@@ -5429,7 +6201,15 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #8; its run has not started. No other unit blocks it."
+        "summary": "Filed as #8; its run has not started. No other unit blocks it.",
+        "changes": [
+          {
+            "what": "#8 is carried out as two units: `http-call-surface`, as it stands, and `online-command`, which brings `OnlineCommand<T>`, the base of a command that fetches and shows, in a package of its own. The second waits for the first and for #5's unit `fake-context`; the first waits for nothing of #5.",
+            "why": "The base has to know an `HttpFailure`, which core cannot name, and without it each online command words its source's failures itself.",
+            "when": "2026-12-28, the design of #5",
+            "link": "5-phase-3-command-model/architecture.md#95-what-changes-outside-this-work"
+          }
+        ]
       }
     },
     {
@@ -5525,7 +6305,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#14-decomposition",
               "heading": "14. Decomposition",
               "paragraph": "Each unit is one system or one coherent cluster that can be planned and implemented on its own. The roadmap turns this list into phases, sub-issues and target versions; the landing order below is a dependency order, not a schedule.",
-              "hash": "d573e5dacba9"
+              "hash": "aeeab3c65e53"
             }
           }
         ],
@@ -5709,7 +6489,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "roadmap.md#phase-7--stats-provider-framework",
               "heading": "Phase 7 — Stats provider framework",
               "paragraph": "Scope (architecture §7.5, §14 unit 7): · the provider SPI and its capabilities; · `AccountRef`; · the link service; · `GameRegistration` and `GameCommands`; · `MatchTracker`, with its `PollingPolicy`; · `GameNewsSource`, with `SteamNewsSource`; · `NewsJob`.",
-              "hash": "adde6ca26531"
+              "hash": "7018dce1c695"
             }
           },
           {
@@ -5719,7 +6499,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#75-stats-framework",
               "heading": "7.5 Stats framework",
               "paragraph": "Consumes. `ApiClient` from `bottools-http` (§7.4); no WebTools type. Per provider the framework or the provider supplies the `ApiClientSpec` (budget windows from the published limits, lanes' shares), the `Endpoint<T>` descriptors, the `UrlTrust` (always `Trusted` for a game API), the `RateSignalsReader`, and the decode functions over the provider's own `internal` wire types.",
-              "hash": "97a492d8fde6"
+              "hash": "7b8ece20e315"
             }
           }
         ],
@@ -5735,6 +6515,12 @@ window.dashboardLive&&window.dashboardLive("plan",
             "why": "No game of the roadmap of #94 uses either of the two, and both are Experimental.",
             "when": "2026-12-26, the roadmap of #94",
             "link": "../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist"
+          },
+          {
+            "what": "The framework publishes each standard subcommand as a ready-made part, and `GameStatsCommand`, an open group built from them, in place of `GameCommands`. The application declares its game's top-level command on either, and the installation of a game brings jobs and settings alone.",
+            "why": "A game's command inherits the standard subcommands, and the application adds its own beside them.",
+            "when": "2026-12-28, the design of #5",
+            "link": "5-phase-3-command-model/architecture.md#95-what-changes-outside-this-work"
           }
         ]
       }
@@ -5935,7 +6721,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "roadmap.md#phase-10--admin-plugin",
               "heading": "Phase 10 — Admin plugin",
               "paragraph": "Scope (architecture §7.6, §14 unit 10): · typed get and set over the settings registry the plugins contribute; · enabling and disabling plugins per guild; · available to administrators only. · Depends on: Phase 5. · Version: `1.0.0-SNAPSHOT`. · Done when (Levels 2 and 4b): · every registered setting reads and writes through its codec; · a non-administrator is denied.",
-              "hash": "e4a016c8d771"
+              "hash": "9e2de22e7af7"
             }
           },
           {
@@ -5945,7 +6731,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "roadmap.md#phase-10--admin-plugin",
               "heading": "Phase 10 — Admin plugin",
               "paragraph": "Scope (architecture §7.6, §14 unit 10): · typed get and set over the settings registry the plugins contribute; · enabling and disabling plugins per guild; · available to administrators only. · Depends on: Phase 5. · Version: `1.0.0-SNAPSHOT`. · Done when (Levels 2 and 4b): · every registered setting reads and writes through its codec; · a non-administrator is denied.",
-              "hash": "e4a016c8d771"
+              "hash": "9e2de22e7af7"
             }
           }
         ],
@@ -6079,7 +6865,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "roadmap.md#phase-12--feeds-plugin",
               "heading": "Phase 12 — Feeds plugin",
               "paragraph": "Scope (architecture §7.6, §8.4, §14 unit 12): · `FeedParser`, with Rome behind it. Where it lives is *provisional* (#55). · `FeedUrlPolicy`. · The subscription commands. · `FeedPollJob`, over an `Untrusted` `ApiClient`. · The content safeguards: · only administrators subscribe; · every post names its source host and carries no media; · any administrator can remove a subscription; · the report route covers feed content. · Depends on: Phases 5 and 6a. Its Level 3 tests wait for Phase 6b. · Version: `1.0.0-SNAPSHOT`. · Done when: · these pass against `mockwebserver3` (Level 3): · the `Untrusted` …",
-              "hash": "6e8a057d1467"
+              "hash": "62acbea08c86"
             }
           },
           {
@@ -6089,7 +6875,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "roadmap.md#phase-12--feeds-plugin",
               "heading": "Phase 12 — Feeds plugin",
               "paragraph": "Scope (architecture §7.6, §8.4, §14 unit 12): · `FeedParser`, with Rome behind it. Where it lives is *provisional* (#55). · `FeedUrlPolicy`. · The subscription commands. · `FeedPollJob`, over an `Untrusted` `ApiClient`. · The content safeguards: · only administrators subscribe; · every post names its source host and carries no media; · any administrator can remove a subscription; · the report route covers feed content. · Depends on: Phases 5 and 6a. Its Level 3 tests wait for Phase 6b. · Version: `1.0.0-SNAPSHOT`. · Done when: · these pass against `mockwebserver3` (Level 3): · the `Untrusted` …",
-              "hash": "6e8a057d1467"
+              "hash": "62acbea08c86"
             }
           }
         ],
@@ -6142,7 +6928,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "dates": {
           "created": "2026-12-26",
           "landed": null
-        }
+        },
+        "closedOutside": [
+          89
+        ]
       },
       "gap": {
         "kind": "missing",
@@ -6252,7 +7041,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "dates": {
           "created": "2026-10-20",
           "landed": null
-        }
+        },
+        "closedOutside": [
+          89
+        ]
       },
       "gap": {
         "kind": "missing",
@@ -6322,7 +7114,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#14-decomposition",
               "heading": "14. Decomposition",
               "paragraph": "Each unit is one system or one coherent cluster that can be planned and implemented on its own. The roadmap turns this list into phases, sub-issues and target versions; the landing order below is a dependency order, not a schedule.",
-              "hash": "d573e5dacba9"
+              "hash": "aeeab3c65e53"
             }
           }
         ],
@@ -7034,6 +7826,20 @@ window.dashboardLive&&window.dashboardLive("plan",
             "ref": "4-phase-2-core-foundation/architecture.md#79-configuration"
           }
         ]
+      },
+      {
+        "unit": "command-model",
+        "basis": "plan",
+        "summary": "Nothing is published and no version moves: `bottools-core` gains the command model in twenty-one units, each landing by itself and each only adding, at `1.0.0-SNAPSHOT`. Its public API grows with every unit, and its ABI dump with it, save for what stays Experimental: the component routes and their state, the grants seam, channel reservation and the accessor of JDA's event. The configuration keys, the setting keys and the mark of a component's id are fixed before any release. #8 is carried out as two units, the second waiting for this phase's fake context; #10 publishes ready-made parts and an open `GameStatsCommand` in place of a game's whole command group; and the later permission system becomes a new issue.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "nothing is published and no version moves; the units grow `bottools-core`'s public API, and its ABI dump where they add a declaration it records"
+        },
+        "source": "5-phase-3-command-model/consequences.md §1, §2, §4",
+        "link": "5-phase-3-command-model/consequences.md#1-published-artifacts",
+        "changes": []
       }
     ],
     "changes": [
@@ -7183,6 +7989,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "issueBoards": {
     "64": "4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
+    "89": "../89-library-on-the-framework/dashboard.html",
     "94": "../94-bottools-and-magicbot/dashboard.html"
   }
 }

@@ -58,8 +58,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-12-26T16:22:39Z",
-    "updated": "2026-12-27T18:03:29Z",
-    "detail": "3 of 9 units landed; #89, #1 in progress; SpartanLaboratories/.github#47 up next.",
+    "updated": "2026-12-28T00:40:30Z",
+    "detail": "4 of 9 units landed; #1 in progress; SpartanLaboratories/.github#47 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -1201,6 +1201,11 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-27",
       "column": "built",
       "label": "#83 landed"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "#89 landed"
     }
   ],
   "rows": [
@@ -1835,15 +1840,19 @@ window.dashboardLive&&window.dashboardLive("plan",
         "prior": "open",
         "dates": {
           "created": "2026-12-24",
-          "landed": null
+          "landed": "2026-12-28"
         },
         "entry": "amended",
         "reading": {
-          "status": "building",
-          "step": "document",
-          "board": null,
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/89-library-on-the-framework/dashboard.html",
           "asOf": "2026-12-28",
-          "created": "2026-12-24"
+          "created": "2026-12-24",
+          "landed": {
+            "pr": 106,
+            "merge": "92bb51decd1e8f04283b8542684d6207888ef5f5",
+            "date": "2026-12-28"
+          }
         }
       },
       "gap": {
@@ -2025,8 +2034,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "defense": "The library's build, moved before its first release. The move changes the package of the extension marker and the compiler, and `1.0.0` fixes both: while nothing is released, no consumer sees either change. No phase waits for it, so the framework's first fix release has until `ready-for-1-0-0`."
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Amended as #89; its run is under way. The plan is accepted and the build is being moved on the branch `feat/issue-89-library-on-the-framework`, onto the framework's release 1.0.1, with #79 and #102 to close with it. What it waited for is closed: SpartanLaboratories/.github#36, SpartanLaboratories/SpartanLabsBuildFramework#63 and SpartanLaboratories/SpartanLabsBuildFramework#73."
+        "state": "landed",
+        "summary": "#89 landed through PR #106 as 92bb51d on 2026-12-28, and #79 and #102 closed with it. The six modules build on the organization's framework `1.0.1` and Kotlin 2.5.0, `@SupportedExtension` comes from `markers-core`, and `release.yml` calls the shared release workflow. The skip of the test fixtures works on top of the publishing plugin and stays the library's own until #17. The library stays at `1.0.0-SNAPSHOT`.",
+        "merge": "92bb51decd1e8f04283b8542684d6207888ef5f5",
+        "pr": 106
       }
     },
     {
@@ -2850,7 +2861,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   ],
   "impact": {
     "basis": "plan",
-    "summary": "The roadmap is documents: by being written it changes no module, no published file and no version. What follows is its filing, twelve new issues and the links and texts of those that exist, and then its units. No consumer is broken, since the library has released nothing and MagicBot is its first consumer. Thirteen steps are the owner's, and five of them hold an entry back.",
+    "summary": "The roadmap is documents: by being written it changes no module, no published file and no version. What follows is its filing, twelve new issues and the links and texts of those that exist, and then its units. No consumer is broken, since the library has released nothing and MagicBot is its first consumer. Of the owner's thirteen steps, H3 is no longer needed and twelve are open; five of those hold an entry back.",
     "none": null,
     "release": {
       "bump": "none",
@@ -2940,7 +2951,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "The owner, as an entry lands or first runs",
         "system": null,
         "need": "required",
-        "summary": "None of these holds an entry back. H3, before #89 lands, only if it renames or drops a required check; H5, a ruleset, before SpartanLaboratories/MagicBot#2 lands; H6, the source of the site's pages; H12, a public contact, before SpartanLaboratories/MagicBot#7 runs; H10, each MagicBot release started by hand; H11, the writes in the predecessors' repositories.",
+        "summary": "None of these holds an entry back. H3 is no longer needed: #89 kept the names of the four required checks. What is left: H5, a ruleset, before SpartanLaboratories/MagicBot#2 lands; H6, the source of the site's pages; H12, a public contact, before SpartanLaboratories/MagicBot#7 runs; H10, each MagicBot release started by hand; H11, the writes in the predecessors' repositories.",
         "link": "consequences.md#72-the-owners-steps"
       },
       {
@@ -2994,6 +3005,27 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "#83's plan.md, Risks, and final-implementation.md; the consequences of Phase 1, §5 and §6",
         "link": "../1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/final-implementation.md#acceptance-and-measurements",
         "changes": []
+      },
+      {
+        "unit": "library-on-the-framework",
+        "basis": "as-built",
+        "summary": "What a consumer gets hardly changes. `bottools-core` brings one more dependency, `markers-core`, its two text seams carry the organization's marker, and the library's own marker is gone; no released version had it. The POMs ask for `kotlin-stdlib` 2.5.0 in place of the release candidate, and their SCM address is `https`. #97 and #16 no longer wait for this move.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "none of the six artifacts has been released: the changes reach consumers with the first release"
+        },
+        "source": "#89's consequences.md, §1 and §4, and final-implementation.md",
+        "link": "../89-library-on-the-framework/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "The sources jars, the API pages and the line numbers of two classes differ in small places that the planned consequences did not name.",
+            "why": "The plan's own changes to comments, the newer Dokka and a hash that changes from run to run cause them. None changes what the library does.",
+            "when": "Quality Review 1 fixes",
+            "ref": "../89-library-on-the-framework/consequences.md#1-published-artifacts"
+          }
+        ]
       }
     ],
     "changes": [
@@ -3014,6 +3046,14 @@ window.dashboardLive&&window.dashboardLive("plan",
         "when": "#83 landing",
         "none": true,
         "why": "Both headers are corrected and #85 is closed with #83, as the plan has it; no version moves."
+      },
+      {
+        "unit": "library-on-the-framework",
+        "entry": "adaptation.5",
+        "when": "#89 landing",
+        "what": "The owner's step H3, the check names in the ruleset of `main`, is not needed.",
+        "why": "The roadmap expected #89 to change a required check's name. All four keep theirs, so the ruleset stays as it is.",
+        "ref": "consequences.md#72-the-owners-steps"
       }
     ],
     "source": "consequences.md",
@@ -3229,6 +3269,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     "2": "../1-bottools-consolidation/2-phase-0-history-rewrite/dashboard.html",
     "3": "../1-bottools-consolidation/3-phase-1-build-skeleton/dashboard.html",
     "4": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+    "5": "../1-bottools-consolidation/5-phase-3-command-model/dashboard.html",
     "83": "../1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/dashboard.html",
     "89": "../89-library-on-the-framework/dashboard.html",
     "91": "../1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/dashboard.html"

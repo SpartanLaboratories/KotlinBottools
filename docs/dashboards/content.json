@@ -29,7 +29,7 @@
       "lede": "Click a system for its role, its dependencies both ways and its place in the C4 model.",
       "alt": "How the systems compose and depend on each other",
       "map": {
-        "height": 1130,
+        "height": 1160,
         "lanes": [
           {
             "id": "bottools-library-twelve-systems-six",
@@ -235,34 +235,34 @@
           {
             "id": "http",
             "sys": "outbound-http",
-            "x": 405,
-            "y": 566,
+            "x": 60,
+            "y": 658,
             "w": 190,
             "h": 56,
             "t": "Outbound HTTP",
             "s": "planned · bottools-http",
             "d": {
-              "role": "The call surface every provider and plugin programs against — ApiClient and its factory, endpoint descriptors, lanes, decode functions, typed failures, the Trusted and Untrusted choice, the RateSignals reader — and the internal adapter onto WebTools' stack, the only module with WebTools on its classpath (architecture §7.4). Nothing of it is built yet."
+              "role": "The call surface every provider and plugin programs against — ApiClient and its factory, endpoint descriptors, lanes, decode functions, typed failures, the Trusted and Untrusted choice, the RateSignals reader — and the internal adapter onto WebTools' stack, the only module with WebTools on its classpath (architecture §7.4). One package of its own uses the command model: OnlineCommand, an open leaf command of two steps, fetch and show, which words a source's failure for the person; fetchAndShow, the function it is written on; and OnlineSupport, Experimental, by which a group shares one wording (command model architecture §15, 7). Nothing of it is built yet."
             }
           },
           {
             "id": "stats",
             "sys": "stats-framework",
-            "x": 750,
-            "y": 566,
+            "x": 755,
+            "y": 584,
             "w": 190,
             "h": 56,
             "t": "Stats framework",
             "s": "planned · bottools-stats",
             "d": {
-              "role": "The provider SPI and its capabilities, account links, the match tracker, game news sources and the GameCommands factory; every call goes through an ApiClient (architecture §7.5). Nothing of it is built yet."
+              "role": "The provider SPI and its capabilities, account links, the match tracker and game news sources; every call goes through an ApiClient (architecture §7.5). It publishes a game's standard subcommands as ready-made parts — the account link, the profile, the last match, tracking and news — and GameStatsCommand, an open group built from them; the profile and the last match are online commands. It installs no game's command: the application declares its own on the class or on the parts (command model architecture §15, 11). Nothing of it is built yet."
             }
           },
           {
             "id": "buildCi",
             "sys": "build-and-ci-skeleton",
             "x": 60,
-            "y": 656,
+            "y": 744,
             "w": 190,
             "h": 56,
             "t": "Build and CI skeleton",
@@ -274,8 +274,8 @@
           {
             "id": "runtime",
             "sys": "bot-runtime",
-            "x": 405,
-            "y": 656,
+            "x": 400,
+            "y": 672,
             "w": 190,
             "h": 56,
             "t": "Bot runtime",
@@ -287,8 +287,8 @@
           {
             "id": "configuration",
             "sys": "configuration",
-            "x": 410,
-            "y": 744,
+            "x": 45,
+            "y": 948,
             "w": 190,
             "h": 56,
             "t": "Configuration",
@@ -300,21 +300,21 @@
           {
             "id": "commandModel",
             "sys": "command-model",
-            "x": 60,
-            "y": 746,
+            "x": 375,
+            "y": 800,
             "w": 190,
             "h": 56,
             "t": "Command model",
             "s": "planned · bottools-core",
             "d": {
-              "role": "One immutable command definition turned into a slash registration, a typed parser and generated help, with one handler per invocation run through one context (architecture §7.1). Nothing of it is built yet."
+              "role": "A command written once, as an open class or through a builder, on one description that is frozen at start-up into one immutable tree or into a list of every violation. From the tree come Discord's registration, the typed form with its prefix, aliases and parser, and the help; one dispatcher takes an invocation through the access decision, the checks and the binding of its options to its handler, in a context made for that invocation, which acknowledges on a deadline and answers. Suggestions, context-menu entries, component routes, ready-made commands for a setting and channel reservation stand on the same parts (command model architecture §6, §7). It also adds a person's own setting to Settings, two fields to the configuration's BotConfig and its event names to CoreEvents (§7.18). Nothing of it is built yet."
             }
           },
           {
             "id": "storage",
             "sys": "storage",
-            "x": 750,
-            "y": 836,
+            "x": 765,
+            "y": 752,
             "w": 190,
             "h": 56,
             "t": "Storage",
@@ -339,8 +339,8 @@
           {
             "id": "loggingEvents",
             "sys": "logging-events",
-            "x": 60,
-            "y": 836,
+            "x": 24,
+            "y": 854,
             "w": 190,
             "h": 56,
             "t": "Logging events",
@@ -352,8 +352,8 @@
           {
             "id": "text",
             "sys": "text-codecs",
-            "x": 310,
-            "y": 1050,
+            "x": 786,
+            "y": 964,
             "w": 190,
             "h": 56,
             "t": "Text parsing and codecs",
@@ -365,8 +365,8 @@
           {
             "id": "settings",
             "sys": "settings",
-            "x": 750,
-            "y": 1016,
+            "x": 786,
+            "y": 872,
             "w": 190,
             "h": 56,
             "t": "Settings",
@@ -378,8 +378,8 @@
           {
             "id": "failure",
             "sys": "failure-and-result",
-            "x": 60,
-            "y": 926,
+            "x": 24,
+            "y": 1084,
             "w": 190,
             "h": 56,
             "t": "Failure model and Result",
@@ -391,8 +391,8 @@
           {
             "id": "ids",
             "sys": "ids-and-names",
-            "x": 495,
-            "y": 930,
+            "x": 435,
+            "y": 1072,
             "w": 190,
             "h": 56,
             "t": "Ids and names",
@@ -419,13 +419,20 @@
           ["hygiene", "gate", "gate over the branch"],
           ["cleanup", "dataCopy", "re-verifies"],
           ["plugins", "http", "weather, feeds"],
-          ["stats", "http", "Steam news"],
+          ["stats", "http", "news, fetching"],
           ["plugins", "runtime", "installs"],
           ["stats", "runtime", "installs"],
           ["stats", "storage", "links, subscriptions"],
           ["runtime", "commandModel", "dispatch per event"],
           ["runtime", "storage", "jobs, erasure"],
           ["commandModel", "storage", "settings, KV"],
+          ["commandModel", "settings", "setting commands"],
+          ["commandModel", "text", "typed arguments"],
+          ["commandModel", "ids", "ids, owners"],
+          ["commandModel", "failure", "failure kinds"],
+          ["commandModel", "loggingEvents", "its events"],
+          ["http", "commandModel", "online commands"],
+          ["stats", "commandModel", "game commands"],
           ["settings", "storage", "setting text"],
           ["settings", "text", "a codec each"],
           ["settings", "ids", "setting keys"],
@@ -2569,7 +2576,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "5 items · 53 issues · 2026-12-28",
+      "sub": "6 items · 53 issues · 2026-12-28",
       "body": [
         {
           "id": "roadmap",
@@ -2643,7 +2650,7 @@
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
                       "board": true,
-                      "note": "tracking issue · its nine units, filed as [#64](issue:64) to [#72](issue:72), are the last roadmap item",
+                      "note": "tracking issue · its nine units, filed as [#64](issue:64) to [#72](issue:72), are a roadmap item below",
                       "badges": [
                         {"id": "storage", "text": "storage", "system": "storage"},
                         {"id": "bot-runtime", "text": "bot-runtime", "system": "bot-runtime"},
@@ -2663,7 +2670,15 @@
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "note": "tracking issue · its twenty-one units, planned and not filed yet, are the last roadmap item",
+                      "badges": [
+                        {"id": "command-model", "text": "command-model", "system": "command-model"},
+                        {"id": "settings", "text": "settings", "system": "settings"},
+                        {"id": "configuration", "text": "configuration", "system": "configuration"},
+                        {"id": "logging-events", "text": "logging-events", "system": "logging-events"},
+                        {"id": "build-and-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"},
+                        {"id": "open", "text": "open"}
+                      ]
                     },
                     {
                       "id": "kotlinbottools-6",
@@ -2687,7 +2702,8 @@
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Phase 6a — HTTP call surface: the bottools-http API, endpoint vocabulary, failures and test fake",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "note": "carried out as two units: the call surface, and the online command, which waits for the command model's fake context",
+                      "badges": [{"id": "outbound-http", "text": "outbound-http", "system": "outbound-http"}, {"id": "open", "text": "open"}]
                     },
                     {
                       "id": "kotlinbottools-9",
@@ -2703,7 +2719,8 @@
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Phase 7 — Stats provider framework: provider SPI, account links, match tracker and game news",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "note": "publishes a game's subcommands as ready-made parts and as `GameStatsCommand`",
+                      "badges": [{"id": "stats-framework", "text": "stats-framework", "system": "stats-framework"}, {"id": "open", "text": "open"}]
                     },
                     {
                       "id": "kotlinbottools-11",
@@ -2823,7 +2840,7 @@
                 {
                   "id": "3-consolidation-s-first-library",
                   "kind": "text",
-                  "text": "[#96](issue:96) to [#101](issue:101) have been filed as its sub-issues since its design, and [#19](issue:19) is no longer one; the chain above is read from its tracking board. [#3](issue:3), the consolidation's first library unit, built the Build and CI skeleton in the repository: the six-module build at 1.0.0-SNAPSHOT with its two convention plugins and their checks, the project site with the organisation's Dokka theme, and the CI, GitHub Pages and Release workflows; its build-logic tests number 294 in 37 classes, and `bottools-core`'s and `bottools-stats`' 18 more check the two stability markers and the JDA and serialization linkage. It moved the 7.x sources, unchanged, to an unbuilt `legacy/`, and changed Repository hygiene's files in comments, help and message text only, with no scan behaving differently. The library's six other systems stayed planned ([as built](file:docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/final-implementation.md) §1, §3). [#4](issue:4)'s design plans the core of Storage (its ports, the in-memory implementation and the port contract suite), the configuration part of Bot runtime, the Build and CI skeleton's conventions for unpublished test fixtures, and five new systems in `bottools-core` ([its design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) §6). Its first unit, [#64](issue:64), built the first of the five, the failure model and Result helpers, and its second, [#65](issue:65), the conventions for unpublished test fixtures; its third, [#66](issue:66), the second of the five, the ids and names; its fourth, [#67](issue:67), the third of the five, the text parsing vocabulary; its fifth, [#68](issue:68), the fourth of the five, the logging events; its sixth, [#69](issue:69), the first part of Storage's core, the four keyed stores and the in-memory store; its eighth, [#71](issue:71), the rest of that core, the subscriptions and the erasure of a user's or a guild's data; its seventh, [#70](issue:70), the last of the five, the typed settings; [#72](issue:72), its ninth and last, builds the configuration part of Bot runtime.",
+                  "text": "[#96](issue:96) to [#101](issue:101) have been filed as its sub-issues since its design, and [#19](issue:19) is no longer one; the chain above is read from its tracking board. [#3](issue:3), the consolidation's first library unit, built the Build and CI skeleton in the repository: the six-module build at 1.0.0-SNAPSHOT with its two convention plugins and their checks, the project site with the organisation's Dokka theme, and the CI, GitHub Pages and Release workflows; its build-logic tests number 294 in 37 classes, and `bottools-core`'s and `bottools-stats`' 18 more check the two stability markers and the JDA and serialization linkage. It moved the 7.x sources, unchanged, to an unbuilt `legacy/`, and changed Repository hygiene's files in comments, help and message text only, with no scan behaving differently. The library's six other systems stayed planned ([as built](file:docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/final-implementation.md) §1, §3). [#4](issue:4)'s design plans the core of Storage (its ports, the in-memory implementation and the port contract suite), the configuration part of Bot runtime, the Build and CI skeleton's conventions for unpublished test fixtures, and five new systems in `bottools-core` ([its design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) §6). Its first unit, [#64](issue:64), built the first of the five, the failure model and Result helpers, and its second, [#65](issue:65), the conventions for unpublished test fixtures; its third, [#66](issue:66), the second of the five, the ids and names; its fourth, [#67](issue:67), the third of the five, the text parsing vocabulary; its fifth, [#68](issue:68), the fourth of the five, the logging events; its sixth, [#69](issue:69), the first part of Storage's core, the four keyed stores and the in-memory store; its eighth, [#71](issue:71), the rest of that core, the subscriptions and the erasure of a user's or a guild's data; its seventh, [#70](issue:70), the last of the five, the typed settings; [#72](issue:72), its ninth and last, builds the configuration part of Bot runtime. [#5](issue:5)'s design plans the Command model whole, in `bottools-core`, with a typed setting of a person's own in Settings, two fields of the configuration's `BotConfig` and the command model's events in Logging events; and it changes what is planned of Outbound HTTP, which gains `OnlineCommand` and `OnlineSupport` under [#8](issue:8), and of the Stats framework, where ready-made parts and `GameStatsCommand` take the place of the `GameCommands` factory under [#10](issue:10) ([its design](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/architecture.md) §6, §9.5, §15).",
                   "role": "more"
                 }
               ]
@@ -2837,7 +2854,7 @@
               "note": "roadmap over four repositories · its units in landing order",
               "badges": [{"id": "open", "text": "open"}],
               "chain": {
-                "landed": 3,
+                "landed": 4,
                 "total": 9,
                 "units": [
                   {"name": "The release process and the publishing plugin", "state": "done"},
@@ -2845,7 +2862,7 @@
                   {"name": "The framework's plugin for a JVM application", "state": "todo"},
                   {"name": "TextCodecs.list and an item whose stored form is empty", "state": "done"},
                   {"name": "The logo and the version row on the site's dark headers", "state": "done"},
-                  {"name": "The library's build on the framework", "state": "current"},
+                  {"name": "The library's build on the framework", "state": "done"},
                   {"name": "The library: bottools to 1.0.0 and after", "state": "current"},
                   {"name": "MagicBot: its design, its phases and its 1.0.0", "state": "todo"},
                   {"name": "MagicBot's one site", "state": "todo"}
@@ -2902,8 +2919,8 @@
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
                       "board": true,
-                      "note": "its branch is what this board shows",
-                      "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
+                      "note": "landed",
+                      "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "kotlinbottools-1",
@@ -2934,7 +2951,7 @@
                   "id": "other-units",
                   "kind": "text",
                   "role": "more",
-                  "text": "The order it sets over the open phases of [#1](issue:1), MagicBot's phases and the releases is in its [architecture](file:docs/plans/94-bottools-and-magicbot/architecture.md). [#89](issue:89) moves the Build and CI skeleton onto the organization's JVM build framework, which takes the place of most of `build-logic`; it brings the released Kotlin 2.5.0, gives the two text seams the organization's marker, and hands a release to the organization's shared workflow ([as built](file:docs/plans/89-library-on-the-framework/final-implementation.md))."
+                  "text": "The order it sets over the open phases of [#1](issue:1), MagicBot's phases and the releases is in its [architecture](file:docs/plans/94-bottools-and-magicbot/architecture.md). [#89](issue:89) moved the Build and CI skeleton onto the organization's JVM build framework, which takes the place of most of `build-logic`; it brought the released Kotlin 2.5.0, gave the two text seams the organization's marker, and handed a release to the organization's shared workflow ([as built](file:docs/plans/89-library-on-the-framework/final-implementation.md))."
                 }
               ]
             },
@@ -3269,6 +3286,48 @@
                   "role": "more"
                 }
               ]
+            },
+            {
+              "id": "kotlinbottools-5",
+              "issue": 5,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "[Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help](board:5) {small|tracking issue · its units in landing order}",
+              "chain": {
+                "landed": 0,
+                "total": 21,
+                "units": [
+                  {"name": "Command options", "state": "todo"},
+                  {"name": "Command definitions", "state": "todo"},
+                  {"name": "Open command classes", "state": "todo"},
+                  {"name": "Registration", "state": "todo"},
+                  {"name": "Access", "state": "todo"},
+                  {"name": "Checks and cooldown", "state": "todo"},
+                  {"name": "Prefix, aliases and paths", "state": "todo"},
+                  {"name": "Argument parser", "state": "todo"},
+                  {"name": "Personal settings", "state": "todo"},
+                  {"name": "Context and replies", "state": "todo"},
+                  {"name": "Dispatcher", "state": "todo"},
+                  {"name": "JDA adapters", "state": "todo"},
+                  {"name": "Fake context", "state": "todo"},
+                  {"name": "Help", "state": "todo"},
+                  {"name": "Commands for a setting", "state": "todo"},
+                  {"name": "Commands for a person's own setting", "state": "todo"},
+                  {"name": "Suggestions", "state": "todo"},
+                  {"name": "Context menus", "state": "todo"},
+                  {"name": "Component routes", "state": "todo"},
+                  {"name": "Stored state of a component", "state": "todo"},
+                  {"name": "Channel reservation", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "twenty-one-units-planned",
+                  "kind": "text",
+                  "text": "The twenty-one units are planned and none is filed yet: each is filed as a sub-issue once the design has landed ([design](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/architecture.md) §13). They land in the order of the chain. Units 1 and 9 wait for nothing; units 3 and 5 can go side by side once unit 2 has landed, unit 10 beside unit 3 once unit 5 has, and units 14 to 21 side by side once unit 13 has, but for unit 16, which follows 15, and unit 20, which follows 19. Every unit but the ninth builds the Command model, in new packages of `bottools-core`; the ninth, the personal settings, adds typed access to a person's own value to Settings. Units 7 and 10 each add a field to the configuration's `BotConfig`, unit 11 the first of the command model's names to Logging events, and unit 12 MockK, for the tests alone, to the version catalog. Nothing of it is built, so the Command model is drawn dashed here. Two bases that stand on it belong to later phases, the online command to [#8](issue:8) and the game stats command to [#10](issue:10) (§15, 7 and 11).",
+                  "role": "more"
+                }
+              ]
             }
           ]
         }
@@ -3277,36 +3336,26 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "9 open · 2026-12-28",
+      "sub": "8 open · 2026-12-28",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
             {
+              "id": "kotlinbottools-108",
+              "issue": 108,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Ignore docs/plans/.live/ in git",
+              "board": true,
+              "badges": [{"id": "repository-hygiene", "text": "repository-hygiene", "system": "repository-hygiene"}, {"id": "open", "text": "open"}]
+            },
+            {
               "id": "kotlinbottools-104",
               "issue": 104,
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "Below 900 px the API reference's header cuts the logo's top edge and starts the version at the screen's edge",
               "board": true,
-              "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "kotlinbottools-102",
-              "issue": 102,
-              "repo": "SpartanLaboratories/KotlinBottools",
-              "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
-              "board": true,
-              "note": "corrected with [#89](issue:89) on the branch this board shows",
-              "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "kotlinbottools-79",
-              "issue": 79,
-              "repo": "SpartanLaboratories/KotlinBottools",
-              "title": "The published POM's SCM connection uses git://, which GitHub no longer serves",
-              "board": true,
-              "note": "corrected with [#89](issue:89) on the branch this board shows",
               "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
             },
             {
@@ -3376,11 +3425,15 @@
             },
             {
               "id": "1-architecture-roadmap-consequences-consolidation",
-              "text": "[#1 architecture](file:docs/plans/1-bottools-consolidation/architecture.md) · [roadmap](file:docs/plans/1-bottools-consolidation/roadmap.md) · [consequences](file:docs/plans/1-bottools-consolidation/consequences.md) — the consolidation's design and its phases, rewritten for Kotlin 2.5 with their landed versions kept under `superseded/`, and with a dated note under each place the roadmap of [#94](issue:94) changes"
+              "text": "[#1 architecture](file:docs/plans/1-bottools-consolidation/architecture.md) · [roadmap](file:docs/plans/1-bottools-consolidation/roadmap.md) · [consequences](file:docs/plans/1-bottools-consolidation/consequences.md) — the consolidation's design and its phases, rewritten for Kotlin 2.5 with their landed versions kept under `superseded/`, and with a dated note under each place the roadmap of [#94](issue:94) or the design of [#5](issue:5) changes"
             },
             {
               "id": "94-architecture-consequences-research",
               "text": "[#94 architecture](file:docs/plans/94-bottools-and-magicbot/architecture.md) · [consequences](file:docs/plans/94-bottools-and-magicbot/consequences.md) · [research](file:docs/plans/94-bottools-and-magicbot/research/README.md) — the roadmap of `bottools` and MagicBot over four repositories: its nine units (§10.1), the one order of their work (§10.2), the releases and what waits for each (§10.5), and the new issues it called for (§10.6)"
+            },
+            {
+              "id": "5-design-consequences-research-command",
+              "text": "[#5 design](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/architecture.md) · [consequences](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/consequences.md) · [research](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/research/README.md) — the command model's systems design: its seventeen parts and their packages (§5, §6, §7), the seam to the bot runtime (§8.3), the home of each old command kind (§9.3), what it asks of the later phases (§9.5), the tiers (§10), the twenty-one units it is cut into (§13), and the online command and the game stats command (§15, 7 and 11)"
             },
             {
               "id": "4-design-consequences-research-core",
@@ -3484,7 +3537,7 @@
             },
             {
               "id": "repository-work-board-every-planning",
-              "text": "[Repository work board](work-board:) — every planning and development run · [#1](issue:1) tracking board — the twenty-three units of the consolidation · [#2](issue:2) tracking board — the eight units of the history rewrite · [#21](issue:21) issue board — the preparation unit · [#22](issue:22) issue board — the transfer rehearsal · [#23](issue:23) issue board — the rewrite and swap · [#24](issue:24) issue board — the repository hygiene · [#25](issue:25) issue board — the change to public · [#26](issue:26) issue board — GKB2's and GKB's rewrites · [#27](issue:27) tracking board — the four units of BotTools' and the private repositories' rewrites and the clone replacement · [#39](issue:39) issue board — the workspace tools · [#40](issue:40) issue board — the rewrites · [#41](issue:41) issue board — the residual measurement · [#42](issue:42) issue board — the clone replacement · [#28](issue:28) issue board — the residual report and cleanup · [#3](issue:3) issue board — the build skeleton · [#4](issue:4) tracking board — the nine units of the core foundation · [#64](issue:64) issue board — the failure foundations · [#65](issue:65) issue board — the unpublished test fixtures · [#66](issue:66) issue board — the ids and names · [#67](issue:67) issue board — the text parsing vocabulary · [#68](issue:68) issue board — the logging events · [#69](issue:69) issue board — the keyed stores · [#71](issue:71) issue board — the subscriptions and the erasure · [#70](issue:70) issue board — the typed settings · [#72](issue:72) issue board — the configuration · [#94](issue:94) tracking board — the nine units of the roadmap · [#91](issue:91) issue board — the list codec's correction · [#83](issue:83) issue board — the dark headers' correction · [#89](issue:89) issue board — the build on the organization's build framework, which last amended this board"
+              "text": "[Repository work board](work-board:) — every planning and development run · [#1](issue:1) tracking board — the twenty-three units of the consolidation · [#2](issue:2) tracking board — the eight units of the history rewrite · [#21](issue:21) issue board — the preparation unit · [#22](issue:22) issue board — the transfer rehearsal · [#23](issue:23) issue board — the rewrite and swap · [#24](issue:24) issue board — the repository hygiene · [#25](issue:25) issue board — the change to public · [#26](issue:26) issue board — GKB2's and GKB's rewrites · [#27](issue:27) tracking board — the four units of BotTools' and the private repositories' rewrites and the clone replacement · [#39](issue:39) issue board — the workspace tools · [#40](issue:40) issue board — the rewrites · [#41](issue:41) issue board — the residual measurement · [#42](issue:42) issue board — the clone replacement · [#28](issue:28) issue board — the residual report and cleanup · [#3](issue:3) issue board — the build skeleton · [#4](issue:4) tracking board — the nine units of the core foundation · [#5](issue:5) tracking board — the twenty-one units of the command model, which last amended this board · [#64](issue:64) issue board — the failure foundations · [#65](issue:65) issue board — the unpublished test fixtures · [#66](issue:66) issue board — the ids and names · [#67](issue:67) issue board — the text parsing vocabulary · [#68](issue:68) issue board — the logging events · [#69](issue:69) issue board — the keyed stores · [#71](issue:71) issue board — the subscriptions and the erasure · [#70](issue:70) issue board — the typed settings · [#72](issue:72) issue board — the configuration · [#94](issue:94) tracking board — the nine units of the roadmap · [#91](issue:91) issue board — the list codec's correction · [#83](issue:83) issue board — the dark headers' correction · [#89](issue:89) issue board — the build on the organization's build framework"
             },
             {
               "id": "readme-six-artifacts-what-consumer",
@@ -3507,6 +3560,7 @@
       "2": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite",
       "3": "at:docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton",
       "4": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation",
+      "5": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model",
       "21": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/21-preparation",
       "22": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/22-transfer-rehearsal",
       "23": "at:docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/23-kotlinbottools-rewrite-and-swap",

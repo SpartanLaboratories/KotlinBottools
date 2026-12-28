@@ -140,6 +140,10 @@ systems replace or sit beside:
   `BotConfig.keys` and reads both under the prefix `MAGICBOT` in one pass. It is the application expected to build against
   the reader first.
 
+> **Dated note, 2026-12-28 — the command model** ([`../5-phase-3-command-model/architecture.md`](../5-phase-3-command-model/architecture.md#113-the-phase-before-this-one-and-the-roadmap-of-bottools-and-magicbot)).
+> **Here:** The command model's `property<T>(setting)`. **Now:** The command model's form is `PropertyCommand<T>` and
+> the five verbs. `PersonalSetting<T>` and typed access to `PluginKvStore` stand beside the four functions.
+
 ---
 
 ## 4. Sibling units and neighbouring issues
@@ -253,6 +257,10 @@ outcome of its plan's assumptions and of the design's assumptions that concern i
 > phase takes its part when it is planned. MagicBot#2's part goes to MagicBot#1's design first. The rules for the legacy
 > import are MagicBot#4's, which ends at an importer proven on made-up data.
 
+> **Dated note, 2026-12-28 — the command model** ([`../5-phase-3-command-model/architecture.md`](../5-phase-3-command-model/architecture.md#113-the-phase-before-this-one-and-the-roadmap-of-bottools-and-magicbot)).
+> **Here:** The command model's `property<T>(setting)`. **Now:** The command model's form is `PropertyCommand<T>` and
+> the five verbs. `PersonalSetting<T>` and typed access to `PluginKvStore` stand beside the four functions.
+
 **Neighbouring issues:**
 
 - **#1** stays open; this phase is its unit 2.
@@ -336,3 +344,7 @@ outcome of its plan's assumptions and of the design's assumptions that concern i
 > holds a warning for an ignored `Result` or Mermaid on the API pages, which
 > [the keyed stores leave](69-storage-keyed-stores/consequences.md#6-follow-ups). Each can come in a later release
 > without a break.
+
+> **Dated note, 2026-12-28 — the command model** ([`../5-phase-3-command-model/architecture.md`](../5-phase-3-command-model/architecture.md#113-the-phase-before-this-one-and-the-roadmap-of-bottools-and-magicbot)).
+> **Here:** The command model's `property<T>(setting)`. **Now:** The command model's form is `PropertyCommand<T>` and
+> the five verbs. `PersonalSetting<T>` and typed access to `PluginKvStore` stand beside the four functions.

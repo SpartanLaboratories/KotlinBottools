@@ -326,6 +326,11 @@ graph TD
 >   `capabilities-graduate` and `poker-released`.
 > - **Phase 23** (#19) is no part of #1.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#112-the-roadmap-and-the-consequences)).
+> **Here:** The scope of the HTTP call surface; it depends on Phase 2 alone. **Now:** The scope adds
+> `OnlineCommand<T>`, as a second unit. That unit alone waits for the fake context of Phase 3, and with it for the
+> open command classes.
+
 ### Phase 0 — History rewrite
 
 > **Dated note, 2026-11-07 — Phase 0 as designed** ([`2-phase-0-history-rewrite/architecture.md`](2-phase-0-history-rewrite/architecture.md)).
@@ -487,6 +492,12 @@ graph TD
     - the `custom_id` codec passes.
   - **Level 4c:** concurrent invocations of one definition do not interfere.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#112-the-roadmap-and-the-consequences)).
+> **Here:** The scope of the command model; "Done when" by numbered levels. **Now:** The scope adds the open command
+> classes, access, suggestions, the commands of a setting and channel reservation. Phase 3 is carried out as the
+> sub-issues that design's §13 lists. "Done when" is met in the component, deterministic and nonfunctional sets by the
+> units of its §13.3.
+
 ### Phase 4 — SQLite storage
 
 - **Scope** (architecture §7.3, the `bottools-data-sqlite` half, §14 unit 4):
@@ -530,6 +541,10 @@ graph TD
     - the all-shards-ready rule;
     - the stop sequence.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#112-the-roadmap-and-the-consequences)).
+> **Here:** The runtime's scope. **Now:** The runtime also routes requests for suggestions and clicks, implements the
+> two ports of that design's §8.3 and takes the application's id.
+
 ### Phase 6a — HTTP call surface
 
 - **Scope** (architecture §5.2, §7.4, §12, §14 unit 6a). The public half of `bottools-http`:
@@ -548,6 +563,11 @@ graph TD
   - the module builds and documents every public declaration;
   - its ABI dump names no WebTools package;
   - the stats and plugins modules' tests can drive `FakeApiClient`.
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#112-the-roadmap-and-the-consequences)).
+> **Here:** The scope of the HTTP call surface; it depends on Phase 2 alone. **Now:** The scope adds
+> `OnlineCommand<T>`, as a second unit. That unit alone waits for the fake context of Phase 3, and with it for the
+> open command classes.
 
 ### WebTools#55 — WebTools' work, not a phase of this roadmap
 
@@ -612,6 +632,10 @@ WebTools delivers the stack that #55 describes:
   - `GameNewsSource`, with `SteamNewsSource`;
   - `NewsJob`.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#112-the-roadmap-and-the-consequences)).
+> **Here:** "`GameRegistration` and `GameCommands`". **Now:** The framework publishes the standard subcommands as
+> parts, and `GameStatsCommand` built from them.
+
   Every call goes through an `ApiClient`.
 - **Depends on:** Phases 5 and 6a. Its Level 3 tests wait for Phase 6b.
 - **Version:** `1.0.0-SNAPSHOT`.
@@ -661,6 +685,9 @@ The capabilities Dota 2 uses become Stable Core once MagicBot's Phase 14 has pro
   - every registered setting reads and writes through its codec;
   - a non-administrator is denied.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#112-the-roadmap-and-the-consequences)).
+> **Here:** "administrators". **Now:** Discord's Administrator permission.
+
 ### Phase 11 — Weather plugin
 
 - **Scope** (architecture §7.6, §14 unit 11):
@@ -695,6 +722,9 @@ The capabilities Dota 2 uses become Stable Core once MagicBot's Phase 14 has pro
     - the size caps;
     - conditional GETs;
   - a failing subscription is paused, with its health recorded.
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#112-the-roadmap-and-the-consequences)).
+> **Here:** "administrators". **Now:** Discord's Administrator permission.
 
 ### Phase 17 — Release 1.0.0 and archive the predecessors
 
@@ -1021,6 +1051,10 @@ designed:
 - spam control;
 - the stdin console;
 - the daily-update hook.
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#112-the-roadmap-and-the-consequences)).
+> **Here:** "channel-reserving conversations" among the features that do not carry over. **Now:** Carried, as channel
+> reservation.
 
 Later options the architecture names but does not schedule:
 - user-installable commands (§4);
