@@ -110,7 +110,8 @@
 - **Channel reservation** is carried in the form that is sound on today's Discord: a shorthand of the typed form for
   one group in one channel ([§7.15](#715-channel-reservation)).
 - **No game's commands.** The library declares none. An application declares its game's top-level command and puts the
-  stats framework's ready-made subcommands under it beside its own.
+  stats framework's ready-made subcommands under it beside its own, by adding the parts or by extending the framework's
+  `GameStatsCommand`.
 - **The version** stays `1.0.0-SNAPSHOT` (`gradle.properties:3`).
 
 Constraints the build already holds, which apply as they stand:
@@ -271,8 +272,8 @@ may read a server's command permissions, concerns the later permission system al
 
 - **No connection, registration or storage.** The gateway, the router, the registrar, the messenger and the built-in
   `help` and `privacy` commands are the bot runtime's (#7).
-- **No game's command and no game subcommand.** The link, profile, last match, tracking and news subcommands are the
-  stats framework's (#10), and a game's top-level command is the application's.
+- **No game's command and no game subcommand.** The link, profile, last match, tracking and news subcommands, and the
+  `GameStatsCommand` built from them, are the stats framework's (#10). A game's top-level command is the application's.
 - **No loosening of a command by a server.** That is the later permission system's (below). Three things belong to it
   and are not offered here:
   - a definition that requires another Discord permission, such as Ban Members, as its access. Here such a condition
@@ -1476,7 +1477,7 @@ Each of the twelve names has a home, in this work or in the issue that owns what
 | `MethodCommand` | a child made from one function | `FunctionCommand`, and `leaf { handler { } }` in the builder | this work: `command-classes`, `command-definition` |
 | `PropertyCommand` | `get<name>` and `set<name>` over a Kotlin property | `PropertyCommand<T>` over a `Setting<T>`: `<name> get`, `<name> set`, and `clear` where added | this work: `setting-commands` |
 | `TargetablePropertyCommand` | the same with an optional person | `PersonalPropertyCommand<T>` over a `PersonalSetting<T>` | this work: `personal-setting-commands` |
-| `GameStatsCommand` | link, profile, last match, tracking and news for one game | ready-made parts, mounted under the application's own command | the stats framework (#10), which owns the providers, the links and the tracker those subcommands call |
+| `GameStatsCommand` | link, profile, last match, tracking and news for one game | ready-made parts, and an open `GameStatsCommand` built from them, which the application extends for its own command ([§15](#15-considerations), 11) | the stats framework (#10), which owns the providers, the links and the tracker those subcommands call |
 | `OnlineCommand` | page fetching and text cutting for its subclasses | `OnlineCommand<T>`, a leaf of two steps, fetch and show, which words the source's failures for the person ([§15](#15-considerations), 7). The page fetching and the text cutting are not carried | the HTTP call surface (#8), in `bottools-http` |
 | `HelpCommand` | `help` and `help <name>` | `HelpRenderer` here, and the built-in `help` command | this work: `command-help`; the bot runtime (#7) |
 | `MessageInteractionCommand` | a command in a message's context menu | `MessageMenuCommand` and `UserMenuCommand`, with their target on the context | this work: `context-menus` |
@@ -1526,7 +1527,7 @@ For every existing file that uses a mechanism the new systems replace or sit bes
 | `legacy/src/main/kotlin/bottools/main/BotListener.kt`, `SingleChannelListener.kt` | the trigger `/`, ignored channels, and a listener for each reserved channel | **In scope now:** `typed-paths` and `channel-reservation`. **Follow-up: the bot runtime (#7)** for the one router |
 | `legacy/src/main/kotlin/bottools/botactions/BotAction.kt` | blocking send helpers | **In scope now** for a reply: `command-context`. **Follow-up: the bot runtime (#7)** for a post elsewhere, through its messenger |
 | `legacy/src/main/kotlin/bottools/plugins/reactionroles/AddReactionRole.kt`, `CreateMainWelcomeMessage.kt` | commands that extend the old `Command` and check no permission | **Follow-up: the reaction-roles plugin (#11),** which writes them on the open classes |
-| `legacy/src/test/kotlin/DotaCommand.kt` | the one subclass of `GameStatsCommand` | **Follow-up: none in this repository.** MagicBot writes its Dota 2 command new, on the stats framework's parts |
+| `legacy/src/test/kotlin/DotaCommand.kt` | the one subclass of `GameStatsCommand` | **Follow-up: none in this repository.** MagicBot writes its Dota 2 command new, on the stats framework's `GameStatsCommand` or its parts |
 
 No built module holds a call site that could adopt a new system today: the four other feature modules have no main code.
 
@@ -1538,7 +1539,7 @@ Each later issue's text is brought up to date before the document it belongs to.
 |---|---|
 | **#7, the bot runtime** | It calls the entries of [§8.3](#83-the-seam-to-the-bot-runtime) with an arrival mark, and routes three kinds of event its issue does not name: the request for suggestions and the two kinds of click. It implements the port for what is sent outside an event, over its messenger, and the port that names the bot's owner. Its plugin builder hands each plugin a contribution under the plugin's id, and its bot builder takes the application's own id. Its `game(...)` brings jobs and settings and no command. It builds `help` on `HelpRenderer`, states the access of `help` and of the `privacy` commands, and sets the default acknowledgement mode, `CommandMessages`, `PrefixPolicy` and `AccessGrants`. Its registry of settings records who may change a setting as an `Access`, and holds the library's own `core.prefix`. Its gate for a plugin in a server reads the switch the checks define. It removes a deleted channel's reservation and sweeps expired component state. It puts no time limit shorter than 15 minutes on an entry. When it moves JDA to 6.8.0 or later, the adapters' integration test shows what changed in the acknowledgement |
 | **#8, the HTTP call surface** | It gains `OnlineCommand<T>`, in the form of [§15](#15-considerations), 7, with its tests over the fake context and `FakeApiClient`. That part is a unit of its own, which waits for `command-classes` and `fake-context`, so the rest of #8 waits for nothing new. Its plan settles the names, how a subclass changes the wording of a failure, whether a server-only form stands beside it, and its stability tier, which this design leaves open |
-| **#10, the stats framework** | It installs no group for a game. It publishes ready-made parts, one factory for each subcommand or a superclass, which an application adds under its own top-level command: the account link, the profile, the last match, tracking and news. A part takes the game's registration as an argument and spells no path. The parts fill the group and the subcommand of the application's command, so an application cannot nest them one step deeper. Its plan states who may run `track` and `news`, which no document says: they change what a server's channel receives, which is `Administrator` by the rule for a server's setting, with a member's `track off` of their own feed beside it. An account link holds in every server, so `link set` for another person has no form |
+| **#10, the stats framework** | It installs no group for a game. It publishes ready-made parts, one factory for each subcommand, which an application adds under its own top-level command: the account link, the profile, the last match, tracking and news. It also publishes `GameStatsCommand`, an open group built from those parts, in the form of [§15](#15-considerations), 11. Its plan settles the names and that class's stability tier, which this design leaves open. A part takes the game's registration as an argument and spells no path. The parts fill the group and the subcommand of the application's command, so an application cannot nest them one step deeper. Its plan states who may run `track` and `news`, which no document says: they change what a server's channel receives, which is `Administrator` by the rule for a server's setting, with a member's `track off` of their own feed beside it. An account link holds in every server, so `link set` for another person has no form |
 | **#11, reaction roles** | Its commands are written on the open classes. `defaultrole` and `welcomemessage` are property commands with `get` and `set`, and its plan says whether each adds `clear`, which is what switches the join feature off again. "Administrator" is Discord's Administrator permission. Its emoji argument is a `textOption` with a parser of its own. Its report of a role the bot cannot assign needs the role's position, which it reads through `native` |
 | **#12, math** | One leaf with one greedy text, open to everyone. A parse error with its position is the handler's reply |
 | **#13, the administration plugin** | Its commands declare `Administrator`. It takes the registry of settings from the runtime. Its sources of suggestions for a setting, a value and a plugin's id are sources of [§7.10](#710-suggestions). Its plan says whether it offers a `clear`, which no document designs, and how its `set` keeps a setting that is locked or checked in its own group from being opened through `admin` |
@@ -1547,7 +1548,7 @@ Each later issue's text is brought up to date before the document it belongs to.
 | **#18, the poker plugin** | It builds on the component routes while they are Experimental, and is the consumer that exercises audiences, stored state and clicks that arrive at the same time. A wait for a click in memory and forms are not offered |
 | **#16 and `ready-for-1-0-0`** | The entry that settles the tiers closes the open classes' member set, and graduates the component routes if a shipped plugin is built on one |
 | **#17, the published fixtures** | The fake context's public face becomes published surface there |
-| **The application (MagicBot)** | It declares its game's top-level command, adds the stats framework's parts and its own subcommands under it, and declares the old spellings (`setid`, `getid`, `lastgame`, `showstats`) as typed aliases. It names itself with a `PluginId`. Its handlers work in ids, and reach a JDA entity through `native`. It can replace `CommandMessages`. Until the fixtures are published it cannot use the fake context: it tests a handler through a context of its own, which implementing `CommandContext` behind the opt-in allows |
+| **The application (MagicBot)** | It declares its game's top-level command, written on `GameStatsCommand` or on the stats framework's parts. It adds its own subcommands under it, and declares the old spellings (`setid`, `getid`, `lastgame`, `showstats`) as typed aliases. It names itself with a `PluginId`. Its handlers work in ids, and reach a JDA entity through `native`. It can replace `CommandMessages`. Until the fixtures are published it cannot use the fake context: it tests a handler through a context of its own, which implementing `CommandContext` behind the opt-in allows |
 
 Commands the plans leave undefined, each for the issue that owns it: the weather plugin's `units` (#14); who may run
 `track` and `news` (#10); a `clear` for the administration plugin (#13); who may run `help`, `privacy`, `math`,
@@ -1614,9 +1615,9 @@ those of the documents at `265db47`.
 |---|---|---|
 | §1.1, lines 67–70 and 83–91 | the alias DSL and "property-backed get/set commands" are rebuilt on immutable definitions; plugins are "administrator-only" | Commands are defined by open classes as well as by the builder, on one description. A setting's commands are a group named after it. "Administrator" is Discord's Administrator permission, and a second level, Manager, is Manage Server |
 | §4, lines 408–411 | "channel-reserving conversations" is a potential feature that is not designed | Channel reservation is part of the command model, as a shorthand of the typed form for one group in one channel. It refuses no other command and reads no message without a trigger |
-| §5.1, lines 441 and 461–467 | the stats framework holds "the GameCommands factory"; core's package roots | The stats framework publishes ready-made parts and installs no game's group. The command model's packages are those of this design's §5.1 |
+| §5.1, lines 441 and 461–467 | the stats framework holds "the GameCommands factory"; core's package roots | The stats framework publishes ready-made parts and an open `GameStatsCommand` built from them, and installs no game's group. The command model's packages are those of this design's §5.1 |
 | §5.3, line 571 | core's tiers | The tiers of the command model's surface are those of this design's §10. `HelpRenderer` stays Stable Core. `AccessGrants` and channel reservation are Experimental, and a component route is released behind the Experimental marker until a shipped plugin is built on one |
-| §6, lines 672 and 676 | the stats framework will "build the standard game commands" | It publishes the standard subcommands as parts, and the application declares the game's command |
+| §6, lines 672 and 676 | the stats framework will "build the standard game commands" | It publishes the standard subcommands as parts and as `GameStatsCommand`, and the application declares the game's command |
 | §7.1, lines 753–757 | only `commandTree { }`; `property<T>(setting)` adds `get<name>` and `set<name>`; `leaf(name) { }` is the rebuilt `MethodCommand` | A command is also defined by subclassing `GroupCommand`, `LeafCommand` and their kin. Both styles write one description, and one `build()` returns the tree or every violation. A setting is a group, `<name> get` and `<name> set`, with `clear` where added. `FunctionCommand` is the class form of a one-function command. A second declaration of a top-level name is a violation |
 | §7.1, lines 758–762 and 775 | entity-valued options; "the `EntityResolver` is a port so tests supply fakes" | A person, a role and a channel option yield ids, and the JDA entity is reached through `native`. `EntityResolver` is an internal port that checks a role or a channel given as a bare id, which the message adapter answers from the event's own server. An option over text takes a core `TextParser`. A source of suggestions is declared on a text, a whole-number or a number option |
 | §7.1, lines 780–787 | an atomic `AcknowledgementState` (`Unacknowledged` → `Deferred` or `Responded`) | The state is internal, has four values (open, deferred, answered, dead) and sits behind one lock that the timer and every reply operation take. The context also carries `CommandMessages`, the owning plugin's id and the access question |
@@ -1627,7 +1628,7 @@ those of the documents at `265db47`.
 | §7.1, lines 820–821 | a reply after the token has expired "falls back to a channel message" | A public one does. A private one goes by direct message and never to a channel |
 | §7.2, line 836 and lines 874–884 | `game(...)`; `ChannelMessenger`; the built-in commands | A game's registration brings no command. The messenger implements the command model's port for what is sent outside an event. The bot builder takes the application's own `PluginId` |
 | §7.4, lines 988–1001, and §14, line 1950 | `bottools-http` owns the call surface and the adapter; unit 6a's contents | It also holds `OnlineCommand<T>`, the base of a command that fetches and shows, as a unit of #8 that waits for the open command classes and the fake context |
-| §7.5, lines 1119–1124, 1138–1141 and 1143–1147 | "`GameCommands` builds the canonical group"; it installs "a plugin-shaped contribution per registered game" | The framework publishes each standard subcommand as a part. The application declares its game's top-level command and adds them. The installation of a game brings jobs and settings alone |
+| §7.5, lines 1119–1124, 1138–1141 and 1143–1147 | "`GameCommands` builds the canonical group"; it installs "a plugin-shaped contribution per registered game" | The framework publishes each standard subcommand as a part, and `GameStatsCommand`, an open group built from them. The application declares its game's top-level command on either. The installation of a game brings jobs and settings alone |
 | §7.6, lines 1174–1178 | `defaultrole set/get`; "administrator-only" | The property commands are `defaultrole get`, `set <role>` and, where the plugin adds it, `clear`. "Administrator" is Discord's Administrator permission |
 | §7.7, lines 1243–1244 | aliases "at top level and under `dota`" | MagicBot declares `dota` itself and adds the stats framework's parts under it |
 | §8.1 and §8.2, lines 1330–1386 | the two sequence diagrams | The order is that of this design's §7.9 and §8.2 |
@@ -1646,7 +1647,7 @@ those of the documents at `265db47`.
 | [`../roadmap.md`](../roadmap.md), Phase 3, lines 467–488 | the scope of the command model; "Done when" by numbered levels | The scope adds the open command classes, access, suggestions, the commands of a setting and channel reservation. Phase 3 is carried out as the sub-issues this design's §13 lists. "Done when" is met in the component, deterministic and nonfunctional sets by the units of its §13.3 |
 | The same, Phase 5, lines 507–531 | the runtime's scope | The runtime also routes requests for suggestions and clicks, implements the two ports of this design's §8.3 and takes the application's id |
 | The same, Phase 6a, lines 533–547 | the scope of the HTTP call surface; "Depends on: Phase 2" | The scope adds `OnlineCommand<T>`. That part alone waits for the open command classes and the fake context of Phase 3 |
-| The same, Phase 7, line 610 | "`GameRegistration` and `GameCommands`" | The framework publishes the standard subcommands as parts |
+| The same, Phase 7, line 610 | "`GameRegistration` and `GameCommands`" | The framework publishes the standard subcommands as parts, and `GameStatsCommand` built from them |
 | The same, Phases 10 and 12, lines 657–662 and 686–688 | "administrators" | Discord's Administrator permission |
 | The same, §7, line 1020 | "channel-reserving conversations" among the features that do not carry over | Carried, as channel reservation |
 | [`../consequences.md`](../consequences.md), §1, lines 31–34 | the command surface is "rebuilt on immutable definitions"; `GameStatsCommand` is "replaced by `GameCommands`" | The homes of this design's §9.3 |
@@ -2000,3 +2001,31 @@ class Weather(private val api: WeatherProvider) :
 | `PersonalPropertyCommand<T>`, `PersonalSetting<T>` | `TargetablePropertyCommand` | the old name says that a person can be named, and the new one whose value it is |
 
 - **Recommendation:** the drawn names. Each is illustrative, and the plan of its unit fixes it.
+
+**11. `GameStatsCommand`.**
+
+- **(a) Parts alone.** An application adds each standard subcommand to a group of its own.
+- **(b) The parts, and an open `GameStatsCommand` built from them** (settled). A game's command inherits the standard
+  subcommands, as a property command inherits `get` and `set`.
+- **Settled:** (b). Both stand in `bottools-stats` and belong to the stats framework (#10). Nothing in this work's units
+  changes: the class is written on `GroupCommand` and the parts on the public scope.
+
+The form, whose names are illustrative:
+
+```kotlin
+class Dota(game: GameRegistration) : GameStatsCommand("dota", "Dota 2 stats", game) {
+    init { add(track, news, Heroes()) }     // two ready-made parts, and one of the application's own
+}
+```
+
+- **From the constructor:** `link` (`set`, `get`, `remove`), `profile [user]` and `lastmatch [user]`. `profile` and
+  `lastmatch` are there only where the game's provider has the capability each needs.
+- **Ready-made, and added by the subclass in its `init`:** `track` (`on <channel>`, `off`) and `news` (`on <channel>`,
+  `off`), members bound to the game's registration. They post into a server's channels, so a game's command states that
+  it wants them.
+- **The parts stand on their own too,** for a command that wants some of them or extends another base.
+- **The class holds no provider logic and no layout.** The registration brings the provider and the presentation, which
+  take the place of the old hooks `showStats` and `lastGame`. Tracking is a job of the framework and never runs through
+  the command.
+- **No game is installed by the library.** The application still declares the command, and a second declaration of its
+  name is a violation.
