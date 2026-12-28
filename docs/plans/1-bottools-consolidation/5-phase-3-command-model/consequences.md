@@ -50,7 +50,8 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   ([architecture §7.17](architecture.md#717-the-fake-context-and-the-tests)).
 - **Two bases change other artifacts, under their own issues:** `OnlineCommand<T>` joins `bottools-http` with the
   HTTP call surface (#8), and `GameStatsCommand` joins `bottools-stats` with the stats framework (#10)
-  ([architecture §15](architecture.md#15-considerations), 7 and 11).
+  ([architecture §15](architecture.md#15-considerations), 7 and 11). `OnlineSupport` joins `bottools-http` with the
+  first, as an Experimental interface.
 
 ---
 
@@ -196,7 +197,8 @@ over `PluginKvStore` through `personal-settings`.
     application's own id. Its registration of a game brings jobs and settings and no command.
   - It builds `help` on `HelpRenderer`, and states who may run `help` and the `privacy` commands.
   - Its registry of settings records who may change a setting as an `Access`, holds `core.prefix`, and refuses a
-    second setting under one key.
+    second setting under one key. Its design says whether a contribution hands the settings that its property
+    commands hold to the registry by itself, which the command model does not do.
   - It removes a deleted channel's reservation, sweeps expired component state, and puts no time limit under 15
     minutes on an entry.
   - It stays blocked by #5 as a whole.
@@ -280,6 +282,10 @@ over `PluginKvStore` through `personal-settings`.
   a name can be given beside the reference.
 - **The command model does not see two settings under one key.** The bot runtime's registry refuses the second among
   the settings contributed to it.
+- **How a handler inside a group reaches `OnlineSupport`'s member is not compiled against the library's own types.**
+  The design has a handler written inside the class call the interface's `fetchAndShow`, and not the function of the
+  same name, under the builder's marker too. The unit `online-command` of #8 settles it, while the interface is
+  Experimental ([architecture §3](architecture.md#3-assumptions)).
 - **The fake context runs only inside this build** until #17 publishes the fixtures.
 - **MockK 1.14.13 has three faults that are fixed in no release,** which is why a value, a JDA builder and a function
   whose return is a type parameter are never mocked.
