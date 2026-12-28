@@ -1170,11 +1170,36 @@ until a shipped plugin is built on a route ([§15](#15-considerations), 6).
   ```
 
   In the builder the same group is `group("defaultrole", …) { add(get(DefaultRole), set(DefaultRole, …)) }`.
+- **A property command can be created as it is, or extended.** It has no abstract member, so a value that needs nothing
+  beyond `get` and `set` needs no class of its own.
+- **It can wrap the variable that holds the setting,** and is then named after it, in lower case:
+
+  ```kotlin
+  abstract class TournamentCommand(game: String) : GroupCommand(game, "Tournaments of one game") {
+      protected val matchesChannel =
+          Setting(SettingKey("tournaments.$game.matcheschannel"), TextCodecs.channelId)
+
+      init {
+          add(PropertyCommand(::matchesChannel, "Where matches are posted", channelOption("channel", "The channel")))
+      }
+  }
+  ```
+
+  - The variable holds the setting and not a value: a server is named at each read, `settings.read(guild,
+    matchesChannel)`. A getter cannot suspend, and Kotlin allows no reference to a member that is also an extension, so
+    neither a value nor a server can stand behind the reference.
+  - The setting's key is built where the setting is made, so each command that extends such a base has a setting of its
+    own.
+  - The reference is read once, for its name and its setting, while the command is constructed. The variable is
+    therefore declared above the `init` block that wraps it. No reflection library is needed.
+  - A name can be given beside the reference, since a renamed variable otherwise renames the command on Discord. A
+    variable's name that Discord does not allow is a violation at the freeze, as any name is.
+  - The form that takes a name and a setting stays, for a setting declared elsewhere.
 - **The commands of a server's setting declare `Administrator`** and are server-only. The enclosing group can lock
   them or add a check. Nothing can open them.
 - **A person's own setting** is a `PersonalSetting<T>` ([§7.18](#718-additions-to-the-rest-of-core)), which says
   whether the value belongs to a member of one server or to a person everywhere. Its verbs and
-  `PersonalPropertyCommand<T>`, the old `TargetablePropertyCommand`, are open to everyone and follow the table of
+  `PersonalPropertyCommand<T>`, the old `TargetablePropertyCommand`, which is created, extended and named in the same ways, are open to everyone and follow the table of
   [§7.5](#75-access): an optional person names whose value is meant, a definition may hide other people's values, and
   a value that holds in every server has no way to be changed for someone else.
 
@@ -1565,7 +1590,8 @@ Commands the plans leave undefined, each for the issue that owns it: the weather
 | `Visibility` | closed: Discord has two | enum | Stable Core |
 | `commandTree`, `CommandTreeBuilder`, the scopes and a node's settings | closed to implementation: the one way to write a definition. Each grows by members, which no consumer implements | final or gated types, under `@BotToolsDsl` | Stable Core |
 | `CommandPart` | open: a plugin, the stats framework and an application write parts | `fun interface`, member set final, so a lambda is a part | Stable Core |
-| `Command`, `GroupCommand`, `LeafCommand`, `GuildLeafCommand`, the menu commands, the property commands | open: defining commands is what the library is for. One abstract member each, and a member set closed at `1.0.0` | abstract classes; the root's constructor is `internal` | Stable Core |
+| `Command`, `GroupCommand`, `LeafCommand`, `GuildLeafCommand`, the menu commands | open: defining commands is what the library is for. A member set closed at `1.0.0`, with at most one abstract member each | abstract classes; the root's constructor is `internal` | Stable Core |
+| `PropertyCommand<T>`, `PersonalPropertyCommand<T>` | open: created as they are, or extended. No abstract member, and a member set closed at `1.0.0` | open classes | Stable Core |
 | `FunctionCommand` | closed: a value made from a function | final class | Stable Core |
 | `Option` keys and their factories | closed: Discord's option types are a set the library follows. A consumer's own type comes in through `TextParser` | final classes; top-level factories | Stable Core |
 | `Suggestion`, the source on three factories, `SuggestionContext` to call | closed: the shape is Discord's, a typed text in and at most 25 labelled values out | final class; a function type | Stable Core; implementing `SuggestionContext` needs the opt-in |
@@ -1729,8 +1755,8 @@ and it renews `bottools-core/api/bottools-core.api` where it adds a declaration 
 | 12 | `jda-adapters` | The JDA adapters: events in, replies out | The mapping from the slash command and the received message to a plain invocation, with the member's server permissions read in one place; the two reply adapters; `EntityResolver` over the event's own server; the entries the bot runtime calls. MockK in the version catalog, as a test dependency of `bottools-core`, with the JVM flag on its test tasks. Strict mocks in the component set, and one interaction and one message through real JDA objects in the integration set | 11 |
 | 13 | `fake-context` | The fake context, and the proof that invocations do not interfere | In the test fixtures: the fake context, built from the library's own context over the recording port and `InMemoryStorage`, with its ordered record and its failures on demand, and the harness that drives a slash and a typed invocation through the dispatcher. In the nonfunctional set: the forced overlap of several hundred invocations of one definition, for a command of each style, with a faulty command as its control, and the timer and the handler released together many times. Handlers compared by running them, in the table of both styles | 3, 11 |
 | 14 | `command-help` | Help generated from the tree | `HelpRenderer` and `HelpPage`, filtered by the access decision and the checks; `CommandMessages`' rendering of a page; the dispatcher's two uses of it, a group typed alone and the bot's mention alone; the help page in the table of both styles. The renderer as a pure function in the component set | 13 |
-| 15 | `setting-commands` | Commands for a setting: the five verbs and the property command | The factories `get`, `set`, `clear`, `enable` and `disable` over a `Setting<T>`; `PropertyCommand<T>`; `Administrator`, and server-only; their texts in `CommandMessages`. Tests through the fake context against `InMemoryStorage`, in both styles and from a module other than core. It is the rebuilt `PropertyCommand` | 13 |
-| 16 | `personal-setting-commands` | Commands for a person's own setting | The verbs over a `PersonalSetting<T>` and `PersonalPropertyCommand<T>`: the optional person, the flag that hides other people's values, and who may read and change whose value, for the two owner kinds, with a test for every case. It is the rebuilt `TargetablePropertyCommand` | 9, 15 |
+| 15 | `setting-commands` | Commands for a setting: the five verbs and the property command | The factories `get`, `set`, `clear`, `enable` and `disable` over a `Setting<T>`; `PropertyCommand<T>`, created or extended, over a name and a setting or over a reference to the variable that holds one; `Administrator`, and server-only; their texts in `CommandMessages`. Tests through the fake context against `InMemoryStorage`, in both styles and from a module other than core. It is the rebuilt `PropertyCommand` | 13 |
+| 16 | `personal-setting-commands` | Commands for a person's own setting | The verbs over a `PersonalSetting<T>` and `PersonalPropertyCommand<T>`, created, extended and named as `PropertyCommand<T>` is: the optional person, the flag that hides other people's values, and who may read and change whose value, for the two owner kinds, with a test for every case. It is the rebuilt `TargetablePropertyCommand` | 9, 15 |
 | 17 | `command-suggestions` | Suggestions while a person types | `Suggestion`, the source on the three factories, `SuggestionContext` and the helper that filters a list; the violation for choices beside a source, and the flag in the projection; the dispatcher's path, with its cut-off on virtual time, its trimming and its named events; the mapping of the request's event; the fake drives a request | 4, 12, 13 |
 | 18 | `context-menus` | Context-menu entries: a person's and a message's menu | The `UserMenu` and `MessageMenu` nodes in both styles, `UserMenuCommand` and `MessageMenuCommand` included; a leaf's menu entry; `MenuTarget` on the context; their rules at the freeze and their registration; the mapping of the two menu events; the fake drives a menu invocation | 4, 12, 13 |
 | 19 | `component-routes` | Component routes: buttons and select menus routed by id | The six route factories, `Audience` and `ComponentContext`, behind `@ExperimentalBotToolsApi`; registration in a contribution; the internal id codec, with its table in the deterministic set; the checks of a click as pure functions; the dispatcher's path, with "expired" for the library's own ids alone and the three acknowledgement modes over the silent deferred update; the mapping of the three component events, and the reply adapter's calls for a component; the fake drives a click | 12, 13 |
