@@ -273,7 +273,7 @@ the facts above:
 | One interaction and one message can be driven through real JDA objects over a mocked requester, as JDA's own suite drives other entities | The reply port's two rules, one acknowledgement and the flags on the wire, rest on reading JDA's source at each change of its version, as a step of the unit that moves JDA |
 | The comparison of the registration after a round trip through JDA behaves as its sources read | The two sides are compared as structures, with numbers normalised |
 | The library's plugins (#11 to #15) define their commands by the open classes before `1.0.0`, so the classes are proven while they can still change | The classes ship `1.0.0` behind `@ExperimentalBotToolsApi` and graduate in a feature release ([§15](#15-considerations), 5) |
-| The weather plugin (#14) is written on `OnlineCommand<T>`, and MagicBot's Dota 2 command on `GameStatsCommand`, before `1.0.0` | The base that no command is written on by then ships `1.0.0` behind `@ExperimentalBotToolsApi` and graduates in a feature release. `GameStatsCommand` never ranks above `OnlineCommand<T>`, so it is Experimental wherever that class is ([§15](#15-considerations), 7 and 11) |
+| A shipped command is written on `OnlineCommand<T>` before `1.0.0`: `profile` and `lastmatch` of the stats framework (#10), or the weather plugin (#14). MagicBot's Dota 2 command is written on `GameStatsCommand` before then | The base that no command is written on by then ships `1.0.0` behind `@ExperimentalBotToolsApi` and graduates in a feature release. `GameStatsCommand` never ranks above `OnlineCommand<T>`, so it is Experimental wherever that class is ([§15](#15-considerations), 7 and 11) |
 | A shipped plugin is built on a component route before `1.0.0`: the weather plugin's step for an ambiguous place (#14) | The routes ship `1.0.0` Experimental and graduate with the first plugin built on them, the poker plugin (#18) at the latest |
 | A channel named in typed text is named by a mention or an id. A channel the bot cannot view reaches it with its name obfuscated | Nothing changes: a channel is never found by its name |
 | What Discord's client does with a late or an empty list of suggestions, and how often it asks, has no bound | Nothing changes: the design takes no figure from either |
@@ -1694,7 +1694,7 @@ Each later issue's text is brought up to date before the document it belongs to.
 | **#11, reaction roles** | Its commands are written on the open classes. `defaultrole` and `welcomemessage` are property commands with `get` and `set`, each named by an argument or after the variable that holds its setting. Its plan says whether each adds `clear`, which is what switches the join feature off again, and which a property command has once it is extended. "Administrator" is Discord's Administrator permission. Its emoji argument is a `textOption` with a parser of its own. Its report of a role the bot cannot assign needs the role's position, which it reads through `native` |
 | **#12, math** | One leaf with one greedy text, open to everyone. A parse error with its position is the handler's reply |
 | **#13, the administration plugin** | Its commands declare `Administrator`. It takes the registry of settings from the runtime. Its sources of suggestions for a setting, a value and a plugin's id are sources of [§7.10](#710-suggestions). Its plan says whether it offers a `clear`, which no document designs, and how its `set` keeps a setting that is locked or checked in its own group from being opened through `admin` |
-| **#14, weather** | `weather <place> [country]` is a leaf, written on `OnlineCommand<T>`, and a leaf cannot hold a group. It is the shipped command that proves that base. A place that nobody knows and a place that several match are the plugin's own failures and no `HttpFailure`: its step for a failure words the first, opens the choice for the second, and hands every other failure to the base. Its plan says where the commands of its `units` setting stand, for a server and for a person, since no document designs one. Its step for an ambiguous place is asked to be a string select on a component route, with the place in the option's value: it is then the shipped plugin that proves the routes. The route's handler fetches too, and words a failure of the source through the same texts. `getcity` and `getzip` are aliases the plugin declares |
+| **#14, weather** | `weather <place> [country]` is a leaf, written on `OnlineCommand<T>`, and a leaf cannot hold a group. It is one of the shipped commands that prove that base, with #10's `profile` and `lastmatch`. A place that nobody knows and a place that several match are the plugin's own failures and no `HttpFailure`: its step for a failure words the first, opens the choice for the second, and hands every other failure to the base. Its plan says where the commands of its `units` setting stand, for a server and for a person, since no document designs one. Its step for an ambiguous place is asked to be a string select on a component route, with the place in the option's value: it is then the shipped plugin that proves the routes. The route's handler fetches too, and words a failure of the source through the same texts. `getcity` and `getzip` are aliases the plugin declares |
 | **#15, feeds** | Its commands declare `Administrator` and are server-only. The source of suggestions for `unsubscribe <id>` lists the server's own feeds, and the library already hides it from a person who may not run the command |
 | **#18, the poker plugin** | It builds on the component routes while they are Experimental, and is the consumer that exercises audiences, stored state and clicks that arrive at the same time. A wait for a click in memory and forms are not offered |
 | **#16 and `ready-for-1-0-0`** | The entry that settles the tiers closes the open classes' member set, and graduates the component routes if a shipped plugin is built on one. It closes the sets of `OnlineCommand<T>` and `GameStatsCommand` with them, and marks Experimental the one that no command is written on by then, and `GameStatsCommand` wherever it marks `OnlineCommand<T>` |
@@ -2230,9 +2230,10 @@ class Weather(private val api: WeatherProvider) :
 - **The tier of the class and the function is settled: a Supported Extension.** Both carry `@SupportedExtension`,
   which reaches `bottools-http`, a JVM module, through core. A command that fetches and shows is a likely need, and it
   is not what `bottools-http` is for, which is the call surface. The promise is Stable Core's, with the closed member
-  set. The weather command is its shipped use, and so its worked example.
-  - It rests on the weather plugin (#14) being written on the class before `1.0.0`: with no command written on it by
-    then, `ready-for-1-0-0` marks it Experimental, and `GameStatsCommand` with it (11).
+  set. The weather command is its worked example.
+  - It rests on a shipped command being written on the class before `1.0.0`. The stats framework's `profile` and
+    `lastmatch` (#10) count, and so does the weather command (#14): either is enough. With none of them written on it
+    by then, `ready-for-1-0-0` marks it Experimental, and `GameStatsCommand` with it (11).
 
 **8. The old base's jobs that are dropped.**
 
@@ -2327,5 +2328,6 @@ class Dota(game: GameRegistration) : GameStatsCommand("dota", "Dota 2 stats", ga
     which is Experimental, in its surface or behind it.
   - Where `ready-for-1-0-0` marks `OnlineCommand<T>` Experimental, it marks this class so too. It also does where no
     command is written on this class by then. MagicBot's Dota 2 command is the one planned.
-  - The parts are closed factories and Stable Core, as the five verbs are. The cap does not reach them: a part's
-    surface is its factory, and the online command behind it is no part of that surface.
+  - The parts are closed factories and Stable Core, as the five verbs are. `profile` and `lastmatch` are themselves
+    commands written on `OnlineCommand<T>`, so once they ship that class is proven, and no part stands on an
+    Experimental one.

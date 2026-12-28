@@ -216,7 +216,8 @@ over `PluginKvStore` through `personal-settings`.
   - It also brings `OnlineSupport`, an Experimental interface that a group command takes by class delegation, so that
     the handlers written in it share one wording for a failed fetch. The wording is an argument of its factory. Its
     tests run a group with a wording of its own and one with the default, and opt in.
-  - The class is a Supported Extension. It ships `1.0.0` Experimental if no command is written on it by then.
+  - The class is a Supported Extension. It ships `1.0.0` Experimental if no command is written on it by
+    then. #10's `profile` and `lastmatch` count, and so does #14's `weather`: either is enough.
 - **#10, the stats framework.**
   - It installs no group for a game. It publishes one ready-made part for each standard subcommand, and
     `GameStatsCommand`, an open group built from them: `link`, `profile` and `lastmatch` from its constructor, `track`
@@ -242,9 +243,9 @@ over `PluginKvStore` through `personal-settings`.
   runtime, and its sources of suggestions are the command model's. Its plan says whether it offers a `clear`, and how
   its `set` keeps a locked setting from being opened through `admin`.
 - **#14, weather.**
-  - `weather <place> [country]` is a leaf written on `OnlineCommand<T>`, and is the shipped command that proves that
-    base. A place that nobody knows and a place that several match are the plugin's own failures: its step for a
-    failure words the first and opens the choice for the second.
+  - `weather <place> [country]` is a leaf written on `OnlineCommand<T>`, and is one of the shipped commands that
+    prove that base, with #10's `profile` and `lastmatch`. A place that nobody knows and a place that several match
+    are the plugin's own failures: its step for a failure words the first and opens the choice for the second.
   - Its step for an ambiguous place is asked to be a string select on a component route, with the place in the
     option's value. It is then the shipped plugin that proves the routes.
   - A leaf cannot hold a group, so its plan says where the commands of its `units` setting stand, for a server and
