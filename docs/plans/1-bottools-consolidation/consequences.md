@@ -50,6 +50,10 @@ Both codebases are superseded as a whole. No class carries over into the new mod
 | `.gitignore` | rewritten, root-anchored | Phase 0 |
 | KotlinBottools' `README.md` | a stub, then rewritten for `1.0.0` | Phases 1 and 17 |
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#112-the-roadmap-and-the-consequences)).
+> **Here:** The command surface is "rebuilt on immutable definitions"; `GameStatsCommand` is "replaced by
+> `GameCommands`". **Now:** The homes of that design's §9.3.
+
 The old code leaves `main` no later than the phase that replaces it. Its history, and the
 archived GKB2, keep it for reference.
 
@@ -70,6 +74,9 @@ archived GKB2, keep it for reference.
   - GKB2's `Connector` delegated to `webtools-scraping`'s `Connector`. The library does not
     consume that class; on WebTools' side, #55's stack supersedes it.
   - No other repository uses the superseded mechanisms (§2.2).
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#112-the-roadmap-and-the-consequences)).
+> **Here:** "channel-reserving conversations" leaves the roadmap. **Now:** Carried, as channel reservation.
 
 ---
 

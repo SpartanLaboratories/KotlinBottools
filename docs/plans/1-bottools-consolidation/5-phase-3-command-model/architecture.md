@@ -405,7 +405,8 @@ The others name JDA's data types alone: a reply's `MessageCreateData`, an attach
 Two bases stand in other modules and belong to their issues ([§15](#15-considerations), 7 and 11). Each uses the public
 surface of `command.definition`, `command.option`, `command.context` and `command.message` alone:
 
-- `OnlineCommand<T>`, in `com.spartanlabs.bottools.http.command` of `bottools-http` (#8). It is the one package of that
+- `OnlineCommand<T>`, with `OnlineSupport` for a group, in `com.spartanlabs.bottools.http.command` of `bottools-http`
+  (#8). It is the one package of that
   module that uses the command model, so the call surface itself still names no command type.
 - `GameStatsCommand` and the stats framework's ready-made parts, in `com.spartanlabs.bottools.stats.commands` of
   `bottools-stats` (#10).
@@ -476,7 +477,7 @@ graph TD
     end
     subgraph http[bottools-http]
         surface[http<br/>ApiClient · HttpFailure]
-        online[http.command<br/>OnlineCommand · the two steps as a function]
+        online[http.command<br/>OnlineCommand · the two steps as a function · OnlineSupport]
     end
     subgraph stats[bottools-stats]
         game[stats.commands<br/>the parts · GameStatsCommand]
@@ -1649,8 +1650,7 @@ Each of the twelve names has a home, in this work or in the issue that owns what
 | The embed helpers, with the bot's name as the default footer and a timestamp (`quickEmbed`, `sendEmbed`) | left to JDA's `EmbedBuilder`; the default footer and timestamp are dropped | a reply's payload is JDA's own type, built in the handler. A footer with the bot's name needs the bot's account, which the command model does not hold. A house style is one function of the application |
 | The invoker's `Member` and `Guild` objects in a handler | left to JDA's own types, through `native` | the context carries ids, which every port takes. A live JDA entity cannot be made without a connection, so a context that held one could not be faked |
 
-The first two are dropped as the library's own surface, and [§15](#15-considerations), 8 puts both before the
-maintainer.
+The first two are dropped as the library's own surface ([§15](#15-considerations), 8).
 
 ### 9.4 Adoption verdicts
 
@@ -1684,7 +1684,7 @@ Each later issue's text is brought up to date before the document it belongs to.
 | Issue | What this design changes for it or asks of it |
 |---|---|
 | **#7, the bot runtime** | It calls the entries of [§8.3](#83-the-seam-to-the-bot-runtime) with an arrival mark, and routes three kinds of event its issue does not name: the request for suggestions and the two kinds of click. It implements the port for what is sent outside an event, over its messenger, and the port that names the bot's owner. Its plugin builder hands each plugin a contribution under the plugin's id, and its bot builder takes the application's own id. Its `game(...)` brings jobs and settings and no command. It builds `help` on `HelpRenderer`, states the access of `help` and of the `privacy` commands, and sets the default acknowledgement mode, `CommandMessages`, `PrefixPolicy` and `AccessGrants`. Its registry of settings records who may change a setting as an `Access`, and holds the library's own `core.prefix`. It refuses a second setting under one key, as the phase before this one designs it, which is where two commands that built one key are found. A setting that a property command holds reaches the registry as any setting does, contributed by its plugin as the same object, and its design says whether a contribution hands such settings over by itself, which the command model does not do. Its gate for a plugin in a server reads the switch the checks define. It removes a deleted channel's reservation and sweeps expired component state. It puts no time limit shorter than 15 minutes on an entry. When it moves JDA to 6.8.0 or later, the adapters' integration test shows what changed in the acknowledgement |
-| **#8, the HTTP call surface** | It is carried out as two units. `http-call-surface` is the parent design's unit 6a as it stands. It waits for nothing of this work, and it is what #9 and everything else that needs the call surface waits for. `online-command` brings the base of [§15](#15-considerations), 7, in a package of its own: the two steps as a function, `OnlineCommand<T>` on it, and the wording of an `HttpFailure`. It needs `http-call-surface`, for `HttpFailure`, and this work's `fake-context`, which brings the open classes, the context and the dispatcher. Both needs are met by landing. The unit adds two texts with default bodies to core's `CommandMessages`, takes core's test fixtures as a test dependency of `bottools-http`, tests the command in both styles over the fake context with a fetch that fails in each kind, and guards the class's block of its module's ABI dump as `command-classes` guards core's. Its plan settles the names beside the class's, which kind of `HttpFailure` falls under which text, and which of the module's own events records a failure the command has worded, since the dispatcher's event for a failed handler does not. Its tier is [§15](#15-considerations), 7's |
+| **#8, the HTTP call surface** | It is carried out as two units. `http-call-surface` is the parent design's unit 6a as it stands. It waits for nothing of this work, and it is what #9 and everything else that needs the call surface waits for. `online-command` brings the base of [§15](#15-considerations), 7, in a package of its own: the two steps as a function, `OnlineCommand<T>` on it, `OnlineSupport` with its factory for a group, behind `@ExperimentalBotToolsApi`, and the wording of an `HttpFailure`. It needs `http-call-surface`, for `HttpFailure`, and this work's `fake-context`, which brings the open classes, the context and the dispatcher. Both needs are met by landing. The unit adds two texts with default bodies to core's `CommandMessages`, takes core's test fixtures as a test dependency of `bottools-http`, tests the command in both styles over the fake context with a fetch that fails in each kind, and guards the class's block of its module's ABI dump as `command-classes` guards core's. Its plan settles the names beside the class's, which kind of `HttpFailure` falls under which text, and which of the module's own events records a failure the command has worded, since the dispatcher's event for a failed handler does not. Its tier is [§15](#15-considerations), 7's |
 | **#10, the stats framework** | It installs no group for a game. It publishes ready-made parts, one factory for each subcommand, which an application adds under its own top-level command: the account link, the profile, the last match, tracking and news. A part takes the game's registration as an argument and spells no path. It also publishes `GameStatsCommand`, an open group built from those parts, in the form of [§15](#15-considerations), 11 and at the tier that entry gives. `profile` and `lastmatch` each declare their subcommand only where the game's provider has the capability it needs, so the class and a group of the same parts give one tree. Its plan says whether `track` and `news`, which a command adds by name, do the same for a game that lacks what they need, or answer that the game does not offer it: a part can add no violation of its own. `profile` and `lastmatch` fetch and show, so each is an `OnlineCommand<T>` of #8's `online-command`, and words the provider's own failures in its step for a failure. `link`, `track` and `news` fill the group and the subcommand of the application's command, so neither they nor the class can stand one step deeper. The framework guards the class's block of its module's ABI dump. Its plan settles the factories' names, and states who may run `track` and `news`, which no document says: they change what a server's channel receives, which is `Administrator` by the rule for a server's setting, with a member's `track off` of their own feed beside it. An account link holds in every server, so `link set` for another person has no form |
 | **#11, reaction roles** | Its commands are written on the open classes. `defaultrole` and `welcomemessage` are property commands with `get` and `set`, each named by an argument or after the variable that holds its setting. Its plan says whether each adds `clear`, which is what switches the join feature off again, and which a property command has once it is extended. "Administrator" is Discord's Administrator permission. Its emoji argument is a `textOption` with a parser of its own. Its report of a role the bot cannot assign needs the role's position, which it reads through `native` |
 | **#12, math** | One leaf with one greedy text, open to everyone. A parse error with its position is the handler's reply |
@@ -1752,7 +1752,8 @@ Three consequences of the tiers:
 surface of `bottools-http`, and `GameStatsCommand`, with the stats framework's parts, of `bottools-stats`. Each base is
 open by inheritance, since a consumer extends it to define a command, with a member set closed as the classes above
 are. Both are Supported Extensions, and the second never ranks above the first. Each part is a closed factory and
-Stable Core, as the five verbs are ([§15](#15-considerations), 7 and 11).
+Stable Core, as the five verbs are. `OnlineSupport`, which a group command takes by delegation, is surface of
+`bottools-http` too, and Experimental ([§15](#15-considerations), 7 and 11).
 
 ---
 
@@ -1771,7 +1772,7 @@ those of the documents at `265db47`.
 | §1.1, lines 105–107, and §5.1, lines 441 and 461–467 | the stats framework holds "the GameCommands factory"; core's package roots | The stats framework publishes ready-made parts and an open `GameStatsCommand` built from them, and installs no game's group. The command model's packages are those of this design's §5.1 |
 | §5.1, lines 432–438, §5.2, lines 518–520, and §6, line 675 | `bottools-http` is the call surface and the adapter, and depends on core for the base of its failures, its clock and its markers | It also holds `OnlineCommand<T>`, the base of a command that fetches and shows, in one package that uses the command model. No module edge is added: the edge to core is `api` already, and a public superclass from core is one more reason for it |
 | §5.3, line 571 | core's tiers | The tiers of the command model's surface are those of this design's §10. `HelpRenderer` stays Stable Core. `AccessGrants` and channel reservation are Experimental, and a component route is released behind the Experimental marker until a shipped plugin is built on one |
-| §5.3, lines 573–574, and §12, lines 1855–1865 | the surface and the tiers of `bottools-http` and of `bottools-stats`, with `GameCommands` in the Stable Core of the second | `OnlineCommand<T>`, with the function it is written on, joins the first. The parts and `GameStatsCommand` take the place of `GameCommands` in the second. Both classes are Supported Extensions, and the parts stay Stable Core, by this design's §15, 7 and 11 |
+| §5.3, lines 573–574, and §12, lines 1855–1865 | the surface and the tiers of `bottools-http` and of `bottools-stats`, with `GameCommands` in the Stable Core of the second | `OnlineCommand<T>`, with the function it is written on, joins the first, and so does `OnlineSupport`, which is Experimental. The parts and `GameStatsCommand` take the place of `GameCommands` in the second. Both classes are Supported Extensions, and the parts stay Stable Core, by this design's §15, 7 and 11 |
 | §6, lines 672 and 676 | the stats framework will "build the standard game commands" | It publishes the standard subcommands as parts and as `GameStatsCommand`, and the application declares the game's command |
 | §7.1, lines 753–757 | only `commandTree { }`; `property<T>(setting)` adds `get<name>` and `set<name>`; `leaf(name) { }` is the rebuilt `MethodCommand` | A command is also defined by subclassing `GroupCommand`, `LeafCommand` and their kin. Both styles write one description, and one `build()` returns the tree or every violation. A setting is a group, `<name> get` and `<name> set`, with `clear` where added, named by an argument or after the variable that holds the setting. `FunctionCommand` is the class form of a one-function command. A second declaration of a top-level name is a violation |
 | §7.1, lines 758–762 and 775 | entity-valued options; "the `EntityResolver` is a port so tests supply fakes" | A person, a role and a channel option yield ids, and the JDA entity is reached through `native`. `EntityResolver` is an internal port that checks a role or a channel given as a bare id, which the message adapter answers from the event's own server. An option over text takes a core `TextParser`. A source of suggestions is declared on a text, a whole-number or a number option |
@@ -1818,7 +1819,7 @@ those of the documents at `265db47`.
 | The same, §7.9, line 835 | the keys of `BotConfig` | Two more: `typed.prefix` and `commands.answer-deadline` |
 | The same, §9.2, line 1049, and §13.2, line 1220 | `property<T>(setting)` | As above |
 | [`../4-phase-2-core-foundation/consequences.md`](../4-phase-2-core-foundation/consequences.md), lines 135, 209–213 and 297–301 | the same | As above |
-| [The roadmap of bottools and MagicBot](../../94-bottools-and-magicbot/architecture.md), §8, lines 599–608 | the seams whose tier changes before `1.0.0` | Three more rows: the component routes, which leave the Experimental marker in `ready-for-1-0-0` if a shipped plugin is built on one; the open command classes, whose member set is closed there, with those of `OnlineCommand<T>` and `GameStatsCommand`; and `AccessGrants`, which stays Experimental |
+| [The roadmap of bottools and MagicBot](../../94-bottools-and-magicbot/architecture.md), §8, lines 599–608 | the seams whose tier changes before `1.0.0` | Three more rows: the component routes, which leave the Experimental marker in `ready-for-1-0-0` if a shipped plugin is built on one; the open command classes, whose member set is closed there, with those of `OnlineCommand<T>` and `GameStatsCommand`; and `AccessGrants`, which stays Experimental, as `OnlineSupport` does until a shipped group command is built on it |
 | The same, §10.2, lines 722, 725 and 793, and §10.4, lines 836–848 | #5 is one entry; #8 needs nothing and is free from the start; the texts of #7 and #10 to #15 | #5 is carried out as its sub-issues. #8 is carried out as two units: the first is free from the start and is what #9 waits for, and the second waits for the unit `fake-context` of #5. The texts of #7, #8 and #10 to #15 gain what this design's §9.5 says of each |
 
 The boards' data that repeats these points is regenerated, not annotated: the entry of the stats framework in
@@ -1829,7 +1830,8 @@ board's record of the rejected class for each command.
 
 ## 12. Alternatives considered
 
-Each choice that is the maintainer's is in [§15](#15-considerations). These are the ones the design rejects.
+The choices between forms that are each sound are in [§15](#15-considerations). These are the ones the design
+rejects.
 
 | Rejected | Why it does not fit | What would have to be true for it to win |
 |---|---|---|
@@ -1889,7 +1891,7 @@ and it renews `bottools-core/api/bottools-core.api` where it adds a declaration 
 | 10 | `command-context` | The command context: replies, and acknowledgement on a deadline | The context's reply operations, its stores and its access question; the internal reply port and the internal port for what is sent outside an event; the acknowledgement's state behind one lock; the timer, on an injected coroutine context and time source; what each operation becomes in each state, for the slash and the typed form; `ReplyFailure` and its kinds; `CommandMessages` with its English default and the notes a reply needs; `BotConfig.answerDeadline` with its key, its rule and its row in the README. A recording port in the test fixtures. Every case on virtual time, in the component set | 2, 5 |
 | 11 | `command-dispatcher` | The dispatcher: one path from an invocation to its handler | The internal dispatcher over a plain invocation: resolution, the context, the access decision, the checks, binding, the cooldown, the handler, the default answer, and the presentation of every refusal and failure through `CommandMessages`; an unknown command; the named events, with their rows in `docs/logging-events.md`. Tested over the recording port | 6, 8, 10 |
 | 12 | `jda-adapters` | The JDA adapters: events in, replies out | The mapping from the slash command and the received message to a plain invocation, with the member's server permissions read in one place; the two reply adapters; `EntityResolver` over the event's own server; the entries the bot runtime calls. MockK in the version catalog, as a test dependency of `bottools-core`, with the JVM flag on its test tasks. Strict mocks in the component set, and one interaction and one message through real JDA objects in the integration set | 11 |
-| 13 | `fake-context` | The fake context, and the proof that invocations do not interfere | In the test fixtures: the fake context, built from the library's own context over the recording port and `InMemoryStorage`, with its ordered record and its failures on demand, and the harness that drives a slash and a typed invocation through the dispatcher. In the nonfunctional set: the forced overlap of several hundred invocations of one definition, for a command of each style, with a faulty command as its control, and the timer and the handler released together many times. Handlers compared by running them, in the table of both styles | 3, 11 |
+| 13 | `fake-context` | The fake context, and the proof that invocations do not interfere | In the test fixtures: the fake context, built from the library's own context over the recording port and `InMemoryStorage`, with its ordered record and its failures on demand, and the harness that drives a slash and a typed invocation through the dispatcher. Its public face is its own types alone, so the tests of another module run commands through it inside the build. In the nonfunctional set: the forced overlap of several hundred invocations of one definition, for a command of each style, with a faulty command as its control, and the timer and the handler released together many times. Handlers compared by running them, in the table of both styles | 3, 11 |
 | 14 | `command-help` | Help generated from the tree | `HelpRenderer` and `HelpPage`, filtered by the access decision and the checks; `CommandMessages`' rendering of a page; the dispatcher's two uses of it, a group typed alone and the bot's mention alone; the help page in the table of both styles. The renderer as a pure function in the component set | 13 |
 | 15 | `setting-commands` | Commands for a setting: the five verbs and the property command | The factories `get`, `set`, `clear`, `enable` and `disable` over a `Setting<T>`; `PropertyCommand<T>`, created or extended, over a name and a setting or over a reference to the variable that holds one: the name taken when the command is constructed, the setting read at the freeze, and the violation for a reference that cannot be read; a probe of the form over a reference on the library's own types; `Administrator`, and server-only; their texts in `CommandMessages`. Tests through the fake context against `InMemoryStorage`, in both styles and from a module other than core. It is the rebuilt `PropertyCommand` | 13 |
 | 16 | `personal-setting-commands` | Commands for a person's own setting | The verbs over a `PersonalSetting<T>` and `PersonalPropertyCommand<T>`, created, extended and named as `PropertyCommand<T>` is: the optional person, the flag that hides other people's values, and who may read and change whose value, for the two owner kinds, with a test for every case. It is the rebuilt `TargetablePropertyCommand` | 9, 15 |
@@ -2003,9 +2005,9 @@ The units land on the default branch one by one, in the order above. None leaves
 
 ## 15. Considerations
 
-Each is the maintainer's to settle. The design above is drawn with the recommended form, and each entry says what
-changes if another is taken. An entry that is settled says which option holds, and marks as open what is still to
-settle inside it.
+Each entry is a choice between forms that are each sound, and each is settled. An entry names the option that holds
+and keeps the others, with what speaks against them. A name is fixed where an entry marks it settled. Every other name
+is illustrative, and the plan of its unit fixes it.
 
 **1. The shape of the open classes.**
 
@@ -2027,19 +2029,18 @@ settle inside it.
   need a second spelling.
 - **`this += clear`,** the operator Kotlin defines for adding in place. It takes one part at a time, is rare in a class
   body, and cannot return an option either.
-- **`add(clear)`** (drawn), a named function. It takes several parts, returns the option it registers, and is one verb
-  for options, children and parts. The builder's scope has the same verb, so the two styles spell one act one way.
-- **Recommendation:** `add(…)` in both styles, with no operator.
-- **If an operator is wanted:** `plusAssign` joins `GroupCommand` and the scope, for parts alone, and options keep
-  `add`. Every base built on `GroupCommand` inherits it, so the forms of [§7.14](#714-commands-for-a-setting) and of
-  11 are then spelled with it. None of the spellings was compiled on this toolchain.
+- **`add(clear)`** (settled), a named function. It takes several parts, returns the option it registers, and is one
+  verb for options, children and parts. The builder's scope has the same verb, so the two styles spell one act one way.
+- **Settled:** `add(…)` in both styles, with no operator. Every base built on `GroupCommand` inherits it, so the forms
+  of [§7.14](#714-commands-for-a-setting) and of 11 are spelled with it. The spelling has not been compiled on this
+  toolchain: the probe of the unit `command-classes` does that ([§3](#3-assumptions)).
 
 **3. What a ready-made verb acts on, and where the verbs live.**
 
 The old library's base class had `get`, `set`, `enable` and `disable` as members of every command, and they acted on
 nothing: each was a name for aliases. A verb that does something needs to know what it acts on.
 
-- **(a) A verb acts on the setting it is given** (drawn). In a property command the verbs are members of its own,
+- **(a) A verb acts on the setting it is given** (settled). In a property command the verbs are members of its own,
   bound to its setting: `get` and `set` are there from its constructor, and a subclass writes `add(clear)`. A property
   command that is created as it is has the two, and offers `clear` once it is extended
   ([§7.14](#714-commands-for-a-setting)). In any other command a verb is a factory that takes its target,
@@ -2053,13 +2054,11 @@ nothing: each was a name for aliases. A verb that does something needs to know w
   writes and from every base built on `GroupCommand`, and each is a second copy of a factory the builder needs anyway.
 - **(c) A verb is a named subcommand whose behaviour the command supplies,** as the old ones were: a name and a
   description with no behaviour. A plain `leaf("enable", …)` already gives that.
-- **Recommendation:** (a).
-- **If (b) is taken:** five final members join `GroupCommand`, and five rows join the table of both styles. **If (c):**
-  the factories take a handler in place of a target, and the property command keeps a `get` and a `set` of its own.
+- **Settled:** (a).
 
 **4. Channel reservation: how much of the old one.**
 
-- **(a) The sound form** (drawn): typed only, canonical commands first, nothing refused. One part, one rule of the
+- **(a) The sound form** (settled): typed only, canonical commands first, nothing refused. One part, one rule of the
   freeze, one input of the parser and one stored entry for a channel, with no privileged intent.
 - **(b) The sound form and the old exclusion** of every other typed command in the channel. It hides `help` and
   `privacy` there unless exceptions are listed, and Discord's own command permissions already let a server restrict a
@@ -2067,10 +2066,8 @@ nothing: each was a name for aliases. A verb that does something needs to know w
 - **(c) Left out,** with typed aliases as the short form. A one-word alias gives the same short word in every channel
   with no storage. What is lost is a server's own choice of what a short word means in each channel. The parser's
   input can gain a member, so (a) can be added later without a break.
-- **Recommendation:** (a), in the Experimental tier, since no planned command asks for it. Its unit lands last and
-  nothing depends on it.
-- **If (c) is taken:** the unit `channel-reservation` is dropped, and the home of the old `ChannelReservingCommand` is
-  the alias table.
+- **Settled:** (a), in the Experimental tier, since no planned command asks for it. Its unit lands last and nothing
+  depends on it.
 
 **5. The tier of the open command classes.**
 
@@ -2164,6 +2161,37 @@ class Weather(private val api: WeatherProvider) :
   - It is also how a server-only command has it, as a `GuildLeafCommand` or a `guildLeaf` whose handler calls the
     function. No second base stands beside `OnlineCommand<T>` for a server: no planned command that fetches and shows
     is server-only, and a class added later breaks nothing.
+- **A group shares one wording through `OnlineSupport`,** an interface that a group command takes by class delegation.
+  `OnlineCommand<T>` is for a leaf, and `OnlineSupport` is for a group whose handlers fetch:
+
+  ```kotlin
+  class Dota(game: GameRegistration, private val api: MatchProvider) :
+      GameStatsCommand("dota", "Dota 2 stats", game),
+      OnlineSupport by onlineSupport(onFailure = { reply("Dota's servers do not answer. Try again later.") }) {
+      init {
+          add(track, news)
+          leaf("heroes", "The most played heroes") {
+              handler { fetchAndShow(fetch = { api.heroes() }) { heroes -> reply(heroes.joinToString()) } }
+          }
+      }
+  }
+  ```
+
+  - **It has one member, `fetchAndShow` on a context,** in the spelling of the function. Inside the class the member is
+    the one a handler's call resolves to, so the handlers read the same with it and without it, and the group's
+    wording is the difference.
+  - **The wording is an argument of the factory `onlineSupport`,** which makes the implementation. It is never an
+    override: a delegate calls its own members and not those of the class that delegates to it, so a step overridden
+    in the group would be ignored without an error. With no argument it words a failure as the function does,
+    and a wording can hand on the failures it has no words for, as the class's step does.
+  - **It adds no node, no option and no state,** and it is written on the function, so a failure has one path.
+  - **The member is public on the command,** since an interface has no protected one.
+  - **`GameStatsCommand` does not take it.** A game's command adds it, as above. The class would otherwise hold an
+    Experimental member in a set that is closed at `1.0.0`. The parts `profile` and `lastmatch` are online commands of
+    their own and word their own failures (11).
+  - **Its tier is settled: Experimental.** The interface and its factory carry `@ExperimentalBotToolsApi`, and a group
+    that takes it opts in. It graduates once a shipped group command is built on it, and nothing else waits for that.
+    Its tests run a group with a wording of its own, and one with the default.
 - **Its member set** is `LeafCommand`'s, with the handler final, and `fetch`, `show` and the step for a failure. Every
   member a subclass overrides is `suspend`, so no constructor can call one. The set is closed under the rule of
   [§7.3](#73-the-open-command-classes), and the unit guards the class's block of `bottools-http`'s ABI dump.
@@ -2179,18 +2207,18 @@ class Weather(private val api: WeatherProvider) :
 
 **8. The old base's jobs that are dropped.**
 
-- **The list of the members a message mentions:** (a) dropped (drawn); (b) carried on the context, as ids. With (b) the
-  context gains a member that no planned command reads.
-- **The embed helpers, with their default footer and timestamp:** (a) dropped, a reply being JDA's own type (drawn);
+- **The list of the members a message mentions:** (a) dropped (settled); (b) carried on the context, as ids. With (b)
+  the context gains a member that no planned command reads.
+- **The embed helpers, with their default footer and timestamp:** (a) dropped, a reply being JDA's own type (settled);
   (b) a helper of the library that stamps a footer and a time; (c) a place where an application styles every reply.
   With (b) the library needs the bot's name, which the command model does not hold.
-- **Recommendation:** (a) for both.
+- **Settled:** (a) for both.
 - The third job, the invoker's `Member` and `Guild` objects, is neither carried nor dropped: a handler reaches them
   through `native`, which is Experimental, so it opts in.
 
 **9. What a person, a role and a channel option yield.**
 
-- **(a) Ids, with the JDA entity through `native`** (drawn). One type ties a role option to a `Setting<RoleId>`.
+- **(a) Ids, with the JDA entity through `native`** (settled). One type ties a role option to a `Setting<RoleId>`.
   Suggestions and select menus speak ids already. The typed form needs no call to Discord, and the fake context needs
   no mock. A handler that needs a role's position or a member's nickname opts in to `native`, which is Experimental,
   and reads the entity from JDA's event, whose type differs between the slash and the typed form.
@@ -2201,9 +2229,7 @@ class Weather(private val api: WeatherProvider) :
   ([`../architecture.md` §9](../architecture.md#9-cross-cutting-principles)).
 - **What each leaves open.** After (a), a member of the context that yields an option's entity can be added without
   a break. After (b) has been released, a move to ids is a major version.
-- **Recommendation:** (a).
-- **If (b) is taken:** the factories of the unit `command-options` yield entities, `EntityResolver` becomes a port that
-  fetches, and MockK joins the test fixtures.
+- **Settled:** (a).
 
 **10. Names and places that differ from the old library's.**
 
@@ -2211,16 +2237,16 @@ class Weather(private val api: WeatherProvider) :
 |---|---|---|
 | `Command` as the root, with `GroupCommand` and `LeafCommand` | `Command` alone | settled, as 1 |
 | No type for a child | `SubCommand` | settled, as 1 |
-| `add(clear(setting))` | `this + clear` | as 2 and 3 |
-| The verbs as factories of `command.setting` | members of the base class | as 3. Their names, `get`, `set`, `clear`, `enable` and `disable`, are bare words in a package: `getCommand` and its like are the form that cannot be mistaken for anything else |
+| `add(clear(setting))` | `this + clear` | settled, as 2 and 3 |
+| The verbs as factories of `command.setting` | members of the base class | settled as factories, as 3. Their names, `get`, `set`, `clear`, `enable` and `disable`, are bare words in a package: `getCommand` and its like are the form that cannot be mistaken for anything else |
 | `FunctionCommand` | `MethodCommand` | it takes a function, and "method" is not Kotlin's word for one |
 | `PropertyCommand<T>` | `SettingCommand<T>` | settled: the name is kept. It is how the kind is known, and it stands over a `Setting` and can again wrap the variable that holds one |
 | `PersonalPropertyCommand<T>`, `PersonalSetting<T>` | `TargetablePropertyCommand` | the class's name is settled. The old name says that a person can be named, and the new one whose value it is |
 | `OnlineCommand<T>`, in `bottools-http` | no class | settled, as 7: the old name, for a class that fetches and shows and carries none of the old one's page cutting |
+| `OnlineSupport`, in `bottools-http` | `OnlineCommand` as an interface to delegate to | settled, as 7: a group that takes it is no online command, and gains an ability |
 | `GameStatsCommand`, in `bottools-stats` | parts alone, or the parent design's `GameCommands` | settled, as 11: the old name, for a class built from the parts |
 
-- **Recommendation:** the drawn names. The names marked settled are fixed. Every other is illustrative, and the plan
-  of its unit fixes it.
+- **Settled:** the names marked settled are fixed. Every other is illustrative, and the plan of its unit fixes it.
 
 **11. `GameStatsCommand`.**
 

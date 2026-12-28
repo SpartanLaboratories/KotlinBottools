@@ -607,6 +607,12 @@ order decides when each can change ([stability tiers][pol-tiers]):
 | `FeedParser` | Supported Extension, in `bottools-http`, with an adapter over `webtools-feeds` as its default | #15; its place is no longer provisional |
 | The published test fixtures; the poker plugin | — | Experimental from #17 and #18, which `fixtures-released` and `poker-released` release; they leave it outside this roadmap (section 4) |
 
+> **Dated note, 2026-12-28 — the command model** ([the design of the command model](../1-bottools-consolidation/5-phase-3-command-model/architecture.md#113-the-phase-before-this-one-and-the-roadmap-of-bottools-and-magicbot)).
+> **Here:** The seams whose tier changes before `1.0.0`. **Now:** Three more rows: the component routes, which leave
+> the Experimental marker in `ready-for-1-0-0` if a shipped plugin is built on one; the open command classes, whose
+> member set is closed there, with those of `OnlineCommand<T>` and `GameStatsCommand`; and `AccessGrants`, which stays
+> Experimental, as `OnlineSupport` does until a shipped group command is built on it.
+
 From #89 on, a seam of the Supported Extension tier carries `@SupportedExtension` from
 `io.github.spartanlaboratories:markers-core`; all six modules are JVM modules, so each can. `ready-for-1-0-0` records
 every change of tier in the changelog and in the API dump. A seam that an addition brings gets its tier in the design
@@ -760,6 +766,12 @@ its `Phase` is its stage.
 | 38 | `poker-released`, new | KotlinBottools | The library | #18; `capabilities-graduate` | — | — |
 | 39 | `poker-installed`, new | MagicBot | MagicBot | `poker-released` (**P** `io.github.spartanlaboratories:bottools`); `magicbot-1-0-0` | — | H10, after it |
 
+> **Dated note, 2026-12-28 — the command model** ([the design of the command model](../1-bottools-consolidation/5-phase-3-command-model/architecture.md#113-the-phase-before-this-one-and-the-roadmap-of-bottools-and-magicbot)).
+> **Here:** #5 is one entry; #8 needs nothing and is free from the start; the texts of #7 and #10 to #15. **Now:** #5
+> is carried out as its sub-issues. #8 is carried out as two units: the first is free from the start and is what #9
+> waits for, and the second waits for the unit `fake-context` of #5. The texts of #7, #8 and #10 to #15 gain what that
+> design's §9.5 says of each.
+
 Why the stages stand as they do:
 
 - **`snapshots` stands early** though #16 is the first to need it: it rests on settings and an upload nobody has
@@ -793,6 +805,12 @@ Where an entry can be passed over, and what goes on meanwhile:
 Entries 1, 3, 4, 5, 7, 8 and 10 are free from the start. Worked one entry at a time, or with every free entry at once,
 this order comes to no standstill of its own: where it waits, it waits for Maven Central, for the framework's roadmap
 or for an owner's step named here.
+
+> **Dated note, 2026-12-28 — the command model** ([the design of the command model](../1-bottools-consolidation/5-phase-3-command-model/architecture.md#113-the-phase-before-this-one-and-the-roadmap-of-bottools-and-magicbot)).
+> **Here:** #5 is one entry; #8 needs nothing and is free from the start; the texts of #7 and #10 to #15. **Now:** #5
+> is carried out as its sub-issues. #8 is carried out as two units: the first is free from the start and is what #9
+> waits for, and the second waits for the unit `fake-context` of #5. The texts of #7, #8 and #10 to #15 gain what that
+> design's §9.5 says of each.
 
 ### 10.3 The needs that only a published version meets
 
@@ -852,6 +870,12 @@ texts of MagicBot#1 to MagicBot#8, a link into the deleted branch `docs/issue-1-
 | [MagicBot#1][mb1] | The plan of record is this document and, once entry 12 has landed, its own design. Its settled requirements say what binds that design, and a part of its own says what the design starts from and what it delivers (section 7.3). Its stages are listed as they stand, in the order of section 10.2: the design first, MagicBot#2 to MagicBot#8 under their present titles, the site and the four new sub-issues. The application is private until the bot goes into service, and the identity check is due at 75 servers. "Done when" loses the import of the real data and the deletion of the copies |
 | [MagicBot#9][mb9] | It is the repository's one site, before MagicBot#5. From its first deployment it says, truly and shortly, what the bot stores while it runs in a test server |
 | [SpartanLabsBuildFramework#65][bf65] | A comment names what section 7.1 lists, and that MagicBot's first code is entry 14 here, after the library's core and two designs, so that SpartanLabsBuildFramework#67 is wanted by the time the core is done. Its document changes in its own repository |
+
+> **Dated note, 2026-12-28 — the command model** ([the design of the command model](../1-bottools-consolidation/5-phase-3-command-model/architecture.md#113-the-phase-before-this-one-and-the-roadmap-of-bottools-and-magicbot)).
+> **Here:** #5 is one entry; #8 needs nothing and is free from the start; the texts of #7 and #10 to #15. **Now:** #5
+> is carried out as its sub-issues. #8 is carried out as two units: the first is free from the start and is what #9
+> waits for, and the second waits for the unit `fake-context` of #5. The texts of #7, #8 and #10 to #15 gain what that
+> design's §9.5 says of each.
 
 ### 10.5 The releases, and what waits for each
 

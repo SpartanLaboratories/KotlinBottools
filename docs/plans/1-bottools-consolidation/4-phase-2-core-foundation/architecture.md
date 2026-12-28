@@ -173,6 +173,10 @@ what held when the claims were checked.
 - **Graduation of the configuration reader and of the logging events,** each recorded in the changelog when a consumer
   has built against it.
 
+> **Dated note, 2026-12-28 — the command model** ([`../5-phase-3-command-model/architecture.md`](../5-phase-3-command-model/architecture.md#113-the-phase-before-this-one-and-the-roadmap-of-bottools-and-magicbot)).
+> **Here:** MockK is declared by the first later unit whose tests mock a collaborator. **Now:** The unit
+> `jda-adapters` of #5 declares it.
+
 ---
 
 ## 5. Module and package layout
@@ -550,6 +554,11 @@ their text (the port's).
 - **Keys are stored contract.** A setting's key follows the names' grammar with its owner as the first segment
   (`reactionroles.default_role`). A new setting needs no migration, because storage holds encoded text.
 
+> **Dated note, 2026-12-28 — the command model** ([`../5-phase-3-command-model/architecture.md`](../5-phase-3-command-model/architecture.md#113-the-phase-before-this-one-and-the-roadmap-of-bottools-and-magicbot)).
+> **Here:** Typed access is four functions on `GuildSettingStore`, used by "the command model's
+> `property<T>(setting)`". **Now:** `PersonalSetting<T>` and typed access to `PluginKvStore` stand beside them. The
+> command model's form is `PropertyCommand<T>` and the five verbs.
+
 **Failure model.** `NotFound` (no stored value and no default), `Corrupt` (stored text that does not decode),
 `ValueFormatException` (typed text that does not parse), and whatever the port returns, unchanged.
 
@@ -841,6 +850,9 @@ property and a `var`, so the ABI dump only grows.
 | whether this process runs jobs | `jobs.enabled` | a boolean | `true` |
 | erasure when the bot leaves a guild | `erasure.on-guild-leave` | a boolean | `false` |
 
+> **Dated note, 2026-12-28 — the command model** ([`../5-phase-3-command-model/architecture.md`](../5-phase-3-command-model/architecture.md#113-the-phase-before-this-one-and-the-roadmap-of-bottools-and-magicbot)).
+> **Here:** The keys of `BotConfig`. **Now:** Two more: `typed.prefix` and `commands.answer-deadline`.
+
 - **The typed modes.** Mention mode and the bare prefix in direct messages are always on and have no key. The bare
   prefix in servers is the one switch. A later mode adds a key under `typed.`.
 - **The privileged intents** are held as a set of names, with the three names as public constants. The names are JDA's
@@ -1049,6 +1061,10 @@ For every existing file that uses a mechanism the new systems replace or sit bes
 | `legacy/src/main/kotlin/bottools/commands/PropertyCommand.kt:6`, `:31` | string-valued get and set commands | **Follow-up: the command model (#5).** `property<T>(setting)` is built on `Setting<T>`, `readFormatted` and `writeParsed`; the per-user variant stores through `PluginKvStore` with the same `TextCodec` |
 | every other file under `legacy/` | — | **No verdict here.** The parent's §10 holds them |
 
+> **Dated note, 2026-12-28 — the command model** ([`../5-phase-3-command-model/architecture.md`](../5-phase-3-command-model/architecture.md#113-the-phase-before-this-one-and-the-roadmap-of-bottools-and-magicbot)).
+> **Here:** The command model's `property<T>(setting)`. **Now:** The command model's form is `PropertyCommand<T>` and
+> the five verbs. `PersonalSetting<T>` and typed access to `PluginKvStore` stand beside the four functions.
+
 No built module holds a call site that could adopt a new system today: the four other feature modules have no main
 code.
 
@@ -1221,6 +1237,10 @@ A unit named here brings the units it depends on.
 | #6, SQLite storage | every port, the failure kinds, the contract suite through core's test fixtures, the emitter for its own events | `storage-subscriptions-and-erasure`, `logging-events` | `text-codecs`, `typed-settings`, `configuration` |
 | #7, the bot runtime | `BotConfig`; every port; `Setting<T>` for its registry; the emitter and `CoreEvents` | `configuration`, `storage-subscriptions-and-erasure`, `typed-settings` (and #5, as today) | — |
 | #8, the HTTP call surface | the failure base (`HttpFailure` extends it), the helpers, the marker (it gates `ApiClient`); the unpublished-fixtures convention for `FakeApiClient` | `failure-foundations`, `test-fixtures-packaging` | every other unit; the emitter is first needed by the WebTools adapter (#9) |
+
+> **Dated note, 2026-12-28 — the command model** ([`../5-phase-3-command-model/architecture.md`](../5-phase-3-command-model/architecture.md#113-the-phase-before-this-one-and-the-roadmap-of-bottools-and-magicbot)).
+> **Here:** The command model's `property<T>(setting)`. **Now:** The command model's form is `PropertyCommand<T>` and
+> the five verbs. `PersonalSetting<T>` and typed access to `PluginKvStore` stand beside the four functions.
 
 The release (#16) stays blocked by #4 itself.
 

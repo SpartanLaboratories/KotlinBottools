@@ -167,6 +167,16 @@
 > - **Later additions** land between two releases, under a `-SNAPSHOT` version. A landing is then no release: a release
 >   is an issue of its own, which takes `-SNAPSHOT` off and carries whatever has landed since the last one.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+>
+> - **Here:** The alias DSL and "property-backed get/set commands" are rebuilt on immutable definitions; plugins are
+>   "administrator-only". **Now:** Commands are defined by open classes as well as by the builder, on one
+>   description. A setting's commands are a group named after it. "Administrator" is Discord's Administrator
+>   permission, and a second level, Manager, is Manage Server.
+> - **Here:** The stats framework holds "the GameCommands factory"; core's package roots. **Now:** The stats
+>   framework publishes ready-made parts and an open `GameStatsCommand` built from them, and installs no game's
+>   group. The command model's packages are those of that design's §5.1.
+
 ### 1.2 MagicBot
 
 - A public bot anyone can invite, running as a new Discord application, installing every plugin
@@ -411,6 +421,11 @@ Each is relied on and not yet confirmed; the consequence names what changes if i
   [`research/codebase-inventory-and-fate.md`](research/codebase-inventory-and-fate.md) §3.3).
 - **Poker** is its own phase after `1.0.0` (§14); its systems are named, not designed.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** "channel-reserving conversations" is a potential feature that is not designed. **Now:** Channel
+> reservation is part of the command model, as a shorthand of the typed form for one group in one channel. It refuses
+> no other command and reads no message without a trigger.
+
 ---
 
 ## 5. Module layout
@@ -458,6 +473,16 @@ MagicBot (own repo)    The application: configuration and wiring, OpenDotaProvid
                        Public from creation. No WebTools type, main or test.
 ```
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+>
+> - **Here:** The stats framework holds "the GameCommands factory"; core's package roots. **Now:** The stats
+>   framework publishes ready-made parts and an open `GameStatsCommand` built from them, and installs no game's
+>   group. The command model's packages are those of that design's §5.1.
+> - **Here:** `bottools-http` is the call surface and the adapter, and depends on core for the base of its failures,
+>   its clock and its markers. **Now:** It also holds `OnlineCommand<T>`, the base of a command that fetches and
+>   shows, in one package that uses the command model. No module edge is added: the edge to core is `api` already,
+>   and a public superclass from core is one more reason for it.
+
 Package roots: `com.spartanlabs.bottools.{command,runtime,event,plugin,job,config,storage,
 setting,id,failure,annotation}` in core; `com.spartanlabs.bottools.sqlite`;
 `com.spartanlabs.bottools.http` (the adapter in `com.spartanlabs.bottools.http.internal`);
@@ -473,6 +498,11 @@ setting,id,failure,annotation}` in core; `com.spartanlabs.bottools.sqlite`;
 > - **The names the ports key data by are in `id`:** `PluginId`, `JobId`, `GameId` and `AccountKind`, beside `SubscriptionKind`
 >   and `SettingKey`. `JobState` is in `storage`, with the port that stores it. The modules that give these names meaning define
 >   their values.
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** The stats framework holds "the GameCommands factory"; core's package roots. **Now:** The stats framework
+> publishes ready-made parts and an open `GameStatsCommand` built from them, and installs no game's group. The command
+> model's packages are those of that design's §5.1.
 
 ### 5.2 Dependency direction
 
@@ -564,6 +594,12 @@ Solid edges are `api`, dotted edges `implementation`.
 > `settings.gradle.kts` includes no `../WebTools` and reads no `-D` switch; an unreleased WebTools is tried with
 > Gradle's `--include-build`. The plugins have no edge to Rome.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** `bottools-http` is the call surface and the adapter, and depends on core for the base of its failures, its
+> clock and its markers. **Now:** It also holds `OnlineCommand<T>`, the base of a command that fetches and shows, in
+> one package that uses the command model. No module edge is added: the edge to core is `api` already, and a public
+> superclass from core is one more reason for it.
+
 ### 5.3 What each module exposes, and at which tier
 
 | Module | Stable Core | `@SupportedExtension` | Experimental (`@ExperimentalBotToolsApi`) | Internal |
@@ -574,6 +610,16 @@ Solid edges are `api`, dotted edges `implementation`.
 | stats | `StatsProvider`, the capabilities Dota 2 uses (`ProfileCapability`, `MatchHistoryCapability`, `MatchDetailCapability`, `VanityResolutionCapability`), `AccountRef`/`AccountKind`, `AccountLinkService`, `GameRegistration`, `GameCommands`, `MatchTracker` configuration, `ProviderFailure` kinds | `GameNewsSource`, `PollingPolicy`, `GamePresentation` | `ParseRequestCapability` (only OpenDota offers it); `LadderCapability`, `EconomyCapability`, `AchievementsCapability` and the `UserOAuth` auth scheme, until the game that first uses each has shipped against it | serialization types, wire classes |
 | plugins | the five `Plugin` values and their settings keys | `Geocoder`, `WeatherProvider`, `FeedUrlPolicy`, `ExpressionEvaluator`, `FeedParser` (*provisional*: it moves to WebTools if #55 takes feed parsing) | — | wire types, Rome |
 | umbrella | re-exports the five | | | |
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+>
+> - **Here:** Core's tiers. **Now:** The tiers of the command model's surface are those of that design's §10.
+>   `HelpRenderer` stays Stable Core. `AccessGrants` and channel reservation are Experimental, and a component route
+>   is released behind the Experimental marker until a shipped plugin is built on one.
+> - **Here:** The surface and the tiers of `bottools-http` and of `bottools-stats`, with `GameCommands` in the
+>   Stable Core of the second. **Now:** `OnlineCommand<T>`, with the function it is written on, joins the first, and
+>   so does `OnlineSupport`, which is Experimental. The parts and `GameStatsCommand` take the place of `GameCommands` in the second. Both classes are Supported
+>   Extensions, and the parts stay Stable Core, by that design's §15, 7 and 11.
 
 WebTools' ports — transport, outbound-URL policy, cache, budget, facade, failures — are not
 surface of the library at any tier: they are reached only by the adapter inside `bottools-http`.
@@ -679,6 +725,15 @@ them.
 | MagicBot | Assemble a public bot from the library: Dota 2 over OpenDota, the legacy importer, and the public-bot obligations | MagicBot |
 | History rewrite | Remove secrets, data, IDE and build files from six repositories' trees and histories before anything is published or archived | outside the code |
 | Build and CI skeleton | The multi-module build, convention plugins, test-level tasks, documentation, ABI, classpath-alignment, release-metadata and secret-scanning gates, the WebTools composite with its published lane, and the release path | build-logic, `.github` |
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+>
+> - **Here:** `bottools-http` is the call surface and the adapter, and depends on core for the base of its failures,
+>   its clock and its markers. **Now:** It also holds `OnlineCommand<T>`, the base of a command that fetches and
+>   shows, in one package that uses the command model. No module edge is added: the edge to core is `api` already,
+>   and a public superclass from core is one more reason for it.
+> - **Here:** The stats framework will "build the standard game commands". **Now:** It publishes the standard
+>   subcommands as parts and as `GameStatsCommand`, and the application declares the game's command.
 
 ```mermaid
 graph LR
@@ -808,11 +863,47 @@ the context.
   KV port under a short id; an unknown route answers "expired". `ComponentContext` shares the
   reply surface.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+>
+> - **Here:** Only `commandTree { }`; `property<T>(setting)` adds `get<name>` and `set<name>`; `leaf(name) { }` is
+>   the rebuilt `MethodCommand`. **Now:** A command is also defined by subclassing `GroupCommand`, `LeafCommand` and
+>   their kin. Both styles write one description, and one `build()` returns the tree or every violation. A setting
+>   is a group, `<name> get` and `<name> set`, with `clear` where added, named by an argument or after the variable
+>   that holds the setting. `FunctionCommand` is the class form of a one-function command. A second declaration of a
+>   top-level name is a violation.
+> - **Here:** Entity-valued options; "the `EntityResolver` is a port so tests supply fakes". **Now:** A person, a
+>   role and a channel option yield ids, and the JDA entity is reached through `native`. `EntityResolver` is an
+>   internal port that checks a role or a channel given as a bare id, which the message adapter answers from the
+>   event's own server. An option over text takes a core `TextParser`. A source of suggestions is declared on a
+>   text, a whole-number or a number option.
+> - **Here:** An atomic `AcknowledgementState` (`Unacknowledged` → `Deferred` or `Responded`). **Now:** The state is
+>   internal, has four values (open, deferred, answered, dead) and sits behind one lock that the timer and every
+>   reply operation take. The context also carries `CommandMessages`, the owning plugin's id and the access
+>   question.
+> - **Here:** `Precondition` is `suspend (CommandContext) -> Result<Unit>`; `UserPermissions` "also sets
+>   `default_member_permissions`"; `Cooldown` is a precondition. **Now:** Who may run a command is an `Access` of
+>   two levels with a lock, decided in one place whose replaceable part, `AccessGrants`, can only add access.
+>   `UserPermissions` is gone. A check takes a `CheckContext` and has no side effect. The cooldown is a limiter the
+>   dispatcher alone applies. Discord's default permission is set on a top-level command from the weakest level
+>   under it, and only when every leaf under it needs one.
+> - **Here:** `Immediate` acknowledges "once preconditions pass"; the dispatcher resolves, binds, checks, and then
+>   starts the timer. **Now:** The context exists before the checks, and the deadline counts from the moment the
+>   event reached the process. The order is: resolve, context and timer, the access decision, the checks, binding,
+>   the handler. `Immediate` defers as soon as the context exists. The dispatcher also answers requests for
+>   suggestions.
+> - **Here:** An unknown route answers "expired". **Now:** "Expired" answers an id that carries the library's mark
+>   alone. A click is routed only when the bot's own message holds that id. Who may use a component is declared on
+>   its route.
+
 **Interactions.** The runtime's router hands every interaction and message event to the
 dispatcher; the registrar takes the `SlashProjection`; plugins contribute tree fragments,
 aliases and component routes at install; the context reaches storage through the ports the
 runtime injects and reaches Discord through the `ChannelMessenger` for DMs and follow-ups
 after the token expires.
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** "plugins contribute tree fragments". **Now:** A contribution names its owner, and no form extends a
+> command another contribution declares.
 
 **Failure model.** Definition errors fail `build()` with every violation listed and therefore
 fail start-up. `ArgumentError` (sealed: missing, unparseable, out of range, not in choices, too
@@ -820,6 +911,10 @@ many, unclosed quote, unknown subcommand with candidates) and `Denial` are data 
 `CommandMessages`. Handler exceptions never escape the dispatcher. A reply after the interaction
 token has expired falls back to a channel message. The deferral timer is a Level 2 test on a
 controllable clock before anything relies on it.
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** A reply after the token has expired "falls back to a channel message". **Now:** A public one does. A
+> private one goes by direct message and never to a channel.
 
 ### 7.2 Bot runtime
 
@@ -885,6 +980,11 @@ login in-process and does not implement resharding.
 - The bridge: one internal file using `RestAction.await`, `Task.await`,
   `PaginationAction.asFlow` and `CoroutineEventManager`; no jda-ktx type in any public
   signature, inline body, supertype or default argument.
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** `game(...)`; `ChannelMessenger`; the built-in commands. **Now:** A game's registration brings no command.
+> The messenger implements the command model's port for what is sent outside an event. The bot builder takes the
+> application's own `PluginId`.
 
 **Start order.** Configuration → storage opened and migrated → plugins installed (failures
 collected, start-up fails) → gateway resolution and a validated registration payload → scopes
@@ -998,6 +1098,13 @@ argument — WebTools is `implementation` here and absent from every other modul
 classpath. It owns no game or feed knowledge: the budget windows, lanes' shares, TTLs and hosts
 are the caller's `ApiClientSpec`, with no provider-specific defaults.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** `bottools-http` owns the call surface and the adapter, and nothing in it touches JDA, storage or the
+> runtime; unit 6a's contents, which depend on `core-foundation` alone. **Now:** It also holds `OnlineCommand<T>`, the
+> base of a command that fetches and shows, in one package that uses the command model. Unit 6a is carried out as two
+> units of #8: `http-call-surface`, as it stands, and `online-command`, which waits for it and for the unit
+> `fake-context` of #5.
+
 **Main types (illustrative).**
 
 - `ApiClient` — the surface: `call(endpoint, request, decode): Result<T>` for an `Endpoint<T>`
@@ -1077,6 +1184,13 @@ the same. The factory takes the runtime's injected clock and scope so that one f
 cache ticker, the budget clock, the jobs and `delay` in tests. Nothing here touches JDA,
 storage or the runtime.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** `bottools-http` owns the call surface and the adapter, and nothing in it touches JDA, storage or the
+> runtime; unit 6a's contents, which depend on `core-foundation` alone. **Now:** It also holds `OnlineCommand<T>`, the
+> base of a command that fetches and shows, in one package that uses the command model. Unit 6a is carried out as two
+> units of #8: `http-call-surface`, as it stands, and `online-command`, which waits for it and for the unit
+> `fake-context` of #5.
+
 **Failure model.** Every call returns `Result<T>` with an `HttpFailure`; no WebTools exception
 crosses the surface. `RateLimited` carries the delay a job turns into `RetryAfter`;
 `BudgetExhausted` carries the wait; `UrlRefused` is the `Untrusted` policy's verdict and is never
@@ -1146,6 +1260,12 @@ subscriptions through the core ports; posts through the messenger; every provide
 through an `ApiClient`. The weather and feeds plugins take their own `ApiClient`s from
 `bottools-http` and do not go through `bottools-stats`.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** "`GameCommands` builds the canonical group"; it installs "a plugin-shaped contribution per registered
+> game". **Now:** The framework publishes each standard subcommand as a part, and `GameStatsCommand`, an open group
+> built from them. The application declares its game's top-level command on either. The installation of a game brings
+> jobs and settings alone.
+
 **Failure model.** `ProviderFailure : BotToolsException` kinds: `AccountNotFound`,
 `PrivateProfile` (an outcome for the user to fix), `MatchNotFound`, `Unsupported(capability)`;
 and `HttpFailure` (§7.4) carried through unchanged — `RateLimited(retryAfter)`,
@@ -1176,6 +1296,10 @@ Behaviour carries over from the two codebases, code does not (§10).
 | **Weather** | `weather <place> [country]`; aliases `getcity`, `getzip` | — (calls Open-Meteo and Zippopotam through two `Trusted` `ApiClient`s taken as constructor arguments, geocodes cached for days and forecasts for 10–15 min) | `units` per guild (and per user through KV) | — |
 | **Admin** | `admin list`, `admin get <setting>`, `admin set <setting> <value>`, `admin plugin enable/disable <id>`; administrator-only | — | reads the settings registry the plugins contributed; writes through `GuildSettingStore` with each `Setting<T>`'s codec | — |
 | **Feeds** | `feeds subscribe <channel> <url>` (refused when `FeedUrlPolicy` denies the host), `feeds unsubscribe <id>`, `feeds list`; administrator-only | `FeedPollJob`: per `Feed` subscription a conditional GET (`ETag`, `Last-Modified`) through an `Untrusted` `ApiClient` with no cache, taken as a constructor argument; parse through `FeedParser`; post new items (title, link, excerpt, source host; no media) with health updates | `Feed` subscriptions in `SubscriptionStore` (guild-owned; cursor holds the last item ids and validators) | — |
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** `defaultrole set/get`; "administrator-only". **Now:** The property commands are `defaultrole get`, `set
+> <role>` and, where the plugin adds it, `clear`. "Administrator" is Discord's Administrator permission.
 
 Main types beyond the commands: `ExpressionEvaluator` (a precedence-correct parser; `^`
 right-associative; trig in radians with degree variants; no stdout), `Geocoder` and
@@ -1254,6 +1378,10 @@ WebTools coordinate and includes no WebTools build.
   - the Dota 2 matches channel (`Games/<game>/matcheschannel`), as a `MatchFeed` subscription in
     that channel for each linked member still in the guild, so the posts continue for the
     members who linked their accounts to have them, and each can `track off` with one command.
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** Aliases "at top level and under `dota`". **Now:** MagicBot declares `dota` itself, on `GameStatsCommand`
+> or on the stats framework's parts.
 
   It skips the seeded defaults (`defaultRole` "online", `welcomeMessage` "hello"), writes an
   import report listing every unresolved entry, runs after `bot.ready` and never guesses.
@@ -1384,6 +1512,9 @@ sequenceDiagram
         C->>D: public reply: nothing personal, "use /dota link set"
     end
 ```
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** The two sequence diagrams. **Now:** The order is that of that design's §7.9 and §8.2.
 
 ### 8.3 A tracker tick that posts a match
 
@@ -1626,6 +1757,10 @@ sequenceDiagram
 >   `io.github.spartanlaboratories:markers-core`. The two experimental markers stay the library's own.
 > - **Releases and snapshots** are made by the organization's release process, none by hand.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** Entity-valued options are JDA-visible. **Now:** Options yield ids. JDA is visible in a reply's data types,
+> an attachment, a `Permission` and `native`.
+
 ---
 
 ## 10. Integration with existing systems and adoption
@@ -1652,6 +1787,11 @@ means the surface is kept and rewritten; **replace** means a new system takes th
 | `DataAccessCommand`, `admin` (G2) | replace — typed get/set over registered settings, administrator-only | §7.6 admin plugin |
 | `ChannelReservingCommand`, `SingleChannelListener` | later — channel-reserving conversations | — |
 | `GameStatsCommand` | replace — `GameCommands` from capabilities; `targetMember` resolution (KB) carried as `orInvoker()`; old names as aliases | §7.5, §7.7 |
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** Every old class is rebuilt as a node, a DSL call or a factory; `ChannelReservingCommand` is "later";
+> `GameStatsCommand` is replaced by `GameCommands`. **Now:** Each of the twelve old kinds has the home of that
+> design's §9.3.
 
 ### 10.2 Runtime, events and wiring
 
@@ -1690,6 +1830,11 @@ means the surface is kept and rewritten; **replace** means a new system takes th
 | `CheckValueService`, `ServiceCommand`, `UserBasedService`, `UserGameService`, `ServicePacketReader` | replace — `MatchTracker` and `NewsJob` on `JobRunner`; per-account polling, not per-member-per-guild | §7.2, §7.5 |
 | `RssService` (no caller) | delete — the feeds plugin is new, carrying nothing from it | §7.6 |
 | `services/game services/dota2/*.xml` | delete | — |
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** `OnlineCommand` is replaced by providers over an `ApiClient`. **Now:** The providers stand. A base of the
+> old name stands beside them, for a command: it runs a fetch and a show and words the source's failures. The page
+> cutting, the cookies and the headers are not carried.
 
 ### 10.5 Plugins
 
@@ -1764,6 +1909,10 @@ means the surface is kept and rewritten; **replace** means a new system takes th
 > - **WebTools** has released what the library takes, each version with its tag and its changelog entry. The library
 >   asks nothing more of it, and its own release waits for none of WebTools'.
 > - **The predecessors** are archived in `predecessors-archived`, after MagicBot `1.0.0`.
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** GKB2 #2 is closed as obsolete. **Now:** Its subject, a channel kept for one command, is carried as channel
+> reservation in the form of that design's §7.15.
 
 ---
 
@@ -1868,6 +2017,15 @@ report has been checked.
 | The five plugin values | | values with constructor parameters | each plugin's settings | Stable Core |
 | Marvel Rivals provider; poker | unproven by any consumer | — | — | Experimental until proven (binding) |
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+>
+> - **Here:** The surface and the tiers of `bottools-http` and of `bottools-stats`, with `GameCommands` in the
+>   Stable Core of the second. **Now:** `OnlineCommand<T>`, with the function it is written on, joins the first, and
+>   so does `OnlineSupport`, which is Experimental. The parts and `GameStatsCommand` take the place of `GameCommands` in the second. Both classes are Supported
+>   Extensions, and the parts stay Stable Core, by that design's §15, 7 and 11.
+> - **Here:** The tiers of the command model. **Now:** The rows of that design's §10. The open command classes are
+>   Stable Core with a closed member set. `AcknowledgementState` is not public.
+
 Retroactive openings of anything shipped closed are weighed per surface and batched into the
 next major, never done mid-phase.
 
@@ -1930,6 +2088,12 @@ next major, never done mid-phase.
 > - **"A WebTools `-SNAPSHOT` from Central as the development route":** the library builds on released versions of
 >   WebTools and needs no development route.
 
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** "Annotations or a class per command" is rejected: reflection, and the shared-state defect. **Now:** A
+> class for each command is offered beside the builder. The defect it named, an invocation kept in a shared object's
+> fields, is ruled out by the context. Annotations stay rejected. One name is taken from a Kotlin identifier, through
+> a property reference and with no reflection: that of a property command that wraps the variable holding its setting.
+
 ---
 
 ## 14. Decomposition
@@ -1980,6 +2144,16 @@ is a dependency order, not a schedule.
 > `logging-events`; `bot-runtime` for `configuration`, `storage-subscriptions-and-erasure` and `typed-settings`, with
 > `command-model`; `http-call-surface` for `failure-foundations` and `test-fixtures-packaging`. `release-1.0.0-and-archive` waits
 > for the whole unit.
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+>
+> - **Here:** `bottools-http` owns the call surface and the adapter, and nothing in it touches JDA, storage or the
+>   runtime; unit 6a's contents, which depend on `core-foundation` alone. **Now:** It also holds `OnlineCommand<T>`,
+>   the base of a command that fetches and shows, in one package that uses the command model. Unit 6a is carried out
+>   as two units of #8: `http-call-surface`, as it stands, and `online-command`, which waits for it and for the unit
+>   `fake-context` of #5.
+> - **Here:** Unit 3; unit 7 with `GameCommands`. **Now:** Unit 3 is carried out as the sub-issues of #5 that §13 of
+>   that design lists, in that order. Unit 7 publishes parts and `GameStatsCommand`.
 
 **MagicBot's track.** Units 13 to 16 and 20 to 22 are planned and tracked in
 `SpartanLaboratories/MagicBot`, under a MagicBot tracking issue of its own, with their plan
@@ -2056,6 +2230,10 @@ composite beside the library, locally and in CI, and never includes `../WebTools
 >   stop.
 > - **Marvel Rivals** comes last and in a smaller shape, without the community API.
 > - **Cross-repository coupling:** nothing pins WebTools by commit any longer.
+
+> **Dated note, 2026-12-28 — the command model** ([`5-phase-3-command-model/architecture.md`](5-phase-3-command-model/architecture.md#111-the-parent-architecture)).
+> **Here:** The automatic deferral timer "has no precedent in a surveyed framework". **Now:** Five frameworks defer
+> after a delay of 1.5 to 2 seconds. The timer and the handler share one lock.
 
 Every requirement in §1 is met by this design; none had to be set aside.
 
