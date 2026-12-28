@@ -29,9 +29,18 @@ class ConfigPropertiesTest {
 
     @Test
     fun `a text is read as Java's properties format`() {
+        // The space after "words" is a template, so that an editor that trims line ends does not drop it.
         //language=properties
-        val text = "\uFEFF# a comment\nbot.a=1\nbot.b : two words \n! another\nbot.c=x\\u0041\nbot.d=C:\\\\data\n" +
-            "bot.a=2\nbot.e\n"
+        val text = '\uFEFF' + """
+            # a comment
+            bot.a=1
+            bot.b : two words${' '}
+            ! another
+            bot.c=x\u0041
+            bot.d=C:\\data
+            bot.a=2
+            bot.e
+        """.trimIndent() + "\n"
 
         assertEquals(
             mapOf("bot.a" to "2", "bot.b" to "two words ", "bot.c" to "xA", "bot.d" to "C:\\data", "bot.e" to ""),

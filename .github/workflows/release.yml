@@ -1,41 +1,50 @@
 name: Release
 
-# Verify only. It builds the tagged commit from a clean checkout and checks the release metadata; it creates nothing. A release is made
-# by hand from the merged default branch, and that release process itself pushes the tag and creates the GitHub release.
+# A release of the six artifacts, through the organization's shared workflow. By default it rehearses: it builds and
+# tests one commit and checks the files that would go to Maven Central, unsigned. With `releases`, once the commit is
+# published, it makes each tag and its GitHub release. The publish itself runs in SpartanLaboratories/.github
+# (library-publish.yml); no secret stands here.
 on:
-  push:
-    tags:
-      - 'v[0-9]+.[0-9]+.[0-9]+'
-      - '[0-9]+.[0-9]+.[0-9]+'
-      - 'v[0-9]+.[0-9]+.[0-9]+[a-z]'       # the lettered bug-fix forms of the organisation's version scheme
-      - '[0-9]+.[0-9]+.[0-9]+[a-z]'
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: The full SHA of the commit to release, on the default branch
+        type: string
+        required: true
+      coordinates:
+        description: What the release holds, as group:artifactId:version, separated by spaces
+        type: string
+        required: true
+      modules:
+        description: The Gradle paths of those modules. Empty, all six
+        type: string
+      releases:
+        description: 'Once published, the tags to make and their notes, in place of a rehearsal: [{"tag": "1.0.0", "notes": "..."}]'
+        type: string
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - gradle.properties
 
 permissions:
   contents: read
 
+# One release at a time, and none is cut off by another.
+concurrency:
+  group: release-${{ github.event.pull_request.number || 'default' }}
+  cancel-in-progress: false
+
 jobs:
-  verify:
-    name: Verify tagged build
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1          # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Check the tag name
-        env:
-          TAG: ${{ github.ref_name }}      # attacker-influenced text: through env, never inline
-        run: |
-          set -euo pipefail
-          [[ "$TAG" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+[a-z]?$ ]] || { echo "::error::not a version tag"; exit 1; }
-      # actions/setup-java v6.3.0
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
-        with:
-          distribution: temurin
-          java-version: "21"
-      # gradle/actions v5.0.2
-      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
-      - name: Build and verify the release metadata
-        env:
-          TAG: ${{ github.ref_name }}
-        run: ./gradlew build verifyReleasableMetadata "-Pbottools.releaseTag=$TAG" --stacktrace
+  release:
+    name: Release
+    permissions:
+      contents: write        # for the tags and the releases; the rehearsal takes less
+    # From main: a change to the shared workflow needs none here. GitHub lets no workflow tag a commit older than a change
+    # to this file.
+    uses: SpartanLaboratories/.github/.github/workflows/library-release.yml@main
+    with:
+      commit: ${{ inputs.commit || github.sha }}
+      coordinates: ${{ inputs.coordinates || '' }}
+      modules: ${{ inputs.modules || ':bottools-core :bottools-data-sqlite :bottools-http :bottools-stats :bottools-plugins :bottools' }}
+      java-version: "21"
+      releases: ${{ inputs.releases || '' }}

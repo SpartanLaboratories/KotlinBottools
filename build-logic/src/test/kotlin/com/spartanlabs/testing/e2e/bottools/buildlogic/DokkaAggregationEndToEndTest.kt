@@ -29,12 +29,13 @@ import org.junit.jupiter.api.TestInstance
 /**
  * End-to-end tests - the repository's real root build script, read from the repository root
  * ([ModuleSource]), run in a generated build of the five feature modules. The generated settings hold the
- * real root settings' `pluginManagement` block, so the build includes a copy of build-logic's sources
- * ([BuildLogicSource]) and uses the repository's plugin versions; each module applies
- * `bottools.published-library`, and only `bottools-core` has source. In it:
+ * real root settings' `pluginManagement` and `dependencyResolutionManagement` blocks, so the build includes
+ * a copy of build-logic's sources ([BuildLogicSource]) and uses the build framework's catalog and with it
+ * the repository's plugin versions; each module applies `bottools.published-library`, and only
+ * `bottools-core` has source. In it:
  * - the Dokka aggregate holds the page of the module with source, and `verifyDocsAggregate` passes;
- * - with the root script's Kotlin plugin request removed, the aggregate still succeeds under
- *   `failOnWarning`, renders no module page, and `verifyDocsAggregate` fails naming the module;
+ * - with the root script's requests of the framework's two plugins removed, the aggregate still succeeds
+ *   under `failOnWarning`, renders no module page, and `verifyDocsAggregate` fails naming the module;
  * - with no module source, `verifyDocsAggregate` fails, as there is nothing to check.
  *
  * Every build runs with [NestedBuild.run] and no injected plugin classpath, so that each test fails on its
@@ -47,7 +48,7 @@ class DokkaAggregationEndToEndTest {
 
     private lateinit var aggregate: ProjectWorkspace
     private lateinit var aggregateRun: BuildResult
-    private lateinit var noKotlinRun: BuildResult
+    private lateinit var noFrameworkRun: BuildResult
     private lateinit var noSourceRun: BuildResult
 
     private fun workspace(label: String, sample: SampleProject): ProjectWorkspace =
@@ -62,21 +63,24 @@ class DokkaAggregationEndToEndTest {
     @BeforeAll
     fun runBuilds() {
         val rootScript = ModuleSource.rootFile("build.gradle.kts").getOrThrow()
-        check(KOTLIN_REQUEST in rootScript.lines()) { "the root build script no longer holds the line '$KOTLIN_REQUEST'" }
-        val settings = ModuleSource.rootBlock("settings.gradle.kts", "pluginManagement").getOrThrow() + "\n\n" + SETTINGS_REST
+        FRAMEWORK_REQUESTS.forEach { request ->
+            check(request in rootScript.lines()) { "the root build script no longer holds the line '$request'" }
+        }
+        val settings = ModuleSource.rootBlock("settings.gradle.kts", "pluginManagement").getOrThrow() + "\n\n" + SETTINGS_REST +
+            "\n" + ModuleSource.rootBlock("settings.gradle.kts", "dependencyResolutionManagement").getOrThrow() + "\n"
 
         val noSource = SampleProject.publishedLibraryModules(ROOT_PROJECT, *FEATURE_MODULES.toTypedArray())
             .withFile("settings.gradle.kts", settings)
             .withFile("build.gradle.kts", rootScript)
         val withSource = noSource.withFile("bottools-core/src/main/kotlin/sample/core/Greeter.kt", GREETER)
-        val withoutKotlin = withSource.withFile(
+        val withoutFramework = withSource.withFile(
             "build.gradle.kts",
-            rootScript.lines().filterNot { it == KOTLIN_REQUEST }.joinToString("\n"),
+            rootScript.lines().filterNot { it in FRAMEWORK_REQUESTS }.joinToString("\n"),
         )
 
         aggregate = workspace("dag", withSource)
         aggregateRun = run(aggregate, AGGREGATE, CHECK)
-        noKotlinRun = run(workspace("dak", withoutKotlin), AGGREGATE, CHECK)
+        noFrameworkRun = run(workspace("dak", withoutFramework), AGGREGATE, CHECK)
         noSourceRun = run(workspace("das", noSource), CHECK)
     }
 
@@ -93,10 +97,10 @@ class DokkaAggregationEndToEndTest {
     }
 
     @Test
-    fun `without the Kotlin plugin on the root classpath the aggregate succeeds and the aggregate check fails`() {
-        assertEquals(TaskOutcome.SUCCESS, noKotlinRun.task(":$AGGREGATE")?.outcome, noKotlinRun.output)
-        assertEquals(TaskOutcome.FAILED, noKotlinRun.task(":$CHECK")?.outcome, noKotlinRun.output)
-        assertTrue("the aggregated Dokka output has no page for [bottools-core]" in noKotlinRun.output, noKotlinRun.output)
+    fun `without the framework's two plugins at the root the aggregate succeeds and the aggregate check fails`() {
+        assertEquals(TaskOutcome.SUCCESS, noFrameworkRun.task(":$AGGREGATE")?.outcome, noFrameworkRun.output)
+        assertEquals(TaskOutcome.FAILED, noFrameworkRun.task(":$CHECK")?.outcome, noFrameworkRun.output)
+        assertTrue("the aggregated Dokka output has no page for [bottools-core]" in noFrameworkRun.output, noFrameworkRun.output)
     }
 
     @Test
@@ -110,14 +114,17 @@ class DokkaAggregationEndToEndTest {
         const val CHECK: String = "verifyDocsAggregate"
         const val ROOT_PROJECT: String = "KotlinBottools"
 
-        // The root script's request of the Kotlin plugin, which puts it on the root classpath beside Dokka.
-        const val KOTLIN_REQUEST: String = "    id(\"org.jetbrains.kotlin.jvm\") apply false"
+        // The root script's requests of the framework's two plugins, which put the Kotlin plugin on the root classpath
+        // beside Dokka and share one classloader with the modules.
+        const val JVM_LIBRARY_REQUEST: String = "    alias(spartan.plugins.build.jvm.library) apply false"
+        const val PUBLISHING_REQUEST: String = "    alias(spartan.plugins.build.publishing) apply false"
+        val FRAMEWORK_REQUESTS: Set<String> = setOf(JVM_LIBRARY_REQUEST, PUBLISHING_REQUEST)
 
         // The five feature modules, written out: the names the real root script lists.
         val FEATURE_MODULES: List<String> =
             listOf("bottools-core", "bottools-data-sqlite", "bottools-http", "bottools-stats", "bottools-plugins")
 
-        // The rest of the root settings, after the real pluginManagement block.
+        // The rest of the root settings, between the real pluginManagement and dependencyResolutionManagement blocks.
         //language=kotlin
         val SETTINGS_REST: String = """
             plugins {

@@ -18,10 +18,10 @@ import org.gradle.testkit.runner.GradleRunner
 /**
  * Runs nested Gradle builds of a [ProjectWorkspace] through Gradle TestKit.
  *
- * By default the convention plugins are injected by `GradleRunner.withPluginClasspath()` (the
+ * By default the convention plugin is injected by `GradleRunner.withPluginClasspath()` (the
  * plugin-under-test metadata that `kotlin-dsl` wires into the `test` source set). A workspace that
  * holds its own copy of `build-logic` (see [BuildLogicSource]) runs with [injectPluginClasspath]
- * off, so its builds reach the plugins only through `pluginManagement { includeBuild("build-logic") }`.
+ * off, so its builds reach the plugin only through `pluginManagement { includeBuild("build-logic") }`.
  *
  * The build runs in [projectDir]: the workspace directory by default, or a sub-build of the
  * workspace when one workspace holds several builds.
@@ -40,12 +40,12 @@ import org.gradle.testkit.runner.GradleRunner
  * (`JAVA_TOOL_OPTIONS`, `GRADLE_OPTS`) reach the nested build unchanged.
  *
  * A cold TestKit home downloads the Kotlin compiler and the test dependencies, so the first run needs
- * the network. [build], [buildAndFail] and [run] block until the nested build ends and have no timeout
- * of their own: only the calling task's 30-minute timeout bounds them. The TestKit daemon outlives
- * each call and is reused until the test JVM exits.
+ * the network. [run] blocks until the nested build ends and has no timeout of its own: only the calling
+ * task's 30-minute timeout bounds it. The TestKit daemon outlives each call and is reused until the test
+ * JVM exits.
  *
  * @param workspace the workspace holding the build(s); the default [projectDir].
- * @param injectPluginClasspath whether the convention plugins are injected with
+ * @param injectPluginClasspath whether the convention plugin is injected with
  *   `GradleRunner.withPluginClasspath()`; `false` for a workspace that includes its own copy of
  *   `build-logic`.
  * @param projectDir the directory of the build to run; the workspace directory by default.
@@ -71,24 +71,6 @@ class NestedBuild(
             .let { runner -> System.getProperty(TESTKIT_HOME_PROPERTY)?.let { runner.withTestKitDir(File(it)) } ?: runner }
             .let { runner -> if (injectPluginClasspath) runner.withPluginClasspath() else runner }
             .withArguments(*args)
-
-    /**
-     * Runs a build that is expected to succeed.
-     *
-     * @param args the Gradle command-line arguments.
-     * @return the build's result.
-     * @throws org.gradle.testkit.runner.UnexpectedBuildFailure if the build fails; its message holds the full output.
-     */
-    fun build(vararg args: String): BuildResult = timed(args) { runner(*args).build() }
-
-    /**
-     * Runs a build that is expected to fail.
-     *
-     * @param args the Gradle command-line arguments.
-     * @return the build's result.
-     * @throws org.gradle.testkit.runner.UnexpectedBuildSuccess if the build succeeds; its message holds the full output.
-     */
-    fun buildAndFail(vararg args: String): BuildResult = timed(args) { runner(*args).buildAndFail() }
 
     /**
      * Runs a build without expecting a particular outcome.

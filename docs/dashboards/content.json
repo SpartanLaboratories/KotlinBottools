@@ -5,10 +5,10 @@
   "header": {
     "trail": "KotlinBottools",
     "name": "KotlinBottools",
-    "function": "BotTools, a Kotlin library for Discord bots on JDA, pre-release: one Gradle build of six artifacts at 1.0.0-SNAPSHOT, with nothing published. Of the library's twelve systems seven are built, and of an eighth, the bot runtime, its configuration. The build and CI skeleton: the two convention plugins, the skip that keeps a module's test fixtures out of every publication, the seven test-set tasks, Dokka, the ABI check, detekt with its two source guards and the Java-floor, logging-backend, release-metadata, test-fixtures and umbrella-jar checks, the project site, and the CI, GitHub Pages and Release workflows. The failure model and Result helpers, the first of the five systems the core foundation adds to bottools-core: BotToolsException, the stackless base of every expected failure, the parse failure ValueFormatException, the helpers foldFailure, flatMap and recoverFailure, and suspendCatching. The ids and names, the second of the five: a type for each of five Discord snowflakes, never 0, and for each of six stored names, all six under one grammar. The text parsing vocabulary, the third: TextParser and TextCodec, which turn text into typed values and typed values into stored text, and the codecs TextCodecs supplies. The logging events, the fourth, all Experimental: EventName and EventCatalogue, in which a module names its events, and EventLog, which logs one with the typed fields of EventFields; CoreEvents names the first two events of the library. And storage: four keyed stores, the subscriptions, what the channels of guilds follow, the erasure of a user's or a guild's data, the six kinds of failure they return, and InMemoryStorage, which keeps it all in memory; its SQLite storage is planned. The settings, the last of the five: Setting, one setting of a guild with its key, its codec and an optional default, and four functions that read and change a guild's value in the setting's own type or as a person's text. The configuration, the first part of the bot runtime: BotConfig, what a bot is started with, read from the environment and a properties file with every problem in one failure, and the Experimental reader of typed keys below it. The command model, the rest of the bot runtime, outbound HTTP, the stats framework and the plugins are planned. bottools-core holds the failure model, the ids and names, the text parsing vocabulary, the logging events, the stores, the typed settings, the configuration and three stability markers. The 7.x framework's sources are kept, unbuilt, under legacy/. Beside the library stands its Internal Tooling, ten systems in four groups that purge the six bot repositories' histories of secrets and data. Its one core group, Repository hygiene, is built in the repository: the ignore list, the secret scan's configuration and the Secret scan workflow; its three optional groups are planned. KotlinBottools' history is rewritten: the repository is a fresh one holding that history, every issue on its own number, public with secret scanning and push protection on, and its predecessor is private and archived under its legacy name. GKB2's, GKB's, BotTools' and the private repositories' histories are rewritten in place. The phase's workspace is deleted, its data folder is kept, verified and listed in full, and what GitHub still serves of the old histories is reported in counts.",
+    "function": "BotTools, a Kotlin library for Discord bots on JDA, pre-release: one Gradle build of six artifacts at 1.0.0-SNAPSHOT, with nothing published. Of the library's twelve systems seven are built, and of an eighth, the bot runtime, its configuration. The build and CI skeleton, on the organization's JVM build framework: its one convention plugin, the skip that keeps a module's test fixtures out of every publication, the seven test-set tasks, Dokka, the ABI check, detekt with its two source guards and the Java-floor, logging-backend, release-metadata, test-fixtures and umbrella-jar checks, the project site, and the CI, GitHub Pages and Release workflows. The failure model and Result helpers, the first of the five systems the core foundation adds to bottools-core: BotToolsException, the stackless base of every expected failure, the parse failure ValueFormatException, the helpers foldFailure, flatMap and recoverFailure, and suspendCatching. The ids and names, the second of the five: a type for each of five Discord snowflakes, never 0, and for each of six stored names, all six under one grammar. The text parsing vocabulary, the third: TextParser and TextCodec, which turn text into typed values and typed values into stored text, and the codecs TextCodecs supplies. The logging events, the fourth, all Experimental: EventName and EventCatalogue, in which a module names its events, and EventLog, which logs one with the typed fields of EventFields; CoreEvents names the first two events of the library. And storage: four keyed stores, the subscriptions, what the channels of guilds follow, the erasure of a user's or a guild's data, the six kinds of failure they return, and InMemoryStorage, which keeps it all in memory; its SQLite storage is planned. The settings, the last of the five: Setting, one setting of a guild with its key, its codec and an optional default, and four functions that read and change a guild's value in the setting's own type or as a person's text. The configuration, the first part of the bot runtime: BotConfig, what a bot is started with, read from the environment and a properties file with every problem in one failure, and the Experimental reader of typed keys below it. The command model, the rest of the bot runtime, outbound HTTP, the stats framework and the plugins are planned. bottools-core holds the failure model, the ids and names, the text parsing vocabulary, the logging events, the stores, the typed settings, the configuration and two stability markers; the third, for a supported extension point, is the organization's, from markers-core. The 7.x framework's sources are kept, unbuilt, under legacy/. Beside the library stands its Internal Tooling, ten systems in four groups that purge the six bot repositories' histories of secrets and data. Its one core group, Repository hygiene, is built in the repository: the ignore list, the secret scan's configuration and the Secret scan workflow; its three optional groups are planned. KotlinBottools' history is rewritten: the repository is a fresh one holding that history, every issue on its own number, public with secret scanning and push protection on, and its predecessor is private and archived under its legacy name. GKB2's, GKB's, BotTools' and the private repositories' histories are rewritten in place. The phase's workspace is deleted, its data folder is kept, verified and listed in full, and what GitHub still serves of the old histories is reported in counts.",
     "chips": [
       {"from": "systems"},
-      {"id": "platform", "label": "platform", "value": "**Kotlin 2.5.0-RC · JDA 6.7.0 · JDK 21 · Gradle 9.7.1 · 1.0.0-SNAPSHOT**"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin 2.5.0 · JDA 6.7.0 · JDK 21 · Gradle 9.7.1 · 1.0.0-SNAPSHOT**"},
       {"from": "asis"},
       {"from": "written"},
       {"from": "model"}
@@ -268,7 +268,7 @@
             "t": "Build and CI skeleton",
             "s": "built · build-logic, root build, .github",
             "d": {
-              "role": "The six-module build at 1.0.0-SNAPSHOT: build-logic, an included build, with BotToolsBuild and the two convention plugins, bottools.kotlin-library (explicit API, Kotlin 2.5, the JDK 21 toolchain and a Java floor of 21, the ABI check, detekt with its two source guards, which leaves src/testFixtures alone in ten rules, the seven test-set tasks) and bottools.published-library (the publication, Dokka as the javadoc jar, the skip that keeps a module's three test-fixtures variants out of every publication, and the Java-floor, logging-backend, release-metadata and test-fixtures checks); the umbrella's two jar guards; the root's aggregated API reference and its check; the project site with the organisation's Dokka theme, the logo on its header and on the API reference's outlined in cream so that its word SPARTAN can be read, which a nonfunctional test holds in both stylesheets; and the CI, GitHub Pages and Release workflows (architecture §6, §14). The move onto the organization's build framework, the strict pins on the released WebTools and the release to Maven Central are planned. Its own tests number 398 in 48 classes in six of the seven sets. On GitHub, CI has run 41 times and GitHub Pages 18; the Release workflow has not run yet (read on 2026-12-27)."
+              "role": "The six-module build at 1.0.0-SNAPSHOT, on the organization's JVM build framework 1.0.1. The framework's plugins give each module explicit API, Kotlin 2.5, the JDK 21 toolchain, the ABI check, detekt, the seven test-set tasks, the publication's POM and signing, Dokka as the javadoc jar, and the Java-floor, logging-backend and release-metadata checks, and the umbrella its two jar guards. build-logic, an included build, holds the one convention plugin, bottools.published-library: the values the six modules share, such as the Java floor of 21, the skip that keeps a module's three test-fixtures variants out of every publication, and the check that none is published. The repository's own detekt configuration adds two source guards and leaves src/testFixtures alone in ten rules. Beside them stand the root's aggregated API reference and its check; the project site with the organisation's Dokka theme, the logo on its header and on the API reference's outlined in cream so that its word SPARTAN can be read, which a nonfunctional test holds in both stylesheets; and the CI, GitHub Pages and Release workflows, the last through the organization's shared release workflow (architecture §6, §14). The strict pins on the released WebTools and the release to Maven Central are planned. Its own tests number 170 in 25 classes in six of the seven sets. On GitHub, CI has run 43 times and GitHub Pages 19; the Release workflow has not run yet (read on 2026-12-28)."
             }
           },
           {
@@ -690,7 +690,7 @@
           "kind": "process",
           "created": "on demand, on a JDK 21 or newer, and as CI's build job",
           "runs": "./gradlew build: each of the six projects compiles, runs detektMain and detektTest, apiCheck, its Dokka publication and its four checks, verifyJavaFloor, verifyNoLoggingBackend, verifyReleasableMetadata and verifyNoPublishedTestFixtures; the root builds the aggregated API reference and verifyDocsAggregate checks it. build-logic's own tests run apart, with ./gradlew -p build-logic test integrationTest e2eTest nonfunctionalTest.",
-          "note": "Built: settings.gradle.kts, build.gradle.kts and build-logic. On a clean copy of the change set it succeeded in 38 s, and a second run reused the configuration cache in 1 s.",
+          "note": "Built: settings.gradle.kts, build.gradle.kts and build-logic, on the organization's JVM build framework. With every one of its 109 tasks run it passed in 1 min 26 s; build-logic's own tests passed in 5 min 42 s.",
           "start": {"kind": "cond", "word": "on demand"},
           "short": "./gradlew build: every module's compile, checks, tests, Dokka and ABI check",
           "shown": "Gradle build {kind|process}"
@@ -701,9 +701,9 @@
           "kind": "process",
           "created": "on GitHub's ubuntu-latest runners, on pushes and pull requests to main and by dispatch; read-only",
           "runs": "Three jobs: Build (gradlew build), which also publishes to Maven Local and checks the six artifacts; API docs (Dokka); build-logic (TestKit), which runs build-logic's own test sets.",
-          "note": "Built: .github/workflows/ci.yml, every action pinned to a commit. 41 runs on GitHub: 38 completed with success, one failed and two cancelled (read on 2026-12-27).",
+          "note": "Built: .github/workflows/ci.yml, every action pinned to a commit. 43 runs on GitHub: 40 completed with success, one failed and two cancelled (read on 2026-12-28).",
           "start": {"kind": "cond", "word": "if pushed"},
-          "short": "on pushes and pull requests to main, and by dispatch; three jobs; 41 runs on GitHub, 38 passed, one failed and two cancelled",
+          "short": "on pushes and pull requests to main, and by dispatch; three jobs; 43 runs on GitHub, 40 passed, one failed and two cancelled",
           "shown": "CI workflow {kind|process}"
         },
         {
@@ -712,20 +712,20 @@
           "kind": "process",
           "created": "on GitHub's ubuntu-latest runners, on pushes to main and by dispatch",
           "runs": "Builds the API reference and checks the aggregate, assembles the site from website/ with the reference at api/, then deploys it; only the deploy job holds the GitHub Pages scopes.",
-          "note": "Built: .github/workflows/pages.yml. 18 runs on GitHub, each completed with success (read on 2026-12-27).",
+          "note": "Built: .github/workflows/pages.yml. 19 runs on GitHub, each completed with success (read on 2026-12-28).",
           "start": {"kind": "cond", "word": "if pushed"},
-          "short": "on pushes to main, and by dispatch; builds the site, then deploys it; 18 runs, each passed",
+          "short": "on pushes to main, and by dispatch; builds the site, then deploys it; 19 runs, each passed",
           "shown": "GitHub Pages workflow {kind|process}"
         },
         {
           "name": "release",
           "sys": "build-and-ci-skeleton",
           "kind": "process",
-          "created": "on a pushed version tag, plain or lettered, with or without a leading v",
-          "runs": "Checks the tag name, then builds and runs verifyReleasableMetadata with the tag given to the metadata check; it publishes nothing and holds no write permission.",
-          "note": "Built: .github/workflows/release.yml. It has not run on GitHub yet: no tag is pushed.",
-          "start": {"kind": "cond", "word": "if tagged"},
-          "short": "on a pushed version tag; verifies the tagged build, publishes nothing; not run yet",
+          "created": "by dispatch, and on a pull request that changes release.yml or gradle.properties",
+          "runs": "Calls the organization's shared release workflow. By default it rehearses: it builds and tests one commit and checks the files that would go to Maven Central, unsigned. Given the tags to make, once the commit is published, it makes each tag and its GitHub release, for which its one job may write contents. The publish itself runs in the organization's repository, and no secret stands here.",
+          "note": "Built: .github/workflows/release.yml. It has not run on GitHub yet (read on 2026-12-28).",
+          "start": {"kind": "cond", "word": "on demand"},
+          "short": "by dispatch, and on a pull request that changes it or gradle.properties; rehearses a release or, after a publish, makes its tags; publishes nothing itself; not run yet",
           "shown": "Release workflow {kind|process}"
         },
         {
@@ -1003,13 +1003,18 @@
                   "part": "sys:build-and-ci-skeleton",
                   "phase": "stop"
                 },
-                {"id": "release-version-tag-verified", "text": "Release: a version tag verified", "part": "sys:build-and-ci-skeleton", "phase": "stop"}
+                {
+                  "id": "release-rehearsed",
+                  "text": "Release: a release rehearsed, or its tags made after the publish",
+                  "part": "sys:build-and-ci-skeleton",
+                  "phase": "stop"
+                }
               ]
             },
             {
               "id": "nothing-is-published-all-six",
               "kind": "note",
-              "text": "**Nothing is published.** All six artifacts stand at 1.0.0-SNAPSHOT; the Release workflow verifies a tagged build and its release metadata and publishes nothing, and the release to Maven Central is a later unit of the roadmap.",
+              "text": "**Nothing is published.** All six artifacts stand at 1.0.0-SNAPSHOT; the Release workflow rehearses a release and, after a publish, makes its tags and GitHub releases, but publishes nothing itself, and the release to Maven Central is a later unit of the roadmap.",
               "phase": "stop"
             }
           ]
@@ -1257,7 +1262,7 @@
               "part": "sys:build-and-ci-skeleton",
               "cells": [
                 {"text": "build-and-ci-skeleton", "head": true},
-                "A failed check fails the build with its task's message: Dokka on a warning or an undocumented declaration, `apiCheck` on a change to an ABI dump, `detektMain` on a swallowed cancellation, `detektMain` and `detektTest` on a call to `mapCatching` or `recoverCatching` in any library module, every detekt task on an import of `java.time.Instant`, `Clock` or `Duration` in `bottools-core`,`verifyNoLoggingBackend` naming the jar, its coordinates and the fix, `verifyReleasableMetadata` on a dependency edge that is not pinned strictly, `verifyNoPublishedTestFixtures` on a test-fixtures variant or capability in a module's metadata, naming each and the fix, on metadata it cannot read and on metadata with no variant to verify. The scans return a `Result` and their tasks turn a failure into a failed build; nothing is retried. On GitHub, CI has run 41 times, 38 completed with success, one failed and two cancelled, and GitHub Pages 18 times, each with success (read on 2026-12-27). {gap|The Release workflow has not run yet: no tag is pushed.}"
+                "A failed check fails the build with its task's message: Dokka on a warning or an undocumented declaration, `apiCheck` on a change to an ABI dump, `detektMain` on a swallowed cancellation, `detektMain` and `detektTest` on a call to `mapCatching` or `recoverCatching` in any library module, every detekt task on an import of `java.time.Instant`, `Clock` or `Duration` in `bottools-core`, `verifyJavaFloor` on a class above the floor, `verifyNoLoggingBackend` naming the jar, its coordinates and the fix, `verifyReleasableMetadata` on a pin of the umbrella that is not strict and on a `-SNAPSHOT` dependency of a release version, the POM on a module without a description, `verifyNoPublishedTestFixtures` on a test-fixtures variant or capability in a module's metadata, naming each and the fix, on metadata it cannot read and on metadata with no variant to verify. The test-fixtures scan returns a `Result` and its task turns a failure into a failed build; no check is retried. On GitHub, CI has run 43 times, 40 completed with success, one failed and two cancelled, and GitHub Pages 19 times, each with success (read on 2026-12-28). {gap|The Release workflow has not run yet.}"
               ]
             },
             {
@@ -1457,7 +1462,7 @@
               "part": "sys:build-and-ci-skeleton",
               "cells": [
                 {"text": "build-and-ci-skeleton", "head": true},
-                "No consumer seam: the two convention plugins, `bottools.kotlin-library` and `bottools.published-library`, are applied inside this build only. The library's tiers are marked by `bottools-core`'s three stability markers: `@SupportedExtension`; the opt-in `@ExperimentalBotToolsApi`, whose declarations the ABI check leaves out of the dumps; and the opt-in `@ExperimentalForInheritanceBotToolsApi`, at the error level, for implementing, delegating to or subclassing a seam gated with `@SubclassOptInRequired`, which storage's five stores and its eraser carry."
+                "No consumer seam: the one convention plugin, `bottools.published-library`, is applied inside this build only. The library's tiers are marked by the organization's `@SupportedExtension`, from `markers-core`, and by `bottools-core`'s two stability markers: the opt-in `@ExperimentalBotToolsApi`, whose declarations the ABI check leaves out of the dumps; and the opt-in `@ExperimentalForInheritanceBotToolsApi`, at the error level, for implementing, delegating to or subclassing a seam gated with `@SubclassOptInRequired`, which storage's five stores and its eraser carry."
               ]
             },
             {
@@ -1484,7 +1489,7 @@
               "part": "sys:text-codecs",
               "cells": [
                 {"text": "text-codecs", "head": true},
-                "Two seams, both `@SupportedExtension`: `TextParser`, a `fun interface` whose one member stays its only one, so a lambda is a parser; and `TextCodec`, whose new members arrive only with defaults. The supplied codecs are the worked examples; their classes are internal. {gap|`TextCodecs` carries no stability marker in the code. The library does not check that a consumer's codec keeps the contract.}"
+                "Two seams, both marked with the organization's `@SupportedExtension`, from `markers-core`: `TextParser`, a `fun interface` whose one member stays its only one, so a lambda is a parser; and `TextCodec`, whose new members arrive only with defaults. The supplied codecs are the worked examples; their classes are internal. {gap|`TextCodecs` carries no stability marker in the code. The library does not check that a consumer's codec keeps the contract.}"
               ]
             },
             {
@@ -1689,12 +1694,12 @@
               "part": "sys:build-and-ci-skeleton",
               "cells": [
                 {"text": "build-and-ci-skeleton", "head": true},
-                {"text": "3 · 29", "number": true},
-                {"text": "16 · 180", "number": true},
-                {"text": "17 · 111", "number": true},
-                {"text": "5 · 47", "number": true},
+                {"text": "3 · 35", "number": true},
+                {"text": "6 · 39", "number": true},
+                {"text": "7 · 50", "number": true},
+                {"text": "2 · 14", "number": true},
                 {"text": "4 · 16", "number": true},
-                {"text": "3 · 15", "number": true},
+                {"text": "3 · 16", "number": true},
                 {"text": "0", "number": true}
               ]
             },
@@ -1734,8 +1739,8 @@
               "part": "sys:text-codecs",
               "cells": [
                 {"text": "text-codecs", "head": true},
-                {"text": "1 · 6", "number": true},
-                {"text": "12 · 72", "number": true},
+                {"text": "1 · 7", "number": true},
+                {"text": "12 · 73", "number": true},
                 {"text": "2 · 16", "number": true},
                 {"text": "9 · 35", "number": true},
                 {"text": "0", "number": true},
@@ -1925,7 +1930,7 @@
               "part": "sys:build-and-ci-skeleton",
               "cells": [
                 {"text": "build-and-ci-skeleton", "head": true},
-                "`1.0.0-SNAPSHOT` for all six artifacts, nothing published or tagged; the umbrella pins the other five with `strictly`. Kotlin 2.5.0-RC at language and API version 2.5 with explicit API mode; a consumer compiles with Kotlin 2.4.0 or newer and gets `kotlin-stdlib` 2.5. JDK 21 toolchain and a Java floor of 21, set apart. An ABI dump per module, checked by `apiCheck`: `bottools-core`'s holds its three annotation classes and the entries of the failure model, of the ids and names, of the text parsing vocabulary, of storage, of the settings and of the configuration, the other five are empty."
+                "`1.0.0-SNAPSHOT` for all six artifacts, nothing published or tagged; the umbrella pins the other five with `strictly`. Kotlin 2.5.0 at language and API version 2.5 with explicit API mode; a consumer compiles with Kotlin 2.4.0 or newer and gets `kotlin-stdlib` 2.5. JDK 21 toolchain and a Java floor of 21, set apart. An ABI dump per module, checked by `apiCheck`: `bottools-core`'s holds its two annotation classes and the entries of the failure model, of the ids and names, of the text parsing vocabulary, of storage, of the settings and of the configuration, the other five are empty."
               ]
             },
             {
@@ -2125,7 +2130,7 @@
               "part": "sys:build-and-ci-skeleton",
               "cells": [
                 {"text": "build-and-ci-skeleton", "head": true},
-                "No shared state for a consumer: CI's three jobs each run on a runner of their own, and a newer run on the same pull request cancels the one in progress; GitHub Pages deployments never cancel one another. The configuration cache is on, and a second build reuses its entry."
+                "No shared state for a consumer: CI's three jobs each run on a runner of their own, and a newer run on the same pull request cancels the one in progress; GitHub Pages deployments never cancel one another, and no release run cuts off another. The configuration cache is on, and a second build reuses its entry."
               ]
             },
             {
@@ -2322,7 +2327,7 @@
               "part": "sys:build-and-ci-skeleton",
               "cells": [
                 {"text": "build-and-ci-skeleton", "head": true},
-                "Nothing to close: CI and Release read the repository only (`contents: read`), and only GitHub Pages' deploy job holds `pages: write` and `id-token: write`."
+                "Nothing to close: CI reads the repository only (`contents: read`), only GitHub Pages' deploy job holds `pages: write` and `id-token: write`, and only Release's one job holds `contents: write`, for the tags and the GitHub releases. No workflow here holds a secret."
               ]
             },
             {
@@ -2507,7 +2512,7 @@
               "part": "sys:build-and-ci-skeleton",
               "cells": [
                 {"text": "build-and-ci-skeleton", "head": true},
-                "As the build declares it: `bottools-core` gives JDA 6.7.0 and kotlinx-coroutines 1.11.0 as `api`, jda-ktx 0.15.0, kotlin-logging 8.0.7 and slf4j-api 2.0.19 as `implementation`, off a consumer's compile classpath; every module asks for `kotlin-stdlib` 2.5.0-RC; no logging backend, logback being for the tests alone and checked by `verifyNoLoggingBackend`. `bottools-stats` adds kotlinx-serialization-json 1.13.0 as `implementation`. kotlinx-coroutines-test, on the coroutines version, is a `testImplementation` of `bottools-core` and `bottools-data-sqlite` only, and with the JUnit API and `kotlin(\"test\")` a dependency of `bottools-core`'s test fixtures. No test fixture reaches it: the published-library convention skips the three test-fixtures variants of a module that applies `java-test-fixtures`, which `bottools-core` alone does, and no publication leaves the build before `verifyNoPublishedTestFixtures` finds none in its metadata."
+                "As the build declares it: `bottools-core` gives JDA 6.7.0, kotlinx-coroutines 1.11.0 and the organization's `markers-core` 1.0.0 as `api`, jda-ktx 0.15.0, kotlin-logging 8.0.7 and slf4j-api 2.0.19 as `implementation`, off a consumer's compile classpath; every module asks for `kotlin-stdlib` 2.5.0; no logging backend, logback being for the tests alone and checked by `verifyNoLoggingBackend`. `bottools-stats` adds kotlinx-serialization-json 1.13.0 as `implementation`. kotlinx-coroutines-test, on the coroutines version, is a `testImplementation` of `bottools-core` and `bottools-data-sqlite` only, and with the JUnit API and `kotlin(\"test\")` a dependency of `bottools-core`'s test fixtures. No test fixture reaches it: the published-library convention skips the three test-fixtures variants of a module that applies `java-test-fixtures`, which `bottools-core` alone does, and no publication leaves the build before `verifyNoPublishedTestFixtures` finds none in its metadata."
               ]
             },
             {
@@ -2534,7 +2539,7 @@
               "part": "sys:text-codecs",
               "cells": [
                 {"text": "text-codecs", "head": true},
-                "Nothing of its own: it is part of `bottools-core` and uses the Kotlin and Java standard libraries, the ids and `ValueFormatException`; no JDA type."
+                "Nothing of its own: it is part of `bottools-core` and uses the Kotlin and Java standard libraries, the ids, `ValueFormatException` and the marker `@SupportedExtension` of `markers-core`; no JDA type."
               ]
             },
             {
@@ -2564,7 +2569,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "5 items · 53 issues · 2026-12-27",
+      "sub": "5 items · 53 issues · 2026-12-28",
       "body": [
         {
           "id": "roadmap",
@@ -2832,15 +2837,15 @@
               "note": "roadmap over four repositories · its units in landing order",
               "badges": [{"id": "open", "text": "open"}],
               "chain": {
-                "landed": 2,
+                "landed": 3,
                 "total": 9,
                 "units": [
                   {"name": "The release process and the publishing plugin", "state": "done"},
                   {"name": "A library's snapshots, published on a schedule", "state": "todo"},
                   {"name": "The framework's plugin for a JVM application", "state": "todo"},
                   {"name": "TextCodecs.list and an item whose stored form is empty", "state": "done"},
-                  {"name": "The logo and the version row on the site's dark headers", "state": "current"},
-                  {"name": "The library's build on the framework", "state": "todo"},
+                  {"name": "The logo and the version row on the site's dark headers", "state": "done"},
+                  {"name": "The library's build on the framework", "state": "current"},
                   {"name": "The library: bottools to 1.0.0 and after", "state": "current"},
                   {"name": "MagicBot: its design, its phases and its 1.0.0", "state": "todo"},
                   {"name": "MagicBot's one site", "state": "todo"}
@@ -2888,8 +2893,8 @@
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
                       "board": true,
-                      "note": "its branch is what this board shows",
-                      "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
+                      "note": "landed",
+                      "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "kotlinbottools-89",
@@ -2897,6 +2902,7 @@
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
                       "board": true,
+                      "note": "its branch is what this board shows",
                       "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
                     },
                     {
@@ -2928,7 +2934,7 @@
                   "id": "other-units",
                   "kind": "text",
                   "role": "more",
-                  "text": "The order it sets over the open phases of [#1](issue:1), MagicBot's phases and the releases is in its [architecture](file:docs/plans/94-bottools-and-magicbot/architecture.md)."
+                  "text": "The order it sets over the open phases of [#1](issue:1), MagicBot's phases and the releases is in its [architecture](file:docs/plans/94-bottools-and-magicbot/architecture.md). [#89](issue:89) moves the Build and CI skeleton onto the organization's JVM build framework, which takes the place of most of `build-logic`; it brings the released Kotlin 2.5.0, gives the two text seams the organization's marker, and hands a release to the organization's shared workflow ([as built](file:docs/plans/89-library-on-the-framework/final-implementation.md))."
                 }
               ]
             },
@@ -3271,7 +3277,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "10 open · 2026-12-27",
+      "sub": "9 open · 2026-12-28",
       "body": [
         {
           "id": "issues",
@@ -3291,15 +3297,7 @@
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
               "board": true,
-              "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
-            },
-            {
-              "id": "kotlinbottools-85",
-              "issue": 85,
-              "repo": "SpartanLaboratories/KotlinBottools",
-              "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
-              "board": true,
-              "note": "corrected with [#83](issue:83) on the branch this board shows",
+              "note": "corrected with [#89](issue:89) on the branch this board shows",
               "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
             },
             {
@@ -3308,6 +3306,7 @@
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "The published POM's SCM connection uses git://, which GitHub no longer serves",
               "board": true,
+              "note": "corrected with [#89](issue:89) on the branch this board shows",
               "badges": [{"id": "build-ci-skeleton", "text": "build-and-ci-skeleton", "system": "build-and-ci-skeleton"}, {"id": "open", "text": "open"}]
             },
             {
@@ -3386,6 +3385,10 @@
             {
               "id": "4-design-consequences-research-core",
               "text": "[#4 design](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/architecture.md) · [consequences](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/consequences.md) · [research](file:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/research/README.md) — the core foundation's systems design: what it adds to `bottools-core` and at which tier, the five new systems and the parts of Storage, Bot runtime and the Build and CI skeleton it plans (§5, §6, §7), and the nine units it is cut into (§13)"
+            },
+            {
+              "id": "89-plan-as-built-consequences",
+              "text": "[#89 plan](file:docs/plans/89-library-on-the-framework/plan.md) · [as built](file:docs/plans/89-library-on-the-framework/final-implementation.md) · [consequences](file:docs/plans/89-library-on-the-framework/consequences.md) — the build on the organization's JVM build framework, with [#79](issue:79) and [#102](issue:102): what left `build-logic` and what stays, what each build check does now, the release workflow, the acceptance, the measurements, the deviations and the follow-ups"
             },
             {
               "id": "83-plan-as-built",
@@ -3481,7 +3484,7 @@
             },
             {
               "id": "repository-work-board-every-planning",
-              "text": "[Repository work board](work-board:) — every planning and development run · [#1](issue:1) tracking board — the twenty-three units of the consolidation · [#2](issue:2) tracking board — the eight units of the history rewrite · [#21](issue:21) issue board — the preparation unit · [#22](issue:22) issue board — the transfer rehearsal · [#23](issue:23) issue board — the rewrite and swap · [#24](issue:24) issue board — the repository hygiene · [#25](issue:25) issue board — the change to public · [#26](issue:26) issue board — GKB2's and GKB's rewrites · [#27](issue:27) tracking board — the four units of BotTools' and the private repositories' rewrites and the clone replacement · [#39](issue:39) issue board — the workspace tools · [#40](issue:40) issue board — the rewrites · [#41](issue:41) issue board — the residual measurement · [#42](issue:42) issue board — the clone replacement · [#28](issue:28) issue board — the residual report and cleanup · [#3](issue:3) issue board — the build skeleton · [#4](issue:4) tracking board — the nine units of the core foundation · [#64](issue:64) issue board — the failure foundations · [#65](issue:65) issue board — the unpublished test fixtures · [#66](issue:66) issue board — the ids and names · [#67](issue:67) issue board — the text parsing vocabulary · [#68](issue:68) issue board — the logging events · [#69](issue:69) issue board — the keyed stores · [#71](issue:71) issue board — the subscriptions and the erasure · [#70](issue:70) issue board — the typed settings · [#72](issue:72) issue board — the configuration · [#94](issue:94) tracking board — the nine units of the roadmap · [#91](issue:91) issue board — the list codec's correction · [#83](issue:83) issue board — the dark headers' correction, which last amended this board"
+              "text": "[Repository work board](work-board:) — every planning and development run · [#1](issue:1) tracking board — the twenty-three units of the consolidation · [#2](issue:2) tracking board — the eight units of the history rewrite · [#21](issue:21) issue board — the preparation unit · [#22](issue:22) issue board — the transfer rehearsal · [#23](issue:23) issue board — the rewrite and swap · [#24](issue:24) issue board — the repository hygiene · [#25](issue:25) issue board — the change to public · [#26](issue:26) issue board — GKB2's and GKB's rewrites · [#27](issue:27) tracking board — the four units of BotTools' and the private repositories' rewrites and the clone replacement · [#39](issue:39) issue board — the workspace tools · [#40](issue:40) issue board — the rewrites · [#41](issue:41) issue board — the residual measurement · [#42](issue:42) issue board — the clone replacement · [#28](issue:28) issue board — the residual report and cleanup · [#3](issue:3) issue board — the build skeleton · [#4](issue:4) tracking board — the nine units of the core foundation · [#64](issue:64) issue board — the failure foundations · [#65](issue:65) issue board — the unpublished test fixtures · [#66](issue:66) issue board — the ids and names · [#67](issue:67) issue board — the text parsing vocabulary · [#68](issue:68) issue board — the logging events · [#69](issue:69) issue board — the keyed stores · [#71](issue:71) issue board — the subscriptions and the erasure · [#70](issue:70) issue board — the typed settings · [#72](issue:72) issue board — the configuration · [#94](issue:94) tracking board — the nine units of the roadmap · [#91](issue:91) issue board — the list codec's correction · [#83](issue:83) issue board — the dark headers' correction · [#89](issue:89) issue board — the build on the organization's build framework, which last amended this board"
             },
             {
               "id": "readme-six-artifacts-what-consumer",
@@ -3526,6 +3529,7 @@
       "71": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure",
       "72": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration",
       "83": "at:docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers",
+      "89": "at:docs/plans/89-library-on-the-framework",
       "91": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec",
       "94": "at:docs/plans/94-bottools-and-magicbot"
     }

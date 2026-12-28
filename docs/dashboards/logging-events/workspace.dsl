@@ -1,5 +1,5 @@
 // logging-events — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/logging-events/index.html.
-// As-is at KotlinBottools feat/issue-72-configuration e0445c3 (2026-12-25), the named logging events inside bottools-core 1.0.0-SNAPSHOT (new, unreleased, Experimental): the name of an event, a module's catalogue of names, the library's own catalogue CoreEvents, the emitter EventLog, its typed fields and the internal treatment of a text. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-89-library-on-the-framework 3da4a10 (2026-12-27), the named logging events inside bottools-core 1.0.0-SNAPSHOT (new, unreleased, Experimental): the name of an event, a module's catalogue of names, the library's own catalogue CoreEvents, the emitter EventLog, its typed fields and the internal treatment of a text. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -56,7 +56,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        component kbt.loggingEvents "Components" "The logging events as built at e0445c3; the planned system that will use them is drawn dashed." {
+        component kbt.loggingEvents "Components" "The logging events as built at 3da4a10; the planned system that will use them is drawn dashed." {
             include *
             autoLayout tb
         }

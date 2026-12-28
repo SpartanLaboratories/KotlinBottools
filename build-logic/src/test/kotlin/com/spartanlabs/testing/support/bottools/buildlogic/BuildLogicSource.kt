@@ -18,7 +18,7 @@ import org.slf4j.LoggerFactory
 
 /**
  * The sources of this `build-logic` build, copied into a generated composite so that its nested
- * builds reach the convention plugins the way the repository does: through
+ * builds reach the convention plugin the way the repository does: through
  * `pluginManagement { includeBuild("build-logic") }`, with no injected plugin classpath.
  *
  * The source directory comes from the system property [SOURCE_PROPERTY], which build-logic's

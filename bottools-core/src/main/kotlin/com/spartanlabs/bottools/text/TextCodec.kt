@@ -2,7 +2,7 @@ package com.spartanlabs.bottools.text
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
-import com.spartanlabs.bottools.annotation.SupportedExtension
+import com.spartanlabs.annotation.SupportedExtension
 import com.spartanlabs.bottools.failure.ValueFormatException
 //endregion
 

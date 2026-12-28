@@ -4,9 +4,6 @@ public abstract interface annotation class com/spartanlabs/bottools/annotation/E
 public abstract interface annotation class com/spartanlabs/bottools/annotation/ExperimentalForInheritanceBotToolsApi : java/lang/annotation/Annotation {
 }
 
-public abstract interface annotation class com/spartanlabs/bottools/annotation/SupportedExtension : java/lang/annotation/Annotation {
-}
-
 public final class com/spartanlabs/bottools/config/BotConfig {
 	public static final field Companion Lcom/spartanlabs/bottools/config/BotConfig$Companion;
 	public synthetic fun <init> (Lcom/spartanlabs/bottools/config/BotConfig$Builder;Lkotlin/jvm/internal/DefaultConstructorMarker;)V

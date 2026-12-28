@@ -23,7 +23,7 @@ import org.junit.jupiter.api.TestInstance
 /**
  * Integration tests - TestKit checks that detekt's `ForbiddenImport` rule, which `config/detekt/detekt.yml` switches
  * on for the sources of `bottools-core` with a ban on `java.time.Instant`, `java.time.Clock` and `java.time.Duration`,
- * runs in `check` through `bottools.kotlin-library`. The rule reads import lines only, so every detekt task runs it:
+ * runs in `check` through `bottools.published-library`. The rule reads import lines only, so every detekt task runs it:
  * - an import of each banned type in `bottools-core`'s main sources fails `check` at `detektMain` and at the plain
  *   `detekt` task, one in its test sources fails it at `detektTest`, and one in its test fixtures fails it at
  *   `detektTestFixtures`, each finding naming the rule, the file and the banned type;
@@ -58,7 +58,7 @@ class DetektForbiddenImportIntegrationTest {
 
     @BeforeAll
     fun runBuilds() {
-        val modules = SampleProject.kotlinLibraryModules("sample", CORE, SIBLING)
+        val modules = SampleProject.publishedLibraryModules("sample", CORE, SIBLING)
             .withTestFixtures(CORE)
             .appendedTo("$CORE/build.gradle.kts", DEBUG)
             .appendedTo("$SIBLING/build.gradle.kts", DEBUG)

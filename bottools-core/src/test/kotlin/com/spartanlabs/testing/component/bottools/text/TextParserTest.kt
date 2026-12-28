@@ -61,7 +61,7 @@ class TextParserTest {
     @Test
     fun `its class file carries SupportedExtension`() {
         assertTrue(
-            "Lcom/spartanlabs/bottools/annotation/SupportedExtension;" in classFileText(TextParser::class.java),
+            "Lcom/spartanlabs/annotation/SupportedExtension;" in classFileText(TextParser::class.java),
             "no SupportedExtension in the class file",
         )
     }

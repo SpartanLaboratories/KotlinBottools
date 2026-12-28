@@ -291,6 +291,11 @@ this change ([plan, S15](plan.md#s15--the-landing) and [S16](plan.md#s16--settin
 - Dokka 2.3.0 carries regression 4620, which later units avoid by the shape §4 names;
 - nothing in the build stops a release cut while the Kotlin pin is the release candidate (§1).
 
+> **Dated note, 2026-12-27.** `library-on-the-framework` (#89) closes the last two. The build runs on Dokka 2.3.1,
+> which carries the fix of regression 4620, and on the released Kotlin 2.5.0, so there is no release candidate left to
+> guard against. The first stands: detekt 2.0.0-alpha.7 is still built on Kotlin 2.4.10
+> ([the consequences of #89, section 6](../../89-library-on-the-framework/consequences.md#6-follow-ups)).
+
 **Accepted, as built:**
 
 - **detekt runs without the kotlinx-serialization compiler plugin.** A direct call to a member the plugin generates, such as
@@ -350,6 +355,12 @@ still open:
 
     > **Dated note, 2026-12-26.** #89 brings Kotlin 2.5.0 with the build framework, and the hand check goes with it
     > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
+
+    > **Dated note, 2026-12-27.** Closed by `library-on-the-framework` (#89): the build framework's catalog brings
+    > Kotlin 2.5.0, the "-RC" has left the README and the changelog, and the hand check has left `CONTRIBUTING.md`.
+    > Nothing was published from the release candidate. The parent documents keep their wording, which names 2.5.0 as
+    > the version after it
+    > ([the consequences of #89, section 6](../../89-library-on-the-framework/consequences.md#6-follow-ups)).
 - **Until the pins move:**
   - **Dokka to the first release that carries pull request 4628,** the fix of regression 4620, re-evaluated against the real
     modules with `failOnWarning` on; until then later units avoid the shape §4 names.
@@ -357,6 +368,11 @@ still open:
     > **Dated note, 2026-12-26.** #89 reads whether the build framework's Dokka carries that pull request. The rule in
     > `CONTRIBUTING.md` stays until it does
     > ([the roadmap of #94, section 4](../../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups)).
+
+    > **Dated note, 2026-12-27.** Closed by `library-on-the-framework` (#89): the build framework's Dokka is 2.3.1,
+    > which carries that pull request. The pages of every module build with `failOnWarning` on, and the rule has left
+    > `CONTRIBUTING.md`
+    > ([the consequences of #89, section 6](../../89-library-on-the-framework/consequences.md#6-follow-ups)).
   - **detekt to the first release built on Kotlin 2.5.0** (detekt#9786, draft #9888), or a stable 2.x. Each bump goes with the
     convention plugin's seeded-violation integration test passing. The move ends the reduced accuracy on Kotlin 2.5's language
     features; by itself it does not end the serialization compiler plugin's case (§5).
@@ -404,6 +420,11 @@ still open:
 
   > **Dated note, 2026-12-26.** The first release is tagged `1.0.0`
   > ([the roadmap of #94, section 10.5](../../94-bottools-and-magicbot/architecture.md#105-the-releases-and-what-waits-for-each)).
+
+  > **Dated note, 2026-12-27.** Closed by `library-on-the-framework` (#89): `release.yml` no longer runs on a tag of
+  > either form. Started by hand after the publish, it makes the tag, and `CONTRIBUTING.md` says that the tag is the
+  > version alone
+  > ([the plan of #89, The release workflow](../../89-library-on-the-framework/plan.md#the-release-workflow)).
 - **[#60](https://github.com/SpartanLaboratories/KotlinBottools/issues/60), filed.** Ten planning documents committed earlier,
   the parent's research files and its superseded draft, still name commits by ids from before the history rewrite. This change
   replaced such ids in the parent architecture, the roadmap and their superseded copies with the wording "a commit from before

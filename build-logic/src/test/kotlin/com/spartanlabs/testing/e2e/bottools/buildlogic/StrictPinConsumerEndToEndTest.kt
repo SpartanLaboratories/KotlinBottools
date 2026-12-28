@@ -8,6 +8,17 @@ import com.spartanlabs.testing.support.bottools.buildlogic.ProjectWorkspace
 import com.spartanlabs.testing.support.bottools.buildlogic.SampleProject
 //endregion
 
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.nio.file.Files
+import java.nio.file.Path
+import javax.xml.parsers.DocumentBuilderFactory
+import org.w3c.dom.Element
+// 3.2 Kotlin
+// 3.2.1 Standard library
+import kotlin.streams.asSequence
+//endregion
+
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
 import kotlin.test.assertEquals
@@ -22,19 +33,20 @@ import org.junit.jupiter.api.TestInstance
 //endregion
 
 /**
- * End-to-end tests - what a Gradle consumer meets when it takes a pinned library from a repository. One
+ * End-to-end tests - what a consumer meets when it takes a pinned library from a repository. One
  * workspace holds:
  * - `build-logic/`, a copy of this build's sources, which the library includes through `pluginManagement`;
  * - `library/`, which publishes `lib-a`, `lib-b` and an umbrella that strictly pins both, at the shared
  *   version `1.0.0-SNAPSHOT`, to the folder repository `repo/`;
  * - `second/`, a plain build (`java-library` and `maven-publish`) that publishes `lib-a` at `2.0.0` to the
- *   same folder. The convention plugin fixes every module's published version, so the second version
- *   comes from a build without it;
+ *   same folder. The library's `gradle.properties` gives every module one version, so the second version
+ *   comes from a build of its own;
  * - five consumers, plain `java-library` builds that read the folder and Maven Central.
  *
  * The umbrella alone resolves with its pinned modules; a plain request for `lib-a` at `2.0.0` beside it
  * fails, naming the strict constraint; a lower request is raised to the pin; and the consumer's own
- * `strictly`, or a forced version, overrides the pin. Every build runs with [NestedBuild.run], so that
+ * `strictly`, or a forced version, overrides the pin. For a Maven consumer, the umbrella's POM manages each
+ * pinned module at the shared version and holds no `strictly`. Every build runs with [NestedBuild.run], so that
  * each test fails on its own assertion.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -89,6 +101,26 @@ class StrictPinConsumerEndToEndTest {
         assertEquals(TaskOutcome.SUCCESS, secondPublish.task(":publish")?.outcome, secondPublish.output)
     }
 
+    // The elements named tag under element, at any depth.
+    private fun elements(element: Element, tag: String): List<Element> =
+        element.getElementsByTagName(tag).let { found -> (0 until found.length).map { found.item(it) as Element } }
+
+    @Test
+    fun `the umbrella's POM manages every pinned module at the pin and holds no strictly`() {
+        // A snapshot in a folder repository has a time stamp in its file's name.
+        val pom: Path = Files.list(workspace.resolve("repo/io/github/spartanlaboratories/$UMBRELLA/$PIN"))
+            .use { files -> files.asSequence().single { "$it".endsWith(".pom") } }
+        val text = Files.readString(pom)
+        val management = elements(DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(pom.toFile()).documentElement, "dependencyManagement")
+        val managed = management.flatMap { elements(it, "dependency") }.map { dependency ->
+            listOf("groupId", "artifactId", "version").joinToString(":") { elements(dependency, it).single().textContent.trim() }
+        }
+
+        assertEquals(1, management.size, text)
+        assertEquals(MODULES.map { "$GROUP:$it:$PIN" }.toSet(), managed.toSet(), text)
+        assertFalse("strictly" in text, text)
+    }
+
     @Test
     fun `the umbrella alone resolves with its pinned modules`() {
         val result = report(UMBRELLA_ALONE)
@@ -141,7 +173,7 @@ class StrictPinConsumerEndToEndTest {
         const val UMBRELLA: String = "umbrella"
         val MODULES: List<String> = listOf("lib-a", "lib-b")
 
-        // The plugin's group and version, written out: independent oracles for BotToolsBuild.GROUP and VERSION.
+        // The library's group and version, written out: independent oracles for those of gradle.properties.
         const val GROUP: String = "io.github.spartanlaboratories"
         const val PIN: String = "1.0.0-SNAPSHOT"
         const val SECOND_VERSION: String = "2.0.0"
@@ -217,10 +249,18 @@ class StrictPinConsumerEndToEndTest {
         val LIBRARY_SETTINGS: String = """
             pluginManagement {
                 includeBuild("../build-logic")
+                repositories {
+                    mavenCentral()
+                    gradlePluginPortal()
+                }
             }
 
             plugins {
                 id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+            }
+
+            dependencyResolutionManagement {
+                repositories { mavenCentral() }
             }
 
             rootProject.name = "$LIBRARY"
@@ -233,16 +273,18 @@ class StrictPinConsumerEndToEndTest {
                 id("bottools.published-library")
             }
 
+            spartanBuild { pom { description = "The sample umbrella." } }
+
             val pin = version.toString()
             dependencies {
                 listOf(${MODULES.joinToString { "\"$it\"" }}).forEach { m ->
                     api(project(":${'$'}m"))
-                    constraints { api("${'$'}{BotToolsBuild.GROUP}:${'$'}m") { version { strictly(pin) } } }
+                    constraints { api("${'$'}group:${'$'}m") { version { strictly(pin) } } }
                 }
             }
             """.trimIndent() + "\n"
 
-        // lib-a at the second version, from a build without the convention plugins.
+        // lib-a at the second version, from a build without the convention plugin.
         val SECOND_VERSION_BUILD: SampleProject = SampleProject.EMPTY
             .withFile("settings.gradle.kts", "rootProject.name = \"lib-a\"\n")
             .withFile(

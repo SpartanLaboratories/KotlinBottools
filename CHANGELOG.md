@@ -3,7 +3,7 @@
 All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This repository follows the
-organization's [versioning standard](https://github.com/SpartanLaboratories/.github/blob/main/policy/version/README.md):
+organization's [versioning standard](https://github.com/SpartanLaboratories/.github/blob/main/policy/public-surface/versioning.md):
 `Major.Feature.MinorChange`, with an optional trailing letter for a bug fix.
 
 ## [Unreleased]
@@ -11,19 +11,18 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 ### Added
 
 - The six-artifact multi-module build (`bottools-core`, `bottools-data-sqlite`, `bottools-http`, `bottools-stats`,
-  `bottools-plugins` and the `bottools` umbrella) at `1.0.0-SNAPSHOT`, with the `build-logic` convention plugins
-  `bottools.kotlin-library` and `bottools.published-library`; the stability markers `@SupportedExtension` and
-  `@ExperimentalBotToolsApi`; a JDK 21 toolchain with a Java floor of 21 and `verifyJavaFloor`; explicit API mode,
-  Dokka with `reportUndocumented` and `failOnWarning`, the binary-compatibility validator, and detekt with
-  `SuspendFunSwallowedCancellation` on the type-resolving tasks; the seven test-set tasks; `verifyNoLoggingBackend`
-  and `verifyReleasableMetadata`, and the umbrella's strict pins on its five modules; the umbrella's sources and
-  javadoc jars, which fold in its modules' sources and API pages, each checked by its own task; every module's POM
-  with its name and description and the project's license, developer and SCM details; the aggregated API reference at
-  the root, checked by `verifyDocsAggregate`; the `CI` workflow, which also publishes every module to Maven Local and
-  checks the six artifacts, and the `GitHub Pages` and `Release` workflows; the project site, with checks of its
-  accessibility and its links; `CONTRIBUTING.md` and `LICENSE`; compile-level checks of JDA 6.7.0 with jda-ktx 0.15.0
-  and of kotlinx-serialization 1.13.0. The Java floor check and the umbrella's jar checks take only a module's Kotlin
-  files as source.
+  `bottools-plugins` and the `bottools` umbrella) at `1.0.0-SNAPSHOT`, with the `build-logic` convention plugin
+  `bottools.published-library`; the opt-in marker `@ExperimentalBotToolsApi`; a JDK 21 toolchain with a Java floor of
+  21 and `verifyJavaFloor`; explicit API mode, Dokka with `reportUndocumented` and `failOnWarning`, the
+  binary-compatibility validator, and detekt with `SuspendFunSwallowedCancellation` on the type-resolving tasks; the
+  seven test-set tasks; `verifyNoLoggingBackend` and `verifyReleasableMetadata`, and the umbrella's strict pins on
+  its five modules; the umbrella's sources and javadoc jars, which fold in its modules' sources and API pages, each
+  checked by its own task; every module's POM with its name and description and the project's license, developer and
+  SCM details; the aggregated API reference at the root, checked by `verifyDocsAggregate`; the `CI` workflow, which
+  also publishes every module to Maven Local and checks the six artifacts, and the `GitHub Pages` and `Release`
+  workflows; the project site, with checks of its accessibility and its links; `CONTRIBUTING.md` and `LICENSE`;
+  compile-level checks of JDA 6.7.0 with jda-ktx 0.15.0 and of kotlinx-serialization 1.13.0. The Java floor check and
+  the umbrella's jar checks take only a module's Kotlin files as source.
 - The `Secret scan` workflow (`.github/workflows/secret-scan.yml`). On every push and pull request to `main`, it scans
   the full history and the working tree with gitleaks 8.30.1, pinned and checked against its checksum, through the scan
   wrapper `.github/scripts/secret_scan.py`, after a canary has shown that the rules fire. Its log shows counts, rule
@@ -44,11 +43,11 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   test sources alone, and `MaxLineLength` leaves comment lines alone.
 - The conventions for unpublished test fixtures: `bottools.published-library` skips the three test-fixtures variants
   (`testFixturesApiElements`, `testFixturesRuntimeElements` and `testFixturesSourcesElements`) of every module that
-  applies `java-test-fixtures`, with no per-module opt-out; `verifyNoPublishedTestFixtures`, a fourth check of what is
-  published, fails on a test-fixtures variant or capability in a generated `.module` file, joins `check` and runs before
-  every publication; and `config/detekt/detekt.yml` leaves `src/testFixtures` alone in `InjectDispatcher` and in nine
-  rules that test code trips, while the two source guards and `SuspendFunSwallowedCancellation` still read it.
-  `bottools-core` applies the plugin, for the contract suite of its stores.
+  applies `java-test-fixtures`, with no per-module opt-out; `verifyNoPublishedTestFixtures`, a check of what is
+  published, fails on a test-fixtures variant or capability in a generated `.module` file, joins `check` and runs
+  before every publication; and `config/detekt/detekt.yml` leaves `src/testFixtures` alone in `InjectDispatcher` and
+  in nine rules that test code trips, while the two source guards and `SuspendFunSwallowedCancellation` still read
+  it. `bottools-core` applies the plugin, for the contract suite of its stores.
 - The ids and the names of `bottools-core`, in `com.spartanlabs.bottools.id`. The five ids `GuildId`, `UserId`,
   `ChannelId`, `RoleId` and `MessageId` are value classes over a Discord snowflake that refuse `0`, JDA's and the stored
   data's mark of an absent id, and print the unsigned decimal JDA's `getId()` prints. The six names `SubscriptionKind`,
@@ -63,14 +62,13 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   lists with `\,` and `\\` escapes. Their `decode` reads only the canonical stored form and their `parse` reads wider
   spellings; neither throws on a bad input, and a failure reports what was expected without the input. `encode` refuses
   a value the codec cannot hold with `IllegalArgumentException`.
-- The named logging events of `bottools-core`, in `com.spartanlabs.bottools.logging`, all Experimental. A module lists its
-  event names in an `EventCatalogue`, each an `EventName` in the names' grammar, and logs them through an `EventLog`: a
-  constant message beside the key-value `event.name` and the typed fields its block adds through `EventFields`. An exception
-  while an event is logged is reported at WARN and never reaches the caller. A field under a wrong key is left out and
-  reported at WARN, and a text field is kept to one line and cut at 512 code points unless the call says otherwise. The types
-  graduate from Experimental once a consumer has built against them. `bottools-core` logs through kotlin-logging and slf4j 2
-  and brings no logging backend; the convention `bottools.kotlin-library` puts Logback on every module's test compile
-  classpath, where it was on the test runtime classpath only.
+- The named logging events of `bottools-core`, in `com.spartanlabs.bottools.logging`, all Experimental. A module
+  lists its event names in an `EventCatalogue`, each an `EventName` in the names' grammar, and logs them through an
+  `EventLog`: a constant message beside the key-value `event.name` and the typed fields its block adds through
+  `EventFields`. An exception while an event is logged is reported at WARN and never reaches the caller. A field
+  under a wrong key is left out and reported at WARN, and a text field is kept to one line and cut at 512 code points
+  unless the call says otherwise. The types graduate from Experimental once a consumer has built against them.
+  `bottools-core` logs through kotlin-logging and slf4j 2 and brings no logging backend.
 - The keyed stores of `bottools-core`, in `com.spartanlabs.bottools.storage`: `AccountLinkStore` for a person's game
   accounts, `GuildSettingStore` for a guild's settings as text, `JobStateStore` for where a background job stands, and
   `PluginKvStore` for a plugin's own entries, with `update`, which changes one entry in one step, and two paged scans.
@@ -120,7 +118,7 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 
 ### Changed
 
-- The build moves to Gradle 9.7.1 and Kotlin 2.5 (the Kotlin Gradle plugin 2.5.0-RC, at language and API version 2.5),
+- The build moves to Gradle 9.7.1 and Kotlin 2.5 (the Kotlin Gradle plugin 2.5.0, at language and API version 2.5),
   with JDA 6.7.0, jda-ktx 0.15.0, kotlinx-coroutines 1.11.0 and kotlinx-serialization 1.13.0 pinned as one set;
   consumers compile with Kotlin 2.4.0 or newer and take `kotlin-stdlib` 2.5; the README is a stub until `1.0.0`; the
   version line of the 7.x framework (`7.5-SNAPSHOT`) ends with no further release, and its sources move, unbuilt, to
@@ -131,6 +129,12 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
 - Comments, docstrings and message text of the secret-scan files corrected; `__pycache__/` ignored. No scan behaviour
   changed.
 - The Spartan Laboratories logo on the project site and in the API reference is the redrawn one.
+- The build runs on the organization's JVM build framework 1.0.1 in place of conventions of its own; the framework
+  sets the versions of Kotlin, Dokka, detekt, JUnit and the tests' Logback. `@SupportedExtension` is the
+  organization's, `com.spartanlabs.annotation.SupportedExtension` from
+  `io.github.spartanlaboratories:markers-core`, an `api` dependency of `bottools-core`. The POMs name the licence
+  `Apache-2.0`. The `Release` workflow is a call of the organization's shared one, which rehearses a release and
+  makes its tag after the publish.
 
 ### Removed
 
@@ -144,3 +148,6 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   the dark header.
 - The API reference: below 900 px the version and the theme and search buttons in the header no longer stand on flat
   blocks.
+- The POMs' SCM connection is https; it named the `git://` protocol, which GitHub does not serve.
+- `verifyJavaFloor` holds the classes under `META-INF/versions/` to the floor, except those in the folder of a release
+  above it.

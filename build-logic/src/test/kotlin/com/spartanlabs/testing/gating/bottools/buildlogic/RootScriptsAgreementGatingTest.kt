@@ -24,15 +24,16 @@ import org.junit.jupiter.api.Test
 //endregion
 
 /**
- * Gating tests - the repository's scripts that must agree with each other and with build-logic do: the
- * plugin versions the root settings request equal build-logic's marker dependencies, so the four lines that
- * name the Kotlin version agree; the modules the settings include and the folders hold are
- * `BotToolsBuild.FEATURE_MODULES` and the umbrella, and the modules the root aggregates for Dokka are the feature
- * modules alone; every module applies the published-library plugin;
+ * Gating tests - the repository's scripts that must agree with each other and with build-logic do: both
+ * settings scripts import the build framework's catalog at one version; the root's `gradle.properties` holds the
+ * group and one version, and no build script sets another; the modules resolve from Maven Central alone, named in
+ * the settings; the modules the settings include and the folders hold are `BotToolsBuild.FEATURE_MODULES` and the
+ * umbrella, and the modules the root aggregates for Dokka are the feature modules alone; every module applies the
+ * published-library plugin; the umbrella pins every feature module strictly and has its pins and its jars checked;
  * the version catalog pins the library versions written out here; the experimental marker the build names exists;
- * and the detekt configuration switches the swallowed-cancellation rule on, holds the two source guards, loosens two
- * default rules no further than comment lines and test sources and test fixtures, leaves test fixtures alone in nine
- * rules that test code trips, and the sample projects write it unchanged.
+ * and the detekt configuration holds the two source guards, loosens two default rules no further than comment
+ * lines and test sources and test fixtures, leaves test fixtures alone in nine rules that test code trips, and
+ * the sample projects write it unchanged.
  *
  * It reads the files themselves and starts no build. The Gradle scripts are read with their `//` line comments taken
  * out, and the rules of the detekt configuration with its `#` comment lines taken out. The version catalog and the
@@ -46,34 +47,62 @@ class RootScriptsAgreementGatingTest {
 
     private val settings: String = uncommented(ModuleSource.rootFile("settings.gradle.kts").getOrThrow())
     private val rootScript: String = uncommented(ModuleSource.rootFile("build.gradle.kts").getOrThrow())
-    private val buildLogicScript: String = uncommented(Files.readString(buildLogicDir.resolve("build.gradle.kts")))
+    private val buildLogicSettings: String = uncommented(Files.readString(buildLogicDir.resolve("settings.gradle.kts")))
     private val detektFile: String = ModuleSource.rootFile("config/detekt/detekt.yml").getOrThrow().replace("\r", "")
     private val detektConfig: String = withoutHashComments(detektFile)
 
     private val modules: List<String> = BotToolsBuild.FEATURE_MODULES + BotToolsBuild.UMBRELLA
 
-    // The version the root settings request for the plugin id.
-    private fun rootVersion(id: String): String? =
-        Regex(/*language=RegExp*/ """(?m)^\s*id\("${Regex.escape(id)}"\) version "([^"]+)"""").find(settings)?.groupValues?.get(1)
+    // Every script that could set a value for a module, by name: the root's, the modules' and the convention's.
+    private val buildScripts: Map<String, String> =
+        modules.associate { "$it/build.gradle.kts" to uncommented(Files.readString(rootDir.resolve("$it/build.gradle.kts"))) } +
+            mapOf("build.gradle.kts" to rootScript, CONVENTION to uncommented(Files.readString(buildLogicDir.resolve("src/main/kotlin/$CONVENTION"))))
 
-    // The version of the plugin's marker dependency in build-logic's build script.
-    private fun markerVersion(id: String): String? =
-        Regex(/*language=RegExp*/ """(?m)^\s*implementation\("${Regex.escape(id)}:${Regex.escape(id)}\.gradle\.plugin:([^"]+)"\)""")
-            .find(buildLogicScript)?.groupValues?.get(1)
+    //region the framework's catalog, the group and the version, the repositories
+    // The version of each import of the framework's catalog in a settings script.
+    private fun catalogVersions(script: String): List<String> =
+        Regex(/*language=RegExp*/ """from\("io\.github\.spartanlaboratories:build-catalog:([^":]+)"\)""").findAll(script)
+            .map { it.groupValues[1] }.toList()
 
-    //region plugin versions
     @Test
-    fun `the root's plugin versions equal build-logic's markers`() {
-        listOf(KOTLIN_JVM, SERIALIZATION, DOKKA).forEach { id ->
-            val root = assertNotNull(rootVersion(id), "the root settings request no version of $id")
-            assertEquals(markerVersion(id), root, "the root and build-logic name different versions of $id")
+    fun `both settings scripts import the same build-catalog version, each once`() {
+        val scripts = mapOf("settings.gradle.kts" to settings, "build-logic/settings.gradle.kts" to buildLogicSettings)
+        val versions = scripts.mapValues { (name, script) ->
+            assertEquals(1, Regex("build-catalog").findAll(script).count(), "$name does not name build-catalog once")
+            assertNotNull(catalogVersions(script).singleOrNull(), "$name does not import the build framework's catalog")
+        }
+
+        assertEquals(1, versions.values.toSet().size, "the settings scripts import different versions: $versions")
+    }
+
+    @Test
+    fun `the root's gradle properties hold the group and one version`() {
+        val lines = ModuleSource.rootFile("gradle.properties").getOrThrow().replace("\r", "").lines()
+
+        assertEquals(listOf("group=io.github.spartanlaboratories"), lines.filter { it.startsWith("group") })
+        assertEquals(1, lines.count { Regex(/*language=RegExp*/ """\s*version\s*[=:]\s*\S+""").matches(it) }, lines.joinToString("\n"))
+    }
+
+    @Test
+    fun `no build script sets a group, a version or coordinates`() {
+        buildScripts.forEach { (name, script) ->
+            // An assignment or a setter call. `group = "verification"` is a task's group, not a module's.
+            val set = Regex(/*language=RegExp*/ """\b(?:version\s*=(?!=)|group\s*=(?!=)(?!\s*"verification")|(?:setGroup|setVersion|coordinates)\s*\().*""")
+                .findAll(script).map { it.value }.toList()
+
+            assertEquals(emptyList(), set, name)
         }
     }
 
     @Test
-    fun `the Kotlin and serialization plugins are one version`() {
-        assertEquals(rootVersion(KOTLIN_JVM), rootVersion(SERIALIZATION))
-        assertEquals(markerVersion(KOTLIN_JVM), markerVersion(SERIALIZATION))
+    fun `the settings resolve the modules from Maven Central alone, and no build script declares a repository`() {
+        val resolution = uncommented(ModuleSource.rootBlock("settings.gradle.kts", "dependencyResolutionManagement").getOrThrow())
+        assertEquals(1, Regex("repositories").findAll(resolution).count(), resolution)
+        assertTrue("repositories { mavenCentral() }" in resolution, resolution)
+
+        buildScripts.forEach { (name, script) ->
+            listOf("repositories", "mavenLocal").forEach { word -> assertFalse(word in script, "$name holds '$word'") }
+        }
     }
     //endregion
 
@@ -118,6 +147,21 @@ class RootScriptsAgreementGatingTest {
     }
     //endregion
 
+    //region the umbrella
+    @Test
+    fun `the umbrella pins every feature module strictly and hands them all to the checks of its pins and its jars`() {
+        val umbrella = buildScripts.getValue("${BotToolsBuild.UMBRELLA}/build.gradle.kts").replace("\r", "")
+        // The body of the loop over the feature modules in `dependencies`, up to its closing brace. `${'$'}` writes a
+        // literal dollar sign.
+        val perModule = Regex(/*language=RegExp*/ """(?ms)^ {4}BotToolsBuild\.FEATURE_MODULES\.forEach \{ m ->$(.*?)^ {4}\}""").find(umbrella)?.groupValues?.get(1)
+
+        assertNotNull(perModule, umbrella)
+        assertTrue("""constraints { api("${'$'}group:${'$'}m") { version { strictly(pin) } } }""" in perModule, perModule)
+        assertTrue("""releaseMetadata { strictPins.putAll(BotToolsBuild.FEATURE_MODULES.associate { "${'$'}group:${'$'}it" to pin }) }""" in umbrella, umbrella)
+        assertTrue("umbrellaJars { modules.addAll(BotToolsBuild.FEATURE_MODULES) }" in umbrella, umbrella)
+    }
+    //endregion
+
     //region the version catalog and the experimental marker
     @Test
     fun `the version catalog holds the planned library versions`() {
@@ -142,17 +186,6 @@ class RootScriptsAgreementGatingTest {
     //endregion
 
     //region the detekt configuration
-    @Test
-    fun `the detekt configuration switches the swallowed-cancellation rule on`() {
-        val config = ModuleSource.rootFile("config/detekt/detekt.yml").getOrThrow().replace("\r", "")
-
-        assertTrue(
-            // The `coroutines` block, whose first rule is this one, with `active: true` as that rule's first line.
-            Regex(/*language=RegExp*/ """(?m)^coroutines:\n\s+SuspendFunSwallowedCancellation:\n\s+active: true$""").containsMatchIn(config),
-            config,
-        )
-    }
-
     @Test
     fun `the detekt configuration holds the call ban`() {
         val rule = ruleOf(detektConfig, "style", "ForbiddenMethodCall")
@@ -225,9 +258,8 @@ class RootScriptsAgreementGatingTest {
     //endregion
 
     private companion object {
-        const val KOTLIN_JVM: String = "org.jetbrains.kotlin.jvm"
-        const val SERIALIZATION: String = "org.jetbrains.kotlin.plugin.serialization"
-        const val DOKKA: String = "org.jetbrains.dokka"
+        // The convention's script, in build-logic's src/main/kotlin.
+        const val CONVENTION: String = "bottools.published-library.gradle.kts"
 
         // The library versions the version catalog pins, written out.
         val PLANNED_VERSIONS: Map<String, String> = mapOf(
@@ -237,6 +269,7 @@ class RootScriptsAgreementGatingTest {
             "kotlinx-serialization" to "1.13.0",
             "kotlin-logging" to "8.0.7",
             "slf4j" to "2.0.19",
+            "spartan-markers" to "1.0.0",
         )
 
         // The text with every line comment taken out, so that a version or a name in a comment cannot satisfy a check.
@@ -249,7 +282,7 @@ class RootScriptsAgreementGatingTest {
         // The one module the import guard reads.
         const val GUARDED_MODULE: String = "bottools-core"
 
-        // detekt 2.0.0-alpha.6's eight default test paths, written out: an independent oracle of its default
+        // detekt 2.0.0-alpha.7's eight default test paths, written out: an independent oracle of its default
         // configuration.
         val DETEKT_TEST_PATHS: List<String> = listOf(
             "'**/test/**'",
@@ -271,7 +304,7 @@ class RootScriptsAgreementGatingTest {
             "exceptions" to "ThrowingExceptionsWithoutMessageOrCause",
             "exceptions" to "TooGenericExceptionCaught",
             "exceptions" to "InstanceOfCheckForException",
-            "performance" to "ForEachOnRange",
+            "standard-library" to "ForEachOnRange",
             "performance" to "SpreadOperator",
         )
 

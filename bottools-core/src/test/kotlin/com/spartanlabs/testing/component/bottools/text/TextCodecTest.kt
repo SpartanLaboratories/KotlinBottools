@@ -82,7 +82,7 @@ class TextCodecTest {
     @Test
     fun `its class file carries SupportedExtension`() {
         assertTrue(
-            "Lcom/spartanlabs/bottools/annotation/SupportedExtension;" in classFileText(TextCodec::class.java),
+            "Lcom/spartanlabs/annotation/SupportedExtension;" in classFileText(TextCodec::class.java),
             "no SupportedExtension in the class file",
         )
     }

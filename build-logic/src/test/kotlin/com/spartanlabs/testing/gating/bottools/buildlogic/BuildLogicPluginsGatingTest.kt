@@ -9,20 +9,24 @@ import com.spartanlabs.testing.support.bottools.buildlogic.BuildLogicSource
 // 3.1 Java Standard library
 import java.nio.file.Files
 import java.nio.file.Path
+// 3.2 Kotlin
+// 3.2.1 Standard library
+import kotlin.streams.asSequence
 //endregion
 
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
+import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 //endregion
 
 /**
- * Gating tests - build-logic's own shape: both convention plugins exist as files, the published-library
- * plugin applies the Kotlin library plugin, the build is named `bottools-build-logic`, and the
- * published-library plugin skips the three test-fixtures variants and wires the fixtures check. It reads
- * build-logic's files and starts no build.
+ * Gating tests - build-logic's own shape: the published-library plugin is the only convention plugin, applies
+ * the framework's two plugins and states the Java floor and the test packages; the build is named
+ * `bottools-build-logic`; and the published-library plugin skips the three test-fixtures variants and wires
+ * the fixtures check. It reads build-logic's files and starts no build.
  */
 class BuildLogicPluginsGatingTest {
 
@@ -31,20 +35,33 @@ class BuildLogicPluginsGatingTest {
 
     private fun pluginFile(id: String): Path = buildLogicDir.resolve("src/main/kotlin/$id.gradle.kts")
 
+    // The script's top-level block of that name, its `//` comment lines dropped: from its opening line to the first line that
+    // is a closing brace alone.
+    private fun publishedLibraryBlock(name: String): String =
+        assertNotNull(Regex(/*language=RegExp*/ """(?ms)^${Regex.escape(name)} \{.*?^\}$""").find(publishedLibraryCode()), "no $name block").value
+
     @Test
-    fun `both convention plugins exist as files`() {
-        listOf(KOTLIN_LIBRARY, PUBLISHED_LIBRARY).forEach { id ->
-            assertTrue(Files.isRegularFile(pluginFile(id)), "no ${pluginFile(id)}")
+    fun `the published-library plugin is the only convention plugin`() {
+        val scripts = Files.list(buildLogicDir.resolve("src/main/kotlin")).use { files ->
+            files.asSequence().map { it.fileName.toString() }.filter { it.endsWith(".gradle.kts") }.toList()
         }
+
+        assertEquals(listOf("$PUBLISHED_LIBRARY.gradle.kts"), scripts)
     }
 
     @Test
-    fun `the published-library plugin applies the Kotlin library plugin`() {
-        val script = Files.readString(pluginFile(PUBLISHED_LIBRARY)).replace("\r", "")
-        // The plugins block: from its opening line to the first line that is a closing brace alone.
-        val plugins = assertNotNull(Regex(/*language=RegExp*/ """(?ms)^plugins \{.*?^\}$""").find(script), "no plugins block").value
+    fun `the published-library plugin applies the framework's two plugins`() {
+        val plugins = publishedLibraryBlock("plugins")
 
-        assertTrue("id(\"$KOTLIN_LIBRARY\")" in plugins, plugins)
+        FRAMEWORK_PLUGINS.forEach { id -> assertTrue("id(\"$id\")" in plugins, "no $id in:\n$plugins") }
+    }
+
+    @Test
+    fun `the published-library plugin states the Java floor and the test packages`() {
+        val settings = publishedLibraryBlock("spartanBuild").lines().map { it.trim() }
+
+        assertTrue("javaFloor = 21" in settings, settings.joinToString("\n"))
+        assertTrue("testSets { packageSuffix = \"bottools\" }" in settings, settings.joinToString("\n"))
     }
 
     @Test
@@ -96,7 +113,10 @@ class BuildLogicPluginsGatingTest {
     }
 
     private companion object {
-        const val KOTLIN_LIBRARY: String = "bottools.kotlin-library"
         const val PUBLISHED_LIBRARY: String = "bottools.published-library"
+
+        // The build framework's plugins for a Kotlin/JVM library and for its publication.
+        val FRAMEWORK_PLUGINS: List<String> =
+            listOf("io.github.spartanlaboratories.build.jvm-library", "io.github.spartanlaboratories.build.publishing")
     }
 }

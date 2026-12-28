@@ -1,9 +1,9 @@
 /*
  * Spartan Laboratories theme for the BotTools Dokka API reference.
  *
- * Loaded by the root build.gradle.kts and by bottools.published-library via
- * `pluginsConfiguration.html.customStyleSheets`, which Dokka links AFTER its own style.css /
- * main.css / ui-kit.min.css - so a same-specificity rule here wins. Almost everything in Dokka 2.x
+ * Loaded by the root build.gradle.kts and, in each module, by the build framework's publishing plugin, which takes
+ * every style sheet of this folder, as `pluginsConfiguration.html.customStyleSheets`. Dokka links them AFTER its own
+ * style.css / main.css / ui-kit.min.css - so a same-specificity rule here wins. Almost everything in Dokka 2.x
  * is driven by CSS custom properties, so the theme is mostly token overrides; the handful of element
  * rules below cover what the tokens don't reach.
  *

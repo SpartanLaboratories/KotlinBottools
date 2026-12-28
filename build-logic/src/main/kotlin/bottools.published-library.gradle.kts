@@ -6,59 +6,30 @@ import org.gradle.api.component.AdhocComponentWithVariants
 import org.gradle.api.publish.maven.tasks.AbstractPublishToMaven
 //endregion
 
-// The convention every published BotTools module applies on top of `bottools.kotlin-library`: the shared
-// group and version, the Maven Central publication with its sources jar and its Dokka javadoc jar, the
-// skip that keeps a module's test fixtures out of every publication, the themed API reference, and the
-// four checks of what is published, all joined to `check`. A module adds only its own
-// `mavenPublishing { pom { name; description } }`.
-// A release needs, never committed: the Central credentials mavenCentralUsername and
-// mavenCentralPassword, and a signing key - signingInMemoryKey with signingInMemoryKeyId and
-// signingInMemoryKeyPassword, or signing.keyId, signing.password and signing.secretKeyRingFile - as
-// Gradle properties.
+// The convention every BotTools module applies. The organization's JVM build framework makes the module a Kotlin/JVM
+// library with its checks, its tests, its API reference and its Maven Central publication. Here stand the values the six
+// modules share and the skip that keeps a module's test fixtures out of every publication, with its check. A module states
+// its own name and description, in `spartanBuild { pom { … } }`, and what it alone needs.
 
 plugins {
-    id("bottools.kotlin-library")
-    id("org.jetbrains.dokka")
-    id("com.vanniktech.maven.publish")
+    id("io.github.spartanlaboratories.build.jvm-library")
+    id("io.github.spartanlaboratories.build.publishing")
 }
 
-group = BotToolsBuild.GROUP
-version = BotToolsBuild.VERSION
+spartanBuild {
+    javaFloor = 21
+    experimentalMarker = BotToolsBuild.EXPERIMENTAL_MARKER
+    testSets { packageSuffix = "bottools" }
+    repository { url = "https://github.com/SpartanLaboratories/KotlinBottools" }
+    pom { inceptionYear = "2026" }
+    apiDocs { footer = "&copy; 2026 Spartan Laboratories" }
+}
 
 //region publication
+// The framework adds a publication of its own only after a module's script has run, and only when no script has made
+// one. Made here, with the same jars, the publication already has the fixtures' sources variant when the skip below runs.
 mavenPublishing {
-    publishToMavenCentral()
-    // With a signing key configured, every publication is signed, a -SNAPSHOT one included; with none, a -SNAPSHOT
-    // publication is unsigned.
-    signAllPublications()
-    coordinates(BotToolsBuild.GROUP, project.name, BotToolsBuild.VERSION)
-    // The javadoc jar is the output of this module's own Dokka task, which builds the module's pages. The project site's API
-    // reference is the root project's run of the task of the same name, over all the feature modules.
-    configure(KotlinJvm(javadocJar = JavadocJar.Dokka(BotToolsBuild.DOKKA_PUBLICATION_TASK), sourcesJar = SourcesJar.Sources()))
-    // name and description are set per module.
-    pom {
-        inceptionYear.set("2026")
-        url.set("https://github.com/SpartanLaboratories/KotlinBottools")
-        licenses {
-            license {
-                name.set("The Apache License, Version 2.0")
-                url.set("http://www.apache.org/licenses/LICENSE-2.0.txt")
-                distribution.set("http://www.apache.org/licenses/LICENSE-2.0.txt")
-            }
-        }
-        developers {
-            developer {
-                id.set("SpaSinghOut")
-                name.set("Spartak Singh")
-                url.set("https://github.com/SpaSinghOut")
-            }
-        }
-        scm {
-            url.set("https://github.com/SpartanLaboratories/KotlinBottools/")
-            connection.set("scm:git:git://github.com/SpartanLaboratories/KotlinBottools.git")
-            developerConnection.set("scm:git:ssh://git@github.com/SpartanLaboratories/KotlinBottools.git")
-        }
-    }
+    configure(KotlinJvm(javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml"), sourcesJar = SourcesJar.Sources()))
 }
 //endregion
 
@@ -77,59 +48,12 @@ plugins.withId("java-test-fixtures") {
 }
 //endregion
 
-//region API documentation
-// Each module renders its own pages with its own html plugin configuration, so the theme is applied
-// here. The paths resolve against the root project, where docs/ lives. A missing theme file fails the
-// Dokka task (NoSuchFileException). failOnWarning and reportUndocumented make a broken KDoc link and an
-// undocumented public declaration fail the Dokka tasks.
-dokka {
-    pluginsConfiguration.html {
-        val root = isolated.rootProject.projectDirectory
-        customStyleSheets.from(root.file("docs/dokka/styles/dokka-styles.css"))
-        customAssets.from(root.file("docs/brand/spartan-laboratories-logo.png"))
-        footerMessage.set("&copy; 2026 Spartan Laboratories")
-    }
-    dokkaPublications.configureEach { failOnWarning.set(true) }
-    dokkaSourceSets.configureEach {
-        // Dokka analyses the sources with the compiler it embeds and does not read the project's language version. Setting it
-        // here keeps the analysis at 2.5, the version the modules compile at, when a later Dokka embeds a newer compiler.
-        languageVersion.set("2.5")
-        apiVersion.set("2.5")
-        reportUndocumented.set(true)
-        // "View source" links: each source set's directory is src/<set>/kotlin, in this module's folder on GitHub.
-        sourceLink {
-            localDirectory.set(file("src/$name/kotlin"))
-            remoteUrl("https://github.com/SpartanLaboratories/KotlinBottools/blob/main/${project.name}/src/$name/kotlin")
-            remoteLineSuffix.set("#L")
-        }
-    }
-}
-//endregion
-
-//region checks of what is published
-val verifyJavaFloor = BotToolsBuild.registerVerifyJavaFloor(
-    project,
-    files(tasks.named<Jar>("jar").flatMap { it.archiveFile }),
-    configurations.getByName("runtimeClasspath"),
-    // The module's Kotlin files, an input of the task beside the jar, the module metadata and the runtime classpath. The
-    // task requires a class in the jar only when there is a source file. The tree is read in each build, not fixed when the
-    // task is registered, so a module's first source file changes this input and the check runs again. Any other file in
-    // the folder is no source.
-    fileTree("src/main/kotlin") { include("**/*.kt") },
-)
-val verifyNoLoggingBackend = BotToolsBuild.registerVerifyNoLoggingBackend(project, configurations.getByName("runtimeClasspath"))
-val verifyReleasableMetadata = BotToolsBuild.registerVerifyReleasableMetadata(project)
+//region check of what is published
 val verifyNoPublishedTestFixtures = BotToolsBuild.registerVerifyNoPublishedTestFixtures(project)
 
-// No publication leaves the build, to any repository, before its metadata is verified and holds no test fixtures.
-tasks.withType<AbstractPublishToMaven>().configureEach { dependsOn(verifyReleasableMetadata, verifyNoPublishedTestFixtures) }
+// No publication leaves the build, to any repository, before its metadata holds no test fixtures.
+tasks.withType<AbstractPublishToMaven>().configureEach { dependsOn(verifyNoPublishedTestFixtures) }
 tasks.named("check") {
-    dependsOn(
-        BotToolsBuild.DOKKA_PUBLICATION_TASK,
-        verifyJavaFloor,
-        verifyNoLoggingBackend,
-        verifyReleasableMetadata,
-        verifyNoPublishedTestFixtures,
-    )
+    dependsOn(verifyNoPublishedTestFixtures)
 }
 //endregion

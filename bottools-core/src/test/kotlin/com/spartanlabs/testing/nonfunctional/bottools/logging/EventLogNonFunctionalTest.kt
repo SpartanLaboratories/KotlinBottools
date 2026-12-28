@@ -58,7 +58,8 @@ class EventLogNonFunctionalTest {
         "abc\u202edef",
         "\u2066a\u2069",
         "a\uD800b",
-        "x\" event.name=\"config.loaded\nINFO forged",
+        // A raw string has no \n escape, so the line feed is a template.
+        """x" event.name="config.loaded${'\n'}INFO forged""",
     )
 
     // The parts of the refused keys and values, any of which in a line would show that one leaked.

@@ -45,7 +45,8 @@ import io.github.oshai.kotlinlogging.Level
  * **Output.** An event goes through kotlin-logging and slf4j to the logging backend the application chooses; BotTools
  * ships none. The event's name and its fields travel as slf4j key-value pairs, and the backend's layout or encoder
  * decides how they are printed. A plain text layout may print a quote inside a value unescaped, and a JSON encoder
- * keeps each value one string; see [EventFields.text]. The record is handed to the backend on the calling thread, so a
+ * keeps a text value one string; see [EventFields.text]. From 1.6.8 on, Logback's JSON encoder writes a count or a
+ * duration as a number and a flag as a boolean. The record is handed to the backend on the calling thread, so a
  * backend that writes before it returns holds the caller for that long.
  *
  * An instance holds no state but its logger and may be used from any thread concurrently.

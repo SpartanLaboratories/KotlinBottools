@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-27T17:40:22Z",
-  "asOf": "2026-12-27",
+  "generated": "2026-12-28T00:25:25Z",
+  "asOf": "2026-12-28",
   "tree": {
     "ref": "main",
-    "sha": "709fd73"
+    "sha": "b718ec6"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -3920,8 +3920,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 83,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-27T17:57:01Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -3962,9 +3964,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "2 of 9 units landed; #83, #1 in progress; SpartanLaboratories/.github#47 up next.",
+      "detail": "3 of 9 units landed; #89, #1 in progress; SpartanLaboratories/.github#47 up next.",
       "since": "2026-12-26T16:22:39Z",
-      "updated": "2026-12-27T07:09:49Z",
+      "updated": "2026-12-27T18:03:29Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -3972,13 +3974,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 2,
+        "landed": 3,
         "total": 9
       },
       "active": false,
       "chain": {
         "total": 9,
-        "landed": 2,
+        "landed": 3,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -3986,8 +3988,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "done": false,
         "current": [
           {
-            "issue": 83,
-            "slug": "site-headers",
+            "issue": 89,
+            "slug": "library-on-the-framework",
             "step": "document"
           },
           {
@@ -4034,13 +4036,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 5,
             "issue": 83,
             "name": "The logo and the version row on the site's dark headers",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 6,
             "issue": 89,
             "name": "The library's build on the framework",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 7,
@@ -9343,7 +9345,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 83,
       "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-24",
       "parent": null,
       "waitsOn": [],
@@ -9351,17 +9354,17 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 94,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/dashboard.html",
       "folder": "1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/",
-      "branch": "fix/issue-83-site-headers",
+      "branch": null,
       "system": "build-and-ci-skeleton",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-27T17:16:38Z",
-      "updated": "2026-12-27T17:40:02Z",
+      "step": "landed",
+      "detail": "Landed in PR #105.",
+      "since": "2026-12-27T18:03:12Z",
+      "updated": "2026-12-27T18:03:12Z",
       "qa": [
         {
           "pass": 1,
@@ -9379,15 +9382,26 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": 29,
-      "landed": null,
+      "landed": {
+        "pr": 105,
+        "merge": "576a1bda22baf54300d46401f62c2e2deb00a9df",
+        "version": null,
+        "date": "2026-12-27"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
+      "landedWith": {
+        "pr": 105,
+        "issues": [
+          85
+        ]
+      },
       "systemName": "Build and CI skeleton",
       "run": {
         "visits": [
@@ -9435,14 +9449,40 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-27T17:14:00Z",
             "to": "2026-12-27T17:16:38Z",
             "ms": 158000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-27T17:16:38Z",
+            "to": "2026-12-27T17:44:33Z",
+            "ms": 1675000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-27T17:44:33Z",
+            "to": "2026-12-27T17:45:20Z",
+            "ms": 47000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-27T17:45:20Z",
+            "to": "2026-12-27T17:57:00Z",
+            "ms": 700000
           }
         ],
-        "activeMs": 2008000,
+        "activeMs": 4430000,
         "untimed": 1,
         "rows": 7,
         "asBuilt": {
-          "as-planned": 5,
-          "pending": 2
+          "as-planned": 7
         },
         "qa": [
           {
@@ -9457,7 +9497,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-27T14:41:09Z",
-        "merged": null
+        "merged": "2026-12-27T17:57:00Z"
       },
       "group": "other",
       "order": 21
@@ -9475,7 +9515,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "state": "CLOSED",
           "stateReason": "COMPLETED",
           "closedAt": "2026-12-26T16:22:40Z",
-          "build": "clear",
+          "build": "pre-built",
           "locality": "local-organization"
         }
       ],
@@ -9502,23 +9542,187 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "89-library-on-the-framework/dashboard.html",
+      "folder": "89-library-on-the-framework/",
+      "branch": "feat/issue-89-library-on-the-framework",
       "system": "build-and-ci-skeleton",
-      "step": null,
-      "detail": "",
-      "qa": [],
-      "status": "not-started",
-      "tracker": {
-        "branch": null,
-        "pr": null
-      },
-      "active": false,
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-27T23:32:59Z",
+      "updated": "2026-12-28T00:25:04Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-27",
+          "at": "2026-12-27T23:05:36Z",
+          "findings": {
+            "test": 5,
+            "code": 1
+          },
+          "severity": {
+            "minor": 1,
+            "other": 5
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "note": "All 980 tests pass. Asked for: tests that hold five things none holds yet. They are the umbrella's check settings, one group and version for all modules, two lines of the Release workflow, the version pins in the umbrella's POM, and that the umbrella's checks run in the configuration-cache test. The finding counted under code: the record of the published files leaves out some differences in the API pages. The findings touch the checks of published output, the publication and its POM, the release workflow and the build's own tests. A second review follows the fixes."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-27",
+          "at": "2026-12-27T23:32:59Z",
+          "findings": {
+            "test": 0,
+            "code": 1
+          },
+          "severity": {
+            "minor": 1,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "report": "build/reports/tests/index.html",
+          "note": "All 986 tests pass, and every gap that Quality Review 1 found is closed. The one finding, a minor one counted under code: a sentence of the consequences did not name `StrictPinConsumerEndToEndTest`, which now reads the umbrella's POM. It is corrected in place, with no further review.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Build and CI skeleton",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-27T19:37:13Z",
+            "to": "2026-12-27T21:06:48Z",
+            "ms": 5375000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-27T21:06:48Z",
+            "to": "2026-12-27T21:06:48Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-27T21:06:48Z",
+            "to": "2026-12-27T22:11:43Z",
+            "ms": 3895000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-27T22:11:44Z",
+            "to": "2026-12-27T22:19:57Z",
+            "ms": 493000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-27T22:19:57Z",
+            "to": "2026-12-27T22:19:57Z",
+            "ms": 0
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-27T22:19:57Z",
+            "to": "2026-12-27T22:51:05Z",
+            "ms": 1868000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T22:51:05Z",
+            "to": "2026-12-27T23:05:36Z",
+            "ms": 871000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-27T23:05:36Z",
+            "to": "2026-12-27T23:25:31Z",
+            "ms": 1195000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-27T23:25:31Z",
+            "to": "2026-12-27T23:32:59Z",
+            "ms": 448000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-27T23:32:59Z",
+            "to": "2026-12-27T23:32:59Z",
+            "ms": 0
+          }
+        ],
+        "activeMs": 14145000,
+        "untimed": 1,
+        "rows": 10,
+        "asBuilt": {
+          "as-planned": 9,
+          "amended": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-27T23:05:36Z",
+            "findings": {
+              "test": 5,
+              "code": 1
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-27T23:32:59Z",
+            "findings": {
+              "test": 0,
+              "code": 1
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-27T19:37:13Z",
+        "merged": null
+      },
       "group": "other",
       "order": 22
     },
@@ -9872,7 +10076,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 83,
           "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 91,
@@ -9924,15 +10129,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
       "labels": [],
       "created": "2026-12-26",
-      "system": "build-and-ci-skeleton"
-    },
-    {
-      "issue": 85,
-      "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
-      "labels": [
-        "type: bug"
-      ],
-      "created": "2026-12-24",
       "system": "build-and-ci-skeleton"
     },
     {

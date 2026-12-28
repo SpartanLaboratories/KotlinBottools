@@ -22,7 +22,7 @@ import org.junit.jupiter.api.TestInstance
 //endregion
 
 /**
- * Non-functional tests - the convention plugins are configuration-cache safe. In a generated multi-module
+ * Non-functional tests - the convention plugin is configuration-cache safe. In a generated multi-module
  * library with the cache on, as the repository has it, `check` and then `publishToMavenLocal` each store a
  * configuration-cache entry on their first run and reuse it on their second, and no run reports a cache
  * problem.
@@ -31,8 +31,9 @@ import org.junit.jupiter.api.TestInstance
  * `detektTestFixtures` are in the graph), `lib-b` (without) and an umbrella shaped like the repository's:
  * `api` edges with `strictly` pins handed to the metadata check, the modules' sources folded into its
  * sources jar, the Dokka aggregate as its javadoc jar, and the two umbrella jar guards in `check`. So the
- * runs cover detekt, Dokka, the API validator, the Maven publishing plugin and every check task the plugins
- * and the umbrella register. `apiDump` runs first, in a build of its own, so that `check` can pass.
+ * runs cover detekt, Dokka, the API validator, the Maven publishing plugin and every check task the
+ * convention, the build framework and the umbrella's settings add. `apiDump` runs first, in a build of
+ * its own, so that `check` can pass.
  *
  * The publication goes to a scratch Maven Local inside the workspace. Every build runs with
  * [NestedBuild.run], so that each test fails on its own assertion.
@@ -96,6 +97,13 @@ class ConfigurationCacheReuseNonFunctionalTest {
     }
 
     @Test
+    fun `the umbrella's two jar guards and its metadata check pass in the first check`() {
+        listOf("verifyUmbrellaSourcesJar", "verifyUmbrellaJavadocJar", "verifyReleasableMetadata").forEach { task ->
+            assertEquals(TaskOutcome.SUCCESS, firstCheck.task(":$UMBRELLA:$task")?.outcome, "$task:\n${firstCheck.output}")
+        }
+    }
+
+    @Test
     fun `the fixtures module's check and detekt task pass in the first check, and the check runs in the first publication`() {
         assertEquals(TaskOutcome.SUCCESS, firstCheck.task(":$FIXTURES_MODULE:verifyNoPublishedTestFixtures")?.outcome, firstCheck.output)
         assertEquals(TaskOutcome.SUCCESS, firstCheck.task(":$FIXTURES_MODULE:detektTestFixtures")?.outcome, firstCheck.output)
@@ -146,16 +154,13 @@ class ConfigurationCacheReuseNonFunctionalTest {
             dependencies {
                 pinned.forEach { m ->
                     api(project(":${'$'}m"))
-                    constraints { api("${'$'}{BotToolsBuild.GROUP}:${'$'}m") { version { strictly(pin) } } }
+                    constraints { api("${'$'}group:${'$'}m") { version { strictly(pin) } } }
                     reexportedModuleSources(project(path = ":${'$'}m", configuration = "sourcesElements"))
                     dokka(project(":${'$'}m"))
                 }
             }
             dokka { dokkaSourceSets.configureEach { suppress.set(true) } }
 
-            tasks.named<VerifyReleasableMetadata>(BotToolsBuild.VERIFY_RELEASABLE_METADATA_TASK) {
-                strictEdges.putAll(pinned.associate { "${'$'}{BotToolsBuild.GROUP}:${'$'}it" to pin })
-            }
             tasks.named<Jar>("sourcesJar") {
                 dependsOn(reexportedModuleSources)
                 from(provider { reexportedModuleSources.files.map(::zipTree) })
@@ -163,23 +168,13 @@ class ConfigurationCacheReuseNonFunctionalTest {
                 duplicatesStrategy = DuplicatesStrategy.EXCLUDE
             }
 
-            val root = isolated.rootProject.projectDirectory
-            val moduleSourceFiles = files(pinned.map { root.dir("${'$'}it/src/main/kotlin") }).asFileTree.matching { include("**/*.kt") }
-            val verifyUmbrellaSourcesJar = tasks.register<VerifyUmbrellaSourcesJar>("verifyUmbrellaSourcesJar") {
-                archive.set(tasks.named<Jar>("sourcesJar").flatMap { it.archiveFile })
-                modules.set(pinned)
-                rootDirectory.set(root)
-                sourceFiles.from(moduleSourceFiles)
-                report.set(layout.buildDirectory.file("reports/umbrella-jars/verifyUmbrellaSourcesJar.txt"))
+            spartanBuild {
+                pom { description = "The sample umbrella." }
+                checks {
+                    releaseMetadata { strictPins.putAll(pinned.associate { "${'$'}group:${'$'}it" to pin }) }
+                    umbrellaJars { modules.addAll(pinned) }
+                }
             }
-            val verifyUmbrellaJavadocJar = tasks.register<VerifyUmbrellaJavadocJar>("verifyUmbrellaJavadocJar") {
-                archive.set(tasks.named<org.gradle.jvm.tasks.Jar>("dokkaJavadocJar").flatMap { it.archiveFile })
-                modules.set(pinned)
-                rootDirectory.set(root)
-                sourceFiles.from(moduleSourceFiles)
-                report.set(layout.buildDirectory.file("reports/umbrella-jars/verifyUmbrellaJavadocJar.txt"))
-            }
-            tasks.named("check") { dependsOn(verifyUmbrellaSourcesJar, verifyUmbrellaJavadocJar) }
             """.trimIndent() + "\n"
 
         //language=kotlin
