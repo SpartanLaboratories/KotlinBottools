@@ -610,8 +610,9 @@ order decides when each can change ([stability tiers][pol-tiers]):
 > **Dated note, 2026-12-28 — the command model** ([the design of the command model](../1-bottools-consolidation/5-phase-3-command-model/architecture.md#113-the-phase-before-this-one-and-the-roadmap-of-bottools-and-magicbot)).
 > **Here:** The seams whose tier changes before `1.0.0`. **Now:** Three more rows: the component routes, which leave
 > the Experimental marker in `ready-for-1-0-0` if a shipped plugin is built on one; the open command classes, whose
-> member set is closed there, with those of `OnlineCommand<T>` and `GameStatsCommand`; and `AccessGrants`, which stays
-> Experimental, as `OnlineSupport` does until a shipped group command is built on it.
+> member set is closed there, with those of `OnlineCommand<T>` and `GameStatsCommand`, each of the two marked
+> Experimental there where no command is written on it by then, and `GameStatsCommand` wherever `OnlineCommand<T>` is;
+> and `AccessGrants`, which stays Experimental, as `OnlineSupport` does until a shipped group command is built on it.
 
 From #89 on, a seam of the Supported Extension tier carries `@SupportedExtension` from
 `io.github.spartanlaboratories:markers-core`; all six modules are JVM modules, so each can. `ready-for-1-0-0` records

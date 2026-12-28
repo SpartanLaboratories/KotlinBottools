@@ -51,7 +51,7 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 - **Two bases change other artifacts, under their own issues:** `OnlineCommand<T>` joins `bottools-http` with the
   HTTP call surface (#8), and `GameStatsCommand` joins `bottools-stats` with the stats framework (#10)
   ([architecture §15](architecture.md#15-considerations), 7 and 11). `OnlineSupport` joins `bottools-http` with the
-  first, as an Experimental interface.
+  first, as an Experimental interface, and stays out of that module's ABI dump.
 
 ---
 
@@ -210,10 +210,12 @@ over `PluginKvStore` through `personal-settings`.
     this phase's `fake-context`.
   - That unit adds two texts with default bodies to core's `CommandMessages`, takes core's test fixtures as a test
     dependency of `bottools-http`, and guards the class's block of its module's ABI dump.
-  - Its plan settles the names beside the class's, which kind of `HttpFailure` falls under which text, and which of
-    the module's events records a failure the command has worded.
+  - Its plan settles the names beside the class's, which kind of `HttpFailure` falls under which text, how a step
+    given as an argument reaches the default step for the failures it hands on, and which of the module's events
+    records a failure the command has worded.
   - It also brings `OnlineSupport`, an Experimental interface that a group command takes by class delegation, so that
-    its handlers share one wording for a failed fetch. The wording is an argument of its factory.
+    the handlers written in it share one wording for a failed fetch. The wording is an argument of its factory. Its
+    tests run a group with a wording of its own and one with the default, and opt in.
   - The class is a Supported Extension. It ships `1.0.0` Experimental if no command is written on it by then.
 - **#10, the stats framework.**
   - It installs no group for a game. It publishes one ready-made part for each standard subcommand, and
@@ -223,7 +225,8 @@ over `PluginKvStore` through `personal-settings`.
     declares its subcommand only where the game's provider has the capability it needs.
   - The class's tier is that of `OnlineCommand<T>` and never a higher one. The parts are Stable Core.
   - Neither the class nor its parts use `OnlineSupport`, which is Experimental: they rely on online leaves alone. A
-    game's command adds it where it wants a wording of its own.
+    game's command adds it where it wants a wording of its own. No opt-in keeps it out of the framework, since the
+    library has one marker for all its Experimental surface: its plan says what does.
   - Its plan settles the factories' names, says what `track` and `news` do for a game that lacks what they need, and
     states who may run them, which no document says.
   - An account link holds in every server, so `link set` for another person has no form.
@@ -251,12 +254,13 @@ over `PluginKvStore` through `personal-settings`.
   a person who may not run the command.
 - **#16 and the entry `ready-for-1-0-0`:** the entry that settles the tiers closes the member sets of the open classes,
   of `OnlineCommand<T>` and of `GameStatsCommand`, graduates the component routes if a shipped plugin is built on one,
-  and marks Experimental each base that no command is written on by then.
+  and marks Experimental each base that no command is written on by then, and `GameStatsCommand` wherever it marks
+  `OnlineCommand<T>`.
 - **#17, the published fixtures:** the fake context's public face becomes published surface there.
 - **#18, the poker plugin:** it builds on the component routes and their stored state while they are Experimental.
 - **MagicBot** declares its game's top-level command, on `GameStatsCommand` or on the framework's parts, and the old
-  spellings as typed aliases. It names itself with a `PluginId`, works in ids, and cannot use the fake context until
-  #17.
+  spellings as typed aliases. Where its command takes `OnlineSupport`, it opts in to an Experimental interface. It
+  names itself with a `PluginId`, works in ids, and cannot use the fake context until #17.
 
 ---
 
@@ -282,10 +286,13 @@ over `PluginKvStore` through `personal-settings`.
   a name can be given beside the reference.
 - **The command model does not see two settings under one key.** The bot runtime's registry refuses the second among
   the settings contributed to it.
-- **How a handler inside a group reaches `OnlineSupport`'s member is not compiled against the library's own types.**
-  The design has a handler written inside the class call the interface's `fetchAndShow`, and not the function of the
-  same name, under the builder's marker too. The unit `online-command` of #8 settles it, while the interface is
-  Experimental ([architecture §3](architecture.md#3-assumptions)).
+- **A call of `fetchAndShow` is `OnlineSupport`'s or the function's by where it is written.** Inside the class that
+  takes the interface it is the interface's, in a builder block under the builder's marker too. That held on Kotlin
+  2.4.0 with stand-ins for the library's types, and is not compiled at Kotlin 2.5 or against those types. The same
+  call written outside the class, in a child that is a class of its own or in a part made elsewhere, is the function,
+  with the default wording and no error from the compiler. The tests of the unit `online-command` of #8 tell the two
+  apart, while the interface is Experimental ([architecture §3](architecture.md#3-assumptions) and
+  [§15](architecture.md#15-considerations), 7).
 - **The fake context runs only inside this build** until #17 publishes the fixtures.
 - **MockK 1.14.13 has three faults that are fixed in no release,** which is why a value, a JDA builder and a function
   whose return is a type parameter are never mocked.

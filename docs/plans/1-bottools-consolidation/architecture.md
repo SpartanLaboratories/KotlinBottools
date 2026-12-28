@@ -618,8 +618,9 @@ Solid edges are `api`, dotted edges `implementation`.
 >   is released behind the Experimental marker until a shipped plugin is built on one.
 > - **Here:** The surface and the tiers of `bottools-http` and of `bottools-stats`, with `GameCommands` in the
 >   Stable Core of the second. **Now:** `OnlineCommand<T>`, with the function it is written on, joins the first, and
->   so does `OnlineSupport`, which is Experimental. The parts and `GameStatsCommand` take the place of `GameCommands` in the second. Both classes are Supported
->   Extensions, and the parts stay Stable Core, by that design's §15, 7 and 11.
+>   so does `OnlineSupport`, which is Experimental. The parts and `GameStatsCommand` take the place of
+>   `GameCommands` in the second. Both classes are Supported Extensions, the second never above the first, and the
+>   parts stay Stable Core, by that design's §15, 7 and 11.
 
 WebTools' ports — transport, outbound-URL policy, cache, budget, facade, failures — are not
 surface of the library at any tier: they are reached only by the adapter inside `bottools-http`.
@@ -2021,8 +2022,9 @@ report has been checked.
 >
 > - **Here:** The surface and the tiers of `bottools-http` and of `bottools-stats`, with `GameCommands` in the
 >   Stable Core of the second. **Now:** `OnlineCommand<T>`, with the function it is written on, joins the first, and
->   so does `OnlineSupport`, which is Experimental. The parts and `GameStatsCommand` take the place of `GameCommands` in the second. Both classes are Supported
->   Extensions, and the parts stay Stable Core, by that design's §15, 7 and 11.
+>   so does `OnlineSupport`, which is Experimental. The parts and `GameStatsCommand` take the place of
+>   `GameCommands` in the second. Both classes are Supported Extensions, the second never above the first, and the
+>   parts stay Stable Core, by that design's §15, 7 and 11.
 > - **Here:** The tiers of the command model. **Now:** The rows of that design's §10. The open command classes are
 >   Stable Core with a closed member set. `AcknowledgementState` is not public.
 

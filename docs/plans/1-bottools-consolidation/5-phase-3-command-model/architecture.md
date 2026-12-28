@@ -260,7 +260,7 @@ the facts above:
 | `fun interface CommandPart { fun CommandScope.declare() }` compiles at Kotlin 2.5 under the builder's `@DslMarker`, and a lambda makes one | `CommandPart` is a plain interface and each factory returns an object. No other system changes |
 | A consumer's subclass that calls the base's final members from property initialisers and `init` blocks behaves as the specification says, and a member added to a released base breaks a subclass in the ways [§2.3](#23-verified-outside-world-facts-the-design-rests-on) names | A probe in the unit of the open classes shows the difference before anything is released, and the rule on the member set is adjusted to what the probe shows |
 | A reference to a variable gives its name and reads its value with no reflection library. Read once construction is over, a variable that is declared below the code that wraps it, or that a subclass overrides, gives its final value, while the same read during construction gives nothing and raises no error. Kotlin tells a constructor over a reference from one over a name, and lets no class pass a reference to its own variable to its base's constructor. Each held on Kotlin 2.4.0 with stand-ins for the library's types. None was compiled at Kotlin 2.5 or against the library's own types | A probe in the unit of a setting's commands shows the difference before anything is released. A reference that cannot be read without `kotlin-reflect` ends the form over a reference, and the form with a name and a setting stays ([§7.14](#714-commands-for-a-setting)) |
-| In a class that takes `OnlineSupport` by delegation, a handler written inside the class calls the interface's `fetchAndShow` and not the function of the same name, in a builder block under the builder's marker too. It was not compiled against the library's own types | The unit `online-command` of #8 settles how a handler reaches the member, before the interface leaves the Experimental tier. `OnlineCommand<T>` and the function do not depend on it |
+| In a class that takes `OnlineSupport` by delegation, a handler written inside the class calls the interface's `fetchAndShow` and not the function of the same name. It held on Kotlin 2.4.0 with stand-ins for the library's types, with the builder's marker on the scopes alone and on the contexts too: in a builder block inside a `CommandPart` that a lambda makes, with `suspend` steps, in a server-only leaf, and with no `leaf` member on the group class. With the marker on a command class or on `CommandPart` the same call did not compile. Where the contexts carry the marker, a step whose receiver is the plain context could not read the server of a server-only leaf, and a step that keeps its handler's own context type could. None of it was compiled at Kotlin 2.5 or against the library's own types | The tests of the unit `online-command` of #8 show the difference, by the wording that answers a failed fetch, before the interface leaves the Experimental tier. `OnlineCommand<T>` and the function do not depend on it |
 | A follow-up sent after a public deferred response has been completed may be private | A private first answer after a public deferral goes by direct message, with the note in the completed loading message. The rule of [§7.8](#78-the-context-and-its-replies) for a first answer whose visibility differs changes, and nothing else |
 | A click on a component of an ephemeral message carries the whole message | The check of a click against its message is skipped for a message flagged ephemeral, which only its recipient can use |
 | Every message the bot sends, an interaction's replies included, names the bot's own account as its author | The check reads the application id of the message instead |
@@ -501,7 +501,7 @@ graph TD
   on `bottools-http`, and `bottools-plugins` does not depend on `bottools-stats`. `bottools-http` is therefore the
   lowest module that knows an `HttpFailure` and that both the weather plugin and the stats framework reach.
 - **`bottools-stats` reaches core and `bottools-http`** through the edges it has: the first for `GroupCommand` and the
-  scope, the second for the two steps its `profile` and `lastmatch` are written on. It uses nothing of
+  scope, the second for `OnlineCommand<T>`, which its `profile` and `lastmatch` each are. It uses nothing of
   `OnlineSupport`.
 
 ### 5.3 Third-party libraries
@@ -607,7 +607,9 @@ description and write to it through the same functions ([§7.3](#73-the-open-com
 builder with inheritance on top. A builder that made class instances would put every builder block under the class
 style's rules of initialisation, and a public third model would be a third surface to keep compatible.
 
-**The scopes** are marked with the `@DslMarker` `BotToolsDsl` and are closed to implementation by a consumer.
+**The scopes** are marked with the `@DslMarker` `BotToolsDsl` and are closed to implementation by a consumer. No
+command class carries the marker, and `CommandPart` does not: a builder block written inside a class then reaches the
+class's own members, its collaborators and what it takes by delegation among them ([§15](#15-considerations), 7).
 
 - `CommandScope` is a place where commands are declared: `leaf`, `guildLeaf`, `group`, `userMenu`, `messageMenu`, and
   `add(part)`.
@@ -728,7 +730,7 @@ initialises before any property of the subclass.
 - The base cannot call the handler early: a constructor cannot call a `suspend` function, so the compiler itself
   forbids it.
 - The handler takes the context as a parameter and not as a receiver. A member extension would put two implicit
-  receivers in its body, and the builder's marker on both would hide the class's own options there.
+  receivers in its body, and a marker that both carried would hide the class's own options there.
 - Options are not delegates: a delegate would make the property look as if it held the value of one invocation.
 
 **What a subclass must not do.**
@@ -1687,8 +1689,8 @@ Each later issue's text is brought up to date before the document it belongs to.
 | Issue | What this design changes for it or asks of it |
 |---|---|
 | **#7, the bot runtime** | It calls the entries of [§8.3](#83-the-seam-to-the-bot-runtime) with an arrival mark, and routes three kinds of event its issue does not name: the request for suggestions and the two kinds of click. It implements the port for what is sent outside an event, over its messenger, and the port that names the bot's owner. Its plugin builder hands each plugin a contribution under the plugin's id, and its bot builder takes the application's own id. Its `game(...)` brings jobs and settings and no command. It builds `help` on `HelpRenderer`, states the access of `help` and of the `privacy` commands, and sets the default acknowledgement mode, `CommandMessages`, `PrefixPolicy` and `AccessGrants`. Its registry of settings records who may change a setting as an `Access`, and holds the library's own `core.prefix`. It refuses a second setting under one key, as the phase before this one designs it, which is where two commands that built one key are found. A setting that a property command holds reaches the registry as any setting does, contributed by its plugin as the same object, and its design says whether a contribution hands such settings over by itself, which the command model does not do. Its gate for a plugin in a server reads the switch the checks define. It removes a deleted channel's reservation and sweeps expired component state. It puts no time limit shorter than 15 minutes on an entry. When it moves JDA to 6.8.0 or later, the adapters' integration test shows what changed in the acknowledgement |
-| **#8, the HTTP call surface** | It is carried out as two units. `http-call-surface` is the parent design's unit 6a as it stands. It waits for nothing of this work, and it is what #9 and everything else that needs the call surface waits for. `online-command` brings the base of [§15](#15-considerations), 7, in a package of its own: the two steps as a function, `OnlineCommand<T>` on it, `OnlineSupport` with its factory for a group, behind `@ExperimentalBotToolsApi`, and the wording of an `HttpFailure`. It needs `http-call-surface`, for `HttpFailure`, and this work's `fake-context`, which brings the open classes, the context and the dispatcher. Both needs are met by landing. The unit adds two texts with default bodies to core's `CommandMessages`, takes core's test fixtures as a test dependency of `bottools-http`, tests the command in both styles over the fake context with a fetch that fails in each kind, and guards the class's block of its module's ABI dump as `command-classes` guards core's. Its plan settles the names beside the class's, which kind of `HttpFailure` falls under which text, and which of the module's own events records a failure the command has worded, since the dispatcher's event for a failed handler does not. Its tier is [§15](#15-considerations), 7's |
-| **#10, the stats framework** | It installs no group for a game. It publishes ready-made parts, one factory for each subcommand, which an application adds under its own top-level command: the account link, the profile, the last match, tracking and news. A part takes the game's registration as an argument and spells no path. It also publishes `GameStatsCommand`, an open group built from those parts, in the form of [§15](#15-considerations), 11 and at the tier that entry gives. `profile` and `lastmatch` each declare their subcommand only where the game's provider has the capability it needs, so the class and a group of the same parts give one tree. Its plan says whether `track` and `news`, which a command adds by name, do the same for a game that lacks what they need, or answer that the game does not offer it: a part can add no violation of its own. `profile` and `lastmatch` fetch and show, so each is an `OnlineCommand<T>` of #8's `online-command`, and words the provider's own failures in its step for a failure. `link`, `track` and `news` fill the group and the subcommand of the application's command, so neither they nor the class can stand one step deeper. The framework guards the class's block of its module's ABI dump. Its plan settles the factories' names, and states who may run `track` and `news`, which no document says: they change what a server's channel receives, which is `Administrator` by the rule for a server's setting, with a member's `track off` of their own feed beside it. An account link holds in every server, so `link set` for another person has no form. Neither the class nor a part of it uses `OnlineSupport`, which is Experimental, in its surface or behind it: they rely on online leaves alone, and a game's command may add it |
+| **#8, the HTTP call surface** | It is carried out as two units. `http-call-surface` is the parent design's unit 6a as it stands. It waits for nothing of this work, and it is what #9 and everything else that needs the call surface waits for. `online-command` brings the base of [§15](#15-considerations), 7, in a package of its own: the two steps as a function, `OnlineCommand<T>` on it, `OnlineSupport` with its factory for a group, behind `@ExperimentalBotToolsApi`, and the wording of an `HttpFailure`. It needs `http-call-surface`, for `HttpFailure`, and this work's `fake-context`, which brings the open classes, the context and the dispatcher. Both needs are met by landing. The unit adds two texts with default bodies to core's `CommandMessages`, takes core's test fixtures as a test dependency of `bottools-http`, tests the command in both styles over the fake context with a fetch that fails in each kind, tests a group that takes `OnlineSupport`, with a wording of its own and with the default, and guards the class's block of its module's ABI dump as `command-classes` guards core's. `OnlineSupport` and its factory stay out of that dump, and the tests that use them opt in. Its plan settles the names beside the class's, which kind of `HttpFailure` falls under which text, how a step given as an argument reaches the default step for the failures it hands on, and which of the module's own events records a failure the command has worded, since the dispatcher's event for a failed handler does not. Its tiers are [§15](#15-considerations), 7's |
+| **#10, the stats framework** | It installs no group for a game. It publishes ready-made parts, one factory for each subcommand, which an application adds under its own top-level command: the account link, the profile, the last match, tracking and news. A part takes the game's registration as an argument and spells no path. It also publishes `GameStatsCommand`, an open group built from those parts, in the form of [§15](#15-considerations), 11 and at the tier that entry gives. `profile` and `lastmatch` each declare their subcommand only where the game's provider has the capability it needs, so the class and a group of the same parts give one tree. Its plan says whether `track` and `news`, which a command adds by name, do the same for a game that lacks what they need, or answer that the game does not offer it: a part can add no violation of its own. `profile` and `lastmatch` fetch and show, so each is an `OnlineCommand<T>` of #8's `online-command`, and words the provider's own failures in its step for a failure. `link`, `track` and `news` fill the group and the subcommand of the application's command, so neither they nor the class can stand one step deeper. The framework guards the class's block of its module's ABI dump. Its plan settles the factories' names, and states who may run `track` and `news`, which no document says: they change what a server's channel receives, which is `Administrator` by the rule for a server's setting, with a member's `track off` of their own feed beside it. An account link holds in every server, so `link set` for another person has no form. Neither the class nor a part of it uses `OnlineSupport`, which is Experimental, in its surface or behind it: they rely on online leaves alone, and a game's command may add it. The library has one marker for all its Experimental surface, so an opt-in that the framework makes for another seam admits `OnlineSupport` too, and no compiler error keeps it out: the guard over the class's block of the dump shows it in the class's surface, and the plan says what keeps it out behind the parts |
 | **#11, reaction roles** | Its commands are written on the open classes. `defaultrole` and `welcomemessage` are property commands with `get` and `set`, each named by an argument or after the variable that holds its setting. Its plan says whether each adds `clear`, which is what switches the join feature off again, and which a property command has once it is extended. "Administrator" is Discord's Administrator permission. Its emoji argument is a `textOption` with a parser of its own. Its report of a role the bot cannot assign needs the role's position, which it reads through `native` |
 | **#12, math** | One leaf with one greedy text, open to everyone. A parse error with its position is the handler's reply |
 | **#13, the administration plugin** | Its commands declare `Administrator`. It takes the registry of settings from the runtime. Its sources of suggestions for a setting, a value and a plugin's id are sources of [§7.10](#710-suggestions). Its plan says whether it offers a `clear`, which no document designs, and how its `set` keeps a setting that is locked or checked in its own group from being opened through `admin` |
@@ -1755,8 +1757,9 @@ Three consequences of the tiers:
 surface of `bottools-http`, and `GameStatsCommand`, with the stats framework's parts, of `bottools-stats`. Each base is
 open by inheritance, since a consumer extends it to define a command, with a member set closed as the classes above
 are. Both are Supported Extensions, and the second never ranks above the first. Each part is a closed factory and
-Stable Core, as the five verbs are. `OnlineSupport`, which a group command takes by delegation, is surface of
-`bottools-http` too, and Experimental ([§15](#15-considerations), 7 and 11).
+Stable Core, as the five verbs are. `OnlineSupport` is surface of `bottools-http` too: an interface that a group
+command takes by delegation, from the object that its factory makes over the wording it is given. It is Experimental
+([§15](#15-considerations), 7 and 11).
 
 ---
 
@@ -1775,7 +1778,7 @@ those of the documents at `265db47`.
 | §1.1, lines 105–107, and §5.1, lines 441 and 461–467 | the stats framework holds "the GameCommands factory"; core's package roots | The stats framework publishes ready-made parts and an open `GameStatsCommand` built from them, and installs no game's group. The command model's packages are those of this design's §5.1 |
 | §5.1, lines 432–438, §5.2, lines 518–520, and §6, line 675 | `bottools-http` is the call surface and the adapter, and depends on core for the base of its failures, its clock and its markers | It also holds `OnlineCommand<T>`, the base of a command that fetches and shows, in one package that uses the command model. No module edge is added: the edge to core is `api` already, and a public superclass from core is one more reason for it |
 | §5.3, line 571 | core's tiers | The tiers of the command model's surface are those of this design's §10. `HelpRenderer` stays Stable Core. `AccessGrants` and channel reservation are Experimental, and a component route is released behind the Experimental marker until a shipped plugin is built on one |
-| §5.3, lines 573–574, and §12, lines 1855–1865 | the surface and the tiers of `bottools-http` and of `bottools-stats`, with `GameCommands` in the Stable Core of the second | `OnlineCommand<T>`, with the function it is written on, joins the first, and so does `OnlineSupport`, which is Experimental. The parts and `GameStatsCommand` take the place of `GameCommands` in the second. Both classes are Supported Extensions, and the parts stay Stable Core, by this design's §15, 7 and 11 |
+| §5.3, lines 573–574, and §12, lines 1855–1865 | the surface and the tiers of `bottools-http` and of `bottools-stats`, with `GameCommands` in the Stable Core of the second | `OnlineCommand<T>`, with the function it is written on, joins the first, and so does `OnlineSupport`, which is Experimental. The parts and `GameStatsCommand` take the place of `GameCommands` in the second. Both classes are Supported Extensions, the second never above the first, and the parts stay Stable Core, by this design's §15, 7 and 11 |
 | §6, lines 672 and 676 | the stats framework will "build the standard game commands" | It publishes the standard subcommands as parts and as `GameStatsCommand`, and the application declares the game's command |
 | §7.1, lines 753–757 | only `commandTree { }`; `property<T>(setting)` adds `get<name>` and `set<name>`; `leaf(name) { }` is the rebuilt `MethodCommand` | A command is also defined by subclassing `GroupCommand`, `LeafCommand` and their kin. Both styles write one description, and one `build()` returns the tree or every violation. A setting is a group, `<name> get` and `<name> set`, with `clear` where added, named by an argument or after the variable that holds the setting. `FunctionCommand` is the class form of a one-function command. A second declaration of a top-level name is a violation |
 | §7.1, lines 758–762 and 775 | entity-valued options; "the `EntityResolver` is a port so tests supply fakes" | A person, a role and a channel option yield ids, and the JDA entity is reached through `native`. `EntityResolver` is an internal port that checks a role or a channel given as a bare id, which the message adapter answers from the event's own server. An option over text takes a core `TextParser`. A source of suggestions is declared on a text, a whole-number or a number option |
@@ -1822,7 +1825,7 @@ those of the documents at `265db47`.
 | The same, §7.9, line 835 | the keys of `BotConfig` | Two more: `typed.prefix` and `commands.answer-deadline` |
 | The same, §9.2, line 1049, and §13.2, line 1220 | `property<T>(setting)` | As above |
 | [`../4-phase-2-core-foundation/consequences.md`](../4-phase-2-core-foundation/consequences.md), lines 135, 209–213 and 297–301 | the same | As above |
-| [The roadmap of bottools and MagicBot](../../94-bottools-and-magicbot/architecture.md), §8, lines 599–608 | the seams whose tier changes before `1.0.0` | Three more rows: the component routes, which leave the Experimental marker in `ready-for-1-0-0` if a shipped plugin is built on one; the open command classes, whose member set is closed there, with those of `OnlineCommand<T>` and `GameStatsCommand`; and `AccessGrants`, which stays Experimental, as `OnlineSupport` does until a shipped group command is built on it |
+| [The roadmap of bottools and MagicBot](../../94-bottools-and-magicbot/architecture.md), §8, lines 599–608 | the seams whose tier changes before `1.0.0` | Three more rows: the component routes, which leave the Experimental marker in `ready-for-1-0-0` if a shipped plugin is built on one; the open command classes, whose member set is closed there, with those of `OnlineCommand<T>` and `GameStatsCommand`, each of the two marked Experimental there where no command is written on it by then, and `GameStatsCommand` wherever `OnlineCommand<T>` is; and `AccessGrants`, which stays Experimental, as `OnlineSupport` does until a shipped group command is built on it |
 | The same, §10.2, lines 722, 725 and 793, and §10.4, lines 836–848 | #5 is one entry; #8 needs nothing and is free from the start; the texts of #7 and #10 to #15 | #5 is carried out as its sub-issues. #8 is carried out as two units: the first is free from the start and is what #9 waits for, and the second waits for the unit `fake-context` of #5. The texts of #7, #8 and #10 to #15 gain what this design's §9.5 says of each |
 
 The boards' data that repeats these points is regenerated, not annotated: the entry of the stats framework in
@@ -1930,7 +1933,7 @@ rebuilt by units 15 and 16, over `Setting<T>` and, for a person's own value, ove
 | The reply port | 10 | 11, 12, 13, 19 | internal; one instance for an event; finished values; every method `suspend … : Result<T>`; a second acknowledgement is refused |
 | The port outside an event | 10 | 13, and #7 | internal; a direct message, a channel message and an edit, each a `Result`; closed direct messages are a kind of failure of their own |
 | `CommandMessages` | 10 | 11, 14 to 16, 19, 21, and #8 | each unit adds the members it needs, each with a default body. A unit of another module adds members in core's own types |
-| The open classes | 3 | 15, 16, 18, and #8, #10 to #15 | the members of [§7.3](#73-the-open-command-classes) and no other. A base that another module builds on them uses nothing that is not public |
+| The open classes | 3 | 15, 16, 18, and #8, #10 to #15 | the members of [§7.3](#73-the-open-command-classes) and no other, on classes that do not carry the builder's marker. A base that another module builds on them uses nothing that is not public |
 | A plain invocation | 11 | 12, 13, 17 to 19 | what the dispatcher takes: free of JDA but for the native event it carries. The adapters and the fake both make one |
 | The entries | 12 | #7 | one `suspend` function for each kind of event, which takes the event and its arrival mark |
 | The fake context | 13 | 14 to 21, and the tests of later modules | the library's own context over the recording port, with a public face of its own types alone |
@@ -1986,6 +1989,7 @@ The units land on the default branch one by one, in the order above. None leaves
 | **An open class cannot gain members after it is released** | every command a consumer writes as a class, on core's bases and on the two that #8 and #10 build on them | at most one abstract member for a base of core, and none added to a released base; constructors that gain no parameter; growth on the settings, in factories and in extensions; a guard over each module's dump; each set is closed once, in `ready-for-1-0-0` |
 | **A command named after a variable is renamed by a refactoring** | a property command over a reference: its slash name, its typed path, and whatever is keyed by its path | the stored key is the setting's and does not move; an alias to the old path is a violation at the freeze; a name can be given beside the reference; the expected registration pins the name of the library's own commands |
 | **A base stands in one issue and needs another** | `online-command` of #8 needs this work's `fake-context`, and adds two members to core's `CommandMessages` | it is #8's last unit and its only one that needs this work; what waits for the call surface waits for #8's first unit; the members have default bodies, and nothing is released |
+| **One call is the group's or the library's by where it is written** | a group that takes `OnlineSupport`: outside the class's body the same call is the function, with the default wording and no error from the compiler | the interface is Experimental; a child class takes the same object, or is handed the same step; the unit's tests tell the two apart by the wording that answers a failed fetch |
 | **Two public styles drift apart** | definitions | one description and one writer; the classes have no capability the scope lacks; the library's parts use the public scope alone; one table of tests writes each feature both ways |
 | **A consumer keeps an invocation's data on a command object** | concurrent invocations | the context carries everything and is all a handler is given; the KDoc of the bases says so; the forced-overlap test with its control proves the library's side |
 | **The timer and a handler both acknowledge, or a reply is lost** | every slash command | one lock around one state, held until Discord has answered, with the call where cancellation cannot cut it; ordered cases on virtual time; both contenders released together many times |
@@ -2164,13 +2168,18 @@ class Weather(private val api: WeatherProvider) :
   - It is also how a server-only command has it, as a `GuildLeafCommand` or a `guildLeaf` whose handler calls the
     function. No second base stands beside `OnlineCommand<T>` for a server: no planned command that fetches and shows
     is server-only, and a class added later breaks nothing.
+  - A step for a failure that is given as an argument keeps to the rule of the third step: it words what it has words
+    for, and hands every other failure on to the default step, the one the function runs when it is given none.
 - **A group shares one wording through `OnlineSupport`,** an interface that a group command takes by class delegation.
   `OnlineCommand<T>` is for a leaf, and `OnlineSupport` is for a group whose handlers fetch:
 
   ```kotlin
+  @OptIn(ExperimentalBotToolsApi::class)
   class Dota(game: GameRegistration, private val api: MatchProvider) :
       GameStatsCommand("dota", "Dota 2 stats", game),
-      OnlineSupport by onlineSupport(onFailure = { reply("Dota's servers do not answer. Try again later.") }) {
+      OnlineSupport by onlineSupport(onFailure = { failure ->
+          if (failure is HttpFailure) reply("Dota's servers do not answer. Try again later.") else throw failure
+      }) {
       init {
           add(track, news)
           add(CommandPart {
@@ -2182,31 +2191,46 @@ class Weather(private val api: WeatherProvider) :
   }
   ```
 
-  - **It has one member, `fetchAndShow` on a context,** in the spelling of the function. Inside the class the member is
-    the one a handler's call resolves to, so the handlers read the same with it and without it, and the group's
-    wording is the difference.
+  - **It has one member, `fetchAndShow` on a context,** in the spelling of the function, with a fetch and a show.
+    Inside the class the member is the one a handler's call resolves to, so the handlers read the same with it and
+    without it, and the group's wording is the difference.
+  - **Where a call is written decides which of the two it is.** Kotlin takes a member that is in reach before a
+    function of a package, however the function is imported. A handler written in the class's body calls the member,
+    in a builder block under the builder's marker too, since no command class carries that marker
+    ([§7.2](#72-definitions), [§3](#3-assumptions)). The same call written outside the class is the function, with
+    the default wording and no error from the compiler: in a child that is a class of its own, and in a part made
+    elsewhere. So is a call that gives a step of its own for a failure, which the member does not take.
+  - **A child that is a class of its own** takes the same object by delegation, or is handed the group's step and
+    gives it to the function. The object holds a wording and no state, so one serves several commands. An
+    `OnlineCommand<T>` among the children words its failures in its own third step.
+  - **It serves a server-only leaf as the function does:** its steps see the context of their handler, a
+    `GuildCommandContext` included.
   - **The wording is an argument of the factory `onlineSupport`,** which makes the implementation. It is never an
     override: a delegate calls its own members and not those of the class that delegates to it, so a step overridden
-    in the group would be ignored without an error. With no argument it words a failure as the function does,
-    and a wording can hand on the failures it has no words for, as the class's step does.
-  - **It adds no node, no option and no state,** and it is written on the function, so a failure has one path.
+    in the group would be ignored without an error. It is written before the instance exists, so it reads what the
+    constructor is given and no member of the class, and the compiler refuses one that does. With no argument it words
+    a failure as the function does. A wording is a step given as an argument, and keeps to the same rule: the one
+    above words a source that fails, and throws every other failure on, as the default step does.
+  - **It adds no node, no option and no state,** and it is written on the function, so a failure has one path. In the
+    builder a group shares a wording by giving one step to each call of the function, so the two styles stay in step.
   - **The member is public on the command,** since an interface has no protected one.
   - **`GameStatsCommand` does not take it.** A game's command adds it, as above. The class would otherwise hold an
     Experimental member in a set that is closed at `1.0.0`. The parts `profile` and `lastmatch` are online commands of
     their own and word their own failures (11).
   - **Its tier is settled: Experimental.** The interface and its factory carry `@ExperimentalBotToolsApi`, and a group
     that takes it opts in. It graduates once a shipped group command is built on it, and nothing else waits for that.
-    Its tests run a group with a wording of its own, and one with the default.
-- **Its member set** is `LeafCommand`'s, with the handler final, and `fetch`, `show` and the step for a failure. Every
-  member a subclass overrides is `suspend`, so no constructor can call one. The set is closed under the rule of
-  [§7.3](#73-the-open-command-classes), and the unit guards the class's block of `bottools-http`'s ABI dump.
-- **Its tests** run the command through core's fake context, which `bottools-http` takes inside the build
+    Its tests run a group with a wording of its own, written as above, and one with the default. The wording that
+    answers a failed fetch shows which of the two was called.
+- **The class's member set** is `LeafCommand`'s, with the handler final, and `fetch`, `show` and the step for a
+  failure. Every member a subclass overrides is `suspend`, so no constructor can call one. The set is closed under the
+  rule of [§7.3](#73-the-open-command-classes), and the unit guards the class's block of `bottools-http`'s ABI dump.
+- **The class's tests** run the command through core's fake context, which `bottools-http` takes inside the build
   ([§7.17](#717-the-fake-context-and-the-tests)). The command is written in both styles, with a fetch that fails in
   each kind.
-- **Its tier is settled: a Supported Extension.** The class and the function carry `@SupportedExtension`, which reaches
-  `bottools-http`, a JVM module, through core. A command that fetches and shows is a likely need, and it is not what
-  `bottools-http` is for, which is the call surface. The promise is Stable Core's, with the closed member set. The
-  weather command is its shipped use, and so its worked example.
+- **The tier of the class and the function is settled: a Supported Extension.** Both carry `@SupportedExtension`,
+  which reaches `bottools-http`, a JVM module, through core. A command that fetches and shows is a likely need, and it
+  is not what `bottools-http` is for, which is the call surface. The promise is Stable Core's, with the closed member
+  set. The weather command is its shipped use, and so its worked example.
   - It rests on the weather plugin (#14) being written on the class before `1.0.0`: with no command written on it by
     then, `ready-for-1-0-0` marks it Experimental, and `GameStatsCommand` with it (11).
 
