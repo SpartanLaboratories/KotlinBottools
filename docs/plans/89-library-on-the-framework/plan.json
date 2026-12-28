@@ -8,7 +8,7 @@
   "title": "The library's build on the framework",
   "issueTitle": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
   "function": "The library's six modules build on conventions of the repository's own, in `build-logic`. The organization's build framework, SpartanLabsBuildFramework, now gives the same conventions as published plugins, so every change to them is made twice. This run moves the modules onto those plugins, with the released Kotlin 2.5.0 they bring, takes the `@SupportedExtension` marker from `markers-core`, and has `release.yml` call the organization's shared release workflow. What the framework does not give stays here: the skip that keeps test fixtures out of publication, and the check of the root's API reference. It closes #79 and #102 with #89.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-27T19:37:13Z",
   "parent": null,
   "fixOf": null,
@@ -18,7 +18,867 @@
     "sha": "576a1bd",
     "date": "2026-12-27"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "92bb51decd1e8f04283b8542684d6207888ef5f5",
+    "merge": "92bb51decd1e8f04283b8542684d6207888ef5f5",
+    "pr": 106,
+    "date": "2026-12-28",
+    "at": "2026-12-28T00:38:42Z",
+    "landedWith": [
+      79,
+      102
+    ],
+    "footprint": {
+      "computed": {
+        "base": "576a1bd",
+        "merge": "92bb51d",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 123,
+        "add": 23866,
+        "del": 7816,
+        "byKind": {
+          "code": {
+            "files": 5,
+            "add": 12,
+            "del": 31
+          },
+          "tests": {
+            "files": 57,
+            "add": 502,
+            "del": 5139
+          },
+          "dump": {
+            "files": 1,
+            "add": 0,
+            "del": 3
+          },
+          "build": {
+            "files": 25,
+            "add": 152,
+            "del": 1553
+          },
+          "documents": {
+            "files": 10,
+            "add": 1879,
+            "del": 98
+          },
+          "boards": {
+            "files": 25,
+            "add": 21321,
+            "del": 992
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 32,
+          "add": 23091,
+          "del": 1000,
+          "kinds": {
+            "documents": 1778,
+            "boards": 22313
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 18,
+              "add": 22670,
+              "del": 759,
+              "kinds": {
+                "documents": 1772,
+                "boards": 21657
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/89-library-on-the-framework/",
+                  "files": 6,
+                  "add": 18619,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 1728,
+                    "boards": 16891
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 5,
+                  "add": 3141,
+                  "del": 544,
+                  "kinds": {
+                    "documents": 26,
+                    "boards": 3659
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/",
+                      "files": 4,
+                      "add": 3136,
+                      "del": 544,
+                      "kinds": {
+                        "documents": 21,
+                        "boards": 3659
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/",
+                      "files": 1,
+                      "add": 5,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 5
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/94-bottools-and-magicbot/",
+                  "files": 4,
+                  "add": 163,
+                  "del": 56,
+                  "kinds": {
+                    "documents": 18,
+                    "boards": 201
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 13,
+              "add": 418,
+              "del": 238,
+              "kinds": {
+                "boards": 656
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/logging-events/",
+                  "files": 4,
+                  "add": 178,
+                  "del": 56,
+                  "kinds": {
+                    "boards": 234
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/text-codecs/",
+                  "files": 4,
+                  "add": 98,
+                  "del": 52,
+                  "kinds": {
+                    "boards": 150
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dokka/",
+              "files": 1,
+              "add": 3,
+              "del": 3,
+              "kinds": {
+                "documents": 6
+              },
+              "system": "build-and-ci-skeleton",
+              "children": [
+                {
+                  "path": "docs/dokka/styles/",
+                  "files": 1,
+                  "add": 3,
+                  "del": 3,
+                  "kinds": {
+                    "documents": 6
+                  },
+                  "system": "build-and-ci-skeleton"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 61,
+          "add": 491,
+          "del": 6480,
+          "kinds": {
+            "tests": 5458,
+            "build": 1513
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 59,
+              "add": 462,
+              "del": 6454,
+              "kinds": {
+                "tests": 5458,
+                "build": 1458
+              },
+              "system": "build-and-ci-skeleton",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 47,
+                  "add": 439,
+                  "del": 5019,
+                  "kinds": {
+                    "tests": 5458
+                  },
+                  "system": "build-and-ci-skeleton",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 47,
+                      "add": 439,
+                      "del": 5019,
+                      "kinds": {
+                        "tests": 5458
+                      },
+                      "system": "build-and-ci-skeleton"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 12,
+                  "add": 23,
+                  "del": 1435,
+                  "kinds": {
+                    "build": 1458
+                  },
+                  "system": "build-and-ci-skeleton",
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 12,
+                      "add": 23,
+                      "del": 1435,
+                      "kinds": {
+                        "build": 1458
+                      },
+                      "system": "build-and-ci-skeleton"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 16,
+          "add": 75,
+          "del": 152,
+          "kinds": {
+            "code": 27,
+            "tests": 183,
+            "dump": 3,
+            "build": 14
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 14,
+              "add": 67,
+              "del": 143,
+              "kinds": {
+                "code": 27,
+                "tests": 183
+              },
+              "system": null,
+              "systems": 2,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 10,
+                  "add": 63,
+                  "del": 120,
+                  "kinds": {
+                    "tests": 183
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 10,
+                      "add": 63,
+                      "del": 120,
+                      "kinds": {
+                        "tests": 183
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 4,
+                  "add": 4,
+                  "del": 23,
+                  "kinds": {
+                    "code": 27
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 4,
+                      "add": 4,
+                      "del": 23,
+                      "kinds": {
+                        "code": 27
+                      },
+                      "system": null,
+                      "systems": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "bottools-core/api/",
+              "files": 1,
+              "add": 0,
+              "del": 3,
+              "kinds": {
+                "dump": 3
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": ".github/",
+          "files": 1,
+          "add": 42,
+          "del": 33,
+          "kinds": {
+            "build": 75
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": ".github/workflows/",
+              "files": 1,
+              "add": 42,
+              "del": 33,
+              "kinds": {
+                "build": 75
+              },
+              "system": "build-and-ci-skeleton"
+            }
+          ]
+        },
+        {
+          "path": "bottools/",
+          "files": 1,
+          "add": 11,
+          "del": 25,
+          "kinds": {
+            "build": 36
+          },
+          "system": null
+        },
+        {
+          "path": "config/",
+          "files": 1,
+          "add": 8,
+          "del": 8,
+          "kinds": {
+            "code": 16
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "config/detekt/",
+              "files": 1,
+              "add": 8,
+              "del": 8,
+              "kinds": {
+                "code": 16
+              },
+              "system": "build-and-ci-skeleton"
+            }
+          ]
+        },
+        {
+          "path": "bottools-data-sqlite/",
+          "files": 1,
+          "add": 4,
+          "del": 3,
+          "kinds": {
+            "build": 7
+          },
+          "system": null
+        },
+        {
+          "path": "bottools-stats/",
+          "files": 1,
+          "add": 4,
+          "del": 3,
+          "kinds": {
+            "build": 7
+          },
+          "system": null
+        },
+        {
+          "path": "bottools-http/",
+          "files": 1,
+          "add": 3,
+          "del": 3,
+          "kinds": {
+            "build": 6
+          },
+          "system": null
+        },
+        {
+          "path": "bottools-plugins/",
+          "files": 1,
+          "add": 3,
+          "del": 3,
+          "kinds": {
+            "build": 6
+          },
+          "system": null
+        },
+        {
+          "path": "gradle/",
+          "files": 1,
+          "add": 2,
+          "del": 0,
+          "kinds": {
+            "build": 2
+          },
+          "system": "build-and-ci-skeleton"
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/89-library-on-the-framework/dashboard.html",
+          "add": 9444,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/89-library-on-the-framework/plan.js",
+          "add": 3725,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/89-library-on-the-framework/plan.json",
+          "add": 3722,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/89-library-on-the-framework/plan.md",
+          "add": 1331,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/dashboard.html",
+          "add": 1039,
+          "del": 182,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/plan.js",
+          "add": 1038,
+          "del": 181,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/plan.json",
+          "add": 1038,
+          "del": 181,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 249,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 249,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 249,
+          "del": 53,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/VerifyJavaFloorComponentTest.kt",
+          "add": 0,
+          "del": 269,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/VerifyReleasableMetadataComponentTest.kt",
+          "add": 0,
+          "del": 267,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/ReleasableMetadataScanComponentTest.kt",
+          "add": 0,
+          "del": 255,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/LoggingBackendScanComponentTest.kt",
+          "add": 0,
+          "del": 242,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/BotToolsBuild.kt",
+          "add": 2,
+          "del": 239,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/buildlogic/UmbrellaJarScanDeterministicTest.kt",
+          "add": 0,
+          "del": 241,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/ReleasableMetadataIntegrationTest.kt",
+          "add": 0,
+          "del": 238,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/VerifyUmbrellaJarsComponentTest.kt",
+          "add": 0,
+          "del": 227,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/JavaFloorScanComponentTest.kt",
+          "add": 0,
+          "del": 222,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/plans/89-library-on-the-framework/consequences.md",
+          "add": 221,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DokkaConventionIntegrationTest.kt",
+          "add": 0,
+          "del": 218,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/bottools/buildlogic/SampleProject.kt",
+          "add": 66,
+          "del": 151,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/KotlinLibraryConventionIntegrationTest.kt",
+          "add": 0,
+          "del": 213,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/UmbrellaJarScanComponentTest.kt",
+          "add": 0,
+          "del": 197,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/UmbrellaJarsIntegrationTest.kt",
+          "add": 0,
+          "del": 193,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/ApiValidationIntegrationTest.kt",
+          "add": 0,
+          "del": 187,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/VerifyNoLoggingBackendComponentTest.kt",
+          "add": 0,
+          "del": 183,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/plans/89-library-on-the-framework/final-implementation.md",
+          "add": 176,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/TestSetSelectionIntegrationTest.kt",
+          "add": 0,
+          "del": 168,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/VerifyNoLoggingBackendRegistrationIntegrationTest.kt",
+          "add": 0,
+          "del": 160,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/JavaFloorScan.kt",
+          "add": 0,
+          "del": 148,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/ReleasableMetadataScan.kt",
+          "add": 0,
+          "del": 148,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/JavaFloorCheckIntegrationTest.kt",
+          "add": 0,
+          "del": 145,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/LoggingBackendCheckIntegrationTest.kt",
+          "add": 0,
+          "del": 137,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 71,
+          "del": 65,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/bottools/buildlogic/PublishToMavenLocalEndToEndTest.kt",
+          "add": 51,
+          "del": 83,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/TestReportsComponentTest.kt",
+          "add": 0,
+          "del": 120,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/VerifyJavaFloor.kt",
+          "add": 0,
+          "del": 119,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/bottools/buildlogic/BotToolsBuildComponentTest.kt",
+          "add": 0,
+          "del": 119,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/bottools.published-library.gradle.kts",
+          "add": 21,
+          "del": 97,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/dashboards/logging-events/index.html",
+          "add": 89,
+          "del": 28,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/UmbrellaJarScan.kt",
+          "add": 0,
+          "del": 116,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/LoggingBackendScan.kt",
+          "add": 0,
+          "del": 113,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/RootScriptsAgreementGatingTest.kt",
+          "add": 73,
+          "del": 40,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/VerifyReleasableMetadata.kt",
+          "add": 0,
+          "del": 103,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 52,
+          "del": 48,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/logging-events/content.json",
+          "add": 80,
+          "del": 19,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/VerifyNoLoggingBackend.kt",
+          "add": 0,
+          "del": 96,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 53,
+          "del": 41,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/VerifyUmbrellaSourcesJar.kt",
+          "add": 0,
+          "del": 92,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        }
+      ],
+      "rest": {
+        "files": 73,
+        "add": 827,
+        "del": 1366
+      }
+    }
+  },
   "systems": [
     {
       "slug": "build-and-ci-skeleton",
@@ -46,10 +906,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-27T23:32:59Z",
-    "updated": "2026-12-28T00:28:16Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-28T00:43:50Z",
+    "updated": "2026-12-28T00:43:50Z",
+    "detail": "Landed in PR #106.",
     "steps": [
       "sizing",
       "interview",
@@ -64,9 +924,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -280,9 +1138,8 @@
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-28T00:28:16Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-28T00:43:50Z"
     },
     "history": {
       "sizing": [
@@ -794,6 +1651,98 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-27T23:32:59Z",
+          "ended": "2026-12-28T00:29:35Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-28T00:28:16Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-27T23:32:59Z",
+                "finished": "2026-12-27T23:45:13Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-27T23:45:13Z",
+                "finished": "2026-12-27T23:59:22Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-27T23:59:22Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-27T23:59:22Z",
+                "finished": "2026-12-28T00:15:16Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-28T00:15:16Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-28T00:15:16Z",
+                "finished": "2026-12-28T00:25:04Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-28T00:25:04Z",
+                "finished": "2026-12-28T00:28:16Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-28T00:29:35Z",
+          "ended": "2026-12-28T00:30:11Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-28T00:29:35Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-28T00:30:11Z",
+          "ended": "2026-12-28T00:43:50Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-28T00:40:06Z"
+          },
+          "detail": "Landed in PR #106."
+        }
       ]
     },
     "next": null,
@@ -936,6 +1885,13 @@
       "date": "2026-12-27",
       "ref": "plan.md",
       "note": "five stages: the build on the framework, the shared marker, the release workflow, the texts, and a last one that compares the published files and runs every test"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-28",
+      "ref": "PR #106",
+      "note": "merged as 92bb51d"
     }
   ],
   "trail": [
@@ -1064,6 +2020,22 @@
       "date": "2026-12-28",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "Landed in PR #106, merge 92bb51d",
+      "ref": "PR #106"
     }
   ],
   "rows": [
@@ -1085,39 +2057,6 @@
         ],
         "source": "#89; the roadmap of #94, §4 and §7.1",
         "link": "../94-bottools-and-magicbot/architecture.md#71-the-build-frameworks-roadmap"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Both settings files import `build-catalog` 1.0.1 as `spartan`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No other line of a build script names a version of those tools. The search for the old versions and names found none.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`RootScriptsAgreementGatingTest` was given a case that fails when the two catalog lines differ, or when either stands more than once.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "settings.gradle.kts",
-          "build-logic/settings.gradle.kts",
-          "build-logic/build.gradle.kts",
-          "build.gradle.kts",
-          "config/detekt/detekt.yml",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/logging/EventLog.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/RootScriptsAgreementGatingTest.kt"
-        ],
-        "tests": "`RootScriptsAgreementGatingTest` (19 cases), the five `Detekt…IntegrationTest` classes (37) and `EventLogOutputIntegrationTest` (4) pass.",
-        "commits": [
-          "eef6b7c",
-          "3da4a10"
-        ],
-        "link": "final-implementation.md"
       },
       "verdict": {
         "kind": "build",
@@ -1249,7 +2188,40 @@
           "summary": "The release the issue was written for. The check is corrected in 1.0.1.",
           "source": "plan.md, The framework's catalog and the tools' versions"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Both settings files import `build-catalog` 1.0.1 as `spartan`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No other line of a build script names a version of those tools. The search for the old versions and names found none.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`RootScriptsAgreementGatingTest` was given a case that fails when the two catalog lines differ, or when either stands more than once.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "settings.gradle.kts",
+          "build-logic/settings.gradle.kts",
+          "build-logic/build.gradle.kts",
+          "build.gradle.kts",
+          "config/detekt/detekt.yml",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/logging/EventLog.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/RootScriptsAgreementGatingTest.kt"
+        ],
+        "tests": "`RootScriptsAgreementGatingTest` (19 cases), the five `Detekt…IntegrationTest` classes (37) and `EventLogOutputIntegrationTest` (4) pass.",
+        "commits": [
+          "eef6b7c",
+          "3da4a10"
+        ],
+        "link": "final-implementation.md"
+      }
     },
     {
       "id": "library-convention",
@@ -1268,41 +2240,6 @@
         ],
         "source": "#89; the roadmap of #94, §7.1",
         "link": "../94-bottools-and-magicbot/architecture.md#71-the-build-frameworks-roadmap"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`bottools.published-library` was written anew over the framework's JVM library plugin and its publishing plugin, and `bottools.kotlin-library` was deleted.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The convention holds the Java floor of 21, the experimental marker, the test packages' suffix, the repository's address, the inception year and the footer of the API pages.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each of the six module scripts states its name and description, and what it alone needs: `bottools-core` its test fixtures and the Logback its tests compile against.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "build-logic/src/main/kotlin/bottools.published-library.gradle.kts",
-          "build-logic/src/main/kotlin/bottools.kotlin-library.gradle.kts",
-          "build-logic/src/main/kotlin/BotToolsBuild.kt",
-          "bottools-core/build.gradle.kts",
-          "bottools-data-sqlite/build.gradle.kts",
-          "bottools-http/build.gradle.kts",
-          "bottools-stats/build.gradle.kts",
-          "bottools-plugins/build.gradle.kts",
-          "bottools/build.gradle.kts",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/BuildLogicPluginsGatingTest.kt"
-        ],
-        "tests": "`BuildLogicPluginsGatingTest` (6 cases), `IncludedBuildEndToEndTest` (2) and `ConfigurationCacheReuseNonFunctionalTest` (7) pass.",
-        "commits": [
-          "eef6b7c"
-        ],
-        "link": "final-implementation.md"
       },
       "verdict": {
         "kind": "build",
@@ -1420,7 +2357,42 @@
           "link": "plan.md#the-module-convention",
           "source": "plan.md, The module convention"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`bottools.published-library` was written anew over the framework's JVM library plugin and its publishing plugin, and `bottools.kotlin-library` was deleted.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The convention holds the Java floor of 21, the experimental marker, the test packages' suffix, the repository's address, the inception year and the footer of the API pages.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each of the six module scripts states its name and description, and what it alone needs: `bottools-core` its test fixtures and the Logback its tests compile against.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "build-logic/src/main/kotlin/bottools.published-library.gradle.kts",
+          "build-logic/src/main/kotlin/bottools.kotlin-library.gradle.kts",
+          "build-logic/src/main/kotlin/BotToolsBuild.kt",
+          "bottools-core/build.gradle.kts",
+          "bottools-data-sqlite/build.gradle.kts",
+          "bottools-http/build.gradle.kts",
+          "bottools-stats/build.gradle.kts",
+          "bottools-plugins/build.gradle.kts",
+          "bottools/build.gradle.kts",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/BuildLogicPluginsGatingTest.kt"
+        ],
+        "tests": "`BuildLogicPluginsGatingTest` (6 cases), `IncludedBuildEndToEndTest` (2) and `ConfigurationCacheReuseNonFunctionalTest` (7) pass.",
+        "commits": [
+          "eef6b7c"
+        ],
+        "link": "final-implementation.md"
+      }
     },
     {
       "id": "publication",
@@ -1439,75 +2411,6 @@
         ],
         "source": "#89 and #79; the roadmap of #94, §4",
         "link": "../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "changes": [
-          {
-            "what": "The published files also differ in `EventLog.kt`, in the line numbers of its classes and in the head comment of `dokka-styles.css`, which the list in point 2 of the plan's acceptance does not name.",
-            "why": "The plan's own changes to comments cause them: the KDoc of `EventLog`, and the head comment of the style sheet.",
-            "when": "Implementation, stage `published-files`",
-            "ref": "3da4a10",
-            "link": "final-implementation.md#the-published-files-differ-in-more-places-than-the-plans-list"
-          },
-          {
-            "what": "The API pages in the javadoc jars differ in more places than the plan's list: links to constructor parameters on six pages, a hash in `suspend-catching.html`, the pages of `EventLog`, and the entries of the removed marker in the package's index page and the navigation.",
-            "why": "Dokka 2.3.1 writes the links, the hash changes from run to run, the KDoc of `EventLog` is one line longer, and the marker's page is gone. Each cause was checked.",
-            "when": "Quality Review 1 fixes",
-            "link": "final-implementation.md#the-published-files-differ-in-more-places-than-the-plans-list"
-          },
-          {
-            "what": "`RootScriptsAgreementGatingTest` has a case beyond the plan's list: no build script sets a group, a version or coordinates.",
-            "why": "A module's own `version` would replace the one of `gradle.properties`, and no other test would fail.",
-            "when": "Quality Review 1 fixes",
-            "ref": "eef6b7c",
-            "link": "final-implementation.md#four-cases-more-than-the-plans-list"
-          },
-          {
-            "what": "`PublishToMavenLocalEndToEndTest` keeps a case of the removed `ReleasableMetadataIntegrationTest`: every module's metadata asks for the standard library at the build's Kotlin version.",
-            "why": "The framework's tests check that a `kotlin-stdlib` resolves, not which version is asked for.",
-            "when": "Quality Review 1 fixes",
-            "ref": "eef6b7c",
-            "link": "final-implementation.md#two-cases-of-releasablemetadataintegrationtest-stay-in-the-end-to-end-tests"
-          }
-        ],
-        "statements": [
-          {
-            "text": "The licence, the developer, the SCM block and the source links are written by the framework, and the convention states none of them.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The SCM connection was moved to `https`, which corrects the address of #79.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The convention gives the repository's address and the inception year, and each module's script its name and description.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The group and the version were moved to the root's `gradle.properties`, one line each.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "gradle.properties",
-          "build-logic/src/main/kotlin/bottools.published-library.gradle.kts",
-          "bottools-core/build.gradle.kts",
-          "bottools-data-sqlite/build.gradle.kts",
-          "bottools-http/build.gradle.kts",
-          "bottools-stats/build.gradle.kts",
-          "bottools-plugins/build.gradle.kts",
-          "bottools/build.gradle.kts",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/bottools/buildlogic/PublishToMavenLocalEndToEndTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/RootScriptsAgreementGatingTest.kt"
-        ],
-        "tests": "`PublishToMavenLocalEndToEndTest` (4 cases) and `RootScriptsAgreementGatingTest` (19) pass.",
-        "verified": "The published files were compared once with the baseline's, entry by entry: the same files, and no signature, instruction or style rule differs beyond the plan's list.",
-        "commits": [
-          "eef6b7c"
-        ],
-        "link": "final-implementation.md#the-published-files-differ-in-more-places-than-the-plans-list"
       },
       "verdict": {
         "kind": "build",
@@ -1641,7 +2544,76 @@
           "link": "plan.md#the-publication-and-its-pom",
           "source": "plan.md, The publication and its POM"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "changes": [
+          {
+            "what": "The published files also differ in `EventLog.kt`, in the line numbers of its classes and in the head comment of `dokka-styles.css`, which the list in point 2 of the plan's acceptance does not name.",
+            "why": "The plan's own changes to comments cause them: the KDoc of `EventLog`, and the head comment of the style sheet.",
+            "when": "Implementation, stage `published-files`",
+            "ref": "3da4a10",
+            "link": "final-implementation.md#the-published-files-differ-in-more-places-than-the-plans-list"
+          },
+          {
+            "what": "The API pages in the javadoc jars differ in more places than the plan's list: links to constructor parameters on six pages, a hash in `suspend-catching.html`, the pages of `EventLog`, and the entries of the removed marker in the package's index page and the navigation.",
+            "why": "Dokka 2.3.1 writes the links, the hash changes from run to run, the KDoc of `EventLog` is one line longer, and the marker's page is gone. Each cause was checked.",
+            "when": "Quality Review 1 fixes",
+            "link": "final-implementation.md#the-published-files-differ-in-more-places-than-the-plans-list"
+          },
+          {
+            "what": "`RootScriptsAgreementGatingTest` has a case beyond the plan's list: no build script sets a group, a version or coordinates.",
+            "why": "A module's own `version` would replace the one of `gradle.properties`, and no other test would fail.",
+            "when": "Quality Review 1 fixes",
+            "ref": "eef6b7c",
+            "link": "final-implementation.md#four-cases-more-than-the-plans-list"
+          },
+          {
+            "what": "`PublishToMavenLocalEndToEndTest` keeps a case of the removed `ReleasableMetadataIntegrationTest`: every module's metadata asks for the standard library at the build's Kotlin version.",
+            "why": "The framework's tests check that a `kotlin-stdlib` resolves, not which version is asked for.",
+            "when": "Quality Review 1 fixes",
+            "ref": "eef6b7c",
+            "link": "final-implementation.md#two-cases-of-releasablemetadataintegrationtest-stay-in-the-end-to-end-tests"
+          }
+        ],
+        "statements": [
+          {
+            "text": "The licence, the developer, the SCM block and the source links are written by the framework, and the convention states none of them.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The SCM connection was moved to `https`, which corrects the address of #79.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The convention gives the repository's address and the inception year, and each module's script its name and description.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The group and the version were moved to the root's `gradle.properties`, one line each.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "gradle.properties",
+          "build-logic/src/main/kotlin/bottools.published-library.gradle.kts",
+          "bottools-core/build.gradle.kts",
+          "bottools-data-sqlite/build.gradle.kts",
+          "bottools-http/build.gradle.kts",
+          "bottools-stats/build.gradle.kts",
+          "bottools-plugins/build.gradle.kts",
+          "bottools/build.gradle.kts",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/bottools/buildlogic/PublishToMavenLocalEndToEndTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/RootScriptsAgreementGatingTest.kt"
+        ],
+        "tests": "`PublishToMavenLocalEndToEndTest` (4 cases) and `RootScriptsAgreementGatingTest` (19) pass.",
+        "verified": "The published files were compared once with the baseline's, entry by entry: the same files, and no signature, instruction or style rule differs beyond the plan's list.",
+        "commits": [
+          "eef6b7c"
+        ],
+        "link": "final-implementation.md#the-published-files-differ-in-more-places-than-the-plans-list"
+      }
     },
     {
       "id": "output-checks",
@@ -1660,60 +2632,6 @@
         ],
         "source": "#89 and #102; the roadmap of #94, §7.1",
         "link": "../94-bottools-and-magicbot/architecture.md#71-the-build-frameworks-roadmap"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The build's own scans and their tasks were deleted. The five checks come from the framework, under the same names.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The floor check is the framework's of 1.0.1, which holds the classes under `META-INF/versions/` to the floor, except those in the folder of a release above it. That corrects #102.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The umbrella's script gives its strict pins and the list of its folded modules through `spartanBuild.checks`.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "Two cases beyond the plan's list hold the umbrella's checks: one of `RootScriptsAgreementGatingTest` on its strict pins and the settings of its checks, and one of `ConfigurationCacheReuseNonFunctionalTest` that its two jar guards and its metadata check pass.",
-            "why": "Without those settings the framework checks no pin and skips both jar guards, and no other test would fail.",
-            "when": "Quality Review 1 fixes",
-            "ref": "eef6b7c",
-            "link": "final-implementation.md#four-cases-more-than-the-plans-list"
-          },
-          {
-            "what": "`StrictPinConsumerEndToEndTest` keeps a case of the removed `ReleasableMetadataIntegrationTest`: the umbrella's POM manages every pinned module at the pin and holds no `strictly`.",
-            "why": "The framework's tests read an umbrella's module metadata and not its POM, whose `dependencyManagement` block carries the pins to a Maven consumer.",
-            "when": "Quality Review 1 fixes",
-            "ref": "eef6b7c",
-            "link": "final-implementation.md#two-cases-of-releasablemetadataintegrationtest-stay-in-the-end-to-end-tests"
-          }
-        ],
-        "files": [
-          "bottools/build.gradle.kts",
-          "build-logic/src/main/kotlin/JavaFloorScan.kt",
-          "build-logic/src/main/kotlin/LoggingBackendScan.kt",
-          "build-logic/src/main/kotlin/ReleasableMetadataScan.kt",
-          "build-logic/src/main/kotlin/UmbrellaJarScan.kt",
-          "build-logic/src/main/kotlin/VerifyJavaFloor.kt",
-          "build-logic/src/main/kotlin/VerifyNoLoggingBackend.kt",
-          "build-logic/src/main/kotlin/VerifyReleasableMetadata.kt",
-          "build-logic/src/main/kotlin/VerifyUmbrellaJavadocJar.kt",
-          "build-logic/src/main/kotlin/VerifyUmbrellaSourcesJar.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/RootScriptsAgreementGatingTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/bottools/buildlogic/StrictPinConsumerEndToEndTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/buildlogic/ConfigurationCacheReuseNonFunctionalTest.kt"
-        ],
-        "tests": "`StrictPinConsumerEndToEndTest` (7 cases), `ConfigurationCacheReuseNonFunctionalTest` (7) and `RootScriptsAgreementGatingTest` (19) pass, and `./gradlew build` runs the checks on the real files.",
-        "commits": [
-          "eef6b7c"
-        ],
-        "link": "final-implementation.md#four-cases-more-than-the-plans-list"
       },
       "verdict": {
         "kind": "build",
@@ -1820,7 +2738,61 @@
           "link": "plan.md#the-checks-of-published-output",
           "source": "plan.md, The checks of published output"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The build's own scans and their tasks were deleted. The five checks come from the framework, under the same names.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The floor check is the framework's of 1.0.1, which holds the classes under `META-INF/versions/` to the floor, except those in the folder of a release above it. That corrects #102.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The umbrella's script gives its strict pins and the list of its folded modules through `spartanBuild.checks`.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "Two cases beyond the plan's list hold the umbrella's checks: one of `RootScriptsAgreementGatingTest` on its strict pins and the settings of its checks, and one of `ConfigurationCacheReuseNonFunctionalTest` that its two jar guards and its metadata check pass.",
+            "why": "Without those settings the framework checks no pin and skips both jar guards, and no other test would fail.",
+            "when": "Quality Review 1 fixes",
+            "ref": "eef6b7c",
+            "link": "final-implementation.md#four-cases-more-than-the-plans-list"
+          },
+          {
+            "what": "`StrictPinConsumerEndToEndTest` keeps a case of the removed `ReleasableMetadataIntegrationTest`: the umbrella's POM manages every pinned module at the pin and holds no `strictly`.",
+            "why": "The framework's tests read an umbrella's module metadata and not its POM, whose `dependencyManagement` block carries the pins to a Maven consumer.",
+            "when": "Quality Review 1 fixes",
+            "ref": "eef6b7c",
+            "link": "final-implementation.md#two-cases-of-releasablemetadataintegrationtest-stay-in-the-end-to-end-tests"
+          }
+        ],
+        "files": [
+          "bottools/build.gradle.kts",
+          "build-logic/src/main/kotlin/JavaFloorScan.kt",
+          "build-logic/src/main/kotlin/LoggingBackendScan.kt",
+          "build-logic/src/main/kotlin/ReleasableMetadataScan.kt",
+          "build-logic/src/main/kotlin/UmbrellaJarScan.kt",
+          "build-logic/src/main/kotlin/VerifyJavaFloor.kt",
+          "build-logic/src/main/kotlin/VerifyNoLoggingBackend.kt",
+          "build-logic/src/main/kotlin/VerifyReleasableMetadata.kt",
+          "build-logic/src/main/kotlin/VerifyUmbrellaJavadocJar.kt",
+          "build-logic/src/main/kotlin/VerifyUmbrellaSourcesJar.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/RootScriptsAgreementGatingTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/bottools/buildlogic/StrictPinConsumerEndToEndTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/buildlogic/ConfigurationCacheReuseNonFunctionalTest.kt"
+        ],
+        "tests": "`StrictPinConsumerEndToEndTest` (7 cases), `ConfigurationCacheReuseNonFunctionalTest` (7) and `RootScriptsAgreementGatingTest` (19) pass, and `./gradlew build` runs the checks on the real files.",
+        "commits": [
+          "eef6b7c"
+        ],
+        "link": "final-implementation.md#four-cases-more-than-the-plans-list"
+      }
     },
     {
       "id": "extension-marker",
@@ -1838,41 +2810,6 @@
         ],
         "source": "#89; the roadmap of #94, §6 and §8",
         "link": "../94-bottools-and-magicbot/architecture.md#6-interactions"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`TextParser` and `TextCodec` carry the organization's `@SupportedExtension` from `markers-core` 1.0.0.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`markers-core` became an `api` dependency of `bottools-core`. A consumer on Kotlin 2.4.21, outside the checkout, compiled and ran against the published files, with an interface of its own marked `@SupportedExtension`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The library's own annotation was deleted with its test class. The API dumps lost its three lines and nothing else, and no use of the old name is left.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "gradle/libs.versions.toml",
-          "bottools-core/build.gradle.kts",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/TextParser.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/TextCodec.kt",
-          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/annotation/SupportedExtension.kt",
-          "bottools-core/api/bottools-core.api",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextParserTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecTest.kt",
-          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/SupportedExtensionTest.kt"
-        ],
-        "tests": "`TextParserTest` (5 cases), `TextCodecTest` (8) and `RootScriptsAgreementGatingTest` (19) pass.",
-        "commits": [
-          "eef6b7c",
-          "5cedb17"
-        ],
-        "link": "final-implementation.md"
       },
       "verdict": {
         "kind": "build",
@@ -1989,7 +2926,42 @@
           "link": "plan.md#the-supportedextension-marker",
           "source": "plan.md, The `@SupportedExtension` marker"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`TextParser` and `TextCodec` carry the organization's `@SupportedExtension` from `markers-core` 1.0.0.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`markers-core` became an `api` dependency of `bottools-core`. A consumer on Kotlin 2.4.21, outside the checkout, compiled and ran against the published files, with an interface of its own marked `@SupportedExtension`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The library's own annotation was deleted with its test class. The API dumps lost its three lines and nothing else, and no use of the old name is left.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "gradle/libs.versions.toml",
+          "bottools-core/build.gradle.kts",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/TextParser.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/text/TextCodec.kt",
+          "bottools-core/src/main/kotlin/com/spartanlabs/bottools/annotation/SupportedExtension.kt",
+          "bottools-core/api/bottools-core.api",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextParserTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/text/TextCodecTest.kt",
+          "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/SupportedExtensionTest.kt"
+        ],
+        "tests": "`TextParserTest` (5 cases), `TextCodecTest` (8) and `RootScriptsAgreementGatingTest` (19) pass.",
+        "commits": [
+          "eef6b7c",
+          "5cedb17"
+        ],
+        "link": "final-implementation.md"
+      }
     },
     {
       "id": "fixtures-skip",
@@ -2008,35 +2980,6 @@
         ],
         "source": "#89, What stays here; the roadmap of #94, §3",
         "link": "../94-bottools-and-magicbot/architecture.md#3-assumptions"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The skip of the three variants stands in the convention with its code unchanged, on top of the framework's publishing plugin.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The convention makes the publication itself, with `configure(KotlinJvm(…))`, before the skip.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`verifyNoPublishedTestFixtures` was left unchanged, and still runs on `check` and before every publication.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "build-logic/src/main/kotlin/bottools.published-library.gradle.kts",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/VerifyNoPublishedTestFixturesIntegrationTest.kt",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/support/bottools/buildlogic/SampleProject.kt"
-        ],
-        "tests": "`TestFixturesSkipIntegrationTest` (7 cases), `VerifyNoPublishedTestFixturesIntegrationTest` (6), `VerifyNoPublishedTestFixturesComponentTest` (15), `BuildLogicPluginsGatingTest` (6) and `PublishToMavenLocalEndToEndTest` (4) pass.",
-        "verified": "The published set holds the same files as the baseline's, none added and none missing.",
-        "commits": [
-          "eef6b7c"
-        ],
-        "link": "final-implementation.md"
       },
       "verdict": {
         "kind": "build",
@@ -2140,7 +3083,36 @@
           "summary": "It keeps the three variants out as well.",
           "source": "plan.md, The skip that keeps test fixtures unpublished"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The skip of the three variants stands in the convention with its code unchanged, on top of the framework's publishing plugin.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The convention makes the publication itself, with `configure(KotlinJvm(…))`, before the skip.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`verifyNoPublishedTestFixtures` was left unchanged, and still runs on `check` and before every publication.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "build-logic/src/main/kotlin/bottools.published-library.gradle.kts",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/VerifyNoPublishedTestFixturesIntegrationTest.kt",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/support/bottools/buildlogic/SampleProject.kt"
+        ],
+        "tests": "`TestFixturesSkipIntegrationTest` (7 cases), `VerifyNoPublishedTestFixturesIntegrationTest` (6), `VerifyNoPublishedTestFixturesComponentTest` (15), `BuildLogicPluginsGatingTest` (6) and `PublishToMavenLocalEndToEndTest` (4) pass.",
+        "verified": "The published set holds the same files as the baseline's, none added and none missing.",
+        "commits": [
+          "eef6b7c"
+        ],
+        "link": "final-implementation.md"
+      }
     },
     {
       "id": "root-reference",
@@ -2158,29 +3130,6 @@
         ],
         "source": "#89, Proposed work and What stays here; the roadmap of #94, §7.1",
         "link": "../94-bottools-and-magicbot/architecture.md#71-the-build-frameworks-roadmap"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The aggregated API reference, its theme block and `verifyDocsAggregate` stayed in the root script, and the aggregated index page is as before.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The root names both framework plugins with `apply false`. A test shows that without them the aggregate still passes and `verifyDocsAggregate` fails.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "build.gradle.kts",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/bottools/buildlogic/DokkaAggregationEndToEndTest.kt"
-        ],
-        "tests": "`DokkaAggregationEndToEndTest` (3 cases), `RootScriptsAgreementGatingTest` (19) and `HeaderStylesheetNonFunctionalTest` (2) pass.",
-        "commits": [
-          "eef6b7c"
-        ],
-        "link": "final-implementation.md"
       },
       "verdict": {
         "kind": "build",
@@ -2264,7 +3213,30 @@
           "link": "plan.md#the-roots-api-reference-and-its-check",
           "source": "plan.md, The root's API reference and its check"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The aggregated API reference, its theme block and `verifyDocsAggregate` stayed in the root script, and the aggregated index page is as before.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The root names both framework plugins with `apply false`. A test shows that without them the aggregate still passes and `verifyDocsAggregate` fails.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "build.gradle.kts",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/bottools/buildlogic/DokkaAggregationEndToEndTest.kt"
+        ],
+        "tests": "`DokkaAggregationEndToEndTest` (3 cases), `RootScriptsAgreementGatingTest` (19) and `HeaderStylesheetNonFunctionalTest` (2) pass.",
+        "commits": [
+          "eef6b7c"
+        ],
+        "link": "final-implementation.md"
+      }
     },
     {
       "id": "build-tests",
@@ -2283,71 +3255,6 @@
         ],
         "source": "#89; the roadmap of #94, §4 and §7.1",
         "link": "../94-bottools-and-magicbot/architecture.md#4-non-goals-and-follow-ups"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "changes": [
-          {
-            "what": "The case of `RootScriptsAgreementGatingTest` on the group and the version writes \"gradle properties\" in its name, where the plan writes `gradle.properties`.",
-            "why": "A Kotlin function name in backticks cannot hold a full stop on the JVM. What the case asserts is the plan's.",
-            "when": "Implementation, stage `framework-build`",
-            "ref": "eef6b7c",
-            "link": "final-implementation.md#two-gating-cases-write-gradle-properties-for-the-files-name"
-          },
-          {
-            "what": "Two cases of `ReleasableMetadataIntegrationTest`, a class the plan removes whole, are kept in the end-to-end tests.",
-            "why": "The framework does not prove them, and a test goes only where the framework proves the same thing.",
-            "when": "Quality Review 1 fixes",
-            "ref": "eef6b7c",
-            "link": "final-implementation.md#two-cases-of-releasablemetadataintegrationtest-stay-in-the-end-to-end-tests"
-          },
-          {
-            "what": "Four cases are added beyond the plan's list.",
-            "why": "Each holds a setting whose loss fails no other test: the umbrella's strict pins and checks, the one group and version, and two lines of the Release workflow. Quality Review 1 asked for them.",
-            "when": "Quality Review 1 fixes",
-            "link": "final-implementation.md#four-cases-more-than-the-plans-list"
-          }
-        ],
-        "statements": [
-          {
-            "text": "23 test classes were deleted. Two cases of one of them, `ReleasableMetadataIntegrationTest`, were kept in the end-to-end tests, since the framework does not prove them.",
-            "state": "amended",
-            "ref": "final-implementation.md#two-cases-of-releasablemetadataintegrationtest-stay-in-the-end-to-end-tests",
-            "excerpt": {
-              "ref": "final-implementation.md#two-cases-of-releasablemetadataintegrationtest-stay-in-the-end-to-end-tests",
-              "heading": "Two cases of `ReleasableMetadataIntegrationTest` stay, in the end-to-end tests",
-              "paragraph": "Departs from: `plan.md`, What goes, which removes the class and says that the framework proves its seven cases. · As built: the framework proves five of them. The other two are kept here: · `StrictPinConsumerEndToEndTest`, \"the umbrella's POM manages every pinned module at the pin and holds no strictly\"; · `PublishToMavenLocalEndToEndTest`, \"every module's metadata asks for the standard library at the build's Kotlin version\". The expected version is the one the nested build's own Kotlin plugin reports. · Why: the framework's tests read strict pins in the module metadata alone. None reads the …",
-              "hash": "c1326e217dc7"
-            }
-          },
-          {
-            "text": "The other 25 classes stayed. They were given the nine gating cases of the plan, and four cases beyond its list.",
-            "state": "amended",
-            "ref": "final-implementation.md#four-cases-more-than-the-plans-list",
-            "excerpt": {
-              "ref": "final-implementation.md#four-cases-more-than-the-plans-list",
-              "heading": "Four cases more than the plan's list",
-              "paragraph": "Departs from: `plan.md`, New gating cases, which lists nine cases, and What stays, where `ConfigurationCacheReuseNonFunctionalTest` keeps its six. · As built: beside those: · `RootScriptsAgreementGatingTest`, \"the umbrella pins every feature module strictly and hands them all to the checks of its pins and its jars\"; · `RootScriptsAgreementGatingTest`, \"no build script sets a group, a version or coordinates\"; · `WorkflowsAgreementGatingTest`, \"no run of the Release workflow cuts off another, and the releases it is given reach the shared workflow\"; · `ConfigurationCacheReuseNonFunctionalTest`, …",
-              "hash": "eb2a48dad8fa"
-            }
-          },
-          {
-            "text": "The API dumps were made again: that of `bottools-core` lost the old marker's three lines, and no other dump changed.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/",
-          "bottools-core/api/bottools-core.api"
-        ],
-        "tests": "The whole run at Quality Review 2: 986 tests, none failed.",
-        "commits": [
-          "eef6b7c",
-          "5cedb17",
-          "e2d5300"
-        ],
-        "link": "final-implementation.md#deviations"
       },
       "verdict": {
         "kind": "build",
@@ -2472,7 +3379,72 @@
           "link": "plan.md#the-builds-own-tests-and-the-api-dumps",
           "source": "plan.md, The build's own tests and the API dumps"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "The case of `RootScriptsAgreementGatingTest` on the group and the version writes \"gradle properties\" in its name, where the plan writes `gradle.properties`.",
+            "why": "A Kotlin function name in backticks cannot hold a full stop on the JVM. What the case asserts is the plan's.",
+            "when": "Implementation, stage `framework-build`",
+            "ref": "eef6b7c",
+            "link": "final-implementation.md#two-gating-cases-write-gradle-properties-for-the-files-name"
+          },
+          {
+            "what": "Two cases of `ReleasableMetadataIntegrationTest`, a class the plan removes whole, are kept in the end-to-end tests.",
+            "why": "The framework does not prove them, and a test goes only where the framework proves the same thing.",
+            "when": "Quality Review 1 fixes",
+            "ref": "eef6b7c",
+            "link": "final-implementation.md#two-cases-of-releasablemetadataintegrationtest-stay-in-the-end-to-end-tests"
+          },
+          {
+            "what": "Four cases are added beyond the plan's list.",
+            "why": "Each holds a setting whose loss fails no other test: the umbrella's strict pins and checks, the one group and version, and two lines of the Release workflow. Quality Review 1 asked for them.",
+            "when": "Quality Review 1 fixes",
+            "link": "final-implementation.md#four-cases-more-than-the-plans-list"
+          }
+        ],
+        "statements": [
+          {
+            "text": "23 test classes were deleted. Two cases of one of them, `ReleasableMetadataIntegrationTest`, were kept in the end-to-end tests, since the framework does not prove them.",
+            "state": "amended",
+            "ref": "final-implementation.md#two-cases-of-releasablemetadataintegrationtest-stay-in-the-end-to-end-tests",
+            "excerpt": {
+              "ref": "final-implementation.md#two-cases-of-releasablemetadataintegrationtest-stay-in-the-end-to-end-tests",
+              "heading": "Two cases of `ReleasableMetadataIntegrationTest` stay, in the end-to-end tests",
+              "paragraph": "Departs from: `plan.md`, What goes, which removes the class and says that the framework proves its seven cases. · As built: the framework proves five of them. The other two are kept here: · `StrictPinConsumerEndToEndTest`, \"the umbrella's POM manages every pinned module at the pin and holds no strictly\"; · `PublishToMavenLocalEndToEndTest`, \"every module's metadata asks for the standard library at the build's Kotlin version\". The expected version is the one the nested build's own Kotlin plugin reports. · Why: the framework's tests read strict pins in the module metadata alone. None reads the …",
+              "hash": "c1326e217dc7"
+            }
+          },
+          {
+            "text": "The other 25 classes stayed. They were given the nine gating cases of the plan, and four cases beyond its list.",
+            "state": "amended",
+            "ref": "final-implementation.md#four-cases-more-than-the-plans-list",
+            "excerpt": {
+              "ref": "final-implementation.md#four-cases-more-than-the-plans-list",
+              "heading": "Four cases more than the plan's list",
+              "paragraph": "Departs from: `plan.md`, New gating cases, which lists nine cases, and What stays, where `ConfigurationCacheReuseNonFunctionalTest` keeps its six. · As built: beside those: · `RootScriptsAgreementGatingTest`, \"the umbrella pins every feature module strictly and hands them all to the checks of its pins and its jars\"; · `RootScriptsAgreementGatingTest`, \"no build script sets a group, a version or coordinates\"; · `WorkflowsAgreementGatingTest`, \"no run of the Release workflow cuts off another, and the releases it is given reach the shared workflow\"; · `ConfigurationCacheReuseNonFunctionalTest`, …",
+              "hash": "eb2a48dad8fa"
+            }
+          },
+          {
+            "text": "The API dumps were made again: that of `bottools-core` lost the old marker's three lines, and no other dump changed.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/",
+          "bottools-core/api/bottools-core.api"
+        ],
+        "tests": "The whole run at Quality Review 2: 986 tests, none failed.",
+        "commits": [
+          "eef6b7c",
+          "5cedb17",
+          "e2d5300"
+        ],
+        "link": "final-implementation.md#deviations"
+      }
     },
     {
       "id": "contributing",
@@ -2492,42 +3464,6 @@
         ],
         "source": "#89; the roadmap of #94, §10.4",
         "link": "../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "files": [
-          "CONTRIBUTING.md",
-          "README.md",
-          "CHANGELOG.md",
-          "docs/dokka/styles/dokka-styles.css"
-        ],
-        "commits": [
-          "3da4a10"
-        ],
-        "link": "final-implementation.md#what-was-built",
-        "statements": [
-          {
-            "text": "\"Publishing\" describes the three steps of a release, the rehearsal here, the organization's publish and the tag, with no publish from a computer.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The guide says that no snapshot is published, by hand or by a workflow, and that publishing them is a later step of the roadmap.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The rule on Dokka's pull request 4628 has left the guide: the build is on Dokka 2.3.1, which carries it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "\"Versioning\" links the organization's versioning standard at its address in SpartanLaboratories/.github.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The README, the changelog, the comments in code and the head comment of the API reference's style sheet describe the build on the framework.",
-            "state": "as-planned"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2649,7 +3585,43 @@
           "link": "plan.md#the-contributing-guide-and-the-texts-that-name-the-old-build",
           "source": "plan.md, The contributing guide and the texts that name the old build"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "files": [
+          "CONTRIBUTING.md",
+          "README.md",
+          "CHANGELOG.md",
+          "docs/dokka/styles/dokka-styles.css"
+        ],
+        "commits": [
+          "3da4a10"
+        ],
+        "link": "final-implementation.md#what-was-built",
+        "statements": [
+          {
+            "text": "\"Publishing\" describes the three steps of a release, the rehearsal here, the organization's publish and the tag, with no publish from a computer.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The guide says that no snapshot is published, by hand or by a workflow, and that publishing them is a later step of the roadmap.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The rule on Dokka's pull request 4628 has left the guide: the build is on Dokka 2.3.1, which carries it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "\"Versioning\" links the organization's versioning standard at its address in SpartanLaboratories/.github.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The README, the changelog, the comments in code and the head comment of the API reference's style sheet describe the build on the framework.",
+            "state": "as-planned"
+          }
+        ]
+      }
     },
     {
       "id": "release-workflow",
@@ -2667,53 +3639,6 @@
         ],
         "source": "#89; the roadmap of #94, §10.4",
         "link": "../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "changes": [
-          {
-            "what": "The case of `WorkflowsAgreementGatingTest` on what starts the workflow writes \"gradle properties\" in its name, where the plan writes `gradle.properties`.",
-            "why": "A Kotlin function name in backticks cannot hold a full stop on the JVM. What the case asserts is the plan's.",
-            "when": "Implementation, stage `release-workflow`",
-            "ref": "e2d5300",
-            "link": "final-implementation.md#two-gating-cases-write-gradle-properties-for-the-files-name"
-          },
-          {
-            "what": "`WorkflowsAgreementGatingTest` has a case beyond the plan's list: no run cuts off another, and the `releases` it is given reach the shared workflow.",
-            "why": "Without `cancel-in-progress: false` one release can stop another halfway, and without `releases` the workflow only ever rehearses. No other test would fail.",
-            "when": "Quality Review 1 fixes",
-            "ref": "e2d5300",
-            "link": "final-implementation.md#four-cases-more-than-the-plans-list"
-          }
-        ],
-        "statements": [
-          {
-            "text": "`release.yml` was rewritten as a call of `library-release.yml` in SpartanLaboratories/.github, at `main`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "It rehearses on a pull request that changes the workflow or `gradle.properties`, and by hand, unless it is given `releases`. It has not run yet: its first run is the rehearsal on this change's own pull request.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Started by hand with `releases`, once the commit is published, it asks the shared workflow for each tag and its GitHub release. A pushed tag no longer starts it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "With no `modules` given, it takes the five feature modules and the umbrella.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          ".github/workflows/release.yml",
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/WorkflowsAgreementGatingTest.kt"
-        ],
-        "tests": "`WorkflowsAgreementGatingTest` (10 cases) passes.",
-        "commits": [
-          "e2d5300"
-        ],
-        "link": "final-implementation.md#four-cases-more-than-the-plans-list"
       },
       "verdict": {
         "kind": "build",
@@ -2820,11 +3745,58 @@
           "summary": "What `release.yml` does today: it checks a pushed version tag and creates nothing.",
           "source": "plan.md, The release workflow"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "changes": [
+          {
+            "what": "The case of `WorkflowsAgreementGatingTest` on what starts the workflow writes \"gradle properties\" in its name, where the plan writes `gradle.properties`.",
+            "why": "A Kotlin function name in backticks cannot hold a full stop on the JVM. What the case asserts is the plan's.",
+            "when": "Implementation, stage `release-workflow`",
+            "ref": "e2d5300",
+            "link": "final-implementation.md#two-gating-cases-write-gradle-properties-for-the-files-name"
+          },
+          {
+            "what": "`WorkflowsAgreementGatingTest` has a case beyond the plan's list: no run cuts off another, and the `releases` it is given reach the shared workflow.",
+            "why": "Without `cancel-in-progress: false` one release can stop another halfway, and without `releases` the workflow only ever rehearses. No other test would fail.",
+            "when": "Quality Review 1 fixes",
+            "ref": "e2d5300",
+            "link": "final-implementation.md#four-cases-more-than-the-plans-list"
+          }
+        ],
+        "statements": [
+          {
+            "text": "`release.yml` was rewritten as a call of `library-release.yml` in SpartanLaboratories/.github, at `main`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It rehearses on a pull request that changes the workflow or `gradle.properties`, and by hand, unless it is given `releases`. Its first run, the rehearsal on this change's own pull request, passed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Started by hand with `releases`, once the commit is published, it asks the shared workflow for each tag and its GitHub release. A pushed tag no longer starts it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "With no `modules` given, it takes the five feature modules and the umbrella.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          ".github/workflows/release.yml",
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/gating/bottools/buildlogic/WorkflowsAgreementGatingTest.kt"
+        ],
+        "tests": "`WorkflowsAgreementGatingTest` (10 cases) passes.",
+        "commits": [
+          "e2d5300"
+        ],
+        "link": "final-implementation.md#four-cases-more-than-the-plans-list"
+      }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "The library's build takes the organization's framework in place of its own copies, and what a consumer gets hardly changes. `bottools-core` brings one more dependency, `markers-core`, and its two text seams carry the organization's marker. The POMs' SCM address can be used again. Nothing is published, and the six artifacts stay at `1.0.0-SNAPSHOT`.",
     "release": {
       "bump": "none",
@@ -2863,7 +3835,7 @@
         "kind": "system",
         "system": "build-and-ci-skeleton",
         "effect": "behaviour",
-        "summary": "It runs on a pull request that changes `release.yml` or `gradle.properties`, and by hand, and no longer on a pushed tag. The four required checks of `main` keep their names.",
+        "summary": "It runs on a pull request that changes `release.yml` or `gradle.properties`, and by hand, and no longer on a pushed tag. Its first run, the rehearsal on this change's pull request, passed for the six modules. The four required checks of `main` keep their names.",
         "link": "consequences.md#22-github"
       },
       {
@@ -2871,7 +3843,7 @@
         "kind": "consumer",
         "system": "build-and-ci-skeleton",
         "effect": "behaviour",
-        "summary": "The page of the old annotation goes with the merge's deployment, and the \"View source\" links name the default branch as `HEAD`.",
+        "summary": "The page of the old annotation went with the merge's deployment, and the \"View source\" links name the default branch as `HEAD`.",
         "link": "consequences.md#22-github"
       },
       {
@@ -2976,7 +3948,168 @@
       }
     ],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "576a1bd",
+        "merge": "92bb51d",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": true,
+          "before": {
+            "lines": 769,
+            "classes": 86,
+            "members": 511
+          },
+          "after": {
+            "lines": 766,
+            "classes": 85,
+            "members": 511
+          },
+          "classes": {
+            "added": [],
+            "removed": [
+              "SupportedExtension"
+            ]
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "base": "576a1bd",
@@ -3716,6 +4849,7 @@
     }
   },
   "issueBoards": {
+    "5": "../1-bottools-consolidation/5-phase-3-command-model/dashboard.html",
     "65": "../1-bottools-consolidation/4-phase-2-core-foundation/65-test-fixtures-packaging/dashboard.html",
     "94": "../94-bottools-and-magicbot/dashboard.html"
   }
