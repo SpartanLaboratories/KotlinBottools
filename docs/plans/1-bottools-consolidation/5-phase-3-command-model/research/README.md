@@ -713,10 +713,10 @@ Every old kind has a place. The members, the faults and the users of each are in
 | `SubCommand` | a child that adds itself to its parent and reads the parent's fields | group and leaf nodes of checked depth; a parent adds its children |
 | `OrganizationCommand` with `orgData` | a second spelling of a sibling: `get city` for `getcity` | the alias table, typed unless an alias is marked for the slash form |
 | `MethodCommand` | a child made from one function | a leaf with an inline handler; in the class style, a command that stores one function |
-| `PropertyCommand` | `get<name>` and `set<name>` over a Kotlin property | a setting's group over `Setting<T>`: `<name> get`, `<name> set`, and `clear` where added |
+| `PropertyCommand` | `get<name>` and `set<name>` over a Kotlin property | a setting's group over `Setting<T>`: `<name> get`, `<name> set`, and `clear` where added; named by an argument, or after the variable that holds the setting |
 | `TargetablePropertyCommand` | the same with an optional person | a person's own value over `PluginKvStore` |
-| `GameStatsCommand` | link, profile, last match, tracking and news for one game | ready-made parts of the stats framework, mounted under the application's own command |
-| `OnlineCommand` | page fetching and text cutting for its subclasses | no command class: the HTTP client and the typed providers; a command takes the client through its constructor |
+| `GameStatsCommand` | link, profile, last match, tracking and news for one game | ready-made parts of the stats framework, and an open `GameStatsCommand` built from them, which the application's command extends |
+| `OnlineCommand` | page fetching and text cutting for its subclasses | an open `OnlineCommand` of two steps, fetch and show, in `bottools-http`, which words a source's failures; the client comes through the subclass's constructor |
 | `HelpCommand` | `help` and `help <name>` | the help renderer here, and the built-in `help` command of the bot runtime |
 | `MessageInteractionCommand` | a command in a message's context menu | message-menu and user-menu nodes, with their target on the context |
 | `ChannelReservingCommand` | a channel in which a short word means one command | channel reservation, below |
