@@ -2294,6 +2294,8 @@ class Dota(game: GameRegistration) : GameStatsCommand("dota", "Dota 2 stats", ga
 - **Its tier is settled: that of `OnlineCommand<T>`, and never a higher one.** The class is built on online commands,
   so it promises no more than they do.
   - It is a Supported Extension, marked `@SupportedExtension`, with its member set closed at `1.0.0`.
+  - It keeps that tier by relying on online leaves alone. Neither the class nor a part of it uses `OnlineSupport`,
+    which is Experimental, in its surface or behind it.
   - Where `ready-for-1-0-0` marks `OnlineCommand<T>` Experimental, it marks this class so too. It also does where no
     command is written on this class by then. MagicBot's Dota 2 command is the one planned.
   - The parts are closed factories and Stable Core, as the five verbs are. The cap does not reach them: a part's

@@ -220,8 +220,8 @@ over `PluginKvStore` through `personal-settings`.
   - `profile` and `lastmatch` are each an `OnlineCommand<T>`, so the framework waits for #8's `online-command`. Each
     declares its subcommand only where the game's provider has the capability it needs.
   - The class's tier is that of `OnlineCommand<T>` and never a higher one. The parts are Stable Core.
-  - The class does not take `OnlineSupport`, which is Experimental. A game's command adds it where it wants a wording
-    of its own.
+  - Neither the class nor its parts use `OnlineSupport`, which is Experimental: they rely on online leaves alone. A
+    game's command adds it where it wants a wording of its own.
   - Its plan settles the factories' names, says what `track` and `news` do for a game that lacks what they need, and
     states who may run them, which no document says.
   - An account link holds in every server, so `link set` for another person has no form.
