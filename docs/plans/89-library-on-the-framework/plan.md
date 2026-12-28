@@ -96,8 +96,8 @@ The baseline is `576a1bd`, the head of `main`. There `./gradlew build` passes,
 
 - Plugin versions stand in [`settings.gradle.kts`](../../../settings.gradle.kts) (lines 5 to 9) and again, with three
   more, in [`build-logic/build.gradle.kts`](../../../build-logic/build.gradle.kts) (lines 14 to 20).
-- [`bottools.kotlin-library`](../../../build-logic/src/main/kotlin/bottools.kotlin-library.gradle.kts) holds the
-  compiler, the API dump, detekt, the tests and their dependencies.
+- [`bottools.kotlin-library`](https://github.com/SpartanLaboratories/KotlinBottools/blob/576a1bda22baf54300d46401f62c2e2deb00a9df/build-logic/src/main/kotlin/bottools.kotlin-library.gradle.kts)
+  holds the compiler, the API dump, detekt, the tests and their dependencies.
 - [`bottools.published-library`](../../../build-logic/src/main/kotlin/bottools.published-library.gradle.kts) holds the
   group and version (lines 25 and 26), the publication and its POM (29 to 62), the fixtures skip (71 to 77), the Dokka
   settings (85 to 106) and the checks of published output (110 to 134).

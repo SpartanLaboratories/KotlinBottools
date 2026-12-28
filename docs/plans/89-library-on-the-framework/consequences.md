@@ -6,16 +6,15 @@
   *"Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)"*. The landing also
   closes [#79](https://github.com/SpartanLaboratories/KotlinBottools/issues/79), the POM's `git://` address, and
   [#102](https://github.com/SpartanLaboratories/KotlinBottools/issues/102), the classes the Java-floor check left out.
-- **What this document is:** what the change does to its surroundings and what it leaves behind:
+- **What this document is:** what the change, as built, does to its surroundings and what it leaves behind:
   - the published artifacts;
   - the blast radius in this repository, on GitHub and in the documents;
   - adoption;
   - the sibling units and the neighbouring issues;
   - the known gaps, and the outcome of the plan's assumptions;
   - the follow-ups.
-
-  It is written with the plan and brought up to date once the change is built.
 - **Related:**
+  - [`final-implementation.md`](final-implementation.md): what was built, and where it departs from the plan;
   - [`plan.md`](plan.md): the change, file by file;
   - the roadmap, [`../94-bottools-and-magicbot/architecture.md`](../94-bottools-and-magicbot/architecture.md#101-the-units-in-order),
     unit `library-on-the-framework`, and [its consequences](../94-bottools-and-magicbot/consequences.md);
@@ -29,11 +28,9 @@
 
 None is released and no version moves: the six artifacts stay at `1.0.0-SNAPSHOT`.
 
-- **What the build writes for them** changes as [the plan's acceptance](plan.md#acceptance) lists, file by file, and in
-  some places more, none of which changes what the library does: the KDoc of `EventLog` in the sources jars, the line
-  numbers of its two classes in `bottools-core`'s jar, and, in the javadoc jars, the pages of `EventLog`, the references
-  to constructor parameters that the newer Dokka links on six pages, a hash that changes from run to run, and the head
-  comment of the style sheet ([the record of what was built](final-implementation.md) lists them all).
+- **What the build writes for them** changes as [the plan's acceptance](plan.md#acceptance) lists, file by file, and
+  [in some more places](final-implementation.md#the-published-files-differ-in-more-places-than-the-plans-list). None of
+  it changes what the library does.
 - **The public API of `bottools-core`** changes in one name. `TextParser` and `TextCodec` carry
   `com.spartanlabs.annotation.SupportedExtension` in place of the library's own annotation, which the ABI dump no
   longer lists.
@@ -91,22 +88,25 @@ None is released and no version moves: the six artifacts stay at `1.0.0-SNAPSHOT
   [the core foundation's](../1-bottools-consolidation/4-phase-2-core-foundation/consequences.md#6-follow-ups). The
   documents of the core foundation's units take none: their entries on the pins link to the build skeleton's
   section 6.
-- **[The roadmap's consequences](../94-bottools-and-magicbot/consequences.md)** take this unit's line in their section 5
-  once it has landed. Of the assumptions in their section 9, A3, the skip on top of the publishing plugin, is settled
-  by this change, and A2 is met: the framework's first fix release is `1.0.1`.
+- **The roadmap's consequences** have this unit's line in
+  [their section 5](../94-bottools-and-magicbot/consequences.md#5-what-one-unit-leaves-for-another). The change also
+  answers two of the assumptions in
+  [their section 9](../94-bottools-and-magicbot/consequences.md#9-the-designs-assumptions). A2 is met: the framework's
+  first fix release is `1.0.1`. A3 holds: the skip works on top of the publishing plugin, once the convention has made
+  the publication itself.
 - **The framework's roadmap** keeps four questions open until this move
   ([its consequences][bf-cons], sections 8.2 and 10), and the change answers them:
 
   | Question there | Answer |
   |---|---|
-  | Does Maven Central serve `markers-core`? (A1) | Yes. This build is the first to resolve it from there |
+  | Does Maven Central serve `markers-core`? (A1) | Yes: the POMs, the module metadata and the jar this build asks for. That GitHub's runners resolve them straight from there shows first on the pull request ([section 5](#5-known-gaps)) |
   | Does the skip work on top of the publishing plugin? (A2) | Yes, once the convention has made the publication itself ([plan](plan.md#the-skip-that-keeps-test-fixtures-unpublished)) |
   | Does the move need a change to the framework? (A7) | None beyond its release `1.0.1` |
   | Does the library keep tests that start nested builds? `published-test-harness` waits to know | Yes, 12 classes |
 
 - **The organization's page on Dokka** ([`dokka.md`][dokka-page]) has a library's convention plugin apply Dokka to its
-  published modules and set their javadoc jar. In a build on the framework the publishing plugin does both. The page is
-  reworded in SpartanLaboratories/.github.
+  published modules and set their javadoc jar. In a build on the framework the publishing plugin does both. The page's
+  wording for such a build is a change of SpartanLaboratories/.github ([section 6](#6-follow-ups)).
 - **The state board** under `docs/dashboards/` names the old conventions and pins. It is brought up to date with the
   landing.
 
@@ -117,8 +117,8 @@ None is released and no version moves: the six artifacts stay at `1.0.0-SNAPSHOT
 - **In scope, with this change:** the six modules and the root script take the framework's plugins and catalog. Both
   uses of the library's own `@SupportedExtension`, on `TextParser` and on `TextCodec`, take the organization's.
 - **What stays the library's own, and until when,** is in [the plan's design](plan.md#design).
-- **`build-logic` applies no plugin of the framework.** It is a build of convention plugins that is published nowhere,
-  and it registers its own test sets.
+- **`build-logic` applies no plugin of the framework to itself.** It holds one convention plugin, is published nowhere
+  and registers its own test sets.
 - **Later adopters:** a new module applies `bottools.published-library`, by the steps in `CONTRIBUTING.md`. A new seam
   of the Supported Extension tier, or one that graduates to it, carries the organization's marker.
 
@@ -126,7 +126,7 @@ None is released and no version moves: the six artifacts stay at `1.0.0-SNAPSHOT
 
 ## 4. Sibling units and neighbouring issues
 
-What later units find here is in [the plan](plan.md#interfaces-with-sibling-units).
+What later units find here is in [the plan](plan.md#interfaces-with-sibling-units), and it is built so.
 
 **Units of the roadmap**
 ([in their order](../94-bottools-and-magicbot/architecture.md#102-the-one-order-with-what-each-entry-needs)):
@@ -169,8 +169,9 @@ What later units find here is in [the plan](plan.md#interfaces-with-sibling-unit
 - **The published files are compared once.** No test repeats [the comparison](plan.md#acceptance), nor the compile of a
   consumer on Kotlin 2.4. A later release of the framework that changes a POM field or a jar is noticed only where a
   check, `PublishToMavenLocalEndToEndTest` or `StrictPinConsumerEndToEndTest` reads it.
-- **Nothing of this library has been uploaded.** The rehearsal checks unsigned files, and Maven Central's own
-  validation meets them first at the release (#16).
+- **Nothing of this library has been uploaded, and nothing tagged.** The rehearsal checks unsigned files. Maven
+  Central's own validation meets them first at the release (#16), where `release.yml` also makes its first tag and
+  GitHub release.
 - **The API reference no longer explains the marker.** The page of `@SupportedExtension` goes with the old annotation,
   and on the pages of the two seams its name is plain text with no link. The README says what it marks.
 - **Nothing tells this repository of a new release of the framework.** The two lines that name its version are moved by
@@ -183,13 +184,14 @@ What later units find here is in [the plan](plan.md#interfaces-with-sibling-unit
   serialization plugin generates
   ([the build skeleton's section 5](../1-bottools-consolidation/3-phase-1-build-skeleton/consequences.md#5-known-gaps)).
 
-**The plan's assumptions** ([plan](plan.md#assumptions)), each with what settles it:
+**The plan's assumptions** ([plan](plan.md#assumptions)). Each is about GitHub's own runners, settings or network, so
+the pull request is the first to show whether it holds:
 
-| Assumption | Outcome |
+| Assumption | What holds |
 |---|---|
-| The shared rehearsal passes for the six modules | Open until the pull request's `Release` run |
-| The repository's Actions settings let a workflow call the organization's shared one | Open until that run starts |
-| GitHub's runners reach Maven Central's copy of the framework and of its plugins' dependencies | Open until the pull request's required checks run |
+| The shared rehearsal passes for the six modules | The pull request's `Release` run is the first to show it. The files the build publishes have each POM field and each jar that the rehearsal looks for. It warns once for each artifact, since a SNAPSHOT version is never released. A fault of the shared workflow is filed in SpartanLaboratories/.github |
+| The repository's Actions settings let a workflow call the organization's shared one | The same run is the first to show it: if the settings bar the call, it does not start. The owner then changes the setting, without which this repository can rehearse and tag no release |
+| GitHub's runners reach Maven Central's copy of the framework and of its plugins' dependencies | The pull request's required checks are the first to show it. Three of the four build with no mirror, and the change cannot land while one of them fails |
 
 ---
 
@@ -201,13 +203,17 @@ detekt, JUnit, Logback or Dokka, with its document and what this change does wit
 - **Closed,** with a dated note at each ([section 2.3](#23-documents-and-boards)): the Kotlin pin to `2.5.0` with the
   hand check before a release, the missing guard against a release on the release candidate, Dokka's pull request 4628
   with its rule in `CONTRIBUTING.md`, and the form of the release's tag.
-- **Run again on the new versions:** the tests that the units of the core foundation name for such a move. They run
-  again whenever the framework's version moves.
+- **Run on the new versions, and passing:** the tests that the units of the core foundation name for such a move. The
+  API dumps, made again, differ by the old marker alone. Both come round again whenever the framework's version moves.
 - **Still open:** detekt on a release built on Kotlin 2.5.0, or a stable 2.x. A later release of the framework brings
   it.
 
-**Left by this change:** none that needs an issue of its own. What stays the library's own ends with the units that
-[the plan](plan.md#design) names.
+**Left by this change:**
+
+- **In this repository,** none that needs an issue of its own. What stays the library's own ends with the units that
+  [the plan](plan.md#design) names.
+- **In SpartanLaboratories/.github,** the wording of [the page on Dokka][dokka-page] for a build on the framework
+  ([section 2.3](#23-documents-and-boards)).
 
 [bf-move]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/65-roadmap-after-1-0-0/architecture.md#72-kotlinbottools-first-and-now
 [bf-cons]: https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/65-roadmap-after-1-0-0/consequences.md

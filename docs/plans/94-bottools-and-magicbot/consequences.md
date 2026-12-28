@@ -5,7 +5,7 @@
   sections, except "below" and "above", which stay in this one.
 - **What this is:** what the roadmap changes around it by being written, and what it leaves to be done. What an entry
   publishes or changes belongs to that entry's own documents.
-- **Status:** written with the design. No entry has been worked under it yet.
+- **Status:** written with the design. What each entry leaves is in [section 5](#5-what-one-unit-leaves-for-another).
 - **Baseline:** the repositories and the links of [section 2][a-2].
 - **Names:** an issue without a repository's name is KotlinBottools'. An *entry* is a line of the order in
   [section 10.2][a-order]. The new issues go by their short names in [section 10.6][a-new]. *H1* to *H13* are the
@@ -88,6 +88,14 @@ one lands, a line here links to it.
   [its as-built record](../1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/final-implementation.md).
   `magicbot-site` takes its theme from these stylesheets; the reference's still has the narrow header's two layout faults
   ([#104](https://github.com/SpartanLaboratories/KotlinBottools/issues/104)).
+- `library-on-the-framework` ([#89](https://github.com/SpartanLaboratories/KotlinBottools/issues/89) with
+  [#79](https://github.com/SpartanLaboratories/KotlinBottools/issues/79) and
+  [#102](https://github.com/SpartanLaboratories/KotlinBottools/issues/102)), built on the branch
+  `feat/issue-89-library-on-the-framework`:
+  [its as-built record](../89-library-on-the-framework/final-implementation.md). What later units find is in
+  [section 4 of its consequences](../89-library-on-the-framework/consequences.md#4-sibling-units-and-neighbouring-issues).
+  What it answers here, the assumptions A2 and A3 and the step H3, is in
+  [section 2 there](../89-library-on-the-framework/consequences.md#2-blast-radius).
 
 ## 6. Neighbouring issues
 
@@ -127,14 +135,14 @@ blocked by `live-check`, and `predecessors-archived` by `magicbot-1-0-0`.
 
 ### 7.2 The owner's steps
 
-All thirteen are open. A step in bold holds its entry back. What happens without a step is in
+All are open but H3, which #89 leaves nothing to do for. A step in bold holds its entry back. What happens without a step is in
 [section 10.7][a-mark].
 
 | Step | In short | Due | Can be done now |
 |---|---|---|---|
 | **H1** | The organization's written rules take in what 7.3 below lists | Before `snapshots` | Yes |
 | **H2** | "Enable SNAPSHOTs" for the namespace, a valid token in the environment `maven-central`, and a ruleset on `main` of SpartanLaboratories/.github | Before `snapshots`; the Usage Center is read after its first upload | Yes |
-| H3 | The ruleset of KotlinBottools' `main` names the checks #89 leaves | Before #89 lands, if it renames or drops one | No: #89 settles the names |
+| H3 | The ruleset of KotlinBottools' `main` names the checks #89 leaves | Before #89 lands, if it renames or drops one | Not needed: #89 [keeps all four names](../89-library-on-the-framework/consequences.md#22-github) |
 | **H4** | Discord: a Developer Team, the application with its token, and a test server | Before `live-check`; useful from MagicBot#2 on | Yes |
 | H5 | A ruleset on MagicBot's `main` | Before MagicBot#2 lands | No: its checks come with MagicBot#2 |
 | H6 | MagicBot's Pages source is GitHub Actions | Before MagicBot#9's first deployment | Yes |
@@ -201,8 +209,8 @@ What each says, and what changes if it fails, is in [section 3][a-3].
 | Assumption | Where it stands | What settles it |
 |---|---|---|
 | A1, the snapshot upload | Open | The first upload, in `snapshots` |
-| A2, the framework's first fix release comes in time | Open. SpartanLabsBuildFramework#23, which that release follows, has landed | The closing of the issues section 7.1 names, before `ready-for-1-0-0` is reached |
-| A3, the library's skip on top of the publishing plugin | Open | #89 |
+| A2, the framework's first fix release comes in time | Met: the release is `1.0.1`, and #89 [builds on it](../89-library-on-the-framework/consequences.md#23-documents-and-boards) | The closing of the issues section 7.1 names, before `ready-for-1-0-0` is reached |
+| A3, the library's skip on top of the publishing plugin | Holds, [once the convention makes the publication itself](../89-library-on-the-framework/consequences.md#23-documents-and-boards) | #89 |
 | A4, two framework versions in one composite | Open | MagicBot#2, and the next release of the framework |
 | A5, what binds MagicBot's design | Open | MagicBot#1's design |
 | A6, the written rules | Open | H1 |
