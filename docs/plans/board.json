@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-28T00:25:25Z",
+  "generated": "2026-12-28T22:56:08Z",
   "asOf": "2026-12-28",
   "tree": {
     "ref": "main",
-    "sha": "b718ec6"
+    "sha": "965c162"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -17,14 +17,6 @@
       "slot": 7,
       "top": "Build and CI skeleton",
       "status": "built",
-      "board": null
-    },
-    {
-      "slug": "command-model",
-      "name": "Command model",
-      "slot": 1,
-      "top": "Command model",
-      "status": "planned",
       "board": null
     },
     {
@@ -210,9 +202,9 @@
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "24 of 24 units filed as sub-issues.",
+      "detail": "3 of 23 units landed; #5 in progress; #6 up next.",
       "since": "2026-11-07T07:05:00Z",
-      "updated": "2026-12-26T07:16:15Z",
+      "updated": "2026-12-28T01:23:02Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -232,10 +224,16 @@
         "left": 0,
         "planned": false,
         "done": false,
-        "current": [],
+        "current": [
+          {
+            "issue": 5,
+            "slug": "command-model",
+            "step": "document"
+          }
+        ],
         "next": {
-          "issue": 5,
-          "slug": "command-model",
+          "issue": 6,
+          "slug": "storage-sqlite",
           "blockedBy": []
         },
         "units": [
@@ -261,7 +259,7 @@
             "n": 4,
             "issue": 5,
             "name": "Command model",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 5,
@@ -1774,7 +1772,7 @@
           "state": "CLOSED",
           "stateReason": "COMPLETED",
           "closedAt": "2026-12-23T21:20:11Z",
-          "build": "clear",
+          "build": "pre-built",
           "locality": "local-repository"
         },
         {
@@ -1782,7 +1780,7 @@
           "state": "CLOSED",
           "stateReason": "COMPLETED",
           "closedAt": "2026-12-25T06:48:35Z",
-          "build": "clear",
+          "build": "pre-built",
           "locality": "local-repository"
         },
         {
@@ -1790,7 +1788,7 @@
           "state": "CLOSED",
           "stateReason": "COMPLETED",
           "closedAt": "2026-12-25T20:43:58Z",
-          "build": "clear",
+          "build": "pre-built",
           "locality": "local-repository"
         }
       ],
@@ -1822,21 +1820,169 @@
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
-      "system": "command-model",
-      "step": null,
-      "detail": "Filed as #5; its run has not started. It starts first.",
+      "board": "1-bottools-consolidation/5-phase-3-command-model/dashboard.html",
+      "folder": "1-bottools-consolidation/5-phase-3-command-model/",
+      "branch": "docs/issue-5-command-model",
+      "system": null,
+      "step": "document",
+      "detail": "Document: 2 of 3 stages done; Document commit current.",
+      "since": "2026-12-28T22:39:40Z",
+      "updated": "2026-12-28T22:53:45Z",
       "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "qaMax": 3,
+      "status": "planning",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": 0,
+        "total": 21
+      },
       "active": false,
-      "next": true,
-      "blockedBy": [],
-      "systemName": "Command model",
+      "chain": {
+        "total": 21,
+        "landed": 0,
+        "dropped": 0,
+        "deferred": 0,
+        "left": 0,
+        "planned": true,
+        "done": false,
+        "current": [],
+        "next": {
+          "issue": null,
+          "slug": "command-options",
+          "blockedBy": []
+        },
+        "units": [
+          {
+            "n": 1,
+            "issue": null,
+            "name": "Command options",
+            "state": "todo"
+          },
+          {
+            "n": 2,
+            "issue": null,
+            "name": "Command definitions",
+            "state": "todo"
+          },
+          {
+            "n": 3,
+            "issue": null,
+            "name": "Open command classes",
+            "state": "todo"
+          },
+          {
+            "n": 4,
+            "issue": null,
+            "name": "Registration",
+            "state": "todo"
+          },
+          {
+            "n": 5,
+            "issue": null,
+            "name": "Access",
+            "state": "todo"
+          },
+          {
+            "n": 6,
+            "issue": null,
+            "name": "Checks and cooldown",
+            "state": "todo"
+          },
+          {
+            "n": 7,
+            "issue": null,
+            "name": "Prefix, aliases and paths",
+            "state": "todo"
+          },
+          {
+            "n": 8,
+            "issue": null,
+            "name": "Argument parser",
+            "state": "todo"
+          },
+          {
+            "n": 9,
+            "issue": null,
+            "name": "Personal settings",
+            "state": "todo"
+          },
+          {
+            "n": 10,
+            "issue": null,
+            "name": "Context and replies",
+            "state": "todo"
+          },
+          {
+            "n": 11,
+            "issue": null,
+            "name": "Dispatcher",
+            "state": "todo"
+          },
+          {
+            "n": 12,
+            "issue": null,
+            "name": "JDA adapters",
+            "state": "todo"
+          },
+          {
+            "n": 13,
+            "issue": null,
+            "name": "Fake context",
+            "state": "todo"
+          },
+          {
+            "n": 14,
+            "issue": null,
+            "name": "Help",
+            "state": "todo"
+          },
+          {
+            "n": 15,
+            "issue": null,
+            "name": "Commands for a setting",
+            "state": "todo"
+          },
+          {
+            "n": 16,
+            "issue": null,
+            "name": "Commands for a person's own setting",
+            "state": "todo"
+          },
+          {
+            "n": 17,
+            "issue": null,
+            "name": "Suggestions",
+            "state": "todo"
+          },
+          {
+            "n": 18,
+            "issue": null,
+            "name": "Context menus",
+            "state": "todo"
+          },
+          {
+            "n": 19,
+            "issue": null,
+            "name": "Component routes",
+            "state": "todo"
+          },
+          {
+            "n": 20,
+            "issue": null,
+            "name": "Stored state of a component",
+            "state": "todo"
+          },
+          {
+            "n": 21,
+            "issue": null,
+            "name": "Channel reservation",
+            "state": "todo"
+          }
+        ]
+      },
+      "systemName": "Command model, Settings, KotlinBottools, Bot runtime, Logging events, Build and CI skeleton, Outbound HTTP, Stats framework, Plugins",
       "run": null,
       "group": "1",
       "order": 4
@@ -1919,13 +2065,15 @@
       "branch": null,
       "system": "storage",
       "step": null,
-      "detail": "Filed as #6; its run has not started. No other unit blocks it.",
+      "detail": "Filed as #6; its run has not started. It starts next.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "Storage",
       "run": null,
       "group": "1",
@@ -2706,8 +2854,10 @@
         },
         {
           "issue": 89,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-28T00:38:43Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -2836,8 +2986,10 @@
         },
         {
           "issue": 89,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-28T00:38:43Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -3284,8 +3436,10 @@
         },
         {
           "issue": 89,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-28T00:38:43Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -3334,9 +3488,9 @@
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "3 of 9 units landed; #89, #1 in progress; SpartanLaboratories/.github#47 up next.",
+      "detail": "4 of 9 units landed; #1 in progress; SpartanLaboratories/.github#47 up next.",
       "since": "2026-12-26T16:22:39Z",
-      "updated": "2026-12-27T18:03:29Z",
+      "updated": "2026-12-28T00:40:30Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -3344,24 +3498,19 @@
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 3,
+        "landed": 4,
         "total": 9
       },
       "active": false,
       "chain": {
         "total": 9,
-        "landed": 3,
+        "landed": 4,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
         "planned": false,
         "done": false,
         "current": [
-          {
-            "issue": 89,
-            "slug": "library-on-the-framework",
-            "step": "document"
-          },
           {
             "issue": 1,
             "slug": "bottools",
@@ -3412,7 +3561,7 @@
             "n": 6,
             "issue": 89,
             "name": "The library's build on the framework",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 7,
@@ -8875,7 +9024,8 @@
     {
       "issue": 89,
       "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-24",
       "parent": null,
       "waitsOn": [
@@ -8893,33 +9043,33 @@
         {
           "issue": 16,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 97,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 94,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 65,
           "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "89-library-on-the-framework/dashboard.html",
       "folder": "89-library-on-the-framework/",
-      "branch": "feat/issue-89-library-on-the-framework",
+      "branch": null,
       "system": "build-and-ci-skeleton",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-27T23:32:59Z",
-      "updated": "2026-12-28T00:25:04Z",
+      "step": "landed",
+      "detail": "Landed in PR #106.",
+      "since": "2026-12-28T00:43:50Z",
+      "updated": "2026-12-28T00:43:50Z",
       "qa": [
         {
           "pass": 1,
@@ -8958,15 +9108,27 @@
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 106,
+        "merge": "92bb51decd1e8f04283b8542684d6207888ef5f5",
+        "version": null,
+        "date": "2026-12-28"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
+      "landedWith": {
+        "pr": 106,
+        "issues": [
+          79,
+          102
+        ]
+      },
       "systemName": "Build and CI skeleton",
       "run": {
         "visits": [
@@ -9059,9 +9221,36 @@
             "from": "2026-12-27T23:32:59Z",
             "to": "2026-12-27T23:32:59Z",
             "ms": 0
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-27T23:32:59Z",
+            "to": "2026-12-28T00:29:35Z",
+            "ms": 3396000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-28T00:29:35Z",
+            "to": "2026-12-28T00:30:11Z",
+            "ms": 36000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-28T00:30:11Z",
+            "to": "2026-12-28T00:38:42Z",
+            "ms": 511000
           }
         ],
-        "activeMs": 14145000,
+        "activeMs": 18088000,
         "untimed": 1,
         "rows": 10,
         "asBuilt": {
@@ -9091,7 +9280,7 @@
           }
         ],
         "sized": "2026-12-27T19:37:13Z",
-        "merged": null
+        "merged": "2026-12-28T00:38:42Z"
       },
       "group": "other",
       "order": 22
@@ -9415,6 +9604,13 @@
       ]
     },
     {
+      "issue": 5,
+      "title": "Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help",
+      "state": "OPEN",
+      "board": "1-bottools-consolidation/5-phase-3-command-model/dashboard.html",
+      "items": []
+    },
+    {
       "issue": 94,
       "title": "Roadmap: bottools and MagicBot",
       "state": "OPEN",
@@ -9441,7 +9637,8 @@
         {
           "issue": 89,
           "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 83,
@@ -9486,28 +9683,21 @@
   ],
   "unscheduled": [
     {
+      "issue": 108,
+      "title": "Ignore docs/plans/.live/ in git",
+      "labels": [
+        "type: bug"
+      ],
+      "created": "2026-12-28",
+      "system": "repository-hygiene"
+    },
+    {
       "issue": 104,
       "title": "Below 900 px the API reference's header cuts the logo's top edge and starts the version at the screen's edge",
       "labels": [
         "type: bug"
       ],
       "created": "2026-12-27",
-      "system": "build-and-ci-skeleton"
-    },
-    {
-      "issue": 102,
-      "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
-      "labels": [],
-      "created": "2026-12-26",
-      "system": "build-and-ci-skeleton"
-    },
-    {
-      "issue": 79,
-      "title": "The published POM's SCM connection uses git://, which GitHub no longer serves",
-      "labels": [
-        "type: bug"
-      ],
-      "created": "2026-12-23",
       "system": "build-and-ci-skeleton"
     },
     {
