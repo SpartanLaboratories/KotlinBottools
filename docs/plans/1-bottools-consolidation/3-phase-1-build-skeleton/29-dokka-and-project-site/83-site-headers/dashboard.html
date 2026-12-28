@@ -1770,7 +1770,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "title": "Site headers",
   "issueTitle": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
   "function": "The project site shows the Spartan Laboratories logo on two dark headers, the landing page's and the API reference's. The word \"SPARTAN\" in the redrawn logo is navy, so it can hardly be told from either of them. On narrow screens the second row of the API reference's header also stands on two flat blocks, a black one behind the version (#85) and a second one behind the theme and search buttons. This run gives the logo a cream outline in both stylesheets and takes both blocks away, and it closes #85 with #83. The site of MagicBot is to copy the theme it corrects.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-27T14:41:09Z",
   "parent": null,
   "fixOf": {
@@ -1783,7 +1783,581 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "sha": "14b0a0eecb8cff15ae8774fa3258577ebc136162",
     "date": "2026-12-27"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "576a1bda22baf54300d46401f62c2e2deb00a9df",
+    "merge": "576a1bda22baf54300d46401f62c2e2deb00a9df",
+    "pr": 105,
+    "date": "2026-12-27",
+    "at": "2026-12-27T17:57:00Z",
+    "commits": [
+      {
+        "sha": "d66cb5b",
+        "at": "2026-12-27T17:02:05Z",
+        "step": "plan"
+      }
+    ],
+    "landedWith": [
+      85
+    ],
+    "footprint": {
+      "computed": {
+        "base": "14b0a0e",
+        "merge": "576a1bd",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 35,
+        "add": 17515,
+        "del": 1054,
+        "byKind": {
+          "tests": {
+            "files": 1,
+            "add": 57,
+            "del": 0
+          },
+          "build": {
+            "files": 1,
+            "add": 5,
+            "del": 2
+          },
+          "documents": {
+            "files": 7,
+            "add": 311,
+            "del": 3
+          },
+          "boards": {
+            "files": 26,
+            "add": 17142,
+            "del": 1049
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 31,
+          "add": 17444,
+          "del": 1051,
+          "kinds": {
+            "documents": 304,
+            "boards": 18191
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 19,
+              "add": 16484,
+              "del": 636,
+              "kinds": {
+                "documents": 285,
+                "boards": 16835
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 12,
+                  "add": 13969,
+                  "del": 145,
+                  "kinds": {
+                    "documents": 279,
+                    "boards": 13835
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/",
+                      "files": 6,
+                      "add": 9949,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 279,
+                        "boards": 9670
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/",
+                      "files": 3,
+                      "add": 2364,
+                      "del": 45,
+                      "kinds": {
+                        "boards": 2409
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/94-bottools-and-magicbot/",
+                  "files": 4,
+                  "add": 648,
+                  "del": 151,
+                  "kinds": {
+                    "documents": 6,
+                    "boards": 793
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 11,
+              "add": 943,
+              "del": 413,
+              "kinds": {
+                "boards": 1356
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/configuration/",
+                  "files": 1,
+                  "add": 121,
+                  "del": 51,
+                  "kinds": {
+                    "boards": 172
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/ids-and-names/",
+                  "files": 1,
+                  "add": 121,
+                  "del": 51,
+                  "kinds": {
+                    "boards": 172
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/logging-events/",
+                  "files": 1,
+                  "add": 121,
+                  "del": 51,
+                  "kinds": {
+                    "boards": 172
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/settings/",
+                  "files": 1,
+                  "add": 121,
+                  "del": 51,
+                  "kinds": {
+                    "boards": 172
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/storage/",
+                  "files": 1,
+                  "add": 121,
+                  "del": 51,
+                  "kinds": {
+                    "boards": 172
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/text-codecs/",
+                  "files": 1,
+                  "add": 121,
+                  "del": 51,
+                  "kinds": {
+                    "boards": 172
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dokka/",
+              "files": 1,
+              "add": 17,
+              "del": 2,
+              "kinds": {
+                "documents": 19
+              },
+              "system": "build-and-ci-skeleton",
+              "children": [
+                {
+                  "path": "docs/dokka/styles/",
+                  "files": 1,
+                  "add": 17,
+                  "del": 2,
+                  "kinds": {
+                    "documents": 19
+                  },
+                  "system": "build-and-ci-skeleton"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 2,
+          "add": 62,
+          "del": 2,
+          "kinds": {
+            "tests": 57,
+            "build": 7
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 1,
+              "add": 57,
+              "del": 0,
+              "kinds": {
+                "tests": 57
+              },
+              "system": "build-and-ci-skeleton",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 1,
+                  "add": 57,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 57
+                  },
+                  "system": "build-and-ci-skeleton",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 1,
+                      "add": 57,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 57
+                      },
+                      "system": "build-and-ci-skeleton"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "website/",
+          "files": 1,
+          "add": 5,
+          "del": 1,
+          "kinds": {
+            "documents": 6
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "website/assets/",
+              "files": 1,
+              "add": 5,
+              "del": 1,
+              "kinds": {
+                "documents": 6
+              },
+              "system": "build-and-ci-skeleton"
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/dashboard.html",
+          "add": 7037,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/plan.js",
+          "add": 1318,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/plan.json",
+          "add": 1315,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/dashboard.html",
+          "add": 788,
+          "del": 15,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/plan.js",
+          "add": 788,
+          "del": 15,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/plan.json",
+          "add": 788,
+          "del": 15,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 623,
+          "del": 114,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 622,
+          "del": 113,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 622,
+          "del": 113,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 566,
+          "del": 40,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 545,
+          "del": 30,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 545,
+          "del": 30,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/94-bottools-and-magicbot/dashboard.html",
+          "add": 228,
+          "del": 57,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/94-bottools-and-magicbot/plan.js",
+          "add": 207,
+          "del": 47,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/94-bottools-and-magicbot/plan.json",
+          "add": 207,
+          "del": 47,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 169,
+          "del": 79,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/configuration/index.html",
+          "add": 121,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/ids-and-names/index.html",
+          "add": 121,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/logging-events/index.html",
+          "add": 121,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/settings/index.html",
+          "add": 121,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/storage/index.html",
+          "add": 121,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/text-codecs/index.html",
+          "add": 121,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/plan.md",
+          "add": 167,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/final-implementation.md",
+          "add": 83,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/buildlogic/HeaderStylesheetNonFunctionalTest.kt",
+          "add": 57,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 38,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/consequences.md",
+          "add": 29,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dokka/styles/dokka-styles.css",
+          "add": 17,
+          "del": 2,
+          "bin": false,
+          "kind": "documents",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/build.gradle.kts",
+          "add": 5,
+          "del": 2,
+          "bin": false,
+          "kind": "build",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 3,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/94-bottools-and-magicbot/consequences.md",
+          "add": 6,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "website/assets/styles.css",
+          "add": 5,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 4,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "build-and-ci-skeleton",
@@ -1794,10 +2368,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-27T17:16:38Z",
-    "updated": "2026-12-27T17:43:12Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-27T18:03:12Z",
+    "updated": "2026-12-27T18:03:12Z",
+    "detail": "Landed in PR #105.",
     "steps": [
       "sizing",
       "plan",
@@ -1810,9 +2384,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -1837,9 +2409,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-27T17:43:12Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-27T18:03:12Z"
     },
     "history": {
       "sizing": [
@@ -1969,6 +2540,98 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-27T17:16:38Z",
+          "ended": "2026-12-27T17:44:33Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-27T17:43:12Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-27T17:17:21Z",
+                "finished": "2026-12-27T17:21:21Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-27T17:21:21Z",
+                "finished": "2026-12-27T17:27:18Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-27T17:27:18Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-27T17:27:18Z",
+                "finished": "2026-12-27T17:32:07Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-27T17:32:07Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-27T17:32:55Z",
+                "finished": "2026-12-27T17:40:02Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-27T17:40:02Z",
+                "finished": "2026-12-27T17:43:12Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-27T17:44:33Z",
+          "ended": "2026-12-27T17:45:20Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-27T17:44:33Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-27T17:45:20Z",
+          "ended": "2026-12-27T18:03:12Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-27T17:58:21Z"
+          },
+          "detail": "Landed in PR #105."
+        }
       ]
     },
     "next": null,
@@ -2089,6 +2752,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-27",
       "ref": "plan.md",
       "note": "one change in one stage: the two stylesheets, their nonfunctional test and its inputs, and the changelog"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-27",
+      "ref": "PR #105",
+      "note": "merged as 576a1bd"
     }
   ],
   "trail": [
@@ -2167,6 +2837,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-27",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "Landed in PR #105, merge 576a1bd",
+      "ref": "PR #105"
     }
   ],
   "rows": [
@@ -2188,29 +2874,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "#83; the roadmap of #94, §10.1",
         "link": "../../../../94-bottools-and-magicbot/architecture.md#101-the-units-in-order"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "website/assets/styles.css"
-        ],
-        "statements": [
-          {
-            "text": "`.brand-mark` was given the cream outline as planned. In Chromium at 390 px and 1280 px, in both themes, \"SPARTAN\" can be read on the landing page's header.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance-and-measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance-and-measurements",
-              "heading": "Acceptance and measurements",
-              "paragraph": "Every requirement of the plan is met.",
-              "hash": "19e19f843e1c"
-            }
-          },
-          {
-            "text": "The logo file and the glow's declaration were left as they were.",
-            "state": "as-planned"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2278,7 +2941,30 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "summary": "The glow would keep its brightness, since the filter would work on the logo and nothing else.",
           "source": "plan.md, Risks"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "website/assets/styles.css"
+        ],
+        "statements": [
+          {
+            "text": "`.brand-mark` was given the cream outline as planned. In Chromium at 390 px and 1280 px, in both themes, \"SPARTAN\" can be read on the landing page's header.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance-and-measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance-and-measurements",
+              "heading": "Acceptance and measurements",
+              "paragraph": "Every requirement of the plan is met.",
+              "hash": "19e19f843e1c"
+            }
+          },
+          {
+            "text": "The logo file and the glow's declaration were left as they were.",
+            "state": "as-planned"
+          }
+        ]
+      }
     },
     {
       "id": "reference-logo",
@@ -2297,29 +2983,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "#83; the roadmap of #94, §10.1",
         "link": "../../../../94-bottools-and-magicbot/architecture.md#101-the-units-in-order"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "docs/dokka/styles/dokka-styles.css"
-        ],
-        "statements": [
-          {
-            "text": "The `.library-name--link:before` rule that paints the logo was given the same outline. In Chromium the word can be read on the reference's index and on a module's page, and at 390 px the logo's lower edge is whole.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance-and-measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance-and-measurements",
-              "heading": "Acceptance and measurements",
-              "paragraph": "Every requirement of the plan is met.",
-              "hash": "19e19f843e1c"
-            }
-          },
-          {
-            "text": "The rule of the same selector that sizes the logo was left as it was.",
-            "state": "as-planned"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2387,7 +3050,30 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "summary": "The glow would keep its brightness, since the filter would work on the logo and nothing else.",
           "source": "plan.md, Risks"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "docs/dokka/styles/dokka-styles.css"
+        ],
+        "statements": [
+          {
+            "text": "The `.library-name--link:before` rule that paints the logo was given the same outline. In Chromium the word can be read on the reference's index and on a module's page, and at 390 px the logo's lower edge is whole.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance-and-measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance-and-measurements",
+              "heading": "Acceptance and measurements",
+              "paragraph": "Every requirement of the plan is met.",
+              "hash": "19e19f843e1c"
+            }
+          },
+          {
+            "text": "The rule of the same selector that sizes the logo was left as it was.",
+            "state": "as-planned"
+          }
+        ]
+      }
     },
     {
       "id": "version-row",
@@ -2406,40 +3092,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "#85; the roadmap of #94, §10.4",
         "link": "../../../../94-bottools-and-magicbot/architecture.md#104-what-changes-in-the-issues-that-exist"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "docs/dokka/styles/dokka-styles.css"
-        ],
-        "statements": [
-          {
-            "text": "`.library-version` was given a transparent background. At 390 px the version stands on the header's wash, where it stood on black.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance-and-measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance-and-measurements",
-              "heading": "Acceptance and measurements",
-              "paragraph": "Every requirement of the plan is met.",
-              "hash": "19e19f843e1c"
-            }
-          },
-          {
-            "text": "`.navigation-controls` was given a transparent background. At 390 px the theme and search buttons stand on the header's wash, where they stood on a flat block of the page's text colour.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance-and-measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance-and-measurements",
-              "heading": "Acceptance and measurements",
-              "paragraph": "Every requirement of the plan is met.",
-              "hash": "19e19f843e1c"
-            }
-          },
-          {
-            "text": "Both rules were placed after `.library-name--link:hover`, outside any media query.",
-            "state": "as-planned"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2513,7 +3165,41 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "summary": "The one rule that #85 proposes.",
           "source": "#85; plan.md, The API reference"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "docs/dokka/styles/dokka-styles.css"
+        ],
+        "statements": [
+          {
+            "text": "`.library-version` was given a transparent background. At 390 px the version stands on the header's wash, where it stood on black.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance-and-measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance-and-measurements",
+              "heading": "Acceptance and measurements",
+              "paragraph": "Every requirement of the plan is met.",
+              "hash": "19e19f843e1c"
+            }
+          },
+          {
+            "text": "`.navigation-controls` was given a transparent background. At 390 px the theme and search buttons stand on the header's wash, where they stood on a flat block of the page's text colour.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance-and-measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance-and-measurements",
+              "heading": "Acceptance and measurements",
+              "paragraph": "Every requirement of the plan is met.",
+              "hash": "19e19f843e1c"
+            }
+          },
+          {
+            "text": "Both rules were placed after `.library-name--link:hover`, outside any media query.",
+            "state": "as-planned"
+          }
+        ]
+      }
     },
     {
       "id": "header-checks",
@@ -2530,70 +3216,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "`docs/dokka/styles/dokka-styles.css:64` — the logo is 56 pixels high, and below 900 pixels Dokka 2.3.0 gives the row that holds it 52"
         ],
         "source": "#83 and #85"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/buildlogic/HeaderStylesheetNonFunctionalTest.kt",
-          "build-logic/build.gradle.kts"
-        ],
-        "statements": [
-          {
-            "text": "`HeaderStylesheetNonFunctionalTest` was added with a case for the logo's outline in both stylesheets. It failed before the fix and passes after it.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#the-tests",
-            "excerpt": {
-              "ref": "final-implementation.md#the-tests",
-              "heading": "The tests",
-              "paragraph": "Nonfunctional set: `HeaderStylesheetNonFunctionalTest` in `build-logic`, with the cases `each rule that paints the logo outlines it in cream` and `the second row of the reference's header has no background of its own`. A comment in the first says how it tells the logo's two rules in the reference apart. · Its inputs: `nonfunctionalTest` takes both stylesheets as task inputs, and its description names them.",
-              "hash": "9c50097e335a"
-            }
-          },
-          {
-            "text": "Its second case checks that `.library-version` has a transparent background. It failed on that rule before the fix and passes after it.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#the-tests",
-            "excerpt": {
-              "ref": "final-implementation.md#the-tests",
-              "heading": "The tests",
-              "paragraph": "Nonfunctional set: `HeaderStylesheetNonFunctionalTest` in `build-logic`, with the cases `each rule that paints the logo outlines it in cream` and `the second row of the reference's header has no background of its own`. A comment in the first says how it tells the logo's two rules in the reference apart. · Its inputs: `nonfunctionalTest` takes both stylesheets as task inputs, and its description names them.",
-              "hash": "9c50097e335a"
-            }
-          },
-          {
-            "text": "The same case checks `.navigation-controls` too. With that rule alone altered after the fix, the case failed.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#the-tests",
-            "excerpt": {
-              "ref": "final-implementation.md#the-tests",
-              "heading": "The tests",
-              "paragraph": "Nonfunctional set: `HeaderStylesheetNonFunctionalTest` in `build-logic`, with the cases `each rule that paints the logo outlines it in cream` and `the second row of the reference's header has no background of its own`. A comment in the first says how it tells the logo's two rules in the reference apart. · Its inputs: `nonfunctionalTest` takes both stylesheets as task inputs, and its description names them.",
-              "hash": "9c50097e335a"
-            }
-          },
-          {
-            "text": "Both stylesheets were made inputs of the `nonfunctionalTest` task: with nothing changed it is up to date, and after an edit to the reference's stylesheet it ran again.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#the-tests",
-            "excerpt": {
-              "ref": "final-implementation.md#the-tests",
-              "heading": "The tests",
-              "paragraph": "Nonfunctional set: `HeaderStylesheetNonFunctionalTest` in `build-logic`, with the cases `each rule that paints the logo outlines it in cream` and `the second row of the reference's header has no background of its own`. A comment in the first says how it tells the logo's two rules in the reference apart. · Its inputs: `nonfunctionalTest` takes both stylesheets as task inputs, and its description names them.",
-              "hash": "9c50097e335a"
-            }
-          },
-          {
-            "text": "Both headers were looked at in Chromium at 390 px and 1280 px, in the light and the dark theme.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#acceptance-and-measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#acceptance-and-measurements",
-              "heading": "Acceptance and measurements",
-              "paragraph": "Every requirement of the plan is met.",
-              "hash": "19e19f843e1c"
-            }
-          }
-        ]
       },
       "options": [
         {
@@ -2697,6 +3319,70 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, Regression test and Risks",
         "link": "plan.md#regression-test"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/buildlogic/HeaderStylesheetNonFunctionalTest.kt",
+          "build-logic/build.gradle.kts"
+        ],
+        "statements": [
+          {
+            "text": "`HeaderStylesheetNonFunctionalTest` was added with a case for the logo's outline in both stylesheets. It failed before the fix and passes after it.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-tests",
+            "excerpt": {
+              "ref": "final-implementation.md#the-tests",
+              "heading": "The tests",
+              "paragraph": "Nonfunctional set: `HeaderStylesheetNonFunctionalTest` in `build-logic`, with the cases `each rule that paints the logo outlines it in cream` and `the second row of the reference's header has no background of its own`. A comment in the first says how it tells the logo's two rules in the reference apart. · Its inputs: `nonfunctionalTest` takes both stylesheets as task inputs, and its description names them.",
+              "hash": "9c50097e335a"
+            }
+          },
+          {
+            "text": "Its second case checks that `.library-version` has a transparent background. It failed on that rule before the fix and passes after it.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-tests",
+            "excerpt": {
+              "ref": "final-implementation.md#the-tests",
+              "heading": "The tests",
+              "paragraph": "Nonfunctional set: `HeaderStylesheetNonFunctionalTest` in `build-logic`, with the cases `each rule that paints the logo outlines it in cream` and `the second row of the reference's header has no background of its own`. A comment in the first says how it tells the logo's two rules in the reference apart. · Its inputs: `nonfunctionalTest` takes both stylesheets as task inputs, and its description names them.",
+              "hash": "9c50097e335a"
+            }
+          },
+          {
+            "text": "The same case checks `.navigation-controls` too. With that rule alone altered after the fix, the case failed.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-tests",
+            "excerpt": {
+              "ref": "final-implementation.md#the-tests",
+              "heading": "The tests",
+              "paragraph": "Nonfunctional set: `HeaderStylesheetNonFunctionalTest` in `build-logic`, with the cases `each rule that paints the logo outlines it in cream` and `the second row of the reference's header has no background of its own`. A comment in the first says how it tells the logo's two rules in the reference apart. · Its inputs: `nonfunctionalTest` takes both stylesheets as task inputs, and its description names them.",
+              "hash": "9c50097e335a"
+            }
+          },
+          {
+            "text": "Both stylesheets were made inputs of the `nonfunctionalTest` task: with nothing changed it is up to date, and after an edit to the reference's stylesheet it ran again.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#the-tests",
+            "excerpt": {
+              "ref": "final-implementation.md#the-tests",
+              "heading": "The tests",
+              "paragraph": "Nonfunctional set: `HeaderStylesheetNonFunctionalTest` in `build-logic`, with the cases `each rule that paints the logo outlines it in cream` and `the second row of the reference's header has no background of its own`. A comment in the first says how it tells the logo's two rules in the reference apart. · Its inputs: `nonfunctionalTest` takes both stylesheets as task inputs, and its description names them.",
+              "hash": "9c50097e335a"
+            }
+          },
+          {
+            "text": "Both headers were looked at in Chromium at 390 px and 1280 px, in the light and the dark theme.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#acceptance-and-measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#acceptance-and-measurements",
+              "heading": "Acceptance and measurements",
+              "paragraph": "Every requirement of the plan is met.",
+              "hash": "19e19f843e1c"
+            }
+          }
+        ]
       }
     },
     {
@@ -2715,22 +3401,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "the roadmap of #94, §10.5",
         "link": "../../../../94-bottools-and-magicbot/architecture.md#105-the-releases-and-what-waits-for-each"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "files": [
-          "CHANGELOG.md"
-        ],
-        "statements": [
-          {
-            "text": "`CHANGELOG.md` was given the two entries under `## [Unreleased]`, `### Fixed`, one for the logo and one for the second row.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The version was left at `1.0.0-SNAPSHOT`, with nothing released.",
-            "state": "as-planned"
-          }
-        ]
       },
       "options": [
         {
@@ -2783,6 +3453,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "risks": [],
         "source": "plan.md, The changelog and Version control",
         "link": "plan.md#the-changelog"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "statements": [
+          {
+            "text": "`CHANGELOG.md` was given the two entries under `## [Unreleased]`, `### Fixed`, one for the logo and one for the second row.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The version was left at `1.0.0-SNAPSHOT`, with nothing released.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2800,10 +3486,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "#83 — it names the shared theme as what replaces this copy later"
         ],
         "source": "#83"
-      },
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Left to SpartanLaboratories/SpartanLabsBuildFramework#22, still open. Before the shared theme replaces this copy, it has to carry the logo's outline and both transparent rules."
       },
       "options": [
         {
@@ -2839,6 +3521,16 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, Non-goals and Risks",
         "link": "plan.md#non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The shared theme was left to SpartanLaboratories/SpartanLabsBuildFramework#22, still open, and this change corrected this repository's copy alone. Before the shared theme replaces the copy, it has to carry the logo's outline and both transparent rules.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2891,14 +3583,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "link": "plan.md#non-goals"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #104, together with the version's text, which starts at the screen's left edge on the header's second row."
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The logo's upper edge was left as it was: `--dokka-logo-height` is still 56 px, and below 900 px the page's edge still cuts off the top 1.4 px of the drawing. It was filed as #104, together with the version's text, which starts at the screen's left edge on the header's second row.",
+            "state": "as-planned"
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "A bug fix of the look of two headers, with no change to the public API. The site and the API reference are published again when it lands. No library version moves and nothing is released.",
+    "basis": "as-built",
+    "summary": "A bug fix of the look of two headers, with no change to the public API. \"SPARTAN\" can now be read on both, and the API reference's narrow header shows no flat blocks. As the plan foresaw, the smaller word \"LABORATORIES\" has less contrast than before. The site and the reference were published again at the merge; no library version moves and nothing is released.",
     "none": null,
     "release": {
       "bump": "none",
@@ -2935,8 +3633,167 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "adaptation": [],
     "api": [],
     "conversion": [],
-    "source": "plan.md, Requirements, Risks and Version control",
-    "link": "plan.md#risks"
+    "source": "final-implementation.md, Acceptance and measurements; the consequences of Phase 1, §5 and §6",
+    "link": "final-implementation.md#acceptance-and-measurements",
+    "dump": {
+      "computed": {
+        "base": "14b0a0e",
+        "merge": "576a1bd",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": false,
+          "before": {
+            "lines": 769,
+            "classes": 86,
+            "members": 511
+          },
+          "after": {
+            "lines": 769,
+            "classes": 86,
+            "members": 511
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-27T17:16:38Z",
@@ -3078,7 +3935,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 </script>
 <!-- The plan's forms of the Source Tab, rendered from plan.md at every embed (plan/scripts/sourceviews.js). Do not edit here: re-embed. -->
 <script type="application/json" id="plandoc">
-{"v":1,"doc":"plan.md","forms":[{"form":"plain","label":"Plan","html":"\u003cdiv class=\"pdv pdv-form pdv-plain\" id=\"pdv-plain\" role=\"tabpanel\" aria-labelledby=\"pdv-tab-plain\" tabindex=\"-1\" hidden>\u003cdiv class=\"paper pdv-doc\">\n\u003ch1 id=\"pdv-p-the-dark-headers-the-logos-word-and-the-narrow-headers-second-row--plan\">\u003ca class=\"anchor\" href=\"#pdv-p-the-dark-headers-the-logos-word-and-the-narrow-headers-second-row--plan\" aria-label=\"Link to this section\">#\u003c/a>The dark headers: the logo's word and the narrow header's second row — plan\u003c/h1>\n\u003ch2 id=\"pdv-p-association\">\u003ca class=\"anchor\" href=\"#pdv-p-association\" aria-label=\"Link to this section\">#\u003c/a>Association\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>Covers:\u003c/strong> \u003ca href=\"https://github.com/SpartanLaboratories/KotlinBottools/issues/83\" target=\"_blank\" rel=\"noopener\">SpartanLaboratories/KotlinBottools#83\u003c/a>, \u003cem>&quot;The word &quot;SPARTAN&quot; in the current logo cannot be read on the site's and the API reference's dark headers&quot;\u003c/em>, and \u003ca href=\"https://github.com/SpartanLaboratories/KotlinBottools/issues/85\" target=\"_blank\" rel=\"noopener\">#85\u003c/a>, \u003cem>&quot;The Dokka theme leaves the version row black in the API reference's header on narrow screens&quot;\u003c/em>, which the same change closes.\u003c/li>\u003cli>\u003cstrong>Corrects:\u003c/strong> the header themes built for \u003ca href=\"https://github.com/SpartanLaboratories/KotlinBottools/issues/29\" target=\"_blank\" rel=\"noopener\">#29\u003c/a> (\u003ca href=\"../plan.md\">its plan\u003c/a>).\u003c/li>\u003cli>\u003cstrong>Architecture:\u003c/strong> none of its own. The fix is unit \u003ccode>site-headers\u003c/code> of the \u003ca href=\"../../../../94-bottools-and-magicbot/architecture.md#101-the-units-in-order\">roadmap of #94\u003c/a>, and it needs no other unit.\u003c/li>\u003cli>\u003cstrong>Branch:\u003c/strong> \u003ccode>fix/issue-83-site-headers\u003c/code>, from \u003ccode>main\u003c/code>; this plan is committed on it with the fix.\u003c/li>\u003cli>\u003cstrong>Status:\u003c/strong> planning only.\u003c/li>\u003cli>\u003cstrong>Version:\u003c/strong> unchanged, \u003ccode>1.0.0-SNAPSHOT\u003c/code>; nothing is released. \u003ccode>pages.yml\u003c/code> republishes the site and the reference when the change lands on \u003ccode>main\u003c/code>.\u003c/li>\u003c/ul>\n\u003chr>\n\u003ch2 id=\"pdv-p-requirements\">\u003ca class=\"anchor\" href=\"#pdv-p-requirements\" aria-label=\"Link to this section\">#\u003c/a>Requirements\u003c/h2>\n\u003cul>\u003cli>On the dark headers of the landing page and of the API reference, the logo has a cream outline that follows its shape, so that its navy word &quot;SPARTAN&quot; can be read.\u003c/li>\u003cli>Below 900 px, the second row of the API reference's header, the version and the theme and search buttons, stands on the header's own wash, with no flat block behind either.\u003c/li>\u003cli>At a phone's width the logo's lower edge is whole.\u003c/li>\u003cli>The logo file, the glow's declaration, the public API and the version do not change.\u003c/li>\u003c/ul>\n\u003chr>\n\u003ch2 id=\"pdv-p-root-cause\">\u003ca class=\"anchor\" href=\"#pdv-p-root-cause\" aria-label=\"Link to this section\">#\u003c/a>Root cause\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>The word.\u003c/strong> The only thing either stylesheet puts behind the logo is a round glow that ends at the box's nearest side, \u003ccode>radial-gradient(circle closest-side, …, transparent 100%)\u003c/code>: \u003ccode>website/assets/styles.css:35\u003c/code> and \u003ccode>:68\u003c/code>, painted by \u003ccode>.brand-mark\u003c/code> (\u003ccode>:144-147\u003c/code>); \u003ccode>docs/dokka/styles/dokka-styles.css:208\u003c/code> and \u003ccode>:216\u003c/code>, painted by \u003ccode>.library-name--link:before\u003c/code> (\u003ccode>:228-234\u003c/code>). The logo in use since commit \u003ccode>20fd0cd\u003c/code> fills its square (opaque from 6% to 94% of its width; the one before it, from 13% to 87%), so the ends of &quot;SPARTAN&quot; stand outside the circle, on a header nearly as dark as the letters.\u003c/li>\u003cli>\u003cstrong>The two blocks.\u003c/strong> Below 900 px, Dokka 2.3.0's \u003ccode>ui-kit.min.css\u003c/code> paints both elements of the header's second row flat: \u003ccode>.library-version\u003c/code> in \u003ccode>var(--color-b100)\u003c/code>, which is \u003ccode>#000\u003c/code>, and \u003ccode>.navigation-controls\u003c/code> in \u003ccode>var(--color-text)\u003c/code>, which this theme sets to \u003ccode>#14202e\u003c/code> (\u003ccode>dokka-styles.css:39\u003c/code>). \u003ccode>dokka-styles.css\u003c/code> has no rule for either element.\u003c/li>\u003c/ul>\n\u003chr>\n\u003ch2 id=\"pdv-p-fix\">\u003ca class=\"anchor\" href=\"#pdv-p-fix\" aria-label=\"Link to this section\">#\u003c/a>Fix\u003c/h2>\n\u003ch3 id=\"pdv-p-the-landing-page\">\u003ca class=\"anchor\" href=\"#pdv-p-the-landing-page\" aria-label=\"Link to this section\">#\u003c/a>The landing page\u003c/h3>\n\u003cp>In \u003ccode>website/assets/styles.css\u003c/code>, \u003ccode>.brand-mark\u003c/code> gains the declaration below, and the comment above it (\u003ccode>:143\u003c/code>) says that the\noutline keeps the navy lettering legible.\u003c/p>\n\u003cpre>\u003ccode class=\"lang-css\">filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9));\u003c/code>\u003c/pre>\n\u003ch3 id=\"pdv-p-the-api-reference\">\u003ca class=\"anchor\" href=\"#pdv-p-the-api-reference\" aria-label=\"Link to this section\">#\u003c/a>The API reference\u003c/h3>\n\u003cp>All in \u003ccode>docs/dokka/styles/dokka-styles.css\u003c/code>.\u003c/p>\n\u003cul>\u003cli>The same declaration goes into the \u003ccode>.library-name--link:before\u003c/code> rule that paints the logo (\u003ccode>:228\u003c/code>), not the one that sizes it (\u003ccode>:116\u003c/code>). The comment above the rule and the backgrounds region's line on the logo (\u003ccode>:201\u003c/code>) name the outline.\u003c/li>\u003cli>Two new rules follow \u003ccode>.library-name--link:hover\u003c/code> (\u003ccode>:131-133\u003c/code>), outside any media query. ui-kit's rules have the same specificity and this sheet is linked after them; from 900 px up neither element has a background to lose.\u003c/li>\u003c/ul>\n\u003cpre>\u003ccode class=\"lang-css\">/* Below 900px Dokka moves the version to the header's second row and paints it black; the header shows through instead. */\n.library-version {\n    background: transparent;\n}\n\n/* Below 900px Dokka also paints the buttons beside it flat, in the page's text colour; the header shows through instead. */\n.navigation-controls {\n    background: transparent;\n}\u003c/code>\u003c/pre>\n\u003ch3 id=\"pdv-p-the-changelog\">\u003ca class=\"anchor\" href=\"#pdv-p-the-changelog\" aria-label=\"Link to this section\">#\u003c/a>The changelog\u003c/h3>\n\u003cp>\u003ccode>CHANGELOG.md\u003c/code> gains two entries under \u003ccode>## [Unreleased]\u003c/code>, \u003ccode>### Fixed\u003c/code>:\u003c/p>\n\u003cul>\u003cli>&quot;The project site and the API reference: the header's logo has a cream outline, so that its word &quot;SPARTAN&quot; can be read on the dark header.&quot;\u003c/li>\u003cli>&quot;The API reference: below 900 px the version and the theme and search buttons in the header no longer stand on flat blocks.&quot;\u003c/li>\u003c/ul>\n\u003cp>No README changes.\u003c/p>\n\u003chr>\n\u003ch2 id=\"pdv-p-regression-test\">\u003ca class=\"anchor\" href=\"#pdv-p-regression-test\" aria-label=\"Link to this section\">#\u003c/a>Regression test\u003c/h2>\n\u003cp>Set: nonfunctional (accessibility). Package: \u003ccode>com.spartanlabs.testing.nonfunctional.bottools.buildlogic\u003c/code>. New file:\n\u003ccode>build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/buildlogic/HeaderStylesheetNonFunctionalTest.kt\u003c/code>.\nIt reads the two stylesheets, \u003ccode>site\u003c/code> and \u003ccode>reference\u003c/code>, with \u003ccode>ModuleSource.rootFile\u003c/code>, without their carriage returns.\u003c/p>\n\u003cpre>\u003ccode class=\"lang-kotlin\">// The declarations of each rule whose selector is exactly [selector] and starts its line.\nprivate fun rules(css: String, selector: String): List&lt;String&gt; =\n    Regex(&quot;&quot;&quot;(?m)^${Regex.escape(selector)} \\{([^}]*)\\}&quot;&quot;&quot;).findAll(css).map { it.groupValues[1] }.toList()\n\n@Test\nfun `each rule that paints the logo outlines it in cream`() {\n    val painted = rules(site, &quot;.brand-mark&quot;) +\n        rules(reference, &quot;.library-name--link:before&quot;).filter { &quot;--dokka-logo-image-url&quot; in it }\n\n    assertEquals(2, painted.size, &quot;one rule in each stylesheet paints the logo&quot;)\n    painted.forEach { assertContains(it, &quot;filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9));&quot;) }\n}\n\n@Test\nfun `the second row of the reference's header has no background of its own`() {\n    listOf(&quot;.library-version&quot;, &quot;.navigation-controls&quot;).forEach { selector -&gt;\n        assertTrue(\n            rules(reference, selector).any { &quot;background: transparent;&quot; in it },\n            &quot;$selector keeps the background Dokka gives it below 900px&quot;,\n        )\n    }\n}\u003c/code>\u003c/pre>\n\u003cp>Both fail today. The class KDoc lists the two behaviours.\u003c/p>\n\u003cp>The \u003ccode>nonfunctionalTest\u003c/code> task in \u003ccode>build-logic/build.gradle.kts\u003c/code> takes the stylesheets as inputs; without this, an edit to one\nleaves the task up to date. Its description and the comment above its inputs name them.\u003c/p>\n\u003cpre>\u003ccode class=\"lang-kotlin\">inputs.files(&quot;../website/assets/styles.css&quot;, &quot;../docs/dokka/styles/dokka-styles.css&quot;)\n    .withPropertyName(&quot;headerStylesheets&quot;).withPathSensitivity(PathSensitivity.RELATIVE)\u003c/code>\u003c/pre>\n\u003cp>Run: \u003ccode>./gradlew -p build-logic nonfunctionalTest --tests &quot;*HeaderStylesheetNonFunctionalTest&quot;\u003c/code>.\u003c/p>\n\u003cp>The test holds the declarations, not what they look like. Both headers are also looked at in a browser, at 390 px and at a\ndesktop width: on the site assembled as \u003ccode>website/README.md\u003c/code> says, and on the reference that\n\u003ccode>./gradlew dokkaGeneratePublicationHtml\u003c/code> writes.\u003c/p>\n\u003chr>\n\u003ch2 id=\"pdv-p-risks\">\u003ca class=\"anchor\" href=\"#pdv-p-risks\" aria-label=\"Link to this section\">#\u003c/a>Risks\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>Contrast of the two words\u003c/strong>, letters against the pixels around them, on both headers in Chromium. &quot;SPARTAN&quot; goes from about 1.0:1 at its ends and 1.3:1 in its middle to between 2.7:1 and 4.1:1. &quot;LABORATORIES&quot;, the smallest lettering, goes from 3.3:1 or more down to between 1.5:1 and 1.9:1.\u003c/li>\u003cli>\u003cstrong>The glow brightens too.\u003c/strong> The filter works on everything the element paints, the glow included: at its centre \u003ccode>rgb(183, 177, 164)\u003c/code> becomes \u003ccode>rgb(219, 209, 189)\u003c/code>, and 17 px out \u003ccode>rgb(69, 67, 68)\u003c/code> becomes \u003ccode>rgb(111, 105, 99)\u003c/code>. Filtering the logo alone would need the glow moved to another element in both headers.\u003c/li>\u003cli>\u003cstrong>The lower edge at phone width.\u003c/strong> The 56 px logo reaches 2 px into the version row of the reference's header and is painted above it, so its lower edge and outline are whole.\u003c/li>\u003cli>\u003cstrong>Copies of the theme.\u003c/strong> MagicBot's site takes its theme from here: the declarations stand in the stylesheets themselves, and nothing in the build adds them. The change that replaces this copy with the shared theme moves or removes the test.\u003c/li>\u003c/ul>\n\u003chr>\n\u003ch2 id=\"pdv-p-non-goals\">\u003ca class=\"anchor\" href=\"#pdv-p-non-goals\" aria-label=\"Link to this section\">#\u003c/a>Non-goals\u003c/h2>\n\u003cul>\u003cli>The shared Dokka theme of SpartanLabsBuildFramework (\u003ca href=\"https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/22\" target=\"_blank\" rel=\"noopener\">#22\u003c/a>), which is to replace this copy: the same outline is a change in that repository.\u003c/li>\u003cli>The logo file, the glow and the header colours.\u003c/li>\u003cli>Below 900 px the top 1.4 px of the logo's drawing lie above the page's edge, because the 56 px logo is centred in a 52 px row. Neither issue covers it; it is a follow-up.\u003c/li>\u003c/ul>\n\u003chr>\n\u003ch2 id=\"pdv-p-version-control\">\u003ca class=\"anchor\" href=\"#pdv-p-version-control\" aria-label=\"Link to this section\">#\u003c/a>Version control\u003c/h2>\n\u003cp>Branch \u003ccode>fix/issue-83-site-headers\u003c/code>. One \u003ccode>fix(site):\u003c/code> change: the two stylesheets, the test and its input, the CHANGELOG\nentries and this plan. It closes #83 and #85. No version bump.\u003c/p>\n\u003c/div>\u003c/div>"},{"form":"annotated","label":"Annotated plan","html":"\u003cdiv class=\"pdv pdv-form pdv-annotated\" id=\"pdv-annotated\" role=\"tabpanel\" aria-labelledby=\"pdv-tab-annotated\" tabindex=\"-1\" hidden>\u003cdiv class=\"form-head\">\u003cp class=\"lede\">The plan as a document, with a margin Card beside the paragraph each decided statement of the board points at, saying what was built for it.\u003c/p>\u003cp class=\"summary\">\u003cb>16\u003c/b> decided statements: \u003cb>14\u003c/b> answered (\u003cb>14\u003c/b> built as planned, \u003cb>0\u003c/b> amended, \u003cb>0\u003c/b> changed course), \u003cb>2\u003c/b> not answered yet. Of the answered, \u003cb>14\u003c/b> stand at the paragraph the board quotes, \u003cb>0\u003c/b> at their section only. \u003cb>0\u003c/b> of \u003cb>0\u003c/b> recorded departures shown.\u003c/p>\u003cdiv class=\"legend\" role=\"note\" aria-label=\"Legend\">\u003cspan class=\"legend-entry\">\u003ci class=\"sw good\" aria-hidden=\"true\">✓\u003c/i> built as planned: one folded line, opened for what was built\u003c/span>\u003cspan class=\"legend-entry\">\u003ci class=\"sw warning\" aria-hidden=\"true\">+\u003c/i> amended: built as decided, with changes made in implementation or review\u003c/span>\u003cspan class=\"legend-entry\">\u003ci class=\"sw serious\" aria-hidden=\"true\">≠\u003c/i> changed course: the decision itself changed, with its departures\u003c/span>\u003cspan class=\"legend-entry\">\u003ci class=\"rule warning\" aria-hidden=\"true\">\u003c/i> a paragraph with an amended or changed-course margin Card\u003c/span>\u003cspan class=\"legend-entry\">\u003ci class=\"sw num\" aria-hidden=\"true\">2\u003c/i> in the contents Panel: how many of those stand under the entry\u003c/span>\u003c/div>\u003c/div>\u003cdiv class=\"desk\">\u003cnav class=\"contents-panel\" aria-labelledby=\"pdv-a-contents\">\u003ch2 id=\"pdv-a-contents\">Contents\u003c/h2>\u003col class=\"entries\">\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-the-dark-headers-the-logos-word-and-the-narrow-headers-second-row--plan\" data-id=\"pdv-a-the-dark-headers-the-logos-word-and-the-narrow-headers-second-row--plan\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">The dark headers: the logo's word and the narrow header's second row — plan\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"contents-item\">\u003cbutton type=\"button\" class=\"contents-disclosure\" aria-expanded=\"false\" aria-controls=\"pdv-a-sub-1\" data-target=\"pdv-a-association\">\u003cspan class=\"chev\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Association\u003c/span>\u003c/button>\u003col class=\"subcontents\" id=\"pdv-a-sub-1\" hidden>\u003cli>\u003ca href=\"#pdv-a-association\" data-id=\"pdv-a-association\">\u003cspan class=\"t\">Start of the section\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-lead-1\" data-id=\"pdv-a-lead-1\">\u003cspan class=\"t\">Covers\u003c/span>\u003c/a>\u003c/li>\u003c/ol>\u003c/li>\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-requirements\" data-id=\"pdv-a-requirements\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Requirements\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"contents-item\">\u003cbutton type=\"button\" class=\"contents-disclosure\" aria-expanded=\"false\" aria-controls=\"pdv-a-sub-3\" data-target=\"pdv-a-root-cause\">\u003cspan class=\"chev\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Root cause\u003c/span>\u003c/button>\u003col class=\"subcontents\" id=\"pdv-a-sub-3\" hidden>\u003cli>\u003ca href=\"#pdv-a-root-cause\" data-id=\"pdv-a-root-cause\">\u003cspan class=\"t\">Start of the section\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-lead-2\" data-id=\"pdv-a-lead-2\">\u003cspan class=\"t\">The word\u003c/span>\u003c/a>\u003c/li>\u003c/ol>\u003c/li>\u003cli class=\"contents-item\">\u003cbutton type=\"button\" class=\"contents-disclosure\" aria-expanded=\"false\" aria-controls=\"pdv-a-sub-4\" data-target=\"pdv-a-fix\">\u003cspan class=\"chev\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Fix\u003c/span>\u003c/button>\u003col class=\"subcontents\" id=\"pdv-a-sub-4\" hidden>\u003cli>\u003ca href=\"#pdv-a-fix\" data-id=\"pdv-a-fix\">\u003cspan class=\"t\">Start of the section\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-the-landing-page\" data-id=\"pdv-a-the-landing-page\">\u003cspan class=\"t\">The landing page\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-the-api-reference\" data-id=\"pdv-a-the-api-reference\">\u003cspan class=\"t\">The API reference\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-the-changelog\" data-id=\"pdv-a-the-changelog\">\u003cspan class=\"t\">The changelog\u003c/span>\u003c/a>\u003c/li>\u003c/ol>\u003c/li>\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-regression-test\" data-id=\"pdv-a-regression-test\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Regression test\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"contents-item\">\u003cbutton type=\"button\" class=\"contents-disclosure\" aria-expanded=\"false\" aria-controls=\"pdv-a-sub-6\" data-target=\"pdv-a-risks\">\u003cspan class=\"chev\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Risks\u003c/span>\u003c/button>\u003col class=\"subcontents\" id=\"pdv-a-sub-6\" hidden>\u003cli>\u003ca href=\"#pdv-a-risks\" data-id=\"pdv-a-risks\">\u003cspan class=\"t\">Start of the section\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-lead-3\" data-id=\"pdv-a-lead-3\">\u003cspan class=\"t\">Contrast of the two words\u003c/span>\u003c/a>\u003c/li>\u003c/ol>\u003c/li>\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-non-goals\" data-id=\"pdv-a-non-goals\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Non-goals\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-version-control\" data-id=\"pdv-a-version-control\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Version control\u003c/span>\u003c/a>\u003c/li>\u003c/ol>\u003c/nav>\u003cdiv class=\"paper\">\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch1 id=\"pdv-a-the-dark-headers-the-logos-word-and-the-narrow-headers-second-row--plan\">\u003ca class=\"anchor\" href=\"#pdv-a-the-dark-headers-the-logos-word-and-the-narrow-headers-second-row--plan\" aria-label=\"Link to this section\">#\u003c/a>The dark headers: the logo's word and the narrow header's second row — plan\u003c/h1>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-association\">\u003ca class=\"anchor\" href=\"#pdv-a-association\" aria-label=\"Link to this section\">#\u003c/a>Association\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv id=\"pdv-a-lead-1\" class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>\u003cstrong>Covers:\u003c/strong> \u003ca href=\"https://github.com/SpartanLaboratories/KotlinBottools/issues/83\" target=\"_blank\" rel=\"noopener\">SpartanLaboratories/KotlinBottools#83\u003c/a>, \u003cem>&quot;The word &quot;SPARTAN&quot; in the current logo cannot be read on the site's and the API reference's dark headers&quot;\u003c/em>, and \u003ca href=\"https://github.com/SpartanLaboratories/KotlinBottools/issues/85\" target=\"_blank\" rel=\"noopener\">#85\u003c/a>, \u003cem>&quot;The Dokka theme leaves the version row black in the API reference's header on narrow screens&quot;\u003c/em>, which the same change closes.\u003c/li>\u003cli>\u003cstrong>Corrects:\u003c/strong> the header themes built for \u003ca href=\"https://github.com/SpartanLaboratories/KotlinBottools/issues/29\" target=\"_blank\" rel=\"noopener\">#29\u003c/a> (\u003ca href=\"../plan.md\">its plan\u003c/a>).\u003c/li>\u003cli>\u003cstrong>Architecture:\u003c/strong> none of its own. The fix is unit \u003ccode>site-headers\u003c/code> of the \u003ca href=\"../../../../94-bottools-and-magicbot/architecture.md#101-the-units-in-order\">roadmap of #94\u003c/a>, and it needs no other unit.\u003c/li>\u003cli>\u003cstrong>Branch:\u003c/strong> \u003ccode>fix/issue-83-site-headers\u003c/code>, from \u003ccode>main\u003c/code>; this plan is committed on it with the fix.\u003c/li>\u003cli>\u003cstrong>Status:\u003c/strong> planning only.\u003c/li>\u003cli>\u003cstrong>Version:\u003c/strong> unchanged, \u003ccode>1.0.0-SNAPSHOT\u003c/code>; nothing is released. \u003ccode>pages.yml\u003c/code> republishes the site and the reference when the change lands on \u003ccode>main\u003c/code>.\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-requirements\">\u003ca class=\"anchor\" href=\"#pdv-a-requirements\" aria-label=\"Link to this section\">#\u003c/a>Requirements\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>On the dark headers of the landing page and of the API reference, the logo has a cream outline that follows its shape, so that its navy word &quot;SPARTAN&quot; can be read.\u003c/li>\u003cli>Below 900 px, the second row of the API reference's header, the version and the theme and search buttons, stands on the header's own wash, with no flat block behind either.\u003c/li>\u003cli>At a phone's width the logo's lower edge is whole.\u003c/li>\u003cli>The logo file, the glow's declaration, the public API and the version do not change.\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-root-cause\">\u003ca class=\"anchor\" href=\"#pdv-a-root-cause\" aria-label=\"Link to this section\">#\u003c/a>Root cause\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv id=\"pdv-a-lead-2\" class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>\u003cstrong>The word.\u003c/strong> The only thing either stylesheet puts behind the logo is a round glow that ends at the box's nearest side, \u003ccode>radial-gradient(circle closest-side, …, transparent 100%)\u003c/code>: \u003ccode>website/assets/styles.css:35\u003c/code> and \u003ccode>:68\u003c/code>, painted by \u003ccode>.brand-mark\u003c/code> (\u003ccode>:144-147\u003c/code>); \u003ccode>docs/dokka/styles/dokka-styles.css:208\u003c/code> and \u003ccode>:216\u003c/code>, painted by \u003ccode>.library-name--link:before\u003c/code> (\u003ccode>:228-234\u003c/code>). The logo in use since commit \u003ccode>20fd0cd\u003c/code> fills its square (opaque from 6% to 94% of its width; the one before it, from 13% to 87%), so the ends of &quot;SPARTAN&quot; stand outside the circle, on a header nearly as dark as the letters.\u003c/li>\u003cli>\u003cstrong>The two blocks.\u003c/strong> Below 900 px, Dokka 2.3.0's \u003ccode>ui-kit.min.css\u003c/code> paints both elements of the header's second row flat: \u003ccode>.library-version\u003c/code> in \u003ccode>var(--color-b100)\u003c/code>, which is \u003ccode>#000\u003c/code>, and \u003ccode>.navigation-controls\u003c/code> in \u003ccode>var(--color-text)\u003c/code>, which this theme sets to \u003ccode>#14202e\u003c/code> (\u003ccode>dokka-styles.css:39\u003c/code>). \u003ccode>dokka-styles.css\u003c/code> has no rule for either element.\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-fix\">\u003ca class=\"anchor\" href=\"#pdv-a-fix\" aria-label=\"Link to this section\">#\u003c/a>Fix\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch3 id=\"pdv-a-the-landing-page\">\u003ca class=\"anchor\" href=\"#pdv-a-the-landing-page\" aria-label=\"Link to this section\">#\u003c/a>The landing page\u003c/h3>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>In \u003ccode>website/assets/styles.css\u003c/code>, \u003ccode>.brand-mark\u003c/code> gains the declaration below, and the comment above it (\u003ccode>:143\u003c/code>) says that the\noutline keeps the navy lettering legible.\u003c/p>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The logo in the landing page's header · 1\u003c/summary>\u003cp class=\"built\">\u003ccode>.brand-mark\u003c/code> was given the cream outline as planned. In Chromium at 390 px and 1280 px, in both themes, &quot;SPARTAN&quot; can be read on the landing page's header.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> \u003ccode>.brand-mark\u003c/code> in \u003ccode>website/assets/styles.css\u003c/code> gives the logo a cream outline with \u003ccode>filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9))\u003c/code>.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cpre>\u003ccode class=\"lang-css\">filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9));\u003c/code>\u003c/pre>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch3 id=\"pdv-a-the-api-reference\">\u003ca class=\"anchor\" href=\"#pdv-a-the-api-reference\" aria-label=\"Link to this section\">#\u003c/a>The API reference\u003c/h3>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>All in \u003ccode>docs/dokka/styles/dokka-styles.css\u003c/code>.\u003c/p>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The logo in the API reference's header · 1\u003c/summary>\u003cp class=\"built\">The \u003ccode>.library-name--link:before\u003c/code> rule that paints the logo was given the same outline. In Chromium the word can be read on the reference's index and on a module's page, and at 390 px the logo's lower edge is whole.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The \u003ccode>.library-name--link:before\u003c/code> rule that paints the logo takes the same outline.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The logo in the API reference's header · 2\u003c/summary>\u003cp class=\"built\">The rule of the same selector that sizes the logo was left as it was.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The rule of the same selector that sizes the logo is left as it is.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The version row on narrow screens · 1\u003c/summary>\u003cp class=\"built\">\u003ccode>.library-version\u003c/code> was given a transparent background. At 390 px the version stands on the header's wash, where it stood on black.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> \u003ccode>.library-version\u003c/code> gets \u003ccode>background: transparent\u003c/code>, so the header shows through behind the version below 900 px.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The version row on narrow screens · 2\u003c/summary>\u003cp class=\"built\">\u003ccode>.navigation-controls\u003c/code> was given a transparent background. At 390 px the theme and search buttons stand on the header's wash, where they stood on a flat block of the page's text colour.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> \u003ccode>.navigation-controls\u003c/code> gets \u003ccode>background: transparent\u003c/code>, so the header shows through behind the theme and search buttons below 900 px.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The version row on narrow screens · 3\u003c/summary>\u003cp class=\"built\">Both rules were placed after \u003ccode>.library-name--link:hover\u003c/code>, outside any media query.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> Both rules stand outside any media query, since from 900 px up neither element has a background.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>The same declaration goes into the \u003ccode>.library-name--link:before\u003c/code> rule that paints the logo (\u003ccode>:228\u003c/code>), not the one that sizes it (\u003ccode>:116\u003c/code>). The comment above the rule and the backgrounds region's line on the logo (\u003ccode>:201\u003c/code>) name the outline.\u003c/li>\u003cli>Two new rules follow \u003ccode>.library-name--link:hover\u003c/code> (\u003ccode>:131-133\u003c/code>), outside any media query. ui-kit's rules have the same specificity and this sheet is linked after them; from 900 px up neither element has a background to lose.\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cpre>\u003ccode class=\"lang-css\">/* Below 900px Dokka moves the version to the header's second row and paints it black; the header shows through instead. */\n.library-version {\n    background: transparent;\n}\n\n/* Below 900px Dokka also paints the buttons beside it flat, in the page's text colour; the header shows through instead. */\n.navigation-controls {\n    background: transparent;\n}\u003c/code>\u003c/pre>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch3 id=\"pdv-a-the-changelog\">\u003ca class=\"anchor\" href=\"#pdv-a-the-changelog\" aria-label=\"Link to this section\">#\u003c/a>The changelog\u003c/h3>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>\u003ccode>CHANGELOG.md\u003c/code> gains two entries under \u003ccode>## [Unreleased]\u003c/code>, \u003ccode>### Fixed\u003c/code>:\u003c/p>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The changelog · 1\u003c/summary>\u003cp class=\"built\">\u003ccode>CHANGELOG.md\u003c/code> was given the two entries under \u003ccode>## [Unreleased]\u003c/code>, \u003ccode>### Fixed\u003c/code>, one for the logo and one for the second row.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> \u003ccode>CHANGELOG.md\u003c/code> records both fixes under \u003ccode>## [Unreleased]\u003c/code>, \u003ccode>### Fixed\u003c/code>.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>&quot;The project site and the API reference: the header's logo has a cream outline, so that its word &quot;SPARTAN&quot; can be read on the dark header.&quot;\u003c/li>\u003cli>&quot;The API reference: below 900 px the version and the theme and search buttons in the header no longer stand on flat blocks.&quot;\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>No README changes.\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-regression-test\">\u003ca class=\"anchor\" href=\"#pdv-a-regression-test\" aria-label=\"Link to this section\">#\u003c/a>Regression test\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>Set: nonfunctional (accessibility). Package: \u003ccode>com.spartanlabs.testing.nonfunctional.bottools.buildlogic\u003c/code>. New file:\n\u003ccode>build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/buildlogic/HeaderStylesheetNonFunctionalTest.kt\u003c/code>.\nIt reads the two stylesheets, \u003ccode>site\u003c/code> and \u003ccode>reference\u003c/code>, with \u003ccode>ModuleSource.rootFile\u003c/code>, without their carriage returns.\u003c/p>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The check of the two headers, a phone's width included · 1\u003c/summary>\u003cp class=\"built\">\u003ccode>HeaderStylesheetNonFunctionalTest\u003c/code> was added with a case for the logo's outline in both stylesheets. It failed before the fix and passes after it.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> A nonfunctional test fails unless the rule of each stylesheet that paints the logo declares the outline.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The check of the two headers, a phone's width included · 2\u003c/summary>\u003cp class=\"built\">Its second case checks that \u003ccode>.library-version\u003c/code> has a transparent background. It failed on that rule before the fix and passes after it.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The same test class fails unless the API reference's \u003ccode>.library-version\u003c/code> rule sets a transparent background.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The check of the two headers, a phone's width included · 3\u003c/summary>\u003cp class=\"built\">The same case checks \u003ccode>.navigation-controls\u003c/code> too. With that rule alone altered after the fix, the case failed.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The same test class fails unless the API reference's \u003ccode>.navigation-controls\u003c/code> rule sets a transparent background.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The check of the two headers, a phone's width included · 4\u003c/summary>\u003cp class=\"built\">Both stylesheets were made inputs of the \u003ccode>nonfunctionalTest\u003c/code> task: with nothing changed it is up to date, and after an edit to the reference's stylesheet it ran again.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The \u003ccode>nonfunctionalTest\u003c/code> task takes both stylesheets as inputs, so an edit to either runs the test again.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The check of the two headers, a phone's width included · 5\u003c/summary>\u003cp class=\"built\">Both headers were looked at in Chromium at 390 px and 1280 px, in the light and the dark theme.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> Both headers are also looked at in a browser, at a phone's width and at a desktop width.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cpre>\u003ccode class=\"lang-kotlin\">// The declarations of each rule whose selector is exactly [selector] and starts its line.\nprivate fun rules(css: String, selector: String): List&lt;String&gt; =\n    Regex(&quot;&quot;&quot;(?m)^${Regex.escape(selector)} \\{([^}]*)\\}&quot;&quot;&quot;).findAll(css).map { it.groupValues[1] }.toList()\n\n@Test\nfun `each rule that paints the logo outlines it in cream`() {\n    val painted = rules(site, &quot;.brand-mark&quot;) +\n        rules(reference, &quot;.library-name--link:before&quot;).filter { &quot;--dokka-logo-image-url&quot; in it }\n\n    assertEquals(2, painted.size, &quot;one rule in each stylesheet paints the logo&quot;)\n    painted.forEach { assertContains(it, &quot;filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9));&quot;) }\n}\n\n@Test\nfun `the second row of the reference's header has no background of its own`() {\n    listOf(&quot;.library-version&quot;, &quot;.navigation-controls&quot;).forEach { selector -&gt;\n        assertTrue(\n            rules(reference, selector).any { &quot;background: transparent;&quot; in it },\n            &quot;$selector keeps the background Dokka gives it below 900px&quot;,\n        )\n    }\n}\u003c/code>\u003c/pre>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>Both fail today. The class KDoc lists the two behaviours.\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>The \u003ccode>nonfunctionalTest\u003c/code> task in \u003ccode>build-logic/build.gradle.kts\u003c/code> takes the stylesheets as inputs; without this, an edit to one\nleaves the task up to date. Its description and the comment above its inputs name them.\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cpre>\u003ccode class=\"lang-kotlin\">inputs.files(&quot;../website/assets/styles.css&quot;, &quot;../docs/dokka/styles/dokka-styles.css&quot;)\n    .withPropertyName(&quot;headerStylesheets&quot;).withPathSensitivity(PathSensitivity.RELATIVE)\u003c/code>\u003c/pre>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>Run: \u003ccode>./gradlew -p build-logic nonfunctionalTest --tests &quot;*HeaderStylesheetNonFunctionalTest&quot;\u003c/code>.\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>The test holds the declarations, not what they look like. Both headers are also looked at in a browser, at 390 px and at a\ndesktop width: on the site assembled as \u003ccode>website/README.md\u003c/code> says, and on the reference that\n\u003ccode>./gradlew dokkaGeneratePublicationHtml\u003c/code> writes.\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-risks\">\u003ca class=\"anchor\" href=\"#pdv-a-risks\" aria-label=\"Link to this section\">#\u003c/a>Risks\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv id=\"pdv-a-lead-3\" class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>\u003cstrong>Contrast of the two words\u003c/strong>, letters against the pixels around them, on both headers in Chromium. &quot;SPARTAN&quot; goes from about 1.0:1 at its ends and 1.3:1 in its middle to between 2.7:1 and 4.1:1. &quot;LABORATORIES&quot;, the smallest lettering, goes from 3.3:1 or more down to between 1.5:1 and 1.9:1.\u003c/li>\u003cli>\u003cstrong>The glow brightens too.\u003c/strong> The filter works on everything the element paints, the glow included: at its centre \u003ccode>rgb(183, 177, 164)\u003c/code> becomes \u003ccode>rgb(219, 209, 189)\u003c/code>, and 17 px out \u003ccode>rgb(69, 67, 68)\u003c/code> becomes \u003ccode>rgb(111, 105, 99)\u003c/code>. Filtering the logo alone would need the glow moved to another element in both headers.\u003c/li>\u003cli>\u003cstrong>The lower edge at phone width.\u003c/strong> The 56 px logo reaches 2 px into the version row of the reference's header and is painted above it, so its lower edge and outline are whole.\u003c/li>\u003cli>\u003cstrong>Copies of the theme.\u003c/strong> MagicBot's site takes its theme from here: the declarations stand in the stylesheets themselves, and nothing in the build adds them. The change that replaces this copy with the shared theme moves or removes the test.\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-non-goals\">\u003ca class=\"anchor\" href=\"#pdv-a-non-goals\" aria-label=\"Link to this section\">#\u003c/a>Non-goals\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>The shared Dokka theme of SpartanLabsBuildFramework (\u003ca href=\"https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/22\" target=\"_blank\" rel=\"noopener\">#22\u003c/a>), which is to replace this copy: the same outline is a change in that repository.\u003c/li>\u003cli>The logo file, the glow and the header colours.\u003c/li>\u003cli>Below 900 px the top 1.4 px of the logo's drawing lie above the page's edge, because the 56 px logo is centred in a 52 px row. Neither issue covers it; it is a follow-up.\u003c/li>\u003c/ul>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The logo in the landing page's header · 2\u003c/summary>\u003cp class=\"built\">The logo file and the glow's declaration were left as they were.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The logo file and the glow's declaration are not changed.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-version-control\">\u003ca class=\"anchor\" href=\"#pdv-a-version-control\" aria-label=\"Link to this section\">#\u003c/a>Version control\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>Branch \u003ccode>fix/issue-83-site-headers\u003c/code>. One \u003ccode>fix(site):\u003c/code> change: the two stylesheets, the test and its input, the CHANGELOG\nentries and this plan. It closes #83 and #85. No version bump.\u003c/p>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The changelog · 2\u003c/summary>\u003cp class=\"built\">The version was left at \u003ccode>1.0.0-SNAPSHOT\u003c/code>, with nothing released.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The version stays \u003ccode>1.0.0-SNAPSHOT\u003c/code> and nothing is released.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\u003c/div>\u003c/div>\u003c/div>"}]}
+{"v":1,"doc":"plan.md","forms":[{"form":"plain","label":"Plan","html":"\u003cdiv class=\"pdv pdv-form pdv-plain\" id=\"pdv-plain\" role=\"tabpanel\" aria-labelledby=\"pdv-tab-plain\" tabindex=\"-1\" hidden>\u003cdiv class=\"paper pdv-doc\">\n\u003ch1 id=\"pdv-p-the-dark-headers-the-logos-word-and-the-narrow-headers-second-row--plan\">\u003ca class=\"anchor\" href=\"#pdv-p-the-dark-headers-the-logos-word-and-the-narrow-headers-second-row--plan\" aria-label=\"Link to this section\">#\u003c/a>The dark headers: the logo's word and the narrow header's second row — plan\u003c/h1>\n\u003ch2 id=\"pdv-p-association\">\u003ca class=\"anchor\" href=\"#pdv-p-association\" aria-label=\"Link to this section\">#\u003c/a>Association\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>Covers:\u003c/strong> \u003ca href=\"https://github.com/SpartanLaboratories/KotlinBottools/issues/83\" target=\"_blank\" rel=\"noopener\">SpartanLaboratories/KotlinBottools#83\u003c/a>, \u003cem>&quot;The word &quot;SPARTAN&quot; in the current logo cannot be read on the site's and the API reference's dark headers&quot;\u003c/em>, and \u003ca href=\"https://github.com/SpartanLaboratories/KotlinBottools/issues/85\" target=\"_blank\" rel=\"noopener\">#85\u003c/a>, \u003cem>&quot;The Dokka theme leaves the version row black in the API reference's header on narrow screens&quot;\u003c/em>, which the same change closes.\u003c/li>\u003cli>\u003cstrong>Corrects:\u003c/strong> the header themes built for \u003ca href=\"https://github.com/SpartanLaboratories/KotlinBottools/issues/29\" target=\"_blank\" rel=\"noopener\">#29\u003c/a> (\u003ca href=\"../plan.md\">its plan\u003c/a>).\u003c/li>\u003cli>\u003cstrong>Architecture:\u003c/strong> none of its own. The fix is unit \u003ccode>site-headers\u003c/code> of the \u003ca href=\"../../../../94-bottools-and-magicbot/architecture.md#101-the-units-in-order\">roadmap of #94\u003c/a>, and it needs no other unit.\u003c/li>\u003cli>\u003cstrong>Branch:\u003c/strong> \u003ccode>fix/issue-83-site-headers\u003c/code>, from \u003ccode>main\u003c/code>; this plan is committed on it with the fix.\u003c/li>\u003cli>\u003cstrong>Status:\u003c/strong> planning only.\u003c/li>\u003cli>\u003cstrong>Version:\u003c/strong> unchanged, \u003ccode>1.0.0-SNAPSHOT\u003c/code>; nothing is released. \u003ccode>pages.yml\u003c/code> republishes the site and the reference when the change lands on \u003ccode>main\u003c/code>.\u003c/li>\u003c/ul>\n\u003chr>\n\u003ch2 id=\"pdv-p-requirements\">\u003ca class=\"anchor\" href=\"#pdv-p-requirements\" aria-label=\"Link to this section\">#\u003c/a>Requirements\u003c/h2>\n\u003cul>\u003cli>On the dark headers of the landing page and of the API reference, the logo has a cream outline that follows its shape, so that its navy word &quot;SPARTAN&quot; can be read.\u003c/li>\u003cli>Below 900 px, the second row of the API reference's header, the version and the theme and search buttons, stands on the header's own wash, with no flat block behind either.\u003c/li>\u003cli>At a phone's width the logo's lower edge is whole.\u003c/li>\u003cli>The logo file, the glow's declaration, the public API and the version do not change.\u003c/li>\u003c/ul>\n\u003chr>\n\u003ch2 id=\"pdv-p-root-cause\">\u003ca class=\"anchor\" href=\"#pdv-p-root-cause\" aria-label=\"Link to this section\">#\u003c/a>Root cause\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>The word.\u003c/strong> The only thing either stylesheet puts behind the logo is a round glow that ends at the box's nearest side, \u003ccode>radial-gradient(circle closest-side, …, transparent 100%)\u003c/code>: \u003ccode>website/assets/styles.css:35\u003c/code> and \u003ccode>:68\u003c/code>, painted by \u003ccode>.brand-mark\u003c/code> (\u003ccode>:144-147\u003c/code>); \u003ccode>docs/dokka/styles/dokka-styles.css:208\u003c/code> and \u003ccode>:216\u003c/code>, painted by \u003ccode>.library-name--link:before\u003c/code> (\u003ccode>:228-234\u003c/code>). The logo in use since commit \u003ccode>20fd0cd\u003c/code> fills its square (opaque from 6% to 94% of its width; the one before it, from 13% to 87%), so the ends of &quot;SPARTAN&quot; stand outside the circle, on a header nearly as dark as the letters.\u003c/li>\u003cli>\u003cstrong>The two blocks.\u003c/strong> Below 900 px, Dokka 2.3.0's \u003ccode>ui-kit.min.css\u003c/code> paints both elements of the header's second row flat: \u003ccode>.library-version\u003c/code> in \u003ccode>var(--color-b100)\u003c/code>, which is \u003ccode>#000\u003c/code>, and \u003ccode>.navigation-controls\u003c/code> in \u003ccode>var(--color-text)\u003c/code>, which this theme sets to \u003ccode>#14202e\u003c/code> (\u003ccode>dokka-styles.css:39\u003c/code>). \u003ccode>dokka-styles.css\u003c/code> has no rule for either element.\u003c/li>\u003c/ul>\n\u003chr>\n\u003ch2 id=\"pdv-p-fix\">\u003ca class=\"anchor\" href=\"#pdv-p-fix\" aria-label=\"Link to this section\">#\u003c/a>Fix\u003c/h2>\n\u003ch3 id=\"pdv-p-the-landing-page\">\u003ca class=\"anchor\" href=\"#pdv-p-the-landing-page\" aria-label=\"Link to this section\">#\u003c/a>The landing page\u003c/h3>\n\u003cp>In \u003ccode>website/assets/styles.css\u003c/code>, \u003ccode>.brand-mark\u003c/code> gains the declaration below, and the comment above it (\u003ccode>:143\u003c/code>) says that the\noutline keeps the navy lettering legible.\u003c/p>\n\u003cpre>\u003ccode class=\"lang-css\">filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9));\u003c/code>\u003c/pre>\n\u003ch3 id=\"pdv-p-the-api-reference\">\u003ca class=\"anchor\" href=\"#pdv-p-the-api-reference\" aria-label=\"Link to this section\">#\u003c/a>The API reference\u003c/h3>\n\u003cp>All in \u003ccode>docs/dokka/styles/dokka-styles.css\u003c/code>.\u003c/p>\n\u003cul>\u003cli>The same declaration goes into the \u003ccode>.library-name--link:before\u003c/code> rule that paints the logo (\u003ccode>:228\u003c/code>), not the one that sizes it (\u003ccode>:116\u003c/code>). The comment above the rule and the backgrounds region's line on the logo (\u003ccode>:201\u003c/code>) name the outline.\u003c/li>\u003cli>Two new rules follow \u003ccode>.library-name--link:hover\u003c/code> (\u003ccode>:131-133\u003c/code>), outside any media query. ui-kit's rules have the same specificity and this sheet is linked after them; from 900 px up neither element has a background to lose.\u003c/li>\u003c/ul>\n\u003cpre>\u003ccode class=\"lang-css\">/* Below 900px Dokka moves the version to the header's second row and paints it black; the header shows through instead. */\n.library-version {\n    background: transparent;\n}\n\n/* Below 900px Dokka also paints the buttons beside it flat, in the page's text colour; the header shows through instead. */\n.navigation-controls {\n    background: transparent;\n}\u003c/code>\u003c/pre>\n\u003ch3 id=\"pdv-p-the-changelog\">\u003ca class=\"anchor\" href=\"#pdv-p-the-changelog\" aria-label=\"Link to this section\">#\u003c/a>The changelog\u003c/h3>\n\u003cp>\u003ccode>CHANGELOG.md\u003c/code> gains two entries under \u003ccode>## [Unreleased]\u003c/code>, \u003ccode>### Fixed\u003c/code>:\u003c/p>\n\u003cul>\u003cli>&quot;The project site and the API reference: the header's logo has a cream outline, so that its word &quot;SPARTAN&quot; can be read on the dark header.&quot;\u003c/li>\u003cli>&quot;The API reference: below 900 px the version and the theme and search buttons in the header no longer stand on flat blocks.&quot;\u003c/li>\u003c/ul>\n\u003cp>No README changes.\u003c/p>\n\u003chr>\n\u003ch2 id=\"pdv-p-regression-test\">\u003ca class=\"anchor\" href=\"#pdv-p-regression-test\" aria-label=\"Link to this section\">#\u003c/a>Regression test\u003c/h2>\n\u003cp>Set: nonfunctional (accessibility). Package: \u003ccode>com.spartanlabs.testing.nonfunctional.bottools.buildlogic\u003c/code>. New file:\n\u003ccode>build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/buildlogic/HeaderStylesheetNonFunctionalTest.kt\u003c/code>.\nIt reads the two stylesheets, \u003ccode>site\u003c/code> and \u003ccode>reference\u003c/code>, with \u003ccode>ModuleSource.rootFile\u003c/code>, without their carriage returns.\u003c/p>\n\u003cpre>\u003ccode class=\"lang-kotlin\">// The declarations of each rule whose selector is exactly [selector] and starts its line.\nprivate fun rules(css: String, selector: String): List&lt;String&gt; =\n    Regex(&quot;&quot;&quot;(?m)^${Regex.escape(selector)} \\{([^}]*)\\}&quot;&quot;&quot;).findAll(css).map { it.groupValues[1] }.toList()\n\n@Test\nfun `each rule that paints the logo outlines it in cream`() {\n    val painted = rules(site, &quot;.brand-mark&quot;) +\n        rules(reference, &quot;.library-name--link:before&quot;).filter { &quot;--dokka-logo-image-url&quot; in it }\n\n    assertEquals(2, painted.size, &quot;one rule in each stylesheet paints the logo&quot;)\n    painted.forEach { assertContains(it, &quot;filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9));&quot;) }\n}\n\n@Test\nfun `the second row of the reference's header has no background of its own`() {\n    listOf(&quot;.library-version&quot;, &quot;.navigation-controls&quot;).forEach { selector -&gt;\n        assertTrue(\n            rules(reference, selector).any { &quot;background: transparent;&quot; in it },\n            &quot;$selector keeps the background Dokka gives it below 900px&quot;,\n        )\n    }\n}\u003c/code>\u003c/pre>\n\u003cp>Both fail today. The class KDoc lists the two behaviours.\u003c/p>\n\u003cp>The \u003ccode>nonfunctionalTest\u003c/code> task in \u003ccode>build-logic/build.gradle.kts\u003c/code> takes the stylesheets as inputs; without this, an edit to one\nleaves the task up to date. Its description and the comment above its inputs name them.\u003c/p>\n\u003cpre>\u003ccode class=\"lang-kotlin\">inputs.files(&quot;../website/assets/styles.css&quot;, &quot;../docs/dokka/styles/dokka-styles.css&quot;)\n    .withPropertyName(&quot;headerStylesheets&quot;).withPathSensitivity(PathSensitivity.RELATIVE)\u003c/code>\u003c/pre>\n\u003cp>Run: \u003ccode>./gradlew -p build-logic nonfunctionalTest --tests &quot;*HeaderStylesheetNonFunctionalTest&quot;\u003c/code>.\u003c/p>\n\u003cp>The test holds the declarations, not what they look like. Both headers are also looked at in a browser, at 390 px and at a\ndesktop width: on the site assembled as \u003ccode>website/README.md\u003c/code> says, and on the reference that\n\u003ccode>./gradlew dokkaGeneratePublicationHtml\u003c/code> writes.\u003c/p>\n\u003chr>\n\u003ch2 id=\"pdv-p-risks\">\u003ca class=\"anchor\" href=\"#pdv-p-risks\" aria-label=\"Link to this section\">#\u003c/a>Risks\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>Contrast of the two words\u003c/strong>, letters against the pixels around them, on both headers in Chromium. &quot;SPARTAN&quot; goes from about 1.0:1 at its ends and 1.3:1 in its middle to between 2.7:1 and 4.1:1. &quot;LABORATORIES&quot;, the smallest lettering, goes from 3.3:1 or more down to between 1.5:1 and 1.9:1.\u003c/li>\u003cli>\u003cstrong>The glow brightens too.\u003c/strong> The filter works on everything the element paints, the glow included: at its centre \u003ccode>rgb(183, 177, 164)\u003c/code> becomes \u003ccode>rgb(219, 209, 189)\u003c/code>, and 17 px out \u003ccode>rgb(69, 67, 68)\u003c/code> becomes \u003ccode>rgb(111, 105, 99)\u003c/code>. Filtering the logo alone would need the glow moved to another element in both headers.\u003c/li>\u003cli>\u003cstrong>The lower edge at phone width.\u003c/strong> The 56 px logo reaches 2 px into the version row of the reference's header and is painted above it, so its lower edge and outline are whole.\u003c/li>\u003cli>\u003cstrong>Copies of the theme.\u003c/strong> MagicBot's site takes its theme from here: the declarations stand in the stylesheets themselves, and nothing in the build adds them. The change that replaces this copy with the shared theme moves or removes the test.\u003c/li>\u003c/ul>\n\u003chr>\n\u003ch2 id=\"pdv-p-non-goals\">\u003ca class=\"anchor\" href=\"#pdv-p-non-goals\" aria-label=\"Link to this section\">#\u003c/a>Non-goals\u003c/h2>\n\u003cul>\u003cli>The shared Dokka theme of SpartanLabsBuildFramework (\u003ca href=\"https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/22\" target=\"_blank\" rel=\"noopener\">#22\u003c/a>), which is to replace this copy: the same outline is a change in that repository.\u003c/li>\u003cli>The logo file, the glow and the header colours.\u003c/li>\u003cli>Below 900 px the top 1.4 px of the logo's drawing lie above the page's edge, because the 56 px logo is centred in a 52 px row. Neither issue covers it; it is a follow-up.\u003c/li>\u003c/ul>\n\u003chr>\n\u003ch2 id=\"pdv-p-version-control\">\u003ca class=\"anchor\" href=\"#pdv-p-version-control\" aria-label=\"Link to this section\">#\u003c/a>Version control\u003c/h2>\n\u003cp>Branch \u003ccode>fix/issue-83-site-headers\u003c/code>. One \u003ccode>fix(site):\u003c/code> change: the two stylesheets, the test and its input, the CHANGELOG\nentries and this plan. It closes #83 and #85. No version bump.\u003c/p>\n\u003c/div>\u003c/div>"},{"form":"annotated","label":"Annotated plan","html":"\u003cdiv class=\"pdv pdv-form pdv-annotated\" id=\"pdv-annotated\" role=\"tabpanel\" aria-labelledby=\"pdv-tab-annotated\" tabindex=\"-1\" hidden>\u003cdiv class=\"form-head\">\u003cp class=\"lede\">The plan as a document, with a margin Card beside the paragraph each decided statement of the board points at, saying what was built for it.\u003c/p>\u003cp class=\"summary\">\u003cb>16\u003c/b> decided statements: \u003cb>16\u003c/b> answered (\u003cb>16\u003c/b> built as planned, \u003cb>0\u003c/b> amended, \u003cb>0\u003c/b> changed course). Of the answered, \u003cb>16\u003c/b> stand at the paragraph the board quotes, \u003cb>0\u003c/b> at their section only. \u003cb>0\u003c/b> of \u003cb>0\u003c/b> recorded departures shown.\u003c/p>\u003cdiv class=\"legend\" role=\"note\" aria-label=\"Legend\">\u003cspan class=\"legend-entry\">\u003ci class=\"sw good\" aria-hidden=\"true\">✓\u003c/i> built as planned: one folded line, opened for what was built\u003c/span>\u003cspan class=\"legend-entry\">\u003ci class=\"sw warning\" aria-hidden=\"true\">+\u003c/i> amended: built as decided, with changes made in implementation or review\u003c/span>\u003cspan class=\"legend-entry\">\u003ci class=\"sw serious\" aria-hidden=\"true\">≠\u003c/i> changed course: the decision itself changed, with its departures\u003c/span>\u003cspan class=\"legend-entry\">\u003ci class=\"rule warning\" aria-hidden=\"true\">\u003c/i> a paragraph with an amended or changed-course margin Card\u003c/span>\u003cspan class=\"legend-entry\">\u003ci class=\"sw num\" aria-hidden=\"true\">2\u003c/i> in the contents Panel: how many of those stand under the entry\u003c/span>\u003c/div>\u003c/div>\u003cdiv class=\"desk\">\u003cnav class=\"contents-panel\" aria-labelledby=\"pdv-a-contents\">\u003ch2 id=\"pdv-a-contents\">Contents\u003c/h2>\u003col class=\"entries\">\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-the-dark-headers-the-logos-word-and-the-narrow-headers-second-row--plan\" data-id=\"pdv-a-the-dark-headers-the-logos-word-and-the-narrow-headers-second-row--plan\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">The dark headers: the logo's word and the narrow header's second row — plan\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"contents-item\">\u003cbutton type=\"button\" class=\"contents-disclosure\" aria-expanded=\"false\" aria-controls=\"pdv-a-sub-1\" data-target=\"pdv-a-association\">\u003cspan class=\"chev\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Association\u003c/span>\u003c/button>\u003col class=\"subcontents\" id=\"pdv-a-sub-1\" hidden>\u003cli>\u003ca href=\"#pdv-a-association\" data-id=\"pdv-a-association\">\u003cspan class=\"t\">Start of the section\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-lead-1\" data-id=\"pdv-a-lead-1\">\u003cspan class=\"t\">Covers\u003c/span>\u003c/a>\u003c/li>\u003c/ol>\u003c/li>\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-requirements\" data-id=\"pdv-a-requirements\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Requirements\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"contents-item\">\u003cbutton type=\"button\" class=\"contents-disclosure\" aria-expanded=\"false\" aria-controls=\"pdv-a-sub-3\" data-target=\"pdv-a-root-cause\">\u003cspan class=\"chev\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Root cause\u003c/span>\u003c/button>\u003col class=\"subcontents\" id=\"pdv-a-sub-3\" hidden>\u003cli>\u003ca href=\"#pdv-a-root-cause\" data-id=\"pdv-a-root-cause\">\u003cspan class=\"t\">Start of the section\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-lead-2\" data-id=\"pdv-a-lead-2\">\u003cspan class=\"t\">The word\u003c/span>\u003c/a>\u003c/li>\u003c/ol>\u003c/li>\u003cli class=\"contents-item\">\u003cbutton type=\"button\" class=\"contents-disclosure\" aria-expanded=\"false\" aria-controls=\"pdv-a-sub-4\" data-target=\"pdv-a-fix\">\u003cspan class=\"chev\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Fix\u003c/span>\u003c/button>\u003col class=\"subcontents\" id=\"pdv-a-sub-4\" hidden>\u003cli>\u003ca href=\"#pdv-a-fix\" data-id=\"pdv-a-fix\">\u003cspan class=\"t\">Start of the section\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-the-landing-page\" data-id=\"pdv-a-the-landing-page\">\u003cspan class=\"t\">The landing page\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-the-api-reference\" data-id=\"pdv-a-the-api-reference\">\u003cspan class=\"t\">The API reference\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-the-changelog\" data-id=\"pdv-a-the-changelog\">\u003cspan class=\"t\">The changelog\u003c/span>\u003c/a>\u003c/li>\u003c/ol>\u003c/li>\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-regression-test\" data-id=\"pdv-a-regression-test\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Regression test\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"contents-item\">\u003cbutton type=\"button\" class=\"contents-disclosure\" aria-expanded=\"false\" aria-controls=\"pdv-a-sub-6\" data-target=\"pdv-a-risks\">\u003cspan class=\"chev\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Risks\u003c/span>\u003c/button>\u003col class=\"subcontents\" id=\"pdv-a-sub-6\" hidden>\u003cli>\u003ca href=\"#pdv-a-risks\" data-id=\"pdv-a-risks\">\u003cspan class=\"t\">Start of the section\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"d1\">\u003ca href=\"#pdv-a-lead-3\" data-id=\"pdv-a-lead-3\">\u003cspan class=\"t\">Contrast of the two words\u003c/span>\u003c/a>\u003c/li>\u003c/ol>\u003c/li>\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-non-goals\" data-id=\"pdv-a-non-goals\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Non-goals\u003c/span>\u003c/a>\u003c/li>\u003cli class=\"contents-item\">\u003ca class=\"contents-link\" href=\"#pdv-a-version-control\" data-id=\"pdv-a-version-control\">\u003cspan class=\"chev none\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"t\">Version control\u003c/span>\u003c/a>\u003c/li>\u003c/ol>\u003c/nav>\u003cdiv class=\"paper\">\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch1 id=\"pdv-a-the-dark-headers-the-logos-word-and-the-narrow-headers-second-row--plan\">\u003ca class=\"anchor\" href=\"#pdv-a-the-dark-headers-the-logos-word-and-the-narrow-headers-second-row--plan\" aria-label=\"Link to this section\">#\u003c/a>The dark headers: the logo's word and the narrow header's second row — plan\u003c/h1>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-association\">\u003ca class=\"anchor\" href=\"#pdv-a-association\" aria-label=\"Link to this section\">#\u003c/a>Association\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv id=\"pdv-a-lead-1\" class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>\u003cstrong>Covers:\u003c/strong> \u003ca href=\"https://github.com/SpartanLaboratories/KotlinBottools/issues/83\" target=\"_blank\" rel=\"noopener\">SpartanLaboratories/KotlinBottools#83\u003c/a>, \u003cem>&quot;The word &quot;SPARTAN&quot; in the current logo cannot be read on the site's and the API reference's dark headers&quot;\u003c/em>, and \u003ca href=\"https://github.com/SpartanLaboratories/KotlinBottools/issues/85\" target=\"_blank\" rel=\"noopener\">#85\u003c/a>, \u003cem>&quot;The Dokka theme leaves the version row black in the API reference's header on narrow screens&quot;\u003c/em>, which the same change closes.\u003c/li>\u003cli>\u003cstrong>Corrects:\u003c/strong> the header themes built for \u003ca href=\"https://github.com/SpartanLaboratories/KotlinBottools/issues/29\" target=\"_blank\" rel=\"noopener\">#29\u003c/a> (\u003ca href=\"../plan.md\">its plan\u003c/a>).\u003c/li>\u003cli>\u003cstrong>Architecture:\u003c/strong> none of its own. The fix is unit \u003ccode>site-headers\u003c/code> of the \u003ca href=\"../../../../94-bottools-and-magicbot/architecture.md#101-the-units-in-order\">roadmap of #94\u003c/a>, and it needs no other unit.\u003c/li>\u003cli>\u003cstrong>Branch:\u003c/strong> \u003ccode>fix/issue-83-site-headers\u003c/code>, from \u003ccode>main\u003c/code>; this plan is committed on it with the fix.\u003c/li>\u003cli>\u003cstrong>Status:\u003c/strong> planning only.\u003c/li>\u003cli>\u003cstrong>Version:\u003c/strong> unchanged, \u003ccode>1.0.0-SNAPSHOT\u003c/code>; nothing is released. \u003ccode>pages.yml\u003c/code> republishes the site and the reference when the change lands on \u003ccode>main\u003c/code>.\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-requirements\">\u003ca class=\"anchor\" href=\"#pdv-a-requirements\" aria-label=\"Link to this section\">#\u003c/a>Requirements\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>On the dark headers of the landing page and of the API reference, the logo has a cream outline that follows its shape, so that its navy word &quot;SPARTAN&quot; can be read.\u003c/li>\u003cli>Below 900 px, the second row of the API reference's header, the version and the theme and search buttons, stands on the header's own wash, with no flat block behind either.\u003c/li>\u003cli>At a phone's width the logo's lower edge is whole.\u003c/li>\u003cli>The logo file, the glow's declaration, the public API and the version do not change.\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-root-cause\">\u003ca class=\"anchor\" href=\"#pdv-a-root-cause\" aria-label=\"Link to this section\">#\u003c/a>Root cause\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv id=\"pdv-a-lead-2\" class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>\u003cstrong>The word.\u003c/strong> The only thing either stylesheet puts behind the logo is a round glow that ends at the box's nearest side, \u003ccode>radial-gradient(circle closest-side, …, transparent 100%)\u003c/code>: \u003ccode>website/assets/styles.css:35\u003c/code> and \u003ccode>:68\u003c/code>, painted by \u003ccode>.brand-mark\u003c/code> (\u003ccode>:144-147\u003c/code>); \u003ccode>docs/dokka/styles/dokka-styles.css:208\u003c/code> and \u003ccode>:216\u003c/code>, painted by \u003ccode>.library-name--link:before\u003c/code> (\u003ccode>:228-234\u003c/code>). The logo in use since commit \u003ccode>20fd0cd\u003c/code> fills its square (opaque from 6% to 94% of its width; the one before it, from 13% to 87%), so the ends of &quot;SPARTAN&quot; stand outside the circle, on a header nearly as dark as the letters.\u003c/li>\u003cli>\u003cstrong>The two blocks.\u003c/strong> Below 900 px, Dokka 2.3.0's \u003ccode>ui-kit.min.css\u003c/code> paints both elements of the header's second row flat: \u003ccode>.library-version\u003c/code> in \u003ccode>var(--color-b100)\u003c/code>, which is \u003ccode>#000\u003c/code>, and \u003ccode>.navigation-controls\u003c/code> in \u003ccode>var(--color-text)\u003c/code>, which this theme sets to \u003ccode>#14202e\u003c/code> (\u003ccode>dokka-styles.css:39\u003c/code>). \u003ccode>dokka-styles.css\u003c/code> has no rule for either element.\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-fix\">\u003ca class=\"anchor\" href=\"#pdv-a-fix\" aria-label=\"Link to this section\">#\u003c/a>Fix\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch3 id=\"pdv-a-the-landing-page\">\u003ca class=\"anchor\" href=\"#pdv-a-the-landing-page\" aria-label=\"Link to this section\">#\u003c/a>The landing page\u003c/h3>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>In \u003ccode>website/assets/styles.css\u003c/code>, \u003ccode>.brand-mark\u003c/code> gains the declaration below, and the comment above it (\u003ccode>:143\u003c/code>) says that the\noutline keeps the navy lettering legible.\u003c/p>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The logo in the landing page's header · 1\u003c/summary>\u003cp class=\"built\">\u003ccode>.brand-mark\u003c/code> was given the cream outline as planned. In Chromium at 390 px and 1280 px, in both themes, &quot;SPARTAN&quot; can be read on the landing page's header.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> \u003ccode>.brand-mark\u003c/code> in \u003ccode>website/assets/styles.css\u003c/code> gives the logo a cream outline with \u003ccode>filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9))\u003c/code>.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cpre>\u003ccode class=\"lang-css\">filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9));\u003c/code>\u003c/pre>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch3 id=\"pdv-a-the-api-reference\">\u003ca class=\"anchor\" href=\"#pdv-a-the-api-reference\" aria-label=\"Link to this section\">#\u003c/a>The API reference\u003c/h3>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>All in \u003ccode>docs/dokka/styles/dokka-styles.css\u003c/code>.\u003c/p>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The logo in the API reference's header · 1\u003c/summary>\u003cp class=\"built\">The \u003ccode>.library-name--link:before\u003c/code> rule that paints the logo was given the same outline. In Chromium the word can be read on the reference's index and on a module's page, and at 390 px the logo's lower edge is whole.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The \u003ccode>.library-name--link:before\u003c/code> rule that paints the logo takes the same outline.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The logo in the API reference's header · 2\u003c/summary>\u003cp class=\"built\">The rule of the same selector that sizes the logo was left as it was.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The rule of the same selector that sizes the logo is left as it is.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The version row on narrow screens · 1\u003c/summary>\u003cp class=\"built\">\u003ccode>.library-version\u003c/code> was given a transparent background. At 390 px the version stands on the header's wash, where it stood on black.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> \u003ccode>.library-version\u003c/code> gets \u003ccode>background: transparent\u003c/code>, so the header shows through behind the version below 900 px.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The version row on narrow screens · 2\u003c/summary>\u003cp class=\"built\">\u003ccode>.navigation-controls\u003c/code> was given a transparent background. At 390 px the theme and search buttons stand on the header's wash, where they stood on a flat block of the page's text colour.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> \u003ccode>.navigation-controls\u003c/code> gets \u003ccode>background: transparent\u003c/code>, so the header shows through behind the theme and search buttons below 900 px.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The version row on narrow screens · 3\u003c/summary>\u003cp class=\"built\">Both rules were placed after \u003ccode>.library-name--link:hover\u003c/code>, outside any media query.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> Both rules stand outside any media query, since from 900 px up neither element has a background.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>The same declaration goes into the \u003ccode>.library-name--link:before\u003c/code> rule that paints the logo (\u003ccode>:228\u003c/code>), not the one that sizes it (\u003ccode>:116\u003c/code>). The comment above the rule and the backgrounds region's line on the logo (\u003ccode>:201\u003c/code>) name the outline.\u003c/li>\u003cli>Two new rules follow \u003ccode>.library-name--link:hover\u003c/code> (\u003ccode>:131-133\u003c/code>), outside any media query. ui-kit's rules have the same specificity and this sheet is linked after them; from 900 px up neither element has a background to lose.\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cpre>\u003ccode class=\"lang-css\">/* Below 900px Dokka moves the version to the header's second row and paints it black; the header shows through instead. */\n.library-version {\n    background: transparent;\n}\n\n/* Below 900px Dokka also paints the buttons beside it flat, in the page's text colour; the header shows through instead. */\n.navigation-controls {\n    background: transparent;\n}\u003c/code>\u003c/pre>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch3 id=\"pdv-a-the-changelog\">\u003ca class=\"anchor\" href=\"#pdv-a-the-changelog\" aria-label=\"Link to this section\">#\u003c/a>The changelog\u003c/h3>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>\u003ccode>CHANGELOG.md\u003c/code> gains two entries under \u003ccode>## [Unreleased]\u003c/code>, \u003ccode>### Fixed\u003c/code>:\u003c/p>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The changelog · 1\u003c/summary>\u003cp class=\"built\">\u003ccode>CHANGELOG.md\u003c/code> was given the two entries under \u003ccode>## [Unreleased]\u003c/code>, \u003ccode>### Fixed\u003c/code>, one for the logo and one for the second row.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> \u003ccode>CHANGELOG.md\u003c/code> records both fixes under \u003ccode>## [Unreleased]\u003c/code>, \u003ccode>### Fixed\u003c/code>.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>&quot;The project site and the API reference: the header's logo has a cream outline, so that its word &quot;SPARTAN&quot; can be read on the dark header.&quot;\u003c/li>\u003cli>&quot;The API reference: below 900 px the version and the theme and search buttons in the header no longer stand on flat blocks.&quot;\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>No README changes.\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-regression-test\">\u003ca class=\"anchor\" href=\"#pdv-a-regression-test\" aria-label=\"Link to this section\">#\u003c/a>Regression test\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>Set: nonfunctional (accessibility). Package: \u003ccode>com.spartanlabs.testing.nonfunctional.bottools.buildlogic\u003c/code>. New file:\n\u003ccode>build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/buildlogic/HeaderStylesheetNonFunctionalTest.kt\u003c/code>.\nIt reads the two stylesheets, \u003ccode>site\u003c/code> and \u003ccode>reference\u003c/code>, with \u003ccode>ModuleSource.rootFile\u003c/code>, without their carriage returns.\u003c/p>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The check of the two headers, a phone's width included · 1\u003c/summary>\u003cp class=\"built\">\u003ccode>HeaderStylesheetNonFunctionalTest\u003c/code> was added with a case for the logo's outline in both stylesheets. It failed before the fix and passes after it.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> A nonfunctional test fails unless the rule of each stylesheet that paints the logo declares the outline.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The check of the two headers, a phone's width included · 2\u003c/summary>\u003cp class=\"built\">Its second case checks that \u003ccode>.library-version\u003c/code> has a transparent background. It failed on that rule before the fix and passes after it.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The same test class fails unless the API reference's \u003ccode>.library-version\u003c/code> rule sets a transparent background.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The check of the two headers, a phone's width included · 3\u003c/summary>\u003cp class=\"built\">The same case checks \u003ccode>.navigation-controls\u003c/code> too. With that rule alone altered after the fix, the case failed.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The same test class fails unless the API reference's \u003ccode>.navigation-controls\u003c/code> rule sets a transparent background.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The check of the two headers, a phone's width included · 4\u003c/summary>\u003cp class=\"built\">Both stylesheets were made inputs of the \u003ccode>nonfunctionalTest\u003c/code> task: with nothing changed it is up to date, and after an edit to the reference's stylesheet it ran again.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The \u003ccode>nonfunctionalTest\u003c/code> task takes both stylesheets as inputs, so an edit to either runs the test again.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The check of the two headers, a phone's width included · 5\u003c/summary>\u003cp class=\"built\">Both headers were looked at in Chromium at 390 px and 1280 px, in the light and the dark theme.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> Both headers are also looked at in a browser, at a phone's width and at a desktop width.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cpre>\u003ccode class=\"lang-kotlin\">// The declarations of each rule whose selector is exactly [selector] and starts its line.\nprivate fun rules(css: String, selector: String): List&lt;String&gt; =\n    Regex(&quot;&quot;&quot;(?m)^${Regex.escape(selector)} \\{([^}]*)\\}&quot;&quot;&quot;).findAll(css).map { it.groupValues[1] }.toList()\n\n@Test\nfun `each rule that paints the logo outlines it in cream`() {\n    val painted = rules(site, &quot;.brand-mark&quot;) +\n        rules(reference, &quot;.library-name--link:before&quot;).filter { &quot;--dokka-logo-image-url&quot; in it }\n\n    assertEquals(2, painted.size, &quot;one rule in each stylesheet paints the logo&quot;)\n    painted.forEach { assertContains(it, &quot;filter: drop-shadow(0 0 1.5px rgba(238, 226, 204, .9));&quot;) }\n}\n\n@Test\nfun `the second row of the reference's header has no background of its own`() {\n    listOf(&quot;.library-version&quot;, &quot;.navigation-controls&quot;).forEach { selector -&gt;\n        assertTrue(\n            rules(reference, selector).any { &quot;background: transparent;&quot; in it },\n            &quot;$selector keeps the background Dokka gives it below 900px&quot;,\n        )\n    }\n}\u003c/code>\u003c/pre>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>Both fail today. The class KDoc lists the two behaviours.\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>The \u003ccode>nonfunctionalTest\u003c/code> task in \u003ccode>build-logic/build.gradle.kts\u003c/code> takes the stylesheets as inputs; without this, an edit to one\nleaves the task up to date. Its description and the comment above its inputs name them.\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cpre>\u003ccode class=\"lang-kotlin\">inputs.files(&quot;../website/assets/styles.css&quot;, &quot;../docs/dokka/styles/dokka-styles.css&quot;)\n    .withPropertyName(&quot;headerStylesheets&quot;).withPathSensitivity(PathSensitivity.RELATIVE)\u003c/code>\u003c/pre>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>Run: \u003ccode>./gradlew -p build-logic nonfunctionalTest --tests &quot;*HeaderStylesheetNonFunctionalTest&quot;\u003c/code>.\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>The test holds the declarations, not what they look like. Both headers are also looked at in a browser, at 390 px and at a\ndesktop width: on the site assembled as \u003ccode>website/README.md\u003c/code> says, and on the reference that\n\u003ccode>./gradlew dokkaGeneratePublicationHtml\u003c/code> writes.\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-risks\">\u003ca class=\"anchor\" href=\"#pdv-a-risks\" aria-label=\"Link to this section\">#\u003c/a>Risks\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv id=\"pdv-a-lead-3\" class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>\u003cstrong>Contrast of the two words\u003c/strong>, letters against the pixels around them, on both headers in Chromium. &quot;SPARTAN&quot; goes from about 1.0:1 at its ends and 1.3:1 in its middle to between 2.7:1 and 4.1:1. &quot;LABORATORIES&quot;, the smallest lettering, goes from 3.3:1 or more down to between 1.5:1 and 1.9:1.\u003c/li>\u003cli>\u003cstrong>The glow brightens too.\u003c/strong> The filter works on everything the element paints, the glow included: at its centre \u003ccode>rgb(183, 177, 164)\u003c/code> becomes \u003ccode>rgb(219, 209, 189)\u003c/code>, and 17 px out \u003ccode>rgb(69, 67, 68)\u003c/code> becomes \u003ccode>rgb(111, 105, 99)\u003c/code>. Filtering the logo alone would need the glow moved to another element in both headers.\u003c/li>\u003cli>\u003cstrong>The lower edge at phone width.\u003c/strong> The 56 px logo reaches 2 px into the version row of the reference's header and is painted above it, so its lower edge and outline are whole.\u003c/li>\u003cli>\u003cstrong>Copies of the theme.\u003c/strong> MagicBot's site takes its theme from here: the declarations stand in the stylesheets themselves, and nothing in the build adds them. The change that replaces this copy with the shared theme moves or removes the test.\u003c/li>\u003c/ul>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-non-goals\">\u003ca class=\"anchor\" href=\"#pdv-a-non-goals\" aria-label=\"Link to this section\">#\u003c/a>Non-goals\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cul>\u003cli>The shared Dokka theme of SpartanLabsBuildFramework (\u003ca href=\"https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/22\" target=\"_blank\" rel=\"noopener\">#22\u003c/a>), which is to replace this copy: the same outline is a change in that repository.\u003c/li>\u003cli>The logo file, the glow and the header colours.\u003c/li>\u003cli>Below 900 px the top 1.4 px of the logo's drawing lie above the page's edge, because the 56 px logo is centred in a 52 px row. Neither issue covers it; it is a follow-up.\u003c/li>\u003c/ul>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The logo in the landing page's header · 2\u003c/summary>\u003cp class=\"built\">The logo file and the glow's declaration were left as they were.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The logo file and the glow's declaration are not changed.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The organization's shared Dokka theme · 1\u003c/summary>\u003cp class=\"built\">The shared theme was left to SpartanLaboratories/SpartanLabsBuildFramework#22, still open, and this change corrected this repository's copy alone. Before the shared theme replaces the copy, it has to carry the logo's outline and both transparent rules.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The shared Dokka theme of SpartanLabsBuildFramework, which is to replace this copy, takes the outline as a change in its own repository.\u003c/p>\u003c/details>\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The logo's upper edge on narrow screens · 1\u003c/summary>\u003cp class=\"built\">The logo's upper edge was left as it was: \u003ccode>--dokka-logo-height\u003c/code> is still 56 px, and below 900 px the page's edge still cuts off the top 1.4 px of the drawing. It was filed as #104, together with the version's text, which starts at the screen's left edge on the header's second row.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The logo's upper edge on narrow screens stays as it is, and is a follow-up.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003chr>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003ch2 id=\"pdv-a-version-control\">\u003ca class=\"anchor\" href=\"#pdv-a-version-control\" aria-label=\"Link to this section\">#\u003c/a>Version control\u003c/h2>\u003c/div>\u003c/div>\n\u003cdiv class=\"blk\">\u003cdiv class=\"txt\">\u003cp>Branch \u003ccode>fix/issue-83-site-headers\u003c/code>. One \u003ccode>fix(site):\u003c/code> change: the two stylesheets, the test and its input, the CHANGELOG\nentries and this plan. It closes #83 and #85. No version bump.\u003c/p>\u003c/div>\u003caside class=\"side\" aria-label=\"What was built\">\u003cdetails class=\"margin-card good\">\u003csummary>\u003cspan class=\"glyph\" aria-hidden=\"true\">✓\u003c/span> \u003cspan class=\"kind\">built as planned\u003c/span> · The changelog · 2\u003c/summary>\u003cp class=\"built\">The version was left at \u003ccode>1.0.0-SNAPSHOT\u003c/code>, with nothing released.\u003c/p>\u003cp class=\"decided\">\u003cspan class=\"lab\">Decided\u003c/span> The version stays \u003ccode>1.0.0-SNAPSHOT\u003c/code> and nothing is released.\u003c/p>\u003c/details>\u003c/aside>\u003c/div>\u003c/div>\u003c/div>\u003c/div>"}]}
 </script>
 
 <script>

@@ -1,5 +1,5 @@
 // KotlinBottools — C4 model as code (Structurizr DSL): the repository's systems and how they interact. Source of truth for docs/dashboards/index.html.
-// As-is at KotlinBottools fix/issue-83-site-headers 71f0fc4 (2026-12-27): the BotTools library's six-module build at 1.0.0-SNAPSHOT, the 7.x framework's sources kept unbuilt under legacy/, the ten systems of the Phase 0 history-rewrite architecture (Repository hygiene built, the other nine planned and drawn dashed), the seven systems of the BotTools library's architecture (Build and CI skeleton built, and Storage but for its SQLite part: the keyed stores, the subscriptions, the erasure and the in-memory store; the other five planned and drawn dashed, but for the bot runtime's configuration, which is built), and the five new systems of the core foundation's architecture (Failure model and Result helpers, Ids and names, Text parsing and codecs, Settings and Logging events), all built. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-89-library-on-the-framework 3da4a10 (2026-12-27): the BotTools library's six-module build at 1.0.0-SNAPSHOT, the 7.x framework's sources kept unbuilt under legacy/, the ten systems of the Phase 0 history-rewrite architecture (Repository hygiene built, the other nine planned and drawn dashed), the seven systems of the BotTools library's architecture (Build and CI skeleton built, and Storage but for its SQLite part: the keyed stores, the subscriptions, the erasure and the in-memory store; the other five planned and drawn dashed, but for the bot runtime's configuration, which is built), and the five new systems of the core foundation's architecture (Failure model and Result helpers, Ids and names, Text parsing and codecs, Settings and Logging events), all built. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, with its build and CI skeleton, six library systems and the bot runtime's configuration built and the others planned, and the planned systems that purge the bot repositories' histories." {
 
     !identifiers hierarchical
@@ -8,6 +8,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         admin  = person "Organisation administrator" "Runs the phase's units from this machine; every write to GitHub or to a checkout is carried out on request and verified before the next step."
         github = softwareSystem "GitHub" "Hosts KotlinBottools, a fresh public repository holding the rewritten history, with secret scanning and push protection on, its private, archived predecessor under its legacy name, and the five other bot repositories: GKB2 and GKB public, each holding its rewritten history, BotTools public, and the private repositories. Serves an unreferenced object by id." "External"
         webtools = softwareSystem "WebTools HTTP stack" "The suspend transport with its outbound-URL policy, the response cache, the call budget with lanes, the call facade, the typed failure model and the test fakes, owned and released by WebTools; reached by the adapter in bottools-http and by nothing else." "External"
+        buildFramework = softwareSystem "SpartanLabsBuildFramework" "The organization's JVM build framework: the Gradle plugins for a Kotlin library and its publication, the version catalog and the checks of what is published, taken from Maven Central." "External"
 
         kbt = softwareSystem "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published; the 7.x framework's sources are kept, unbuilt, under legacy/, and the history rewrite's systems live outside the repository but for the hygiene files." {
             // ---- the Phase 0 history-rewrite systems (architecture section 6, 7, 9, 10): Repository hygiene built in the repository, the other nine planned ----
@@ -28,7 +29,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             http         = container "Outbound HTTP" "The library-owned call surface: ApiClient and its factory, endpoint descriptors, lanes, decode functions, typed failures, the Trusted and Untrusted choice and the RateSignals reader, and the internal adapter onto WebTools' stack." "planned · bottools-http" "Public,Planned"
             stats        = container "Stats framework" "The provider SPI and capabilities, account links, the match tracker, game news sources and the GameCommands factory, every call through an ApiClient." "planned · bottools-stats" "Public,Planned"
             plugins      = container "Plugins" "Reaction roles, math, admin, weather and feeds, each a plugin over the runtime's contracts." "planned · bottools-plugins" "Public,Planned"
-            buildCi      = container "Build and CI skeleton" "The six-module build with its two convention plugins, the skip that keeps a module's test fixtures out of every publication, the seven test-set tasks, Dokka, the ABI check, detekt with its two source guards and the Java-floor, logging-backend, release-metadata, test-fixtures and umbrella-jar checks, the project site, and the CI, GitHub Pages and Release workflows; the move onto the organization's build framework, the strict pins on the released WebTools and the release to Maven Central are planned." "build-logic, root build, .github/workflows, website · in the repository" "Internal"
+            buildCi      = container "Build and CI skeleton" "The six-module build on the organization's JVM build framework, with its one convention plugin, the skip that keeps a module's test fixtures out of every publication, the seven test-set tasks, Dokka, the ABI check, detekt with its two source guards and the Java-floor, logging-backend, release-metadata, test-fixtures and umbrella-jar checks, the project site, and the CI, GitHub Pages and Release workflows; the strict pins on the released WebTools and the release to Maven Central are planned." "build-logic, root build, .github/workflows, website · in the repository" "Internal"
             // ---- the core foundation's new systems (its architecture section 6, 7), in bottools-core, all built ----
             failure       = container "Failure model and Result helpers" "BotToolsException, the stackless base of every expected failure, and ValueFormatException; foldFailure, flatMap, recoverFailure and suspendCatching." "bottools-core · com.spartanlabs.bottools.failure, .result" "Public"
             ids           = container "Ids and names" "GuildId, UserId, ChannelId, RoleId and MessageId over a snowflake; the six stored names SubscriptionKind, GameId, AccountKind, PluginId, JobId and SettingKey under one grammar." "bottools-core · com.spartanlabs.bottools.id" "Public"
@@ -39,7 +40,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             hygiene   = container "Repository hygiene" "The root-anchored .gitignore, .gitleaks.toml with one scoped allowlist table, the scan wrapper, the allowlist controls and the Secret scan workflow." ".gitleaks.toml, .github/ · in the repository" "Internal"
         }
 
-        // ---- every relationship below has a planned end, but for the Secret scan workflow's and the build's workflows on GitHub, the ids' failure, the text codecs' ids and failure, the logging events' ids, the storage's ids and failure, the settings' four and the configuration's four ----
+        // ---- every relationship below has a planned end, but for the Secret scan workflow's and the build's workflows on GitHub, the build's framework, the ids' failure, the text codecs' ids and failure, the logging events' ids, the storage's ids and failure, the settings' four and the configuration's four ----
         admin -> kbt.toolchain "Runs the units from this machine"
         kbt.backups -> github "Mirror-clones each repository and records its refs"
         kbt.backups -> kbt.toolchain "Scans the untouched backup with the pinned gitleaks"
@@ -55,7 +56,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.realign -> github "Fetches the fresh repository, checked by id"
         kbt.hygiene -> github "Runs the Secret scan workflow on pushes and pull requests to main"
         kbt.cleanup -> kbt.dataCopy "Re-verifies the data folder before deleting the workspace"
-        // ---- the BotTools library's relationships (architecture section 6), every one planned but the build's workflows on GitHub ----
+        // ---- the BotTools library's relationships (architecture section 6), every one planned but the build's workflows on GitHub and its framework ----
         kbt.runtime -> kbt.commandModel "Calls the dispatcher per event"
         kbt.commandModel -> kbt.storage "Reads settings, key-value data and subscriptions"
         kbt.runtime -> kbt.storage "Runs jobs and the erasure fan-out"
@@ -65,7 +66,8 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.stats -> kbt.storage "Account links and subscriptions"
         kbt.plugins -> kbt.runtime "Installs its plugins"
         kbt.plugins -> kbt.http "Weather through a Trusted ApiClient, feeds through an Untrusted one"
-        kbt.buildCi -> github "Runs the CI, GitHub Pages and Release workflows: ci.yml, pages.yml and release.yml"
+        kbt.buildCi -> github "Runs the CI, GitHub Pages and Release workflows: ci.yml, pages.yml and release.yml, the last through the organization's shared release workflow"
+        kbt.buildCi -> buildFramework "Builds every module with its plugins and its version catalog"
         // ---- the core foundation's relationships (its architecture section 5.2, 8), every one planned but the ids' failure, the text codecs' ids and failure, the logging events' ids, the storage's ids and failure, the settings' four and the configuration's four ----
         kbt.ids -> kbt.failure "Fails a parse with ValueFormatException"
         kbt.text -> kbt.ids "Builds and prints the ids in their stored form"

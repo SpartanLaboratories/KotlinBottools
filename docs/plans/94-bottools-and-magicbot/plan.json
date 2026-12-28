@@ -56,8 +56,8 @@
   "wip": {
     "step": "implementation",
     "since": "2026-12-26T16:22:39Z",
-    "updated": "2026-12-27T07:09:49Z",
-    "detail": "2 of 9 units landed; #83, #1 in progress; SpartanLaboratories/.github#47 up next.",
+    "updated": "2026-12-27T18:03:29Z",
+    "detail": "3 of 9 units landed; #89, #1 in progress; SpartanLaboratories/.github#47 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -1194,6 +1194,11 @@
       "date": "2026-12-27",
       "column": "built",
       "label": "#91 landed"
+    },
+    {
+      "date": "2026-12-27",
+      "column": "built",
+      "label": "#83 landed"
     }
   ],
   "rows": [
@@ -1526,7 +1531,7 @@
         "reading": {
           "status": "not-started",
           "board": null,
-          "asOf": "2026-12-27",
+          "asOf": "2026-12-28",
           "created": "2026-12-25"
         }
       },
@@ -1624,7 +1629,7 @@
         "reading": {
           "status": "landed",
           "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/dashboard.html",
-          "asOf": "2026-12-27",
+          "asOf": "2026-12-28",
           "created": "2026-12-25",
           "landed": {
             "pr": 103,
@@ -1722,15 +1727,19 @@
         "prior": "open",
         "dates": {
           "created": "2026-12-24",
-          "landed": null
+          "landed": "2026-12-27"
         },
         "entry": "amended",
         "reading": {
-          "status": "building",
-          "step": "document",
-          "board": null,
-          "asOf": "2026-12-27",
-          "created": "2026-12-24"
+          "status": "landed",
+          "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/dashboard.html",
+          "asOf": "2026-12-28",
+          "created": "2026-12-24",
+          "landed": {
+            "pr": 105,
+            "merge": "576a1bda22baf54300d46401f62c2e2deb00a9df",
+            "date": "2026-12-27"
+          }
         }
       },
       "gap": {
@@ -1800,8 +1809,10 @@
         "risks": []
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#83's run has built the fix on its branch, `fix/issue-83-site-headers`, and closes #85 with it; it is not merged yet. The narrow header's two layout faults are filed as #104."
+        "state": "landed",
+        "summary": "#83 landed through PR #105 as 576a1bd on 2026-12-27, and #85 closed with it. The logo has a cream outline on the landing page's and the API reference's dark headers, so \"SPARTAN\" can be read, and below 900 px the reference's version and buttons no longer stand on flat blocks. Two older layout faults of that narrow header are left to #104. The library stays at `1.0.0-SNAPSHOT`.",
+        "merge": "576a1bda22baf54300d46401f62c2e2deb00a9df",
+        "pr": 105
       }
     },
     {
@@ -1826,9 +1837,10 @@
         },
         "entry": "amended",
         "reading": {
-          "status": "not-started",
+          "status": "building",
+          "step": "document",
           "board": null,
-          "asOf": "2026-12-27",
+          "asOf": "2026-12-28",
           "created": "2026-12-24"
         }
       },
@@ -2012,7 +2024,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Amended as #89; its run has not started. What it waited for is closed: SpartanLaboratories/.github#36, SpartanLaboratories/SpartanLabsBuildFramework#63 and SpartanLaboratories/SpartanLabsBuildFramework#73."
+        "summary": "Amended as #89; its run is under way. The plan is accepted and the build is being moved on the branch `feat/issue-89-library-on-the-framework`, onto the framework's release 1.0.1, with #79 and #102 to close with it. What it waited for is closed: SpartanLaboratories/.github#36, SpartanLaboratories/SpartanLabsBuildFramework#63 and SpartanLaboratories/SpartanLabsBuildFramework#73."
       }
     },
     {
@@ -2038,7 +2050,7 @@
           "status": "building",
           "step": "implementation",
           "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/dashboard.html",
-          "asOf": "2026-12-27",
+          "asOf": "2026-12-28",
           "created": "2026-10-20",
           "chain": {
             "landed": 3,
@@ -2830,7 +2842,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Amended as SpartanLaboratories/MagicBot#9; its run has not started. It starts once SpartanLaboratories/MagicBot#2 and #83 have landed."
+        "summary": "Amended as SpartanLaboratories/MagicBot#9; its run has not started. It starts once SpartanLaboratories/MagicBot#2 has landed."
       }
     }
   ],
@@ -2966,6 +2978,20 @@
         "source": "#91's plan.md, Risks, and final-implementation.md",
         "link": "../1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/plan.md#risks",
         "changes": []
+      },
+      {
+        "unit": "site-headers",
+        "basis": "as-built",
+        "summary": "Readers of the project site and the API reference see the corrected headers, and each module's own API pages take the same stylesheet. The smaller word \"LABORATORIES\" has less contrast than before, as the plan foresaw. SpartanLaboratories/MagicBot#9 takes its theme from these stylesheets, so the corrections reach MagicBot's site with it. The public API does not change.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "no module has been released: the corrected API pages reach consumers in the javadoc jars of the first release"
+        },
+        "source": "#83's plan.md, Risks, and final-implementation.md; the consequences of Phase 1, §5 and §6",
+        "link": "../1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/final-implementation.md#acceptance-and-measurements",
+        "changes": []
       }
     ],
     "changes": [
@@ -2980,6 +3006,12 @@
         "when": "#91 landing",
         "none": true,
         "why": "The fix changes no consumer of a released version, as the plan has it."
+      },
+      {
+        "unit": "site-headers",
+        "when": "#83 landing",
+        "none": true,
+        "why": "Both headers are corrected and #85 is closed with #83, as the plan has it; no version moves."
       }
     ],
     "source": "consequences.md",
@@ -3196,6 +3228,7 @@
     "3": "../1-bottools-consolidation/3-phase-1-build-skeleton/dashboard.html",
     "4": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
     "83": "../1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/dashboard.html",
+    "89": "../89-library-on-the-framework/dashboard.html",
     "91": "../1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/dashboard.html"
   },
   "links": {
