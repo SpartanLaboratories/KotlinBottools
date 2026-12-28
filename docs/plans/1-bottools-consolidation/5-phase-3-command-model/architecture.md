@@ -291,7 +291,9 @@ may read a server's command permissions, concerns the later permission system al
 - **No waiting for a click in memory,** no signed ids, and no route that matches by pattern.
 - **No cache of suggestions** in the library and no ranking by closeness.
 - **No embed helpers, no list of mentioned members and no speech** ([§9.3](#93-the-old-command-kinds)).
-- **No command class for online sources** ([§15](#15-considerations), 7).
+- **No online command class in this work.** `OnlineCommand` is part of the HTTP call surface (#8), in `bottools-http`
+  ([§15](#15-considerations), 7).
+- **No page fetching, cookies or text cutting,** in that class or anywhere else.
 - **No permissions of a person in a server resolved from a direct message.** A component that needs a level is refused
   in a direct message.
 - **No model checker.** The acknowledgement's state sits behind a lock, which the ordered cases on virtual time cover.
@@ -1475,7 +1477,7 @@ Each of the twelve names has a home, in this work or in the issue that owns what
 | `PropertyCommand` | `get<name>` and `set<name>` over a Kotlin property | `PropertyCommand<T>` over a `Setting<T>`: `<name> get`, `<name> set`, and `clear` where added | this work: `setting-commands` |
 | `TargetablePropertyCommand` | the same with an optional person | `PersonalPropertyCommand<T>` over a `PersonalSetting<T>` | this work: `personal-setting-commands` |
 | `GameStatsCommand` | link, profile, last match, tracking and news for one game | ready-made parts, mounted under the application's own command | the stats framework (#10), which owns the providers, the links and the tracker those subcommands call |
-| `OnlineCommand` | page fetching and text cutting for its subclasses | no command class: a command that calls an online source takes the HTTP client through its constructor ([§15](#15-considerations), 7) | the HTTP call surface (#8, #9) |
+| `OnlineCommand` | page fetching and text cutting for its subclasses | `OnlineCommand<T>`, a leaf of two steps, fetch and show, which words the source's failures for the person ([§15](#15-considerations), 7). The page fetching and the text cutting are not carried | the HTTP call surface (#8), in `bottools-http` |
 | `HelpCommand` | `help` and `help <name>` | `HelpRenderer` here, and the built-in `help` command | this work: `command-help`; the bot runtime (#7) |
 | `MessageInteractionCommand` | a command in a message's context menu | `MessageMenuCommand` and `UserMenuCommand`, with their target on the context | this work: `context-menus` |
 | `ChannelReservingCommand` | a channel in which a short word means one command | `channelReservation()` | this work: `channel-reservation` |
@@ -1535,11 +1537,12 @@ Each later issue's text is brought up to date before the document it belongs to.
 | Issue | What this design changes for it or asks of it |
 |---|---|
 | **#7, the bot runtime** | It calls the entries of [§8.3](#83-the-seam-to-the-bot-runtime) with an arrival mark, and routes three kinds of event its issue does not name: the request for suggestions and the two kinds of click. It implements the port for what is sent outside an event, over its messenger, and the port that names the bot's owner. Its plugin builder hands each plugin a contribution under the plugin's id, and its bot builder takes the application's own id. Its `game(...)` brings jobs and settings and no command. It builds `help` on `HelpRenderer`, states the access of `help` and of the `privacy` commands, and sets the default acknowledgement mode, `CommandMessages`, `PrefixPolicy` and `AccessGrants`. Its registry of settings records who may change a setting as an `Access`, and holds the library's own `core.prefix`. Its gate for a plugin in a server reads the switch the checks define. It removes a deleted channel's reservation and sweeps expired component state. It puts no time limit shorter than 15 minutes on an entry. When it moves JDA to 6.8.0 or later, the adapters' integration test shows what changed in the acknowledgement |
+| **#8, the HTTP call surface** | It gains `OnlineCommand<T>`, in the form of [§15](#15-considerations), 7, with its tests over the fake context and `FakeApiClient`. That part is a unit of its own, which waits for `command-classes` and `fake-context`, so the rest of #8 waits for nothing new. Its plan settles the names, how a subclass changes the wording of a failure, whether a server-only form stands beside it, and its stability tier, which this design leaves open |
 | **#10, the stats framework** | It installs no group for a game. It publishes ready-made parts, one factory for each subcommand or a superclass, which an application adds under its own top-level command: the account link, the profile, the last match, tracking and news. A part takes the game's registration as an argument and spells no path. The parts fill the group and the subcommand of the application's command, so an application cannot nest them one step deeper. Its plan states who may run `track` and `news`, which no document says: they change what a server's channel receives, which is `Administrator` by the rule for a server's setting, with a member's `track off` of their own feed beside it. An account link holds in every server, so `link set` for another person has no form |
 | **#11, reaction roles** | Its commands are written on the open classes. `defaultrole` and `welcomemessage` are property commands with `get` and `set`, and its plan says whether each adds `clear`, which is what switches the join feature off again. "Administrator" is Discord's Administrator permission. Its emoji argument is a `textOption` with a parser of its own. Its report of a role the bot cannot assign needs the role's position, which it reads through `native` |
 | **#12, math** | One leaf with one greedy text, open to everyone. A parse error with its position is the handler's reply |
 | **#13, the administration plugin** | Its commands declare `Administrator`. It takes the registry of settings from the runtime. Its sources of suggestions for a setting, a value and a plugin's id are sources of [§7.10](#710-suggestions). Its plan says whether it offers a `clear`, which no document designs, and how its `set` keeps a setting that is locked or checked in its own group from being opened through `admin` |
-| **#14, weather** | `weather <place> [country]` is a leaf, and a leaf cannot hold a group. Its plan says where the commands of its `units` setting stand, for a server and for a person, since no document designs one. Its step for an ambiguous place is asked to be a string select on a component route, with the place in the option's value: it is then the shipped plugin that proves the routes. `getcity` and `getzip` are aliases the plugin declares |
+| **#14, weather** | `weather <place> [country]` is a leaf, written on `OnlineCommand<T>`, and a leaf cannot hold a group. Its plan says where the commands of its `units` setting stand, for a server and for a person, since no document designs one. Its step for an ambiguous place is asked to be a string select on a component route, with the place in the option's value: it is then the shipped plugin that proves the routes. `getcity` and `getzip` are aliases the plugin declares |
 | **#15, feeds** | Its commands declare `Administrator` and are server-only. The source of suggestions for `unsubscribe <id>` lists the server's own feeds, and the library already hides it from a person who may not run the command |
 | **#18, the poker plugin** | It builds on the component routes while they are Experimental, and is the consumer that exercises audiences, stored state and clicks that arrive at the same time. A wait for a click in memory and forms are not offered |
 | **#16 and `ready-for-1-0-0`** | The entry that settles the tiers closes the open classes' member set, and graduates the component routes if a shipped plugin is built on one |
@@ -1623,6 +1626,7 @@ those of the documents at `265db47`.
 | §7.1, lines 811–815 | "plugins contribute tree fragments" | A contribution names its owner, and no form extends a command another contribution declares |
 | §7.1, lines 820–821 | a reply after the token has expired "falls back to a channel message" | A public one does. A private one goes by direct message and never to a channel |
 | §7.2, line 836 and lines 874–884 | `game(...)`; `ChannelMessenger`; the built-in commands | A game's registration brings no command. The messenger implements the command model's port for what is sent outside an event. The bot builder takes the application's own `PluginId` |
+| §7.4, lines 988–1001, and §14, line 1950 | `bottools-http` owns the call surface and the adapter; unit 6a's contents | It also holds `OnlineCommand<T>`, the base of a command that fetches and shows, as a unit of #8 that waits for the open command classes and the fake context |
 | §7.5, lines 1119–1124, 1138–1141 and 1143–1147 | "`GameCommands` builds the canonical group"; it installs "a plugin-shaped contribution per registered game" | The framework publishes each standard subcommand as a part. The application declares its game's top-level command and adds them. The installation of a game brings jobs and settings alone |
 | §7.6, lines 1174–1178 | `defaultrole set/get`; "administrator-only" | The property commands are `defaultrole get`, `set <role>` and, where the plugin adds it, `clear`. "Administrator" is Discord's Administrator permission |
 | §7.7, lines 1243–1244 | aliases "at top level and under `dota`" | MagicBot declares `dota` itself and adds the stats framework's parts under it |
@@ -1641,6 +1645,7 @@ those of the documents at `265db47`.
 |---|---|---|
 | [`../roadmap.md`](../roadmap.md), Phase 3, lines 467–488 | the scope of the command model; "Done when" by numbered levels | The scope adds the open command classes, access, suggestions, the commands of a setting and channel reservation. Phase 3 is carried out as the sub-issues this design's §13 lists. "Done when" is met in the component, deterministic and nonfunctional sets by the units of its §13.3 |
 | The same, Phase 5, lines 507–531 | the runtime's scope | The runtime also routes requests for suggestions and clicks, implements the two ports of this design's §8.3 and takes the application's id |
+| The same, Phase 6a, lines 533–547 | the scope of the HTTP call surface; "Depends on: Phase 2" | The scope adds `OnlineCommand<T>`. That part alone waits for the open command classes and the fake context of Phase 3 |
 | The same, Phase 7, line 610 | "`GameRegistration` and `GameCommands`" | The framework publishes the standard subcommands as parts |
 | The same, Phases 10 and 12, lines 657–662 and 686–688 | "administrators" | Discord's Administrator permission |
 | The same, §7, line 1020 | "channel-reserving conversations" among the features that do not carry over | Carried, as channel reservation |
@@ -1657,7 +1662,7 @@ those of the documents at `265db47`.
 | The same, §9.2, line 1049, and §13.2, line 1220 | `property<T>(setting)` | As above |
 | [`../4-phase-2-core-foundation/consequences.md`](../4-phase-2-core-foundation/consequences.md), lines 135, 209–213 and 297–301 | the same | As above |
 | [The roadmap of bottools and MagicBot](../../94-bottools-and-magicbot/architecture.md), §8, lines 599–608 | the seams whose tier changes before `1.0.0` | Three more rows: the component routes, which leave the Experimental marker in `ready-for-1-0-0` if a shipped plugin is built on one; the open command classes, whose member set is closed there; and `AccessGrants`, which stays Experimental |
-| The same, §10.2, line 722, and §10.4, lines 836–848 | #5 is one entry; the texts of #7 and #10 to #15 | #5 is carried out as its sub-issues. The texts of #7 and #10 to #15 gain what this design's §9.5 says of each |
+| The same, §10.2, line 722, and §10.4, lines 836–848 | #5 is one entry; the texts of #7, #8 and #10 to #15 | #5 is carried out as its sub-issues. The texts of #7, #8 and #10 to #15 gain what this design's §9.5 says of each |
 
 The boards' data that repeats these points is regenerated, not annotated: the entry of the stats framework in
 `docs/dashboards/systems.json`, `docs/dashboards/workspace.dsl` and `docs/dashboards/content.json`, and the parent work
@@ -1785,6 +1790,7 @@ rebuilt by units 15 and 16, over `Setting<T>` and, for a person's own value, ove
 - **The stats framework and the plugins (#10 to #15)** reach the command model through #7, as today. Of this work they
   use `command-classes` and `fake-context` throughout, and beside them: `setting-commands` (#11), `command-suggestions`
   (#13, #15), `personal-setting-commands` and `component-routes` (#14).
+- **The HTTP call surface (#8)** waits for `command-classes` and `fake-context` with its `OnlineCommand<T>` alone.
 - **MagicBot's design** is written on #5 to #9 as built, so it waits for the last unit.
 - **The poker plugin (#18)** uses `component-routes` and `component-state`.
 
@@ -1922,12 +1928,37 @@ nothing: each was a name for aliases. A verb that does something needs to know w
 
 **7. `OnlineCommand`.**
 
-- **(a) No command class** (drawn). The old class's content was page fetching and text cutting, which the library does
-  not carry. A command that calls an online source takes the HTTP client through its constructor, as it takes any
-  collaborator.
-- **(b) A base that holds an `ApiClient`.** Its one member is a constructor parameter, in a member set that is then
-  closed. It would stand in `bottools-http`, and belong to the HTTP call surface (#8), not to this work.
-- **Recommendation:** (a).
+- **(a) No command class.** A command that calls an online source takes the HTTP client through its constructor, as it
+  takes any collaborator. Each such command then words its source's failures itself.
+- **(b) A base that holds an `ApiClient`.** Its one member is a constructor parameter, which saves nothing over (a).
+- **(c) A base of two steps, fetch and show** (settled). It takes over what every online command repeats: it fetches,
+  shows the result, and tells the person clearly when the source fails.
+- **Settled:** (c). It stands in `bottools-http`, since core cannot depend on that module, and belongs to the HTTP call
+  surface (#8). Nothing in this work's units changes: it is written on `LeafCommand` and the context's public surface.
+
+The form, whose names are illustrative:
+
+```kotlin
+class Weather(private val api: WeatherProvider) :
+    OnlineCommand<Forecast>("weather", "The weather at a place") {
+
+    private val place = add(stringOption("place", "A city or a postal code"))
+
+    override suspend fun fetch(context: CommandContext): Result<Forecast> = api.at(context[place])
+
+    override suspend fun show(context: CommandContext, result: Forecast) {
+        context.reply("${result.place}: ${result.temperature}°")
+    }
+}
+```
+
+- `OnlineCommand<T>` is a `LeafCommand` whose handler is `final`: it calls `fetch`, then `show` with the value.
+- **When `fetch` fails, `show` does not run.** An `HttpFailure` is answered with a text of its own for a source that is
+  down and for one that is asked too often. A subclass can change that wording. Any other failure takes the
+  dispatcher's ordinary path for a handler's failure.
+- **It holds no client.** The subclass takes its sources through its constructor, so one command can call several.
+- **It adds no acknowledgement of its own.** The leaf's mode answers Discord's deadline for a slow source
+  ([§7.8](#78-the-context-and-its-replies)).
 
 **8. The old base's jobs that are dropped.**
 
