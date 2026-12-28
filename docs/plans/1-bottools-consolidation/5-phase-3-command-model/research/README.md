@@ -501,3 +501,561 @@ feature.
   `docs/plans/`, `docs/dashboards/systems.json`, `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, and the history of
   the files under `legacy/src/main/kotlin/bottools/commands/`.
 - **Findings file:** [`old-archetypes-and-blast-radius.md`](old-archetypes-and-blast-radius.md).
+
+## Verification results
+
+Eight of the nine findings files end with the load-bearing claims their recommendations rest on. The inventory of the
+old command kinds reads this repository alone and makes no claim about the outside world. 156 claims were checked
+again on 2026-12-28 against their sources, at the version or date each names: the 138 the files list, and 18 that a
+file states in its text and a recommendation rests on. Every source was reached. 155 hold and one is no longer
+current. None is left unclear.
+
+| Findings file | Listed | From its text | Hold | No longer current |
+|---|---|---|---|---|
+| [`two-definition-styles.md`](two-definition-styles.md) | 13 | 0 | 13 | 0 |
+| [`open-command-classes-in-kotlin.md`](open-command-classes-in-kotlin.md) | 16 | 3 | 19 | 0 |
+| [`suggestions-while-typing.md`](suggestions-while-typing.md) | 19 | 1 | 20 | 0 |
+| [`command-access.md`](command-access.md) | 19 | 1 | 20 | 0 |
+| [`acknowledgement-on-a-deadline.md`](acknowledgement-on-a-deadline.md) | 18 | 7 | 25 | 0 |
+| [`component-routes.md`](component-routes.md) | 20 | 3 | 22 | 1 |
+| [`channel-reservation.md`](channel-reservation.md) | 17 | 0 | 17 | 0 |
+| [`testing-without-discord.md`](testing-without-discord.md) | 16 | 3 | 19 | 0 |
+
+**The claim that is no longer current.** `component-routes.md` §3.1 F2 names the kinds of component a message can
+hold that carry a `custom_id`: the button and the five select menus. That is true of the commit it cites, `fd75e22`.
+At `391bea7`, the head of Discord's documentation on 2026-12-23, the
+[component reference](https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/components/reference.mdx)
+adds two, announced on 2026-12-17: the Overflow Menu (type 25), a button that opens a menu, and its Menu Action Item
+(type 26). "Non-link items **must** have a `custom_id`", and a click on one "sends an interaction to your app". A
+message that holds one needs the `IS_COMPONENTS_V2` flag. The limits the finding gives still hold: a string select
+has at most 25 options, and an option's `value` at most 100 characters.
+
+- JDA knows neither kind: `Component.Type` ends at `CHECKBOX(23)` in 6.7.0 and in
+  [6.8.0](https://github.com/discord-jda/JDA/blob/v6.8.0/src/main/java/net/dv8tion/jda/api/components/Component.java).
+  A route for a menu action item cannot be built or received through JDA today.
+- The kinds a route covers are therefore the six JDA offers, and the set of kinds is one that grows: a seventh kind
+  arrives with a JDA release, as one more route factory.
+
+**The pages this document cites at `fd75e22`** were compared with `391bea7`. The page on application commands, which
+the table of limits at the top of this document rests on, differs in two link anchors and one comma of an example.
+The page on receiving and responding differs in link anchors and in one added row, the Color Picker among the
+components a submitted form can carry. The gateway page is the same. The permissions page differs in a link anchor,
+a sentence on voice channels, the layout of an example and the notice of channel obfuscation, which is now in force.
+No limit or rule this document states has changed.
+
+**Claims that hold in a narrower reading.** Nine claims hold in less than the finding takes from them:
+
+- `two-definition-styles.md` claim 13. Compose's `MeasurePolicy` is a `fun interface` with one abstract function beside
+  functions with default bodies. The shape it shows, one abstract function over a scope as receiver, is the one a
+  ready-made part takes.
+- `suggestions-while-typing.md` claim 11. A request every 500 ms is one person's report of 2022-03-31
+  ([#4731](https://github.com/discord/discord-api-docs/issues/4731)), which they reproduced only when the answer took
+  about 200 ms. The issue was closed with no statement from Discord. The design takes no figure from it: the number of
+  requests one command line causes has no bound.
+- `suggestions-while-typing.md` claim 12. All four quotes are in JDA 6.7.0. One of them is in
+  [`AutoCompleteCallbackAction`](https://github.com/discord-jda/JDA/blob/v6.7.0/src/main/java/net/dv8tion/jda/api/requests/restaction/interactions/AutoCompleteCallbackAction.java),
+  a file the finding does not link.
+- `suggestions-while-typing.md` claim 18. "Loading options failed" is on record for a fault of 2022
+  ([#5413](https://github.com/discord/discord-api-docs/issues/5413)), reported fixed that October. It says nothing of
+  what the client shows today for a late answer.
+- `acknowledgement-on-a-deadline.md` claim 7. JDA sets its acknowledgement flag before the request is built in 6.7.0
+  only. 6.8.0 sets it once the request is built and queued (the file's claim 8). In both, a failed or cancelled
+  request leaves the flag set, so the flag is no state to build on.
+- `component-routes.md` claim 4. The comment that Discord counts length in code points dates from 2020 and is about
+  the limits of messages and embeds. It does not name `custom_id`. That an id's 100 characters are code points rests
+  on it by analogy and on JDA's own check.
+- `component-routes.md` claim 6. Discord fails on an unpaired surrogate in an id. A character sent as a valid pair is
+  accepted, so the codec refuses unpaired surrogates and nothing else of that range.
+- `component-routes.md` claim 7. The sentence says that a message's `components` are message content and need the
+  intent. It does not speak of another application. An application that holds the Message Content intent receives
+  them, which is why an id is treated as readable by anyone. The
+  [same section](https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/events/gateway.mdx)
+  exempts "Content in messages that an app sends", so the check of a click against the bot's own message needs no
+  intent.
+- `acknowledgement-on-a-deadline.md` §5, MeoCord's changelog. The entry records its cause as a flag that MeoCord's
+  `respond()` did not read as private. The rule it illustrates rests on Discord's own documentation, not on MeoCord: a
+  follow-up sent directly after a deferred response is treated as an edit of that response (`component-routes.md`
+  claim 17).
+
+**Sources that moved.** The discord.js guide's repository, which `suggestions-while-typing.md` claim 8 cites, was
+archived on 2025-10-05. The sentences stand in
+[the guide's new home](https://github.com/discordjs/discord.js/blob/main/apps/guide/content/docs/legacy/slash-commands/autocomplete.mdx).
+
+**How the sources were read.** A file at a tag or a commit was read as text and searched for the quoted words. A page
+of an issue, a pull request or a release was read as a rendering of the page, so a quote from such a page is less
+certain than a quote from a file. The claims above about issues #4731, #5413, #1315 and #6561 are of that kind.
+
+**What this repository holds** was read from the code at `265db47` wherever a recommendation leans on it, and agrees
+with the findings: the members and the faults of the old command classes; the signatures of `GuildSettingStore` and
+`PluginKvStore` and their opt-in for implementers; `@SupportedExtension` on `TextCodec` and `TextParser`, with the
+codec classes `internal`; `StoredText.requireKey`, which counts code points and refuses U+0000 and unpaired
+surrogates; the grammar of `NameSyntax`, which admits neither `:` nor `\`; and `ConfigFailure`, which carries a list
+of problems. The module `legacy/` is not part of the build, so nothing there is compiled by today's toolchain.
+
+**Not reproduced.** Nothing in the nine files was compiled or run. That covers the Kotlin sketches (a part as a
+`fun interface` under a DSL marker, `this += part` inside a class, what an added member does to a consumer's
+subclass), MockK against JDA's classes on Java 21 and Kotlin 2.5.0, and the comparison of the registration after a
+round trip through JDA. Nothing was sent to Discord either. Three rules rest on reading Discord's documentation and
+need one call against Discord before the design relies on them:
+
+- a follow-up sent after a public deferred response has been completed may be private
+  (`acknowledgement-on-a-deadline.md` §8);
+- a click on a component of an ephemeral message carries the whole message (`component-routes.md` §8);
+- a bot token may read a server's command permissions (`command-access.md` §8). Only the later permission system
+  needs this one.
+
+## Summary
+
+The findings answer the nine questions as far as sources can. Where two findings shape the same thing differently,
+the resolution below is the one the design takes. Some things stay a matter of choice between sound forms, and each
+is named where it comes up: the shape of the open classes, the spelling for adding a ready-made part, what a
+ready-made verb acts on outside a setting's group, how much of the old channel reservation is carried, and the tier
+of three parts.
+
+### One description, two ways to write it
+
+- **One writer.** The builder's scope is the only way into one internal description of a command. The class style
+  holds such a description and writes to it through the same functions, so a class is the builder with inheritance on
+  top. Every project read that offers two styles translates the declarative one into the programmatic one, and the
+  ones that mirror two public APIs by hand lose operations in one of them
+  ([`two-definition-styles.md`](two-definition-styles.md) F1, F2).
+- **One freeze.** At start-up the description becomes the immutable tree: data and a `suspend` function for each
+  leaf. A command written as a class survives only as the receiver inside its handler function, so its constructor's
+  collaborators keep working and no node exposes the instance. The tree has no field and no type that says which
+  style wrote a node (F3, §6.2).
+- **A ready-made part is a value.** `fun interface CommandPart { fun CommandScope.declare() }` holds a function over
+  the builder's scope. It has no parent and no mutable state, is told what it acts on by the arguments of the factory
+  that makes it, and declares fresh nodes each time it is mounted. One part can therefore sit under several parents,
+  and a handler learns the path it was invoked by from its context (F4, §6.3).
+- **One mount operation.** A command written as a class is itself a part. A class mounts a builder-made part, and a
+  builder block mounts a class, by the same operation.
+- **Checks in one pass.** A declaration only records, in both styles, and throws for no fault of the definition. After
+  every plugin and the application have contributed, one build expands the parts, checks the whole description and
+  returns either the tree or every violation at once, in the shape `ConfigFailure` has
+  (F5, F6, §6.4).
+  - Children are grouped by name before any lookup table is made. A second declaration of a top-level name, across
+    plugins or by two parts under one parent, is a violation and never a merge or an overwrite.
+  - A part that includes itself stops at the depth limit as a violation.
+  - JDA's command data is built from the validated tree only: JDA throws at the first fault it meets, and the
+    library reports all of them.
+  - A write to a class's description after the freeze throws.
+- **Keeping the styles in step.** The class base has no capability the scope lacks. The library's own ready-made
+  parts are written against the public scope alone, as another module's are. One table of tests writes each feature
+  both ways and compares the registration, the help page and each node's declared fields, and compares handlers by
+  running them (§6.5).
+- **Not used.** A builder that makes class instances would put every builder block under the class style's
+  initialisation rules. A public third model that both styles translate into is a third surface to keep compatible.
+
+### The open command classes
+
+- **What caused the old faults.** The old base class does work in `init` through open members and hands `this` to its
+  parent before the subclass exists. The wrong slash descriptions and the third level that throws while it is
+  constructed both follow from that
+  ([`old-archetypes-and-blast-radius.md`](old-archetypes-and-blast-radius.md) §3.1, §3.2, §5).
+- **The shape that cannot repeat them.** The name and the description are arguments of the base constructor.
+  Everything else is a call, in a property initialiser or an `init` block, to a `final` member of the base that writes
+  only into the base's own state. The base reads nothing open while it is constructed. The one member a subclass
+  overrides is an `abstract suspend` handler that takes the context as a parameter: a constructor cannot call a
+  `suspend` function, so the compiler itself keeps the base from calling it early
+  ([`open-command-classes-in-kotlin.md`](open-command-classes-in-kotlin.md) F2, F3, F5).
+  - Kotlin 2.5.0 has no diagnostic for a leaked `this` or for an open member used in a constructor, and detekt
+    2.0.0-alpha.7 has no rule for either. Only the IDE's inspection speaks of it. The shape is what protects a
+    consumer's subclass (F2).
+  - The handler takes the context as a parameter and not as a receiver. A member extension puts two implicit
+    receivers in its body, and a DSL marker shared by the two would hide the class's own options there (F5).
+- **Options** are plain `val`s set through one registering call over a top-level factory:
+  `private val city = add(stringOption("city", "Which city"))`. A registration that is a separate call can be
+  forgotten, and a delegate would make the property look as if it held the value of one invocation (F7). The
+  registering call returns its argument, so it is not marked as a function whose result must be used: Kotlin 2.5.0
+  checks such marks by default.
+- **Nothing of one invocation on the object.** The language cannot forbid a `var` in a consumer's subclass, and no
+  lint rule runs on a consumer's code (F8). What holds the rule is the design: the context carries everything of one
+  invocation and is all a handler is given, a definition is sealed at the freeze, and a test runs overlapping
+  invocations of one definition ([`testing-without-discord.md`](testing-without-discord.md) §6).
+- **A released open class cannot gain members freely.** A member added later can stop a consumer's subclass
+  compiling, stop it loading (`IncompatibleClassChangeError`), or, when the new member is `open`, be overridden by an
+  unrelated function of the same signature without a word from the compiler (F6).
+  - The set of public and protected members of each open class is closed at `1.0.0`.
+  - Later growth goes onto a `final` settings object reached through one protected property, into top-level
+    factories and into extensions. The base constructor keeps its two arguments, and no second abstract member is
+    added.
+  - The validator's `apiCheck` records such an addition like any other line, so a test or a review rule over the
+    open classes' blocks of the `.api` file guards it.
+- **How subclassing is offered.** The classes are plainly `abstract`. An opt-in for subclassing would sit on every
+  command a consumer writes. The common root has an `internal` constructor, so the library can still add `internal`
+  members to it (F9).
+- **Two shapes of the bases are sound.**
+  - One base that either handles or holds parts. A class with a handler and parts, or with neither, is then a
+    violation at start-up, and the handler cannot be abstract.
+  - Two bases, one for a group and one for a leaf. A missing handler is then a compile error and a group cannot have
+    one. The finding prefers this shape (§6, point 5).
+  - Both write the same description. They differ in the names a consumer types and in when one mistake is reported.
+- **Four spellings add a part, and all can be written.** `this + part` is the old library's, a `plus` that changes
+  its receiver. `this += part` is the operator Kotlin defines for adding in place. `+part` is the form HTML builders
+  use. `add(part)` is a named function that also takes several parts and registers options.
+  - The finding prefers `add(...)`, and `this += part` where an operator is wanted (F4).
+  - `plus` reads as making a new value, needs the written `this`, and has to return its receiver for a chain such as
+    `this + a + b`, which then also allows `val x = this + a`.
+  - None of the four was compiled on this toolchain.
+
+### Ready-made parts and the old command kinds
+
+Every old kind has a place. The members, the faults and the users of each are in
+[`old-archetypes-and-blast-radius.md`](old-archetypes-and-blast-radius.md) §3.1 and §3.2.
+
+| Old kind | What it gave | What carries it |
+|---|---|---|
+| `Command` | definition, one invocation and sending, in one shared object | the definition styles, the context of one invocation, and the reply operations |
+| `SubCommand` | a child that adds itself to its parent and reads the parent's fields | group and leaf nodes of checked depth; a parent adds its children |
+| `OrganizationCommand` with `orgData` | a second spelling of a sibling: `get city` for `getcity` | the alias table, typed unless an alias is marked for the slash form |
+| `MethodCommand` | a child made from one function | a leaf with an inline handler; in the class style, a command that stores one function |
+| `PropertyCommand` | `get<name>` and `set<name>` over a Kotlin property | a setting's group over `Setting<T>`: `<name> get`, `<name> set`, and `clear` where added |
+| `TargetablePropertyCommand` | the same with an optional person | a person's own value over `PluginKvStore` |
+| `GameStatsCommand` | link, profile, last match, tracking and news for one game | ready-made parts of the stats framework, mounted under the application's own command |
+| `OnlineCommand` | page fetching and text cutting for its subclasses | no command class: the HTTP client and the typed providers; a command takes the client through its constructor |
+| `HelpCommand` | `help` and `help <name>` | the help renderer here, and the built-in `help` command of the bot runtime |
+| `MessageInteractionCommand` | a command in a message's context menu | message-menu and user-menu nodes, with their target on the context |
+| `ChannelReservingCommand` | a channel in which a short word means one command | channel reservation, below |
+| `Option` | an option whose type is a text | the typed option factories |
+
+- **The old ready-made members did nothing by themselves.** `get`, `set`, `enable` and `disable` on the old base were
+  name groups for aliases, with no behaviour, and nothing called `enable` or `disable`. `clear` has no old form (§2).
+- **A ready-made verb is a part made by a factory.** `get`, `set`, `clear`, `enable` and `disable` are written
+  against the public scope alone, so a part of another module needs no hook they have.
+  - In a setting's group, each acts on the group's setting.
+  - In any other command a verb has nothing to act on until it is given a target: a `Setting<T>`, a
+    `Setting<Boolean>` for `enable` and `disable`, or functions passed in. No source states which
+    ([`two-definition-styles.md`](two-definition-styles.md) §8).
+- **A setting's group cannot take everything from its `Setting<T>`.** A setting holds a key, a codec and an optional
+  default. It has no display text and no access rule, its command's name is not derivable from its key, and it
+  exposes nothing to choose Discord's option type from: the codec classes are internal, and the range of a number or
+  the entries of an enumeration cannot be read
+  ([`old-archetypes-and-blast-radius.md`](old-archetypes-and-blast-radius.md) §3.5). The group therefore takes its
+  name, its description and its option as arguments, or the codec gains a way to say what it accepts.
+- **A person's own value has no typed access.** The four typed functions work on `GuildSettingStore` alone, and a
+  `KvKey` needs a `PluginId`, which a command an application declares outside any plugin does not have (§3.5).
+- **Three jobs of the old base have no counterpart in anything built or designed** (§2): the list of the members a
+  message mentions, the embed helpers with their default footer and timestamp, and the invoker's `Member` and `Guild`
+  objects in a handler, where the context is free of JDA apart from its native accessor.
+- **`OnlineCommand` was used to borrow behaviour.** The polling services extend it to reach HTTP and a server field,
+  and are never registered as commands (§3.2, §5). Its content is page scraping, which the library does not carry.
+
+### Who may run a command
+
+- **What a definition declares.** An `Access`: a final class with a private constructor and the values `Everyone`,
+  `Manager` (Discord's Manage Server) and `Administrator` (Discord's Administrator), with `locked()` for "a server's
+  administrators may not loosen this". A node's effective access is its own combined with every ancestor's, so no
+  part and no subcommand opens what encloses it, in either style
+  ([`command-access.md`](command-access.md) §6).
+  - It is a final class and not an `enum` or a sealed type: a `when` over either can be exhaustive with no `else`,
+    so a later value would break a consumer's build.
+  - The two levels are the whole vocabulary of a definition. Any other condition, another Discord permission
+    included, is a check, which can only narrow.
+- **One place decides.** One internal function serves the dispatcher, help, suggestions and components. In order:
+  `Everyone` passes; outside a server a level is refused; a member with Administrator, the server's owner included,
+  passes; a member with the level's permission passes; a locked command stops there; and for anyone left the
+  replaceable part is asked. Then the checks run for everyone, administrators included.
+- **The replaceable part only adds.** `fun interface AccessGrants` answers one `suspend` question with
+  `Result<Boolean>`: has this server granted this command to this member? It is asked only about a member who does
+  not meet the level of an unlocked command, and the default grants nothing. Whatever an implementation does, it
+  cannot shut an administrator out, open a locked command or skip a check. A failure refuses and is logged.
+- **What the question carries.** The command's canonical path, its effective access, the server, the channel, the
+  member, the member's roles and server permissions, and the other person where the question is about someone
+  else's value. It carries no JDA object and not the form of the invocation, so the answer is the same in every form.
+- **The permissions are the member's in the server,** computed from the member each event carries. No privileged
+  intent and no member cache is needed, and a channel's overwrites change neither Administrator nor Manage Server
+  (§3.1, §3.3).
+- **The decision comes first.** It runs before options are bound and before a source of suggestions is asked, so
+  nobody learns a command's arguments or data from a command they may not use.
+- **A person's own value** is a second question, asked once the target is known:
+
+  | Acting on | Read | Change |
+  |---|---|---|
+  | Their own value | yes | yes |
+  | Another member's value that belongs to this server (`KvOwner.Member`) | yes unless hidden, then as `Administrator` | as `Administrator` |
+  | Another person's value that holds in every server (`KvOwner.User`) | yes unless hidden, then no | no |
+
+- **Discord's side.** `default_member_permissions` exists on a top-level command alone. It is set to the weakest
+  level under that command, and only when every leaf under it needs one. Nothing Discord's client enforces is read
+  in the decision: a server's own command permissions do not reach the typed form.
+- **What a later permission system can do through the part.** It keeps its own map for each server, from a role or a
+  Discord permission to a command path, and answers from it.
+  - The typed form follows the bot's answer alone.
+  - A slash command that Discord's default hides stays hidden until the server also allows the role on that
+    top-level command in Discord's own settings. A bot token cannot change a server's command permissions
+    (§3.2 F5). It can read them, by Discord's specification and three libraries' practice (F6).
+  - Whether that system also narrows, and whether administrators can hand others their reach over members' values,
+    are its own questions. A second member with a default body would add narrowing without breaking an
+    implementation.
+
+### Suggestions while typing
+
+- **Declared on the option.** A source is part of an option's definition, given to its factory:
+  `suspend SuggestionContext.() -> Result<List<Suggestion<W>>>`. Only the text, whole-number and number factories
+  take one, since only those three of Discord's types allow suggestions, so asking for one elsewhere does not
+  compile. Both styles make options through the factories, and a ready-made part brings its sources with it. A
+  registry by path and option name is not used: a rename breaks it
+  ([`suggestions-while-typing.md`](suggestions-while-typing.md) §6).
+- **What a source sees.** The typed text as it is, unvalidated; the other options that are filled and valid, where a
+  person, role or channel arrives as a bare id; the invoker, the place and the read ports. It has no reply, no
+  deferral and no bound options, so its context is a type of its own.
+- **The dispatcher owns the answer.** It resolves the leaf, asks what would refuse this invocation here (the
+  plugin's switch, the server requirement, the access decision), runs the source under one cut-off counted from
+  arrival, trims to Discord's limits and replies once.
+  - The cut-off is 2 seconds by default against Discord's 3, and the source is cancelled when it passes.
+  - A refusal, a failure and a late source all answer with an empty list. A failure and a late source are logged as
+    named events, without the typed text.
+  - No deferral exists for a suggestion, and the cooldown is neither read nor used.
+- **The library asks the access decision itself.** None of the six frameworks read runs a command's own checks on a
+  suggestion request, so each leaves that leak to the author of every source (F5). A rule finer than the command,
+  such as which rows belong to the invoker, stays with the source.
+- **No cache in the library.** Discord's client caches answers by what was typed, and a shared cache whose key omits
+  the server or the invoker leaks across them (§5).
+- **Fixed lists use choices.** A list fixed at start-up with at most 25 entries is a choice list, which Discord
+  enforces and the typed parser checks. A longer one, or one that depends on the server, is a source.
+- **JDA 6.8.0 changes nothing here.** The classes of this path are the same in both releases (F7).
+
+### Acknowledgement and replies
+
+- **A deferral on a timer has precedent.** Five frameworks defer after a delay, between 1.5 and 2 seconds, three of
+  them by default. None is on the JVM
+  ([`acknowledgement-on-a-deadline.md`](acknowledgement-on-a-deadline.md) §4).
+- **The timer.** A coroutine of its own waits for what is left of the deadline since a monotonic mark taken when the
+  event reaches the process, on a dispatcher that handlers cannot fill. The deadline is 2 seconds by default, a
+  per-leaf value up to 2.5 seconds is allowed, and `Manual` arms no timer while `Immediate` defers before the checks.
+- **One lock around one state.** The timer and every reply operation take one `Mutex` around a sealed state (open,
+  deferred, answered, dead), hold it until Discord has answered, and make the call where cancellation cannot cut
+  it. The loser of the race then knows what the winner did.
+  - JDA's own acknowledgement flag is not that state: a failed or cancelled request leaves it set in both releases.
+  - The context builds the whole message before it calls JDA.
+- **The race is invisible.** What a person ends up seeing, and who can see it, is the same whether the timer or the
+  handler won (§6.3).
+  - The first answer after a deferral edits the loading message.
+  - A first answer whose visibility differs from the deferral's completes the loading message with a short note and
+    goes out as a follow-up with the visibility asked for. A follow-up sent directly after a deferral is treated by
+    Discord as an edit that keeps the deferral's visibility, so it is never the first thing sent.
+  - An edit with nothing to edit behaves as a reply.
+- **Past the 15 minutes** a public reply becomes a channel message and a private one a direct message. A private
+  reply never falls back to a channel.
+- **What Discord refuses** maps to a few kinds of failure, each with one behaviour: an unknown interaction on the
+  first response is delivered as a late reply, an interaction already answered elsewhere sends nothing, and a
+  transport failure on the first response is not sent again, since Discord may have received it (§6.4).
+- **A handler that ends without replying** gets a short default answer in the automatic and immediate modes, and a
+  named log event. In the manual mode it is only logged.
+- **The typed form** has no acknowledgement and no deadline. A deferral there is a typing indicator, repeated every
+  8 seconds until the first reply, and a private reply is a direct message with one short public note (§6.5).
+- **The 3 seconds cannot be guaranteed against a late delivery.** No source says which instant Discord counts from.
+  A deadline counted from arrival holds against anything a handler does, and leaves a second for delivery, queueing
+  and the deferral's round trip.
+
+### Component routes
+
+- **An id is input its sender controls.** Discord documents no check that a click's `custom_id` belongs to the
+  message. A click is routed only when the interaction's message was written by the bot itself and holds an enabled
+  component with exactly that id and of that kind. The message in the payload is Discord's copy, so this ties the id
+  to what the bot posted with no signature and no secret
+  ([`component-routes.md`](component-routes.md) §3.2, §6.3).
+- **The grammar.** `b1:<route>:<owner>:<server>[:<part>]*`: the mark of the library and of the grammar's version, a
+  route name of at most 32 characters in the name grammar the module has, the owner and the server as base-36 ids or
+  empty, and parts in which `\` and `:` are escaped. The whole is at most 100 code points, which is what JDA counts,
+  and U+0000 and unpaired surrogates are refused. With every field at its longest, 36 characters remain for one part
+  (§6.1). The codec is internal, so the grammar can change with no change of the public surface.
+- **Ids are not signed.** A signature needs a secret that outlives restarts, costs a dozen characters and cannot
+  cover the message's id, which does not exist when the id is written.
+- **An id is readable by everyone who sees its message.** It holds a route name, two ids and what the message
+  already shows. Anything else goes into storage under a short random id.
+- **Who may use a component is declared on the route.** A route states an audience, the invoker alone or anyone,
+  with no default, and the same access declaration a command has. Both are decided for the person who clicks, when
+  they click. The three projects read let anyone click unless told otherwise, which suits a poll and is wrong for a
+  confirmation (§4, §6.3). Every refusal is a new private reply and never an edit.
+- **A route is a typed token** from one factory for each kind JDA offers: the button and the five select menus. The
+  token both makes the id and receives the click, so no route name is typed twice. The kinds are not a sealed type a
+  consumer matches on, because the set grows: forms later, and the menu action item that Discord's documentation
+  added in December 2026, once JDA offers it.
+- **"Expired" answers the library's own ids alone.** An id with the library's mark that no route knows, or that
+  fails the check against the message, answers "expired". An id without the mark belongs to someone else: an
+  application may handle some components through JDA's own listeners beside the router, and an answer from the
+  router would take the acknowledgement from them. The router leaves such an id unanswered. BotCommands 3.5.0 draws
+  the same line (§4).
+- **State.** First in the id's parts or in a select's option values, which need no storage and survive a restart.
+  Then in `PluginKvStore` under a random 22-character id, with a required expiry in the value and `remove` as the
+  claim of a one-time action. Awaiting a click in memory is not offered: a restart loses it (§6.4).
+- **Acknowledgement.** The three modes of a leaf apply to a route. A component's deferral is the silent deferred
+  update, and a route that opens a form cannot defer first (§6.5).
+
+### Channel reservation
+
+- **What the old one did.** After `reserve`, the bot's main listener ignored the channel, and a listener of the
+  command's own read each message there that began with the trigger: a first word that was not the command's name
+  was read as its argument. It never read a message without a trigger. It kept its reservations in memory, checked
+  no permission, and no command ever used it ([`channel-reservation.md`](channel-reservation.md) §3.1).
+- **What Discord allows today.** A message with no mention and no prefix reaches a bot only with the Message Content
+  intent, which is granted for the whole application. Nothing makes `/play` mean `/music play` in one channel. A bot
+  can refuse only its own commands in a channel, and a server's per-channel command permissions cannot be written
+  with a bot token (§3.2 to §3.4).
+- **The form that is sound.** A reservation is a shorthand of the typed form: in a reserved channel, a first word
+  that names no command and no alias is read under the reserved group, so `@Bot play` means `@Bot music play`. It
+  needs no privileged intent (§6).
+  - Canonical paths and aliases resolve first, so `help`, `privacy` and every other command keep working there. The
+    slash form is unchanged.
+  - One ready-made part, added to a top-level group in either style, adds `reserve [channel]` and
+    `unreserve [channel]` and marks the group as one that can be reserved. Who may run them is what a change to a
+    server's setting requires.
+  - A group whose subcommand name is also a top-level name or the first word of an alias fails start-up.
+  - The parser stays pure: it takes the channel's implied group, or none, as an input.
+  - One stored entry for each channel, owned by the server and erased with it. A thread takes its parent's
+    reservation unless it has its own. The row of a deleted channel is removed, and one that stays is inert.
+- **What the sound form leaves out of the old one.** The old exclusion of every other typed command in the channel
+  can be rebuilt, since it concerns the bot's own commands. The finding rejects it: it hides `help` and `privacy`
+  there, and Discord's own command permissions already let a server restrict a channel.
+- **Its worth beside an alias.** A one-word typed alias gives the same short form in every channel with no storage.
+  What only a reservation gives is that a server chooses the meaning of a short word for each channel, and that every
+  subcommand of the group gets it at once. No planned command asks for it, and none of seven projects read implies
+  a command path from the channel (§4). The finding would leave it out on that ground and offer aliases.
+
+### Testing without Discord
+
+- **Three layers.** Pure functions need no test double: the parser, the alias and path tables, the id codec, the
+  registration, the access decision and the binding of raw values to typed options. The context and the dispatcher
+  stand on a thin `internal` reply port that a hand-written fake records. Two small JDA adapters, one for an
+  interaction and one for a message, are tested with strict MockK mocks, and only they and the mapping from an event
+  to an invocation ever see a mocked JDA type ([`testing-without-discord.md`](testing-without-discord.md) §6).
+- **The fake context is the real context.** The fixtures build the library's own context over a recording port and
+  `InMemoryStorage`, so the reply rules exist once and cannot drift. The fake records each acknowledgement, reply,
+  edit, follow-up, direct message and set of suggestions in one ordered list, can be told to fail the next
+  operation, and refuses a second acknowledgement as JDA does. It joins the test fixtures of `bottools-core`, which
+  are in no publication.
+- **The registration is compared after a round trip through JDA.** The expected JSON is parsed with
+  `Commands.fromList`, both sides are rendered with `toData().toPrettyString()`, and the two are compared keyed by
+  command type and name. The order of keys and of commands and JDA's defaults stop mattering; the order of options
+  and of choices, which a person sees, still counts. The expected files state the contexts, the installation types
+  and the default member permissions outright (F1, F2).
+- **Non-interference is forced, not hoped for.** Several hundred invocations of one definition park in its handler
+  until all have arrived, and each must then report its own values and exactly one acknowledgement. The same test,
+  run on a command that keeps a value in a field, must report the mix-up on every run. It runs for a command of each
+  style.
+- **The deadline is proved on virtual time,** with ordered cases around it, and the two contenders for the
+  acknowledgement are also released together many times. Lincheck is not added (F8).
+- **MockK 1.14.13,** the newest release, is declared in this repository's own version catalog, as the build
+  framework's catalog names no mocking library. It is a test dependency of `bottools-core` and not of the fixtures,
+  with `-XX:+EnableDynamicAgentLoading` on that module's test tasks (F7).
+  - Never mocked: values such as the ids, `Result` and settings; JDA's builders and data; a function whose return
+    type is a type parameter that would carry a value class; a nullable `Result`; the context itself.
+  - Three faults behind those rules are fixed upstream after 1.14.13 and are in no release (MockK #1073, #1696,
+    #1698). The rules go when a release has the fixes.
+
+### What the command model needs from the rest of the library
+
+From [`old-archetypes-and-blast-radius.md`](old-archetypes-and-blast-radius.md) §3.5 and §3.6:
+
+- **Ports the context needs that nothing declares yet.** The channel messenger for late replies and direct messages,
+  the entity resolver and the registry of settings are planned in the bot runtime, which is built after the command
+  model. What the context sends outside an interaction goes through a port the runtime implements, and that port
+  has to be declared where the context can reach it.
+- **No setting for the typed prefix** is declared, and no key name for it is fixed. `BotConfig` has no key for the
+  prefix itself or for the deferral deadline.
+- **A `PluginId` for the application's own commands.** Stored state of a command, a person's own value or a
+  reservation, is keyed by a plugin, and a command declared outside any plugin has none in any design.
+- **Typed access to a person's own value** over `PluginKvStore`, beside the four functions that serve a server's
+  setting.
+- **MockK and the fake context** are new to the build: no file names MockK today, and the fixtures hold the storage
+  contract suite alone.
+
+### Tiers the evidence supports
+
+The parent design places the builder, the option factories and the context to call in the stable core, as the
+library's reason to exist, and a component route among the supported extensions
+([architecture §12](../../architecture.md#12-extension-and-stability)).
+
+- **`Access`** and the members that take it are stable core: every definition declares one, and the two levels are
+  part of the contract. **`AccessGrants`** and its request are experimental: their one consumer is a permission
+  system that is not designed yet ([`command-access.md`](command-access.md) §6).
+- **The open command classes** are not a supported extension, since defining commands is what the library is for.
+  The stable core's promise can be kept only with the member set closed. Whether the shape counts as proven at
+  `1.0.0` is not a fact the sources hold: it turns on whether the library's own plugins, written in this style
+  before the release, are the consumer that proves it. An experimental tier would put an opt-in on every command
+  written as a class ([`open-command-classes-in-kotlin.md`](open-command-classes-in-kotlin.md) §8).
+- **Suggestions** are part of the option factories, and their shape is set by Discord's protocol: a typed text in,
+  at most 25 labelled values out. The finding places them in the stable core and notes that their consumers, the
+  feeds and administration commands, are planned and not built
+  ([`suggestions-while-typing.md`](suggestions-while-typing.md) §8).
+- **Component routes.** The finding would release the route factories and their context as experimental until a
+  shipped plugin is built on them, against the parent design's supported extension. The first likely use, the
+  weather plugin's step for an ambiguous place, is fixed to no means yet, and poker comes after `1.0.0`
+  ([`component-routes.md`](component-routes.md) §6.5).
+- **Channel reservation** has no planned consumer at all.
+
+### What this changes in the earlier designs
+
+The places, with their lines, are in [`old-archetypes-and-blast-radius.md`](old-archetypes-and-blast-radius.md) §3.7.
+The documents' practice is a dated note under each changed place, with the text left as written, and the issues are
+brought up to date first.
+
+- **Commands are also defined by classes.** The parent design rejects a class for each command (§13) and describes
+  only the builder (§7.1, §10.1, §12, the roadmap's Phase 3 and issue #5).
+- **A setting's commands are `<name> get` and `<name> set`,** with `clear` where added, where the parent design has
+  `get<name>` and `set<name>` (§7.1, §10.1).
+- **The library declares no game's command.** The parent design has the stats framework build and install a game's
+  whole group (§7.5 and the places that repeat it, issue #10 and the systems registry among them). The framework
+  publishes parts, and the application mounts them under its own command.
+- **A second declaration of a top-level name is an error.** No document says otherwise, and two places assume
+  something close to an extension (§7.1 "Interactions", §7.5 beside §5.1).
+- **Channel reservation is designed now.** The parent design lists it as a later feature (§4, §10.1, §10.7, the
+  roadmap's §7 and the parent's `consequences.md` §1).
+- **Suggestions while typing** are designed nowhere, and are silent in the option factories, the context, the
+  invocation kinds, the dispatcher and issue #5.
+- **"Administrator" is Discord's Administrator permission,** and a Manage Server level stands beside it. No document
+  defines the word or names a second level.
+- **Access is two levels decided in one place.** The parent design has a list of preconditions, of which
+  `UserPermissions` "also sets `default_member_permissions`" (§7.1).
+- **The dispatcher's order.** The parent design resolves, binds and checks before the context and the timer exist
+  (§7.1, §8.1, §8.2). The context exists before the checks, and the deadline counts from arrival.
+- **A late private reply** goes by direct message. The parent design lets a late reply fall back to a channel
+  message (§7.1 "Failure model").
+- **The tier of a component route,** if the route ships as experimental (§12).
+
+The plans also leave three commands undefined that the command model serves: no command reads or sets the weather
+plugin's units, nothing says who may run the stats framework's `track` and `news`, and the administration plugin's
+commands have no `clear` (§3.4). Each belongs to its own issue.
+
+### Where the findings differ
+
+- **The class base.** One finding sketches a single `Command` base with a mutating `plus`
+  ([`two-definition-styles.md`](two-definition-styles.md) §6.1), the other two bases with `add(...)`
+  ([`open-command-classes-in-kotlin.md`](open-command-classes-in-kotlin.md) §6). The first studies how two styles
+  share one model and takes the class shape as given; the second studies the class shape itself. Its reasons, a
+  compile error for a missing handler and a name that says what the call does, are the stronger evidence on that
+  point. Both forms write the same description, so the choice between them changes no other part of the design.
+- **Channel reservation.** The finding gives a sound form and would still leave it out, on worth. Every old command
+  kind is carried where a sound form exists, so its sound form is what carrying it means.
+- **A component id that no route knows.** The finding's click path answers "expired" for a wrong mark, and its gaps
+  leave open whether ids without the mark are answered at all. They are not: an answer would take the
+  acknowledgement from the application's own listener for that component. "An id they do not know", in what is
+  settled above, therefore reads as an id of the library's own.
+- **Lincheck.** The testing finding would model-check the acknowledgement's state once it is more than one atomic
+  value, and the acknowledgement finding keeps it behind a lock. A lock puts the two contenders in one order or the
+  other by construction, so the ordered cases on virtual time cover both, and the repeated release of both probes
+  the rest. Lincheck stays out, and whether it runs on Kotlin 2.5.0 is unknown.
+
+### What stays uncertain
+
+- **Nothing was compiled, and nothing was sent to Discord** ("Not reproduced", above). The three rules that need a
+  call against Discord are named there.
+- **Where Discord's 3 seconds start,** and so how late an event may arrive before a deadline counted from arrival
+  fails. The margins (a 2-second default, a 2.5-second ceiling, 10 seconds before the 15 minutes, typing every 8
+  seconds) are engineering choices, and no latency was measured.
+- **What the client does with a late or empty list of suggestions,** and how often it asks.
+- **How Discord counts an id's 100 characters.** JDA counts code points, and the library's own fields are ASCII.
+- **A click on an ephemeral message.** If its payload holds only the message's id and flags, as JDA's source still
+  allows for, the check against the message cannot run there.
+- **Component kinds JDA does not know.** What reaches a listener when a person uses a menu action item is not
+  established.
+- **Channel obfuscation was not studied.** A channel the bot cannot view reaches it over the gateway with its name
+  and most of its fields obfuscated, while an interaction's payload keeps the full channel
+  ([channel resource](https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/resources/channel.mdx)).
+  Discord's documentation announced this for 2026-11-16 and now describes it as in force. A channel named in typed
+  text by a mention or an id can still be found; one named by its name cannot.
+- **The integration test through real JDA objects** may not be cheap: JDA's own suite builds other entities that
+  way, not interactions. Without it, the port's two rules rest on reading JDA's source at each upgrade.
+- **Which `kotlin-reflect` the tests resolve** beside MockK, which is built against Kotlin 2.2.21.
+- **Whether the slash picker finds `/music play` from `play` alone.**
