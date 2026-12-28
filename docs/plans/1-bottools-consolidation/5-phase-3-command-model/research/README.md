@@ -640,9 +640,10 @@ of three parts.
     library reports all of them.
   - A write to a class's description after the freeze throws.
 - **Keeping the styles in step.** The class base has no capability the scope lacks. The library's own ready-made
-  parts are written against the public scope alone, as another module's are. One table of tests writes each feature
-  both ways and compares the registration, the help page and each node's declared fields, and compares handlers by
-  running them (§6.5).
+  parts are written against the public scope alone, as another module's are, with one exception: the part that
+  makes a group reservable marks its parent, which no part can do through the scope, so the build knows that one
+  part by its type. One table of tests writes each feature both ways and compares the registration, the help page
+  and each node's declared fields, and compares handlers by running them (§6.5).
 - **Not used.** A builder that makes class instances would put every builder block under the class style's
   initialisation rules. A public third model that both styles translate into is a third surface to keep compatible.
 
@@ -685,8 +686,11 @@ of three parts.
   command a consumer writes. The common root has an `internal` constructor, so the library can still add `internal`
   members to it (F9).
 - **Two shapes of the bases are sound.**
-  - One base that either handles or holds parts. A class with a handler and parts, or with neither, is then a
-    violation at start-up, and the handler cannot be abstract.
+  - One base that either handles or holds parts. The handler then cannot be abstract, since a group has none.
+    Whether a subclass overrode it can be read only by reflection over the consumer's class, which the library does
+    not use. So a class with a handler and parts, or with neither, is not found at start-up: the first leaves a
+    handler that never runs, and the second shows at the first invocation. Finding both at start-up needs the
+    handler given by a call in `init` in place of an override.
   - Two bases, one for a group and one for a leaf. A missing handler is then a compile error and a group cannot have
     one. The finding prefers this shape (§6, point 5).
   - Both write the same description. They differ in the names a consumer types and in when one mistake is reported.
@@ -948,10 +952,14 @@ Every old kind has a place. The members, the faults and the users of each are in
 
 From [`old-archetypes-and-blast-radius.md`](old-archetypes-and-blast-radius.md) §3.5 and §3.6:
 
-- **Ports the context needs that nothing declares yet.** The channel messenger for late replies and direct messages,
-  the entity resolver and the registry of settings are planned in the bot runtime, which is built after the command
-  model. What the context sends outside an interaction goes through a port the runtime implements, and that port
-  has to be declared where the context can reach it.
+- **A port the context needs that nothing declares yet.** The channel messenger for late replies and direct messages
+  is planned in the bot runtime, which is built after the command model. What the context sends outside an
+  interaction goes through a port the runtime implements, and that port has to be declared where the context can
+  reach it.
+  - The entity resolver is no port of the runtime: the parent design places it in the command model, for the typed
+    parser ([architecture §7.1](../../architecture.md#71-command-model)).
+  - The registry of settings is the runtime's and is nothing the context reads: a setting's commands hold their
+    `Setting<T>`. The inventory lists both among the ports the context needs, which they are not.
 - **No setting for the typed prefix** is declared, and no key name for it is fixed. `BotConfig` has no key for the
   prefix itself or for the deferral deadline.
 - **A `PluginId` for the application's own commands.** Stored state of a command, a person's own value or a
@@ -1026,6 +1034,8 @@ commands have no `clear` (§3.4). Each belongs to its own issue.
   share one model and takes the class shape as given; the second studies the class shape itself. Its reasons, a
   compile error for a missing handler and a name that says what the call does, are the stronger evidence on that
   point. Both forms write the same description, so the choice between them changes no other part of the design.
+  Both findings also say that with one base the mistake of a handler beside parts moves to start-up. It does not,
+  where the handler is overridden: nothing but reflection over the consumer's class shows whether it was.
 - **Channel reservation.** The finding gives a sound form and would still leave it out, on worth. Every old command
   kind is carried where a sound form exists, so its sound form is what carrying it means.
 - **A component id that no route knows.** The finding's click path answers "expired" for a wrong mark, and its gaps
