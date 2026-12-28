@@ -8,9 +8,9 @@ import java.io.File
 
 plugins {
     base
-    // The framework's two plugins stand here, applied to nothing, so that the root and the modules share one classloader
-    // with Dokka and the Kotlin plugin they bring. Without them the aggregate renders every module empty and the build
-    // still passes; verifyDocsAggregate guards the page.
+    // The framework's two plugins and the serialization compiler plugin stand here, applied to nothing, so that the root and
+    // the modules share one classloader with them and with the Dokka and Kotlin plugins the framework brings. Without them the
+    // aggregate renders every module empty and the build still passes; verifyDocsAggregate guards the page.
     alias(spartan.plugins.build.jvm.library) apply false
     alias(spartan.plugins.build.publishing) apply false
     kotlin("plugin.serialization") version spartan.versions.kotlin apply false
@@ -56,7 +56,7 @@ val verifyDocsAggregate = tasks.register("verifyDocsAggregate") {
         check(missing.isEmpty()) { "$path: the aggregated Dokka output has no page for $missing (is the Kotlin plugin on the root classpath?)" }
     }
 }
-// This puts the root's aggregate and verifyDocsAggregate on the root's check; each published module's check runs its own Dokka
-// task through bottools.published-library.
+// This puts the root's aggregate and verifyDocsAggregate on the root's check. Each published module's check runs its own
+// Dokka task, which the build framework's publishing plugin, applied by bottools.published-library, adds to check.
 tasks.named("check") { dependsOn("dokkaGeneratePublicationHtml", verifyDocsAggregate) }
 //endregion

@@ -72,7 +72,6 @@ class ConfigFilesIntegrationTest {
     fun `a properties file feeds a load`() {
         val file = Files.writeString(
             folder.resolve("bot.properties"),
-            //language=properties
             '\uFEFF' + listOf("bot.sharding.total=4", "bot.shutdown.grace = 20s", "# \u00E9")
                 .joinToString("\r\n", postfix = "\r\n"),
         )
@@ -102,6 +101,7 @@ class ConfigFilesIntegrationTest {
     fun `a properties file with a broken escape is a problem that names it and holds none of its text`() {
         val file = Files.writeString(
             folder.resolve("broken.properties"),
+            //language=properties
             """
             bot.a=sentinel-Zx9
             bot.b=\u00zz

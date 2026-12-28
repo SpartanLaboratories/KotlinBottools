@@ -45,6 +45,7 @@ class EventLogOutputIntegrationTest {
             guild(GuildId(42))
             count("attempts", 2)
             flag("dry_run", false)
+            // A raw string has no \n escape, so the line feed is a template.
             text("reason", """x" event.name="config.loaded${'\n'}INFO forged""")
         }
     }.single()

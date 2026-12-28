@@ -29,6 +29,7 @@ class ConfigPropertiesTest {
 
     @Test
     fun `a text is read as Java's properties format`() {
+        // The space after "words" is a template, so that an editor that trims line ends does not drop it.
         //language=properties
         val text = '\uFEFF' + """
             # a comment
