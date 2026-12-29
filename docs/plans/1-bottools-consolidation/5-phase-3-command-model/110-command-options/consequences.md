@@ -78,6 +78,8 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 - **The phase's own [`consequences.md`](../consequences.md)** counts the kinds of channel among the places where a consumer
   meets JDA's types ([§1](../consequences.md#1-published-artifacts)), and links this document in its
   [§4](../consequences.md#4-sibling-units-and-neighbouring-issues).
+- **#64's [consequences, §6](../../4-phase-2-core-foundation/64-failure-foundations/consequences.md#6-follow-ups)** get a
+  dated note: `mapFailure` has its second call site.
 - **The state boards** under `docs/dashboards/` are regenerated from the code when the work lands.
 - **The work boards** of this issue and of the issues above it (#5, #1) record the change; they are generated.
 
