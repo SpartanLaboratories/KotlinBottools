@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-29T05:06:34Z",
+  "generated": "2026-12-29T05:21:42Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "49de9f3"
+    "sha": "b8dd647"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -10854,6 +10854,15 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 134,
+      "title": "Core: a mapFailure helper in com.spartanlabs.bottools.result",
+      "labels": [
+        "type: feature"
+      ],
+      "created": "2026-12-29",
+      "system": "failure-and-result"
+    },
     {
       "issue": 131,
       "title": "Per-server command permissions: grant a command to a role or to a Discord permission",
