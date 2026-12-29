@@ -551,7 +551,7 @@ which also turns the earlier mentions into links.
 | s2 | Numbers, and yes or no | Whole numbers, numbers and yes or no are read from both forms, inside their bounds | work | values: whole numbers, numbers and yes or no; factories: integerOption, numberOption and booleanOption; tests: the number tables, yes or no and the grown classes |
 | s3 | People, roles, channels and files | An option yields the id of a person, a role or a channel, or an attached file | work | types: MentionableId and orInvoker; values: ids, channels, mentionables and files; factories: userOption, roleOption, channelOption, mentionableOption and attachmentOption; tests: MentionableIdTest, the id tables and the JDA integration |
 | s4 | Smoke, surface, texts and privacy | Every factory passes a smoke run, the messages are fixed, and no failure holds what was typed | work | smoke: the gating class; surface: the reflection class; texts: the messages; privacy: the nonfunctional class |
-| s5 | Documents | The repository's documents describe the options | work | documents: README.md, CHANGELOG.md and CONTRIBUTING.md |
+| s5 | Documents | The repository's documents describe the options | work | documents: README.md, CHANGELOG.md and CONTRIBUTING.md; |
 | s6 | Proof | The module and the API reference pass with the change | check | core: check bottools-core; sets: run each set's task; reference: check the umbrella's jars and the aggregated reference |
 
 What each file that changes in more than one stage gains in each:
