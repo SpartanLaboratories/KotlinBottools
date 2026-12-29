@@ -8,7 +8,7 @@
   "title": "Command model",
   "issueTitle": "Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help",
   "function": "Phase 3 of the BotTools consolidation builds the command model of the library, in `bottools-core`: one immutable definition of a command becomes a slash registration, a typed form and its help, and every invocation runs through one handler with a context of its own. Its scope is the tree and its DSL, the validator and the slash projection, the alias table, the typed parser and the prefix policy, the context with its three acknowledgement modes, the dispatcher with automatic deferral, preconditions, `CommandMessages`, help, components and `FakeCommandContext`. It rebuilds the surface of the earlier commands without their code, which keeps the state of an invocation on shared objects. Its own architecture comes first, and splits it into sub-issues. It is done when the parser, alias resolution, the validator and help pass as pure functions, the deferral timer passes on a controllable clock, the slash registration matches its snapshot, the alias and path tables and the `custom_id` codec pass, and concurrent invocations of one definition do not interfere; the version stays `1.0.0-SNAPSHOT`.",
-  "status": "planned",
+  "status": "building",
   "sized": "2026-12-28T01:23:02Z",
   "parent": {
     "issue": 1,
@@ -28,8 +28,8 @@
       "name": "Command model",
       "slot": 1,
       "top": "Command model",
-      "status": "planned",
-      "board": null
+      "status": "built",
+      "board": "docs/dashboards/command-model/index.html"
     },
     {
       "slug": "settings",
@@ -105,10 +105,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-28T22:39:40Z",
-    "updated": "2026-12-28T22:57:10Z",
-    "detail": "Document: 3 of 3 stages done; every stage done.",
+    "step": "implementation",
+    "since": "2026-12-28T23:24:28Z",
+    "updated": "2026-12-29T03:27:34Z",
+    "detail": "0 of 21 units landed; #110 complete, awaiting its landing; #111 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -122,7 +122,7 @@
       "landed"
     ],
     "current": [
-      "built"
+      "command-options.built"
     ],
     "questions": [],
     "research": null,
@@ -219,9 +219,9 @@
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-28T22:57:10Z",
-      "note": "3 of 3 stages done"
+      "name": "sub-issues-filed",
+      "at": "2026-12-28T23:21:25Z",
+      "note": "final: filing done"
     },
     "history": {
       "sizing": [
@@ -761,10 +761,92 @@
               "answered": "2026-12-28T22:39:40Z"
             }
           ]
+        },
+        {
+          "since": "2026-12-28T22:39:40Z",
+          "ended": "2026-12-28T22:59:29Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-28T22:57:10Z",
+            "note": "3 of 3 stages done"
+          },
+          "detail": "Document: 3 of 3 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-28T21:18:50Z",
+                "finished": "2026-12-28T22:39:45Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-28T22:39:45Z",
+                "finished": "2026-12-28T22:52:14Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-28T22:52:14Z",
+                "finished": "2026-12-28T22:57:10Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-28T22:59:29Z",
+          "ended": "2026-12-28T23:00:52Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-28T22:59:29Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-28T23:00:52Z",
+          "ended": "2026-12-28T23:21:25Z",
+          "endedBy": "sub-issues-filed",
+          "to": "sub-issues",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-28T23:11:17Z"
+          },
+          "detail": "The plan landed in PR #109; its units are filed next."
+        }
+      ],
+      "sub-issues": [
+        {
+          "since": "2026-12-28T23:21:25Z",
+          "ended": "2026-12-28T23:24:28Z",
+          "endedBy": "sized",
+          "to": "implementation",
+          "event": {
+            "name": "sub-issues-filed",
+            "at": "2026-12-28T23:21:25Z",
+            "note": "final: filing done"
+          },
+          "detail": "21 of 21 units filed as sub-issues; each unit's board appears when its run starts.",
+          "units": {
+            "done": 21,
+            "total": 21
+          }
         }
       ]
     },
-    "next": "command-options",
+    "next": "command-definition",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -773,7 +855,11 @@
       "waitsOn": [],
       "blocks": []
     },
-    "landing": null,
+    "landing": {
+      "pr": 109,
+      "merge": "f60d01d9ce55a22542be09e6586988f234a37b68",
+      "date": "2026-12-28"
+    },
     "waits": [
       {
         "step": "interview",
@@ -1080,6 +1166,37 @@
       "date": "2026-12-28",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "The plan landed in PR #109, merge f60d01d",
+      "ref": "PR #109"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "considered",
+      "label": "21 of 21 units filed as sub-issues; filing done"
+    },
+    {
+      "date": "2026-12-28",
+      "column": "built",
+      "label": "#110 started"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "#110 complete: the review approved"
     }
   ],
   "rows": [
@@ -1093,7 +1210,1476 @@
         "n": 1,
         "slug": "command-options",
         "title": "Command options: typed keys, their factories and the binding of one value",
-        "blockedBy": []
+        "blockedBy": [],
+        "issue": 110,
+        "board": "110-command-options/dashboard.html",
+        "folder": "110-command-options/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-29T04:31:40Z",
+          "updated": "2026-12-29T04:49:30Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-29",
+              "at": "2026-12-29T03:19:57Z",
+              "findings": {
+                "test": 5,
+                "code": 0
+              },
+              "severity": {
+                "minor": 4,
+                "other": 1
+              },
+              "route": "remediation",
+              "report": "build/reports/tests/index.html",
+              "note": "All 863 tests of `bottools-core` pass, and the code has no finding. The five findings are gaps in the tests, four of them minor: the gating set, the quick smoke check, covers too little; no case has a role id that is not equal, a choice name outside ASCII, or minus zero typed where zero is a choice; and some test names do not state the behaviour they check. They touch the tests of the options. A second review follows the fixes."
+            },
+            {
+              "pass": 2,
+              "verdict": "approved",
+              "date": "2026-12-29",
+              "at": "2026-12-29T03:27:34Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 0
+              },
+              "note": "No finding, neither in the tests nor in the code. All 867 tests of `bottools-core` pass, and the changed tests fail when the behaviour they cover is broken."
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-110-command-options",
+          "event": {
+            "name": "document",
+            "at": "2026-12-29T04:49:30Z",
+            "note": "7 of 7 stages done"
+          },
+          "asked": [
+            {
+              "step": "plan",
+              "text": "How does a definition spell an option's bounds, and that it is optional, has a default, or defaults to the person who ran the command?",
+              "options": [
+                "Everything is a call on the key",
+                "Bounds are factory parameters and presence is a call",
+                "Everything is a factory parameter"
+              ],
+              "answer": "Bounds are parameters of the factory, and presence is a call on the key.",
+              "asked": "2026-12-29T00:13:45Z",
+              "answered": "2026-12-29T01:34:19Z"
+            },
+            {
+              "step": "plan",
+              "text": "What is a fixed choice of an option made of?",
+              "options": [
+                "The name shown and the value the handler gets",
+                "The name shown and the text Discord sends",
+                "The name, the text Discord sends and the value"
+              ],
+              "answer": "The name shown and the value the handler gets.",
+              "asked": "2026-12-29T00:13:45Z",
+              "answered": "2026-12-29T01:34:19Z"
+            },
+            {
+              "step": "plan",
+              "text": "What does integerOption yield when no range is given?",
+              "options": [
+                "Long",
+                "Int"
+              ],
+              "answer": "A `Long`.",
+              "asked": "2026-12-29T00:13:45Z",
+              "answered": "2026-12-29T01:34:19Z"
+            },
+            {
+              "step": "plan",
+              "text": "Does channelOption take JDA's ChannelType, or channel kinds of the library's own?",
+              "options": [
+                "JDA's ChannelType",
+                "An enumeration of the library's own"
+              ],
+              "answer": "JDA's `ChannelType`.",
+              "asked": "2026-12-29T00:13:45Z",
+              "answered": "2026-12-29T01:34:19Z"
+            },
+            {
+              "step": "document",
+              "text": "Should the consequences document of #64 get a dated note that the second call site of mapFailure has arrived with #110?",
+              "options": [
+                "Add the note",
+                "Leave the document as it is"
+              ],
+              "answer": null,
+              "asked": "2026-12-29T04:26:19Z",
+              "answered": "2026-12-29T04:31:40Z"
+            }
+          ],
+          "stages": [
+            {
+              "id": "s1",
+              "name": "Texts and the keys",
+              "state": "done",
+              "rows": [
+                "option-key",
+                "option-factories",
+                "text-option",
+                "refinements",
+                "binding",
+                "argument-error",
+                "option-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "A text option is declared, refined and read, and every failure of an argument has its type",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "values",
+                  "name": "OptionKind, Choice and RawValue",
+                  "state": "done",
+                  "finished": "2026-12-29T03:08:20Z"
+                },
+                {
+                  "id": "keys",
+                  "name": "OptionKey, OptionSpec and OptionValues for texts",
+                  "state": "done",
+                  "finished": "2026-12-29T03:08:26Z"
+                },
+                {
+                  "id": "failures",
+                  "name": "ArgumentError",
+                  "state": "done",
+                  "finished": "2026-12-29T03:08:31Z"
+                },
+                {
+                  "id": "reading",
+                  "name": "the binding, stringOption and textOption",
+                  "state": "done",
+                  "finished": "2026-12-29T03:09:16Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "the shared support and the classes for texts, keys and failures",
+                  "state": "done",
+                  "finished": "2026-12-29T03:11:00Z"
+                }
+              ],
+              "started": "2026-12-29T03:05:43Z",
+              "finished": "2026-12-29T03:11:00Z",
+              "report": "A text option is declared, refined and read, and every failure of an argument has its type. The package com.spartanlabs.bottools.command.option holds the option keys, the choices, the failures and the binding of one value; the ABI dump grows from 766 to 850 lines, with no line changed. The module's check passes with 810 tests, 34 of them new."
+            },
+            {
+              "id": "s2",
+              "name": "Numbers, and yes or no",
+              "state": "done",
+              "rows": [
+                "option-factories",
+                "refinements",
+                "binding",
+                "option-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "Whole numbers, numbers and yes or no are read from both forms, inside their bounds",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "values",
+                  "name": "whole numbers, numbers and yes or no",
+                  "state": "done",
+                  "finished": "2026-12-29T03:11:14Z"
+                },
+                {
+                  "id": "factories",
+                  "name": "integerOption, numberOption and booleanOption",
+                  "state": "done",
+                  "finished": "2026-12-29T03:11:21Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "the number tables, yes or no and the grown classes",
+                  "state": "done",
+                  "finished": "2026-12-29T03:12:00Z"
+                }
+              ],
+              "started": "2026-12-29T03:11:00Z",
+              "finished": "2026-12-29T03:12:00Z",
+              "report": "Whole numbers, numbers and yes or no are declared by their own factories and read from what is sent and from what is typed, inside their bounds. The ABI dump grows from 850 to 857 lines, with no line changed. The module's check passes with 825 tests, 15 more than after the first stage."
+            },
+            {
+              "id": "s3",
+              "name": "People, roles, channels and files",
+              "state": "done",
+              "rows": [
+                "option-factories",
+                "refinements",
+                "ids-as-values",
+                "binding",
+                "option-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "An option yields the id of a person, a role or a channel, or an attached file",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "types",
+                  "name": "MentionableId and orInvoker",
+                  "state": "done",
+                  "finished": "2026-12-29T03:12:14Z"
+                },
+                {
+                  "id": "values",
+                  "name": "ids, channels, mentionables and files",
+                  "state": "done",
+                  "finished": "2026-12-29T03:12:21Z"
+                },
+                {
+                  "id": "factories",
+                  "name": "userOption, roleOption, channelOption, mentionableOption and attachmentOption",
+                  "state": "done",
+                  "finished": "2026-12-29T03:12:27Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "MentionableIdTest, the id tables and the JDA integration",
+                  "state": "done",
+                  "finished": "2026-12-29T03:13:06Z"
+                }
+              ],
+              "started": "2026-12-29T03:12:00Z",
+              "finished": "2026-12-29T03:13:06Z",
+              "report": "Options yield the id of a person, a role or a channel, a mention of a person or a role, or an attached file, and an option that takes a person can fall back to the invoking one. All eleven factories exist, and the ABI dump has its final 886 lines, with no line changed. The module's check passes with 843 tests, 18 more than after the second stage."
+            },
+            {
+              "id": "s4",
+              "name": "Smoke, surface, texts and privacy",
+              "state": "done",
+              "rows": [
+                "option-key",
+                "option-factories",
+                "text-option",
+                "refinements",
+                "ids-as-values",
+                "binding",
+                "argument-error",
+                "option-tests"
+              ],
+              "brief": "Every factory passes a smoke run, the messages are fixed, and no failure holds what was typed",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "smoke",
+                  "name": "the gating class",
+                  "state": "done",
+                  "finished": "2026-12-29T03:13:22Z"
+                },
+                {
+                  "id": "surface",
+                  "name": "the reflection class",
+                  "state": "done",
+                  "finished": "2026-12-29T03:13:31Z"
+                },
+                {
+                  "id": "texts",
+                  "name": "the messages",
+                  "state": "done",
+                  "finished": "2026-12-29T03:13:40Z"
+                },
+                {
+                  "id": "privacy",
+                  "name": "the nonfunctional class",
+                  "state": "done",
+                  "finished": "2026-12-29T03:14:05Z"
+                }
+              ],
+              "started": "2026-12-29T03:13:06Z",
+              "finished": "2026-12-29T03:14:05Z",
+              "report": "Each factory passes a smoke run in both forms, the public functions are pinned to the eleven factories and orInvoker, every message is pinned word for word, and no failure or key holds what was typed or an option's default. The module's check passes with 863 tests in 121 classes, 87 of the tests new since the change began."
+            },
+            {
+              "id": "s5",
+              "name": "Documents",
+              "state": "done",
+              "rows": [
+                "readme-changelog"
+              ],
+              "brief": "The repository's documents describe the options",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "documents",
+                  "name": "README.md, CHANGELOG.md and CONTRIBUTING.md",
+                  "state": "done",
+                  "finished": "2026-12-29T03:14:20Z"
+                }
+              ],
+              "started": "2026-12-29T03:14:05Z",
+              "finished": "2026-12-29T03:14:20Z",
+              "report": "The README says what the options are and that nothing takes them yet, the CHANGELOG has one entry under Unreleased, Added, and CONTRIBUTING names them in the module table's bottools-core row."
+            },
+            {
+              "id": "s6",
+              "name": "Proof",
+              "state": "done",
+              "rows": [
+                "option-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "The module and the API reference pass with the change",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "core",
+                  "name": "check bottools-core",
+                  "state": "done",
+                  "finished": "2026-12-29T03:15:04Z"
+                },
+                {
+                  "id": "sets",
+                  "name": "run each set's task",
+                  "state": "done",
+                  "finished": "2026-12-29T03:15:26Z"
+                },
+                {
+                  "id": "reference",
+                  "name": "check the umbrella's jars and the aggregated reference",
+                  "state": "done",
+                  "finished": "2026-12-29T03:15:59Z"
+                }
+              ],
+              "started": "2026-12-29T03:14:20Z",
+              "finished": "2026-12-29T03:15:59Z",
+              "report": "On the finished code, the check of bottools-core passes with 863 tests in 121 classes, none failed or skipped: gating 73, component 594, deterministic 140, integration 26 and nonfunctional 30. Each set also passes on its own, and the umbrella's sources and javadoc jars and the root API reference hold the new package.",
+              "result": "passed"
+            }
+          ],
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-29T03:27:58Z",
+                "finished": "2026-12-29T03:39:19Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-29T03:39:19Z",
+                "finished": "2026-12-29T03:55:14Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "started": "2026-12-29T03:55:14Z",
+                "finished": "2026-12-29T03:55:57Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-29T03:55:57Z",
+                "finished": "2026-12-29T04:31:51Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-29T04:25:27Z",
+                "finished": "2026-12-29T04:26:15Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-29T04:33:28Z",
+                "finished": "2026-12-29T04:45:06Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-29T04:45:06Z",
+                "finished": "2026-12-29T04:49:30Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-28T23:24:28Z",
+                "endedBy": "sized",
+                "to": "plan"
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-28T23:24:28Z",
+                "ended": "2026-12-29T00:13:45Z",
+                "endedBy": "halted",
+                "to": "plan",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-28T23:24:28Z"
+                },
+                "detail": "The unit's part of the command model's design is checked against the library as it is now.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-28T23:24:28Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "current",
+                      "started": "2026-12-28T23:24:28Z"
+                    },
+                    {
+                      "id": "write",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "check",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "report",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "How does a definition spell an option's bounds, and that it is optional, has a default, or defaults to the person who ran the command?",
+                    "options": [
+                      "Everything is a call on the key",
+                      "Bounds are factory parameters and presence is a call",
+                      "Everything is a factory parameter"
+                    ],
+                    "answer": "Bounds are parameters of the factory, and presence is a call on the key.",
+                    "asked": "2026-12-29T00:13:45Z",
+                    "answered": "2026-12-29T01:34:19Z"
+                  },
+                  {
+                    "text": "What is a fixed choice of an option made of?",
+                    "options": [
+                      "The name shown and the value the handler gets",
+                      "The name shown and the text Discord sends",
+                      "The name, the text Discord sends and the value"
+                    ],
+                    "answer": "The name shown and the value the handler gets.",
+                    "asked": "2026-12-29T00:13:45Z",
+                    "answered": "2026-12-29T01:34:19Z"
+                  },
+                  {
+                    "text": "What does integerOption yield when no range is given?",
+                    "options": [
+                      "Long",
+                      "Int"
+                    ],
+                    "answer": "A `Long`.",
+                    "asked": "2026-12-29T00:13:45Z",
+                    "answered": "2026-12-29T01:34:19Z"
+                  },
+                  {
+                    "text": "Does channelOption take JDA's ChannelType, or channel kinds of the library's own?",
+                    "options": [
+                      "JDA's ChannelType",
+                      "An enumeration of the library's own"
+                    ],
+                    "answer": "JDA's `ChannelType`.",
+                    "asked": "2026-12-29T00:13:45Z",
+                    "answered": "2026-12-29T01:34:19Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-29T01:34:19Z",
+                "ended": "2026-12-29T03:04:41Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-29T03:03:16Z"
+                },
+                "detail": "The consequences record that nothing published changes, what each later unit takes from an option, ten known gaps, four open assumptions, and the follow-ups that are left, `mapFailure` among them.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-28T23:24:28Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-28T23:24:28Z",
+                      "finished": "2026-12-29T02:06:33Z",
+                      "report": "The options stand as designed: nothing of the command model is built yet, the codecs and ids they attach to are as the design cites them, and their signatures compile and pass the module's check against the library and JDA 6.7.0."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-29T02:06:33Z",
+                      "finished": "2026-12-29T02:26:30Z",
+                      "report": "The plan is drafted: ten source files, 87 test cases in 13 classes, six stages, and what each later part takes from an option."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-29T02:26:30Z",
+                      "finished": "2026-12-29T02:49:56Z",
+                      "report": "The planned code and its 87 test cases pass in a trial build beside the module's 776 existing tests; the check gave an unparseable number its declared bounds as properties, and corrected how a later factory parameter keeps compiled callers, which tests run, and which unit names the candidates of an unknown subcommand.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-29T02:49:56Z",
+                      "finished": "2026-12-29T03:03:16Z",
+                      "report": "The consequences record that nothing published changes, what each later unit takes from an option, ten known gaps, four open assumptions, and the follow-ups that are left, `mapFailure` among them."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-29T03:03:16Z",
+                      "finished": "2026-12-29T03:04:41Z",
+                      "report": "The plan and its consequences are complete: a new package of option keys, factories, one binding function and the failures of an argument, built in six stages."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-29T03:04:41Z",
+                "ended": "2026-12-29T03:05:43Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-29T03:04:41Z"
+                },
+                "detail": "The plan and its consequences are complete: a new package of option keys, factories, one binding function and the failures of an argument, built in six stages.",
+                "branch": "feat/issue-110-command-options"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-29T03:05:43Z",
+                "ended": "2026-12-29T03:16:40Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-29T03:15:59Z",
+                  "note": "s6 reported done; Quality Review next"
+                },
+                "detail": "On the finished code, the check of bottools-core passes with 863 tests in 121 classes, none failed or skipped: gating 73, component 594, deterministic 140, integration 26 and nonfunctional 30. Each set also passes on its own, and the umbrella's sources and javadoc jars and the root API reference hold the new package.",
+                "stages": [
+                  {
+                    "id": "s1",
+                    "name": "Texts and the keys",
+                    "state": "done",
+                    "rows": [
+                      "option-key",
+                      "option-factories",
+                      "text-option",
+                      "refinements",
+                      "binding",
+                      "argument-error",
+                      "option-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "A text option is declared, refined and read, and every failure of an argument has its type",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "values",
+                        "name": "OptionKind, Choice and RawValue",
+                        "state": "done",
+                        "finished": "2026-12-29T03:08:20Z"
+                      },
+                      {
+                        "id": "keys",
+                        "name": "OptionKey, OptionSpec and OptionValues for texts",
+                        "state": "done",
+                        "finished": "2026-12-29T03:08:26Z"
+                      },
+                      {
+                        "id": "failures",
+                        "name": "ArgumentError",
+                        "state": "done",
+                        "finished": "2026-12-29T03:08:31Z"
+                      },
+                      {
+                        "id": "reading",
+                        "name": "the binding, stringOption and textOption",
+                        "state": "done",
+                        "finished": "2026-12-29T03:09:16Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the shared support and the classes for texts, keys and failures",
+                        "state": "done",
+                        "finished": "2026-12-29T03:11:00Z"
+                      }
+                    ],
+                    "started": "2026-12-29T03:05:43Z",
+                    "finished": "2026-12-29T03:11:00Z",
+                    "report": "A text option is declared, refined and read, and every failure of an argument has its type. The package com.spartanlabs.bottools.command.option holds the option keys, the choices, the failures and the binding of one value; the ABI dump grows from 766 to 850 lines, with no line changed. The module's check passes with 810 tests, 34 of them new."
+                  },
+                  {
+                    "id": "s2",
+                    "name": "Numbers, and yes or no",
+                    "state": "done",
+                    "rows": [
+                      "option-factories",
+                      "refinements",
+                      "binding",
+                      "option-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "Whole numbers, numbers and yes or no are read from both forms, inside their bounds",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "values",
+                        "name": "whole numbers, numbers and yes or no",
+                        "state": "done",
+                        "finished": "2026-12-29T03:11:14Z"
+                      },
+                      {
+                        "id": "factories",
+                        "name": "integerOption, numberOption and booleanOption",
+                        "state": "done",
+                        "finished": "2026-12-29T03:11:21Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the number tables, yes or no and the grown classes",
+                        "state": "done",
+                        "finished": "2026-12-29T03:12:00Z"
+                      }
+                    ],
+                    "started": "2026-12-29T03:11:00Z",
+                    "finished": "2026-12-29T03:12:00Z",
+                    "report": "Whole numbers, numbers and yes or no are declared by their own factories and read from what is sent and from what is typed, inside their bounds. The ABI dump grows from 850 to 857 lines, with no line changed. The module's check passes with 825 tests, 15 more than after the first stage."
+                  },
+                  {
+                    "id": "s3",
+                    "name": "People, roles, channels and files",
+                    "state": "done",
+                    "rows": [
+                      "option-factories",
+                      "refinements",
+                      "ids-as-values",
+                      "binding",
+                      "option-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "An option yields the id of a person, a role or a channel, or an attached file",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "types",
+                        "name": "MentionableId and orInvoker",
+                        "state": "done",
+                        "finished": "2026-12-29T03:12:14Z"
+                      },
+                      {
+                        "id": "values",
+                        "name": "ids, channels, mentionables and files",
+                        "state": "done",
+                        "finished": "2026-12-29T03:12:21Z"
+                      },
+                      {
+                        "id": "factories",
+                        "name": "userOption, roleOption, channelOption, mentionableOption and attachmentOption",
+                        "state": "done",
+                        "finished": "2026-12-29T03:12:27Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "MentionableIdTest, the id tables and the JDA integration",
+                        "state": "done",
+                        "finished": "2026-12-29T03:13:06Z"
+                      }
+                    ],
+                    "started": "2026-12-29T03:12:00Z",
+                    "finished": "2026-12-29T03:13:06Z",
+                    "report": "Options yield the id of a person, a role or a channel, a mention of a person or a role, or an attached file, and an option that takes a person can fall back to the invoking one. All eleven factories exist, and the ABI dump has its final 886 lines, with no line changed. The module's check passes with 843 tests, 18 more than after the second stage."
+                  },
+                  {
+                    "id": "s4",
+                    "name": "Smoke, surface, texts and privacy",
+                    "state": "done",
+                    "rows": [
+                      "option-key",
+                      "option-factories",
+                      "text-option",
+                      "refinements",
+                      "ids-as-values",
+                      "binding",
+                      "argument-error",
+                      "option-tests"
+                    ],
+                    "brief": "Every factory passes a smoke run, the messages are fixed, and no failure holds what was typed",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "smoke",
+                        "name": "the gating class",
+                        "state": "done",
+                        "finished": "2026-12-29T03:13:22Z"
+                      },
+                      {
+                        "id": "surface",
+                        "name": "the reflection class",
+                        "state": "done",
+                        "finished": "2026-12-29T03:13:31Z"
+                      },
+                      {
+                        "id": "texts",
+                        "name": "the messages",
+                        "state": "done",
+                        "finished": "2026-12-29T03:13:40Z"
+                      },
+                      {
+                        "id": "privacy",
+                        "name": "the nonfunctional class",
+                        "state": "done",
+                        "finished": "2026-12-29T03:14:05Z"
+                      }
+                    ],
+                    "started": "2026-12-29T03:13:06Z",
+                    "finished": "2026-12-29T03:14:05Z",
+                    "report": "Each factory passes a smoke run in both forms, the public functions are pinned to the eleven factories and orInvoker, every message is pinned word for word, and no failure or key holds what was typed or an option's default. The module's check passes with 863 tests in 121 classes, 87 of the tests new since the change began."
+                  },
+                  {
+                    "id": "s5",
+                    "name": "Documents",
+                    "state": "done",
+                    "rows": [
+                      "readme-changelog"
+                    ],
+                    "brief": "The repository's documents describe the options",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "documents",
+                        "name": "README.md",
+                        "state": "done",
+                        "finished": "2026-12-29T03:14:20Z"
+                      }
+                    ],
+                    "started": "2026-12-29T03:14:05Z",
+                    "finished": "2026-12-29T03:14:20Z",
+                    "report": "The README says what the options are and that nothing takes them yet, the CHANGELOG has one entry under Unreleased, Added, and CONTRIBUTING names them in the module table's bottools-core row."
+                  },
+                  {
+                    "id": "s6",
+                    "name": "Proof",
+                    "state": "done",
+                    "rows": [
+                      "option-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "The module and the API reference pass with the change",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "core",
+                        "name": "check bottools-core",
+                        "state": "done",
+                        "finished": "2026-12-29T03:15:04Z"
+                      },
+                      {
+                        "id": "sets",
+                        "name": "run each set's task",
+                        "state": "done",
+                        "finished": "2026-12-29T03:15:26Z"
+                      },
+                      {
+                        "id": "reference",
+                        "name": "check the umbrella's jars and the aggregated reference",
+                        "state": "done",
+                        "finished": "2026-12-29T03:15:59Z"
+                      }
+                    ],
+                    "started": "2026-12-29T03:14:20Z",
+                    "finished": "2026-12-29T03:15:59Z",
+                    "report": "On the finished code, the check of bottools-core passes with 863 tests in 121 classes, none failed or skipped: gating 73, component 594, deterministic 140, integration 26 and nonfunctional 30. Each set also passes on its own, and the umbrella's sources and javadoc jars and the root API reference hold the new package.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-29T03:16:40Z",
+                "ended": "2026-12-29T03:19:57Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-29T03:16:40Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-29",
+                    "at": "2026-12-29T03:19:57Z",
+                    "findings": {
+                      "test": 5,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 4,
+                      "other": 1
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "note": "All 863 tests of `bottools-core` pass, and the code has no finding. The five findings are gaps in the tests, four of them minor: the gating set, the quick smoke check, covers too little; no case has a role id that is not equal, a choice name outside ASCII, or minus zero typed where zero is a choice; and some test names do not state the behaviour they check. They touch the tests of the options. A second review follows the fixes."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-29T03:21:57Z",
+                "ended": "2026-12-29T03:27:34Z",
+                "endedBy": "qa-pass",
+                "to": "document",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-29T03:21:57Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "approved",
+                    "date": "2026-12-29",
+                    "at": "2026-12-29T03:27:34Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 0
+                    },
+                    "note": "No finding, neither in the tests nor in the code. All 867 tests of `bottools-core` pass, and the changed tests fail when the behaviour they cover is broken."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-29T03:19:57Z",
+                "ended": "2026-12-29T03:21:57Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-29T03:21:55Z",
+                  "note": "s6"
+                },
+                "detail": "The five gaps in the tests are closed, with four new cases, two wider ones and ten names that state the behaviour. The check of bottools-core passes with 867 tests in 121 classes, none failed or skipped. No production code changed.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 1's findings",
+                      "state": "done",
+                      "finished": "2026-12-29T03:21:55Z",
+                      "report": "The five gaps in the tests are closed, with four new cases, two wider ones and ten names that state the behaviour. The check of bottools-core passes with 867 tests in 121 classes, none failed or skipped. No production code changed."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 2",
+                      "state": "current",
+                      "started": "2026-12-29T03:21:55Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-29",
+                    "at": "2026-12-29T03:19:57Z",
+                    "findings": {
+                      "test": 5,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 4,
+                      "other": 1
+                    },
+                    "route": "remediation",
+                    "report": "build/reports/tests/index.html",
+                    "note": "All 863 tests of `bottools-core` pass, and the code has no finding. The five findings are gaps in the tests, four of them minor: the gating set, the quick smoke check, covers too little; no case has a role id that is not equal, a choice name outside ASCII, or minus zero typed where zero is a choice; and some test names do not state the behaviour they check. They touch the tests of the options. A second review follows the fixes."
+                  }
+                ]
+              }
+            ],
+            "document": [
+              {
+                "since": "2026-12-29T03:27:34Z",
+                "ended": "2026-12-29T04:26:19Z",
+                "endedBy": "halted",
+                "to": "document",
+                "event": {
+                  "name": "document",
+                  "at": "2026-12-29T04:26:15Z",
+                  "note": "4 of 7 stages done"
+                },
+                "detail": "Document: 4 of 7 stages done; Reconcile plan current.",
+                "document": {
+                  "tasks": [
+                    {
+                      "id": "documentation-review",
+                      "name": "Documentation review",
+                      "state": "done",
+                      "started": "2026-12-29T03:27:58Z",
+                      "finished": "2026-12-29T03:39:19Z"
+                    },
+                    {
+                      "id": "reconcile-documentation",
+                      "name": "Reconcile documentation",
+                      "state": "done",
+                      "started": "2026-12-29T03:39:19Z",
+                      "finished": "2026-12-29T03:55:14Z"
+                    },
+                    {
+                      "id": "dokka-check",
+                      "name": "Dokka check",
+                      "state": "done",
+                      "started": "2026-12-29T03:55:14Z",
+                      "finished": "2026-12-29T03:55:57Z"
+                    },
+                    {
+                      "id": "reconcile-plan",
+                      "name": "Reconcile plan",
+                      "state": "current",
+                      "started": "2026-12-29T03:55:57Z"
+                    },
+                    {
+                      "id": "readme-changelog",
+                      "name": "README and CHANGELOG",
+                      "state": "done",
+                      "started": "2026-12-29T04:25:27Z",
+                      "finished": "2026-12-29T04:26:15Z"
+                    },
+                    {
+                      "id": "state-boards",
+                      "name": "State boards",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "document-landing",
+                      "name": "Document commit",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "Should the consequences document of #64 get a dated note that the second call site of mapFailure has arrived with #110?",
+                    "options": [
+                      "Add the note",
+                      "Leave the document as it is"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-29T04:26:19Z",
+                    "answered": "2026-12-29T04:31:40Z"
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "option-key": "The option key",
+            "option-factories": "The option factories",
+            "text-option": "`textOption`, an option over a core parser",
+            "refinements": "The options' refinements",
+            "ids-as-values": "Ids as the values of a person, a role and a channel",
+            "binding": "The binding of one raw value",
+            "argument-error": "`ArgumentError`",
+            "option-tests": "The tests of the options",
+            "readme-changelog": "The README and the changelog",
+            "abi-dump-and-version": "The ABI dump and the version"
+          },
+          "recon": {
+            "interview": {
+              "reconstructed": true,
+              "ended": null,
+              "trail": [],
+              "milestones": []
+            },
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-29",
+              "trail": [
+                {
+                  "date": "2026-12-29",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-28",
+                  "label": "Research verified, in #5's run",
+                  "ref": "../research/README.md",
+                  "note": "written on this board at sized from #5's research summary, its findings on the old command kinds, on suggestions and on testing without Discord, and architecture §2.1, with this unit's row in §13.1"
+                }
+              ]
+            }
+          }
+        },
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        },
+        "tests": {
+          "updated": "2026-12-29T03:27:34Z",
+          "added": [
+            {
+              "class": "OptionKeyTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/OptionKeyTest.kt",
+              "tests": 10,
+              "stage": "s3",
+              "rows": [
+                "option-key",
+                "refinements",
+                "option-factories",
+                "option-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T03:27:34Z"
+              }
+            },
+            {
+              "class": "OptionBindingTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/OptionBindingTest.kt",
+              "tests": 10,
+              "stage": "s3",
+              "rows": [
+                "binding",
+                "text-option",
+                "option-factories",
+                "refinements",
+                "option-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T03:27:34Z"
+              }
+            },
+            {
+              "class": "ArgumentErrorTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/ArgumentErrorTest.kt",
+              "tests": 5,
+              "stage": "s1",
+              "rows": [
+                "argument-error",
+                "option-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T03:27:34Z"
+              }
+            },
+            {
+              "class": "ChoiceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/ChoiceTest.kt",
+              "tests": 3,
+              "stage": "s1",
+              "rows": [
+                "refinements",
+                "option-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T03:27:34Z"
+              }
+            },
+            {
+              "class": "OptionTextsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/option/OptionTextsDeterministicTest.kt",
+              "tests": 13,
+              "stage": "s2",
+              "rows": [
+                "binding",
+                "refinements",
+                "text-option",
+                "option-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T03:27:34Z"
+              }
+            },
+            {
+              "class": "OptionNumbersDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/option/OptionNumbersDeterministicTest.kt",
+              "tests": 12,
+              "stage": "s2",
+              "rows": [
+                "binding",
+                "refinements",
+                "option-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T03:27:34Z"
+              }
+            },
+            {
+              "class": "OptionIdsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/option/OptionIdsDeterministicTest.kt",
+              "tests": 9,
+              "stage": "s3",
+              "rows": [
+                "ids-as-values",
+                "binding",
+                "option-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T03:27:34Z"
+              }
+            },
+            {
+              "class": "MentionableIdTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/MentionableIdTest.kt",
+              "tests": 3,
+              "stage": "s3",
+              "rows": [
+                "ids-as-values",
+                "option-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T03:27:34Z"
+              }
+            },
+            {
+              "class": "OptionsJdaIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/command/option/OptionsJdaIntegrationTest.kt",
+              "tests": 4,
+              "stage": "s3",
+              "rows": [
+                "option-key",
+                "option-factories",
+                "ids-as-values",
+                "option-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T03:27:34Z"
+              }
+            },
+            {
+              "class": "OptionsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/command/option/OptionsGatingTest.kt",
+              "tests": 5,
+              "stage": "s4",
+              "rows": [
+                "option-factories",
+                "text-option",
+                "ids-as-values",
+                "binding",
+                "argument-error",
+                "option-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T03:27:34Z"
+              }
+            },
+            {
+              "class": "OptionsSurfaceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/OptionsSurfaceTest.kt",
+              "tests": 4,
+              "stage": "s4",
+              "rows": [
+                "option-factories",
+                "option-key",
+                "refinements",
+                "abi-dump-and-version",
+                "option-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T03:27:34Z"
+              }
+            },
+            {
+              "class": "ArgumentErrorTextsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/option/ArgumentErrorTextsDeterministicTest.kt",
+              "tests": 10,
+              "stage": "s4",
+              "rows": [
+                "argument-error",
+                "option-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T03:27:34Z"
+              }
+            },
+            {
+              "class": "OptionPrivacyNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/command/option/OptionPrivacyNonFunctionalTest.kt",
+              "tests": 3,
+              "stage": "s4",
+              "rows": [
+                "argument-error",
+                "option-key",
+                "text-option",
+                "binding",
+                "option-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-29T03:27:34Z"
+              }
+            }
+          ],
+          "amended": [],
+          "relevant": [],
+          "rowNames": {
+            "option-key": "The option key",
+            "option-factories": "The option factories",
+            "text-option": "`textOption`, an option over a core parser",
+            "refinements": "The options' refinements",
+            "ids-as-values": "Ids as the values of a person, a role and a channel",
+            "binding": "The binding of one raw value",
+            "argument-error": "`ArgumentError`",
+            "option-tests": "The tests of the options",
+            "abi-dump-and-version": "The ABI dump and the version"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "plan",
+              "label": "Plan · visit 1",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-28T23:24:28Z",
+              "to": "2026-12-29T00:13:45Z",
+              "ms": 2957000
+            },
+            {
+              "step": "plan",
+              "label": "Plan · visit 2",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-29T01:34:19Z",
+              "to": "2026-12-29T03:04:41Z",
+              "ms": 5422000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-29T03:04:41Z",
+              "to": "2026-12-29T03:05:43Z",
+              "ms": 62000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-29T03:05:43Z",
+              "to": "2026-12-29T03:16:40Z",
+              "ms": 657000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-29T03:16:40Z",
+              "to": "2026-12-29T03:19:57Z",
+              "ms": 197000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-29T03:19:57Z",
+              "to": "2026-12-29T03:21:57Z",
+              "ms": 120000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-29T03:21:57Z",
+              "to": "2026-12-29T03:27:34Z",
+              "ms": 337000
+            },
+            {
+              "step": "document",
+              "label": "Document · visit 1",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-29T03:27:34Z",
+              "to": "2026-12-29T04:26:19Z",
+              "ms": 3525000
+            }
+          ],
+          "activeMs": 13277000,
+          "untimed": 2,
+          "rows": 11,
+          "asBuilt": {
+            "as-planned": 9,
+            "amended": 1,
+            "pending": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-29T03:19:57Z",
+              "findings": {
+                "test": 5,
+                "code": 0
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "approved",
+              "at": "2026-12-29T03:27:34Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "route": null
+            }
+          ],
+          "sized": "2026-12-28T23:24:28Z",
+          "merged": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1124,10 +2710,6 @@
           "link": "architecture.md#15-considerations"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands. No other unit blocks it."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1176,6 +2758,10 @@
         ],
         "source": "architecture.md §7.1 · §13.1 unit 1",
         "link": "architecture.md#71-options"
+      },
+      "asBuilt": {
+        "state": "complete",
+        "summary": "#110's run: the review approved; it is not merged yet."
       }
     },
     {
@@ -1189,10 +2775,13 @@
         "slug": "command-definition",
         "title": "Command definitions: one description, the builder's scope, parts and the freeze",
         "blockedBy": [
-          {
-            "unit": 1
-          }
-        ]
+          110
+        ],
+        "issue": 111,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1259,10 +2848,6 @@
           "link": "architecture.md#12-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once unit 1 has landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1323,6 +2908,10 @@
         ],
         "source": "architecture.md §7.2 · §13.1 unit 2",
         "link": "architecture.md#72-definitions"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #111; its run has not started. It starts once #110 has landed."
       }
     },
     {
@@ -1336,10 +2925,13 @@
         "slug": "command-classes",
         "title": "The open command classes: groups, leaves and the one-function command",
         "blockedBy": [
-          {
-            "unit": 2
-          }
-        ]
+          111
+        ],
+        "issue": 112,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1430,10 +3022,6 @@
           "link": "architecture.md#15-considerations"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once unit 2 has landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1505,6 +3093,10 @@
         ],
         "source": "architecture.md §7.3 · §13.1 unit 3",
         "link": "architecture.md#73-the-open-command-classes"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #112; its run has not started. It starts once #111 has landed."
       }
     },
     {
@@ -1518,10 +3110,13 @@
         "slug": "command-registration",
         "title": "Registration: Discord's rules as violations, and the projection to JDA's command data",
         "blockedBy": [
-          {
-            "unit": 3
-          }
-        ]
+          112
+        ],
+        "issue": 113,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1568,10 +3163,6 @@
           "link": "architecture.md#74-registration"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once unit 3 has landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1622,6 +3213,10 @@
         ],
         "source": "architecture.md §7.4 · §13.1 unit 4",
         "link": "architecture.md#74-registration"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #113; its run has not started. It starts once #112 has landed."
       }
     },
     {
@@ -1635,10 +3230,13 @@
         "slug": "command-access",
         "title": "Who may run a command: the decision, the lock and the grants seam",
         "blockedBy": [
-          {
-            "unit": 2
-          }
-        ]
+          111
+        ],
+        "issue": 114,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1696,10 +3294,6 @@
           "link": "architecture.md#12-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once unit 2 has landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1749,6 +3343,10 @@
         ],
         "source": "architecture.md §7.5 · §13.1 unit 5",
         "link": "architecture.md#75-access"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #114; its run has not started. It starts once #111 has landed."
       }
     },
     {
@@ -1762,10 +3360,13 @@
         "slug": "command-checks",
         "title": "Checks before a handler: server only, the owner, the bot's permissions, the plugin's switch and the cooldown",
         "blockedBy": [
-          {
-            "unit": 5
-          }
-        ]
+          114
+        ],
+        "issue": 115,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1795,10 +3396,6 @@
           "link": "architecture.md#76-checks-and-messages"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once unit 5 has landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1848,6 +3445,10 @@
         ],
         "source": "architecture.md §7.6 · §13.1 unit 6",
         "link": "architecture.md#76-checks-and-messages"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #115; its run has not started. It starts once #114 has landed."
       }
     },
     {
@@ -1861,10 +3462,13 @@
         "slug": "typed-paths",
         "title": "Typed commands: the prefix policy, aliases and path resolution",
         "blockedBy": [
-          {
-            "unit": 4
-          }
-        ]
+          113
+        ],
+        "issue": 116,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1895,10 +3499,6 @@
           "link": "architecture.md#11-what-the-work-must-achieve"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once unit 4 has landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1949,6 +3549,10 @@
         ],
         "source": "architecture.md §7.7 · §13.1 unit 7",
         "link": "architecture.md#77-typed-invocation"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #116; its run has not started. It starts once #113 has landed."
       }
     },
     {
@@ -1962,10 +3566,13 @@
         "slug": "typed-parser",
         "title": "Typed commands: the argument parser",
         "blockedBy": [
-          {
-            "unit": 7
-          }
-        ]
+          116
+        ],
+        "issue": 117,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -2003,10 +3610,6 @@
           "link": "architecture.md#15-considerations"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once unit 7 has landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2055,6 +3658,10 @@
         ],
         "source": "architecture.md §7.7 · §13.1 unit 8",
         "link": "architecture.md#77-typed-invocation"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #117; its run has not started. It starts once #116 has landed."
       }
     },
     {
@@ -2067,7 +3674,12 @@
         "n": 9,
         "slug": "personal-settings",
         "title": "Typed access to a person's own value in the key-value store",
-        "blockedBy": []
+        "blockedBy": [],
+        "issue": 118,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -2098,10 +3710,6 @@
           "link": "architecture.md#718-additions-to-the-rest-of-core"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands. No other unit blocks it."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2139,6 +3747,10 @@
         ],
         "source": "architecture.md §7.18 · §13.1 unit 9",
         "link": "architecture.md#718-additions-to-the-rest-of-core"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #118; its run has not started. No other unit blocks it."
       }
     },
     {
@@ -2152,13 +3764,14 @@
         "slug": "command-context",
         "title": "The command context: replies, and acknowledgement on a deadline",
         "blockedBy": [
-          {
-            "unit": 2
-          },
-          {
-            "unit": 5
-          }
-        ]
+          111,
+          114
+        ],
+        "issue": 119,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -2225,10 +3838,6 @@
           "link": "architecture.md#15-considerations"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once units 2 and 5 have landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2289,6 +3898,10 @@
         ],
         "source": "architecture.md §7.8 · §13.1 unit 10",
         "link": "architecture.md#78-the-context-and-its-replies"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #119; its run has not started. It starts once #111 and #114 have landed."
       }
     },
     {
@@ -2302,16 +3915,15 @@
         "slug": "command-dispatcher",
         "title": "The dispatcher: one path from an invocation to its handler",
         "blockedBy": [
-          {
-            "unit": 6
-          },
-          {
-            "unit": 8
-          },
-          {
-            "unit": 10
-          }
-        ]
+          115,
+          117,
+          119
+        ],
+        "issue": 120,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -2342,10 +3954,6 @@
           "link": "architecture.md#111-the-parent-architecture"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once units 6, 8 and 10 have landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2385,6 +3993,10 @@
         ],
         "source": "architecture.md §7.9 · §13.1 unit 11",
         "link": "architecture.md#79-the-dispatcher"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #120; its run has not started. It starts once #115, #117 and #119 have landed."
       }
     },
     {
@@ -2398,10 +4010,13 @@
         "slug": "jda-adapters",
         "title": "The JDA adapters: events in, replies out",
         "blockedBy": [
-          {
-            "unit": 11
-          }
-        ]
+          120
+        ],
+        "issue": 121,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -2440,10 +4055,6 @@
           "link": "architecture.md#12-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once unit 11 has landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2494,6 +4105,10 @@
         ],
         "source": "architecture.md §7.16 · §13.1 unit 12",
         "link": "architecture.md#716-the-jda-adapters"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #121; its run has not started. It starts once #120 has landed."
       }
     },
     {
@@ -2507,13 +4122,14 @@
         "slug": "fake-context",
         "title": "The fake context, and the proof that invocations do not interfere",
         "blockedBy": [
-          {
-            "unit": 3
-          },
-          {
-            "unit": 11
-          }
-        ]
+          112,
+          120
+        ],
+        "issue": 122,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -2552,10 +4168,6 @@
           "link": "architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once units 3 and 11 have landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2595,6 +4207,10 @@
         ],
         "source": "architecture.md §7.17 · §13.1 unit 13",
         "link": "architecture.md#717-the-fake-context-and-the-tests"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #122; its run has not started. It starts once #112 and #120 have landed."
       }
     },
     {
@@ -2608,10 +4224,13 @@
         "slug": "command-help",
         "title": "Help generated from the tree",
         "blockedBy": [
-          {
-            "unit": 13
-          }
-        ]
+          122
+        ],
+        "issue": 123,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -2641,10 +4260,6 @@
           "link": "architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once unit 13 has landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2683,6 +4298,10 @@
         ],
         "source": "architecture.md §7.11 · §13.1 unit 14",
         "link": "architecture.md#711-help"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #123; its run has not started. It starts once #122 has landed."
       }
     },
     {
@@ -2696,10 +4315,13 @@
         "slug": "setting-commands",
         "title": "Commands for a setting: the five verbs and the property command",
         "blockedBy": [
-          {
-            "unit": 13
-          }
-        ]
+          122
+        ],
+        "issue": 124,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -2773,10 +4395,6 @@
           "link": "architecture.md#15-considerations"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once unit 13 has landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2839,6 +4457,10 @@
         ],
         "source": "architecture.md §7.14 · §13.1 unit 15",
         "link": "architecture.md#714-commands-for-a-setting"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #124; its run has not started. It starts once #122 has landed."
       }
     },
     {
@@ -2852,13 +4474,14 @@
         "slug": "personal-setting-commands",
         "title": "Commands for a person's own setting",
         "blockedBy": [
-          {
-            "unit": 9
-          },
-          {
-            "unit": 15
-          }
-        ]
+          118,
+          124
+        ],
+        "issue": 125,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -2896,10 +4519,6 @@
           "link": "architecture.md#15-considerations"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once units 9 and 15 have landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2947,6 +4566,10 @@
         ],
         "source": "architecture.md §7.14 · §13.1 unit 16",
         "link": "architecture.md#714-commands-for-a-setting"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #125; its run has not started. It starts once #118 and #124 have landed."
       }
     },
     {
@@ -2960,16 +4583,15 @@
         "slug": "command-suggestions",
         "title": "Suggestions while a person types",
         "blockedBy": [
-          {
-            "unit": 4
-          },
-          {
-            "unit": 12
-          },
-          {
-            "unit": 13
-          }
-        ]
+          113,
+          121,
+          122
+        ],
+        "issue": 126,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -3018,10 +4640,6 @@
           "link": "architecture.md#710-suggestions"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once units 4, 12 and 13 have landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3072,6 +4690,10 @@
         ],
         "source": "architecture.md §7.10 · §13.1 unit 17",
         "link": "architecture.md#710-suggestions"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #126; its run has not started. It starts once #113, #121 and #122 have landed."
       }
     },
     {
@@ -3085,16 +4707,15 @@
         "slug": "context-menus",
         "title": "Context-menu entries: a person's and a message's menu",
         "blockedBy": [
-          {
-            "unit": 4
-          },
-          {
-            "unit": 12
-          },
-          {
-            "unit": 13
-          }
-        ]
+          113,
+          121,
+          122
+        ],
+        "issue": 127,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -3124,10 +4745,6 @@
           "link": "../research/command-framework-prior-art.md"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once units 4, 12 and 13 have landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3166,6 +4783,10 @@
         ],
         "source": "architecture.md §7.12 · §13.1 unit 18",
         "link": "architecture.md#712-context-menu-entries"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #127; its run has not started. It starts once #113, #121 and #122 have landed."
       }
     },
     {
@@ -3179,13 +4800,14 @@
         "slug": "component-routes",
         "title": "Component routes: buttons and select menus routed by id",
         "blockedBy": [
-          {
-            "unit": 12
-          },
-          {
-            "unit": 13
-          }
-        ]
+          121,
+          122
+        ],
+        "issue": 128,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -3241,10 +4863,6 @@
           "link": "architecture.md#15-considerations"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once units 12 and 13 have landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3306,6 +4924,10 @@
         ],
         "source": "architecture.md §7.13 · §13.1 unit 19",
         "link": "architecture.md#713-component-routes"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #128; its run has not started. It starts once #121 and #122 have landed."
       }
     },
     {
@@ -3319,10 +4941,13 @@
         "slug": "component-state",
         "title": "Stored state for a component, with an expiry",
         "blockedBy": [
-          {
-            "unit": 19
-          }
-        ]
+          128
+        ],
+        "issue": 129,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -3352,10 +4977,6 @@
           "link": "architecture.md#12-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once unit 19 has landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3393,6 +5014,10 @@
         ],
         "source": "architecture.md §7.13 · §13.1 unit 20",
         "link": "architecture.md#713-component-routes"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #129; its run has not started. It starts once #128 has landed."
       }
     },
     {
@@ -3406,10 +5031,13 @@
         "slug": "channel-reservation",
         "title": "Channel reservation: a typed shorthand for one group in one channel",
         "blockedBy": [
-          {
-            "unit": 13
-          }
-        ]
+          122
+        ],
+        "issue": 130,
+        "dates": {
+          "created": "2026-12-28",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -3455,10 +5083,6 @@
           "link": "architecture.md#12-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet; it is filed as a sub-issue once this design lands, and starts once unit 13 has landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3508,6 +5132,10 @@
         ],
         "source": "architecture.md §7.15 · §13.1 unit 21",
         "link": "architecture.md#715-channel-reservation"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #130; its run has not started. It starts once #122 has landed."
       }
     }
   ],
@@ -3815,7 +5443,21 @@
       }
     ],
     "conversion": [],
-    "units": [],
+    "units": [
+      {
+        "unit": "command-options",
+        "basis": "plan",
+        "summary": "`bottools-core` gains, at Stable Core, the package `com.spartanlabs.bottools.command.option`: typed option keys whose type says whether a value is always there, ten named factories, choices, a person or a role as one type, and the sealed `ArgumentError`, with one internal reading of a value for the slash form and for typed text. The ABI dump grows from 766 to 886 lines and no line changes. Nothing takes an option until `command-definition` (#111), which this unit alone blocks, and the units after it. No other module, build file or dependency changes, and nothing is published.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "`bottools-core` has never been released: the options reach consumers with its first release, and this unit publishes nothing"
+        },
+        "source": "110-command-options/consequences.md §1 to §6",
+        "link": "110-command-options/consequences.md#1-published-artifacts"
+      }
+    ],
     "changes": [],
     "source": "consequences.md",
     "link": "consequences.md#1-published-artifacts"
@@ -3950,8 +5592,8 @@
   },
   "followUps": [
     {
-      "name": "The permission system: a new issue, not filed yet",
-      "note": "a server's administrators loosen a command for their own server by mapping a role or a Discord permission to it; it answers the question `AccessGrants` leaves open"
+      "issue": 131,
+      "note": "the permission system, which waits for the dispatcher (#120): a server's administrators loosen a command for their own server by mapping a role or a Discord permission to it; it answers the question `AccessGrants` leaves open"
     },
     {
       "issue": 6,
@@ -4091,6 +5733,10 @@
       {
         "what": "Brought up to the design as it stands since its last two changes: the Command definitions Row's risk says that the scope carries the builder's marker and not `CommandPart`; the consequences name `profile` and `lastmatch` of #10 beside the weather command as proof of `OnlineCommand<T>`, say that `GameStatsCommand` is marked Experimental wherever `OnlineCommand<T>` is, and that MagicBot opts in where its command takes `OnlineSupport`.",
         "when": "2026-12-28"
+      },
+      {
+        "what": "The follow-up on the permission system said it was not filed yet. It is #131, filed on 2026-12-28 and blocked by #120.",
+        "when": "2026-12-29"
       }
     ]
   },
@@ -4098,6 +5744,7 @@
     "workBoard": "../../index.html",
     "repoBoard": "../../../dashboards/index.html",
     "boards": {
+      "command-model": "../../../dashboards/command-model/index.html",
       "settings": "../../../dashboards/settings/index.html",
       "kotlinbottools": "../../../dashboards/index.html",
       "configuration": "../../../dashboards/configuration/index.html",

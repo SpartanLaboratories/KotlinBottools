@@ -1,6 +1,6 @@
 // KotlinBottools — C4 model as code (Structurizr DSL): the repository's systems and how they interact. Source of truth for docs/dashboards/index.html.
-// As-is at KotlinBottools docs/issue-5-command-model c09df9f (2026-12-28): the BotTools library's six-module build at 1.0.0-SNAPSHOT, the 7.x framework's sources kept unbuilt under legacy/, the ten systems of the Phase 0 history-rewrite architecture (Repository hygiene built, the other nine planned and drawn dashed), the seven systems of the BotTools library's architecture (Build and CI skeleton built, and Storage but for its SQLite part: the keyed stores, the subscriptions, the erasure and the in-memory store; the other five planned and drawn dashed, but for the bot runtime's configuration, which is built), and the five new systems of the core foundation's architecture (Failure model and Result helpers, Ids and names, Text parsing and codecs, Settings and Logging events), all built; the command model, the call surface's online commands and the stats framework's game commands are drawn as the command model's architecture plans them. Code is authoritative on any conflict.
-workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, with its build and CI skeleton, six library systems and the bot runtime's configuration built and the others planned, and the planned systems that purge the bot repositories' histories." {
+// As-is at KotlinBottools feat/issue-110-command-options a2d2018 (2026-12-29): the BotTools library's six-module build at 1.0.0-SNAPSHOT, the 7.x framework's sources kept unbuilt under legacy/, the ten systems of the Phase 0 history-rewrite architecture (Repository hygiene built, the other nine planned and drawn dashed), the seven systems of the BotTools library's architecture (Build and CI skeleton built, and Storage but for its SQLite part: the keyed stores, the subscriptions, the erasure and the in-memory store; and the command model in its options alone; the other four planned and drawn dashed, but for the bot runtime's configuration, which is built), and the five new systems of the core foundation's architecture (Failure model and Result helpers, Ids and names, Text parsing and codecs, Settings and Logging events), all built; the call surface's online commands and the stats framework's game commands are drawn as the command model's architecture plans them. Code is authoritative on any conflict.
+workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, with its build and CI skeleton, seven library systems, the command model of them in its options alone, and the bot runtime's configuration built and the others planned, and the planned systems that purge the bot repositories' histories." {
 
     !identifiers hierarchical
 
@@ -21,8 +21,8 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             cleanup   = container "Cleanup" "Re-verifies the data folder, copies the tools into it, deletes the workspace and confirms the deletion." "planned · WS, DATA" "Internal,Planned"
             swap      = container "Repository swap" "The rehearsal, the fresh repository, the number walk, link reconciliation, the renames and archive, the visibility and scanning settings." "planned · GitHub, DATA/run/swap" "Internal,Planned"
             realign   = container "Clone realignment" "This working directory moved onto the rewritten history in place with its push-safety proof; the private repository clone replaced at the same path." "planned · this working directory, DATA/run/realign" "Internal,Planned"
-            // ---- the BotTools library's systems (architecture section 6, 7): Build and CI skeleton, Storage and the bot runtime's configuration built, the rest planned ----
-            commandModel = container "Command model" "Commands written as open classes or through a builder, on one description frozen into one immutable tree, with typed options; the projection to Discord's registration; who may run a command, the checks and the messages; the typed form with its prefix, aliases and parser; the context, its replies and its acknowledgement on a deadline; the dispatcher; and help, suggestions, context-menu entries, component routes, commands for a setting and channel reservation." "planned · bottools-core" "Public,Planned"
+            // ---- the BotTools library's systems (architecture section 6, 7): Build and CI skeleton, Storage, the command model's options and the bot runtime's configuration built, the rest planned ----
+            commandModel = container "Command model" "The options of a command, each declared once as a typed key, with their factories, the failures of an argument and the reading of one given value. Planned: commands written as open classes or through a builder and frozen into one immutable tree; the projection to Discord's registration; who may run a command, the checks and the messages; the typed form; the context and the dispatcher; and help, suggestions, context-menu entries, component routes, commands for a setting and channel reservation." "bottools-core · com.spartanlabs.bottools.command" "Public"
             runtime      = container "Bot runtime" "Start-up and shutdown, the coroutine scope, the gateway and shard manager, the event registry and router, the plugin host, jobs and the built-in help and privacy commands; its configuration, a container of its own here, is built." "planned · bottools-core" "Public,Planned"
             configuration = container "Configuration" "BotConfig, what a bot is started with, and the Experimental reader of typed keys below it: one pass over the environment and a properties file, every problem in one failure. The first part of the bot runtime to be built." "bottools-core · com.spartanlabs.bottools.config" "Public"
             storage      = container "Storage" "Four keyed stores, the subscriptions and the erasure of a user's or a guild's data, whose operations suspend and return a Result; the six kinds of failure they return; and InMemoryStorage, which implements them all. The SQLite storage is planned." "bottools-core · com.spartanlabs.bottools.storage" "Public"
@@ -40,7 +40,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             hygiene   = container "Repository hygiene" "The root-anchored .gitignore, .gitleaks.toml with one scoped allowlist table, the scan wrapper, the allowlist controls and the Secret scan workflow." ".gitleaks.toml, .github/ · in the repository" "Internal"
         }
 
-        // ---- every relationship below has a planned end, but for the Secret scan workflow's and the build's workflows on GitHub, the build's framework, the ids' failure, the text codecs' ids and failure, the logging events' ids, the storage's ids and failure, the settings' four and the configuration's four ----
+        // ---- every relationship below has a planned end, but for the Secret scan workflow's and the build's workflows on GitHub, the build's framework, the ids' failure, the text codecs' ids and failure, the logging events' ids, the storage's ids and failure, the settings' four, the configuration's four and the command model's text codecs, ids and failure ----
         admin -> kbt.toolchain "Runs the units from this machine"
         kbt.backups -> github "Mirror-clones each repository and records its refs"
         kbt.backups -> kbt.toolchain "Scans the untouched backup with the pinned gitleaks"
@@ -57,7 +57,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.hygiene -> github "Runs the Secret scan workflow on pushes and pull requests to main"
         kbt.cleanup -> kbt.dataCopy "Re-verifies the data folder before deleting the workspace"
         // ---- the BotTools library's relationships (architecture section 6), every one planned but the build's workflows on GitHub and its framework ----
-        kbt.runtime -> kbt.commandModel "Calls the dispatcher per event"
+        kbt.runtime -> kbt.commandModel "Will call the dispatcher per event"
         kbt.commandModel -> kbt.storage "Will read and write servers' settings and key-value entries"
         kbt.runtime -> kbt.storage "Runs jobs and the erasure fan-out"
         kbt.http -> webtools "Adapts the call surface onto the cache, the budget and the transport, internally"
@@ -85,13 +85,13 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.configuration -> kbt.failure "Lists every problem in one BotToolsException"
         kbt.runtime -> kbt.configuration "Will be started with a BotConfig"
         kbt.runtime -> kbt.loggingEvents "Will log its events, named in CoreEvents"
-        // ---- the command model's relationships beyond the library's (its architecture sections 5.2, 9.1 and 15), every one planned ----
+        // ---- the command model's relationships beyond the library's (its architecture sections 5.2, 9.1 and 15), every one planned but its text codecs, its ids and its failure ----
         kbt.http -> kbt.commandModel "Will write OnlineCommand on its open classes, context and messages"
         kbt.stats -> kbt.commandModel "Will write the parts and GameStatsCommand on its open classes and builder"
         kbt.commandModel -> kbt.settings "Will read, write and clear a setting for its commands"
-        kbt.commandModel -> kbt.text "Will read typed arguments through its parsers and codecs"
-        kbt.commandModel -> kbt.ids "Will yield ids from options and name each contribution by a PluginId"
-        kbt.commandModel -> kbt.failure "Its refusals and failures will extend BotToolsException"
+        kbt.commandModel -> kbt.text "Reads a typed option through its parsers and codecs"
+        kbt.commandModel -> kbt.ids "Gives a person, a role or a channel option its value as an id; will name each contribution by a PluginId"
+        kbt.commandModel -> kbt.failure "Its ArgumentError extends BotToolsException, as its other refusals will"
         kbt.commandModel -> kbt.loggingEvents "Will log its events, named in CoreEvents"
     }
 

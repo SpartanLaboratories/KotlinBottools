@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-28T22:56:08Z",
-  "asOf": "2026-12-28",
+  "generated": "2026-12-29T04:45:35Z",
+  "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "965c162"
+    "sha": "70ed8dc"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -696,6 +696,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "top": "Plugins",
       "status": "planned",
       "board": null
+    },
+    {
+      "slug": "command-model",
+      "name": "Command model",
+      "slot": 1,
+      "top": "Command model",
+      "status": "built",
+      "board": "docs/dashboards/command-model/index.html"
+    },
+    {
+      "slug": "settings",
+      "name": "Settings",
+      "slot": 11,
+      "top": "Settings",
+      "status": "built",
+      "board": "docs/dashboards/settings/index.html"
     },
     {
       "slug": "repository-swap",
@@ -782,14 +798,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "top": "Logging events",
       "status": "built",
       "board": "docs/dashboards/logging-events/index.html"
-    },
-    {
-      "slug": "settings",
-      "name": "Settings",
-      "slot": 11,
-      "top": "Settings",
-      "status": "built",
-      "board": "docs/dashboards/settings/index.html"
     }
   ],
   "groups": [
@@ -798,6 +806,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "issue": 1,
       "title": "BotTools consolidation & MagicBot (tracking)",
       "board": "1-bottools-consolidation/dashboard.html"
+    },
+    {
+      "key": "5",
+      "issue": 5,
+      "title": "Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help",
+      "board": "1-bottools-consolidation/5-phase-3-command-model/dashboard.html"
     },
     {
       "key": "94",
@@ -834,7 +848,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "step": "implementation",
       "detail": "3 of 23 units landed; #5 in progress; #6 up next.",
       "since": "2026-11-07T07:05:00Z",
-      "updated": "2026-12-28T01:23:02Z",
+      "updated": "2026-12-28T23:24:28Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -858,7 +872,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           {
             "issue": 5,
             "slug": "command-model",
-            "step": "document"
+            "step": "implementation"
           }
         ],
         "next": {
@@ -2452,15 +2466,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       ],
       "board": "1-bottools-consolidation/5-phase-3-command-model/dashboard.html",
       "folder": "1-bottools-consolidation/5-phase-3-command-model/",
-      "branch": "docs/issue-5-command-model",
+      "branch": null,
       "system": null,
-      "step": "document",
-      "detail": "Document: 2 of 3 stages done; Document commit current.",
-      "since": "2026-12-28T22:39:40Z",
-      "updated": "2026-12-28T22:53:45Z",
+      "step": "implementation",
+      "detail": "0 of 21 units landed; #110 complete, awaiting its landing; #111 up next.",
+      "since": "2026-12-28T23:24:28Z",
+      "updated": "2026-12-29T03:27:34Z",
       "qa": [],
       "qaMax": 3,
-      "status": "planning",
+      "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
@@ -2475,138 +2489,148 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "dropped": 0,
         "deferred": 0,
         "left": 0,
-        "planned": true,
+        "planned": false,
         "done": false,
-        "current": [],
+        "current": [
+          {
+            "issue": 110,
+            "slug": "command-options",
+            "step": "document"
+          }
+        ],
         "next": {
-          "issue": null,
-          "slug": "command-options",
-          "blockedBy": []
+          "issue": 111,
+          "slug": "command-definition",
+          "blockedBy": [
+            {
+              "issue": 110
+            }
+          ]
         },
         "units": [
           {
             "n": 1,
-            "issue": null,
+            "issue": 110,
             "name": "Command options",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 2,
-            "issue": null,
+            "issue": 111,
             "name": "Command definitions",
             "state": "todo"
           },
           {
             "n": 3,
-            "issue": null,
+            "issue": 112,
             "name": "Open command classes",
             "state": "todo"
           },
           {
             "n": 4,
-            "issue": null,
+            "issue": 113,
             "name": "Registration",
             "state": "todo"
           },
           {
             "n": 5,
-            "issue": null,
+            "issue": 114,
             "name": "Access",
             "state": "todo"
           },
           {
             "n": 6,
-            "issue": null,
+            "issue": 115,
             "name": "Checks and cooldown",
             "state": "todo"
           },
           {
             "n": 7,
-            "issue": null,
+            "issue": 116,
             "name": "Prefix, aliases and paths",
             "state": "todo"
           },
           {
             "n": 8,
-            "issue": null,
+            "issue": 117,
             "name": "Argument parser",
             "state": "todo"
           },
           {
             "n": 9,
-            "issue": null,
+            "issue": 118,
             "name": "Personal settings",
             "state": "todo"
           },
           {
             "n": 10,
-            "issue": null,
+            "issue": 119,
             "name": "Context and replies",
             "state": "todo"
           },
           {
             "n": 11,
-            "issue": null,
+            "issue": 120,
             "name": "Dispatcher",
             "state": "todo"
           },
           {
             "n": 12,
-            "issue": null,
+            "issue": 121,
             "name": "JDA adapters",
             "state": "todo"
           },
           {
             "n": 13,
-            "issue": null,
+            "issue": 122,
             "name": "Fake context",
             "state": "todo"
           },
           {
             "n": 14,
-            "issue": null,
+            "issue": 123,
             "name": "Help",
             "state": "todo"
           },
           {
             "n": 15,
-            "issue": null,
+            "issue": 124,
             "name": "Commands for a setting",
             "state": "todo"
           },
           {
             "n": 16,
-            "issue": null,
+            "issue": 125,
             "name": "Commands for a person's own setting",
             "state": "todo"
           },
           {
             "n": 17,
-            "issue": null,
+            "issue": 126,
             "name": "Suggestions",
             "state": "todo"
           },
           {
             "n": 18,
-            "issue": null,
+            "issue": 127,
             "name": "Context menus",
             "state": "todo"
           },
           {
             "n": 19,
-            "issue": null,
+            "issue": 128,
             "name": "Component routes",
             "state": "todo"
           },
           {
             "n": 20,
-            "issue": null,
+            "issue": 129,
             "name": "Stored state of a component",
             "state": "todo"
           },
           {
             "n": 21,
-            "issue": null,
+            "issue": 130,
             "name": "Channel reservation",
             "state": "todo"
           }
@@ -2743,7 +2767,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 5,
           "state": "OPEN",
-          "build": "blocking",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -3059,7 +3083,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 5,
           "state": "OPEN",
-          "build": "blocking",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -3559,7 +3583,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 5,
           "state": "OPEN",
-          "build": "blocking",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -3728,7 +3752,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 5,
           "state": "OPEN",
-          "build": "blocking",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -4035,6 +4059,1042 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "run": null,
       "group": "1",
       "order": 23
+    },
+    {
+      "issue": 110,
+      "title": "Phase 3 · 1 — Command options: typed keys, their factories and the binding of one value",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 111,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": "1-bottools-consolidation/5-phase-3-command-model/110-command-options/dashboard.html",
+      "folder": "1-bottools-consolidation/5-phase-3-command-model/110-command-options/",
+      "branch": "feat/issue-110-command-options",
+      "system": "command-model",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-29T04:31:40Z",
+      "updated": "2026-12-29T04:45:06Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-29",
+          "at": "2026-12-29T03:19:57Z",
+          "findings": {
+            "test": 5,
+            "code": 0
+          },
+          "severity": {
+            "minor": 4,
+            "other": 1
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "note": "All 863 tests of `bottools-core` pass, and the code has no finding. The five findings are gaps in the tests, four of them minor: the gating set, the quick smoke check, covers too little; no case has a role id that is not equal, a choice name outside ASCII, or minus zero typed where zero is a choice; and some test names do not state the behaviour they check. They touch the tests of the options. A second review follows the fixes."
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "date": "2026-12-29",
+          "at": "2026-12-29T03:27:34Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "note": "No finding, neither in the tests nor in the code. All 867 tests of `bottools-core` pass, and the changed tests fail when the behaviour they cover is broken."
+        }
+      ],
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Command model",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-28T23:24:28Z",
+            "to": "2026-12-29T00:13:45Z",
+            "ms": 2957000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-29T01:34:19Z",
+            "to": "2026-12-29T03:04:41Z",
+            "ms": 5422000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-29T03:04:41Z",
+            "to": "2026-12-29T03:05:43Z",
+            "ms": 62000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-29T03:05:43Z",
+            "to": "2026-12-29T03:16:40Z",
+            "ms": 657000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T03:16:40Z",
+            "to": "2026-12-29T03:19:57Z",
+            "ms": 197000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-29T03:19:57Z",
+            "to": "2026-12-29T03:21:57Z",
+            "ms": 120000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T03:21:57Z",
+            "to": "2026-12-29T03:27:34Z",
+            "ms": 337000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-29T03:27:34Z",
+            "to": "2026-12-29T04:26:19Z",
+            "ms": 3525000
+          }
+        ],
+        "activeMs": 13277000,
+        "untimed": 2,
+        "rows": 11,
+        "asBuilt": {
+          "as-planned": 9,
+          "amended": 1,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-29T03:19:57Z",
+            "findings": {
+              "test": 5,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-12-29T03:27:34Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-28T23:24:28Z",
+        "merged": null
+      },
+      "group": "5",
+      "order": 1
+    },
+    {
+      "issue": 111,
+      "title": "Phase 3 · 2 — Command definitions: one description, the builder's scope, parts and the freeze",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 110,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 119,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 114,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 112,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #111; its run has not started. It starts once #110 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "next",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 110
+        }
+      ],
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 2
+    },
+    {
+      "issue": 112,
+      "title": "Phase 3 · 3 — The open command classes: groups, leaves and the one-function command",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 111,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 122,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 113,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #112; its run has not started. It starts once #111 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 3
+    },
+    {
+      "issue": 113,
+      "title": "Phase 3 · 4 — Registration: Discord's rules as violations, and the projection to JDA's command data",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 112,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 127,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 126,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 116,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #113; its run has not started. It starts once #112 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 4
+    },
+    {
+      "issue": 114,
+      "title": "Phase 3 · 5 — Who may run a command: the decision, the lock and the grants seam",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 111,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 119,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 115,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #114; its run has not started. It starts once #111 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 5
+    },
+    {
+      "issue": 115,
+      "title": "Phase 3 · 6 — Checks before a handler: server only, the owner, the bot's permissions, the plugin's switch and the cooldown",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 114,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 120,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #115; its run has not started. It starts once #114 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 6
+    },
+    {
+      "issue": 116,
+      "title": "Phase 3 · 7 — Typed commands: the prefix policy, aliases and path resolution",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 113,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 117,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #116; its run has not started. It starts once #113 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 7
+    },
+    {
+      "issue": 117,
+      "title": "Phase 3 · 8 — Typed commands: the argument parser",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 116,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 120,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #117; its run has not started. It starts once #116 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 8
+    },
+    {
+      "issue": 118,
+      "title": "Phase 3 · 9 — Typed access to a person's own value in the key-value store",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 125,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "settings",
+      "step": null,
+      "detail": "Filed as #118; its run has not started. No other unit blocks it.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Settings",
+      "run": null,
+      "group": "5",
+      "order": 9
+    },
+    {
+      "issue": 119,
+      "title": "Phase 3 · 10 — The command context: replies, and acknowledgement on a deadline",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 114,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 111,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 120,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #119; its run has not started. It starts once #111 and #114 have landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 10
+    },
+    {
+      "issue": 120,
+      "title": "Phase 3 · 11 — The dispatcher: one path from an invocation to its handler",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 119,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 117,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 115,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 122,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 121,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #120; its run has not started. It starts once #115, #117 and #119 have landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 11
+    },
+    {
+      "issue": 121,
+      "title": "Phase 3 · 12 — The JDA adapters: events in, replies out",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 120,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 128,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 127,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 126,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #121; its run has not started. It starts once #120 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 12
+    },
+    {
+      "issue": 122,
+      "title": "Phase 3 · 13 — The fake context, and the proof that invocations do not interfere",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 120,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 112,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 130,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 128,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 127,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 126,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 124,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 123,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #122; its run has not started. It starts once #112 and #120 have landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 13
+    },
+    {
+      "issue": 123,
+      "title": "Phase 3 · 14 — Help generated from the tree",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 122,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #123; its run has not started. It starts once #122 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 14
+    },
+    {
+      "issue": 124,
+      "title": "Phase 3 · 15 — Commands for a setting: the five verbs and the property command",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 122,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 125,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #124; its run has not started. It starts once #122 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 15
+    },
+    {
+      "issue": 125,
+      "title": "Phase 3 · 16 — Commands for a person's own setting",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 124,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 118,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #125; its run has not started. It starts once #118 and #124 have landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 16
+    },
+    {
+      "issue": 126,
+      "title": "Phase 3 · 17 — Suggestions while a person types",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 122,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 121,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 113,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #126; its run has not started. It starts once #113, #121 and #122 have landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 17
+    },
+    {
+      "issue": 127,
+      "title": "Phase 3 · 18 — Context-menu entries: a person's and a message's menu",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 122,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 121,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 113,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #127; its run has not started. It starts once #113, #121 and #122 have landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 18
+    },
+    {
+      "issue": 128,
+      "title": "Phase 3 · 19 — Component routes: buttons and select menus routed by id",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 122,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 121,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 129,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #128; its run has not started. It starts once #121 and #122 have landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 19
+    },
+    {
+      "issue": 129,
+      "title": "Phase 3 · 20 — Stored state for a component, with an expiry",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 128,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #129; its run has not started. It starts once #128 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 20
+    },
+    {
+      "issue": 130,
+      "title": "Phase 3 · 21 — Channel reservation: a typed shorthand for one group in one channel",
+      "state": "OPEN",
+      "created": "2026-12-28",
+      "parent": 5,
+      "waitsOn": [
+        {
+          "issue": 122,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "command-model",
+      "step": null,
+      "detail": "Filed as #130; its run has not started. It starts once #122 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Command model",
+      "run": null,
+      "group": "5",
+      "order": 21
     },
     {
       "issue": 94,
@@ -10238,7 +11298,113 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "title": "Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help",
       "state": "OPEN",
       "board": "1-bottools-consolidation/5-phase-3-command-model/dashboard.html",
-      "items": []
+      "items": [
+        {
+          "issue": 110,
+          "title": "Phase 3 · 1 — Command options: typed keys, their factories and the binding of one value",
+          "state": "OPEN"
+        },
+        {
+          "issue": 111,
+          "title": "Phase 3 · 2 — Command definitions: one description, the builder's scope, parts and the freeze",
+          "state": "OPEN"
+        },
+        {
+          "issue": 112,
+          "title": "Phase 3 · 3 — The open command classes: groups, leaves and the one-function command",
+          "state": "OPEN"
+        },
+        {
+          "issue": 113,
+          "title": "Phase 3 · 4 — Registration: Discord's rules as violations, and the projection to JDA's command data",
+          "state": "OPEN"
+        },
+        {
+          "issue": 114,
+          "title": "Phase 3 · 5 — Who may run a command: the decision, the lock and the grants seam",
+          "state": "OPEN"
+        },
+        {
+          "issue": 115,
+          "title": "Phase 3 · 6 — Checks before a handler: server only, the owner, the bot's permissions, the plugin's switch and the cooldown",
+          "state": "OPEN"
+        },
+        {
+          "issue": 116,
+          "title": "Phase 3 · 7 — Typed commands: the prefix policy, aliases and path resolution",
+          "state": "OPEN"
+        },
+        {
+          "issue": 117,
+          "title": "Phase 3 · 8 — Typed commands: the argument parser",
+          "state": "OPEN"
+        },
+        {
+          "issue": 118,
+          "title": "Phase 3 · 9 — Typed access to a person's own value in the key-value store",
+          "state": "OPEN"
+        },
+        {
+          "issue": 119,
+          "title": "Phase 3 · 10 — The command context: replies, and acknowledgement on a deadline",
+          "state": "OPEN"
+        },
+        {
+          "issue": 120,
+          "title": "Phase 3 · 11 — The dispatcher: one path from an invocation to its handler",
+          "state": "OPEN"
+        },
+        {
+          "issue": 121,
+          "title": "Phase 3 · 12 — The JDA adapters: events in, replies out",
+          "state": "OPEN"
+        },
+        {
+          "issue": 122,
+          "title": "Phase 3 · 13 — The fake context, and the proof that invocations do not interfere",
+          "state": "OPEN"
+        },
+        {
+          "issue": 123,
+          "title": "Phase 3 · 14 — Help generated from the tree",
+          "state": "OPEN"
+        },
+        {
+          "issue": 124,
+          "title": "Phase 3 · 15 — Commands for a setting: the five verbs and the property command",
+          "state": "OPEN"
+        },
+        {
+          "issue": 125,
+          "title": "Phase 3 · 16 — Commands for a person's own setting",
+          "state": "OPEN"
+        },
+        {
+          "issue": 126,
+          "title": "Phase 3 · 17 — Suggestions while a person types",
+          "state": "OPEN"
+        },
+        {
+          "issue": 127,
+          "title": "Phase 3 · 18 — Context-menu entries: a person's and a message's menu",
+          "state": "OPEN"
+        },
+        {
+          "issue": 128,
+          "title": "Phase 3 · 19 — Component routes: buttons and select menus routed by id",
+          "state": "OPEN"
+        },
+        {
+          "issue": 129,
+          "title": "Phase 3 · 20 — Stored state for a component, with an expiry",
+          "state": "OPEN"
+        },
+        {
+          "issue": 130,
+          "title": "Phase 3 · 21 — Channel reservation: a typed shorthand for one group in one channel",
+          "state": "OPEN"
+        }
+      ]
     },
     {
       "issue": 94,
@@ -10312,6 +11478,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "unscheduled": [
+    {
+      "issue": 131,
+      "title": "Per-server command permissions: grant a command to a role or to a Discord permission",
+      "labels": [
+        "type: feature"
+      ],
+      "created": "2026-12-28",
+      "system": "command-model"
+    },
     {
       "issue": 108,
       "title": "Ignore docs/plans/.live/ in git",
