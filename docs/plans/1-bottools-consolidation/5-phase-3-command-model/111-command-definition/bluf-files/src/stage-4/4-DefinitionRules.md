@@ -31,10 +31,18 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 //endregion
 
+/** A rule of a definition: a pure function from the definition laid out to everything in it that breaks the rule. */
 internal typealias DefinitionRule = (ExpandedDefinition) -> List<Fault>
 
+/**
+ * One thing that breaks a rule.
+ *
+ * @property place where it stands.
+ * @property message what is wrong, in English. It never holds the default of an option.
+ */
 internal class Fault(val place: DefinitionPlace, val message: String)
 
+/** The rules every definition keeps. At one place, faults are reported in this order. */
 internal val MODEL_RULES: List<DefinitionRule> = listOf(
     ::repeatedNames,
     ::cutScopes,
@@ -48,6 +56,14 @@ internal val MODEL_RULES: List<DefinitionRule> = listOf(
 
 private val LONGEST_DEADLINE: Duration = 2.5.seconds
 
+/**
+ * Applies every rule and gathers what they find.
+ *
+ * @param definition the definition laid out.
+ * @param rules the rules to apply. Each faults only places of [definition].
+ * @return a violation for each fault, in the order of the definition, and at one place in the order of [rules]. It is
+ *   empty for a definition that keeps every rule.
+ */
 internal fun violationsOf(definition: ExpandedDefinition, rules: List<DefinitionRule>): List<CommandViolation> {
     val order = definition.places.withIndex().associate { (index, place) -> place to index }
     return rules.flatMap { it(definition) }

@@ -60,7 +60,7 @@ public class CommandTreeBuilder(acknowledgement: Acknowledgement = Acknowledgeme
      * A definition with faults gives every problem found, at once. What a fault of depth cuts off is checked once that
      * fault is gone.
      *
-     * @return the tree, or a failure holding a `CommandDefinitionFailure` with every problem found.
+     * @return the tree, or a failure holding a [CommandDefinitionFailure] with every problem found.
      * @throws IllegalStateException if it was called before.
      */
     public fun build(): Result<CommandTree> {
@@ -72,7 +72,7 @@ public class CommandTreeBuilder(acknowledgement: Acknowledgement = Acknowledgeme
 /**
  * Opens a [CommandTreeBuilder], runs [block] on it and builds the tree.
  *
- * ```
+ * ```kotlin
  * val tree = commandTree {
  *     contribute(PluginId("mybot")) {
  *         leaf("ping", "Says that the bot is up") {
@@ -84,7 +84,7 @@ public class CommandTreeBuilder(acknowledgement: Acknowledgement = Acknowledgeme
  *
  * @param acknowledgement the mode of every command that states none.
  * @param block contributes the commands. What it throws passes through.
- * @return the tree, or a failure holding a `CommandDefinitionFailure` with every problem found, as
+ * @return the tree, or a failure holding a [CommandDefinitionFailure] with every problem found, as
  *   [CommandTreeBuilder.build] gives it.
  * @throws IllegalStateException if [block] builds the definition itself.
  */

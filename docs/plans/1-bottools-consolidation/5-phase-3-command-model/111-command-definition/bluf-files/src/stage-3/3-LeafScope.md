@@ -40,7 +40,7 @@ public interface LeafScope<out C : CommandContext> : LeafSettings {
     /**
      * Declares an option of the command. The options stand in the order they are declared in.
      *
-     * ```
+     * ```kotlin
      * val city = add(stringOption("city", "Which city"))
      * ```
      *

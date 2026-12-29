@@ -132,6 +132,12 @@ public abstract interface class com/spartanlabs/bottools/command/context/GuildCo
 	public synthetic fun getLocation ()Lcom/spartanlabs/bottools/command/InvocationLocation;
 }
 
+public final class com/spartanlabs/bottools/command/definition/CommandDefinitionFailure : com/spartanlabs/bottools/failure/BotToolsException {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getViolations ()Ljava/util/List;
+	public fun hashCode ()I
+}
+
 public abstract class com/spartanlabs/bottools/command/definition/CommandNode {
 	public final fun getAccess ()Lcom/spartanlabs/bottools/command/access/Access;
 	public final fun getDescription ()Ljava/lang/String;
@@ -174,6 +180,15 @@ public final class com/spartanlabs/bottools/command/definition/CommandTreeBuilde
 public final class com/spartanlabs/bottools/command/definition/CommandTreeBuilderKt {
 	public static final fun commandTree (Lcom/spartanlabs/bottools/command/Acknowledgement;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
 	public static synthetic fun commandTree$default (Lcom/spartanlabs/bottools/command/Acknowledgement;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/command/definition/CommandViolation {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getPath ()Lcom/spartanlabs/bottools/command/CommandPath;
+	public final fun getPlugin-LuoP7Ww ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public abstract interface class com/spartanlabs/bottools/command/definition/ContributionScope : com/spartanlabs/bottools/command/definition/CommandScope {
