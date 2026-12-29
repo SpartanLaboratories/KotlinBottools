@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-29T05:21:42Z",
+  "generated": "2026-12-29T17:12:10Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "b8dd647"
+    "sha": "5ba6990"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -10854,6 +10854,13 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 136,
+      "title": "Three links in the Kotlin 2.5 consumers research lead to files that are not there",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": null
+    },
     {
       "issue": 134,
       "title": "Core: a mapFailure helper in com.spartanlabs.bottools.result",
