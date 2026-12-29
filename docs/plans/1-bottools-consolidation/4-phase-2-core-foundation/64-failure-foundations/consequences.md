@@ -246,6 +246,12 @@ Each with its owner:
   > **Dated note, 2026-12-24.** `typed-settings` (#70) has the first call site in `bottools-core`: its `read` passes a
   > codec's failure on as the cause of a `Corrupt` ([its plan, §4](../70-typed-settings/plan.md#no-mapfailure-helper)). The
   > helper waits for the second.
+
+  > **Dated note, 2026-12-29.** `command-options` (#110) has the second: the reading of a `textOption` turns a parser's
+  > failure into an `Unparseable`
+  > ([its plan, §4](../../5-phase-3-command-model/110-command-options/plan.md#no-mapfailure-helper)). The helper is a change
+  > of its own, left open in
+  > [its consequences, §6](../../5-phase-3-command-model/110-command-options/consequences.md#6-follow-ups).
 - **A `detektTestFixtures` seed for the two guards:** whichever change first applies `java-test-fixtures` to a sample
   project (#65) or to `bottools-core` (#69).
 
