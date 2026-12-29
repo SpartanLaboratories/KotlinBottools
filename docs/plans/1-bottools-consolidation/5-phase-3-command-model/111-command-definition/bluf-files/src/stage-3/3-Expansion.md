@@ -76,6 +76,7 @@ internal class Expansion(private val acknowledgement: Acknowledgement) {
     )
 }
 
+// Discord nests a command, a group and a subcommand, and nothing deeper.
 private const val LEVELS = 3
 private const val GROUP_TOO_DEEP = "The group is at the third level, where only a leaf can stand"
 ```

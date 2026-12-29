@@ -41,7 +41,7 @@ A part is only a function until someone calls it. And a part that adds itself wo
  
      private fun expanded(node: NodeDeclaration, plugin: PluginId, within: NodeFacts?): ExpandedNode {
          val facts = facts(node, plugin, within)
-@@ -55,7 +59,29 @@ internal class Expansion(private val acknowledgement: Acknowledgement) {
+@@ -55,8 +59,34 @@ internal class Expansion(private val acknowledgement: Acknowledgement) {
          visibility = node.settings.visibility ?: within?.visibility ?: Visibility.PUBLIC,
          access = within?.access?.combinedWith(node.settings.access) ?: node.settings.access,
      )
@@ -58,6 +58,7 @@ A part is only a function until someone calls it. And a part that adds itself wo
 +    private fun CommandPart.declared(): List<Declaration> {
 +        val seal = Seal()
 +        val scope = ScopeRecord(seal)
++        // The scope closes even when declare throws, so one that the part kept takes nothing more.
 +        try {
 +            scope.declare()
 +        } finally {
@@ -67,8 +68,12 @@ A part is only a function until someone calls it. And a part that adds itself wo
 +    }
  }
  
+ // Discord nests a command, a group and a subcommand, and nothing deeper.
  private const val LEVELS = 3
++
++// The bound stops a part that mounts itself, or a factory without an end. No real definition is taken to nest so deep.
 +private const val NESTED_PARTS = 16
++
 +private const val NESTED_TOO_DEEP = "A part is mounted in itself, or parts are nested more than $NESTED_PARTS deep"
  private const val GROUP_TOO_DEEP = "The group is at the third level, where only a leaf can stand"
 ```

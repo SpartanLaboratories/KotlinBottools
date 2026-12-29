@@ -6,7 +6,7 @@ Gating tests (a quick smoke run before committing) for the whole definition: fiv
 
 ## Why
 
-They show in seconds that the pieces work together: a definition becomes a tree, a handler reads its invocation, and a faulty definition is refused. The detailed behaviour is in the component tests.
+They show in seconds that the pieces work together: a definition becomes a tree, a handler reads its option and its path, and a faulty definition is refused. The detailed behaviour is in the component tests.
 
 ## Where
 
@@ -46,8 +46,8 @@ import kotlinx.coroutines.test.runTest
 
 /**
  * Gating tests - the smoke cases of the command definitions: a whole definition freezes to its commands, a handler
- * reads its invocation, a faulty definition names every problem, nothing below a locked group opens it, and a built
- * definition takes nothing more. The component tests hold the rest of their behaviour.
+ * reads its option and its path, a faulty definition names every problem, nothing below a locked group opens it, and a
+ * built definition takes nothing more. The component tests hold the rest of their behaviour.
  */
 class CommandDefinitionGatingTest {
 

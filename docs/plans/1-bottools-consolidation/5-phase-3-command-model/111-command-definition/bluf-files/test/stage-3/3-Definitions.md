@@ -41,15 +41,32 @@ internal val APP: PluginId = PluginId("mybot")
 /** A second plugin. */
 internal val MUSIC: PluginId = PluginId("music")
 
-/** The tree of the one contribution [block] makes for [APP]. */
+/**
+ * The tree of one contribution for [APP]. The test fails if the definition is refused.
+ *
+ * @param block declares the commands.
+ * @return the tree.
+ */
 internal fun treeOf(block: ContributionScope.() -> Unit): CommandTree =
     commandTree { contribute(APP, block) }.getOrThrow()
 
-/** The leaf at the path of these words. */
+/**
+ * The leaf at the path of these words. The test fails if no leaf stands there.
+ *
+ * @receiver the tree to look in.
+ * @param command the name at the top.
+ * @param below the names below it, from the top down. None for a leaf at the top.
+ * @return the leaf.
+ */
 internal fun CommandTree.leafAt(command: String, vararg below: String): CommandNode.Leaf =
     assertIs<CommandNode.Leaf>(nodes[CommandPath(command, *below)])
 
-/** Declares a leaf that holds a handler and nothing else. */
+/**
+ * Declares a leaf that holds a handler and nothing else.
+ *
+ * @receiver the scope the leaf is declared in.
+ * @param name the leaf's name.
+ */
 internal fun CommandScope.plainLeaf(name: String): Unit = leaf(name, "d") { handler { } }
 ```
 

@@ -29,21 +29,31 @@ Almost every rule test has to get from a result to its list of violations. In on
  import com.spartanlabs.bottools.command.definition.ContributionScope
  import com.spartanlabs.bottools.command.definition.commandTree
  import com.spartanlabs.bottools.id.PluginId
-@@ -26,6 +28,14 @@ internal val MUSIC: PluginId = PluginId("music")
+@@ -31,6 +33,24 @@ internal val MUSIC: PluginId = PluginId("music")
  internal fun treeOf(block: ContributionScope.() -> Unit): CommandTree =
      commandTree { contribute(APP, block) }.getOrThrow()
  
-+/** The violations of the one contribution [block] makes for [APP]. */
++/**
++ * The violations of one contribution for [APP]. The test fails if the definition is taken.
++ *
++ * @param block declares the commands.
++ * @return the violations, in the order they are reported.
++ */
 +internal fun faultsOf(block: ContributionScope.() -> Unit): List<CommandViolation> =
 +    commandTree { contribute(APP, block) }.violations()
 +
-+/** The violations a refused definition lists. */
++/**
++ * The violations a refused definition lists. The test fails if the definition was taken.
++ *
++ * @receiver what building the definition gave.
++ * @return the violations, in the order they are reported.
++ */
 +internal fun Result<CommandTree>.violations(): List<CommandViolation> =
 +    assertIs<CommandDefinitionFailure>(exceptionOrNull()).violations
 +
- /** The leaf at the path of these words. */
- internal fun CommandTree.leafAt(command: String, vararg below: String): CommandNode.Leaf =
-     assertIs<CommandNode.Leaf>(nodes[CommandPath(command, *below)])
+ /**
+  * The leaf at the path of these words. The test fails if no leaf stands there.
+  *
 ```
 
 - The two imports join the others at the top of the file.

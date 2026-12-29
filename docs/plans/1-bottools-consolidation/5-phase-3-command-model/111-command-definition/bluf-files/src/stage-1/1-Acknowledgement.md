@@ -35,8 +35,9 @@ public sealed interface Acknowledgement {
      * The library defers the answer when the handler has not replied by the deadline, and the handler replies when it is
      * ready.
      *
-     * @property after the deadline, or `null` for the bot's own. It has to be above zero and at most 2.5 seconds.
-     *   Nothing is checked here: a command definition with a deadline out of these bounds is refused when it is built.
+     * @property after the deadline, or `null` for the one the bot uses for every command that states none. It has to be
+     *   above zero and at most 2.5 seconds. Nothing is checked here: a command definition with a deadline out of these
+     *   bounds is refused when it is built.
      */
     public class Automatic(public val after: Duration? = null) : Acknowledgement {
 
@@ -71,6 +72,6 @@ public sealed interface Acknowledgement {
 }
 ```
 
-- `after = null` means the bot's own deadline.
+- `after = null` means the deadline the bot uses for every command that states none.
 - `Automatic` is not a `data class`, so a property can be added later.
 - A deadline out of bounds is accepted here. The rules of stage 4 refuse it (above zero, at most 2.5 seconds), together with every other fault.
