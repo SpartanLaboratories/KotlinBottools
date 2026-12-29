@@ -42,43 +42,44 @@ class DefinitionTextsDeterministicTest {
         }
 
     @Test
-    fun `parts nested too deep`() =
+    fun `parts nested too deep are reported with the depth that is taken`() =
         assertProblem("A part is mounted in itself, or parts are nested more than 16 deep") { add(Endless()) }
 
     @Test
-    fun `a group at the third level`() =
+    fun `a group at the third level is reported with what can stand there`() =
         assertProblem("The group is at the third level, where only a leaf can stand") {
             group("a", "d") { group("b", "d") { group("c", "d") { } } }
         }
 
     @Test
-    fun `an empty group`() = assertProblem("The group holds no command") { group("a", "d") { } }
+    fun `an empty group is reported as holding no command`() =
+        assertProblem("The group holds no command") { group("a", "d") { } }
 
     @Test
-    fun `a repeated option`() = assertOptionProblem(
+    fun `a repeated option is named`() = assertOptionProblem(
         "The option a is declared more than once",
         stringOption("a", "d"),
         stringOption("a", "d"),
     )
 
     @Test
-    fun `a greedy option that is not last`() = assertOptionProblem(
+    fun `a greedy option that is not the last is named and told where it has to stand`() = assertOptionProblem(
         "The option a takes the rest of the text, so it has to be the last option",
         stringOption("a", "d", greedy = true),
         stringOption("b", "d"),
     )
 
     @Test
-    fun `a refused default`() = assertOptionProblem(
+    fun `a refused default names the option and leaves the value out`() = assertOptionProblem(
         "The option a has a default that it would refuse itself",
         integerOption("a", "d", 1..10).default(11),
     )
 
     @Test
-    fun `no handler`() = assertProblem("The command has no handler") { leaf("a", "d") { } }
+    fun `a missing handler is reported`() = assertProblem("The command has no handler") { leaf("a", "d") { } }
 
     @Test
-    fun `two handlers`() = assertProblem("The command has more than one handler") {
+    fun `a second handler is reported`() = assertProblem("The command has more than one handler") {
         leaf("a", "d") {
             handler { }
             handler { }
@@ -86,7 +87,7 @@ class DefinitionTextsDeterministicTest {
     }
 
     @Test
-    fun `a deadline out of bounds`() = assertProblem(
+    fun `a deadline out of bounds is reported with the bounds`() = assertProblem(
         "The deadline of its acknowledgement is 3s: it has to be more than 0s and at most 2.5s",
     ) {
         leaf("a", "d") {
@@ -96,13 +97,13 @@ class DefinitionTextsDeterministicTest {
     }
 
     @Test
-    fun `a failure of one problem`() = assertFailure(
+    fun `a failure of one problem names its command and plugin`() = assertFailure(
         "The command definition has 1 problem:\n- a (mybot): The command has no handler",
         commandTree { contribute(APP) { leaf("a", "d") { } } },
     )
 
     @Test
-    fun `a failure of several problems`() = assertFailure(
+    fun `a failure of several problems counts them and gives each a line`() = assertFailure(
         "The command definition has 2 problems:\n" +
             "- a (mybot): The command has no handler\n" +
             "- b (music): The group holds no command",
@@ -113,7 +114,7 @@ class DefinitionTextsDeterministicTest {
     )
 
     @Test
-    fun `a failure of a problem of no command`() = assertFailure(
+    fun `a failure of a problem of no command names the plugin alone`() = assertFailure(
         "The command definition has 1 problem:\n" +
             "- mybot: A part is mounted in itself, or parts are nested more than 16 deep",
         commandTree { contribute(APP) { add(Endless()) } },

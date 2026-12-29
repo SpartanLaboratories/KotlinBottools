@@ -43,6 +43,13 @@ class BoundArgumentsTest {
     }
 
     @Test
+    fun `a required option whose binding failed throws the failure it holds`() {
+        val arguments = BoundArguments(mapOf(text to text.notGiven()))
+
+        assertSame(text, assertFailsWith<ArgumentError.Missing> { arguments[text] }.option)
+    }
+
+    @Test
     fun `an option that is not declared cannot be read`() {
         val arguments = BoundArguments(mapOf(text to text.typed("x"), count to count.typed("5")))
 

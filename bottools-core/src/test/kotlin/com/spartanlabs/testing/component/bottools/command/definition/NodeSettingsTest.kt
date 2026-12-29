@@ -70,6 +70,19 @@ class NodeSettingsTest {
     }
 
     @Test
+    fun `a visibility reaches a leaf through a group that states none`() {
+        val tree = treeOf {
+            group("a", "d") {
+                visibility(Visibility.PRIVATE)
+                group("b", "d") { plainLeaf("c") }
+            }
+        }
+
+        assertEquals(Visibility.PRIVATE, tree.nodeAt("a", "b").visibility)
+        assertEquals(Visibility.PRIVATE, tree.nodeAt("a", "b", "c").visibility)
+    }
+
+    @Test
     fun `access combines through two groups and is never opened below`() {
         val tree = treeOf {
             group("a", "d") {

@@ -3,6 +3,8 @@ package com.spartanlabs.testing.component.bottools.command.definition
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.bottools.command.CommandPath
+import com.spartanlabs.bottools.command.Visibility
+import com.spartanlabs.bottools.command.access.Access
 import com.spartanlabs.bottools.command.definition.CommandPart
 import com.spartanlabs.bottools.command.definition.CommandScope
 import com.spartanlabs.bottools.command.definition.CommandTreeBuilder
@@ -81,6 +83,39 @@ class CommandPartTest {
     }
 
     @Test
+    fun `a part's commands take the access and the visibility of the group it is mounted in`() {
+        val part = CommandPart {
+            plainLeaf("silent")
+            leaf("open", "d") {
+                access(Access.Everyone)
+                handler { }
+            }
+        }
+        val tree = treeOf {
+            group("a", "d") {
+                access(Access.Administrator.locked())
+                visibility(Visibility.PRIVATE)
+                add(part)
+            }
+        }
+
+        listOf("silent", "open").map { tree.leafAt("a", it) }.forEach { leaf ->
+            assertEquals(Access.Administrator.locked(), leaf.access, "$leaf")
+            assertEquals(Visibility.PRIVATE, leaf.visibility, "$leaf")
+        }
+    }
+
+    @Test
+    fun `a part mounted twice in one scope declares its names twice`() {
+        val message = "The name is already declared here, by the plugin mybot"
+
+        assertEquals(
+            listOf(CommandViolation(CommandPath("credits"), APP, message)),
+            faultsOf { add(credits, credits) },
+        )
+    }
+
+    @Test
     fun `declare runs when the tree is built, once for each place`() {
         var runs = 0
         val counting = CommandPart {
@@ -107,6 +142,20 @@ class CommandPartTest {
     @Test
     fun `a part that mounts itself at the top gives one violation of no command`() {
         assertEquals(listOf(CommandViolation(null, APP, TOO_DEEP)), faultsOf { add(Endless()) })
+    }
+
+    @Test
+    fun `a part that runs too deep leaves none of its commands behind`() {
+        assertEquals(listOf(CommandViolation(null, APP, TOO_DEEP)), faultsOf { add(EndlessWithLeaf()) })
+    }
+
+    @Test
+    fun `a part that mounts itself twice stops at the first run too deep`() {
+        val part = EndlessTwice()
+
+        assertEquals(listOf(CommandViolation(null, APP, TOO_DEEP)), faultsOf { add(part) })
+        // One run for each level that is followed, where running every mount would take 65535.
+        assertEquals(16, part.runs)
     }
 
     @Test
@@ -190,6 +239,18 @@ class CommandPartTest {
     }
 
     @Test
+    fun `a scope kept by a part that threw takes nothing more`() {
+        lateinit var kept: CommandScope
+        val throwing = CommandPart {
+            kept = this
+            error("boom")
+        }
+
+        assertEquals("boom", assertFailsWith<IllegalStateException> { treeOf { add(throwing) } }.message)
+        assertFailsWith<IllegalStateException> { kept.plainLeaf("a") }
+    }
+
+    @Test
     fun `a part that declares nothing leaves its group empty`() {
         assertEquals(
             listOf(CommandViolation(CommandPath("a"), APP, "The group holds no command")),
@@ -218,6 +279,26 @@ class CommandPartTest {
     // A part that mounts itself.
     private class Endless : CommandPart {
         override fun CommandScope.declare() = add(this@Endless)
+    }
+
+    // A part that declares a leaf and mounts itself.
+    private class EndlessWithLeaf : CommandPart {
+        override fun CommandScope.declare() {
+            plainLeaf("a")
+            add(this@EndlessWithLeaf)
+        }
+    }
+
+    // A part that mounts itself twice and counts its runs.
+    private class EndlessTwice : CommandPart {
+
+        var runs = 0
+            private set
+
+        override fun CommandScope.declare() {
+            runs++
+            add(this@EndlessTwice, this@EndlessTwice)
+        }
     }
 
     // A part that mounts itself in a group it declares.
