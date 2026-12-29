@@ -1762,6 +1762,10 @@ sequenceDiagram
 > **Here:** Entity-valued options are JDA-visible. **Now:** Options yield ids. JDA is visible in a reply's data types,
 > an attachment, a `Permission` and `native`.
 
+> **Dated note, 2026-12-29 — the kinds of channel an option takes** ([`5-phase-3-command-model/110-command-options/plan.md`](5-phase-3-command-model/110-command-options/plan.md#52-where-jda-is-visible)).
+> **Here:** JDA is visible in a reply's data types, an attachment, a `Permission` and `native`. **Now:** and in the kinds
+> of channel an option takes, `ChannelType`.
+
 ---
 
 ## 10. Integration with existing systems and adoption

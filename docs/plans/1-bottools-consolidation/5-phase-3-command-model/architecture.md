@@ -404,6 +404,10 @@ com.spartanlabs.testing.<set>.bottools.command.*    Tests, by set (test).
 `com.spartanlabs.bottools.command.jda` is the only package of the command model that names a JDA event or a JDA request.
 The others name JDA's data types alone: a reply's `MessageCreateData`, an attachment, a `Permission`.
 
+> **Dated note, 2026-12-29 — the kinds of channel an option takes** ([`110-command-options/plan.md`](110-command-options/plan.md#52-where-jda-is-visible)).
+> **Here:** JDA is visible in a reply's data types, an attachment, a `Permission` and `native`. **Now:** and in the kinds
+> of channel an option takes, `ChannelType`.
+
 Two bases stand in other modules and belong to their issues ([§15](#15-considerations), 7 and 11). Each uses the public
 surface of `command.definition`, `command.option`, `command.context` and `command.message` alone:
 
