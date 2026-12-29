@@ -27,8 +27,19 @@ import com.spartanlabs.bottools.command.Visibility
 import com.spartanlabs.bottools.id.PluginId
 //endregion
 
+/**
+ * Lays a definition out and resolves the settings of each node from its own and those above it.
+ *
+ * @param acknowledgement the mode of every command that states none.
+ */
 internal class Expansion(private val acknowledgement: Acknowledgement) {
 
+    /**
+     * Lays out what one plugin contributed.
+     *
+     * @param contribution what was declared.
+     * @return its nodes, with their settings as they hold.
+     */
     fun expanded(contribution: ContributionDeclaration): ExpandedContribution =
         ExpandedContribution(contribution.plugin, expanded(contribution.commands, contribution.plugin, within = null))
 

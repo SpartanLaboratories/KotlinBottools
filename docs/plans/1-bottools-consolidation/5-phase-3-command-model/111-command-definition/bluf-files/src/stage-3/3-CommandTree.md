@@ -29,13 +29,27 @@ import com.spartanlabs.bottools.command.CommandPath
 import java.util.Collections
 //endregion
 
+/**
+ * The commands of a bot as they were built: groups, and commands with a handler.
+ *
+ * It cannot change, and threads can share it freely. Equality is identity.
+ *
+ * @param commands the commands and groups at the top, in order.
+ */
 public class CommandTree internal constructor(commands: List<CommandNode>) {
 
+    /** The commands and groups at the top, in the order they were declared in. The list cannot be changed. */
     public val commands: List<CommandNode> = Collections.unmodifiableList(commands.toList())
 
+    /** Every command and group by its path, a group before its children. */
     internal val nodes: Map<CommandPath, CommandNode> =
         commands.flatMap { it.withDescendants() }.associateBy { it.path }
 
+    /**
+     * The number of commands and groups at the top.
+     *
+     * @return `CommandTree(commands=<n>)`.
+     */
     override fun toString(): String = "CommandTree(commands=${commands.size})"
 }
 

@@ -24,6 +24,13 @@ package com.spartanlabs.bottools.command.definition
 import com.spartanlabs.bottools.command.Acknowledgement
 //endregion
 
+/**
+ * Lays a definition out and makes its tree.
+ *
+ * @param contributions what each plugin contributed, in order.
+ * @param acknowledgement the mode of every command that states none.
+ * @return the tree.
+ */
 internal fun freeze(
     contributions: List<ContributionDeclaration>,
     acknowledgement: Acknowledgement,

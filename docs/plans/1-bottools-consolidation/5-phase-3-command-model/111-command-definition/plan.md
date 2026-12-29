@@ -361,17 +361,19 @@ public fun interface CommandPart { public fun CommandScope.declare() }
 ```
 
 - **`add` only records the part.** `build()` runs `declare`, once for each place the part is mounted in, so every mount
-  has fresh nodes: one, several or none. A group at the third level is the exception: its content is not looked at
-  ([§5.8](#58-the-freeze-and-its-rules)), so a part mounted there does not run.
+  has fresh nodes: one, several or none. Where a definition is refused for its depth, places can be left out: a part in
+  a group at the third level does not run, since the content of that group is not looked at
+  ([§5.8](#58-the-freeze-and-its-rules)), and parts nested too deep run only as far as the last point says.
 - **The nodes stand where the part was mounted,** in order, and belong to the contribution they are mounted in. A
   handler learns its path from its context. A part declares nodes and cannot state the settings of the group around it.
 - **Each run has a scope of its own,** which closes when `declare` returns: a part that kept it, or that writes to a
   scope outside its own, gets `IllegalStateException`. What `declare` throws comes out of `build()`.
 - **It is ungated,** since a `fun interface` cannot carry the gate, **and unmarked,** so that a builder block inside a
   class that is a part reaches the class's own members. Its one function is its member set for good.
-- **Parts mounted directly in one another are followed 16 deep.** Beyond that the whole outermost part is dropped with
-  one violation, so a part that mounts itself, or a factory without an end, stops at once. Parts nested through groups
-  stop at the third level.
+- **Parts mounted directly in one another are followed 16 deep.** At the seventeenth the whole outermost part is dropped
+  with one violation, and nothing more in it runs: neither the seventeenth, nor a part that comes after that one, nor a
+  part in any of its groups. So a part that mounts itself, or a factory without an end, stops after 16 runs. Parts
+  nested through groups stop at the third level.
 
 ### 5.7 Contributions and the builder
 
@@ -402,7 +404,7 @@ checked for its own faults.
 | Rule, in `MODEL_RULES` order | What it refuses | Where the violation stands | Message |
 |---|---|---|---|
 | `repeatedNames` | a name declared again under one parent, across contributions at the top | on each later node | `The name is already declared here, by the plugin <the first's>` |
-| `cutScopes` | parts nested too deep | on the group or the contribution they are mounted in, once for each, however many of its parts run too deep | `A part is mounted in itself, or parts are nested more than 16 deep` |
+| `cutScopes` | parts nested too deep | on the group or the contribution they are mounted in, once for each, however many of its parts are nested too deep | `A part is mounted in itself, or parts are nested more than 16 deep` |
 | `cutScopes` | a group at the third level, whose content is not looked at | on the group | `The group is at the third level, where only a leaf can stand` |
 | `emptyGroups` | a group with nothing in it, unless its content was cut by one of the two above | on the group | `The group holds no command` |
 | `repeatedOptions` | an option name declared again in a leaf | on the leaf, once for each later option of a name | `The option <name> is declared more than once` |
@@ -2084,10 +2086,10 @@ the build on an undocumented public declaration, `equals`, `hashCode` and `toStr
 | `LeafScope.handler` | what the command does; one for each leaf, and none or two refuse the definition; `@param block`, `@throws IllegalStateException` |
 | `NodeSettings`, `help`, `visibility`, `access` | each call's row of the table in [§5.5](#55-the-scopes-and-a-nodes-settings): where it holds, what a second statement does, what holds below and when nothing is stated; `@param`, `@throws IllegalStateException` after the freeze |
 | `LeafSettings`, `acknowledgement` | the same for the acknowledgement: the last statement holds, and a leaf that states none has the tree's mode; `@param mode`, `@throws IllegalStateException` |
-| `CommandPart`, `declare` | a ready-made part of a definition; `declare` runs when the tree is built, once for each place the part is mounted in, and not where a definition is refused for its depth; it declares the same commands each time and does nothing else; it keeps nothing of the scope; it states no path; `@receiver` |
+| `CommandPart`, `declare` | a ready-made part of a definition; `declare` runs when the tree is built, once for each place the part is mounted in, or at most once for each where the definition is refused for its depth; it declares the same commands each time and does nothing else; it keeps nothing of the scope; it states no path; `@receiver` |
 | `CommandTreeBuilder`, its constructor | collects the commands of the plugins; written by one thread at a time; built once; `@param acknowledgement`, the mode of every leaf that states none |
 | `contribute` | takes the commands of one plugin; `@param plugin`, `@param block`, which runs at once, `@throws IllegalStateException` after the freeze, and where the block has built the definition |
-| `build` | checks everything and returns the tree or every problem; `@return` the tree, or a `CommandDefinitionFailure`; `@throws IllegalStateException` when called again; what a part throws passes through |
+| `build` | checks the definition and returns the tree, or every problem found; what a fault of depth cuts off is checked once that fault is gone; `@return` the tree, or a `CommandDefinitionFailure`; `@throws IllegalStateException` when called again; what a part throws passes through |
 | `commandTree` | opens a builder, runs the block and builds; `@param acknowledgement`, `@param block`, `@return`, `@throws IllegalStateException` for a write after the freeze; what the block or a part throws passes through; the sample below |
 | `CommandTree`, `commands`, `toString` | the commands as they were built; immutable, safe to share between threads; equality is identity; the top-level commands in order; `CommandTree(commands=<n>)` |
 | `CommandTree.nodes` (internal) | every node by its path, a parent before its children |
@@ -2097,7 +2099,7 @@ the build on an undocumented public declaration, `equals`, `hashCode` and `toStr
 | `Leaf`, `options`, `acknowledgement`, `toString` | a command; its options in the order declared; the mode that holds for it; `Leaf(<path>)` |
 | `facts`, `function`, `isServerOnly`, `NodeFacts` (internal) | what every node has; the handler; whether it runs in servers alone |
 | `CommandViolation`, `path`, `plugin`, `message`, `equals`, `hashCode`, `toString` | one thing that is wrong with a definition; `path` is `null` for a fault of no command; the plugin that declared it; `message` is English, for a log, and never holds a default's value; equality by the three |
-| `CommandDefinitionFailure`, `violations`, `equals`, `hashCode` | a definition that cannot be used, with everything wrong with it; never empty, in the order of the definition; a list that cannot be changed; equality by the violations; the form of its message |
+| `CommandDefinitionFailure`, `violations`, `equals`, `hashCode` | a definition that cannot be used, with every problem found in it; never empty, in the order of the definition; a list that cannot be changed; equality by the violations; the form of its message |
 | `Seal`, `checkOpen`, `whileOpen`, `close`, `FROZEN` (internal) | whether a definition still takes writes; `whileOpen` returns what its block gives where the definition takes writes before the block and still does after it, `@param T`, `@param block`; `@throws IllegalStateException`; `close`, `@return` whether it was open |
 | `NodeSettingsRecord`, `LeafSettingsRecord`, their properties and `write` (internal) | what a node stated; `null` for a setting not stated; a write refused after the freeze |
 | `Declaration`, `MountedPart`, `NodeDeclaration`, `ScopeRecord`, `GroupDeclaration`, `LeafDeclaration`, `ContributionDeclaration` (internal) | what a definition recorded, in order; a node and a contribution are recorded once their block has returned |
