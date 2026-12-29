@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-29T22:34:56Z",
+  "generated": "2026-12-29T22:56:58Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "df58d5f"
+    "sha": "30b90ac"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -3443,7 +3443,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [
         {
           "issue": 111,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-29T22:45:51Z",
           "hold": "enables"
         }
       ],
@@ -3645,7 +3647,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 111,
       "title": "Phase 3 · 2 — Command definitions: one description, the builder's scope, parts and the freeze",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-28",
       "parent": 5,
       "waitsOn": [
@@ -3662,17 +3665,17 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 119,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 114,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 112,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/5-phase-3-command-model/111-command-definition/dashboard.html",
@@ -3680,9 +3683,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": "feat/issue-111-command-definition",
       "system": "command-model",
       "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "detail": "Document: 7 of 7 stages done; every stage done.",
       "since": "2026-12-29T21:18:53Z",
-      "updated": "2026-12-29T22:33:45Z",
+      "updated": "2026-12-29T22:36:34Z",
       "qa": [
         {
           "pass": 1,
@@ -3908,8 +3911,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 111,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-29T22:45:51Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -4005,8 +4010,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 111,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-29T22:45:51Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -4199,8 +4206,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 111,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-29T22:45:51Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -10921,7 +10930,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 111,
           "title": "Phase 3 · 2 — Command definitions: one description, the builder's scope, parts and the freeze",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 112,
@@ -11621,8 +11631,10 @@ window.dashboardLive&&window.dashboardLive("board",
     },
     {
       "issue": 111,
-      "state": "OPEN",
-      "created": "2026-12-28"
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-28",
+      "closedAt": "2026-12-29"
     },
     {
       "issue": 112,
