@@ -6,7 +6,7 @@ import com.spartanlabs.bottools.command.option.Choice
 //endregion
 
 //region 3. Utility / Catch-all
-// 3.2 Kotlin
+// 3.2.1 Standard library
 import kotlin.time.Duration.Companion.hours
 //endregion
 

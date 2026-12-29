@@ -14,14 +14,15 @@ import net.dv8tion.jda.api.entities.channel.ChannelType
 //endregion
 
 /**
- * An option that takes a text. A person types any text, and it is taken as it is.
+ * An option that takes a text. A person types any text the length allows, and it is taken as it is. With choices, a
+ * person types only the name of one or its value, both in any ASCII case.
  *
  * Nothing is checked in the call, so a faulty definition makes a key too.
  *
  * @param name the option's name.
  * @param description what the option is for, as a person reads it.
- * @param choices the texts the option is limited to, each with its name, or an empty list for any text of the
- *   length.
+ * @param choices the texts the option is limited to, each with its name, or an empty list for any text the
+ *   length allows.
  * @param length how many characters a text has, counted in code points, or `null` for 1 to the most Discord takes.
  * @param greedy `true` for an option that takes the rest of a typed command, spaces included. It belongs last.
  * @return the option, whose value the person has to give.
@@ -35,15 +36,18 @@ public fun stringOption(
 ): Option<String> = Option(OptionSpec(name, description, OptionValues.Text(length, greedy), choices.toList()))
 
 /**
- * An option whose value [parser] reads from a text. A person types what the parser reads, or the name of a choice.
+ * An option whose value [parser] reads from a text. A person types what the parser reads. With choices, a person types
+ * only the name of one, in any ASCII case, or a text the parser reads as its value.
  *
  * Nothing is checked in the call, so a faulty definition makes a key too.
  *
  * @param T the type of the option's value.
  * @param name the option's name.
  * @param description what the option is for, as a person reads it.
- * @param parser reads the text, which it gets as it was given. It keeps the contract of [TextParser], and what it says
- *   it expected is what a failure of the option carries.
+ * @param parser reads the text, which it gets as it was given. It keeps the contract of [TextParser], and what its
+ *   [ValueFormatException][com.spartanlabs.bottools.failure.ValueFormatException] says it expected is what an
+ *   [ArgumentError.Unparseable] of the option carries. For any other failure, the phrase is "a valid value". An
+ *   exception the parser throws is not caught.
  * @param choices the values the option is limited to, each with its name, or an empty list for any value.
  * @param greedy `true` for an option that takes the rest of a typed command, spaces included. It belongs last.
  * @return the option, whose value the person has to give.
@@ -57,7 +61,8 @@ public fun <T : Any> textOption(
 ): Option<T> = Option(OptionSpec(name, description, OptionValues.Parsed(parser, greedy), choices.toList()))
 
 /**
- * An option that takes a whole number, as a `Long`. A person types digits with an optional sign and no leading zero.
+ * An option that takes a whole number, as a `Long`. A person types digits with an optional sign and no leading zero,
+ * but not `-0`. With choices, a person types only the name of one, in any ASCII case, or its value.
  *
  * Nothing is checked in the call, so a faulty definition makes a key too.
  *
@@ -77,7 +82,8 @@ public fun integerOption(
 
 /**
  * An option that takes a whole number, as an `Int`, because [range] is of `Int`. A person types digits with an optional
- * sign and no leading zero.
+ * sign and no leading zero, but not `-0`. With choices, a person types only the name of one, in any ASCII case, or its
+ * value.
  *
  * Nothing is checked in the call, so a faulty definition makes a key too.
  *
@@ -99,8 +105,11 @@ public fun integerOption(
 }
 
 /**
- * An option that takes a number, which can have decimals. A person types digits with an optional sign, decimals after a
- * `.` and no exponent. Only a finite number is read.
+ * An option that takes a number, which can have decimals. A person types a number with an optional sign, such as `5`,
+ * `0.5` or `.5`. With choices, a person types only the name of one, in any ASCII case, or its value.
+ *
+ * A typed number with an exponent, with a needless leading zero as in `00.5`, or with no digit after its `.` is not
+ * read. Only a finite number is taken.
  *
  * Nothing is checked in the call, so a faulty definition makes a key too.
  *
@@ -130,7 +139,8 @@ public fun booleanOption(name: String, description: String): Option<Boolean> =
     Option(OptionSpec(name, description, OptionValues.YesNo))
 
 /**
- * An option that takes a person, as an id. A person types an id or a mention.
+ * An option that takes a person, as an id. A person types an id or a mention, `<@id>` or `<@!id>`. Spaces around it are
+ * ignored.
  *
  * @param name the option's name.
  * @param description what the option is for, as a person reads it.
@@ -140,7 +150,7 @@ public fun userOption(name: String, description: String): Option<UserId> =
     Option(OptionSpec(name, description, OptionValues.User))
 
 /**
- * An option that takes a role, as an id. A person types an id or a mention.
+ * An option that takes a role, as an id. A person types an id or a mention, `<@&id>`. Spaces around it are ignored.
  *
  * @param name the option's name.
  * @param description what the option is for, as a person reads it.
@@ -150,9 +160,10 @@ public fun roleOption(name: String, description: String): Option<RoleId> =
     Option(OptionSpec(name, description, OptionValues.Role))
 
 /**
- * An option that takes a channel, as an id. A person types an id or a mention.
+ * An option that takes a channel, as an id. A person types an id or a mention, `<#id>`. Spaces around it are ignored.
  *
- * A channel whose kind is not known is accepted, as one typed as an id or a mention is.
+ * With [kinds] given, a channel Discord sends is refused when its kind is known and is not one of them. A typed id or
+ * mention is taken whatever the channel's kind, because the text does not say it.
  *
  * Nothing is checked in the call, so a faulty definition makes a key too.
  *
@@ -177,6 +188,8 @@ public fun mentionableOption(name: String, description: String): Option<Mentiona
 
 /**
  * An option that takes a file. Nothing can be typed for it: it is a file sent with the command.
+ *
+ * The value is JDA's own [Message.Attachment], handed on unchanged.
  *
  * @param name the option's name.
  * @param description what the option is for, as a person reads it.

@@ -23,6 +23,7 @@ import kotlin.test.assertEquals
  */
 class OptionsSurfaceTest {
 
+    // The class Kotlin makes for the top-level functions of OptionFactories.kt.
     private val factories = publicMethods("OptionFactoriesKt")
 
     @Test
@@ -41,6 +42,7 @@ class OptionsSurfaceTest {
                 "textOption(String, String, TextParser, List, boolean)",
                 "userOption(String, String)",
             ),
+            // Kotlin ends the name of a method for default arguments in $default.
             factories.filterNot { it.name.endsWith("\$default") }.map(::signature).sorted(),
         )
     }

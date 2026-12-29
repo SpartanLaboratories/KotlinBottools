@@ -32,6 +32,8 @@ private fun <T : Any> OptionKey<T>.chosen(raw: RawValue): Choice<T>? =
 /** The choice [text] spells: what Discord sends for one, or a name or a value as a person types it. */
 private fun <T : Any> OptionSpec<T>.spelled(text: String): Choice<T>? {
     val word = CodecSupport.asciiLowercase(text.trim())
+    // The exact text of a choice is tried first, then a name, then a choice's text. The last two are compared in any
+    // ASCII case, without the spaces around what was typed. The first choice that matches wins.
     return choices.firstOrNull { values.textOf(it) == text }
         ?: choices.firstOrNull { CodecSupport.asciiLowercase(it.name) == word }
         ?: choices.firstOrNull { choice -> values.textOf(choice)?.let { CodecSupport.asciiLowercase(it) } == word }

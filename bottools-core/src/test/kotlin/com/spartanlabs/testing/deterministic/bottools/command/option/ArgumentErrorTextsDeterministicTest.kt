@@ -42,6 +42,7 @@ class ArgumentErrorTextsDeterministicTest {
     @Test
     fun `a number with no range of its own names the bounds of Discord`() = assertMessage(
         "The option ratio is out of range: expected -9.007199254740991E15 to 9.007199254740991E15",
+        // More digits than a Double holds, so the text reads as infinity.
         numberOption("ratio", "The ratio").typed("9".repeat(400)),
     )
 

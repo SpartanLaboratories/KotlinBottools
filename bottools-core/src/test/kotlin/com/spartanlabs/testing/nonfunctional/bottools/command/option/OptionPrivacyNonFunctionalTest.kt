@@ -23,7 +23,7 @@ import com.spartanlabs.testing.support.bottools.command.option.typed
 //endregion
 
 //region 3. Utility / Catch-all
-// 3.2 Kotlin
+// 3.2.1 Standard library
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 //endregion

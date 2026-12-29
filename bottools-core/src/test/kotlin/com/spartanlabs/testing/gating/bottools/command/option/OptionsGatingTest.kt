@@ -34,7 +34,7 @@ import net.dv8tion.jda.api.entities.channel.ChannelType
 //endregion
 
 //region 3. Utility / Catch-all
-// 3.2 Kotlin
+// 3.2.1 Standard library
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 //endregion
@@ -47,9 +47,9 @@ import kotlin.test.assertNull
 //endregion
 
 /**
- * Gating tests - the smoke cases of the command options: each factory reads what Discord sends and what a person types
- * for it, what holds when nothing is given, and an option with choices takes those alone. The component tests hold the
- * rest of their behaviour.
+ * Gating tests - the smoke cases of the command options: each factory reads what Discord sends and, where it has a
+ * typed form, what a person types for it, what holds when nothing is given, and an option with choices takes those
+ * alone. The component tests hold the rest of their behaviour.
  */
 class OptionsGatingTest {
 

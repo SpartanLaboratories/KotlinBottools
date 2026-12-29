@@ -19,7 +19,7 @@ import java.util.Collections
  * **Nothing a person typed is in it,** neither in the message nor in a property. The message is English and meant for a
  * log. A text for a person, in any language, is made from the properties.
  *
- * An instance is stackless, as every [BotToolsException] is, is new for each failure and has no cause.
+ * An instance is stackless, as every [BotToolsException] is. It is new for each failure and has no cause.
  *
  * @param message the failure's message.
  */

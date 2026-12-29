@@ -57,6 +57,7 @@ internal sealed interface OptionValues<T : Any> {
      */
     fun textOf(choice: Choice<T>): String? = null
 
+    //region Texts, numbers, and yes and no
     /**
      * Texts, taken as they are.
      *
@@ -109,7 +110,7 @@ internal sealed interface OptionValues<T : Any> {
      *
      * @param T `Int` or `Long`.
      * @property range the numbers taken, or `null` for Discord's own.
-     * @property narrow makes the value of a number inside [range].
+     * @property narrow converts a number the option takes to a [T].
      */
     data class WholeNumber<T : Number>(val range: LongRange?, val narrow: (Long) -> T) : OptionValues<T> {
 
@@ -132,7 +133,8 @@ internal sealed interface OptionValues<T : Any> {
 
         override fun holds(value: T): Boolean = value.toLong() in limits
 
-        // A canonical decimal that no Long holds. The codec has already read every one that a Long does hold.
+        // A whole number with no leading zero that no Long holds. The codec has already read every one that a Long does
+        // hold.
         private fun isTooLong(raw: RawValue): Boolean = raw is RawValue.Text && CANONICAL.matches(raw.text.trim())
     }
 
@@ -150,6 +152,7 @@ internal sealed interface OptionValues<T : Any> {
         override fun read(raw: RawValue, option: OptionKey<*>): Result<Double> {
             val number = when (raw) {
                 is RawValue.Decimal -> raw.value
+                // toDouble alone also reads texts such as NaN, Infinity, 1e0, 1f and 1d.
                 is RawValue.Text -> raw.text.trim().takeIf(DECIMAL::matches)?.toDouble()
                 else -> null
             }
@@ -171,7 +174,9 @@ internal sealed interface OptionValues<T : Any> {
         override fun read(raw: RawValue, option: OptionKey<*>): Result<Boolean> =
             if (raw is RawValue.YesNo) Result.success(raw.value) else TextCodecs.boolean.readTyped(raw, option)
     }
+    //endregion
 
+    //region Persons, roles, channels and files
     /** Persons. */
     data object User : OptionValues<UserId> {
 
@@ -244,6 +249,7 @@ internal sealed interface OptionValues<T : Any> {
                 unparseable(option, "an attached file")
             }
     }
+    //endregion
 }
 
 //region What Discord takes where an option declares no bounds of its own
@@ -254,9 +260,10 @@ private val DISCORD_WHOLE_NUMBERS: LongRange =
 //endregion
 
 //region Typed numbers
+// The whole Long range, so that a number outside an option's own range is out of range, not unparseable.
 private val ANY_LONG: TextCodec<Long> = TextCodecs.long(Long.MIN_VALUE..Long.MAX_VALUE)
 
-// A whole number with no leading zero, and an optional sign.
+// A whole number other than zero, with no leading zero and an optional sign.
 //language=RegExp
 private val CANONICAL = Regex("[+-]?[1-9][0-9]*")
 

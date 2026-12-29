@@ -16,7 +16,7 @@ import com.spartanlabs.testing.support.bottools.command.option.typed
 //endregion
 
 //region 3. Utility / Catch-all
-// 3.2 Kotlin
+// 3.2.1 Standard library
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 //endregion
@@ -47,6 +47,7 @@ class OptionTextsDeterministicTest {
         val longest = "x".repeat(6000)
 
         assertEquals(longest, text.typed(longest).getOrThrow())
+        // U+1F600 is one code point of two UTF-16 units.
         assertEquals("\uD83D\uDE00", text.typed("\uD83D\uDE00").getOrThrow())
         assertOutside(text.typed(""), 1, 6000)
         assertOutside(text.typed(longest + "x"), 1, 6000)

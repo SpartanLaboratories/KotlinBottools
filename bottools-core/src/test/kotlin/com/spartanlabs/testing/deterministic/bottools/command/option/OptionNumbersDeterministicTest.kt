@@ -26,6 +26,8 @@ class OptionNumbersDeterministicTest {
     private val free = integerOption("a", "d")
     private val ratio = numberOption("ratio", "The ratio", 0.5..2.0)
     private val any = numberOption("a", "d")
+
+    // More digits than a Double holds, so as a number it reads as infinity.
     private val nines = "9".repeat(400)
 
     @Test
@@ -36,6 +38,7 @@ class OptionNumbersDeterministicTest {
     @Test
     fun `a typed whole number outside the range is OutOfRange`() {
         listOf(
+            // The long ones are Long.MAX_VALUE and numbers that no Long holds.
             "0", "11", "-3", "+0", "9223372036854775807", "9223372036854775808", "+9223372036854775808",
             "-9223372036854775809", "-99999999999999999999",
         ).forEach { assertOutside(count.typed(it), 1L, 10L) }
@@ -43,6 +46,7 @@ class OptionNumbersDeterministicTest {
 
     @Test
     fun `a text that is no whole number is Unparseable`() {
+        // U+0663 is the Arabic-Indic digit three: only ASCII digits are read.
         listOf("007", "1.0", "abc", "", "-0", "+-5", "--5", "+", "\u0663", "1 0")
             .forEach { assertNoNumber(count.typed(it), "a whole number from 1 to 10", 1L, 10L) }
     }
@@ -58,6 +62,7 @@ class OptionNumbersDeterministicTest {
     @Test
     fun `a sent whole number is held to the range`() {
         assertEquals(5, count.sent(RawValue.WholeNumber(5)).getOrThrow())
+        // 4294967297 is 2^32 + 1, which cut down to an Int is 1, a number inside the range.
         listOf(50, 4294967297).forEach { assertOutside(count.sent(RawValue.WholeNumber(it)), 1L, 10L) }
     }
 

@@ -41,7 +41,7 @@ import kotlin.test.assertTrue
 
 /**
  * Component tests - [OptionKey]: what a factory declares, what the presence calls return, identity, its text, the
- * copies of what it was given, and what later parts read of it.
+ * copies of what it was given, and whether it is required, is greedy and holds its default.
  */
 class OptionKeyTest {
 
