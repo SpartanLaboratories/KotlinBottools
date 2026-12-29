@@ -52,8 +52,8 @@
     - `of many threads that close one seal, exactly one finds it open`.
 
   The KDoc of `CommandDefinitionGatingTest` covers its five cases.
-- **Reasoning:** each case holds behaviour that [plan §5](plan.md#5-design), [§9](plan.md#9-risks-and-edge-cases) or a KDoc
-  states and that no case of the plan shows.
+- **Reasoning:** each case but the two gating ones holds behaviour that [plan §5](plan.md#5-design),
+  [§9](plan.md#9-risks-and-edge-cases) or a KDoc states and that no case of the plan shows.
   - The gating set had no case for the two promises a mistake would cost most: that nothing opens a locked group, and that
     a built definition takes nothing more.
   - Without the case on a mounted part's access, a part could stand open in a locked group and every test would pass.

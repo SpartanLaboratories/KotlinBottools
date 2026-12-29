@@ -96,10 +96,14 @@ class CommandDefinitionNonFunctionalTest {
 
     @Test
     fun `of many threads that close one seal, exactly one finds it open`() {
+        // One close is over before the next thread has woken. Over many seals the threads run side by side and meet.
         repeat(ROUNDS) { round ->
-            val seal = Seal()
+            val seals = List(SEALS) { Seal() }
 
-            assertEquals(1, fromManyThreads { seal.close() }.count { it }, "round $round")
+            val foundOpen = fromManyThreads { seals.map { it.close() } }
+
+            val timesOpen = seals.indices.map { seal -> foundOpen.count { it[seal] } }
+            assertEquals(mapOf(1 to SEALS), timesOpen.groupingBy { it }.eachCount(), "times open, round $round")
         }
     }
 
@@ -133,6 +137,7 @@ class CommandDefinitionNonFunctionalTest {
         const val THREADS = 8
         const val ROUNDS = 100
         const val GROUPS = 10
+        const val SEALS = 10_000
         const val PATIENCE_SECONDS = 30L
     }
 }
@@ -141,4 +146,5 @@ class CommandDefinitionNonFunctionalTest {
 - A write after the build is refused from every other thread, and the tree stays as it was.
 - Many threads read one tree and see the same nodes.
 - Of many threads that close one seal, exactly one finds it open.
+  The threads close the same 10,000 seals in order, 100 times over, because a single close is over before the next thread has woken.
 - No case has several threads write one builder: one thread at a time writes a definition.

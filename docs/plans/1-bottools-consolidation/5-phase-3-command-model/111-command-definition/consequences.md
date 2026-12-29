@@ -48,9 +48,9 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 ### 2.1 This repository
 
 - **`bottools-core`** ([plan §6](plan.md#6-file-by-file-changes)): 27 new main files, one in `annotation` and the others
-  in the four new packages; the regenerated dump; 17 new test classes and two support files. No existing source or test
+  in the four new packages; the regenerated dump; 19 new test classes and two support files. No existing source or test
   changes.
-- **What `:bottools-core:check` gains:** the 100 cases of those classes, none of them heavy
+- **What `:bottools-core:check` gains:** the 117 cases of those classes, none of them heavy
   ([plan §8](plan.md#8-the-tests)).
 - **The build is unchanged:** no build file, catalog entry or detekt configuration moves, so `build-logic` and its tests
   are untouched.
