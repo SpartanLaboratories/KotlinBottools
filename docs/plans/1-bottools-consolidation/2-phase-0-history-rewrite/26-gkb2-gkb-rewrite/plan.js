@@ -3549,7 +3549,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "repository",
         "system": null,
         "effect": "behaviour",
-        "summary": "`master` holds the rewritten history: every commit id changed, 32 commits became 30, and 14 of the tip's 86 files left. It stays public and unarchived with every setting as it was; `refs/pull/6/head` keeps 15 old commits and 70 of the 81 purged blobs fetchable, as measured on a fresh mirror after the push, and pull request #6 keeps showing its old commits.",
+        "summary": "`master` holds the rewritten history: every commit id changed, 32 commits became 30, and 14 of the tip's 86 files left. It stays public and unarchived with every setting as it was; `refs/pull/6/head` keeps 15 old commits and 70 of the 81 purged blobs fetchable, as measured on a fresh mirror after the push, and pull request SpartanLaboratories/GKB2#6 keeps showing its old commits.",
         "link": "consequences.md#21-github"
       },
       {
@@ -3834,15 +3834,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       {
         "what": "Eight As built statements referred to the as-built record's departures section by an anchor the record no longer has, `#deviations`: the section is now \"4. Deviations from the plan\", and the statements refer to `#4-deviations-from-the-plan`, their excerpts copied again from it. Rows: inputs-unchanged, force-push, tools-handed-on.",
         "when": "2026-11-13"
+      },
+      {
+        "what": "In the consequence for GKB2 on GitHub, that repository's pull request 6 stood as a bare number, which opens this repository's issue of the same number. It now names its repository, SpartanLaboratories/GKB2#6. Nothing else in the text changed.",
+        "when": "2026-12-29"
       }
     ]
   },
   "issueBoards": {
+    "1": "../../dashboard.html",
     "21": "../21-preparation/dashboard.html",
     "22": "../22-transfer-rehearsal/dashboard.html",
     "23": "../23-kotlinbottools-rewrite-and-swap/dashboard.html",
     "24": "../24-repository-hygiene/dashboard.html",
-    "25": "../25-kotlinbottools-publish/dashboard.html"
+    "25": "../25-kotlinbottools-publish/dashboard.html",
+    "27": "../27-rewrite-bottools-and-the-private-repositories/dashboard.html",
+    "28": "../28-residual-report-and-cleanup/dashboard.html"
   },
   "links": {
     "workBoard": "../../../index.html",

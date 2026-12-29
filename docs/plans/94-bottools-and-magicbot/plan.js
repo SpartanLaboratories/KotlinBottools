@@ -2756,7 +2756,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "prior": "open",
         "entry": "amended",
         "reading": {
-          "unread": true
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-29",
+          "created": "2026-11-08"
         }
       },
       "gap": {

@@ -4147,10 +4147,10 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
       "group": "Before the change",
       "name": "The issue texts that still name the planning branch",
       "system": "kotlinbottools",
-      "where": "#1 to #19 · MagicBot #1 to #8 · WebTools #55",
+      "where": "#1 to #19 · SpartanLaboratories/MagicBot#1 to SpartanLaboratories/MagicBot#8 · SpartanLaboratories/WebTools#55",
       "gap": {
         "kind": "bug",
-        "summary": "Issue texts still link the planning branch, which was merged and deleted, so those links no longer resolve. 56 links name it: 3 in #1's body, 2 in each of #2 to #19, 16 in MagicBot #1 to #8 and 1 in WebTools #55; #1's body still names the branch, and #2's plan-folder line still names a `0-` folder rather than `2-phase-0-history-rewrite`.",
+        "summary": "Issue texts still link the planning branch, which was merged and deleted, so those links no longer resolve. 56 links name it: 3 in #1's body, 2 in each of #2 to #19, 16 in SpartanLaboratories/MagicBot#1 to SpartanLaboratories/MagicBot#8 and 1 in SpartanLaboratories/WebTools#55; #1's body still names the branch, and #2's plan-folder line still names a `0-` folder rather than `2-phase-0-history-rewrite`.",
         "evidence": [
           "`../23-kotlinbottools-rewrite-and-swap/consequences.md:201` — one pass of issue-text edits, still open, before this unit makes the repository public",
           "`../consequences.md:285` — the follow-up of #2's landing: point the 56 planning-branch links at `main`",
@@ -4220,7 +4220,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
             }
           },
           {
-            "text": "The comments on #1 hold no blob link to the planning branch but one mention of its name, which stays the follow-up; MagicBot #1 to #8 hold 16 links and WebTools #55 one, left as follow-ups.",
+            "text": "The comments on #1 hold no blob link to the planning branch but one mention of its name, which stays the follow-up; SpartanLaboratories/MagicBot#1 to SpartanLaboratories/MagicBot#8 hold 16 links and SpartanLaboratories/WebTools#55 one, left as follow-ups.",
             "state": "amended",
             "ref": "final-implementation.md#42-the-comments-on-1-hold-no-blob-link-to-the-planning-branch",
             "excerpt": {
@@ -4291,7 +4291,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
             }
           },
           {
-            "text": "Leave the link in a comment on #1, the 16 in MagicBot #1 to #8 and the 1 in WebTools #55 as follow-ups.",
+            "text": "Leave the link in a comment on #1, the 16 in SpartanLaboratories/MagicBot#1 to SpartanLaboratories/MagicBot#8 and the 1 in SpartanLaboratories/WebTools#55 as follow-ups.",
             "ref": "plan.md#sequencing-and-follow-ups",
             "excerpt": {
               "ref": "plan.md#sequencing-and-follow-ups",
@@ -5493,7 +5493,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
   "followUps": [
     {
       "name": "The remaining traces of the deleted planning branch outside the bodies",
-      "note": "a plain mention of the branch's name, not a link, in a comment on #1, which no request edits; sixteen links in MagicBot #1 to #8 and one in WebTools #55, outside this unit's writes"
+      "note": "a plain mention of the branch's name, not a link, in a comment on #1, which no request edits; sixteen links in SpartanLaboratories/MagicBot#1 to SpartanLaboratories/MagicBot#8 and one in SpartanLaboratories/WebTools#55, outside this unit's writes"
     },
     {
       "issue": 3,
@@ -5655,14 +5655,23 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
           "from": "sha256:16aed8cec7ab",
           "to": "sha256:e3b0c44298fc"
         }
+      },
+      {
+        "what": "In the row on the links to the planning branch and in the first follow-up, the issues of MagicBot and of WebTools stood as bare numbers, which open this repository's issues of the same numbers. Each now names its repository, as in SpartanLaboratories/MagicBot#1. Nothing else in those texts changed; the excerpts quoted from the documents stand as written there.",
+        "when": "2026-12-29"
       }
     ]
   },
   "issueBoards": {
+    "1": "../../dashboard.html",
+    "3": "../../3-phase-1-build-skeleton/dashboard.html",
     "21": "../21-preparation/dashboard.html",
     "22": "../22-transfer-rehearsal/dashboard.html",
     "23": "../23-kotlinbottools-rewrite-and-swap/dashboard.html",
-    "24": "../24-repository-hygiene/dashboard.html"
+    "24": "../24-repository-hygiene/dashboard.html",
+    "26": "../26-gkb2-gkb-rewrite/dashboard.html",
+    "27": "../27-rewrite-bottools-and-the-private-repositories/dashboard.html",
+    "28": "../28-residual-report-and-cleanup/dashboard.html"
   },
   "links": {
     "workBoard": "../../../index.html",
