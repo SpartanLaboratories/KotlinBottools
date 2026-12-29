@@ -1741,7 +1741,7 @@ option of a command is declared once as a typed key, by `stringOption`, `textOpt
 (`Option`) or may be absent (`OptionalOption`), and what is wrong with a given argument is an `ArgumentError`.
 `com.spartanlabs.bottools.command.definition` holds their definitions: `commandTree` takes the commands each plugin contributes,
 declared as groups and leaves or mounted as ready-made `CommandPart`s, and gives one immutable `CommandTree`, or one
-`CommandDefinitionFailure` with every problem of the definition. A command can state its long help, its `Visibility` and its `Access`;
+`CommandDefinitionFailure` with every problem found. A command can state its long help, its `Visibility` and its `Access`;
 a leaf also has its options, its `Acknowledgement` and its handler, which receives a `CommandContext`, or a `GuildCommandContext` in a
 server-only leaf.
 ```

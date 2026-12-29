@@ -29,11 +29,16 @@ snowflake ids `GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId`; the si
 settings work over `GuildSettingStore`: a `Setting` holds a key, a `TextCodec` and an optional default, and `read`, `write`,
 `readFormatted` and `writeParsed` read and change a guild's value in the setting's type or as a person's text. `BotConfig` holds what a
 bot is started with, read from environment variables and from a properties file; [Configuring a bot](#configuring-a-bot) has its keys.
-`com.spartanlabs.bottools.command.option` holds the first part of the command model, which nothing takes yet: an option of a command is
-declared once as a typed key, by `stringOption`, `textOption`, `integerOption`, `numberOption`, `booleanOption`, `userOption`,
-`roleOption`, `channelOption`, `mentionableOption` or `attachmentOption`; its value is always there (`Option`) or may be absent
-(`OptionalOption`), and what is wrong with a given argument is an `ArgumentError`. A
-seam an application may implement carries the organization's `@SupportedExtension`, from `markers-core`, which `bottools-core` brings.
+Commands can be declared and checked, and nothing runs them yet. `com.spartanlabs.bottools.command.option` holds their options: an
+option of a command is declared once as a typed key, by `stringOption`, `textOption`, `integerOption`, `numberOption`,
+`booleanOption`, `userOption`, `roleOption`, `channelOption`, `mentionableOption` or `attachmentOption`; its value is always there
+(`Option`) or may be absent (`OptionalOption`), and what is wrong with a given argument is an `ArgumentError`.
+`com.spartanlabs.bottools.command.definition` holds their definitions: `commandTree` takes the commands each plugin contributes,
+declared as groups and leaves or mounted as ready-made `CommandPart`s, and gives one immutable `CommandTree`, or one
+`CommandDefinitionFailure` with every problem found. A command can state its long help, its `Visibility` and its `Access`;
+a leaf also has its options, its `Acknowledgement` and its handler, which receives a `CommandContext`, or a `GuildCommandContext` in a
+server-only leaf. A seam an application may implement carries the organization's `@SupportedExtension`, from `markers-core`, which
+`bottools-core` brings.
 
 ## What a consumer needs
 

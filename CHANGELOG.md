@@ -115,8 +115,8 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   place each value came from, and `config.unknown_key`, a warning for each name under the prefix that is no declared
   key, with the declared name it was probably meant to be. `CoreEvents` holds the names, and `docs/logging-events.md`
   lists each event with its level and its fields. A gating test keeps the table equal to the code.
-- Command options in `bottools-core`, in `com.spartanlabs.bottools.command.option`, the first part of the command model,
-  which nothing takes yet. An `Option` is a typed key whose value is always there, and an `OptionalOption` one whose
+- Command options in `bottools-core`, in `com.spartanlabs.bottools.command.option`, the first part of the command model.
+  An `Option` is a typed key whose value is always there, and an `OptionalOption` one whose
   value may be absent; `optional`, `default` and, for a person, `orInvoker` say which, and the last call decides. Ten
   named factories make them: `stringOption`, `textOption`, whose value a `TextParser` reads, `integerOption`, which
   gives a `Long`, or an `Int` for an `Int` range, `numberOption`, `booleanOption`, `userOption`, `roleOption`,
@@ -126,6 +126,20 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   says what an option's values are. `ArgumentError` is the sealed set of what is wrong with a given argument: missing,
   unparseable, out of range, not a choice, too many, an unclosed quote and an unknown subcommand; none holds what was
   typed. A factory throws for no fault of a definition. All of it is Stable Core.
+- Command definitions in `bottools-core`, the second part of the command model, which nothing runs yet. In
+  `com.spartanlabs.bottools.command.definition`, `commandTree` opens a `CommandTreeBuilder`, and `contribute` takes the
+  commands of one plugin. A `CommandScope` declares them with `leaf`, `guildLeaf`, whose handler gets a
+  `GuildCommandContext`, `group`, and `add`, which mounts ready-made `CommandPart`s. Every command can state its long
+  help, its `Visibility` and its `Access`; a leaf also has its options, its `Acknowledgement` and its handler. A
+  visibility holds for the commands below that state none, and an access combines with every access above it, so nothing
+  opens what encloses it. `build` returns the immutable `CommandTree`, or one `CommandDefinitionFailure` that lists
+  every `CommandViolation` with its command and its plugin: a name declared twice, a group that is empty or at the third
+  level, parts nested without end, an option declared twice, a greedy option that is not the last, a default its option
+  would refuse, a missing or a second handler, and an acknowledgement's deadline that is not above zero and at most 2.5
+  seconds. A definition takes nothing more once it is built. `com.spartanlabs.bottools.command` holds the words of an
+  invocation, `CommandPath`, `Invocation` and `InvocationLocation`, with `Visibility` and `Acknowledgement`; `Access` is
+  in its `access` package, and the two contexts are in `context`. All of it is Stable Core to use. Implementing a scope,
+  a node's settings or a context needs the opt-in of `ExperimentalForInheritanceBotToolsApi`.
 
 ### Changed
 
