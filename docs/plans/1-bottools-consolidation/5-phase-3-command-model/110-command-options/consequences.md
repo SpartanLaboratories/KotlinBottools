@@ -10,12 +10,13 @@
   - the blast radius in this repository, on GitHub and in the documents;
   - adoption;
   - the sibling units and the neighbouring issues;
-  - the known gaps, and what settles each of the plan's assumptions;
+  - the known gaps, and the outcome of the plan's assumptions;
   - the follow-ups.
 
   It is written with the plan and brought up to date once the change is built.
 - **Related:**
   - [`plan.md`](plan.md): the change, file by file;
+  - [`final-implementation.md`](final-implementation.md): the change as built, and what it measured;
   - the phase design, [`../architecture.md`](../architecture.md#71-options), §7.1, unit `command-options`
     ([§13.1](../architecture.md#131-the-units), row 1);
   - the consequences of the three landed units this change builds on:
@@ -50,8 +51,9 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 - **`bottools-core`** ([plan §6](plan.md#6-file-by-file-changes)): ten new main files, all in the new package; the
   regenerated dump; thirteen new test classes and one support file. No existing source or test changes.
-- **What `:bottools-core:check` gains:** the 87 cases of those classes, none of them heavy
-  ([plan §8](plan.md#8-the-tests)).
+- **What `:bottools-core:check` gains:** the cases of those classes, none of them heavy.
+  [`final-implementation.md` §3](final-implementation.md#3-measurements) has the number of tests before and after, and what
+  the new ones cost.
 - **The build is unchanged:** no build file, catalog entry or detekt configuration moves, so `build-logic` and its tests
   are untouched.
 - **No other module changes.** The root API reference gains the page of the package.
@@ -73,8 +75,9 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   [§5.1](../architecture.md#51-packages), and the parent design, under
   [§9](../../architecture.md#9-cross-cutting-principles). Each lists where JDA is visible, and the note adds the kinds of
   channel an option takes.
-- **The phase's [consequences, §1](../consequences.md#1-published-artifacts)** count four places where a consumer meets
-  JDA's types. The kinds of channel are a fifth.
+- **The phase's own [`consequences.md`](../consequences.md)** counts the kinds of channel among the places where a consumer
+  meets JDA's types ([§1](../consequences.md#1-published-artifacts)), and links this document in its
+  [§4](../consequences.md#4-sibling-units-and-neighbouring-issues).
 - **The state boards** under `docs/dashboards/` are regenerated from the code when the work lands.
 - **The work boards** of this issue and of the issues above it (#5, #1) record the change; they are generated.
 
@@ -111,8 +114,8 @@ What the change takes from other units, and what it provides to each of them, is
 - **#67 `text-codecs`.** A `textOption` holds a `TextParser`, so an option, a setting and a configuration key of one type
   read the same spellings.
 
-**The units of this phase** ([architecture §13.1](../architecture.md#131-the-units)), of which this one is the first and
-none has landed:
+**The units of this phase** ([architecture §13.1](../architecture.md#131-the-units)), of which this one is the first to
+land:
 
 - **They give an option to a command:** #111 `command-definition` in the builder, and #112 `command-classes` in a command
   written as a class or made from a function.
@@ -168,11 +171,15 @@ none has landed:
 - **Java code cannot call `default`,** which is a keyword there.
 - **No test shows that a wrong call does not compile,** such as a default of another type. The types forbid each
   ([plan §8.8](plan.md#88-what-to-run-r-1025)).
+- **No test shows that a choice's text is matched in any case of its ASCII letters alone**
+  ([plan §5.8](plan.md#58-binding-one-value)). The text of every choice in the tests is ASCII, so a change that also took
+  `é` for `É` there would pass them all. The same rule for a choice's name has its case. It was tried once by hand
+  ([`final-implementation.md` §3.3](final-implementation.md#33-what-was-tried-by-hand)).
 - **No test calls the factories from another module.** None is `inline` or `suspend`
   ([plan §5.11](plan.md#511-tiers-and-linkage)).
 - **How the API reference and the README read** is not tested.
 
-**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), each with what settles it:
+**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them, each with what settles it:
 
 | Assumption | Outcome |
 |---|---|
@@ -196,7 +203,7 @@ its owner:
 - **`mapFailure`,** which [#64 leaves](../../4-phase-2-core-foundation/64-failure-foundations/consequences.md#6-follow-ups)
   to the first unit with a second call site. Core has two with this change, the typed settings' and the reading of a
   `textOption` ([plan §4](plan.md#no-mapfailure-helper)). The helper is a change of its own to
-  `com.spartanlabs.bottools.result`. No issue holds it yet.
+  `com.spartanlabs.bottools.result`, for an issue of its own.
 - **The kinds of channel as a property of an `Unparseable`,** so that a translation can name them: #119, if it needs them.
 - **A filter on the type of an attached file, an option's name and description in several languages, and a public codec for
   numbers with decimals:** the change that needs each. No issue holds them yet.

@@ -38,8 +38,8 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   ([architecture §10](architecture.md#10-extension-and-stability)).
 - **What the artifact asks of a consumer.** No published classpath changes. MockK, and a `kotlin-reflect` that suits
   it, are on the tests' classpath alone ([architecture §5.3](architecture.md#53-third-party-libraries)). JDA stays an
-  `api` dependency, and a consumer meets its types in four places: a reply's data, an attachment, a `Permission`, and
-  the event behind `native`.
+  `api` dependency, and a consumer meets its types in five places: a reply's data, an attachment, the kinds of channel
+  an option takes, a `Permission`, and the event behind `native`.
 - **Names that are contract from the unit that fixes them:** the configuration keys `typed.prefix` and
   `commands.answer-deadline`; the setting `core.prefix`; a plugin's switch, `plugin.<id>.enabled`; the library's own
   `PluginId`, `core`; the mark `b1` of a component's id; and the key prefix of a component's stored state. Each is
@@ -183,6 +183,11 @@ Each lands on the default branch by itself: nothing of the library is released, 
 ([architecture §13.5](architecture.md#135-the-route)). The issue's three groups of tests are met by the units of
 [architecture §13.3](architecture.md#133-which-unit-meets-which-criterion).
 
+`command-options` (#110) has landed; what it leaves for the units after it is in
+[its consequences, §4](110-command-options/consequences.md#4-sibling-units-and-neighbouring-issues), with its known
+gaps, the outcome of its plan's assumptions and of the design's assumption that concerns it, and its follow-ups in §5
+and §6 there.
+
 **Two follow-ups of the phase before this one land here.** MockK is declared by `jda-adapters`. The property commands
 are rebuilt by `setting-commands` and `personal-setting-commands`, over `Setting<T>` and, for a person's own value,
 over `PluginKvStore` through `personal-settings`.
@@ -267,7 +272,7 @@ over `PluginKvStore` through `personal-settings`.
 
 ## 5. Known gaps
 
-- **Nothing of the design is compiled or run.** Its assumptions
+- **Only what has landed of the design is compiled and run** (§4). Its assumptions
   ([architecture §3](architecture.md#3-assumptions)) stay open until the unit each concerns is built, and that unit's
   consequences record the outcome.
 - **Three rules rest on reading Discord's documentation,** and each needs one call against Discord from a test
