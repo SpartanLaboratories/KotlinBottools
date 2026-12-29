@@ -1036,11 +1036,11 @@
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "[Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help](board:5) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 0,
+                "landed": 1,
                 "total": 21,
                 "units": [
-                  {"name": "Command options", "state": "current"},
-                  {"name": "Command definitions", "state": "todo"},
+                  {"name": "Command options", "state": "done"},
+                  {"name": "Command definitions", "state": "current"},
                   {"name": "Open command classes", "state": "todo"},
                   {"name": "Registration", "state": "todo"},
                   {"name": "Access", "state": "todo"},
@@ -1081,7 +1081,7 @@
                   "id": "its-other-units-touch-other",
                   "kind": "text",
                   "role": "more",
-                  "text": "The ninth unit adds a setting of a person's own to this system, planned and not built. Its twenty other units build the [command model](at:docs/dashboards/command-model); two of them, [#124](issue:124) and [#125](issue:125), give a setting its commands. The first, [#110](issue:110), last amended this board: with the options built, the command model is drawn solid here."
+                  "text": "The ninth unit adds a setting of a person's own to this system, planned and not built. Its twenty other units build the [command model](at:docs/dashboards/command-model); two of them, [#124](issue:124) and [#125](issue:125), give a setting its commands. The second, [#111](issue:111), last amended this board: the command model, drawn solid here since its options ([#110](issue:110)), now has its definitions built too."
                 }
               ]
             },
@@ -1271,7 +1271,8 @@
       "72": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration",
       "91": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec",
       "94": "at:docs/plans/94-bottools-and-magicbot",
-      "110": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options"
+      "110": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options",
+      "111": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/111-command-definition"
     }
   },
   "record": ["divergences from the template: none"]

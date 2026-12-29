@@ -625,6 +625,11 @@ class's own members, its collaborators and what it takes by delegation among the
   its settings plus what only the builder writes. The settings are one type for both styles, so an attribute added
   later reaches both at once.
 
+> **Dated note, 2026-12-29 — the settings of a group and of a leaf** ([`111-command-definition/plan.md`](111-command-definition/plan.md#55-the-scopes-and-a-nodes-settings)).
+> **Here:** the settings of a node are one type, its acknowledgement included. **Now:** two. `NodeSettings` holds what
+> every node can state, and `LeafSettings` extends it with what a leaf alone can, its acknowledgement now and its menu
+> entry later. Each is one type for both styles.
+
 **A ready-made part is a value.**
 
 ```kotlin
@@ -663,6 +668,10 @@ the command path and the plugin that contributed the node.
   its leaf; a greedy text is the last option. Each later system adds its rules to the same pass, Discord's among them.
 - **The description is sealed at the freeze.** A later write to it, such as an `add` from inside a handler, throws
   `IllegalStateException`.
+
+> **Dated note, 2026-12-29 — a violation of no command** ([`111-command-definition/plan.md`](111-command-definition/plan.md#58-the-freeze-and-its-rules)).
+> **Here:** each violation names a command path and a plugin. **Now:** the path is absent where the fault belongs to no
+> command.
 
 **The tree** is an immutable copy: data, and a `suspend` function for each leaf.
 
@@ -716,6 +725,10 @@ public abstract class LeafCommand(name: String, description: String) : Command(n
 | A child or a ready-made part of a group | `add(…)` in an `init` block: another command, or any `CommandPart` |
 | Every optional attribute | `settings`, one protected property that holds the node's settings, the same type the scope has |
 | The handler of a leaf | the one member a subclass overrides: `protected abstract suspend fun handle(context: CommandContext)` |
+
+> **Dated note, 2026-12-29 — what `settings` is in a class** ([`111-command-definition/plan.md`](111-command-definition/plan.md#55-the-scopes-and-a-nodes-settings)).
+> **Here:** `settings` is the same type for every node. **Now:** it is a `NodeSettings` in a group class and a
+> `LeafSettings` in a leaf class, so a group class cannot state an acknowledgement.
 
 ```kotlin
 class Forecast(private val weather: WeatherProvider) : LeafCommand("weather", "The weather at a place") {

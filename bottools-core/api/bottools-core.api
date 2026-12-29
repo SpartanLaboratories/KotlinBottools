@@ -1,7 +1,220 @@
+public abstract interface annotation class com/spartanlabs/bottools/annotation/BotToolsDsl : java/lang/annotation/Annotation {
+}
+
 public abstract interface annotation class com/spartanlabs/bottools/annotation/ExperimentalBotToolsApi : java/lang/annotation/Annotation {
 }
 
 public abstract interface annotation class com/spartanlabs/bottools/annotation/ExperimentalForInheritanceBotToolsApi : java/lang/annotation/Annotation {
+}
+
+public abstract interface class com/spartanlabs/bottools/command/Acknowledgement {
+}
+
+public final class com/spartanlabs/bottools/command/Acknowledgement$Automatic : com/spartanlabs/bottools/command/Acknowledgement {
+	public fun <init> ()V
+	public synthetic fun <init> (Lkotlin/time/Duration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lkotlin/time/Duration;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAfter-FghU774 ()Lkotlin/time/Duration;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/Acknowledgement$Immediate : com/spartanlabs/bottools/command/Acknowledgement {
+	public static final field INSTANCE Lcom/spartanlabs/bottools/command/Acknowledgement$Immediate;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/Acknowledgement$Manual : com/spartanlabs/bottools/command/Acknowledgement {
+	public static final field INSTANCE Lcom/spartanlabs/bottools/command/Acknowledgement$Manual;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/CommandPath {
+	public fun <init> (Ljava/lang/String;[Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getWords ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/spartanlabs/bottools/command/Invocation {
+}
+
+public final class com/spartanlabs/bottools/command/Invocation$MessageMenu : com/spartanlabs/bottools/command/Invocation {
+	public static final field INSTANCE Lcom/spartanlabs/bottools/command/Invocation$MessageMenu;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/Invocation$Slash : com/spartanlabs/bottools/command/Invocation {
+	public static final field INSTANCE Lcom/spartanlabs/bottools/command/Invocation$Slash;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/Invocation$Typed : com/spartanlabs/bottools/command/Invocation {
+	public static final field INSTANCE Lcom/spartanlabs/bottools/command/Invocation$Typed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/Invocation$UserMenu : com/spartanlabs/bottools/command/Invocation {
+	public static final field INSTANCE Lcom/spartanlabs/bottools/command/Invocation$UserMenu;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/spartanlabs/bottools/command/InvocationLocation {
+	public abstract fun getChannel-p6oB6GE ()J
+}
+
+public final class com/spartanlabs/bottools/command/InvocationLocation$DirectMessage : com/spartanlabs/bottools/command/InvocationLocation {
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChannel-p6oB6GE ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/InvocationLocation$Guild : com/spartanlabs/bottools/command/InvocationLocation {
+	public synthetic fun <init> (JJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChannel-p6oB6GE ()J
+	public final fun getGuild-KM3gkBc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/Visibility : java/lang/Enum {
+	public static final field PRIVATE Lcom/spartanlabs/bottools/command/Visibility;
+	public static final field PUBLIC Lcom/spartanlabs/bottools/command/Visibility;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/spartanlabs/bottools/command/Visibility;
+	public static fun values ()[Lcom/spartanlabs/bottools/command/Visibility;
+}
+
+public final class com/spartanlabs/bottools/command/access/Access {
+	public static final field Companion Lcom/spartanlabs/bottools/command/access/Access$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun locked ()Lcom/spartanlabs/bottools/command/access/Access;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/access/Access$Companion {
+	public final fun getAdministrator ()Lcom/spartanlabs/bottools/command/access/Access;
+	public final fun getEveryone ()Lcom/spartanlabs/bottools/command/access/Access;
+	public final fun getManager ()Lcom/spartanlabs/bottools/command/access/Access;
+}
+
+public abstract interface class com/spartanlabs/bottools/command/context/CommandContext {
+	public abstract fun get (Lcom/spartanlabs/bottools/command/option/Option;)Ljava/lang/Object;
+	public abstract fun getInvocation ()Lcom/spartanlabs/bottools/command/Invocation;
+	public abstract fun getInvokedAs ()Lcom/spartanlabs/bottools/command/CommandPath;
+	public abstract fun getInvoker-3dRE99s ()J
+	public abstract fun getLocation ()Lcom/spartanlabs/bottools/command/InvocationLocation;
+	public abstract fun getPath ()Lcom/spartanlabs/bottools/command/CommandPath;
+	public abstract fun getPlugin-LuoP7Ww ()Ljava/lang/String;
+	public abstract fun optional-IoAF18A (Lcom/spartanlabs/bottools/command/option/OptionalOption;)Ljava/lang/Object;
+}
+
+public abstract interface class com/spartanlabs/bottools/command/context/GuildCommandContext : com/spartanlabs/bottools/command/context/CommandContext {
+	public abstract fun getLocation ()Lcom/spartanlabs/bottools/command/InvocationLocation$Guild;
+	public synthetic fun getLocation ()Lcom/spartanlabs/bottools/command/InvocationLocation;
+}
+
+public final class com/spartanlabs/bottools/command/definition/CommandDefinitionFailure : com/spartanlabs/bottools/failure/BotToolsException {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getViolations ()Ljava/util/List;
+	public fun hashCode ()I
+}
+
+public abstract class com/spartanlabs/bottools/command/definition/CommandNode {
+	public final fun getAccess ()Lcom/spartanlabs/bottools/command/access/Access;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getHelp ()Ljava/lang/String;
+	public final fun getPath ()Lcom/spartanlabs/bottools/command/CommandPath;
+	public final fun getPlugin-LuoP7Ww ()Ljava/lang/String;
+	public final fun getVisibility ()Lcom/spartanlabs/bottools/command/Visibility;
+}
+
+public final class com/spartanlabs/bottools/command/definition/CommandNode$Group : com/spartanlabs/bottools/command/definition/CommandNode {
+	public final fun getChildren ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/definition/CommandNode$Leaf : com/spartanlabs/bottools/command/definition/CommandNode {
+	public final fun getAcknowledgement ()Lcom/spartanlabs/bottools/command/Acknowledgement;
+	public final fun getOptions ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/spartanlabs/bottools/command/definition/CommandPart {
+	public abstract fun declare (Lcom/spartanlabs/bottools/command/definition/CommandScope;)V
+}
+
+public abstract interface class com/spartanlabs/bottools/command/definition/CommandScope {
+	public abstract fun add ([Lcom/spartanlabs/bottools/command/definition/CommandPart;)V
+	public abstract fun group (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun guildLeaf (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun leaf (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/spartanlabs/bottools/command/definition/CommandTree {
+	public final fun getCommands ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/definition/CommandTreeBuilder {
+	public fun <init> ()V
+	public fun <init> (Lcom/spartanlabs/bottools/command/Acknowledgement;)V
+	public synthetic fun <init> (Lcom/spartanlabs/bottools/command/Acknowledgement;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun build-d1pmJ48 ()Ljava/lang/Object;
+	public final fun contribute-6grkhqs (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/spartanlabs/bottools/command/definition/CommandTreeBuilderKt {
+	public static final fun commandTree (Lcom/spartanlabs/bottools/command/Acknowledgement;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static synthetic fun commandTree$default (Lcom/spartanlabs/bottools/command/Acknowledgement;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/spartanlabs/bottools/command/definition/CommandViolation {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getPath ()Lcom/spartanlabs/bottools/command/CommandPath;
+	public final fun getPlugin-LuoP7Ww ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/spartanlabs/bottools/command/definition/ContributionScope : com/spartanlabs/bottools/command/definition/CommandScope {
+}
+
+public abstract interface class com/spartanlabs/bottools/command/definition/GroupScope : com/spartanlabs/bottools/command/definition/CommandScope, com/spartanlabs/bottools/command/definition/NodeSettings {
+}
+
+public abstract interface class com/spartanlabs/bottools/command/definition/LeafScope : com/spartanlabs/bottools/command/definition/LeafSettings {
+	public abstract fun add (Lcom/spartanlabs/bottools/command/option/OptionKey;)Lcom/spartanlabs/bottools/command/option/OptionKey;
+	public abstract fun handler (Lkotlin/jvm/functions/Function2;)V
+}
+
+public abstract interface class com/spartanlabs/bottools/command/definition/LeafSettings : com/spartanlabs/bottools/command/definition/NodeSettings {
+	public abstract fun acknowledgement (Lcom/spartanlabs/bottools/command/Acknowledgement;)V
+}
+
+public abstract interface class com/spartanlabs/bottools/command/definition/NodeSettings {
+	public abstract fun access (Lcom/spartanlabs/bottools/command/access/Access;)V
+	public abstract fun help (Ljava/lang/String;)V
+	public abstract fun visibility (Lcom/spartanlabs/bottools/command/Visibility;)V
 }
 
 public abstract class com/spartanlabs/bottools/command/option/ArgumentError : com/spartanlabs/bottools/failure/BotToolsException {

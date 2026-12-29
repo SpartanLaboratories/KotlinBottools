@@ -2032,6 +2032,10 @@ report has been checked.
 > - **Here:** The tiers of the command model. **Now:** The rows of that design's §10. The open command classes are
 >   Stable Core with a closed member set. `AcknowledgementState` is not public.
 
+> **Dated note, 2026-12-29 — the default visibility** ([`5-phase-3-command-model/111-command-definition/plan.md`](5-phase-3-command-model/111-command-definition/plan.md#55-the-scopes-and-a-nodes-settings)).
+> **Here:** a default visibility is a policy of the `commandTree` DSL. **Now:** the DSL takes none. A command that states
+> no visibility has that of the nearest group that does, and is public where none does.
+
 Retroactive openings of anything shipped closed are weighed per surface and batched into the
 next major, never done mid-phase.
 

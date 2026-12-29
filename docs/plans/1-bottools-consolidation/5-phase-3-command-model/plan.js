@@ -109,8 +109,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-12-28T23:24:28Z",
-    "updated": "2026-12-29T03:27:34Z",
-    "detail": "0 of 21 units landed; #110 complete, awaiting its landing; #111 up next.",
+    "updated": "2026-12-29T21:18:53Z",
+    "detail": "1 of 21 units landed; #111 complete, awaiting its landing; #112 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -124,7 +124,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "command-options.built"
+      "command-definition.built"
     ],
     "questions": [],
     "research": null,
@@ -848,7 +848,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ]
     },
-    "next": "command-definition",
+    "next": "command-classes",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1199,6 +1199,21 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-29",
       "column": "built",
       "label": "#110 complete: the review approved"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "#110 landed"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "#111 started"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "#111 complete: the review approved"
     }
   ],
   "rows": [
@@ -1216,1064 +1231,9 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 110,
         "board": "110-command-options/dashboard.html",
         "folder": "110-command-options/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-29T04:31:40Z",
-          "updated": "2026-12-29T04:49:30Z",
-          "detail": "Document: 7 of 7 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-29",
-              "at": "2026-12-29T03:19:57Z",
-              "findings": {
-                "test": 5,
-                "code": 0
-              },
-              "severity": {
-                "minor": 4,
-                "other": 1
-              },
-              "route": "remediation",
-              "report": "build/reports/tests/index.html",
-              "note": "All 863 tests of `bottools-core` pass, and the code has no finding. The five findings are gaps in the tests, four of them minor: the gating set, the quick smoke check, covers too little; no case has a role id that is not equal, a choice name outside ASCII, or minus zero typed where zero is a choice; and some test names do not state the behaviour they check. They touch the tests of the options. A second review follows the fixes."
-            },
-            {
-              "pass": 2,
-              "verdict": "approved",
-              "date": "2026-12-29",
-              "at": "2026-12-29T03:27:34Z",
-              "findings": {
-                "test": 0,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 0
-              },
-              "note": "No finding, neither in the tests nor in the code. All 867 tests of `bottools-core` pass, and the changed tests fail when the behaviour they cover is broken."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-110-command-options",
-          "event": {
-            "name": "document",
-            "at": "2026-12-29T04:49:30Z",
-            "note": "7 of 7 stages done"
-          },
-          "asked": [
-            {
-              "step": "plan",
-              "text": "How does a definition spell an option's bounds, and that it is optional, has a default, or defaults to the person who ran the command?",
-              "options": [
-                "Everything is a call on the key",
-                "Bounds are factory parameters and presence is a call",
-                "Everything is a factory parameter"
-              ],
-              "answer": "Bounds are parameters of the factory, and presence is a call on the key.",
-              "asked": "2026-12-29T00:13:45Z",
-              "answered": "2026-12-29T01:34:19Z"
-            },
-            {
-              "step": "plan",
-              "text": "What is a fixed choice of an option made of?",
-              "options": [
-                "The name shown and the value the handler gets",
-                "The name shown and the text Discord sends",
-                "The name, the text Discord sends and the value"
-              ],
-              "answer": "The name shown and the value the handler gets.",
-              "asked": "2026-12-29T00:13:45Z",
-              "answered": "2026-12-29T01:34:19Z"
-            },
-            {
-              "step": "plan",
-              "text": "What does integerOption yield when no range is given?",
-              "options": [
-                "Long",
-                "Int"
-              ],
-              "answer": "A `Long`.",
-              "asked": "2026-12-29T00:13:45Z",
-              "answered": "2026-12-29T01:34:19Z"
-            },
-            {
-              "step": "plan",
-              "text": "Does channelOption take JDA's ChannelType, or channel kinds of the library's own?",
-              "options": [
-                "JDA's ChannelType",
-                "An enumeration of the library's own"
-              ],
-              "answer": "JDA's `ChannelType`.",
-              "asked": "2026-12-29T00:13:45Z",
-              "answered": "2026-12-29T01:34:19Z"
-            },
-            {
-              "step": "document",
-              "text": "Should the consequences document of #64 get a dated note that the second call site of mapFailure has arrived with #110?",
-              "options": [
-                "Add the note",
-                "Leave the document as it is"
-              ],
-              "answer": null,
-              "asked": "2026-12-29T04:26:19Z",
-              "answered": "2026-12-29T04:31:40Z"
-            }
-          ],
-          "stages": [
-            {
-              "id": "s1",
-              "name": "Texts and the keys",
-              "state": "done",
-              "rows": [
-                "option-key",
-                "option-factories",
-                "text-option",
-                "refinements",
-                "binding",
-                "argument-error",
-                "option-tests",
-                "abi-dump-and-version"
-              ],
-              "brief": "A text option is declared, refined and read, and every failure of an argument has its type",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "values",
-                  "name": "OptionKind, Choice and RawValue",
-                  "state": "done",
-                  "finished": "2026-12-29T03:08:20Z"
-                },
-                {
-                  "id": "keys",
-                  "name": "OptionKey, OptionSpec and OptionValues for texts",
-                  "state": "done",
-                  "finished": "2026-12-29T03:08:26Z"
-                },
-                {
-                  "id": "failures",
-                  "name": "ArgumentError",
-                  "state": "done",
-                  "finished": "2026-12-29T03:08:31Z"
-                },
-                {
-                  "id": "reading",
-                  "name": "the binding, stringOption and textOption",
-                  "state": "done",
-                  "finished": "2026-12-29T03:09:16Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "the shared support and the classes for texts, keys and failures",
-                  "state": "done",
-                  "finished": "2026-12-29T03:11:00Z"
-                }
-              ],
-              "started": "2026-12-29T03:05:43Z",
-              "finished": "2026-12-29T03:11:00Z",
-              "report": "A text option is declared, refined and read, and every failure of an argument has its type. The package com.spartanlabs.bottools.command.option holds the option keys, the choices, the failures and the binding of one value; the ABI dump grows from 766 to 850 lines, with no line changed. The module's check passes with 810 tests, 34 of them new."
-            },
-            {
-              "id": "s2",
-              "name": "Numbers, and yes or no",
-              "state": "done",
-              "rows": [
-                "option-factories",
-                "refinements",
-                "binding",
-                "option-tests",
-                "abi-dump-and-version"
-              ],
-              "brief": "Whole numbers, numbers and yes or no are read from both forms, inside their bounds",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "values",
-                  "name": "whole numbers, numbers and yes or no",
-                  "state": "done",
-                  "finished": "2026-12-29T03:11:14Z"
-                },
-                {
-                  "id": "factories",
-                  "name": "integerOption, numberOption and booleanOption",
-                  "state": "done",
-                  "finished": "2026-12-29T03:11:21Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "the number tables, yes or no and the grown classes",
-                  "state": "done",
-                  "finished": "2026-12-29T03:12:00Z"
-                }
-              ],
-              "started": "2026-12-29T03:11:00Z",
-              "finished": "2026-12-29T03:12:00Z",
-              "report": "Whole numbers, numbers and yes or no are declared by their own factories and read from what is sent and from what is typed, inside their bounds. The ABI dump grows from 850 to 857 lines, with no line changed. The module's check passes with 825 tests, 15 more than after the first stage."
-            },
-            {
-              "id": "s3",
-              "name": "People, roles, channels and files",
-              "state": "done",
-              "rows": [
-                "option-factories",
-                "refinements",
-                "ids-as-values",
-                "binding",
-                "option-tests",
-                "abi-dump-and-version"
-              ],
-              "brief": "An option yields the id of a person, a role or a channel, or an attached file",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "types",
-                  "name": "MentionableId and orInvoker",
-                  "state": "done",
-                  "finished": "2026-12-29T03:12:14Z"
-                },
-                {
-                  "id": "values",
-                  "name": "ids, channels, mentionables and files",
-                  "state": "done",
-                  "finished": "2026-12-29T03:12:21Z"
-                },
-                {
-                  "id": "factories",
-                  "name": "userOption, roleOption, channelOption, mentionableOption and attachmentOption",
-                  "state": "done",
-                  "finished": "2026-12-29T03:12:27Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "MentionableIdTest, the id tables and the JDA integration",
-                  "state": "done",
-                  "finished": "2026-12-29T03:13:06Z"
-                }
-              ],
-              "started": "2026-12-29T03:12:00Z",
-              "finished": "2026-12-29T03:13:06Z",
-              "report": "Options yield the id of a person, a role or a channel, a mention of a person or a role, or an attached file, and an option that takes a person can fall back to the invoking one. All eleven factories exist, and the ABI dump has its final 886 lines, with no line changed. The module's check passes with 843 tests, 18 more than after the second stage."
-            },
-            {
-              "id": "s4",
-              "name": "Smoke, surface, texts and privacy",
-              "state": "done",
-              "rows": [
-                "option-key",
-                "option-factories",
-                "text-option",
-                "refinements",
-                "ids-as-values",
-                "binding",
-                "argument-error",
-                "option-tests"
-              ],
-              "brief": "Every factory passes a smoke run, the messages are fixed, and no failure holds what was typed",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "smoke",
-                  "name": "the gating class",
-                  "state": "done",
-                  "finished": "2026-12-29T03:13:22Z"
-                },
-                {
-                  "id": "surface",
-                  "name": "the reflection class",
-                  "state": "done",
-                  "finished": "2026-12-29T03:13:31Z"
-                },
-                {
-                  "id": "texts",
-                  "name": "the messages",
-                  "state": "done",
-                  "finished": "2026-12-29T03:13:40Z"
-                },
-                {
-                  "id": "privacy",
-                  "name": "the nonfunctional class",
-                  "state": "done",
-                  "finished": "2026-12-29T03:14:05Z"
-                }
-              ],
-              "started": "2026-12-29T03:13:06Z",
-              "finished": "2026-12-29T03:14:05Z",
-              "report": "Each factory passes a smoke run in both forms, the public functions are pinned to the eleven factories and orInvoker, every message is pinned word for word, and no failure or key holds what was typed or an option's default. The module's check passes with 863 tests in 121 classes, 87 of the tests new since the change began."
-            },
-            {
-              "id": "s5",
-              "name": "Documents",
-              "state": "done",
-              "rows": [
-                "readme-changelog"
-              ],
-              "brief": "The repository's documents describe the options",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "documents",
-                  "name": "README.md, CHANGELOG.md and CONTRIBUTING.md",
-                  "state": "done",
-                  "finished": "2026-12-29T03:14:20Z"
-                }
-              ],
-              "started": "2026-12-29T03:14:05Z",
-              "finished": "2026-12-29T03:14:20Z",
-              "report": "The README says what the options are and that nothing takes them yet, the CHANGELOG has one entry under Unreleased, Added, and CONTRIBUTING names them in the module table's bottools-core row."
-            },
-            {
-              "id": "s6",
-              "name": "Proof",
-              "state": "done",
-              "rows": [
-                "option-tests",
-                "abi-dump-and-version"
-              ],
-              "brief": "The module and the API reference pass with the change",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "core",
-                  "name": "check bottools-core",
-                  "state": "done",
-                  "finished": "2026-12-29T03:15:04Z"
-                },
-                {
-                  "id": "sets",
-                  "name": "run each set's task",
-                  "state": "done",
-                  "finished": "2026-12-29T03:15:26Z"
-                },
-                {
-                  "id": "reference",
-                  "name": "check the umbrella's jars and the aggregated reference",
-                  "state": "done",
-                  "finished": "2026-12-29T03:15:59Z"
-                }
-              ],
-              "started": "2026-12-29T03:14:20Z",
-              "finished": "2026-12-29T03:15:59Z",
-              "report": "On the finished code, the check of bottools-core passes with 863 tests in 121 classes, none failed or skipped: gating 73, component 594, deterministic 140, integration 26 and nonfunctional 30. Each set also passes on its own, and the umbrella's sources and javadoc jars and the root API reference hold the new package.",
-              "result": "passed"
-            }
-          ],
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-29T03:27:58Z",
-                "finished": "2026-12-29T03:39:19Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-29T03:39:19Z",
-                "finished": "2026-12-29T03:55:14Z"
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "started": "2026-12-29T03:55:14Z",
-                "finished": "2026-12-29T03:55:57Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-29T03:55:57Z",
-                "finished": "2026-12-29T04:31:51Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-29T04:25:27Z",
-                "finished": "2026-12-29T04:26:15Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-29T04:33:28Z",
-                "finished": "2026-12-29T04:45:06Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-29T04:45:06Z",
-                "finished": "2026-12-29T04:49:30Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-28T23:24:28Z",
-                "endedBy": "sized",
-                "to": "plan"
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-28T23:24:28Z",
-                "ended": "2026-12-29T00:13:45Z",
-                "endedBy": "halted",
-                "to": "plan",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-28T23:24:28Z"
-                },
-                "detail": "The unit's part of the command model's design is checked against the library as it is now.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-28T23:24:28Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "current",
-                      "started": "2026-12-28T23:24:28Z"
-                    },
-                    {
-                      "id": "write",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                },
-                "held": true,
-                "asked": [
-                  {
-                    "text": "How does a definition spell an option's bounds, and that it is optional, has a default, or defaults to the person who ran the command?",
-                    "options": [
-                      "Everything is a call on the key",
-                      "Bounds are factory parameters and presence is a call",
-                      "Everything is a factory parameter"
-                    ],
-                    "answer": "Bounds are parameters of the factory, and presence is a call on the key.",
-                    "asked": "2026-12-29T00:13:45Z",
-                    "answered": "2026-12-29T01:34:19Z"
-                  },
-                  {
-                    "text": "What is a fixed choice of an option made of?",
-                    "options": [
-                      "The name shown and the value the handler gets",
-                      "The name shown and the text Discord sends",
-                      "The name, the text Discord sends and the value"
-                    ],
-                    "answer": "The name shown and the value the handler gets.",
-                    "asked": "2026-12-29T00:13:45Z",
-                    "answered": "2026-12-29T01:34:19Z"
-                  },
-                  {
-                    "text": "What does integerOption yield when no range is given?",
-                    "options": [
-                      "Long",
-                      "Int"
-                    ],
-                    "answer": "A `Long`.",
-                    "asked": "2026-12-29T00:13:45Z",
-                    "answered": "2026-12-29T01:34:19Z"
-                  },
-                  {
-                    "text": "Does channelOption take JDA's ChannelType, or channel kinds of the library's own?",
-                    "options": [
-                      "JDA's ChannelType",
-                      "An enumeration of the library's own"
-                    ],
-                    "answer": "JDA's `ChannelType`.",
-                    "asked": "2026-12-29T00:13:45Z",
-                    "answered": "2026-12-29T01:34:19Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-29T01:34:19Z",
-                "ended": "2026-12-29T03:04:41Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-29T03:03:16Z"
-                },
-                "detail": "The consequences record that nothing published changes, what each later unit takes from an option, ten known gaps, four open assumptions, and the follow-ups that are left, `mapFailure` among them.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-28T23:24:28Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-28T23:24:28Z",
-                      "finished": "2026-12-29T02:06:33Z",
-                      "report": "The options stand as designed: nothing of the command model is built yet, the codecs and ids they attach to are as the design cites them, and their signatures compile and pass the module's check against the library and JDA 6.7.0."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-29T02:06:33Z",
-                      "finished": "2026-12-29T02:26:30Z",
-                      "report": "The plan is drafted: ten source files, 87 test cases in 13 classes, six stages, and what each later part takes from an option."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-29T02:26:30Z",
-                      "finished": "2026-12-29T02:49:56Z",
-                      "report": "The planned code and its 87 test cases pass in a trial build beside the module's 776 existing tests; the check gave an unparseable number its declared bounds as properties, and corrected how a later factory parameter keeps compiled callers, which tests run, and which unit names the candidates of an unknown subcommand.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-29T02:49:56Z",
-                      "finished": "2026-12-29T03:03:16Z",
-                      "report": "The consequences record that nothing published changes, what each later unit takes from an option, ten known gaps, four open assumptions, and the follow-ups that are left, `mapFailure` among them."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-29T03:03:16Z",
-                      "finished": "2026-12-29T03:04:41Z",
-                      "report": "The plan and its consequences are complete: a new package of option keys, factories, one binding function and the failures of an argument, built in six stages."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-29T03:04:41Z",
-                "ended": "2026-12-29T03:05:43Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-29T03:04:41Z"
-                },
-                "detail": "The plan and its consequences are complete: a new package of option keys, factories, one binding function and the failures of an argument, built in six stages.",
-                "branch": "feat/issue-110-command-options"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-29T03:05:43Z",
-                "ended": "2026-12-29T03:16:40Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-29T03:15:59Z",
-                  "note": "s6 reported done; Quality Review next"
-                },
-                "detail": "On the finished code, the check of bottools-core passes with 863 tests in 121 classes, none failed or skipped: gating 73, component 594, deterministic 140, integration 26 and nonfunctional 30. Each set also passes on its own, and the umbrella's sources and javadoc jars and the root API reference hold the new package.",
-                "stages": [
-                  {
-                    "id": "s1",
-                    "name": "Texts and the keys",
-                    "state": "done",
-                    "rows": [
-                      "option-key",
-                      "option-factories",
-                      "text-option",
-                      "refinements",
-                      "binding",
-                      "argument-error",
-                      "option-tests",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "A text option is declared, refined and read, and every failure of an argument has its type",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "values",
-                        "name": "OptionKind, Choice and RawValue",
-                        "state": "done",
-                        "finished": "2026-12-29T03:08:20Z"
-                      },
-                      {
-                        "id": "keys",
-                        "name": "OptionKey, OptionSpec and OptionValues for texts",
-                        "state": "done",
-                        "finished": "2026-12-29T03:08:26Z"
-                      },
-                      {
-                        "id": "failures",
-                        "name": "ArgumentError",
-                        "state": "done",
-                        "finished": "2026-12-29T03:08:31Z"
-                      },
-                      {
-                        "id": "reading",
-                        "name": "the binding, stringOption and textOption",
-                        "state": "done",
-                        "finished": "2026-12-29T03:09:16Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "the shared support and the classes for texts, keys and failures",
-                        "state": "done",
-                        "finished": "2026-12-29T03:11:00Z"
-                      }
-                    ],
-                    "started": "2026-12-29T03:05:43Z",
-                    "finished": "2026-12-29T03:11:00Z",
-                    "report": "A text option is declared, refined and read, and every failure of an argument has its type. The package com.spartanlabs.bottools.command.option holds the option keys, the choices, the failures and the binding of one value; the ABI dump grows from 766 to 850 lines, with no line changed. The module's check passes with 810 tests, 34 of them new."
-                  },
-                  {
-                    "id": "s2",
-                    "name": "Numbers, and yes or no",
-                    "state": "done",
-                    "rows": [
-                      "option-factories",
-                      "refinements",
-                      "binding",
-                      "option-tests",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "Whole numbers, numbers and yes or no are read from both forms, inside their bounds",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "values",
-                        "name": "whole numbers, numbers and yes or no",
-                        "state": "done",
-                        "finished": "2026-12-29T03:11:14Z"
-                      },
-                      {
-                        "id": "factories",
-                        "name": "integerOption, numberOption and booleanOption",
-                        "state": "done",
-                        "finished": "2026-12-29T03:11:21Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "the number tables, yes or no and the grown classes",
-                        "state": "done",
-                        "finished": "2026-12-29T03:12:00Z"
-                      }
-                    ],
-                    "started": "2026-12-29T03:11:00Z",
-                    "finished": "2026-12-29T03:12:00Z",
-                    "report": "Whole numbers, numbers and yes or no are declared by their own factories and read from what is sent and from what is typed, inside their bounds. The ABI dump grows from 850 to 857 lines, with no line changed. The module's check passes with 825 tests, 15 more than after the first stage."
-                  },
-                  {
-                    "id": "s3",
-                    "name": "People, roles, channels and files",
-                    "state": "done",
-                    "rows": [
-                      "option-factories",
-                      "refinements",
-                      "ids-as-values",
-                      "binding",
-                      "option-tests",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "An option yields the id of a person, a role or a channel, or an attached file",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "types",
-                        "name": "MentionableId and orInvoker",
-                        "state": "done",
-                        "finished": "2026-12-29T03:12:14Z"
-                      },
-                      {
-                        "id": "values",
-                        "name": "ids, channels, mentionables and files",
-                        "state": "done",
-                        "finished": "2026-12-29T03:12:21Z"
-                      },
-                      {
-                        "id": "factories",
-                        "name": "userOption, roleOption, channelOption, mentionableOption and attachmentOption",
-                        "state": "done",
-                        "finished": "2026-12-29T03:12:27Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "MentionableIdTest, the id tables and the JDA integration",
-                        "state": "done",
-                        "finished": "2026-12-29T03:13:06Z"
-                      }
-                    ],
-                    "started": "2026-12-29T03:12:00Z",
-                    "finished": "2026-12-29T03:13:06Z",
-                    "report": "Options yield the id of a person, a role or a channel, a mention of a person or a role, or an attached file, and an option that takes a person can fall back to the invoking one. All eleven factories exist, and the ABI dump has its final 886 lines, with no line changed. The module's check passes with 843 tests, 18 more than after the second stage."
-                  },
-                  {
-                    "id": "s4",
-                    "name": "Smoke, surface, texts and privacy",
-                    "state": "done",
-                    "rows": [
-                      "option-key",
-                      "option-factories",
-                      "text-option",
-                      "refinements",
-                      "ids-as-values",
-                      "binding",
-                      "argument-error",
-                      "option-tests"
-                    ],
-                    "brief": "Every factory passes a smoke run, the messages are fixed, and no failure holds what was typed",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "smoke",
-                        "name": "the gating class",
-                        "state": "done",
-                        "finished": "2026-12-29T03:13:22Z"
-                      },
-                      {
-                        "id": "surface",
-                        "name": "the reflection class",
-                        "state": "done",
-                        "finished": "2026-12-29T03:13:31Z"
-                      },
-                      {
-                        "id": "texts",
-                        "name": "the messages",
-                        "state": "done",
-                        "finished": "2026-12-29T03:13:40Z"
-                      },
-                      {
-                        "id": "privacy",
-                        "name": "the nonfunctional class",
-                        "state": "done",
-                        "finished": "2026-12-29T03:14:05Z"
-                      }
-                    ],
-                    "started": "2026-12-29T03:13:06Z",
-                    "finished": "2026-12-29T03:14:05Z",
-                    "report": "Each factory passes a smoke run in both forms, the public functions are pinned to the eleven factories and orInvoker, every message is pinned word for word, and no failure or key holds what was typed or an option's default. The module's check passes with 863 tests in 121 classes, 87 of the tests new since the change began."
-                  },
-                  {
-                    "id": "s5",
-                    "name": "Documents",
-                    "state": "done",
-                    "rows": [
-                      "readme-changelog"
-                    ],
-                    "brief": "The repository's documents describe the options",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "documents",
-                        "name": "README.md",
-                        "state": "done",
-                        "finished": "2026-12-29T03:14:20Z"
-                      }
-                    ],
-                    "started": "2026-12-29T03:14:05Z",
-                    "finished": "2026-12-29T03:14:20Z",
-                    "report": "The README says what the options are and that nothing takes them yet, the CHANGELOG has one entry under Unreleased, Added, and CONTRIBUTING names them in the module table's bottools-core row."
-                  },
-                  {
-                    "id": "s6",
-                    "name": "Proof",
-                    "state": "done",
-                    "rows": [
-                      "option-tests",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "The module and the API reference pass with the change",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "core",
-                        "name": "check bottools-core",
-                        "state": "done",
-                        "finished": "2026-12-29T03:15:04Z"
-                      },
-                      {
-                        "id": "sets",
-                        "name": "run each set's task",
-                        "state": "done",
-                        "finished": "2026-12-29T03:15:26Z"
-                      },
-                      {
-                        "id": "reference",
-                        "name": "check the umbrella's jars and the aggregated reference",
-                        "state": "done",
-                        "finished": "2026-12-29T03:15:59Z"
-                      }
-                    ],
-                    "started": "2026-12-29T03:14:20Z",
-                    "finished": "2026-12-29T03:15:59Z",
-                    "report": "On the finished code, the check of bottools-core passes with 863 tests in 121 classes, none failed or skipped: gating 73, component 594, deterministic 140, integration 26 and nonfunctional 30. Each set also passes on its own, and the umbrella's sources and javadoc jars and the root API reference hold the new package.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-29T03:16:40Z",
-                "ended": "2026-12-29T03:19:57Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-29T03:16:40Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-29",
-                    "at": "2026-12-29T03:19:57Z",
-                    "findings": {
-                      "test": 5,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 4,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "note": "All 863 tests of `bottools-core` pass, and the code has no finding. The five findings are gaps in the tests, four of them minor: the gating set, the quick smoke check, covers too little; no case has a role id that is not equal, a choice name outside ASCII, or minus zero typed where zero is a choice; and some test names do not state the behaviour they check. They touch the tests of the options. A second review follows the fixes."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-29T03:21:57Z",
-                "ended": "2026-12-29T03:27:34Z",
-                "endedBy": "qa-pass",
-                "to": "document",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-29T03:21:57Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "approved",
-                    "date": "2026-12-29",
-                    "at": "2026-12-29T03:27:34Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 0
-                    },
-                    "note": "No finding, neither in the tests nor in the code. All 867 tests of `bottools-core` pass, and the changed tests fail when the behaviour they cover is broken."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-29T03:19:57Z",
-                "ended": "2026-12-29T03:21:57Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-29T03:21:55Z",
-                  "note": "s6"
-                },
-                "detail": "The five gaps in the tests are closed, with four new cases, two wider ones and ten names that state the behaviour. The check of bottools-core passes with 867 tests in 121 classes, none failed or skipped. No production code changed.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "remediation",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 1's findings",
-                      "state": "done",
-                      "finished": "2026-12-29T03:21:55Z",
-                      "report": "The five gaps in the tests are closed, with four new cases, two wider ones and ten names that state the behaviour. The check of bottools-core passes with 867 tests in 121 classes, none failed or skipped. No production code changed."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 2",
-                      "state": "current",
-                      "started": "2026-12-29T03:21:55Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-29",
-                    "at": "2026-12-29T03:19:57Z",
-                    "findings": {
-                      "test": 5,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 4,
-                      "other": 1
-                    },
-                    "route": "remediation",
-                    "report": "build/reports/tests/index.html",
-                    "note": "All 863 tests of `bottools-core` pass, and the code has no finding. The five findings are gaps in the tests, four of them minor: the gating set, the quick smoke check, covers too little; no case has a role id that is not equal, a choice name outside ASCII, or minus zero typed where zero is a choice; and some test names do not state the behaviour they check. They touch the tests of the options. A second review follows the fixes."
-                  }
-                ]
-              }
-            ],
-            "document": [
-              {
-                "since": "2026-12-29T03:27:34Z",
-                "ended": "2026-12-29T04:26:19Z",
-                "endedBy": "halted",
-                "to": "document",
-                "event": {
-                  "name": "document",
-                  "at": "2026-12-29T04:26:15Z",
-                  "note": "4 of 7 stages done"
-                },
-                "detail": "Document: 4 of 7 stages done; Reconcile plan current.",
-                "document": {
-                  "tasks": [
-                    {
-                      "id": "documentation-review",
-                      "name": "Documentation review",
-                      "state": "done",
-                      "started": "2026-12-29T03:27:58Z",
-                      "finished": "2026-12-29T03:39:19Z"
-                    },
-                    {
-                      "id": "reconcile-documentation",
-                      "name": "Reconcile documentation",
-                      "state": "done",
-                      "started": "2026-12-29T03:39:19Z",
-                      "finished": "2026-12-29T03:55:14Z"
-                    },
-                    {
-                      "id": "dokka-check",
-                      "name": "Dokka check",
-                      "state": "done",
-                      "started": "2026-12-29T03:55:14Z",
-                      "finished": "2026-12-29T03:55:57Z"
-                    },
-                    {
-                      "id": "reconcile-plan",
-                      "name": "Reconcile plan",
-                      "state": "current",
-                      "started": "2026-12-29T03:55:57Z"
-                    },
-                    {
-                      "id": "readme-changelog",
-                      "name": "README and CHANGELOG",
-                      "state": "done",
-                      "started": "2026-12-29T04:25:27Z",
-                      "finished": "2026-12-29T04:26:15Z"
-                    },
-                    {
-                      "id": "state-boards",
-                      "name": "State boards",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "document-landing",
-                      "name": "Document commit",
-                      "state": "todo"
-                    }
-                  ]
-                },
-                "held": true,
-                "asked": [
-                  {
-                    "text": "Should the consequences document of #64 get a dated note that the second call site of mapFailure has arrived with #110?",
-                    "options": [
-                      "Add the note",
-                      "Leave the document as it is"
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-29T04:26:19Z",
-                    "answered": "2026-12-29T04:31:40Z"
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "option-key": "The option key",
-            "option-factories": "The option factories",
-            "text-option": "`textOption`, an option over a core parser",
-            "refinements": "The options' refinements",
-            "ids-as-values": "Ids as the values of a person, a role and a channel",
-            "binding": "The binding of one raw value",
-            "argument-error": "`ArgumentError`",
-            "option-tests": "The tests of the options",
-            "readme-changelog": "The README and the changelog",
-            "abi-dump-and-version": "The ABI dump and the version"
-          },
-          "recon": {
-            "interview": {
-              "reconstructed": true,
-              "ended": null,
-              "trail": [],
-              "milestones": []
-            },
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-29",
-              "trail": [
-                {
-                  "date": "2026-12-29",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-28",
-                  "label": "Research verified, in #5's run",
-                  "ref": "../research/README.md",
-                  "note": "written on this board at sized from #5's research summary, its findings on the old command kinds, on suggestions and on testing without Discord, and architecture §2.1, with this unit's row in §13.1"
-                }
-              ]
-            }
-          }
-        },
         "dates": {
           "created": "2026-12-28",
-          "landed": null
+          "landed": "2026-12-29"
         },
         "tests": {
           "updated": "2026-12-29T03:27:34Z",
@@ -2643,19 +1603,45 @@ window.dashboardLive&&window.dashboardLive("plan",
               "step": "document",
               "label": "Document · visit 1",
               "family": "landing",
-              "shade": 50,
+              "shade": 0,
               "from": "2026-12-29T03:27:34Z",
               "to": "2026-12-29T04:26:19Z",
               "ms": 3525000
+            },
+            {
+              "step": "document",
+              "label": "Document · visit 2",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-29T04:31:40Z",
+              "to": "2026-12-29T04:51:25Z",
+              "ms": 1185000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-29T04:51:25Z",
+              "to": "2026-12-29T04:52:21Z",
+              "ms": 56000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-29T04:52:21Z",
+              "to": "2026-12-29T04:59:07Z",
+              "ms": 406000
             }
           ],
-          "activeMs": 13277000,
+          "activeMs": 14924000,
           "untimed": 2,
           "rows": 11,
           "asBuilt": {
-            "as-planned": 9,
-            "amended": 1,
-            "pending": 1
+            "as-planned": 10,
+            "amended": 1
           },
           "qa": [
             {
@@ -2680,7 +1666,36 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-28T23:24:28Z",
-          "merged": null
+          "merged": "2026-12-29T04:59:07Z"
+        },
+        "dump": {
+          "merge": "49de9f3",
+          "dumps": 6,
+          "changed": true,
+          "lines": [
+            766,
+            886
+          ],
+          "classes": [
+            85,
+            103
+          ],
+          "members": [
+            511,
+            577
+          ],
+          "added": {
+            "classes": 18,
+            "members": 66
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 132,
+          "merge": "49de9f355a887e89abf6bb86895eeca8dbc98e00"
         }
       },
       "gap": {
@@ -2762,8 +1777,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#71-options"
       },
       "asBuilt": {
-        "state": "complete",
-        "summary": "#110's run: the review approved; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #132 as 49de9f3. `bottools-core` holds, at Stable Core, the typed keys of a command's options, `Option` and `OptionalOption`, the ten named factories that make them, `Choice`, `MentionableId`, `OptionKind` and the sealed `ArgumentError`, with one internal reading of a value for the slash form and for typed text. The ABI dump gains 120 lines and loses none. Nothing takes an option yet: #111 is the first unit that does."
       }
     },
     {
@@ -2783,6 +1798,3583 @@ window.dashboardLive&&window.dashboardLive("plan",
         "dates": {
           "created": "2026-12-28",
           "landed": null
+        },
+        "board": "111-command-definition/dashboard.html",
+        "folder": "111-command-definition/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-29T21:18:53Z",
+          "updated": "2026-12-29T22:36:34Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-29",
+              "at": "2026-12-29T20:55:30Z",
+              "findings": {
+                "test": 11,
+                "code": 0
+              },
+              "severity": {
+                "minor": 1,
+                "other": 10
+              },
+              "route": "remediation",
+              "note": "The code review has no finding, and all 1007 tests that ran passed, in 141 classes. The eleven findings, one of them minor, all ask for work on the tests: ready-made parts combined with inherited settings, with siblings and with other faults; guarantees that only the documentation states; and clearer names."
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-29",
+              "at": "2026-12-29T21:06:08Z",
+              "findings": {
+                "test": 0,
+                "code": 2
+              },
+              "severity": {
+                "minor": 0,
+                "other": 2
+              },
+              "route": "remediation",
+              "note": "The test audit is clean, and all eleven earlier findings are closed. The code review asks for two things, neither in the main code: the case in which many threads close one seal rarely notices a seal that is not atomic, and one sentence of the as-built record is not true of two gating cases. All 1024 tests that ran passed, in 143 classes."
+            },
+            {
+              "pass": 3,
+              "verdict": "approved",
+              "date": "2026-12-29",
+              "at": "2026-12-29T21:18:53Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 0
+              },
+              "note": "Neither the test audit nor the code review has a finding. The seal case failed in 20 of 20 runs against each of two seals that are not atomic, and never against the real one. All 1024 tests of the changed module and the two that depend on it passed, in 143 classes."
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-111-command-definition",
+          "event": {
+            "name": "document",
+            "at": "2026-12-29T22:36:34Z",
+            "note": "7 of 7 stages done"
+          },
+          "interview": [
+            {
+              "text": "A group states a visibility or an acknowledgement. What does that do for its subcommands?",
+              "options": [
+                "Visibility carries down as a default; an acknowledgement is a leaf's alone",
+                "Both carry down, and the nearest statement wins",
+                "Neither can be stated on a group",
+                "A group can state both, for its own help page alone"
+              ],
+              "answer": "A group's visibility carries down to its subcommands as a default; an acknowledgement is stated on a leaf alone.",
+              "asked": "2026-12-29T06:07:52Z",
+              "answered": "2026-12-29T16:06:35Z"
+            }
+          ],
+          "stages": [
+            {
+              "id": "s1",
+              "name": "Shared words and access",
+              "state": "done",
+              "rows": [
+                "shared-vocabulary",
+                "access-value",
+                "builder-scopes",
+                "definition-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "The words of an invocation and the access of a command are values with their own equality and text",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "marker",
+                  "name": "BotToolsDsl"
+                },
+                {
+                  "id": "words",
+                  "name": "CommandPath, Invocation, InvocationLocation, Visibility and Acknowledgement"
+                },
+                {
+                  "id": "access",
+                  "name": "Access, its lock and its combination"
+                },
+                {
+                  "id": "tests",
+                  "name": "the classes for the words and for access"
+                }
+              ],
+              "started": "2026-12-29T18:04:00Z",
+              "finished": "2026-12-29T20:28:42Z",
+              "report": "The words of an invocation and the access of a command are immutable values with their own text, and two accesses combine into the stricter level, locked when either is. The module's check passes with 883 tests, 16 of them new, and the dump has 998 lines as planned."
+            },
+            {
+              "id": "s2",
+              "name": "What a handler receives",
+              "state": "done",
+              "rows": [
+                "command-context",
+                "definition-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "A handler's context names its invocation and reads the options bound for it",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "contexts",
+                  "name": "CommandContext and GuildCommandContext"
+                },
+                {
+                  "id": "arguments",
+                  "name": "BoundArguments"
+                },
+                {
+                  "id": "tests",
+                  "name": "the bound arguments and the contexts' gate"
+                }
+              ],
+              "started": "2026-12-29T20:28:42Z",
+              "finished": "2026-12-29T20:30:18Z",
+              "report": "A handler has its two contexts, which name the invocation and read its options, and in a server-only command the server is always there. The module's check passes with 889 tests, 6 of them new, and the dump has 1014 lines as planned."
+            },
+            {
+              "id": "s3",
+              "name": "Definitions into a tree",
+              "state": "done",
+              "rows": [
+                "access-value",
+                "builder-scopes",
+                "contributions",
+                "the-freeze",
+                "command-tree",
+                "definition-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "A definition is written in scopes and frozen into a tree that cannot change",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "scopes",
+                  "name": "the scopes and the settings"
+                },
+                {
+                  "id": "records",
+                  "name": "the seal, the settings and the declarations"
+                },
+                {
+                  "id": "tree",
+                  "name": "CommandTree, its nodes and its path table"
+                },
+                {
+                  "id": "freeze",
+                  "name": "the expansion, the builder and commandTree"
+                },
+                {
+                  "id": "tests",
+                  "name": "the shared support and the classes for scopes, settings, builder and tree"
+                }
+              ],
+              "started": "2026-12-29T20:30:18Z",
+              "finished": "2026-12-29T20:35:38Z",
+              "report": "Commands are declared in nested blocks, one contribution for each plugin, and built into a tree that cannot change, each node with its settings as they hold there. The module's check passes with 915 tests, 26 of them new, the dump has 1079 lines as planned, and the code of the first three stages is on the branch."
+            },
+            {
+              "id": "s4",
+              "name": "The rules",
+              "state": "done",
+              "rows": [
+                "the-freeze",
+                "definition-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "A faulty definition is refused with every problem at once, each with its command and its plugin",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "failure",
+                  "name": "CommandViolation and CommandDefinitionFailure"
+                },
+                {
+                  "id": "rules",
+                  "name": "the model's rules and the pass over them"
+                },
+                {
+                  "id": "freeze",
+                  "name": "the rules applied before a tree is made"
+                },
+                {
+                  "id": "tests",
+                  "name": "the classes for the rules and the failure"
+                }
+              ],
+              "started": "2026-12-29T20:35:38Z",
+              "finished": "2026-12-29T20:38:42Z",
+              "report": "A faulty definition is refused when it is built, with every problem found listed at once, each with its plugin and the command it is about. The module's check passes with 933 tests, 18 of them new, the dump has 1094 lines as planned, and the code is on the branch."
+            },
+            {
+              "id": "s5",
+              "name": "Ready-made parts",
+              "state": "done",
+              "rows": [
+                "command-part",
+                "definition-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "A ready-made part is mounted in any scope and gives fresh commands at each place",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "part",
+                  "name": "CommandPart and add"
+                },
+                {
+                  "id": "expansion",
+                  "name": "mounted parts and their bound"
+                },
+                {
+                  "id": "tests",
+                  "name": "CommandPartTest"
+                }
+              ],
+              "started": "2026-12-29T20:38:42Z",
+              "finished": "2026-12-29T20:41:46Z",
+              "report": "A ready-made part is written once and mounted in any scope, any number of times, with commands of its own at each place, and parts nested more than 16 deep are refused. The module's check passes with 947 tests, 14 of them new, and the dump has the planned 1099 lines."
+            },
+            {
+              "id": "s6",
+              "name": "Smoke, surface and texts",
+              "state": "done",
+              "rows": [
+                "command-context",
+                "builder-scopes",
+                "command-part",
+                "the-freeze",
+                "command-tree",
+                "definition-tests"
+              ],
+              "brief": "A whole definition passes a smoke run, the gates and the marker are in place, and every message is fixed",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "smoke",
+                  "name": "the gating class"
+                },
+                {
+                  "id": "surface",
+                  "name": "the gates, the marker and the settings"
+                },
+                {
+                  "id": "texts",
+                  "name": "the messages"
+                }
+              ],
+              "started": "2026-12-29T20:41:46Z",
+              "finished": "2026-12-29T20:43:30Z",
+              "report": "A smoke run takes a whole definition to its tree, runs a handler and reads the problems of a faulty one, and tests hold the gated types, the marker and every message. The module's check passes with 967 tests in 138 classes, as planned, 20 of them new."
+            },
+            {
+              "id": "s7",
+              "name": "Documents",
+              "state": "done",
+              "rows": [
+                "readme-changelog"
+              ],
+              "brief": "The repository's documents describe the definitions",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "documents",
+                  "name": "README.md"
+                }
+              ],
+              "started": "2026-12-29T20:43:30Z",
+              "finished": "2026-12-29T20:44:10Z",
+              "report": "The README, the changelog and the contributing guide describe how commands are defined and checked, and the README and the changelog say that nothing runs them yet. This stage has no tests, as planned."
+            },
+            {
+              "id": "s8",
+              "name": "Proof",
+              "state": "done",
+              "rows": [
+                "definition-tests",
+                "abi-dump-and-version"
+              ],
+              "brief": "The module and the API reference pass with the change",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "core",
+                  "name": "check bottools-core"
+                },
+                {
+                  "id": "sets",
+                  "name": "run each set's task"
+                },
+                {
+                  "id": "reference",
+                  "name": "check the umbrella's jars and the aggregated reference"
+                }
+              ],
+              "started": "2026-12-29T20:44:10Z",
+              "finished": "2026-12-29T20:47:45Z",
+              "report": "The module's whole check passes, run again from nothing: 967 tests in 138 classes, none failed or skipped. The gating (78), component (675) and deterministic (158) sets pass on their own, with every new test class in its set. The check of the umbrella's javadoc jar passed. The new declarations are in the umbrella's sources jar and in the aggregated API reference; that last check passed on its second try, after Maven Central's rate limit stopped the first.",
+              "result": "passed"
+            }
+          ],
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-29T21:19:47Z",
+                "finished": "2026-12-29T21:35:43Z",
+                "report": "The branch was brought up to date with main, and the 1,024 tests of the three modules passed again on it. The documentation check found 11 points over two passes. Three do not hold against the design, and the rest are being applied."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-29T21:35:43Z",
+                "finished": "2026-12-29T21:51:01Z",
+                "report": "The comments and the KDoc are corrected, with no code changed. The module's checks pass, and the API reference is generated with no warning."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-29T21:51:01Z",
+                "report": "The comments and the KDoc are corrected, with no code changed. The module's checks pass, and the API reference is generated with no warning."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-29T21:51:01Z",
+                "finished": "2026-12-29T22:16:43Z",
+                "report": "The as-built record names four deviations from the plan, and no open point is left. The five dated notes stand in the three earlier documents. The README, the CHANGELOG and CONTRIBUTING already describe what was built."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-29T22:16:43Z",
+                "report": "The as-built record names four deviations from the plan, and no open point is left. The five dated notes stand in the three earlier documents. The README, the CHANGELOG and CONTRIBUTING already describe what was built."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-29T22:16:43Z",
+                "finished": "2026-12-29T22:31:43Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-29T22:31:43Z",
+                "finished": "2026-12-29T22:36:34Z"
+              }
+            ]
+          },
+          "open": [
+            {
+              "text": "A contribution whose block builds the definition itself was left out of the tree without an error",
+              "raised": "plan-stage",
+              "ref": "`plan.md` (not in the tree, so not linked)",
+              "shownOpen": "2026-12-29T18:00:27Z",
+              "resolved": "2026-12-29T17:37:40Z"
+            }
+          ],
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-29T05:34:03Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-29T05:34:03Z",
+                "ended": "2026-12-29T06:07:52Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-29T05:34:03Z"
+                },
+                "detail": "Sized; the interview starts.",
+                "interview": [
+                  {
+                    "text": "A group states a visibility or an acknowledgement. What does that do for its subcommands?",
+                    "options": [
+                      "Visibility carries down as a default; an acknowledgement is a leaf's alone",
+                      "Both carry down, and the nearest statement wins",
+                      "Neither can be stated on a group",
+                      "A group can state both, for its own help page alone"
+                    ],
+                    "answer": "A group's visibility carries down to its subcommands as a default; an acknowledgement is stated on a leaf alone.",
+                    "asked": "2026-12-29T06:07:52Z",
+                    "answered": "2026-12-29T16:06:35Z"
+                  }
+                ],
+                "held": true
+              },
+              {
+                "since": "2026-12-29T16:06:35Z",
+                "ended": "2026-12-29T17:13:04Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-29T16:06:35Z"
+                },
+                "detail": "A group's visibility carries down to its subcommands as a default; an acknowledgement is stated on a leaf alone.",
+                "interview": [
+                  {
+                    "text": "A group states a visibility or an acknowledgement. What does that do for its subcommands?",
+                    "options": [
+                      "Visibility carries down as a default; an acknowledgement is a leaf's alone",
+                      "Both carry down, and the nearest statement wins",
+                      "Neither can be stated on a group",
+                      "A group can state both, for its own help page alone"
+                    ],
+                    "answer": "A group's visibility carries down to its subcommands as a default; an acknowledgement is stated on a leaf alone.",
+                    "asked": "2026-12-29T06:07:52Z",
+                    "answered": "2026-12-29T16:06:35Z"
+                  }
+                ]
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-29T17:13:04Z",
+                "ended": "2026-12-29T18:01:00Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-29T18:00:28Z"
+                },
+                "detail": "`consequences.md` records that nothing is published and no other module changes, what each later unit takes, who brings the locale and JDA's event to a context, the known gaps, what settles each assumption, and the follow-ups.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-29T17:13:04Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-29T17:13:04Z",
+                      "finished": "2026-12-29T17:13:08Z",
+                      "report": "The slice holds on the current code and on the first command unit as built; the plan differs from the phase design in that an acknowledgement is a setting of a leaf alone, and a problem of no command names no path."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-29T17:13:08Z",
+                      "finished": "2026-12-29T17:22:23Z",
+                      "report": "The plan is drafted in full: six stages, a listing for each main file, and 97 test cases in 17 classes."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-29T17:22:23Z",
+                      "finished": "2026-12-29T18:00:27Z",
+                      "report": "The check corrected the plan in place: a block that builds the definition itself is now refused, the largest stage became two, repeated options are reported in the order declared, and the tree prints `CommandTree(commands=2)`; its listings and 100 test cases compile and run outside the repository's build, which has not run yet.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-29T18:00:27Z",
+                      "finished": "2026-12-29T18:00:28Z",
+                      "report": "`consequences.md` records that nothing is published and no other module changes, what each later unit takes, who brings the locale and JDA's event to a context, the known gaps, what settles each assumption, and the follow-ups."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-29T18:00:28Z",
+                      "finished": "2026-12-29T18:01:00Z",
+                      "report": "The plan is accepted with no open question: one description, written in scopes and ready-made parts, is frozen once into a tree that cannot change or into one failure that lists every problem, in eight stages with 100 test cases."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-29T18:01:00Z",
+                "ended": "2026-12-29T18:04:00Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-29T18:01:00Z"
+                },
+                "detail": "The plan is accepted with no open question: one description, written in scopes and ready-made parts, is frozen once into a tree that cannot change or into one failure that lists every problem, in eight stages with 100 test cases.",
+                "branch": "feat/issue-111-command-definition"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-29T18:04:00Z",
+                "ended": "2026-12-29T18:04:05Z",
+                "endedBy": "halted",
+                "to": "implementation",
+                "event": {
+                  "name": "branch-cut",
+                  "at": "2026-12-29T18:04:00Z"
+                },
+                "detail": "Branch `feat/issue-111-command-definition` cut; implementation starts at s1: Shared words and access.",
+                "stages": [
+                  {
+                    "id": "s1",
+                    "name": "Shared words and access",
+                    "state": "current",
+                    "rows": [
+                      "shared-vocabulary",
+                      "access-value",
+                      "builder-scopes",
+                      "definition-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "marker",
+                        "name": "BotToolsDsl"
+                      },
+                      {
+                        "id": "words",
+                        "name": "CommandPath, Invocation, InvocationLocation, Visibility and Acknowledgement"
+                      },
+                      {
+                        "id": "access",
+                        "name": "Access, its lock and its combination"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the classes for the words and for access"
+                      }
+                    ],
+                    "brief": "The words of an invocation and the access of a command are values with their own equality and text",
+                    "started": "2026-12-29T18:04:00Z"
+                  },
+                  {
+                    "id": "s2",
+                    "name": "What a handler receives",
+                    "state": "todo",
+                    "rows": [
+                      "command-context",
+                      "definition-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "contexts",
+                        "name": "CommandContext and GuildCommandContext"
+                      },
+                      {
+                        "id": "arguments",
+                        "name": "BoundArguments"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the bound arguments and the contexts' gate"
+                      }
+                    ],
+                    "brief": "A handler's context names its invocation and reads the options bound for it"
+                  },
+                  {
+                    "id": "s3",
+                    "name": "Definitions into a tree",
+                    "state": "todo",
+                    "rows": [
+                      "builder-scopes",
+                      "contributions",
+                      "the-freeze",
+                      "command-tree",
+                      "definition-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "scopes",
+                        "name": "the scopes and the settings"
+                      },
+                      {
+                        "id": "records",
+                        "name": "the seal, the settings and the declarations"
+                      },
+                      {
+                        "id": "tree",
+                        "name": "CommandTree, its nodes and its path table"
+                      },
+                      {
+                        "id": "freeze",
+                        "name": "the expansion, the builder and commandTree"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the shared support and the classes for scopes, settings, builder and tree"
+                      }
+                    ],
+                    "brief": "A definition is written in scopes and frozen into a tree that cannot change"
+                  },
+                  {
+                    "id": "s4",
+                    "name": "The rules",
+                    "state": "todo",
+                    "rows": [
+                      "the-freeze",
+                      "definition-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "failure",
+                        "name": "CommandViolation and CommandDefinitionFailure"
+                      },
+                      {
+                        "id": "rules",
+                        "name": "the model's rules and the pass over them"
+                      },
+                      {
+                        "id": "freeze",
+                        "name": "the rules applied before a tree is made"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the classes for the rules and the failure"
+                      }
+                    ],
+                    "brief": "A faulty definition is refused with every problem at once, each with its command and its plugin"
+                  },
+                  {
+                    "id": "s5",
+                    "name": "Ready-made parts",
+                    "state": "todo",
+                    "rows": [
+                      "command-part",
+                      "definition-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "part",
+                        "name": "CommandPart and add"
+                      },
+                      {
+                        "id": "expansion",
+                        "name": "mounted parts and their bound"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "CommandPartTest"
+                      }
+                    ],
+                    "brief": "A ready-made part is mounted in any scope and gives fresh commands at each place"
+                  },
+                  {
+                    "id": "s6",
+                    "name": "Smoke, surface and texts",
+                    "state": "todo",
+                    "rows": [
+                      "command-context",
+                      "builder-scopes",
+                      "command-part",
+                      "the-freeze",
+                      "command-tree",
+                      "definition-tests"
+                    ],
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "smoke",
+                        "name": "the gating class"
+                      },
+                      {
+                        "id": "surface",
+                        "name": "the gates, the marker and the settings"
+                      },
+                      {
+                        "id": "texts",
+                        "name": "the messages"
+                      }
+                    ],
+                    "brief": "A whole definition passes a smoke run, the gates and the marker are in place, and every message is fixed"
+                  },
+                  {
+                    "id": "s7",
+                    "name": "Documents",
+                    "state": "todo",
+                    "rows": [
+                      "readme-changelog"
+                    ],
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "documents",
+                        "name": "README.md"
+                      }
+                    ],
+                    "brief": "The repository's documents describe the definitions"
+                  },
+                  {
+                    "id": "s8",
+                    "name": "Proof",
+                    "state": "todo",
+                    "rows": [
+                      "definition-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "core",
+                        "name": "check bottools-core"
+                      },
+                      {
+                        "id": "sets",
+                        "name": "run each set's task"
+                      },
+                      {
+                        "id": "reference",
+                        "name": "check the umbrella's jars and the aggregated reference"
+                      }
+                    ],
+                    "brief": "The module and the API reference pass with the change"
+                  }
+                ],
+                "held": true
+              },
+              {
+                "since": "2026-12-29T20:25:00Z",
+                "ended": "2026-12-29T20:49:30Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-29T20:47:45Z",
+                  "note": "s8 reported done; Quality Review next"
+                },
+                "detail": "The module's whole check passes, run again from nothing: 967 tests in 138 classes, none failed or skipped. The gating (78), component (675) and deterministic (158) sets pass on their own, with every new test class in its set. The check of the umbrella's javadoc jar passed. The new declarations are in the umbrella's sources jar and in the aggregated API reference; that last check passed on its second try, after Maven Central's rate limit stopped the first.",
+                "stages": [
+                  {
+                    "id": "s1",
+                    "name": "Shared words and access",
+                    "state": "done",
+                    "rows": [
+                      "shared-vocabulary",
+                      "access-value",
+                      "builder-scopes",
+                      "definition-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "The words of an invocation and the access of a command are values with their own equality and text",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "marker",
+                        "name": "BotToolsDsl"
+                      },
+                      {
+                        "id": "words",
+                        "name": "CommandPath, Invocation, InvocationLocation, Visibility and Acknowledgement"
+                      },
+                      {
+                        "id": "access",
+                        "name": "Access, its lock and its combination"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the classes for the words and for access"
+                      }
+                    ],
+                    "started": "2026-12-29T18:04:00Z",
+                    "finished": "2026-12-29T20:28:42Z",
+                    "report": "The words of an invocation and the access of a command are immutable values with their own text, and two accesses combine into the stricter level, locked when either is. The module's check passes with 883 tests, 16 of them new, and the dump has 998 lines as planned."
+                  },
+                  {
+                    "id": "s2",
+                    "name": "What a handler receives",
+                    "state": "done",
+                    "rows": [
+                      "command-context",
+                      "definition-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "A handler's context names its invocation and reads the options bound for it",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "contexts",
+                        "name": "CommandContext and GuildCommandContext"
+                      },
+                      {
+                        "id": "arguments",
+                        "name": "BoundArguments"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the bound arguments and the contexts' gate"
+                      }
+                    ],
+                    "started": "2026-12-29T20:28:42Z",
+                    "finished": "2026-12-29T20:30:18Z",
+                    "report": "A handler has its two contexts, which name the invocation and read its options, and in a server-only command the server is always there. The module's check passes with 889 tests, 6 of them new, and the dump has 1014 lines as planned."
+                  },
+                  {
+                    "id": "s3",
+                    "name": "Definitions into a tree",
+                    "state": "done",
+                    "rows": [
+                      "access-value",
+                      "builder-scopes",
+                      "contributions",
+                      "the-freeze",
+                      "command-tree",
+                      "definition-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "A definition is written in scopes and frozen into a tree that cannot change",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "scopes",
+                        "name": "the scopes and the settings"
+                      },
+                      {
+                        "id": "records",
+                        "name": "the seal, the settings and the declarations"
+                      },
+                      {
+                        "id": "tree",
+                        "name": "CommandTree, its nodes and its path table"
+                      },
+                      {
+                        "id": "freeze",
+                        "name": "the expansion, the builder and commandTree"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the shared support and the classes for scopes, settings, builder and tree"
+                      }
+                    ],
+                    "started": "2026-12-29T20:30:18Z",
+                    "finished": "2026-12-29T20:35:38Z",
+                    "report": "Commands are declared in nested blocks, one contribution for each plugin, and built into a tree that cannot change, each node with its settings as they hold there. The module's check passes with 915 tests, 26 of them new, the dump has 1079 lines as planned, and the code of the first three stages is on the branch."
+                  },
+                  {
+                    "id": "s4",
+                    "name": "The rules",
+                    "state": "done",
+                    "rows": [
+                      "the-freeze",
+                      "definition-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "A faulty definition is refused with every problem at once, each with its command and its plugin",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "failure",
+                        "name": "CommandViolation and CommandDefinitionFailure"
+                      },
+                      {
+                        "id": "rules",
+                        "name": "the model's rules and the pass over them"
+                      },
+                      {
+                        "id": "freeze",
+                        "name": "the rules applied before a tree is made"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the classes for the rules and the failure"
+                      }
+                    ],
+                    "started": "2026-12-29T20:35:38Z",
+                    "finished": "2026-12-29T20:38:42Z",
+                    "report": "A faulty definition is refused when it is built, with every problem found listed at once, each with its plugin and the command it is about. The module's check passes with 933 tests, 18 of them new, the dump has 1094 lines as planned, and the code is on the branch."
+                  },
+                  {
+                    "id": "s5",
+                    "name": "Ready-made parts",
+                    "state": "done",
+                    "rows": [
+                      "command-part",
+                      "definition-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "A ready-made part is mounted in any scope and gives fresh commands at each place",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "part",
+                        "name": "CommandPart and add"
+                      },
+                      {
+                        "id": "expansion",
+                        "name": "mounted parts and their bound"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "CommandPartTest"
+                      }
+                    ],
+                    "started": "2026-12-29T20:38:42Z",
+                    "finished": "2026-12-29T20:41:46Z",
+                    "report": "A ready-made part is written once and mounted in any scope, any number of times, with commands of its own at each place, and parts nested more than 16 deep are refused. The module's check passes with 947 tests, 14 of them new, and the dump has the planned 1099 lines."
+                  },
+                  {
+                    "id": "s6",
+                    "name": "Smoke, surface and texts",
+                    "state": "done",
+                    "rows": [
+                      "command-context",
+                      "builder-scopes",
+                      "command-part",
+                      "the-freeze",
+                      "command-tree",
+                      "definition-tests"
+                    ],
+                    "brief": "A whole definition passes a smoke run, the gates and the marker are in place, and every message is fixed",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "smoke",
+                        "name": "the gating class"
+                      },
+                      {
+                        "id": "surface",
+                        "name": "the gates, the marker and the settings"
+                      },
+                      {
+                        "id": "texts",
+                        "name": "the messages"
+                      }
+                    ],
+                    "started": "2026-12-29T20:41:46Z",
+                    "finished": "2026-12-29T20:43:30Z",
+                    "report": "A smoke run takes a whole definition to its tree, runs a handler and reads the problems of a faulty one, and tests hold the gated types, the marker and every message. The module's check passes with 967 tests in 138 classes, as planned, 20 of them new."
+                  },
+                  {
+                    "id": "s7",
+                    "name": "Documents",
+                    "state": "done",
+                    "rows": [
+                      "readme-changelog"
+                    ],
+                    "brief": "The repository's documents describe the definitions",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "documents",
+                        "name": "README.md"
+                      }
+                    ],
+                    "started": "2026-12-29T20:43:30Z",
+                    "finished": "2026-12-29T20:44:10Z",
+                    "report": "The README, the changelog and the contributing guide describe how commands are defined and checked, and the README and the changelog say that nothing runs them yet. This stage has no tests, as planned."
+                  },
+                  {
+                    "id": "s8",
+                    "name": "Proof",
+                    "state": "done",
+                    "rows": [
+                      "definition-tests",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "The module and the API reference pass with the change",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "core",
+                        "name": "check bottools-core"
+                      },
+                      {
+                        "id": "sets",
+                        "name": "run each set's task"
+                      },
+                      {
+                        "id": "reference",
+                        "name": "check the umbrella's jars and the aggregated reference"
+                      }
+                    ],
+                    "started": "2026-12-29T20:44:10Z",
+                    "finished": "2026-12-29T20:47:45Z",
+                    "report": "The module's whole check passes, run again from nothing: 967 tests in 138 classes, none failed or skipped. The gating (78), component (675) and deterministic (158) sets pass on their own, with every new test class in its set. The check of the umbrella's javadoc jar passed. The new declarations are in the umbrella's sources jar and in the aggregated API reference; that last check passed on its second try, after Maven Central's rate limit stopped the first.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-29T20:49:30Z",
+                "ended": "2026-12-29T20:55:30Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-29T20:49:30Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-29",
+                    "at": "2026-12-29T20:55:30Z",
+                    "findings": {
+                      "test": 11,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 10
+                    },
+                    "route": "remediation",
+                    "note": "The code review has no finding, and all 1007 tests that ran passed, in 141 classes. The eleven findings, one of them minor, all ask for work on the tests: ready-made parts combined with inherited settings, with siblings and with other faults; guarantees that only the documentation states; and clearer names."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-29T21:02:30Z",
+                "ended": "2026-12-29T21:06:08Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-29T21:02:30Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-29",
+                    "at": "2026-12-29T21:06:08Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 2
+                    },
+                    "route": "remediation",
+                    "note": "The test audit is clean, and all eleven earlier findings are closed. The code review asks for two things, neither in the main code: the case in which many threads close one seal rarely notices a seal that is not atomic, and one sentence of the as-built record is not true of two gating cases. All 1024 tests that ran passed, in 143 classes."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-29T21:17:14Z",
+                "ended": "2026-12-29T21:18:53Z",
+                "endedBy": "qa-pass",
+                "to": "document",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-29T21:17:14Z",
+                  "note": "Quality Review 3: running"
+                },
+                "detail": "Quality Review 3 running.",
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "approved",
+                    "date": "2026-12-29",
+                    "at": "2026-12-29T21:18:53Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 0
+                    },
+                    "note": "Neither the test audit nor the code review has a finding. The seal case failed in 20 of 20 runs against each of two seals that are not atomic, and never against the real one. All 1024 tests of the changed module and the two that depend on it passed, in 143 classes."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-29T20:55:30Z",
+                "ended": "2026-12-29T21:02:30Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-29T21:02:20Z",
+                  "note": "1 of 2 stages done; the next current"
+                },
+                "detail": "Seventeen more cases, two of the classes new, close every finding, and twelve cases have clearer names; no code outside the tests changed. The change now has 117 cases in 19 classes against the plan's 100 in 17, and the module's check passes with 984 tests in 140 classes. The closing check of the build had also passed :bottools:verifyUmbrellaJavadocJar, with the sources jar and the API reference. Code and record are at 5c8eff2.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 1's findings",
+                      "state": "done",
+                      "started": "2026-12-29T20:55:30Z",
+                      "finished": "2026-12-29T21:02:20Z",
+                      "report": "Seventeen more cases, two of the classes new, close every finding, and twelve cases have clearer names; no code outside the tests changed. The change now has 117 cases in 19 classes against the plan's 100 in 17, and the module's check passes with 984 tests in 140 classes. The closing check of the build had also passed :bottools:verifyUmbrellaJavadocJar, with the sources jar and the API reference. Code and record are at 5c8eff2."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 2",
+                      "state": "current",
+                      "started": "2026-12-29T21:02:20Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-29",
+                    "at": "2026-12-29T20:55:30Z",
+                    "findings": {
+                      "test": 11,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 10
+                    },
+                    "route": "remediation",
+                    "note": "The code review has no finding, and all 1007 tests that ran passed, in 141 classes. The eleven findings, one of them minor, all ask for work on the tests: ready-made parts combined with inherited settings, with siblings and with other faults; guarantees that only the documentation states; and clearer names."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-29T21:06:08Z",
+                "ended": "2026-12-29T21:17:14Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-29T21:17:14Z",
+                  "note": "1 of 2 stages done; the next current"
+                },
+                "detail": "The threads now close the same 10,000 seals in order, 100 times over, so they meet: a seal that is not atomic was noticed in 20 of 20 runs, and the real one never failed. The sentence of the as-built record is corrected, and consequences.md gives 19 classes and 117 cases. No test count changed, and no code outside the tests; the module's check passes with 984 tests in 140 classes. The branch is at b1a925b.",
+                "remediation": {
+                  "pass": 2,
+                  "route": "remediation",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 2's findings",
+                      "state": "done",
+                      "started": "2026-12-29T21:06:08Z",
+                      "finished": "2026-12-29T21:17:14Z",
+                      "report": "The threads now close the same 10,000 seals in order, 100 times over, so they meet: a seal that is not atomic was noticed in 20 of 20 runs, and the real one never failed. The sentence of the as-built record is corrected, and consequences.md gives 19 classes and 117 cases. No test count changed, and no code outside the tests; the module's check passes with 984 tests in 140 classes. The branch is at b1a925b."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 3",
+                      "state": "current",
+                      "started": "2026-12-29T21:17:14Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-29",
+                    "at": "2026-12-29T21:06:08Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 2
+                    },
+                    "route": "remediation",
+                    "note": "The test audit is clean, and all eleven earlier findings are closed. The code review asks for two things, neither in the main code: the case in which many threads close one seal rarely notices a seal that is not atomic, and one sentence of the as-built record is not true of two gating cases. All 1024 tests that ran passed, in 143 classes."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "shared-vocabulary": "The shared vocabulary",
+            "access-value": "`Access`, what a definition declares",
+            "command-context": "The context a handler receives",
+            "builder-scopes": "The builder's scopes over one description",
+            "command-part": "`CommandPart` and `add`",
+            "contributions": "`commandTree` and its contributions",
+            "the-freeze": "The freeze and `CommandDefinitionFailure`",
+            "command-tree": "The immutable `CommandTree`",
+            "definition-tests": "The tests of the definitions",
+            "readme-changelog": "The README and the changelog",
+            "abi-dump-and-version": "The ABI dump and the version"
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-29",
+              "trail": [
+                {
+                  "date": "2026-12-29",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-28",
+                  "label": "Research verified, in #5's run",
+                  "ref": "../research/README.md",
+                  "note": "written on this board at sized from #5's findings on the old command kinds, on two ways to define a command, on access and on testing without Discord, and architecture §2.1, with this unit's row in §13.1; the README, the changelog and the ABI dump are read as #110 left them"
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "updated": "2026-12-29T21:18:53Z",
+          "added": [
+            {
+              "class": "CommandPathTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/CommandPathTest.kt",
+              "tests": 5,
+              "stage": "s1",
+              "rows": [
+                "shared-vocabulary",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "InvocationLocationTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/InvocationLocationTest.kt",
+              "tests": 3,
+              "stage": "s1",
+              "rows": [
+                "shared-vocabulary",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "AcknowledgementTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/AcknowledgementTest.kt",
+              "tests": 3,
+              "stage": "s1",
+              "rows": [
+                "shared-vocabulary",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "AccessTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/access/AccessTest.kt",
+              "tests": 3,
+              "stage": "s1",
+              "rows": [
+                "access-value",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "AccessCombinationDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/access/AccessCombinationDeterministicTest.kt",
+              "tests": 2,
+              "stage": "s1",
+              "rows": [
+                "access-value",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "BoundArgumentsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/context/BoundArgumentsTest.kt",
+              "tests": 6,
+              "stage": "s2",
+              "rows": [
+                "command-context",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "CommandContextGateTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/context/CommandContextGateTest.kt",
+              "tests": 1,
+              "stage": "s2",
+              "rows": [
+                "command-context",
+                "abi-dump-and-version",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "CommandScopeTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/CommandScopeTest.kt",
+              "tests": 6,
+              "stage": "s3",
+              "rows": [
+                "builder-scopes",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "NodeSettingsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/NodeSettingsTest.kt",
+              "tests": 9,
+              "stage": "s3",
+              "rows": [
+                "builder-scopes",
+                "access-value",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "CommandTreeBuilderTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/CommandTreeBuilderTest.kt",
+              "tests": 8,
+              "stage": "s3",
+              "rows": [
+                "contributions",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "CommandTreeTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/CommandTreeTest.kt",
+              "tests": 4,
+              "stage": "s3",
+              "rows": [
+                "command-tree",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "DefinitionRulesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/DefinitionRulesTest.kt",
+              "tests": 16,
+              "stage": "s4",
+              "rows": [
+                "the-freeze",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "CommandDefinitionFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/CommandDefinitionFailureTest.kt",
+              "tests": 5,
+              "stage": "s4",
+              "rows": [
+                "the-freeze",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "CommandPartTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/CommandPartTest.kt",
+              "tests": 19,
+              "stage": "s5",
+              "rows": [
+                "access-value",
+                "builder-scopes",
+                "command-part",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 19,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "CommandDefinitionGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/command/definition/CommandDefinitionGatingTest.kt",
+              "tests": 5,
+              "stage": "s6",
+              "rows": [
+                "access-value",
+                "command-part",
+                "the-freeze",
+                "command-tree",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "DefinitionSurfaceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/DefinitionSurfaceTest.kt",
+              "tests": 3,
+              "stage": "s6",
+              "rows": [
+                "builder-scopes",
+                "abi-dump-and-version",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "DefinitionTextsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/definition/DefinitionTextsDeterministicTest.kt",
+              "tests": 14,
+              "stage": "s6",
+              "rows": [
+                "the-freeze",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "BotToolsDslTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/annotation/BotToolsDslTest.kt",
+              "tests": 2,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "builder-scopes",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "CommandDefinitionNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/command/definition/CommandDefinitionNonFunctionalTest.kt",
+              "tests": 3,
+              "stage": "Quality Review 1 fixes",
+              "rows": [
+                "the-freeze",
+                "command-tree",
+                "definition-tests"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            }
+          ],
+          "amended": [],
+          "relevant": [
+            {
+              "class": "ExperimentalForInheritanceBotToolsApiGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "OptionsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ConfigGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "BotToolsExceptionGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ValueFormatExceptionGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "IdsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "NamesGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "EventLogGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "LoggingEventsTableGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ResultsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SettingGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "InMemoryStorageGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 36,
+              "result": {
+                "state": "passed",
+                "passed": 36,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ExperimentalBotToolsApiTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ExperimentalForInheritanceBotToolsApiTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ArgumentErrorTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ChoiceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "MentionableIdTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "OptionBindingTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "OptionKeyTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "OptionsSurfaceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "BotConfigLoadTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "BotConfigTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ConfigEventsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ConfigFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ConfigPropertiesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ConfigReadTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ConfigSchemaTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "PrivilegedIntentsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SecretTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "BotToolsExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ValueFormatExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "IdsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "NameComparisonTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "NameConstantTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "NameConstructorTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "NameParseTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "EventCatalogueTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "EventFieldsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "EventLogTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "LoggingSurfaceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "FlatMapTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "FoldFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "RecoverFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SuspendCatchingTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SettingAccessTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 16,
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SettingTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SettingTextAccessTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 16,
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "DataSetNameTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ErasureReportTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "InMemoryAccountLinkStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "InMemoryGuildSettingStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "InMemoryJobStateStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 14,
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "InMemoryPluginKvStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 25,
+              "result": {
+                "state": "passed",
+                "passed": 25,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "InMemorySubscriptionStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 39,
+              "result": {
+                "state": "passed",
+                "passed": 39,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "InMemoryUserDataEraserTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "StorageExceptionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "StoragePagesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "StoragePortsGateTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "StoredValuesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SuspendingAccountLinkStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SuspendingGuildSettingStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SuspendingJobStateStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 14,
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SuspendingPluginKvStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 25,
+              "result": {
+                "state": "passed",
+                "passed": 25,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SuspendingSubscriptionStoreTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 39,
+              "result": {
+                "state": "passed",
+                "passed": 39,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SuspendingUserDataEraserTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsBooleanTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsDurationTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsEnumerationTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsFailureTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsIdsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsListTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsRoundTripTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsSurfaceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsTextTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsWholeNumberTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextParserTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "OptionsJdaIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ConfigFilesIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "IdsJdaIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "JdaKtxLinkageTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "EventLogOutputIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsJdaIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ResultHelpersLinkageTest",
+              "module": "bottools-data-sqlite",
+              "testSet": "integration",
+              "tests": 29,
+              "result": {
+                "state": "passed",
+                "passed": 29,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextParserLinkageTest",
+              "module": "bottools-data-sqlite",
+              "testSet": "integration",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SerializationLinkageTest",
+              "module": "bottools-stats",
+              "testSet": "integration",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ArgumentErrorTextsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "OptionIdsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "OptionNumbersDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "OptionTextsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "BotConfigRulesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ConfigNamesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ValueFormatExceptionDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "IdsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "NameSyntaxDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "NamesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "EventFieldKeysDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "LogTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ResultsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SettingTextsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ErasureReportDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "PageLimitDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "RecordedTimeDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "StorageNamesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "StoredTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "CodecSupportDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsBooleanDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsDurationDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsEnumerationDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsIdsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsListDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsPhrasesDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsTextDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsWholeNumberDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "OptionPrivacyNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "ConfigPrivacyNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "BotToolsExceptionNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "NamesNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "EventLogNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "SettingPrivacyNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "InMemoryStorageNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "StoredValuesNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            },
+            {
+              "class": "TextCodecsNonFunctionalTest",
+              "module": "bottools-core",
+              "testSet": "nonfunctional",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-29T21:18:53Z"
+              }
+            }
+          ],
+          "other": {
+            "byModule": {
+              "build-logic": {
+                "gating": 3,
+                "component": 6,
+                "integration": 7,
+                "deterministic": 2,
+                "e2e": 4,
+                "nonfunctional": 3
+              }
+            }
+          },
+          "rowNames": {
+            "shared-vocabulary": "The shared vocabulary",
+            "access-value": "`Access`, what a definition declares",
+            "command-context": "The context a handler receives",
+            "builder-scopes": "The builder's scopes over one description",
+            "command-part": "`CommandPart` and `add`",
+            "contributions": "`commandTree` and its contributions",
+            "the-freeze": "The freeze and `CommandDefinitionFailure`",
+            "command-tree": "The immutable `CommandTree`",
+            "definition-tests": "The tests of the definitions",
+            "abi-dump-and-version": "The ABI dump and the version"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview · visit 1",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-29T05:34:03Z",
+              "to": "2026-12-29T06:07:52Z",
+              "ms": 2029000
+            },
+            {
+              "step": "interview",
+              "label": "Interview · visit 2",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-29T16:06:35Z",
+              "to": "2026-12-29T17:13:04Z",
+              "ms": 3989000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-29T17:13:04Z",
+              "to": "2026-12-29T17:13:04Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-29T17:13:04Z",
+              "to": "2026-12-29T18:01:00Z",
+              "ms": 2876000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-29T18:01:00Z",
+              "to": "2026-12-29T18:04:00Z",
+              "ms": 180000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation · visit 1",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-29T18:04:00Z",
+              "to": "2026-12-29T18:04:05Z",
+              "ms": 5000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation · visit 2",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-29T20:25:00Z",
+              "to": "2026-12-29T20:49:30Z",
+              "ms": 1470000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-29T20:49:30Z",
+              "to": "2026-12-29T20:55:30Z",
+              "ms": 360000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-29T20:55:30Z",
+              "to": "2026-12-29T21:02:30Z",
+              "ms": 420000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-29T21:02:30Z",
+              "to": "2026-12-29T21:06:08Z",
+              "ms": 218000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-29T21:06:08Z",
+              "to": "2026-12-29T21:17:14Z",
+              "ms": 666000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 3",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-29T21:17:14Z",
+              "to": "2026-12-29T21:18:53Z",
+              "ms": 99000
+            }
+          ],
+          "activeMs": 12312000,
+          "untimed": 1,
+          "rows": 12,
+          "asBuilt": {
+            "as-planned": 11,
+            "amended": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-29T20:55:30Z",
+              "findings": {
+                "test": 11,
+                "code": 0
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-29T21:06:08Z",
+              "findings": {
+                "test": 0,
+                "code": 2
+              },
+              "route": "remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "approved",
+              "at": "2026-12-29T21:18:53Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "route": null
+            }
+          ],
+          "sized": "2026-12-29T05:34:03Z",
+          "merged": null
         }
       },
       "gap": {
@@ -2860,7 +5452,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#72-definitions",
               "heading": "7.2 Definitions",
               "paragraph": "Owns. The one internal description of the commands, the scope that writes it, parts, the collector of contributions, the freeze with the model's own violations, and the tree.",
-              "hash": "3fd479f53c85"
+              "hash": "3fdf93ead999"
             }
           },
           {
@@ -2870,7 +5462,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#72-definitions",
               "heading": "7.2 Definitions",
               "paragraph": "Owns. The one internal description of the commands, the scope that writes it, parts, the collector of contributions, the freeze with the model's own violations, and the tree.",
-              "hash": "3fd479f53c85"
+              "hash": "3fdf93ead999"
             }
           },
           {
@@ -2880,7 +5472,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#72-definitions",
               "heading": "7.2 Definitions",
               "paragraph": "Owns. The one internal description of the commands, the scope that writes it, parts, the collector of contributions, the freeze with the model's own violations, and the tree.",
-              "hash": "3fd479f53c85"
+              "hash": "3fdf93ead999"
             }
           },
           {
@@ -2890,7 +5482,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#72-definitions",
               "heading": "7.2 Definitions",
               "paragraph": "Owns. The one internal description of the commands, the scope that writes it, parts, the collector of contributions, the freeze with the model's own violations, and the tree.",
-              "hash": "3fd479f53c85"
+              "hash": "3fdf93ead999"
             }
           }
         ],
@@ -2912,8 +5504,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#72-definitions"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #111; its run has not started. It starts once #110 has landed."
+        "state": "complete",
+        "summary": "#111's run: the review approved; it is not merged yet."
       }
     },
     {
@@ -3034,7 +5626,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#73-the-open-command-classes",
               "heading": "7.3 The open command classes",
               "paragraph": "Owns. The class style: the bases a consumer extends, and the one-function command.",
-              "hash": "37abdf5d6bf0"
+              "hash": "6cd91f65f4d8"
             }
           },
           {
@@ -3044,7 +5636,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#73-the-open-command-classes",
               "heading": "7.3 The open command classes",
               "paragraph": "Owns. The class style: the bases a consumer extends, and the one-function command.",
-              "hash": "37abdf5d6bf0"
+              "hash": "6cd91f65f4d8"
             }
           },
           {
@@ -3054,7 +5646,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#73-the-open-command-classes",
               "heading": "7.3 The open command classes",
               "paragraph": "Owns. The class style: the bases a consumer extends, and the one-function command.",
-              "hash": "37abdf5d6bf0"
+              "hash": "6cd91f65f4d8"
             }
           },
           {
@@ -3064,7 +5656,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#73-the-open-command-classes",
               "heading": "7.3 The open command classes",
               "paragraph": "Owns. The class style: the bases a consumer extends, and the one-function command.",
-              "hash": "37abdf5d6bf0"
+              "hash": "6cd91f65f4d8"
             }
           },
           {
@@ -3074,7 +5666,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#73-the-open-command-classes",
               "heading": "7.3 The open command classes",
               "paragraph": "Owns. The class style: the bases a consumer extends, and the one-function command.",
-              "hash": "37abdf5d6bf0"
+              "hash": "6cd91f65f4d8"
             }
           }
         ],
@@ -5157,7 +7749,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "artifact",
         "effect": "additive",
         "system": "kotlinbottools",
-        "summary": "Its public API and its ABI dump grow with each unit; what stands behind `@ExperimentalBotToolsApi` stays out of the dump. No published classpath changes: MockK is on the tests' classpath alone. The fake context joins the test fixtures, which stay unpublished until #17.",
+        "summary": "Its public API and its ABI dump grow with each unit; what stands behind `@ExperimentalBotToolsApi` stays out of the dump. A consumer meets JDA's types in five places: a reply's data, an attachment, the kinds of channel an option takes, a `Permission`, and the event behind `native`. No published classpath changes: MockK is on the tests' classpath alone. The fake context joins the test fixtures, which stay unpublished until #17.",
         "link": "consequences.md#1-published-artifacts"
       },
       {
@@ -5448,8 +8040,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "units": [
       {
         "unit": "command-options",
-        "basis": "plan",
-        "summary": "`bottools-core` gains, at Stable Core, the package `com.spartanlabs.bottools.command.option`: typed option keys whose type says whether a value is always there, ten named factories, choices, a person or a role as one type, and the sealed `ArgumentError`, with one internal reading of a value for the slash form and for typed text. The ABI dump grows from 766 to 886 lines and no line changes. Nothing takes an option until `command-definition` (#111), which this unit alone blocks, and the units after it. No other module, build file or dependency changes, and nothing is published.",
+        "basis": "as-built",
+        "summary": "`bottools-core` gains, at Stable Core, the package `com.spartanlabs.bottools.command.option`: typed option keys whose type says whether a value is always there, ten named factories, choices, a person or a role as one type, and the sealed `ArgumentError`, with one internal reading of a value for the slash form and for typed text. The ABI dump grows from 766 to 886 lines and none of its earlier lines changes. Nothing takes an option until `command-definition` (#111), which waited for this unit alone, and the units after it. No other module, build file or dependency changes, and nothing is published.",
         "release": {
           "bump": "none",
           "version": "1.0.0-SNAPSHOT",
@@ -5457,10 +8049,47 @@ window.dashboardLive&&window.dashboardLive("plan",
           "note": "`bottools-core` has never been released: the options reach consumers with its first release, and this unit publishes nothing"
         },
         "source": "110-command-options/consequences.md §1 to §6",
-        "link": "110-command-options/consequences.md#1-published-artifacts"
+        "link": "110-command-options/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "The build job runs 91 new cases, not 87.",
+            "why": "Four cases were added to close gaps that Quality Review 1 found in the tests.",
+            "when": "#110 landing",
+            "ref": "110-command-options/final-implementation.md#more-test-cases-than-the-plan-lists"
+          },
+          {
+            "what": "The phase's consequences count the kinds of channel among the places where a consumer meets JDA's types, and #64's consequences carry a dated note on `mapFailure`.",
+            "why": "The plan named dated notes in the two designs alone.",
+            "when": "#110 landing",
+            "ref": "110-command-options/consequences.md#23-documents-and-boards"
+          }
+        ]
+      },
+      {
+        "unit": "command-definition",
+        "basis": "plan",
+        "summary": "`bottools-core` gains, at Stable Core, the package `com.spartanlabs.bottools.command` with its `access`, `context` and `definition`, and the marker `BotToolsDsl`: the words of an invocation, `Access`, the two contexts a handler receives, the builder's scopes with ready-made parts, and one freeze that gives an immutable `CommandTree` or every problem at once. The ABI dump grows from 886 to 1099 lines and no line changes. `command-classes` (#112) and `command-access` (#114), which wait for this unit alone, can start then. Nothing runs a command until `command-dispatcher` (#120). No other module, build file or dependency changes, and nothing is published.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "`bottools-core` has never been released: the definitions reach consumers with its first release, and this unit publishes nothing"
+        },
+        "source": "111-command-definition/consequences.md §1 to §6",
+        "link": "111-command-definition/consequences.md#1-published-artifacts"
       }
     ],
-    "changes": [],
+    "changes": [
+      {
+        "unit": "command-options",
+        "when": "#110 landing",
+        "entry": "downstream.0",
+        "system": "command-model",
+        "what": "A consumer meets JDA's types in five places, not four: the kinds of channel an option takes, `ChannelType`, are the fifth.",
+        "why": "The design's list of where JDA is visible left them out. It carries a dated note of 2026-12-29 on it.",
+        "ref": "architecture.md#51-packages"
+      }
+    ],
     "source": "consequences.md",
     "link": "consequences.md#1-published-artifacts"
   },
@@ -5752,6 +8381,9 @@ window.dashboardLive&&window.dashboardLive("plan",
       "configuration": "../../../dashboards/configuration/index.html",
       "logging-events": "../../../dashboards/logging-events/index.html"
     }
+  },
+  "issueBoards": {
+    "64": "../4-phase-2-core-foundation/64-failure-foundations/dashboard.html"
   }
 }
 );

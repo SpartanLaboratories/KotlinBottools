@@ -3182,6 +3182,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     "repoBoard": "../../../dashboards/index.html"
   },
   "issueBoards": {
+    "4": "../4-phase-2-core-foundation/dashboard.html",
     "39": "27-rewrite-bottools-and-the-private-repositories/39-workspace-tools/dashboard.html",
     "40": "27-rewrite-bottools-and-the-private-repositories/40-rewrites/dashboard.html",
     "41": "27-rewrite-bottools-and-the-private-repositories/41-residual-measurement/dashboard.html",

@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-29T17:12:10Z",
+  "generated": "2026-12-29T22:34:56Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "5ba6990"
+    "sha": "df58d5f"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -607,7 +607,7 @@ window.dashboardLive&&window.dashboardLive("board",
         "pr": 61,
         "merge": "24d579d73e4191c581b318b95338f71532ab3ea0",
         "version": null,
-        "date": "2026-12-06"
+        "date": "2026-12-05"
       },
       "reconciliation": {
         "state": "as-built",
@@ -1841,23 +1841,23 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "0 of 21 units landed; #110 complete, awaiting its landing; #111 up next.",
+      "detail": "1 of 21 units landed; #111 complete, awaiting its landing; #112 up next.",
       "since": "2026-12-28T23:24:28Z",
-      "updated": "2026-12-29T03:27:34Z",
+      "updated": "2026-12-29T21:18:53Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
-        "state": "planned",
-        "landed": 0,
+        "state": "partial",
+        "landed": 1,
         "total": 21
       },
       "active": false,
       "chain": {
         "total": 21,
-        "landed": 0,
+        "landed": 1,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -1865,17 +1865,17 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 110,
-            "slug": "command-options",
+            "issue": 111,
+            "slug": "command-definition",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 111,
-          "slug": "command-definition",
+          "issue": 112,
+          "slug": "command-classes",
           "blockedBy": [
             {
-              "issue": 110
+              "issue": 111
             }
           ]
         },
@@ -1884,13 +1884,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 1,
             "issue": 110,
             "name": "Command options",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 2,
             "issue": 111,
             "name": "Command definitions",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 3,
@@ -3449,12 +3449,12 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "board": "1-bottools-consolidation/5-phase-3-command-model/110-command-options/dashboard.html",
       "folder": "1-bottools-consolidation/5-phase-3-command-model/110-command-options/",
-      "branch": "feat/issue-110-command-options",
+      "branch": null,
       "system": "command-model",
-      "step": "document",
-      "detail": "Document: 7 of 7 stages done; every stage done.",
-      "since": "2026-12-29T04:31:40Z",
-      "updated": "2026-12-29T04:49:30Z",
+      "step": "landed",
+      "detail": "Landed in PR #132.",
+      "since": "2026-12-29T05:04:21Z",
+      "updated": "2026-12-29T05:04:21Z",
       "qa": [
         {
           "pass": 1,
@@ -3490,15 +3490,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "complete",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 132,
+        "merge": "49de9f355a887e89abf6bb86895eeca8dbc98e00",
+        "version": null,
+        "date": "2026-12-29"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Command model",
       "run": {
         "visits": [
@@ -3569,19 +3574,45 @@ window.dashboardLive&&window.dashboardLive("board",
             "step": "document",
             "label": "Document · visit 1",
             "family": "landing",
-            "shade": 50,
+            "shade": 0,
             "from": "2026-12-29T03:27:34Z",
             "to": "2026-12-29T04:26:19Z",
             "ms": 3525000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-29T04:31:40Z",
+            "to": "2026-12-29T04:51:25Z",
+            "ms": 1185000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-29T04:51:25Z",
+            "to": "2026-12-29T04:52:21Z",
+            "ms": 56000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-29T04:52:21Z",
+            "to": "2026-12-29T04:59:07Z",
+            "ms": 406000
           }
         ],
-        "activeMs": 13277000,
+        "activeMs": 14924000,
         "untimed": 2,
         "rows": 11,
         "asBuilt": {
-          "as-planned": 9,
-          "amended": 1,
-          "pending": 1
+          "as-planned": 10,
+          "amended": 1
         },
         "qa": [
           {
@@ -3606,7 +3637,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-28T23:24:28Z",
-        "merged": null
+        "merged": "2026-12-29T04:59:07Z"
       },
       "group": "5",
       "order": 1
@@ -3644,26 +3675,227 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-bottools-consolidation/5-phase-3-command-model/111-command-definition/dashboard.html",
+      "folder": "1-bottools-consolidation/5-phase-3-command-model/111-command-definition/",
+      "branch": "feat/issue-111-command-definition",
       "system": "command-model",
-      "step": null,
-      "detail": "Filed as #111; its run has not started. It starts once #110 has landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-29T21:18:53Z",
+      "updated": "2026-12-29T22:33:45Z",
+      "qa": [
         {
-          "issue": 110
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-29",
+          "at": "2026-12-29T20:55:30Z",
+          "findings": {
+            "test": 11,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 10
+          },
+          "route": "remediation",
+          "note": "The code review has no finding, and all 1007 tests that ran passed, in 141 classes. The eleven findings, one of them minor, all ask for work on the tests: ready-made parts combined with inherited settings, with siblings and with other faults; guarantees that only the documentation states; and clearer names."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-29",
+          "at": "2026-12-29T21:06:08Z",
+          "findings": {
+            "test": 0,
+            "code": 2
+          },
+          "severity": {
+            "minor": 0,
+            "other": 2
+          },
+          "route": "remediation",
+          "note": "The test audit is clean, and all eleven earlier findings are closed. The code review asks for two things, neither in the main code: the case in which many threads close one seal rarely notices a seal that is not atomic, and one sentence of the as-built record is not true of two gating cases. All 1024 tests that ran passed, in 143 classes."
+        },
+        {
+          "pass": 3,
+          "verdict": "approved",
+          "date": "2026-12-29",
+          "at": "2026-12-29T21:18:53Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "note": "Neither the test audit nor the code review has a finding. The seal case failed in 20 of 20 runs against each of two seals that are not atomic, and never against the real one. All 1024 tests of the changed module and the two that depend on it passed, in 143 classes."
         }
       ],
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Command model",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-29T05:34:03Z",
+            "to": "2026-12-29T06:07:52Z",
+            "ms": 2029000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-29T16:06:35Z",
+            "to": "2026-12-29T17:13:04Z",
+            "ms": 3989000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-29T17:13:04Z",
+            "to": "2026-12-29T17:13:04Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-29T17:13:04Z",
+            "to": "2026-12-29T18:01:00Z",
+            "ms": 2876000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-29T18:01:00Z",
+            "to": "2026-12-29T18:04:00Z",
+            "ms": 180000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 1",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-29T18:04:00Z",
+            "to": "2026-12-29T18:04:05Z",
+            "ms": 5000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation · visit 2",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-29T20:25:00Z",
+            "to": "2026-12-29T20:49:30Z",
+            "ms": 1470000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T20:49:30Z",
+            "to": "2026-12-29T20:55:30Z",
+            "ms": 360000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-29T20:55:30Z",
+            "to": "2026-12-29T21:02:30Z",
+            "ms": 420000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T21:02:30Z",
+            "to": "2026-12-29T21:06:08Z",
+            "ms": 218000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-29T21:06:08Z",
+            "to": "2026-12-29T21:17:14Z",
+            "ms": 666000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T21:17:14Z",
+            "to": "2026-12-29T21:18:53Z",
+            "ms": 99000
+          }
+        ],
+        "activeMs": 12312000,
+        "untimed": 1,
+        "rows": 12,
+        "asBuilt": {
+          "as-planned": 11,
+          "amended": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-29T20:55:30Z",
+            "findings": {
+              "test": 11,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-29T21:06:08Z",
+            "findings": {
+              "test": 0,
+              "code": 2
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "approved",
+            "at": "2026-12-29T21:18:53Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-29T05:34:03Z",
+        "merged": null
+      },
       "group": "5",
       "order": 2
     },
@@ -3701,10 +3933,16 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #112; its run has not started. It starts once #111 has landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 111
+        }
+      ],
       "systemName": "Command model",
       "run": null,
       "group": "5",
@@ -10859,7 +11097,8 @@ window.dashboardLive&&window.dashboardLive("board",
       "title": "Three links in the Kotlin 2.5 consumers research lead to files that are not there",
       "labels": [],
       "created": "2026-12-29",
-      "system": null
+      "system": null,
+      "unassigned": true
     },
     {
       "issue": 134,
@@ -10951,6 +11190,549 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "created": "2026-10-20",
       "system": "kotlinbottools"
+    }
+  ],
+  "issues": [
+    {
+      "issue": 1,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 2,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-10-20",
+      "closedAt": "2026-11-17"
+    },
+    {
+      "issue": 3,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-10-20",
+      "closedAt": "2026-12-05"
+    },
+    {
+      "issue": 4,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-10-20",
+      "closedAt": "2026-12-25"
+    },
+    {
+      "issue": 5,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 6,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 7,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 8,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 9,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 10,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 11,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 12,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 13,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 14,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 15,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 16,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 17,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 18,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 19,
+      "state": "OPEN",
+      "created": "2026-10-20"
+    },
+    {
+      "issue": 20,
+      "state": "CLOSED",
+      "stateReason": "NOT_PLANNED",
+      "created": "2026-11-11",
+      "closedAt": "2026-11-11",
+      "title": "Placeholder for pull request 20: docs: add the consolidation plans and the Phase 0 history-rewrite design"
+    },
+    {
+      "issue": 21,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-08",
+      "closedAt": "2026-11-08"
+    },
+    {
+      "issue": 22,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-08",
+      "closedAt": "2026-11-10"
+    },
+    {
+      "issue": 23,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-08",
+      "closedAt": "2026-11-11"
+    },
+    {
+      "issue": 24,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-08",
+      "closedAt": "2026-11-12"
+    },
+    {
+      "issue": 25,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-08",
+      "closedAt": "2026-11-13"
+    },
+    {
+      "issue": 26,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-08",
+      "closedAt": "2026-11-13"
+    },
+    {
+      "issue": 27,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-08",
+      "closedAt": "2026-11-16"
+    },
+    {
+      "issue": 28,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-08",
+      "closedAt": "2026-11-17"
+    },
+    {
+      "issue": 29,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-08",
+      "closedAt": "2026-12-05",
+      "title": "Adopt the organization's Dokka and project site standard"
+    },
+    {
+      "issue": 30,
+      "state": "CLOSED",
+      "stateReason": "NOT_PLANNED",
+      "created": "2026-11-11",
+      "closedAt": "2026-11-11",
+      "title": "Placeholder for pull request 30: docs: record the Phase 0 preparation unit"
+    },
+    {
+      "issue": 31,
+      "state": "CLOSED",
+      "stateReason": "NOT_PLANNED",
+      "created": "2026-11-11",
+      "closedAt": "2026-11-11",
+      "title": "Placeholder for pull request 31: docs: record the transfer rehearsal unit"
+    },
+    {
+      "issue": 33,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-11",
+      "closedAt": "2026-12-05",
+      "title": "Library ships a logging backend: logback-classic is an implementation dependency"
+    },
+    {
+      "issue": 39,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-13",
+      "closedAt": "2026-11-15"
+    },
+    {
+      "issue": 40,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-13",
+      "closedAt": "2026-11-15"
+    },
+    {
+      "issue": 41,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-13",
+      "closedAt": "2026-11-16"
+    },
+    {
+      "issue": 42,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-13",
+      "closedAt": "2026-11-16"
+    },
+    {
+      "issue": 47,
+      "state": "CLOSED",
+      "stateReason": "NOT_PLANNED",
+      "created": "2026-11-16",
+      "closedAt": "2026-12-26",
+      "title": "Workspace clone tools: the deletion and move-back requests carry the replacement's check sentences"
+    },
+    {
+      "issue": 56,
+      "state": "OPEN",
+      "created": "2026-11-21"
+    },
+    {
+      "issue": 57,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-21",
+      "closedAt": "2026-12-05",
+      "title": "Set a Java floor apart from the toolchain"
+    },
+    {
+      "issue": 58,
+      "state": "OPEN",
+      "created": "2026-11-21"
+    },
+    {
+      "issue": 60,
+      "state": "OPEN",
+      "created": "2026-12-05"
+    },
+    {
+      "issue": 64,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-13"
+    },
+    {
+      "issue": 65,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-22"
+    },
+    {
+      "issue": 66,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-22"
+    },
+    {
+      "issue": 67,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-22"
+    },
+    {
+      "issue": 68,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-23"
+    },
+    {
+      "issue": 69,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-24"
+    },
+    {
+      "issue": 70,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-25"
+    },
+    {
+      "issue": 71,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-24"
+    },
+    {
+      "issue": 72,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-06",
+      "closedAt": "2026-12-25"
+    },
+    {
+      "issue": 74,
+      "state": "OPEN",
+      "created": "2026-12-13"
+    },
+    {
+      "issue": 76,
+      "state": "OPEN",
+      "created": "2026-12-22"
+    },
+    {
+      "issue": 79,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-23",
+      "closedAt": "2026-12-28",
+      "title": "The published POM's SCM connection uses git://, which GitHub no longer serves"
+    },
+    {
+      "issue": 83,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-24",
+      "closedAt": "2026-12-27"
+    },
+    {
+      "issue": 85,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-24",
+      "closedAt": "2026-12-27",
+      "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens"
+    },
+    {
+      "issue": 89,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-24",
+      "closedAt": "2026-12-28"
+    },
+    {
+      "issue": 91,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-25",
+      "closedAt": "2026-12-27"
+    },
+    {
+      "issue": 94,
+      "state": "OPEN",
+      "created": "2026-12-25"
+    },
+    {
+      "issue": 96,
+      "state": "OPEN",
+      "created": "2026-12-26"
+    },
+    {
+      "issue": 97,
+      "state": "OPEN",
+      "created": "2026-12-26"
+    },
+    {
+      "issue": 98,
+      "state": "OPEN",
+      "created": "2026-12-26"
+    },
+    {
+      "issue": 99,
+      "state": "OPEN",
+      "created": "2026-12-26"
+    },
+    {
+      "issue": 100,
+      "state": "OPEN",
+      "created": "2026-12-26"
+    },
+    {
+      "issue": 101,
+      "state": "OPEN",
+      "created": "2026-12-26"
+    },
+    {
+      "issue": 102,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-26",
+      "closedAt": "2026-12-28",
+      "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads"
+    },
+    {
+      "issue": 104,
+      "state": "OPEN",
+      "created": "2026-12-27"
+    },
+    {
+      "issue": 108,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 110,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-28",
+      "closedAt": "2026-12-29"
+    },
+    {
+      "issue": 111,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 112,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 113,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 114,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 115,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 116,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 117,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 118,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 119,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 120,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 121,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 122,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 123,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 124,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 125,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 126,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 127,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 128,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 129,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 130,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 131,
+      "state": "OPEN",
+      "created": "2026-12-28"
+    },
+    {
+      "issue": 134,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 136,
+      "state": "OPEN",
+      "created": "2026-12-29"
     }
   ]
 }

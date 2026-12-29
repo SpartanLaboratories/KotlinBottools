@@ -8,7 +8,7 @@
   "title": "Command options",
   "issueTitle": "Phase 3 · 1 — Command options: typed keys, their factories and the binding of one value",
   "function": "Nothing in `bottools-core` describes an argument of a command. The old `Option` took its type as a word, read any word it did not know as a text, and every slash option reached its handler as text. This run adds the `com.spartanlabs.bottools.command.option` package: typed option keys that say whether a value is always there; a named factory for each of Discord's option types, and `textOption` over a core `TextParser`, with their choices, ranges, lengths and defaults; ids as the values of a person, a role and a channel; one pure binding of a raw value to an option's type, for the slash form and for typed text; and `ArgumentError`, the sealed set of an argument's failures. Component tests cover the factories and deterministic tables the binding. Unit 1 of #5, the command model, with the version kept at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-28T23:24:28Z",
   "parent": {
     "issue": 5,
@@ -21,7 +21,656 @@
     "sha": "f60d01d9ce55a22542be09e6586988f234a37b68",
     "date": "2026-12-28"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "49de9f355a887e89abf6bb86895eeca8dbc98e00",
+    "merge": "49de9f355a887e89abf6bb86895eeca8dbc98e00",
+    "pr": 132,
+    "date": "2026-12-29",
+    "at": "2026-12-29T04:59:07Z",
+    "footprint": {
+      "computed": {
+        "base": "f60d01d",
+        "merge": "49de9f3",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 67,
+        "add": 39190,
+        "del": 1405,
+        "byKind": {
+          "code": {
+            "files": 10,
+            "add": 1074,
+            "del": 0
+          },
+          "tests": {
+            "files": 14,
+            "add": 1439,
+            "del": 0
+          },
+          "dump": {
+            "files": 1,
+            "add": 120,
+            "del": 0
+          },
+          "documents": {
+            "files": 10,
+            "add": 2581,
+            "del": 5
+          },
+          "boards": {
+            "files": 32,
+            "add": 33976,
+            "del": 1400
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 39,
+          "add": 36540,
+          "del": 1403,
+          "kinds": {
+            "documents": 2567,
+            "boards": 35376
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 22,
+              "add": 29277,
+              "del": 1167,
+              "kinds": {
+                "documents": 2567,
+                "boards": 27877
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 16,
+                  "add": 25248,
+                  "del": 663,
+                  "kinds": {
+                    "documents": 2567,
+                    "boards": 23344
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/",
+                      "files": 11,
+                      "add": 24581,
+                      "del": 627,
+                      "kinds": {
+                        "documents": 2557,
+                        "boards": 22651
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/",
+                      "files": 1,
+                      "add": 6,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 6
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/94-bottools-and-magicbot/",
+                  "files": 3,
+                  "add": 57,
+                  "del": 57,
+                  "kinds": {
+                    "boards": 114
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 17,
+              "add": 7263,
+              "del": 236,
+              "kinds": {
+                "boards": 7499
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/command-model/",
+                  "files": 4,
+                  "add": 6407,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 6407
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/settings/",
+                  "files": 4,
+                  "add": 184,
+                  "del": 52,
+                  "kinds": {
+                    "boards": 236
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/storage/",
+                  "files": 4,
+                  "add": 76,
+                  "del": 56,
+                  "kinds": {
+                    "boards": 132
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 25,
+          "add": 2633,
+          "del": 0,
+          "kinds": {
+            "code": 1074,
+            "tests": 1439,
+            "dump": 120
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 24,
+              "add": 2513,
+              "del": 0,
+              "kinds": {
+                "code": 1074,
+                "tests": 1439
+              },
+              "system": null,
+              "systems": 1,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 14,
+                  "add": 1439,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 1439
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 14,
+                      "add": 1439,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 1439
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 10,
+                  "add": 1074,
+                  "del": 0,
+                  "kinds": {
+                    "code": 1074
+                  },
+                  "system": "command-model",
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 10,
+                      "add": 1074,
+                      "del": 0,
+                      "kinds": {
+                        "code": 1074
+                      },
+                      "system": "command-model"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "bottools-core/api/",
+              "files": 1,
+              "add": 120,
+              "del": 0,
+              "kinds": {
+                "dump": 120
+              },
+              "system": null
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options/dashboard.html",
+          "add": 9301,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/command-model/index.html",
+          "add": 4425,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options/plan.js",
+          "add": 3582,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options/plan.json",
+          "add": 3579,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options/plan.md",
+          "add": 2119,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/dashboard.html",
+          "add": 1855,
+          "del": 208,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/plan.js",
+          "add": 1855,
+          "del": 208,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/plan.json",
+          "add": 1855,
+          "del": 208,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/command-model/content.json",
+          "add": 1830,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 1324,
+          "del": 149,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 1324,
+          "del": 149,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 1324,
+          "del": 149,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 298,
+          "del": 64,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionValues.kt",
+          "add": 293,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 259,
+          "del": 27,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 219,
+          "del": 12,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 219,
+          "del": 12,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 219,
+          "del": 12,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options/consequences.md",
+          "add": 216,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options/final-implementation.md",
+          "add": 207,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt",
+          "add": 199,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/OptionKeyTest.kt",
+          "add": 174,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/OptionBindingTest.kt",
+          "add": 168,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/option/OptionTextsDeterministicTest.kt",
+          "add": 156,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/command-model/workspace.dsl",
+          "add": 141,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/option/OptionNumbersDeterministicTest.kt",
+          "add": 129,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "add": 120,
+          "del": 0,
+          "bin": false,
+          "kind": "dump",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/settings/index.html",
+          "add": 92,
+          "del": 26,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/option/OptionIdsDeterministicTest.kt",
+          "add": 117,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/command/option/OptionsGatingTest.kt",
+          "add": 117,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/ArgumentError.kt",
+          "add": 110,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKey.kt",
+          "add": 103,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/command/option/OptionPrivacyNonFunctionalTest.kt",
+          "add": 95,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/settings/content.json",
+          "add": 80,
+          "del": 15,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/ArgumentErrorTest.kt",
+          "add": 93,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/command/option/OptionsJdaIntegrationTest.kt",
+          "add": 82,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/RawValue.kt",
+          "add": 79,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/OptionsSurfaceTest.kt",
+          "add": 79,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/option/ArgumentErrorTextsDeterministicTest.kt",
+          "add": 76,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/MentionableId.kt",
+          "add": 71,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionSpec.kt",
+          "add": 71,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/support/bottools/command/option/BoundOptions.kt",
+          "add": 68,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/storage/index.html",
+          "add": 38,
+          "del": 28,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKind.kt",
+          "add": 55,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/Choice.kt",
+          "add": 53,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 23,
+          "del": 21,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/MentionableIdTest.kt",
+          "add": 43,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/ChoiceTest.kt",
+          "add": 42,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/storage/content.json",
+          "add": 25,
+          "del": 16,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionBinding.kt",
+          "add": 40,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        }
+      ],
+      "rest": {
+        "files": 17,
+        "add": 148,
+        "del": 101
+      }
+    }
+  },
   "systems": [
     {
       "slug": "command-model",
@@ -33,10 +682,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-29T04:31:40Z",
-    "updated": "2026-12-29T04:49:30Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-29T05:04:21Z",
+    "updated": "2026-12-29T05:04:21Z",
+    "detail": "Landed in PR #132.",
     "steps": [
       "sizing",
       "interview",
@@ -51,9 +700,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -298,9 +945,8 @@
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-29T04:49:30Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-29T05:04:21Z"
     },
     "history": {
       "sizing": [
@@ -903,6 +1549,98 @@
               "answered": "2026-12-29T04:31:40Z"
             }
           ]
+        },
+        {
+          "since": "2026-12-29T04:31:40Z",
+          "ended": "2026-12-29T04:51:25Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-29T04:49:30Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-29T03:27:58Z",
+                "finished": "2026-12-29T03:39:19Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-29T03:39:19Z",
+                "finished": "2026-12-29T03:55:14Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "started": "2026-12-29T03:55:14Z",
+                "finished": "2026-12-29T03:55:57Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-29T03:55:57Z",
+                "finished": "2026-12-29T04:31:51Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-29T04:25:27Z",
+                "finished": "2026-12-29T04:26:15Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-29T04:33:28Z",
+                "finished": "2026-12-29T04:45:06Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-29T04:45:06Z",
+                "finished": "2026-12-29T04:49:30Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-29T04:51:25Z",
+          "ended": "2026-12-29T04:52:21Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-29T04:51:25Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-29T04:52:21Z",
+          "ended": "2026-12-29T05:04:21Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-29T05:00:28Z"
+          },
+          "detail": "Landed in PR #132."
         }
       ]
     },
@@ -1097,6 +1835,13 @@
       "date": "2026-12-29",
       "ref": "plan.md",
       "note": "six stages, from texts and the keys to a last one that proves the module and the API reference, with the consequences; the plan adds the options it weighed on a factory that throws, an option kind of an application's own, a parser's exception, a length on `textOption`, the library's own kinds of channel, how the binding reads, the range in a failure, the tests, a table row for logging, the sealed base and a source of suggestions"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-29",
+      "ref": "PR #132",
+      "note": "merged as 49de9f3"
     }
   ],
   "trail": [
@@ -1264,6 +2009,22 @@
       "date": "2026-12-29",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Landed in PR #132, merge 49de9f3",
+      "ref": "PR #132"
     }
   ],
   "rows": [
@@ -1311,24 +2072,6 @@
           "link": "../../research/idiomatic-kotlin-api-shape.md#f3-option-access-practice-inference"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`Option<T>` and `OptionalOption<T>` were built over the sealed `OptionKey<T>`. A key cannot be changed: each presence call gives a new one.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Neither kind of key defines an equality of its own, so two options declared alike are two keys.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A key shows its name, its description and its `OptionKind`. Its bounds, choices and default stay in an internal description, and its printed text leaves the default out.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1404,6 +2147,24 @@
         ],
         "source": "plan.md §5.3, §6.1, §6.2, §8.3, §9",
         "link": "plan.md#53-the-keys"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`Option<T>` and `OptionalOption<T>` were built over the sealed `OptionKey<T>`. A key cannot be changed: each presence call gives a new one.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Neither kind of key defines an equality of its own, so two options declared alike are two keys.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A key shows its name, its description and its `OptionKind`. Its bounds, choices and default stay in an internal description, and its printed text leaves the default out.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1449,32 +2210,6 @@
           "source": "plan.md §5.10"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Eleven functions under ten names were built, from `stringOption` to `attachmentOption`, with `integerOption` in two overloads.",
-            "state": "as-planned"
-          },
-          {
-            "text": "None of the eleven is `inline` or `reified`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`integerOption` gives a `Long`, and its overload with a range of `Int` gives an `Int`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Without bounds of its own, an option takes Discord's lengths and numbers, read from the constants of JDA's `OptionData`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A factory checks nothing in the call, so a faulty definition makes a key too.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1590,6 +2325,32 @@
         ],
         "source": "plan.md §5.4, §5.10, §6.6, §8.2, §9",
         "link": "plan.md#54-the-factories"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Eleven functions under ten names were built, from `stringOption` to `attachmentOption`, with `integerOption` in two overloads.",
+            "state": "as-planned"
+          },
+          {
+            "text": "None of the eleven is `inline` or `reified`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`integerOption` gives a `Long`, and its overload with a range of `Int` gives an `Int`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Without bounds of its own, an option takes Discord's lengths and numbers, read from the constants of JDA's `OptionData`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A factory checks nothing in the call, so a faulty definition makes a key too.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1643,28 +2404,6 @@
           "source": "plan.md §5.5"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`textOption` was built over a core `TextParser` and gives the value the parser reads.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The parser is handed the text as it was given, untrimmed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A refused text became an `Unparseable` with the phrase of the parser's own failure, or with `a valid value` where that failure is of another type.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The text Discord is given for a choice of a parsed option is the choice's name.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1751,6 +2490,28 @@
         ],
         "source": "plan.md §5.5, §6.6, §6.8, §8.3, §9",
         "link": "plan.md#55-text-read-by-a-parser"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`textOption` was built over a core `TextParser` and gives the value the parser reads.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The parser is handed the text as it was given, untrimmed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A refused text became an `Unparseable` with the phrase of the parser's own failure, or with `a valid value` where that failure is of another type.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The text Discord is given for a choice of a parsed option is the choice's name.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1796,28 +2557,6 @@
           "source": "plan.md §4"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The choices, the range, the length, the kinds of channel and the greedy last text were built as parameters of the factories that have them.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`Choice(name, value)` was built, with equality by both.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`optional()` and `default(value)` were built on `Option`, and `orInvoker()` on an option that takes a person alone.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each call replaces what the one before it said, so the last one decides.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1917,6 +2656,28 @@
         ],
         "source": "plan.md §5.6, §5.8, §6.3, §6.7, §9",
         "link": "plan.md#56-refinements"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The choices, the range, the length, the kinds of channel and the greedy last text were built as parameters of the factories that have them.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`Choice(name, value)` was built, with equality by both.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`optional()` and `default(value)` were built on `Option`, and `orInvoker()` on an option that takes a person alone.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each call replaces what the one before it said, so the last one decides.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1962,28 +2723,6 @@
           "source": "plan.md §5.2"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`userOption`, `roleOption` and `channelOption` give a `UserId`, a `RoleId` and a `ChannelId`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`mentionableOption` gives the sealed `MentionableId`, a `User` or a `Role`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`attachmentOption` gives the `Message.Attachment` it was handed, the same instance.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`channelOption` takes a set of JDA's `ChannelType`. A channel whose kind is not known is accepted.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2071,6 +2810,28 @@
         ],
         "source": "plan.md §5.2, §5.7, §5.8, §6.4, §8.5",
         "link": "plan.md#57-ids-as-values"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`userOption`, `roleOption` and `channelOption` give a `UserId`, a `RoleId` and a `ChannelId`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`mentionableOption` gives the sealed `MentionableId`, a `User` or a `Role`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`attachmentOption` gives the `Message.Attachment` it was handed, the same instance.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`channelOption` takes a set of JDA's `ChannelType`. A channel whose kind is not known is accepted.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2133,32 +2894,6 @@
           "source": "plan.md §4"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "One internal function, `bind`, was built. It reads a typed value, a sent one or nothing, and returns a `Result`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Typed whole numbers, yes or no, and ids go through the codecs of `TextCodecs`, and no file of theirs changed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The grammar of a typed decimal number was written beside the number option's way of reading, and is private to it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A choice is looked for by the exact text Discord sends, then by its name in any ASCII case, then by that text in any ASCII case, then by its value.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Where a person or a role can be given, only a mention is read, and a bare id is refused.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2268,6 +3003,32 @@
         ],
         "source": "plan.md §3, §5.8, §6.8 to §6.10, §8.4, §9",
         "link": "plan.md#58-binding-one-value"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "One internal function, `bind`, was built. It reads a typed value, a sent one or nothing, and returns a `Result`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Typed whole numbers, yes or no, and ids go through the codecs of `TextCodecs`, and no file of theirs changed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The grammar of a typed decimal number was written beside the number option's way of reading, and is private to it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A choice is looked for by the exact text Discord sends, then by its name in any ASCII case, then by that text in any ASCII case, then by its value.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Where a person or a role can be given, only a mention is read, and a bare id is refused.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2313,28 +3074,6 @@
           "source": "plan.md §5.9"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`ArgumentError` was built sealed, with its seven kinds: `Missing`, `Unparseable`, `OutOfRange`, `NotAChoice`, `TooMany`, `UnclosedQuote` and `UnknownSubcommand`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The option's key, the bounds as numbers and the names of the choices are properties of the failures they belong to.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each message is one English text for a log, and a test pins every one word for word.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No failure holds what was typed, neither in its message nor in a property, and none has a cause.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2429,6 +3168,28 @@
         ],
         "source": "plan.md §5.9, §6.5, §8.3, §8.6, §9",
         "link": "plan.md#59-the-failures-of-an-argument"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`ArgumentError` was built sealed, with its seven kinds: `Missing`, `Unparseable`, `OutOfRange`, `NotAChoice`, `TooMany`, `UnclosedQuote` and `UnknownSubcommand`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The option's key, the bounds as numbers and the names of the choices are properties of the failures they belong to.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each message is one English text for a log, and a test pins every one word for word.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No failure holds what was typed, neither in its message nor in a property, and none has a cause.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2472,61 +3233,6 @@
           "source": "plan.md §8.8"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "91 cases were added in 13 classes across five sets: 5 gating, 35 component, 44 deterministic, 4 integration and 3 nonfunctional. The four beyond the plan answer Quality Review 1.",
-            "state": "amended",
-            "ref": "final-implementation.md#deviations",
-            "excerpt": {
-              "ref": "final-implementation.md#deviations",
-              "heading": "Deviations",
-              "paragraph": "The code of the main files, the ABI dump, the README, the changelog and the contributing guide are as the plan states them. The KDoc says more; two main files and the tests' support file hold more comments than the listings; the tests hold four cases more than plan §8 lists; one case leaves out a kind of failure; ten cases have other names; and the commit has another subject.",
-              "hash": "52ecd816588a"
-            }
-          },
-          {
-            "text": "No test uses a mock.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`OptionPrivacyNonFunctionalTest` checks with three cases that no failure holds what was typed and that no key prints its default.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Only the suites of `bottools-core` ran. They pass with 867 tests in 121 classes.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The gating class has 5 cases, not 3: one shows what stands in when nothing is given, the other that an option with choices takes a choice by its name and refuses another text.",
-            "why": "Every way a value is decided then has a case in the quick smoke check.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`OptionTextsDeterministicTest` has 13 cases, not 11: a choice's name is matched in any case of its ASCII letters alone, and a choice of `0.0` is found by `0` and not by `-0`.",
-            "why": "Both are stated behaviour that no planned case shows.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#deviations"
-          },
-          {
-            "what": "Two cases assert more: two roles of different ids are not equal, and the copy of the choices is shown for each of the five factories that take choices, not for `stringOption` alone.",
-            "why": "The planned cases left these without a test.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The ten cases of the messages, in `ArgumentErrorTextsDeterministicTest`, have names other than the plan's. What they assert is as planned.",
-            "why": "Each name now states the behaviour it checks.",
-            "when": "at the Correction, answering Quality Review 1",
-            "ref": "final-implementation.md#deviations"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2616,6 +3322,61 @@
         ],
         "source": "plan.md §8",
         "link": "plan.md#8-the-tests"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "91 cases were added in 13 classes across five sets: 5 gating, 35 component, 44 deterministic, 4 integration and 3 nonfunctional. The four beyond the plan answer Quality Review 1.",
+            "state": "amended",
+            "ref": "final-implementation.md#deviations",
+            "excerpt": {
+              "ref": "final-implementation.md#deviations",
+              "heading": "Deviations",
+              "paragraph": "The code of the main files, the ABI dump, the README, the changelog and the contributing guide are as the plan states them. The KDoc says more; two main files and the tests' support file hold more comments than the listings; the tests hold four cases more than plan §8 lists; one case leaves out a kind of failure; ten cases have other names; and the commit has another subject.",
+              "hash": "52ecd816588a"
+            }
+          },
+          {
+            "text": "No test uses a mock.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`OptionPrivacyNonFunctionalTest` checks with three cases that no failure holds what was typed and that no key prints its default.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Only the suites of `bottools-core` ran. They pass with 867 tests in 121 classes.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The gating class has 5 cases, not 3: one shows what stands in when nothing is given, the other that an option with choices takes a choice by its name and refuses another text.",
+            "why": "Every way a value is decided then has a case in the quick smoke check.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`OptionTextsDeterministicTest` has 13 cases, not 11: a choice's name is matched in any case of its ASCII letters alone, and a choice of `0.0` is found by `0` and not by `-0`.",
+            "why": "Both are stated behaviour that no planned case shows.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#deviations"
+          },
+          {
+            "what": "Two cases assert more: two roles of different ids are not equal, and the copy of the choices is shown for each of the five factories that take choices, not for `stringOption` alone.",
+            "why": "The planned cases left these without a test.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The ten cases of the messages, in `ArgumentErrorTextsDeterministicTest`, have names other than the plan's. What they assert is as planned.",
+            "why": "Each name now states the behaviour it checks.",
+            "when": "at the Correction, answering Quality Review 1",
+            "ref": "final-implementation.md#deviations"
+          }
+        ]
       }
     },
     {
@@ -2652,28 +3413,6 @@
           "source": "plan.md §5.13"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`README.md` describes the options in its paragraph on what `bottools-core` holds, and says that nothing takes them yet.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`CHANGELOG.md` gained one entry under Unreleased, in Added.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`CONTRIBUTING.md` names the typed keys of a command's options and the failures of an argument in the row of `bottools-core`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The API reference holds the new package, and every public declaration has its KDoc.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2738,6 +3477,28 @@
         ],
         "source": "plan.md §6.11, §7",
         "link": "plan.md#611-readme-changelog-and-contributing"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`README.md` describes the options in its paragraph on what `bottools-core` holds, and says that nothing takes them yet.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`CHANGELOG.md` gained one entry under Unreleased, in Added.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`CONTRIBUTING.md` names the typed keys of a command's options and the failures of an argument in the row of `bottools-core`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The API reference holds the new package, and every public declaration has its KDoc.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2774,24 +3535,6 @@
           "source": "plan.md §5.3"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The ABI dump of `bottools-core` grew from 766 lines to 886: 120 added, and none changed or removed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Everything public in the package is Stable Core: nothing in it carries an experimental marker.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The version stayed `1.0.0-SNAPSHOT`.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2854,6 +3597,24 @@
         ],
         "source": "plan.md §5.11, §6.12, §9",
         "link": "plan.md#612-the-abi-dump-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The ABI dump of `bottools-core` grew from 766 lines to 886: 120 added, and none changed or removed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Everything public in the package is Stable Core: nothing in it carries an experimental marker.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The version stayed `1.0.0-SNAPSHOT`.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2890,9 +3651,6 @@
           "source": "plan.md §5.11"
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2915,12 +3673,28 @@
         ],
         "source": "plan.md §4, §11",
         "link": "plan.md#the-parts-that-use-the-options"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "Nothing that takes an option was added: no code outside `command.option` uses the package. An invocation's values stay with #111, registration with #113, the typed form with #117 and suggestions with #126.",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Left by this change (plan §4 and §12), each open, with its owner:",
+              "hash": "c615fa6a939a"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.command.option`, at Stable Core: two kinds of typed option key, the factories that make them, the choices, a person or a role as one type, and the sealed `ArgumentError`. The ABI dump grows by 120 lines and no line of it changes. Nothing takes an option until the later units of the command model land. No other module, build file or dependency changes, nothing is published and the version stays `1.0.0-SNAPSHOT`.",
+    "basis": "as-built",
+    "summary": "`bottools-core` gains the package `com.spartanlabs.bottools.command.option`, at Stable Core: two kinds of typed option key, the factories that make them, the choices, a person or a role as one type, and the sealed `ArgumentError`. The ABI dump gains 120 lines and none of its earlier lines changes. Nothing takes an option until the later units of the command model land. No other module, build file or dependency changes, nothing is published and the version stays `1.0.0-SNAPSHOT`.",
     "release": {
       "bump": "none",
       "version": "1.0.0-SNAPSHOT",
@@ -2970,11 +3744,11 @@
         "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
       },
       {
-        "who": "The phase design and the parent design",
+        "who": "The phase's documents, the parent design and #64's consequences",
         "kind": "repository",
         "effect": "additive",
         "system": "command-model",
-        "summary": "Each carries a dated note on where JDA is visible, which adds the kinds of channel an option takes.",
+        "summary": "The phase design and the parent design each carry a dated note on where JDA is visible, which adds the kinds of channel an option takes. The phase's consequences count those kinds as the fifth place where a consumer meets JDA's types, and #64's carry a dated note that `mapFailure` has its second call site.",
         "link": "consequences.md#23-documents-and-boards"
       }
     ],
@@ -3088,8 +3862,287 @@
         "why": "Four cases were added to close gaps that Quality Review 1 found in the tests.",
         "when": "at the Correction, answering Quality Review 1",
         "ref": "final-implementation.md#deviations"
+      },
+      {
+        "entry": "downstream.5",
+        "system": "command-model",
+        "what": "The phase's consequences count the kinds of channel among the places where a consumer meets JDA's types, and #64's consequences carry a dated note on `mapFailure`.",
+        "why": "The plan named dated notes in the two designs alone. The phase's consequences still counted four such places, and #64 had left `mapFailure` to wait for the second call site, which this change brings.",
+        "when": "#110 landing",
+        "ref": "consequences.md#23-documents-and-boards"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "f60d01d",
+        "merge": "49de9f3",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": true,
+          "before": {
+            "lines": 766,
+            "classes": 85,
+            "members": 511
+          },
+          "after": {
+            "lines": 886,
+            "classes": 103,
+            "members": 577
+          },
+          "classes": {
+            "added": [
+              "ArgumentError",
+              "ArgumentError$Missing",
+              "ArgumentError$NotAChoice",
+              "ArgumentError$OutOfRange",
+              "ArgumentError$TooMany",
+              "ArgumentError$UnclosedQuote",
+              "ArgumentError$UnknownSubcommand",
+              "ArgumentError$Unparseable",
+              "Choice",
+              "MentionableId",
+              "MentionableId$Role",
+              "MentionableId$User",
+              "Option",
+              "OptionFactoriesKt",
+              "OptionKey",
+              "OptionKeyKt",
+              "OptionKind",
+              "OptionalOption"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 66,
+            "removed": []
+          },
+          "addedKinds": {
+            "abstract": 2,
+            "nested": 9,
+            "final": 6,
+            "interface": 1
+          },
+          "seams": [
+            {
+              "name": "ArgumentError",
+              "kind": "abstract",
+              "members": 1,
+              "implementations": [
+                {
+                  "name": "ArgumentError.Missing",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "ArgumentError.NotAChoice",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "ArgumentError.OutOfRange",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "ArgumentError.TooMany",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "ArgumentError.UnclosedQuote",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "ArgumentError.UnknownSubcommand",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "ArgumentError.Unparseable",
+                  "nested": true,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "MentionableId",
+              "kind": "interface",
+              "members": 0,
+              "implementations": [
+                {
+                  "name": "MentionableId.Role",
+                  "nested": true,
+                  "isNew": true
+                },
+                {
+                  "name": "MentionableId.User",
+                  "nested": true,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "OptionKey",
+              "kind": "abstract",
+              "members": 3,
+              "implementations": [
+                {
+                  "name": "Option",
+                  "nested": false,
+                  "isNew": true
+                },
+                {
+                  "name": "OptionalOption",
+                  "nested": false,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": [
+                "ArgumentError.Missing.getOption",
+                "ArgumentError.NotAChoice.getOption",
+                "ArgumentError.OutOfRange.getOption",
+                "ArgumentError.Unparseable.getOption"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-29T03:27:34Z",
@@ -3567,7 +4620,8 @@
   },
   "issueBoards": {
     "1": "../../dashboard.html",
-    "64": "../../4-phase-2-core-foundation/64-failure-foundations/dashboard.html"
+    "64": "../../4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
+    "111": "../111-command-definition/dashboard.html"
   },
   "links": {
     "workBoard": "../../../index.html",
