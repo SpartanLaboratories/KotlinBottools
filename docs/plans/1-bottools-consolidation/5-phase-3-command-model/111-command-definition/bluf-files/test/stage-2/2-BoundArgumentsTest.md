@@ -2,7 +2,7 @@
 
 ## What
 
-Component tests for `BoundArguments`: five cases on reading given, absent and undeclared options.
+Component tests for `BoundArguments`: six cases on reading given, absent and undeclared options.
 
 ## Why
 
@@ -62,6 +62,13 @@ class BoundArgumentsTest {
     }
 
     @Test
+    fun `a required option whose binding failed throws the failure it holds`() {
+        val arguments = BoundArguments(mapOf(text to text.notGiven()))
+
+        assertSame(text, assertFailsWith<ArgumentError.Missing> { arguments[text] }.option)
+    }
+
+    @Test
     fun `an option that is not declared cannot be read`() {
         val arguments = BoundArguments(mapOf(text to text.typed("x"), count to count.typed("5")))
 
@@ -89,3 +96,4 @@ class BoundArgumentsTest {
 - An absent optional one is a failure of `ArgumentError.Missing` that names the option.
 - Reading an option that was not declared throws `IllegalArgumentException` with `The option <name> is not declared by this command`, through both reads.
 - Two options declared alike are still two options.
+- A required option whose binding failed throws the failure it holds.

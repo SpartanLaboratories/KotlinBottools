@@ -2,7 +2,7 @@
 
 ## What
 
-Gating tests (a quick smoke run before committing) for the whole definition: three cases.
+Gating tests (a quick smoke run before committing) for the whole definition: five cases.
 
 ## Why
 
@@ -22,7 +22,9 @@ package com.spartanlabs.testing.gating.bottools.command.definition
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.bottools.command.CommandPath
+import com.spartanlabs.bottools.command.access.Access
 import com.spartanlabs.bottools.command.definition.CommandPart
+import com.spartanlabs.bottools.command.definition.CommandTreeBuilder
 import com.spartanlabs.bottools.command.definition.commandTree
 import com.spartanlabs.bottools.command.option.stringOption
 import com.spartanlabs.testing.support.bottools.command.context.invokedWith
@@ -38,13 +40,14 @@ import com.spartanlabs.testing.support.bottools.command.definition.violations
 // 4.3 Testing
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlinx.coroutines.test.runTest
 //endregion
 
 /**
  * Gating tests - the smoke cases of the command definitions: a whole definition freezes to its commands, a handler
- * reads its invocation, and a faulty definition names every problem. The component tests hold the rest of their
- * behaviour.
+ * reads its invocation, a faulty definition names every problem, nothing below a locked group opens it, and a built
+ * definition takes nothing more. The component tests hold the rest of their behaviour.
  */
 class CommandDefinitionGatingTest {
 
@@ -109,9 +112,36 @@ class CommandDefinitionGatingTest {
             violations.map { it.path to it.plugin },
         )
     }
+
+    @Test
+    fun `a command cannot open the locked group it stands in`() {
+        val tree = treeOf {
+            group("admin", "Settings") {
+                access(Access.Manager.locked())
+                leaf("show", "Shows the settings") {
+                    access(Access.Everyone)
+                    handler { }
+                }
+            }
+        }
+
+        assertEquals(Access.Manager.locked(), tree.leafAt("admin", "show").access)
+    }
+
+    @Test
+    fun `a built definition refuses a further write`() {
+        val builder = CommandTreeBuilder()
+        builder.contribute(APP) { plainLeaf("a") }
+        val tree = builder.build().getOrThrow()
+
+        assertFailsWith<IllegalStateException> { builder.contribute(MUSIC) { plainLeaf("b") } }
+        assertEquals(listOf(CommandPath("a")), tree.nodes.keys.toList())
+    }
 }
 ```
 
 - A definition with a group, an option, a server-only leaf and a part gives the expected paths.
 - A handler reads its option and its path.
 - Two faults from two plugins are both reported, each with its command and plugin.
+- A command cannot open the locked group it stands in.
+- A built definition refuses a further write.

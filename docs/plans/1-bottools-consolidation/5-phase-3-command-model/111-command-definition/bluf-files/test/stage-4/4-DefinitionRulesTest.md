@@ -2,7 +2,7 @@
 
 ## What
 
-Component tests for the rules: thirteen cases.
+Component tests for the rules: sixteen cases.
 
 ## Why
 
@@ -23,6 +23,8 @@ package com.spartanlabs.testing.component.bottools.command.definition
 // 1.1 Spartan Laboratories
 import com.spartanlabs.bottools.command.Acknowledgement
 import com.spartanlabs.bottools.command.CommandPath
+import com.spartanlabs.bottools.command.definition.CommandPart
+import com.spartanlabs.bottools.command.definition.CommandScope
 import com.spartanlabs.bottools.command.definition.CommandViolation
 import com.spartanlabs.bottools.command.definition.ContributionDeclaration
 import com.spartanlabs.bottools.command.definition.DefinitionRule
@@ -84,6 +86,27 @@ class DefinitionRulesTest {
         val message = "The name is already declared here, by the plugin mybot"
         assertEquals(listOf(CommandViolation(CommandPath("a"), MUSIC, message)), atTheTop)
         assertEquals(listOf(CommandViolation(CommandPath("a", "b"), APP, message)), inAGroup)
+    }
+
+    @Test
+    fun `each later node of a name is reported, and names the plugin of the first`() {
+        val faults = commandTree {
+            contribute(APP) { plainLeaf("a") }
+            repeat(2) { contribute(MUSIC) { plainLeaf("a") } }
+        }.violations()
+
+        val message = "The name is already declared here, by the plugin mybot"
+        assertEquals(List(2) { CommandViolation(CommandPath("a"), MUSIC, message) }, faults)
+    }
+
+    @Test
+    fun `names that differ in case are two names`() {
+        val tree = treeOf {
+            plainLeaf("a")
+            plainLeaf("A")
+        }
+
+        assertEquals(listOf(CommandPath("a"), CommandPath("A")), tree.nodes.keys.toList())
     }
 
     @Test
@@ -288,6 +311,30 @@ class DefinitionRulesTest {
     }
 
     @Test
+    fun `a fault of no command stands before the nodes of its contribution, which are still checked`() {
+        val faults = commandTree {
+            contribute(APP) { leaf("a", "d") { } }
+            contribute(MUSIC) {
+                leaf("b", "d") { }
+                add(Endless())
+            }
+        }.violations()
+
+        assertEquals(
+            listOf(
+                violation("The command has no handler", "a"),
+                CommandViolation(
+                    null,
+                    MUSIC,
+                    "A part is mounted in itself, or parts are nested more than 16 deep",
+                ),
+                CommandViolation(CommandPath("b"), MUSIC, "The command has no handler"),
+            ),
+            faults,
+        )
+    }
+
+    @Test
     fun `a rule added to the list joins the pass`() {
         val contribution = ContributionDeclaration(APP, ScopeRecord(Seal())).apply { plainLeaf("a") }
         val definition = ExpandedDefinition(listOf(Expansion(Acknowledgement.Automatic()).expanded(contribution)))
@@ -319,6 +366,11 @@ class DefinitionRulesTest {
 
         assertEquals(options.toList(), tree.leafAt("leaf").options)
     }
+
+    // A part that mounts itself.
+    private class Endless : CommandPart {
+        override fun CommandScope.declare() = add(this@Endless)
+    }
 }
 ```
 
@@ -327,3 +379,5 @@ class DefinitionRulesTest {
 - The tree's own mode is judged only where a leaf takes it; a repeated node is still checked for its own faults.
 - One definition breaks every rule, and the whole list of violations is compared, order included.
 - A rule added to the list joins the pass, which is how later work will add rules.
+- Of three nodes of one name, each later one is reported with the plugin of the first; names that differ only in case are two names.
+- A fault of no command stands before the nodes of its contribution, which are still checked.

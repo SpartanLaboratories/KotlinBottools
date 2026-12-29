@@ -2,7 +2,7 @@
 
 ## What
 
-Component tests for what holds at a node, from its own settings and from those above: eight cases.
+Component tests for what holds at a node, from its own settings and from those above: nine cases.
 
 ## Why
 
@@ -86,6 +86,19 @@ class NodeSettingsTest {
         assertEquals(Visibility.PUBLIC, tree.nodeAt("a", "own").visibility)
         assertEquals(Visibility.PUBLIC, tree.nodeAt("a", "inner").visibility)
         assertEquals(Visibility.PUBLIC, tree.nodeAt("a", "inner", "b").visibility)
+    }
+
+    @Test
+    fun `a visibility reaches a leaf through a group that states none`() {
+        val tree = treeOf {
+            group("a", "d") {
+                visibility(Visibility.PRIVATE)
+                group("b", "d") { plainLeaf("c") }
+            }
+        }
+
+        assertEquals(Visibility.PRIVATE, tree.nodeAt("a", "b").visibility)
+        assertEquals(Visibility.PRIVATE, tree.nodeAt("a", "b", "c").visibility)
     }
 
     @Test
@@ -208,3 +221,4 @@ class NodeSettingsTest {
 - Access: combined through two groups and never loosened below; stated twice, the stricter holds in either order.
 - Help stays with its node. A leaf's acknowledgement wins over the tree's.
 - Of the other settings the last statement holds, and one branch does not affect its sibling.
+- A visibility reaches a leaf through a group that states none.
