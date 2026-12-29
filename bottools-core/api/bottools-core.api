@@ -4,6 +4,126 @@ public abstract interface annotation class com/spartanlabs/bottools/annotation/E
 public abstract interface annotation class com/spartanlabs/bottools/annotation/ExperimentalForInheritanceBotToolsApi : java/lang/annotation/Annotation {
 }
 
+public abstract class com/spartanlabs/bottools/command/option/ArgumentError : com/spartanlabs/bottools/failure/BotToolsException {
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/spartanlabs/bottools/command/option/ArgumentError$Missing : com/spartanlabs/bottools/command/option/ArgumentError {
+	public final fun getOption ()Lcom/spartanlabs/bottools/command/option/OptionKey;
+}
+
+public final class com/spartanlabs/bottools/command/option/ArgumentError$NotAChoice : com/spartanlabs/bottools/command/option/ArgumentError {
+	public final fun getChoices ()Ljava/util/List;
+	public final fun getOption ()Lcom/spartanlabs/bottools/command/option/OptionKey;
+}
+
+public final class com/spartanlabs/bottools/command/option/ArgumentError$OutOfRange : com/spartanlabs/bottools/command/option/ArgumentError {
+	public final fun getMaximum ()Ljava/lang/Number;
+	public final fun getMinimum ()Ljava/lang/Number;
+	public final fun getOption ()Lcom/spartanlabs/bottools/command/option/OptionKey;
+}
+
+public final class com/spartanlabs/bottools/command/option/ArgumentError$TooMany : com/spartanlabs/bottools/command/option/ArgumentError {
+	public final fun getLimit ()I
+}
+
+public final class com/spartanlabs/bottools/command/option/ArgumentError$UnclosedQuote : com/spartanlabs/bottools/command/option/ArgumentError {
+}
+
+public final class com/spartanlabs/bottools/command/option/ArgumentError$UnknownSubcommand : com/spartanlabs/bottools/command/option/ArgumentError {
+	public final fun getCandidates ()Ljava/util/List;
+}
+
+public final class com/spartanlabs/bottools/command/option/ArgumentError$Unparseable : com/spartanlabs/bottools/command/option/ArgumentError {
+	public final fun getExpected ()Ljava/lang/String;
+	public final fun getMaximum ()Ljava/lang/Number;
+	public final fun getMinimum ()Ljava/lang/Number;
+	public final fun getOption ()Lcom/spartanlabs/bottools/command/option/OptionKey;
+}
+
+public final class com/spartanlabs/bottools/command/option/Choice {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Object;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/spartanlabs/bottools/command/option/MentionableId {
+}
+
+public final class com/spartanlabs/bottools/command/option/MentionableId$Role : com/spartanlabs/bottools/command/option/MentionableId {
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRole-MEhtyC0 ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/option/MentionableId$User : com/spartanlabs/bottools/command/option/MentionableId {
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUser-3dRE99s ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/option/Option : com/spartanlabs/bottools/command/option/OptionKey {
+	public final fun default (Ljava/lang/Object;)Lcom/spartanlabs/bottools/command/option/Option;
+	public final fun optional ()Lcom/spartanlabs/bottools/command/option/OptionalOption;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/option/OptionFactoriesKt {
+	public static final fun attachmentOption (Ljava/lang/String;Ljava/lang/String;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static final fun booleanOption (Ljava/lang/String;Ljava/lang/String;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static final fun channelOption (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static synthetic fun channelOption$default (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;ILjava/lang/Object;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static final fun integerOption (Ljava/lang/String;Ljava/lang/String;Lkotlin/ranges/IntRange;Ljava/util/List;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static final fun integerOption (Ljava/lang/String;Ljava/lang/String;Lkotlin/ranges/LongRange;Ljava/util/List;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static synthetic fun integerOption$default (Ljava/lang/String;Ljava/lang/String;Lkotlin/ranges/IntRange;Ljava/util/List;ILjava/lang/Object;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static synthetic fun integerOption$default (Ljava/lang/String;Ljava/lang/String;Lkotlin/ranges/LongRange;Ljava/util/List;ILjava/lang/Object;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static final fun mentionableOption (Ljava/lang/String;Ljava/lang/String;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static final fun numberOption (Ljava/lang/String;Ljava/lang/String;Lkotlin/ranges/ClosedRange;Ljava/util/List;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static synthetic fun numberOption$default (Ljava/lang/String;Ljava/lang/String;Lkotlin/ranges/ClosedRange;Ljava/util/List;ILjava/lang/Object;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static final fun roleOption (Ljava/lang/String;Ljava/lang/String;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static final fun stringOption (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/ranges/IntRange;Z)Lcom/spartanlabs/bottools/command/option/Option;
+	public static synthetic fun stringOption$default (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/ranges/IntRange;ZILjava/lang/Object;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static final fun textOption (Ljava/lang/String;Ljava/lang/String;Lcom/spartanlabs/bottools/text/TextParser;Ljava/util/List;Z)Lcom/spartanlabs/bottools/command/option/Option;
+	public static synthetic fun textOption$default (Ljava/lang/String;Ljava/lang/String;Lcom/spartanlabs/bottools/text/TextParser;Ljava/util/List;ZILjava/lang/Object;)Lcom/spartanlabs/bottools/command/option/Option;
+	public static final fun userOption (Ljava/lang/String;Ljava/lang/String;)Lcom/spartanlabs/bottools/command/option/Option;
+}
+
+public abstract class com/spartanlabs/bottools/command/option/OptionKey {
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getKind ()Lcom/spartanlabs/bottools/command/option/OptionKind;
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/option/OptionKeyKt {
+	public static final fun orInvoker (Lcom/spartanlabs/bottools/command/option/Option;)Lcom/spartanlabs/bottools/command/option/Option;
+}
+
+public final class com/spartanlabs/bottools/command/option/OptionKind : java/lang/Enum {
+	public static final field ATTACHMENT Lcom/spartanlabs/bottools/command/option/OptionKind;
+	public static final field CHANNEL Lcom/spartanlabs/bottools/command/option/OptionKind;
+	public static final field MENTIONABLE Lcom/spartanlabs/bottools/command/option/OptionKind;
+	public static final field NUMBER Lcom/spartanlabs/bottools/command/option/OptionKind;
+	public static final field ROLE Lcom/spartanlabs/bottools/command/option/OptionKind;
+	public static final field TEXT Lcom/spartanlabs/bottools/command/option/OptionKind;
+	public static final field USER Lcom/spartanlabs/bottools/command/option/OptionKind;
+	public static final field WHOLE_NUMBER Lcom/spartanlabs/bottools/command/option/OptionKind;
+	public static final field YES_NO Lcom/spartanlabs/bottools/command/option/OptionKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/spartanlabs/bottools/command/option/OptionKind;
+	public static fun values ()[Lcom/spartanlabs/bottools/command/option/OptionKind;
+}
+
+public final class com/spartanlabs/bottools/command/option/OptionalOption : com/spartanlabs/bottools/command/option/OptionKey {
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/spartanlabs/bottools/config/BotConfig {
 	public static final field Companion Lcom/spartanlabs/bottools/config/BotConfig$Companion;
 	public synthetic fun <init> (Lcom/spartanlabs/bottools/config/BotConfig$Builder;Lkotlin/jvm/internal/DefaultConstructorMarker;)V

@@ -115,6 +115,17 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   place each value came from, and `config.unknown_key`, a warning for each name under the prefix that is no declared
   key, with the declared name it was probably meant to be. `CoreEvents` holds the names, and `docs/logging-events.md`
   lists each event with its level and its fields. A gating test keeps the table equal to the code.
+- Command options in `bottools-core`, in `com.spartanlabs.bottools.command.option`, the first part of the command model,
+  which nothing takes yet. An `Option` is a typed key whose value is always there, and an `OptionalOption` one whose
+  value may be absent; `optional`, `default` and, for a person, `orInvoker` say which, and the last call decides. Ten
+  named factories make them: `stringOption`, `textOption`, whose value a `TextParser` reads, `integerOption`, which
+  gives a `Long`, or an `Int` for an `Int` range, `numberOption`, `booleanOption`, `userOption`, `roleOption`,
+  `channelOption`, `mentionableOption` and `attachmentOption`. A person, a role and a channel are a `UserId`, a `RoleId`
+  and a `ChannelId`, a mentionable is a `MentionableId`, and a file is JDA's `Message.Attachment`; `channelOption` takes
+  JDA's `ChannelType`. Texts and numbers can be limited to `Choice`s, texts by length and numbers by range. `OptionKind`
+  says what an option's values are. `ArgumentError` is the sealed set of what is wrong with a given argument: missing,
+  unparseable, out of range, not a choice, too many, an unclosed quote and an unknown subcommand; none holds what was
+  typed. A factory throws for no fault of a definition. All of it is Stable Core.
 
 ### Changed
 

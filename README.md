@@ -28,7 +28,11 @@ snowflake ids `GuildId`, `UserId`, `ChannelId`, `RoleId` and `MessageId`; the si
 `InMemoryStorage`, which implements them all in memory. Extension functions read the paged lists as a `Flow` and are Experimental. Typed
 settings work over `GuildSettingStore`: a `Setting` holds a key, a `TextCodec` and an optional default, and `read`, `write`,
 `readFormatted` and `writeParsed` read and change a guild's value in the setting's type or as a person's text. `BotConfig` holds what a
-bot is started with, read from environment variables and from a properties file; [Configuring a bot](#configuring-a-bot) has its keys. A
+bot is started with, read from environment variables and from a properties file; [Configuring a bot](#configuring-a-bot) has its keys.
+`com.spartanlabs.bottools.command.option` holds the first part of the command model, which nothing takes yet: an option of a command is
+declared once as a typed key, by `stringOption`, `textOption`, `integerOption`, `numberOption`, `booleanOption`, `userOption`,
+`roleOption`, `channelOption`, `mentionableOption` or `attachmentOption`; its value is always there (`Option`) or may be absent
+(`OptionalOption`), and what is wrong with a given argument is an `ArgumentError`. A
 seam an application may implement carries the organization's `@SupportedExtension`, from `markers-core`, which `bottools-core` brings.
 
 ## What a consumer needs
