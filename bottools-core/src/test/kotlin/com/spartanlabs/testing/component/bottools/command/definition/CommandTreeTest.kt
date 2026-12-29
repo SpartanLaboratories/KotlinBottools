@@ -44,6 +44,7 @@ class CommandTreeTest {
 
             listOf(tree.commands, children, tree.leafAt("g0", "l0").options).forEach { list ->
                 assertEquals(size, list.size)
+                // The cast to a list that can be written is on purpose: the write has to be refused.
                 @Suppress("UNCHECKED_CAST")
                 assertFailsWith<UnsupportedOperationException> { (list as MutableList<Any>).add(list.first()) }
             }

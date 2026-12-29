@@ -78,8 +78,8 @@ public class Access private constructor(internal val level: AccessLevel, interna
  *
  * @property word the level as the text of an [Access] writes it.
  */
-// In order of strictness: the stricter of two levels is the greater one.
 internal enum class AccessLevel(val word: String) {
+    // In order of strictness: the stricter of two levels is the greater one.
 
     /** Everyone. */
     EVERYONE("Everyone"),

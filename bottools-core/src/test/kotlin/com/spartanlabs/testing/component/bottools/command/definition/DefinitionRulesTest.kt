@@ -51,6 +51,7 @@ import kotlin.test.assertTrue
  */
 class DefinitionRulesTest {
 
+    //region Names
     @Test
     fun `a name declared twice under one parent is reported on the later one`() {
         val atTheTop = commandTree {
@@ -99,7 +100,9 @@ class DefinitionRulesTest {
 
         assertEquals(listOf("x", "x a", "y", "y a"), tree.nodes.keys.map { it.toString() })
     }
+    //endregion
 
+    //region Groups
     @Test
     fun `a group at the third level is reported, and its content is not looked at`() {
         val faults = faultsOf {
@@ -123,7 +126,9 @@ class DefinitionRulesTest {
         assertEquals(listOf(violation("The group holds no command", "a")), faultsOf { group("a", "d") { } })
         assertEquals(2, treeOf { group("a", "d") { plainLeaf("b") } }.nodes.size)
     }
+    //endregion
 
+    //region Options
     @Test
     fun `an option name used twice in a leaf is reported for each later one, in the order declared`() {
         val shared = stringOption("a", "d")
@@ -168,7 +173,9 @@ class DefinitionRulesTest {
         assertFalse("11" in faults.single().message)
         assertTakes(count.default(5))
     }
+    //endregion
 
+    //region Handlers and deadlines
     @Test
     fun `a leaf with no handler or with two is reported`() {
         val faults = faultsOf {
@@ -233,7 +240,9 @@ class DefinitionRulesTest {
         assertEquals(Acknowledgement.Manual, stated.getOrThrow().leafAt("a").acknowledgement)
         assertTrue(commandTree(tooLong) { }.getOrThrow().commands.isEmpty())
     }
+    //endregion
 
+    //region The pass over the rules
     @Test
     fun `a repeated node is still checked for its own faults`() {
         val faults = faultsOf {
@@ -323,6 +332,7 @@ class DefinitionRulesTest {
 
         assertEquals(listOf(violation("No leaf is wanted", "a")), violationsOf(definition, MODEL_RULES + noLeaf))
     }
+    //endregion
 
     private fun violation(message: String, command: String, vararg below: String) =
         CommandViolation(CommandPath(command, *below), APP, message)

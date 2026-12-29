@@ -35,6 +35,7 @@ internal val MODEL_RULES: List<DefinitionRule> = listOf(
     ::deadlines,
 )
 
+// Discord waits 3 seconds for an acknowledgement. This leaves a margin under them.
 private val LONGEST_DEADLINE: Duration = 2.5.seconds
 
 /**
@@ -47,6 +48,7 @@ private val LONGEST_DEADLINE: Duration = 2.5.seconds
  */
 internal fun violationsOf(definition: ExpandedDefinition, rules: List<DefinitionRule>): List<CommandViolation> {
     val order = definition.places.withIndex().associate { (index, place) -> place to index }
+    // The sort is stable, so the faults at one place keep the order of the rules.
     return rules.flatMap { it(definition) }
         .sortedBy { order.getValue(it.place) }
         .map { CommandViolation(it.place.path, it.place.plugin, it.message) }
@@ -69,6 +71,7 @@ private fun emptyGroups(definition: ExpandedDefinition): List<Fault> = definitio
 
 private fun repeatedOptions(definition: ExpandedDefinition): List<Fault> = definition.leaves.flatMap { leaf ->
     val names = mutableSetOf<String>()
+    // add gives false for a name already seen, so what is kept is each later option of a name.
     leaf.options.filterNot { names.add(it.name) }
         .map { Fault(leaf, "The option ${it.name} is declared more than once") }
 }

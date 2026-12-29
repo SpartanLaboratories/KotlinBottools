@@ -27,8 +27,8 @@ import kotlinx.coroutines.test.runTest
 
 /**
  * Gating tests - the smoke cases of the command definitions: a whole definition freezes to its commands, a handler
- * reads its invocation, a faulty definition names every problem, nothing below a locked group opens it, and a built
- * definition takes nothing more. The component tests hold the rest of their behaviour.
+ * reads its option and its path, a faulty definition names every problem, nothing below a locked group opens it, and a
+ * built definition takes nothing more. The component tests hold the rest of their behaviour.
  */
 class CommandDefinitionGatingTest {
 

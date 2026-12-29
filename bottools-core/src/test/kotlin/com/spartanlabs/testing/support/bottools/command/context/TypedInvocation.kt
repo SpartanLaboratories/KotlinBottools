@@ -27,6 +27,9 @@ internal val HERE: InvocationLocation.Guild = InvocationLocation.Guild(GuildId(1
 /**
  * One typed invocation of a leaf, in a server's channel. An option is bound from the text [texts] holds under its name,
  * and one with no text there was not given.
+ *
+ * @param leaf the leaf that is invoked.
+ * @param texts what the person typed for each option, by the option's name.
  */
 @OptIn(ExperimentalForInheritanceBotToolsApi::class)
 internal class TypedInvocation(leaf: CommandNode.Leaf, texts: Map<String, String>) : GuildCommandContext {
@@ -52,7 +55,12 @@ internal class TypedInvocation(leaf: CommandNode.Leaf, texts: Map<String, String
     override fun <T : Any> optional(option: OptionalOption<T>): Result<T> = arguments.optional(option)
 }
 
-/** Runs the leaf's function in a [TypedInvocation] of its own, with [texts] by the name of their option. */
+/**
+ * Runs the leaf's function in a [TypedInvocation] of its own. What the function throws passes through.
+ *
+ * @receiver the leaf to run.
+ * @param texts what the person typed for each option, by the option's name. An option with none was not given.
+ */
 internal suspend fun CommandNode.Leaf.invokedWith(vararg texts: Pair<String, String>) {
     val context = TypedInvocation(this, texts.toMap())
     when (val function = function) {

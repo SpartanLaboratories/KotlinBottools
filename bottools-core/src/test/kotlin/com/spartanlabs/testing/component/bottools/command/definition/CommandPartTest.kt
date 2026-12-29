@@ -36,6 +36,7 @@ class CommandPartTest {
 
     private val credits = CommandPart { plainLeaf("credits") }
 
+    //region What a part declares
     @Test
     fun `one part under two parents has its own nodes and paths at each`() {
         val tree = treeOf {
@@ -132,7 +133,9 @@ class CommandPartTest {
         assertTrue(builder.build().isSuccess)
         assertEquals(2, runs)
     }
+    //endregion
 
+    //region How deep parts nest
     @Test
     fun `sixteen nested parts pass and seventeen fail`() {
         assertEquals(CommandPath("a"), treeOf { add(chain(16)) }.leafAt("a").path)
@@ -192,7 +195,9 @@ class CommandPartTest {
 
         assertEquals(listOf(CommandViolation(CommandPath("a"), APP, TOO_DEEP)), faults)
     }
+    //endregion
 
+    //region Closed scopes and a declare that throws
     @Test
     fun `mounting a part after the freeze throws`() {
         lateinit var scope: ContributionScope
@@ -249,7 +254,9 @@ class CommandPartTest {
         assertEquals("boom", assertFailsWith<IllegalStateException> { treeOf { add(throwing) } }.message)
         assertFailsWith<IllegalStateException> { kept.plainLeaf("a") }
     }
+    //endregion
 
+    //region A part that declares nothing
     @Test
     fun `a part that declares nothing leaves its group empty`() {
         assertEquals(
@@ -257,6 +264,7 @@ class CommandPartTest {
             faultsOf { group("a", "d") { add(CommandPart { }) } },
         )
     }
+    //endregion
 
     // A chain of `length` parts, each mounting the next. The last declares the leaf `a`.
     private fun chain(length: Int): CommandPart {

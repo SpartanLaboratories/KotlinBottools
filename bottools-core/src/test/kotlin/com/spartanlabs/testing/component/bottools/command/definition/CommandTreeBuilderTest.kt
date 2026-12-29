@@ -38,6 +38,7 @@ class CommandTreeBuilderTest {
 
     private val boom = IllegalArgumentException("boom")
 
+    //region Contributions
     @Test
     fun `the builder and commandTree give one tree`() {
         val commands: ContributionScope.() -> Unit = {
@@ -73,7 +74,9 @@ class CommandTreeBuilderTest {
     fun `a definition with no contribution is an empty tree`() {
         assertTrue(commandTree { }.getOrThrow().commands.isEmpty())
     }
+    //endregion
 
+    //region After the freeze
     @Test
     fun `a second build throws`() {
         val builder = CommandTreeBuilder()
@@ -139,7 +142,9 @@ class CommandTreeBuilderTest {
         assertFailsWith<IllegalStateException> { leaf.invokedWith() }
         assertTrue(leaf.options.isEmpty())
     }
+    //endregion
 
+    //region A block that throws or builds
     @Test
     fun `a block that throws leaves nothing and its exception passes`() {
         val builder = CommandTreeBuilder()
@@ -202,6 +207,7 @@ class CommandTreeBuilderTest {
         }
         assertEquals(listOf(CommandPath("a")), tree.nodes.keys.toList())
     }
+    //endregion
 
     private fun explode(): Nothing = throw boom
 }

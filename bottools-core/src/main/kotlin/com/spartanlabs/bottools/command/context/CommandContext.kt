@@ -16,7 +16,8 @@ import com.spartanlabs.bottools.id.UserId
 /**
  * What the handler of a command is given: one invocation, and the values of its options.
  *
- * A context is made for one invocation and is never shared with another.
+ * A context is made for one invocation and is never shared with another. A handler runs only once every argument given
+ * has been bound to its option, so an invocation with a faulty argument never reaches one.
  *
  * Calling its members needs no opt-in. Implementing it, or delegating to it with `by`, needs the opt-in of
  * [ExperimentalForInheritanceBotToolsApi], because later releases add members to it.
