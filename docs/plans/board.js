@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-29T04:45:35Z",
+  "generated": "2026-12-29T05:06:34Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "70ed8dc"
+    "sha": "49de9f3"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -3435,7 +3435,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 110,
       "title": "Phase 3 · 1 — Command options: typed keys, their factories and the binding of one value",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-28",
       "parent": 5,
       "waitsOn": [],
@@ -3443,7 +3444,7 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 111,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/5-phase-3-command-model/110-command-options/dashboard.html",
@@ -3451,9 +3452,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": "feat/issue-110-command-options",
       "system": "command-model",
       "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "detail": "Document: 7 of 7 stages done; every stage done.",
       "since": "2026-12-29T04:31:40Z",
-      "updated": "2026-12-29T04:45:06Z",
+      "updated": "2026-12-29T04:49:30Z",
       "qa": [
         {
           "pass": 1,
@@ -3619,8 +3620,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 110,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-29T04:59:08Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -10674,7 +10677,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 110,
           "title": "Phase 3 · 1 — Command options: typed keys, their factories and the binding of one value",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 111,
