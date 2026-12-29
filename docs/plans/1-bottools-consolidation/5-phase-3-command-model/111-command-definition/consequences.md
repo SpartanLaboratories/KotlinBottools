@@ -10,12 +10,13 @@
   - the blast radius in this repository, on GitHub and in the documents;
   - adoption;
   - the sibling units and the neighbouring issues;
-  - the known gaps, and what settles each of the plan's assumptions;
+  - the known gaps, and the outcome of the plan's assumptions;
   - the follow-ups.
 
   It is written with the plan and brought up to date once the change is built.
 - **Related:**
   - [`plan.md`](plan.md): the change, file by file;
+  - [`final-implementation.md`](final-implementation.md): the change as built, and what it measured;
   - the phase design, [`../architecture.md`](../architecture.md#72-definitions), §7.2, unit `command-definition`
     ([§13.1](../architecture.md#131-the-units), row 2);
   - the consequences of the three landed units this change builds on:
@@ -50,8 +51,9 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 - **`bottools-core`** ([plan §6](plan.md#6-file-by-file-changes)): 27 new main files, one in `annotation` and the others
   in the four new packages; the regenerated dump; 19 new test classes and two support files. No existing source or test
   changes.
-- **What `:bottools-core:check` gains:** the 117 cases of those classes, none of them heavy
-  ([plan §8](plan.md#8-the-tests)).
+- **What `:bottools-core:check` gains:** the cases of those classes, none of them heavy.
+  [`final-implementation.md` §3](final-implementation.md#3-measurements) has the number of tests before and after, and
+  what the new ones cost.
 - **The build is unchanged:** no build file, catalog entry or detekt configuration moves, so `build-logic` and its tests
   are untouched.
 - **No other module changes.** The root API reference gains the pages of the four packages and of the marker.
@@ -70,14 +72,13 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 ### 2.3 Documents and boards
 
-- **Three landed documents get five dated notes** once the change is built. Their texts and their places are in
-  [plan §7](plan.md#7-documentation-impact):
+- **Three landed documents carry five dated notes of 2026-12-29:**
   - the phase design three: under [§7.2](../architecture.md#72-definitions) on the two settings types and on a violation
     of no command, and under [§7.3](../architecture.md#73-the-open-command-classes) on what `settings` is in a class;
   - the parent design one, under [§12](../../architecture.md#12-extension-and-stability), on the default visibility;
   - [#110's consequences](../110-command-options/consequences.md#5-known-gaps) one, on the faults of an option that are
     reported now.
-- **The phase's own [`consequences.md`](../consequences.md)** gets a line that links this document in its
+- **The phase's own [`consequences.md`](../consequences.md)** links this document in its
   [§4](../consequences.md#4-sibling-units-and-neighbouring-issues).
 - **The state boards** under `docs/dashboards/` are regenerated from the code when the work lands.
 - **The work boards** of this issue and of the issues above it (#5, #1) record the change; they are generated.
@@ -93,8 +94,9 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
   runtime (#7). No file there changes; they leave with the folder in `ready-for-1-0-0`, an entry of
   [the roadmap of bottools and MagicBot](../../../94-bottools-and-magicbot/architecture.md#106-what-is-new).
 - **In scope, with this change:** the kind of test that reads a gate from the class files, as `StoragePortsGateTest` does
-  for the storage ports. The new gated types get theirs, as the phase design asks
-  ([§9.4](../architecture.md#94-adoption-verdicts)).
+  for the storage ports. The new gated types have theirs, as the phase design asks
+  ([§9.4](../architecture.md#94-adoption-verdicts)): `CommandContextGateTest` for the contexts, and
+  `DefinitionSurfaceTest` for the scopes and the settings.
 - **No built module has a call site** that could take a definition today
   ([architecture §9.4](../architecture.md#94-adoption-verdicts)). The later units bring the first
   ([§4](#4-sibling-units-and-neighbouring-issues)).
@@ -115,7 +117,8 @@ What the change takes from other units, and what it provides to each of them, is
 - **#66 `ids-and-names`.** A `PluginId` names each contribution, and a context gives a person, a server and a channel as
   their ids.
 
-**The units of this phase** ([architecture §13.1](../architecture.md#131-the-units)), of which this one is the second:
+**The units of this phase** ([architecture §13.1](../architecture.md#131-the-units)), of which this one is the second to
+land:
 
 - **One writes the same description another way:** #112 `command-classes`, over this unit's records and with a seal of
   its own. A class's `settings` has the type that [plan §5.5](plan.md#55-the-scopes-and-a-nodes-settings) states.
@@ -128,11 +131,12 @@ What the change takes from other units, and what it provides to each of them, is
   contribution and #128 its routes, and #127 the two menus and a leaf's menu entry. A menu command has a handler and no
   description, so the type of its settings and its description are #127's to settle.
 - **They read the tree:** #113 projects it, #116 resolves a path in it, #117 `typed-parser` binds a leaf's options, #120
-  `command-dispatcher` calls a leaf's handler, and #123 `command-help` renders it.
-- **One decides over an access:** #114 `command-access`, which adds public accessors of the level and the lock if a
-  consumer's grants need them.
-- **They make a context:** #119 `command-context` with the replies, the stores and the access question, and #122
-  `fake-context`, whose context takes the place of the tests' `TypedInvocation`.
+  `command-dispatcher` calls a leaf's handler, and #123 `command-help` renders it. #120 keeps what the KDoc of
+  `CommandContext` promises already: an invocation with a faulty argument never reaches a handler.
+- **One decides over an access:** #114 `command-access`, which reads the level and the lock of the access that holds at a
+  node, and adds public accessors of both if a consumer's grants need them.
+- **They make a context:** #119 `command-context` over this unit's `BoundArguments`, with the replies, the stores and the
+  access question, and #122 `fake-context`, whose context takes the place of the tests' `TypedInvocation`.
 - **They bring the locale and JDA's event to the context.** The phase design puts both on it
   ([§7.8](../architecture.md#78-the-context-and-its-replies)), and the scope of no unit names them. The locale goes with
   #119. JDA's event, `native`, goes with #120, whose plain invocation carries it
@@ -156,9 +160,15 @@ What the change takes from other units, and what it provides to each of them, is
 - **Published test fixtures (#17).** Until they are published, an application tests a handler with a context of its own,
   and that context cannot make an `ArgumentError.Missing`, whose constructor is internal. This change adds nothing to
   core's test fixtures.
+- **Per-server permissions (#131)** take the `CommandPath` that names a command or a group in a server's map, the `Access`
+  that holds there, and `Access.Administrator.locked()` for their own commands. They wait for the access decision (#114)
+  and the dispatcher (#120). Whether a definition can ask for another Discord permission is theirs to settle. `Access` is
+  a final class with a private constructor, so a further kind of it breaks no consumer.
+- **The `mapFailure` helper (#134)** gains no call site: nothing here turns one failure into another.
 - **MagicBot** names itself with a `PluginId` for the commands that are its own.
 - **#58** asks that imports be grouped as the organisation's Commenting page sets out; the new files group theirs that
   way.
+- **#108,** on what git ignores under `docs/plans/.live/`, takes nothing from this change.
 - **WebTools** is unchanged.
 
 ---
@@ -169,6 +179,9 @@ What the change takes from other units, and what it provides to each of them, is
 - **Discord's own rules are not checked.** A definition with a name, a text or a count that Discord refuses gives a tree
   until #113 reports it, and so does an option with an empty range or with two choices of one name. Names that differ in
   case alone are two names ([plan §5.8](plan.md#58-the-freeze-and-its-rules)).
+- **One failure does not always list everything that is wrong.** What stands in a group at the third level, or in a part
+  that nests others too deep, is checked only once the depth is right
+  ([plan §5.8](plan.md#58-the-freeze-and-its-rules)).
 - **The default of a `textOption` is checked by nothing** ([plan §5.8](plan.md#58-the-freeze-and-its-rules)).
 - **A tree's own deadline out of bounds** is reported only where a leaf takes it, and **a part whose `declare` never
   returns** is not bounded ([plan §9](plan.md#9-risks-and-edge-cases)).
@@ -176,17 +189,18 @@ What the change takes from other units, and what it provides to each of them, is
   ([plan §5.4](plan.md#54-what-a-handler-receives)).
 - **A builder shared between threads is not protected,** except that a write after the freeze is refused from any thread
   ([plan §5.13](plan.md#513-error-handling-signature-by-signature)).
-- **No test shows that a wrong call does not compile,** such as an acknowledgement or a handler on a group. The types
-  forbid each ([plan §8.6](plan.md#86-what-to-run-r-1025)).
+- **No test shows that a wrong call does not compile,** such as a handler on a group or a leaf inside a leaf
+  ([plan §8.6](plan.md#86-what-to-run-r-1025)). The types and the marker forbid each. Tests hold that a group's types
+  have no `acknowledgement`, and that the marker and the gates are in the class files.
 - **No test calls the builder from another module.** None of its functions is `inline` or `suspend`
   ([plan §5.10](plan.md#510-tiers-and-linkage)).
 - **How the API reference and the README read** is not tested.
 
-**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), each with what settles it:
+**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them, each with what settles it:
 
 | Assumption | Outcome |
 |---|---|
-| The sources pass detekt and Dokka, and build in the module, as they pass the compiler | Open: the first `./gradlew :bottools-core:check` of each stage settles it |
+| The sources pass detekt and Dokka, and build in the module, as they pass the compiler | Holds: `:bottools-core:check`, detekt and Dokka among its checks, passes over the code as the plan lists it, with no warning ([`final-implementation.md` §3.1](final-implementation.md#31-the-verification-runs)) |
 | No real definition nests 16 parts in one another | Open: no definition exists yet. The commands of the plugins and of MagicBot settle it |
 | A ceiling of 2.5 seconds leaves Discord's 3 seconds enough room | Open: nothing is acknowledged yet. A running bot measures it |
 | A part's `declare` declares the same nodes each time and has no other effect | Open: no consumer has written a part yet. It is settled as #10, the plugins and MagicBot write theirs |
@@ -195,7 +209,7 @@ What the change takes from other units, and what it provides to each of them, is
 **The phase design's assumptions** ([architecture §3](../architecture.md#3-assumptions)): three bear on this unit.
 
 - **A `fun interface` with an extension member compiles at Kotlin 2.5 under the builder's marker, and a lambda makes
-  one.** It holds ([plan §2.3](plan.md#23-what-has-been-compiled)).
+  one.** It holds: `CommandPart` is one, and `CommandPartTest` makes its parts with lambdas.
 - **In a class that takes `OnlineSupport` by delegation, a handler written inside the class calls the interface's
   `fetchAndShow`.** It holds at Kotlin 2.5.0 over this unit's scopes and contexts, with a stand-in for the interface, in
   a class that is a part: in a builder block, in a server-only leaf whose step reads the server, and in a part that a

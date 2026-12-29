@@ -158,6 +158,11 @@ land:
 
 - **Nothing reports a faulty option yet.** An empty range, two choices of one name or a greedy option that is not the last
   goes unnoticed, and reads as [plan §5.10](plan.md#510-faulty-definitions) says, until #111 and #113 report it.
+
+  > **Dated note, 2026-12-29.** `command-definition` (#111) reports three faults of an option when a definition is built: a
+  > greedy option that is not the last, an option name declared twice in a leaf, and a default that its option would
+  > refuse ([its plan, §5.8](../111-command-definition/plan.md#58-the-freeze-and-its-rules)). An empty range and two
+  > choices of one name are left to #113.
 - **A channel that is typed is not held to the option's kinds,** because its id does not say its kind
   ([plan §5.8](plan.md#58-binding-one-value)). #117 looks a bare id up and hands the kind over. The phase design has no
   such lookup for a mention ([§7.7](../architecture.md#77-typed-invocation)), so a mention of a channel of another kind is
