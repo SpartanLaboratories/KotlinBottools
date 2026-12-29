@@ -60,8 +60,10 @@ public class CommandTreeBuilder(acknowledgement: Acknowledgement = Acknowledgeme
      * A definition with faults gives every problem found, at once. What a fault of depth cuts off is checked once that
      * fault is gone.
      *
+     * The mounted parts declare their commands in this call, and what one of them throws passes through.
+     *
      * @return the tree, or a failure holding a [CommandDefinitionFailure] with every problem found.
-     * @throws IllegalStateException if it was called before.
+     * @throws IllegalStateException if it was called before, or if a part writes outside its own scope.
      */
     public fun build(): Result<CommandTree> {
         check(seal.close()) { FROZEN }
@@ -83,10 +85,10 @@ public class CommandTreeBuilder(acknowledgement: Acknowledgement = Acknowledgeme
  * ```
  *
  * @param acknowledgement the mode of every command that states none.
- * @param block contributes the commands. What it throws passes through.
+ * @param block contributes the commands. What it or a part throws passes through.
  * @return the tree, or a failure holding a [CommandDefinitionFailure] with every problem found, as
  *   [CommandTreeBuilder.build] gives it.
- * @throws IllegalStateException if [block] builds the definition itself.
+ * @throws IllegalStateException if [block] builds the definition itself, or if a part writes outside its own scope.
  */
 public fun commandTree(
     acknowledgement: Acknowledgement = Acknowledgement.Automatic(),

@@ -9,7 +9,8 @@ import com.spartanlabs.bottools.id.PluginId
 //endregion
 
 /**
- * Lays a definition out and resolves the settings of each node from its own and those above it.
+ * Lays a definition out: runs its parts, and resolves the settings of each node from its own and those above it. What a
+ * part throws passes through.
  *
  * @param acknowledgement the mode of every command that states none.
  */
@@ -24,8 +25,11 @@ internal class Expansion(private val acknowledgement: Acknowledgement) {
     fun expanded(contribution: ContributionDeclaration): ExpandedContribution =
         ExpandedContribution(contribution.plugin, expanded(contribution.commands, contribution.plugin, within = null))
 
-    private fun expanded(scope: ScopeRecord, plugin: PluginId, within: NodeFacts?): ExpandedScope =
-        ExpandedScope(scope.declarations.map { expanded(it, plugin, within) })
+    private fun expanded(scope: ScopeRecord, plugin: PluginId, within: NodeFacts?): ExpandedScope {
+        val flattened = scope.declarations.map { it.nodes(nesting = 0) }
+        val nodes = flattened.filterNotNull().flatten().map { expanded(it, plugin, within) }
+        return ExpandedScope(nodes, cut = if (null in flattened) NESTED_TOO_DEEP else null)
+    }
 
     private fun expanded(node: NodeDeclaration, plugin: PluginId, within: NodeFacts?): ExpandedNode {
         val facts = facts(node, plugin, within)
@@ -55,7 +59,29 @@ internal class Expansion(private val acknowledgement: Acknowledgement) {
         visibility = node.settings.visibility ?: within?.visibility ?: Visibility.PUBLIC,
         access = within?.access?.combinedWith(node.settings.access) ?: node.settings.access,
     )
+
+    // null where parts nest too deep. That drops the whole outermost part, so a part without an end stops there.
+    private fun Declaration.nodes(nesting: Int): List<NodeDeclaration>? = when (this) {
+        is NodeDeclaration -> listOf(this)
+        is MountedPart -> if (nesting == NESTED_PARTS) null else part.declared().allNodes(nesting + 1)
+    }
+
+    private fun List<Declaration>.allNodes(nesting: Int): List<NodeDeclaration>? =
+        flatMap { it.nodes(nesting) ?: return null }
+
+    private fun CommandPart.declared(): List<Declaration> {
+        val seal = Seal()
+        val scope = ScopeRecord(seal)
+        try {
+            scope.declare()
+        } finally {
+            seal.close()
+        }
+        return scope.declarations
+    }
 }
 
 private const val LEVELS = 3
+private const val NESTED_PARTS = 16
+private const val NESTED_TOO_DEEP = "A part is mounted in itself, or parts are nested more than $NESTED_PARTS deep"
 private const val GROUP_TOO_DEEP = "The group is at the third level, where only a leaf can stand"

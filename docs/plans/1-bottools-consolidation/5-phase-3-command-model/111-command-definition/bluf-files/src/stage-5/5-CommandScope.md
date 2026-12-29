@@ -16,8 +16,25 @@ Without it a part can be written and not used. Because `add` is on the common sc
 
 ## How
 
-```kotlin
-public fun add(vararg parts: CommandPart)
+```diff
+@@ -50,6 +50,17 @@ public interface CommandScope {
+      * @throws IllegalStateException if the definition has been built, or if [block] builds it.
+      */
+     public fun group(name: String, description: String, block: GroupScope.() -> Unit)
++
++    /**
++     * Mounts ready-made parts, in order. The commands of a part stand where it is mounted. A part can be mounted any
++     * number of times, here and elsewhere.
++     *
++     * A part declares its commands when the tree is built, and not in this call.
++     *
++     * @param parts the parts.
++     * @throws IllegalStateException if the definition has been built.
++     */
++    public fun add(vararg parts: CommandPart)
+ }
+ 
+ /**
 ```
 
 - The line joins `leaf`, `guildLeaf` and `group` inside the interface.

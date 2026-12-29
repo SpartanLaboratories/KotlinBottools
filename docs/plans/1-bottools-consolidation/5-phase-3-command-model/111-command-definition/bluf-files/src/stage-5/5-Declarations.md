@@ -16,26 +16,52 @@ A scope can now also record a mounted part, beside the nodes it declares.
 
 ## How
 
-```kotlin
-internal sealed interface Declaration
-
-internal class MountedPart(val part: CommandPart) : Declaration
-
-internal sealed interface NodeDeclaration : Declaration {
-    val name: String
-    val description: String
-    val settings: NodeSettingsRecord
-}
-
-// In ScopeRecord:
-private val declared = mutableListOf<Declaration>()
-
-val declarations: List<Declaration> get() = declared
-
-override fun add(vararg parts: CommandPart) {
-    seal.checkOpen()
-    parts.mapTo(declared, ::MountedPart)
-}
+```diff
+@@ -9,8 +9,18 @@ import com.spartanlabs.bottools.command.option.OptionKey
+ import com.spartanlabs.bottools.id.PluginId
+ //endregion
+ 
++/** What a scope records: a command or a group, or a part that was mounted. */
++internal sealed interface Declaration
++
++/**
++ * A ready-made part as it was mounted. It has not declared anything yet.
++ *
++ * @property part the part.
++ */
++internal class MountedPart(val part: CommandPart) : Declaration
++
+ /** A command or a group as it was declared. */
+-internal sealed interface NodeDeclaration {
++internal sealed interface NodeDeclaration : Declaration {
+ 
+     /** The last word of its path. */
+     val name: String
+@@ -30,10 +40,10 @@ internal sealed interface NodeDeclaration {
+ @OptIn(ExperimentalForInheritanceBotToolsApi::class)
+ internal class ScopeRecord(private val seal: Seal) : CommandScope {
+ 
+-    private val declared = mutableListOf<NodeDeclaration>()
++    private val declared = mutableListOf<Declaration>()
+ 
+     /** What was declared so far. */
+-    val declarations: List<NodeDeclaration> get() = declared
++    val declarations: List<Declaration> get() = declared
+ 
+     override fun leaf(name: String, description: String, block: LeafScope<CommandContext>.() -> Unit) =
+         declare(LeafDeclaration(name, description, seal, LeafFunction::AnyPlace), block)
+@@ -44,6 +54,11 @@ internal class ScopeRecord(private val seal: Seal) : CommandScope {
+     override fun group(name: String, description: String, block: GroupScope.() -> Unit) =
+         declare(GroupDeclaration(name, description, seal), block)
+ 
++    override fun add(vararg parts: CommandPart) {
++        seal.checkOpen()
++        parts.mapTo(declared, ::MountedPart)
++    }
++
+     // Recorded once its block has returned: a block that throws leaves nothing behind.
+     private fun <N : NodeDeclaration> declare(node: N, block: N.() -> Unit) {
+         declared += seal.whileOpen { node.apply(block) }
 ```
 
 - `Declaration` is the new common root of a node declaration and a mounted part.

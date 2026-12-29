@@ -6,7 +6,7 @@ import com.spartanlabs.bottools.command.Acknowledgement
 //endregion
 
 /**
- * Lays a definition out, applies the rules and makes its tree.
+ * Lays a definition out, applies the rules and makes its tree. What a part throws passes through.
  *
  * @param contributions what each plugin contributed, in order.
  * @param acknowledgement the mode of every command that states none.

@@ -158,7 +158,12 @@ public final class com/spartanlabs/bottools/command/definition/CommandNode$Leaf 
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract interface class com/spartanlabs/bottools/command/definition/CommandPart {
+	public abstract fun declare (Lcom/spartanlabs/bottools/command/definition/CommandScope;)V
+}
+
 public abstract interface class com/spartanlabs/bottools/command/definition/CommandScope {
+	public abstract fun add ([Lcom/spartanlabs/bottools/command/definition/CommandPart;)V
 	public abstract fun group (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 	public abstract fun guildLeaf (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 	public abstract fun leaf (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V

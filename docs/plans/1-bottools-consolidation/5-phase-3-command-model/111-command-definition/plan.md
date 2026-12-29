@@ -1562,7 +1562,7 @@ internal class Expansion(private val acknowledgement: Acknowledgement) {
         access = within?.access?.combinedWith(node.settings.access) ?: node.settings.access,
     )
 
-    // null where parts nest too deep. That drops the whole outermost part, so a part without an end stops at once.
+    // null where parts nest too deep. That drops the whole outermost part, so a part without an end stops there.
     private fun Declaration.nodes(nesting: Int): List<NodeDeclaration>? = when (this) {
         is NodeDeclaration -> listOf(this)
         is MountedPart -> if (nesting == NESTED_PARTS) null else part.declared().allNodes(nesting + 1)
