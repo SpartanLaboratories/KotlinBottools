@@ -1499,7 +1499,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#102-the-one-order-with-what-each-entry-needs",
               "heading": "10.2 The one order, with what each entry needs",
               "paragraph": "A need without a mark is met by landing. The last column names the entry's rows in section 10.7: a step in bold holds the entry back until it is done, and any other does not. No sub-issue of MagicBot#1 is taken up before entry 12 has given it a design. Two values are the entry's in the Project (section 10.7): its `Initiative` is the tracking issue that owns it, \"The library\" for #1 and \"MagicBot\" for MagicBot#1, and none for an entry outside both; its `Phase` is its stage.",
-              "hash": "abf8d7236ccf"
+              "hash": "67086e8be21f"
             }
           },
           {
@@ -1538,7 +1538,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "reading": {
           "status": "not-started",
           "board": null,
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "created": "2026-12-25"
         }
       },
@@ -1636,7 +1636,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "reading": {
           "status": "landed",
           "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec/dashboard.html",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "created": "2026-12-25",
           "landed": {
             "pr": 103,
@@ -1704,7 +1704,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
               "heading": "10.4 What changes in the issues that exist",
               "paragraph": "Links added or removed:",
-              "hash": "68ab11273c19"
+              "hash": "7e712671301c"
             }
           }
         ],
@@ -1740,7 +1740,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "reading": {
           "status": "landed",
           "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/29-dokka-and-project-site/83-site-headers/dashboard.html",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "created": "2026-12-24",
           "landed": {
             "pr": 105,
@@ -1798,7 +1798,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
               "heading": "10.4 What changes in the issues that exist",
               "paragraph": "Links added or removed:",
-              "hash": "68ab11273c19"
+              "hash": "7e712671301c"
             }
           },
           {
@@ -1846,7 +1846,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "reading": {
           "status": "landed",
           "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/89-library-on-the-framework/dashboard.html",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "created": "2026-12-24",
           "landed": {
             "pr": 106,
@@ -2017,7 +2017,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
               "heading": "10.4 What changes in the issues that exist",
               "paragraph": "Links added or removed:",
-              "hash": "68ab11273c19"
+              "hash": "7e712671301c"
             }
           },
           {
@@ -2027,7 +2027,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
               "heading": "10.4 What changes in the issues that exist",
               "paragraph": "Links added or removed:",
-              "hash": "68ab11273c19"
+              "hash": "7e712671301c"
             }
           }
         ],
@@ -2063,7 +2063,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           "status": "building",
           "step": "implementation",
           "board": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/docs/plans/1-bottools-consolidation/dashboard.html",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "created": "2026-10-20",
           "chain": {
             "landed": 3,
@@ -2374,7 +2374,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
               "heading": "10.4 What changes in the issues that exist",
               "paragraph": "Links added or removed:",
-              "hash": "68ab11273c19"
+              "hash": "7e712671301c"
             }
           },
           {
@@ -2384,7 +2384,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
               "heading": "10.4 What changes in the issues that exist",
               "paragraph": "Links added or removed:",
-              "hash": "68ab11273c19"
+              "hash": "7e712671301c"
             }
           },
           {
@@ -2414,7 +2414,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#8-extension-and-stability",
               "heading": "8. Extension and stability",
               "paragraph": "The library's seams and their tiers are the library's design ([`architecture.md`][first-design], section 12). This order decides when each can change ([stability tiers][pol-tiers]):",
-              "hash": "da37180cabdb"
+              "hash": "7b0a606f4931"
             }
           },
           {
@@ -2424,7 +2424,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#8-extension-and-stability",
               "heading": "8. Extension and stability",
               "paragraph": "The library's seams and their tiers are the library's design ([`architecture.md`][first-design], section 12). This order decides when each can change ([stability tiers][pol-tiers]):",
-              "hash": "da37180cabdb"
+              "hash": "7b0a606f4931"
             }
           },
           {
@@ -2434,7 +2434,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
               "heading": "10.4 What changes in the issues that exist",
               "paragraph": "Links added or removed:",
-              "hash": "68ab11273c19"
+              "hash": "7e712671301c"
             }
           }
         ],
@@ -2624,7 +2624,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#102-the-one-order-with-what-each-entry-needs",
               "heading": "10.2 The one order, with what each entry needs",
               "paragraph": "A need without a mark is met by landing. The last column names the entry's rows in section 10.7: a step in bold holds the entry back until it is done, and any other does not. No sub-issue of MagicBot#1 is taken up before entry 12 has given it a design. Two values are the entry's in the Project (section 10.7): its `Initiative` is the tracking issue that owns it, \"The library\" for #1 and \"MagicBot\" for MagicBot#1, and none for an entry outside both; its `Phase` is its stage.",
-              "hash": "abf8d7236ccf"
+              "hash": "67086e8be21f"
             }
           },
           {
@@ -2724,7 +2724,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
               "heading": "10.4 What changes in the issues that exist",
               "paragraph": "Links added or removed:",
-              "hash": "68ab11273c19"
+              "hash": "7e712671301c"
             }
           }
         ],
@@ -2816,7 +2816,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
               "heading": "10.4 What changes in the issues that exist",
               "paragraph": "Links added or removed:",
-              "hash": "68ab11273c19"
+              "hash": "7e712671301c"
             }
           },
           {
@@ -2826,7 +2826,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
               "heading": "10.4 What changes in the issues that exist",
               "paragraph": "Links added or removed:",
-              "hash": "68ab11273c19"
+              "hash": "7e712671301c"
             }
           },
           {

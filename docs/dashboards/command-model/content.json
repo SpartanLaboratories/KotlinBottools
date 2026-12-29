@@ -1,0 +1,1830 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "command-model",
+  "header": {
+    "trail": "[KotlinBottools](at:docs/dashboards) › command-model",
+    "name": "command-model",
+    "function": "The options of a command, each declared once as a typed key: ten named factories for the kinds of option Discord takes, among them one whose value a TextParser reads, with choices, ranges, lengths, defaults and the invoking person as a default; the seven kinds of failure of an argument, none of which holds what was typed; and the internal binding that turns one given value into the option's type. The rest of the command model is planned: definitions, registration, access, checks, typed commands, the context, the dispatcher, help and what stands on them. Part of the artifact bottools-core, in the package com.spartanlabs.bottools.command.option; nothing uses it yet, and nothing is published.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin/JVM · bottools-core**"},
+      {"id": "visibility", "label": "visibility", "value": "**public**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "10 files", "note": "1052 lines · com.spartanlabs.bottools.command.option"},
+    {"id": "types", "label": "Types", "value": "7 public", "note": "4 internal · 12 public functions"},
+    {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
+    {"id": "contracts", "label": "Contracts", "value": "7 failures", "note": "none holds what was typed · 1 of 17 parts built"},
+    {"id": "tests", "label": "Tests", "value": "13 classes", "note": "91 tests across 5 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "22", "note": "0 bugs · 22 features · 0 untyped"}
+  ],
+  "sides": {
+    "server": "the option keys",
+    "client": "the factories and the values",
+    "wire": "the binding and the failures",
+    "consumer": "the caller's code",
+    "external": "the ids, the text vocabulary, the failure model and JDA"
+  },
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "The options are built, the sixteen parts below them planned. Click a box for its role, its files and its place in the C4 model.",
+      "alt": "Component map of command-model",
+      "map": {
+        "h": 800,
+        "lanes": [
+          {"id": "option-keys", "text": "THE OPTION KEYS", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "factories", "text": "THEIR FACTORIES", "at": {"x": 345, "y": 44}, "align": "start"},
+          {"id": "values-and-failures", "text": "THEIR VALUES AND FAILURES", "at": {"x": 660, "y": 44}, "align": "start"},
+          {"id": "binding", "text": "THE BINDING OF ONE VALUE", "at": {"x": 40, "y": 436}, "align": "start"},
+          {"id": "planned-parts", "text": "THE REST OF THE COMMAND MODEL, PLANNED", "at": {"x": 40, "y": 578}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "optionKey",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 40,
+            "y": 56,
+            "w": 290,
+            "h": 356,
+            "t": "OptionKey<T>",
+            "s": "sealed · name, description, kind",
+            "d": {
+              "role": "One option of a command: what it is called, what it is for and which values it takes. It holds no value of an invocation. A key is immutable and equal to itself alone, so it is declared once and shared; one key can serve several commands.",
+              "vis": "public sealed class",
+              "files": ["OptionKey.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "option",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 98,
+            "w": 270,
+            "h": 46,
+            "t": "Option<T>",
+            "s": "its value is always there",
+            "d": {
+              "role": "What a factory gives: the value given, or else the default or the invoking person. With neither, the person has to give one. Its printed form is its name, with the default left out.",
+              "vis": "public final class · internal constructor",
+              "files": ["OptionKey.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "defaulted",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 150,
+            "w": 270,
+            "h": 46,
+            "t": "default(value)",
+            "s": "a new key · a value for nothing given",
+            "d": {
+              "role": "The same option, with a value that holds when none is given. Nothing is checked in the call, and every invocation gets the same instance, so the value must be immutable.",
+              "vis": "public · member of Option",
+              "files": ["OptionKey.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "orInvoker",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 202,
+            "w": 270,
+            "h": 46,
+            "t": "orInvoker()",
+            "s": "a new key · the invoking person",
+            "d": {
+              "role": "The same option, whose value is the invoking person when none is given. Only an option that takes a person has it.",
+              "vis": "public · extension function on Option<UserId>",
+              "files": ["OptionKey.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "optional",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 254,
+            "w": 270,
+            "h": 46,
+            "t": "optional()",
+            "s": "a new key · the value may be absent",
+            "d": {
+              "role": "The same option, whose value may be absent: with no default, and no invoking person to stand in.",
+              "vis": "public · member of Option",
+              "files": ["OptionKey.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "optionalOption",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 306,
+            "w": 270,
+            "h": 46,
+            "t": "OptionalOption<T>",
+            "s": "its value may be absent",
+            "d": {
+              "role": "An option for which nothing given is an answer too. Neither a default nor the invoking person ever stands in for it.",
+              "vis": "public final class · internal constructor",
+              "files": ["OptionKey.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "factories",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 345,
+            "y": 56,
+            "w": 300,
+            "h": 356,
+            "t": "The option factories",
+            "s": "eleven functions, ten names",
+            "d": {
+              "role": "One top-level function for each kind of option Discord takes, and textOption. Each takes a name and a description and gives an Option whose value the person has to give. Lists and sets are copied. Nothing is checked in the call: a faulty definition makes a key too, and no factory throws.",
+              "vis": "public · top-level functions",
+              "files": ["OptionFactories.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fText",
+            "side": "client",
+            "vis": "pub",
+            "x": 355,
+            "y": 98,
+            "w": 280,
+            "h": 46,
+            "t": "stringOption · textOption",
+            "s": "a text, or what a parser makes of it",
+            "d": {
+              "role": "stringOption takes a text, of a length in code points or else Discord's, 1 to 6000. textOption takes a TextParser and gives what it reads. Both can be limited to choices, and can take the rest of a typed command, spaces included.",
+              "vis": "public · two functions",
+              "files": ["OptionFactories.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fNumber",
+            "side": "client",
+            "vis": "pub",
+            "x": 355,
+            "y": 150,
+            "w": 280,
+            "h": 46,
+            "t": "integerOption · numberOption",
+            "s": "Long, Int or Double, in a range",
+            "d": {
+              "role": "integerOption gives a Long, in a LongRange or in every whole number Discord takes, or an Int in an IntRange. numberOption gives a Double, in a range or in every number Discord takes. All three can be limited to choices.",
+              "vis": "public · three functions",
+              "files": ["OptionFactories.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fBoolean",
+            "side": "client",
+            "vis": "pub",
+            "x": 355,
+            "y": 202,
+            "w": 280,
+            "h": 46,
+            "t": "booleanOption",
+            "s": "Boolean",
+            "d": {
+              "role": "Yes or no. A person types any of the words that TextCodecs.boolean reads.",
+              "vis": "public · one function",
+              "files": ["OptionFactories.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fPeople",
+            "side": "client",
+            "vis": "pub",
+            "x": 355,
+            "y": 254,
+            "w": 280,
+            "h": 46,
+            "t": "userOption · roleOption",
+            "s": "UserId, RoleId",
+            "d": {
+              "role": "A person or a role, by id. A person types a mention or the id.",
+              "vis": "public · two functions",
+              "files": ["OptionFactories.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fChannel",
+            "side": "client",
+            "vis": "pub",
+            "x": 355,
+            "y": 306,
+            "w": 280,
+            "h": 46,
+            "t": "channelOption",
+            "s": "ChannelId, of the kinds given",
+            "d": {
+              "role": "A channel, by id, of the kinds given, as JDA's ChannelType, or of every kind. A person types a mention or the id, whose kind is not known here.",
+              "vis": "public · one function",
+              "files": ["OptionFactories.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fOther",
+            "side": "client",
+            "vis": "pub",
+            "x": 355,
+            "y": 358,
+            "w": 280,
+            "h": 46,
+            "t": "mentionableOption · attachmentOption",
+            "s": "MentionableId, JDA's Attachment",
+            "d": {
+              "role": "mentionableOption takes a person or a role; typed, it must be a mention, since a bare id does not say which. attachmentOption takes a file and gives JDA's Message.Attachment; nothing typed is one.",
+              "vis": "public · two functions",
+              "files": ["OptionFactories.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "optionKind",
+            "side": "client",
+            "vis": "pub",
+            "x": 660,
+            "y": 56,
+            "w": 300,
+            "h": 46,
+            "t": "OptionKind",
+            "s": "what an option's values are",
+            "d": {
+              "role": "Nine constants, one for each kind of value: TEXT, WHOLE_NUMBER, NUMBER, YES_NO, USER, ROLE, CHANNEL, MENTIONABLE and ATTACHMENT. A later version may add one, so a when over it needs an else. Inside the module each has its Discord type.",
+              "vis": "public enum class",
+              "files": ["OptionKind.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "choice",
+            "side": "client",
+            "vis": "pub",
+            "x": 660,
+            "y": 108,
+            "w": 300,
+            "h": 46,
+            "t": "Choice<T>",
+            "s": "a name and the value it stands for",
+            "d": {
+              "role": "One value an option is limited to, with the name a person picks. Two choices are equal when their names and values are.",
+              "vis": "public final class",
+              "files": ["Choice.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "mentionableId",
+            "side": "client",
+            "vis": "pub",
+            "x": 660,
+            "y": 160,
+            "w": 300,
+            "h": 46,
+            "t": "MentionableId",
+            "s": "User(UserId) or Role(RoleId)",
+            "d": {
+              "role": "The value of an option that takes a person or a role: one of its two kinds.",
+              "vis": "public sealed interface",
+              "files": ["MentionableId.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "argumentError",
+            "side": "wire",
+            "vis": "pub",
+            "container": true,
+            "x": 660,
+            "y": 218,
+            "w": 300,
+            "h": 194,
+            "t": "ArgumentError",
+            "s": "sealed · extends BotToolsException",
+            "d": {
+              "role": "What is wrong with an argument a person gave. Nothing typed is in it, neither in its message nor in a property. Its message is English and for a log; a text for a person is made from its properties. It is stackless, new for each failure and has no cause.",
+              "vis": "public sealed class · internal constructors",
+              "files": ["ArgumentError.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "eAbsent",
+            "side": "wire",
+            "vis": "pub",
+            "x": 670,
+            "y": 260,
+            "w": 280,
+            "h": 46,
+            "t": "Missing · Unparseable",
+            "s": "nothing given, or no value of the option",
+            "d": {
+              "role": "Missing names the option for which nothing was given and nothing stands in. Unparseable adds an English phrase for what was expected and, where a number's range is declared, its two ends.",
+              "vis": "public final classes",
+              "files": ["ArgumentError.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "eBounds",
+            "side": "wire",
+            "vis": "pub",
+            "x": 670,
+            "y": 311,
+            "w": 280,
+            "h": 46,
+            "t": "OutOfRange · NotAChoice",
+            "s": "outside the bounds, or none of the choices",
+            "d": {
+              "role": "OutOfRange names the option and its two bounds, a text's in characters. NotAChoice names the option and the names of its choices, in declared order.",
+              "vis": "public final classes",
+              "files": ["ArgumentError.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "eForm",
+            "side": "wire",
+            "vis": "pub",
+            "x": 670,
+            "y": 362,
+            "w": 280,
+            "h": 42,
+            "t": "TooMany · UnclosedQuote · UnknownSub…",
+            "s": "nothing makes one yet",
+            "d": {
+              "role": "TooMany, UnclosedQuote and UnknownSubcommand say what is wrong with a typed command as a whole. They are declared, and nothing makes one yet: the parser of typed commands is planned.",
+              "vis": "public final classes",
+              "files": ["ArgumentError.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "bind",
+            "side": "wire",
+            "vis": "int",
+            "container": true,
+            "x": 40,
+            "y": 448,
+            "w": 920,
+            "h": 104,
+            "t": "bind(raw, invoker)",
+            "s": "Result<T> · the value of one option, for one given value or for none",
+            "d": {
+              "role": "Nothing given: what stands in, or Missing. Something given for an option with choices: the choice it stands for, or NotAChoice. Otherwise: the value read, or Unparseable or OutOfRange. It returns every failure, and logs and keeps nothing. Nothing outside the tests calls it yet.",
+              "vis": "internal · extension function on OptionKey",
+              "files": ["OptionBinding.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "rawValue",
+            "side": "wire",
+            "vis": "int",
+            "x": 56,
+            "y": 494,
+            "w": 168,
+            "h": 46,
+            "t": "RawValue",
+            "s": "as sent, or as typed",
+            "d": {
+              "role": "One given value before it is read: a text, a whole number, a number, yes or no, a person, a role, a channel with its kind where that is known, or a file. It is the one type here that holds what a person typed.",
+              "vis": "internal · sealed interface",
+              "files": ["RawValue.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "chosen",
+            "side": "wire",
+            "vis": "int",
+            "x": 236,
+            "y": 494,
+            "w": 168,
+            "h": 46,
+            "t": "the choice it is",
+            "s": "by text, name or value",
+            "d": {
+              "role": "A text stands for a choice by the exact text Discord sends for it, by its name in any ASCII case, or by that text in any ASCII case. Whatever is not matched so is read as a value, and is a choice when the choice's value equals it.",
+              "vis": "internal · private functions beside bind",
+              "files": ["OptionBinding.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "spec",
+            "side": "wire",
+            "vis": "int",
+            "x": 416,
+            "y": 494,
+            "w": 168,
+            "h": 46,
+            "t": "OptionSpec",
+            "s": "what was declared",
+            "d": {
+              "role": "The name, the description, the values, the choices and what stands in for nothing. It can also say whether the default is a value the option would take, which nothing asks yet.",
+              "vis": "internal · data class",
+              "files": ["OptionSpec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "fallback",
+            "side": "wire",
+            "vis": "int",
+            "x": 596,
+            "y": 494,
+            "w": 168,
+            "h": 46,
+            "t": "Fallback",
+            "s": "None, Invoker or Default",
+            "d": {
+              "role": "What holds when nothing is given: nothing, the invoking person, or the default. Each of the three calls on an Option puts one in place of the one before.",
+              "vis": "internal · sealed interface",
+              "files": ["OptionSpec.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "optionValues",
+            "side": "wire",
+            "vis": "int",
+            "x": 776,
+            "y": 494,
+            "w": 168,
+            "h": 46,
+            "t": "OptionValues",
+            "s": "ten ways to read",
+            "d": {
+              "role": "Which values an option takes, with their bounds, and how a given value is read as one: texts, what a parser reads, whole numbers, numbers, yes or no, persons, roles, channels, persons and roles, and files.",
+              "vis": "internal · sealed interface",
+              "files": ["OptionValues.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "definitions",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 40,
+            "y": 590,
+            "w": 221,
+            "h": 44,
+            "t": "Definitions",
+            "s": "planned · command.definition",
+            "d": {
+              "role": "The words the rest shares, such as a command's path and an invocation; the builder with its scopes and parts; and the freeze, which turns one description into an immutable tree or into a list of every violation. Nothing of it is built.",
+              "vis": "planned · public"
+            }
+          },
+          {
+            "id": "classes",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 273,
+            "y": 590,
+            "w": 221,
+            "h": 44,
+            "t": "Open command classes",
+            "s": "planned · command.definition",
+            "d": {
+              "role": "Groups, leaves and the one-function command as classes to extend, on the same description the builder writes. Nothing of it is built.",
+              "vis": "planned · public"
+            }
+          },
+          {
+            "id": "registration",
+            "side": "client",
+            "vis": "int",
+            "kind": "planned",
+            "x": 506,
+            "y": 590,
+            "w": 221,
+            "h": 44,
+            "t": "Registration",
+            "s": "planned · command.registration",
+            "d": {
+              "role": "Discord's rules held against a tree, a faulty option's among them, and the tree projected to JDA's registration data. Nothing of it is built.",
+              "vis": "planned · internal"
+            }
+          },
+          {
+            "id": "accessRule",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 739,
+            "y": 590,
+            "w": 221,
+            "h": 44,
+            "t": "Access",
+            "s": "planned · command.access",
+            "d": {"role": "Who may run a command: two levels, a lock and one replaceable question. Nothing of it is built.", "vis": "planned · public"}
+          },
+          {
+            "id": "checks",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 40,
+            "y": 640,
+            "w": 221,
+            "h": 44,
+            "t": "Checks and messages",
+            "s": "planned · command.check, .message",
+            "d": {
+              "role": "Refuses an invocation for a reason other than access, and turns every refusal and failure into a message. Nothing of it is built.",
+              "vis": "planned · public"
+            }
+          },
+          {
+            "id": "typed",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 273,
+            "y": 640,
+            "w": 221,
+            "h": 44,
+            "t": "Typed invocation",
+            "s": "planned · command.typed",
+            "d": {
+              "role": "The prefix, the aliases, the path and the parser that turns the words of a message into bound arguments. Nothing of it is built.",
+              "vis": "planned · public"
+            }
+          },
+          {
+            "id": "context",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 506,
+            "y": 640,
+            "w": 221,
+            "h": 44,
+            "t": "Context and replies",
+            "s": "planned · command.context",
+            "d": {"role": "Carries one invocation, acknowledges it on a deadline and answers it. Nothing of it is built.", "vis": "planned · public"}
+          },
+          {
+            "id": "dispatcher",
+            "side": "client",
+            "vis": "int",
+            "kind": "planned",
+            "x": 739,
+            "y": 640,
+            "w": 221,
+            "h": 44,
+            "t": "Dispatcher",
+            "s": "planned · command.dispatch",
+            "d": {
+              "role": "One path from an invocation's arrival to its handler and its answer; it will bind the options. Nothing of it is built.",
+              "vis": "planned · internal"
+            }
+          },
+          {
+            "id": "adapters",
+            "side": "client",
+            "vis": "int",
+            "kind": "planned",
+            "x": 40,
+            "y": 690,
+            "w": 221,
+            "h": 44,
+            "t": "JDA adapters",
+            "s": "planned · command.jda",
+            "d": {"role": "JDA's events made into invocations, and replies into JDA's requests. Nothing of it is built.", "vis": "planned · internal"}
+          },
+          {
+            "id": "help",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 273,
+            "y": 690,
+            "w": 221,
+            "h": 44,
+            "t": "Help",
+            "s": "planned · command.help",
+            "d": {"role": "What a person may use, rendered from the tree. Nothing of it is built.", "vis": "planned · public"}
+          },
+          {
+            "id": "settingCommands",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 506,
+            "y": 690,
+            "w": 221,
+            "h": 44,
+            "t": "Commands for a setting",
+            "s": "planned · command.setting",
+            "d": {"role": "Ready-made subcommands for a server's setting or a person's own. Nothing of it is built.", "vis": "planned · public"}
+          },
+          {
+            "id": "suggestions",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 739,
+            "y": 690,
+            "w": 221,
+            "h": 44,
+            "t": "Suggestions",
+            "s": "planned · command.option, .dispatch",
+            "d": {"role": "Answers while a person types, from a source declared on an option. Nothing of it is built.", "vis": "planned · public"}
+          },
+          {
+            "id": "menus",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 40,
+            "y": 740,
+            "w": 221,
+            "h": 44,
+            "t": "Context-menu entries",
+            "s": "planned · command.definition",
+            "d": {"role": "A command offered in the menu of a person or of a message. Nothing of it is built.", "vis": "planned · public"}
+          },
+          {
+            "id": "routes",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 273,
+            "y": 740,
+            "w": 221,
+            "h": 44,
+            "t": "Component routes",
+            "s": "planned · command.component",
+            "d": {"role": "A click on a button or a select menu, routed to a handler registered at start-up. Nothing of it is built.", "vis": "planned · public"}
+          },
+          {
+            "id": "reservation",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 506,
+            "y": 740,
+            "w": 221,
+            "h": 44,
+            "t": "Channel reservation",
+            "s": "planned · command.reservation",
+            "d": {"role": "One group made the meaning of a short typed word in one channel. Nothing of it is built.", "vis": "planned · public"}
+          },
+          {
+            "id": "fakeContext",
+            "side": "client",
+            "vis": "pub",
+            "kind": "planned",
+            "x": 739,
+            "y": 740,
+            "w": 221,
+            "h": 44,
+            "t": "Fake context",
+            "s": "planned · test fixtures",
+            "d": {
+              "role": "Runs a handler, a request for suggestions or a click without Discord, on the library's own context. It will not be published. Nothing of it is built.",
+              "vis": "planned · unpublished"
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-option-keys", "mark": {"side": "server", "visibility": "public"}, "text": "public · the option keys"},
+        {"id": "public-factories-values", "mark": {"side": "client", "visibility": "public"}, "text": "public · the factories and the values"},
+        {"id": "public-failures", "mark": {"side": "wire", "visibility": "public"}, "text": "public · the failures"},
+        {"id": "internal-binding", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the binding"},
+        {"id": "planned", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "optionKey": "kbt.commandModel.optionKey",
+        "option": "kbt.commandModel.optionKey",
+        "defaulted": "kbt.commandModel.optionKey",
+        "orInvoker": "kbt.commandModel.optionKey",
+        "optional": "kbt.commandModel.optionKey",
+        "optionalOption": "kbt.commandModel.optionKey",
+        "factories": "kbt.commandModel.factories",
+        "fText": "kbt.commandModel.factories",
+        "fNumber": "kbt.commandModel.factories",
+        "fBoolean": "kbt.commandModel.factories",
+        "fPeople": "kbt.commandModel.factories",
+        "fChannel": "kbt.commandModel.factories",
+        "fOther": "kbt.commandModel.factories",
+        "optionKind": "kbt.commandModel.values",
+        "choice": "kbt.commandModel.values",
+        "mentionableId": "kbt.commandModel.values",
+        "argumentError": "kbt.commandModel.failures",
+        "eAbsent": "kbt.commandModel.failures",
+        "eBounds": "kbt.commandModel.failures",
+        "eForm": "kbt.commandModel.failures",
+        "bind": "kbt.commandModel.binding",
+        "chosen": "kbt.commandModel.binding",
+        "rawValue": "kbt.commandModel.rawValue",
+        "spec": "kbt.commandModel.spec",
+        "fallback": "kbt.commandModel.spec",
+        "optionValues": "kbt.commandModel.spec",
+        "definitions": "kbt.commandModel.definitions",
+        "classes": "kbt.commandModel.classes",
+        "registration": "kbt.commandModel.registration",
+        "accessRule": "kbt.commandModel.accessRule",
+        "checks": "kbt.commandModel.checks",
+        "typed": "kbt.commandModel.typed",
+        "context": "kbt.commandModel.context",
+        "dispatcher": "kbt.commandModel.dispatcher",
+        "adapters": "kbt.commandModel.adapters",
+        "help": "kbt.commandModel.help",
+        "settingCommands": "kbt.commandModel.settingCommands",
+        "suggestions": "kbt.commandModel.suggestions",
+        "menus": "kbt.commandModel.menus",
+        "routes": "kbt.commandModel.routes",
+        "reservation": "kbt.commandModel.reservation",
+        "fakeContext": "kbt.commandModel.fakeContext"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "What is built starts no thread. Click the row for what runs there.",
+      "groups": [
+        {"id": "where-its-code-runs", "title": "Where its code runs", "threads": ["the caller's thread"]},
+        {
+          "id": "threads-its-own",
+          "title": "Threads of its own",
+          "body": [
+            {
+              "id": "none-no-thread-coroutine-scope",
+              "kind": "text",
+              "text": "None: no thread, coroutine, scope or timer. A caller's own code runs inside the binding in two places: a `textOption`'s parser, and the `equals` of its values, where it has choices."
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "name": "the caller's thread",
+          "side": "wire",
+          "kind": "the caller's",
+          "daemon": false,
+          "created": "never by the system: every call runs where the caller makes it",
+          "runs": "every factory, the calls that say what holds when nothing is given, and the binding of a value. Nothing suspends, blocks or does I/O.",
+          "sends": [],
+          "note": "A key is immutable, so any thread may read one. A TextParser of the caller's own must be thread-safe too, as its KDoc asks, and a default or a choice's value must be immutable, since every invocation gets the same instance.",
+          "start": {"kind": "eager", "word": "the caller's"},
+          "short": "every factory, `optional`, `default`, `orInvoker` and the binding"
+        }
+      ],
+      "after": [
+        {
+          "id": "what-runs-there",
+          "title": "What runs there",
+          "lede": "Nothing here suspends, blocks or does I/O.",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "matrix",
+              "wide": true,
+              "columns": [{"id": "work", "text": "Work"}, {"id": "caller-s-thread", "text": "The caller's thread"}],
+              "rows": [
+                {"id": "factory-copies-choices", "cells": ["A factory: the choices and the kinds of channel copied, nothing checked", "{dot}"]},
+                {"id": "presence-call-new-key", "cells": ["`optional`, `default` and `orInvoker`: a new key over what was declared", "{dot}"]},
+                {"id": "binding-one-value", "cells": ["The binding: one value read, or matched with a choice", "{dot}"]},
+                {"id": "parser-its-own-code", "cells": ["A `textOption`'s parser, once for a value, inside the binding", "{dot}"]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "options-and-binding", "mark": {"thread": "wire"}, "text": "the options and their binding"},
+        {"id": "runs-where-caller-calls", "mark": {"start": "eager", "word": "the caller's"}, "text": "runs where the caller calls"},
+        {"id": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Which value, or which failure, does an option give?",
+      "lede": "Pick what was given for a whole number, for an option with choices, or for a channel; the path it takes lights up.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "number",
+          "label": "a whole number",
+          "kicker": "A WHOLE NUMBER FOR AN OPTION",
+          "runsOn": "the caller's thread",
+          "foot": "integerOption(name, description, 1..10) · the same path for the slash form and the typed form",
+          "controls": [
+            {
+              "id": "given",
+              "label": "Given",
+              "def": "plus",
+              "options": [
+                ["sent", "7, sent"],
+                ["plus", "+7, typed"],
+                ["over", "11, typed"],
+                ["long", "20 digits, typed"],
+                ["zeros", "007, typed"],
+                ["word", "seven, typed"],
+                ["none", "nothing"]
+              ]
+            },
+            {"id": "stands", "label": "Stands in", "def": "nothing", "options": [["nothing", "nothing"], ["default", "default(3)"]]}
+          ],
+          "names": {
+            "sent": "7, sent",
+            "plus": "+7, typed",
+            "over": "11, typed",
+            "long": "20 digits, typed",
+            "zeros": "007, typed",
+            "word": "seven, typed",
+            "none": "nothing",
+            "nothing": "nothing",
+            "default": "default(3)"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["an option,", "and what was given"]},
+            "ANY": {"c": 1, "r": 0, "k": "d", "t": ["was anything", "given?"]},
+            "WHOLE": {"c": 2, "r": 0, "k": "d", "t": ["a canonical", "whole number?"]},
+            "RANGE": {"c": 3, "r": 0, "k": "d", "t": ["in the", "range?"]},
+            "STANDS": {"c": 2, "r": 2, "k": "d", "t": ["does anything", "stand in?"]},
+            "VALUE": {"c": 4, "r": 0, "k": "t", "lvl": "BOUND", "status": "good", "t": ["Result.success", "of the number"]},
+            "OUT": {"c": 4, "r": 1, "k": "t", "lvl": "RETURNED", "status": "warning", "t": ["OutOfRange"]},
+            "UNREAD": {"c": 3, "r": 1, "k": "t", "lvl": "RETURNED", "status": "warning", "t": ["Unparseable"]},
+            "MISSING": {"c": 3, "r": 3, "k": "t", "lvl": "RETURNED", "status": "warning", "t": ["Missing"]},
+            "STOOD": {"c": 3, "r": 2, "k": "t", "lvl": "BOUND", "status": "good", "t": ["Result.success", "of the default"]}
+          },
+          "edges": [
+            ["IN", "ANY"],
+            ["ANY", "WHOLE", "yes"],
+            ["WHOLE", "RANGE", "yes"],
+            ["RANGE", "VALUE", "yes"],
+            ["RANGE", "OUT", "no"],
+            ["WHOLE", "UNREAD", "no"],
+            ["ANY", "STANDS", "no"],
+            ["STANDS", "STOOD", "yes"],
+            ["STANDS", "MISSING", "no"]
+          ],
+          "paths": [
+            {
+              "id": "sent",
+              "when": {"given": "sent"},
+              "path": ["IN", "ANY", "WHOLE", "RANGE", "VALUE"],
+              "outcome": "Discord sends a number: Result.success of 7.",
+              "irrelevant": ["stands"]
+            },
+            {
+              "id": "plus",
+              "when": {"given": "plus"},
+              "path": ["IN", "ANY", "WHOLE", "RANGE", "VALUE"],
+              "outcome": "TextCodecs.long drops the plus sign: Result.success of 7.",
+              "irrelevant": ["stands"]
+            },
+            {
+              "id": "over",
+              "when": {"given": "over"},
+              "path": ["IN", "ANY", "WHOLE", "RANGE", "OUT"],
+              "outcome": "Outside the range: OutOfRange, with the bounds 1 and 10 and never the text.",
+              "irrelevant": ["stands"]
+            },
+            {
+              "id": "long",
+              "when": {"given": "long"},
+              "path": ["IN", "ANY", "WHOLE", "RANGE", "OUT"],
+              "outcome": "More than a Long holds, and still a whole number: OutOfRange, with the bounds 1 and 10.",
+              "irrelevant": ["stands"]
+            },
+            {
+              "id": "zeros",
+              "when": {"given": "zeros"},
+              "path": ["IN", "ANY", "WHOLE", "UNREAD"],
+              "outcome": "A leading zero is not read: Unparseable, which expected a whole number from 1 to 10 and never holds the text.",
+              "irrelevant": ["stands"]
+            },
+            {
+              "id": "word",
+              "when": {"given": "word"},
+              "path": ["IN", "ANY", "WHOLE", "UNREAD"],
+              "outcome": "It spells no number: Unparseable, which expected a whole number from 1 to 10 and never holds the text.",
+              "irrelevant": ["stands"]
+            },
+            {
+              "id": "none-nothing",
+              "when": {"given": "none", "stands": "nothing"},
+              "path": ["IN", "ANY", "STANDS", "MISSING"],
+              "outcome": "Nothing given and nothing stands in: Missing, which names the option.",
+              "irrelevant": []
+            },
+            {
+              "id": "none-default",
+              "when": {"given": "none", "stands": "default"},
+              "path": ["IN", "ANY", "STANDS", "STOOD"],
+              "outcome": "Nothing given: the default, 3, as it was declared; the binding does not check it.",
+              "irrelevant": []
+            }
+          ]
+        },
+        {
+          "id": "choice",
+          "label": "a choice",
+          "kicker": "A VALUE FOR AN OPTION WITH CHOICES",
+          "runsOn": "the caller's thread",
+          "foot": "stringOption with Choice(\"Small\", \"s\") and Choice(\"Large\", \"l\") · Discord sends a text choice's value",
+          "controls": [
+            {
+              "id": "given",
+              "label": "Given",
+              "def": "name",
+              "options": [["sent", "s, sent"], ["name", "large, typed"], ["upper", "L, typed"], ["other", "medium, typed"]]
+            }
+          ],
+          "names": {"sent": "s, sent", "name": "large, typed", "upper": "L, typed", "other": "medium, typed"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a text"]},
+            "EXACT": {"c": 1, "r": 0, "k": "d", "t": ["the exact text", "Discord sends?"]},
+            "NAME": {"c": 2, "r": 0, "k": "d", "t": ["a name, in any", "ASCII case?"]},
+            "CASE": {"c": 3, "r": 0, "k": "d", "t": ["that text, in any", "ASCII case?"]},
+            "EQUAL": {"c": 4, "r": 0, "k": "d", "t": ["read as a value,", "a choice's?"]},
+            "VALUE": {"c": 2, "r": 2, "k": "t", "lvl": "BOUND", "status": "good", "t": ["Result.success of", "the choice's value"]},
+            "NOT": {"c": 4, "r": 2, "k": "t", "lvl": "RETURNED", "status": "warning", "t": ["NotAChoice"]}
+          },
+          "edges": [
+            ["IN", "EXACT"],
+            ["EXACT", "VALUE", "yes"],
+            ["EXACT", "NAME", "no"],
+            ["NAME", "VALUE", "yes"],
+            ["NAME", "CASE", "no"],
+            ["CASE", "VALUE", "yes"],
+            ["CASE", "EQUAL", "no"],
+            ["EQUAL", "VALUE", "yes"],
+            ["EQUAL", "NOT", "no"]
+          ],
+          "paths": [
+            {
+              "id": "sent",
+              "when": {"given": "sent"},
+              "path": ["IN", "EXACT", "VALUE"],
+              "outcome": "The text Discord sends for Small: Result.success of its value, s.",
+              "irrelevant": []
+            },
+            {
+              "id": "name",
+              "when": {"given": "name"},
+              "path": ["IN", "EXACT", "NAME", "VALUE"],
+              "outcome": "The name Large, in another case: Result.success of its value, l.",
+              "irrelevant": []
+            },
+            {
+              "id": "upper",
+              "when": {"given": "upper"},
+              "path": ["IN", "EXACT", "NAME", "CASE", "VALUE"],
+              "outcome": "The value of Large, in another case: Result.success of l.",
+              "irrelevant": []
+            },
+            {
+              "id": "other",
+              "when": {"given": "other"},
+              "path": ["IN", "EXACT", "NAME", "CASE", "EQUAL", "NOT"],
+              "outcome": "No choice: NotAChoice, with the names Small and Large and never the text. An option with choices is never Unparseable or OutOfRange.",
+              "irrelevant": []
+            }
+          ]
+        },
+        {
+          "id": "channel",
+          "label": "a channel",
+          "kicker": "A CHANNEL FOR AN OPTION",
+          "runsOn": "the caller's thread",
+          "foot": "channelOption(name, description, setOf(ChannelType.TEXT))",
+          "controls": [
+            {
+              "id": "given",
+              "label": "Given",
+              "def": "mention",
+              "options": [["text", "a text channel, sent"], ["voice", "a voice channel, sent"], ["mention", "<#42>, typed"], ["name", "general, typed"]]
+            }
+          ],
+          "names": {"text": "a text channel, sent", "voice": "a voice channel, sent", "mention": "<#42>, typed", "name": "general, typed"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["what was given"]},
+            "SENT": {"c": 1, "r": 0, "k": "d", "t": ["a channel", "Discord sent?"]},
+            "KIND": {"c": 2, "r": 0, "k": "d", "t": ["of a kind the", "option takes?"]},
+            "CODEC": {"c": 2, "r": 1, "k": "d", "t": ["does the channel", "codec read it?"]},
+            "VALUE": {"c": 3, "r": 0, "k": "t", "lvl": "BOUND", "status": "good", "t": ["Result.success", "of the ChannelId"]},
+            "UNREAD": {"c": 3, "r": 1, "k": "t", "lvl": "RETURNED", "status": "warning", "t": ["Unparseable"]}
+          },
+          "edges": [
+            ["IN", "SENT"],
+            ["SENT", "KIND", "yes"],
+            ["SENT", "CODEC", "no"],
+            ["KIND", "VALUE", "yes"],
+            ["KIND", "UNREAD", "no"],
+            ["CODEC", "VALUE", "yes"],
+            ["CODEC", "UNREAD", "no"]
+          ],
+          "paths": [
+            {
+              "id": "text",
+              "when": {"given": "text"},
+              "path": ["IN", "SENT", "KIND", "VALUE"],
+              "outcome": "A text channel, as the option asks: Result.success of its id.",
+              "irrelevant": []
+            },
+            {
+              "id": "voice",
+              "when": {"given": "voice"},
+              "path": ["IN", "SENT", "KIND", "UNREAD"],
+              "outcome": "Of another kind: Unparseable, which expected a channel of one of these kinds: text.",
+              "irrelevant": []
+            },
+            {
+              "id": "mention",
+              "when": {"given": "mention"},
+              "path": ["IN", "SENT", "CODEC", "VALUE"],
+              "outcome": "Read by TextCodecs.channelId: Result.success of the id 42. Its kind is not known here, so it is not held to the option's.",
+              "irrelevant": []
+            },
+            {
+              "id": "name",
+              "when": {"given": "name"},
+              "path": ["IN", "SENT", "CODEC", "UNREAD"],
+              "outcome": "A channel's name is not read: Unparseable, which expected a channel id or mention.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "An option declared, and one typed value bound to it",
+      "lede": "Shown for `integerOption` with the range 1 to 10 and a default of 3: step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "BINDING SEQUENCE",
+        "lifelines": [
+          {"id": "developer", "n": "declaring code", "side": "consumer"},
+          {"id": "factory", "n": "integerOption", "side": "client"},
+          {"id": "option", "n": "Option<Int>", "side": "server"},
+          {"id": "bind", "n": "bind", "side": "wire"},
+          {"id": "values", "n": "WholeNumber", "side": "wire"},
+          {"id": "textcodecs", "n": "TextCodecs", "side": "external"}
+        ],
+        "steps": [
+          {
+            "id": "declare",
+            "from": "developer",
+            "to": "factory",
+            "label": "integerOption(…, 1..10)",
+            "n": "The name, the description and the range. A declaration is a val with an initializer, made once and shared."
+          },
+          {
+            "id": "record",
+            "from": "factory",
+            "to": "factory",
+            "label": "copy the choices, record the rest",
+            "self": true,
+            "n": "An OptionSpec of what was declared. A range that is empty, or a name Discord would refuse, is recorded as it is: nothing is checked."
+          },
+          {"id": "key", "from": "factory", "to": "developer", "label": "Option<Int>", "ret": true, "n": "A key whose value the person has to give."},
+          {"id": "default", "from": "developer", "to": "option", "label": "default(3)", "n": "Says what holds when nothing is given."},
+          {"id": "new-key", "from": "option", "to": "developer", "label": "a new Option<Int>", "ret": true, "n": "The first key stays as it is."},
+          {
+            "id": "ask",
+            "from": "option",
+            "to": "bind",
+            "label": "bind(Text(\"+7\"), invoker)",
+            "n": "A key's own binding, for one given value and the person who invoked. Nothing outside the tests calls it yet: the typed parser and the dispatcher are planned."
+          },
+          {
+            "id": "given",
+            "from": "bind",
+            "to": "bind",
+            "label": "something given, no choices",
+            "self": true,
+            "n": "With nothing given, the default would be the answer here. An option with choices would look for the one it stands for."
+          },
+          {
+            "id": "read",
+            "from": "bind",
+            "to": "values",
+            "label": "read(raw, option)",
+            "n": "The way this option reads a value: a whole number inside its bounds."
+          },
+          {
+            "id": "parse",
+            "from": "values",
+            "to": "textcodecs",
+            "label": "long(every Long).parse",
+            "n": "The typed grammar of the text vocabulary: digits, one leading sign, no leading zero."
+          },
+          {
+            "id": "parsed",
+            "from": "textcodecs",
+            "to": "values",
+            "label": "success(7)",
+            "ret": true,
+            "n": "A text it refuses is OutOfRange when it still spells a whole number too long for a Long, and Unparseable otherwise."
+          },
+          {
+            "id": "bounds",
+            "from": "values",
+            "to": "values",
+            "label": "7 in 1..10, then toInt",
+            "self": true,
+            "n": "Outside the range it would be OutOfRange, with the two bounds. Only a number inside the IntRange is made an Int."
+          },
+          {
+            "id": "read-value",
+            "from": "values",
+            "to": "bind",
+            "label": "success(7)",
+            "ret": true,
+            "n": "Or the ArgumentError, which names the option and never the text."
+          },
+          {
+            "id": "result",
+            "from": "bind",
+            "to": "option",
+            "label": "Result<Int>",
+            "ret": true,
+            "n": "The value, or the failure. Every failure is returned and none thrown; an exception of a consumer's own parser alone would pass through."
+          }
+        ],
+        "phases": [
+          {"id": "declare", "label": "DECLARE", "from": "declare", "to": "new-key"},
+          {"id": "ask", "label": "ASK", "from": "ask", "to": "given"},
+          {"id": "read", "label": "READ", "from": "read", "to": "read-value"},
+          {"id": "answer", "label": "ANSWER", "from": "result", "to": "result"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "How an option is declared, and what it gives",
+      "lede": "A key has no start-up and no shutdown: it is declared once, never changes, and holds nothing of an invocation.",
+      "cards": [
+        {
+          "id": "declaring-option",
+          "title": "Declaring an option",
+          "sub": "once, as a val",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "call-factory", "text": "call the factory of the kind of value, with a name and a description"},
+                {"id": "refine-it", "text": "give its refinements in the same call: choices, a range, a length, the kinds of channel, `greedy`"},
+                {"id": "say-what-stands-in", "text": "say what holds when nothing is given: `default`, `orInvoker` or `optional`"},
+                {"id": "keep-and-share", "text": "keep the key in a `val` and share it: equality is identity, so a second declaration is a second key"}
+              ]
+            },
+            {
+              "id": "faulty-definition-makes-key",
+              "kind": "note",
+              "text": "**A faulty definition makes a key too.** An empty range, choices beyond Discord's limit or a default outside the bounds is recorded as declared. {gap|Nothing reports it yet.}"
+            }
+          ]
+        },
+        {
+          "id": "nothing-given",
+          "title": "When nothing is given",
+          "sub": "the last call decides",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "declared", "text": "Declared"}, {"id": "gives", "text": "Gives"}],
+              "rows": [
+                {"id": "factory-alone", "cells": ["a factory alone", "`Missing`"]},
+                {"id": "default-value", "cells": ["`default(value)`", "the value, the same instance each time"]},
+                {"id": "or-invoker", "cells": ["`orInvoker()`", "the id of the invoking person"]},
+                {"id": "optional", "cells": ["`optional()`", "`Missing` from the binding; what a handler reads for it is planned"]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "what-option-reads",
+          "title": "What an option reads",
+          "sub": "by factory",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "wide": true,
+              "columns": [{"id": "factory", "text": "Factory"}, {"id": "typed", "text": "Typed"}, {"id": "refused-as", "text": "Refused as"}],
+              "rows": [
+                {"id": "string-option", "cells": ["`stringOption`", "the text, 1 to 6000 characters or the length given", "`OutOfRange`"]},
+                {"id": "text-option", "cells": ["`textOption`", "what its parser reads", "`Unparseable`, with the parser's own phrase"]},
+                {
+                  "id": "integer-option",
+                  "cells": ["`integerOption`", "digits, one leading sign, no leading zero", "`OutOfRange`, or `Unparseable` with the range declared"]
+                },
+                {
+                  "id": "number-option",
+                  "cells": ["`numberOption`", "digits, one leading sign, decimals after a point", "`OutOfRange`, or `Unparseable` with the range declared"]
+                },
+                {"id": "boolean-option", "cells": ["`booleanOption`", "the words of `TextCodecs.boolean`", "`Unparseable`"]},
+                {"id": "user-role-options", "cells": ["`userOption`, `roleOption`", "a mention or the id", "`Unparseable`"]},
+                {"id": "channel-option", "cells": ["`channelOption`", "a mention or the id, whatever its kind", "`Unparseable`"]},
+                {"id": "mentionable-option", "cells": ["`mentionableOption`", "a mention only", "`Unparseable`"]},
+                {"id": "attachment-option", "cells": ["`attachmentOption`", "nothing: a file is attached", "`Unparseable`"]}
+              ]
+            },
+            {"id": "with-choices", "kind": "note", "text": "**With choices,** whatever is given is one of them or `NotAChoice`."}
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {"id": "nothing-typed-in-failure", "kind": "note", "text": "**A failure never holds what was typed,** neither in its message nor in a property."},
+            {
+              "id": "ids-not-entities",
+              "kind": "note",
+              "text": "**A person, a role and a channel are ids,** never an entity of JDA's; only an attached file is JDA's own type."
+            },
+            {
+              "id": "names-are-given",
+              "kind": "note",
+              "text": "**A name is given, never taken** from a Kotlin identifier, so renaming a `val` renames no option."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "declaration", "mark": {"phase": "start"}, "text": "declaration"},
+        {"id": "what-option-gives", "mark": {"phase": "run"}, "text": "what an option gives, and its rules"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "returned-argument-error",
+              "text": "Returned: the binding gives `Result.failure` of an `ArgumentError`: `Missing`, `Unparseable`, `OutOfRange` or `NotAChoice`. The binding is internal, so a consumer meets the failure through the parts still planned."
+            },
+            {"id": "declared-not-made", "text": "`TooMany`, `UnclosedQuote` and `UnknownSubcommand` are declared; nothing makes one yet."},
+            {
+              "id": "thrown-nothing-by-library",
+              "text": "Thrown: nothing by the library, a factory given a faulty definition included. An exception of a `textOption`'s own parser passes through the binding."
+            },
+            {
+              "id": "no-message-holds-typed-text",
+              "text": "No failure holds what was typed; its message is English and for a log. Nothing is retried or logged."
+            },
+            {
+              "id": "faulty-definition-unreported",
+              "text": "{gap|A faulty definition is reported by nothing yet, and a `textOption`'s default is never checked against its parser.}"
+            },
+            {"id": "typed-channel-kind-unknown", "text": "{gap|A typed channel is accepted whatever its kind.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "no-open-seam", "text": "No type here is open to a subclass: `OptionKey`, `MentionableId` and `ArgumentError` are sealed, the rest final."},
+            {
+              "id": "own-type-through-parser",
+              "text": "A type of your own comes in through `textOption` and a `TextParser`, [text-codecs](at:docs/dashboards/text-codecs)'s seam."
+            },
+            {"id": "own-factory", "text": "A factory of your own is a function that calls a supplied one."},
+            {"id": "tier-not-marked", "text": "{gap|Tier: ? not marked in the code.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "13 classes · 91 tests",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "gating", "name": "gating", "count": 1, "text": "1"},
+            {"id": "component", "name": "component", "count": 6, "text": "6"},
+            {"id": "integration", "name": "integration", "count": 1, "text": "1"},
+            {"id": "deterministic", "name": "deterministic", "count": 4, "text": "4"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "id": "packages-com-spartanlabs-testing-set",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.testing.<set>.bottools.command.option`; run one set with `./gradlew :bottools-core:gatingTest`, `componentTest`, … {gap|No test report is committed.}"
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "1-0-0-snapshot-in", "text": "`1.0.0-SNAPSHOT`, in `bottools-core`; nothing is published."},
+            {
+              "id": "checked-apicheck-fails-build",
+              "text": "Checked: `apiCheck` fails the build on any change to the ABI dump, which holds the seven public types and the twelve functions; no internal type has a line in it."
+            },
+            {
+              "id": "fixed-for-good-file-classes",
+              "text": "Fixed for good from the first release: the package, the names and signatures, and the file classes `OptionFactoriesKt` and `OptionKeyKt` that compiled code names."
+            },
+            {"id": "option-kind-may-grow", "text": "`OptionKind` may gain a constant: a `when` over it needs an `else`."},
+            {
+              "id": "java-floor-21-consumer-compiles",
+              "text": "Java floor 21; a consumer compiles with Kotlin 2.4.0 or newer. {gap|Java cannot call `default`, whose name is a keyword there.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "safe-to-share-every-key", "text": "Safe to share: every key, choice and mentionable is immutable, and the binding keeps no state."},
+            {
+              "id": "same-default-instance",
+              "text": "Every invocation gets the same instance of a default and of a choice's value, so they must be immutable. {gap|Nothing checks it.}"
+            },
+            {
+              "id": "callbacks-parser",
+              "text": "Confined: nothing. Callbacks: a `textOption`'s parser, on the calling thread; it must be thread-safe, as `TextParser`'s contract asks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close-no-type", "text": "Nothing to close: no type holds a resource, a thread or a file."}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "jda-types-in-signatures",
+              "text": "JDA is in two signatures: `channelOption` takes `ChannelType`, and `attachmentOption` gives `Message.Attachment`."
+            },
+            {
+              "id": "from-same-artifact",
+              "text": "From the same artifact it uses the ids, `BotToolsException` and `ValueFormatException`, and `TextParser` with the codecs of `TextCodecs`."
+            },
+            {
+              "id": "with-bottools-core-come-as",
+              "text": "With `bottools-core` come, as `api`, `net.dv8tion:JDA:6.7.0`, `org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0` and `io.github.spartanlaboratories:markers-core:1.0.0`."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "3 items · 2026-12-29",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "kotlinbottools-5",
+              "issue": 5,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "[Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help](board:5) {small|tracking issue · its units in landing order}",
+              "chain": {
+                "landed": 0,
+                "total": 21,
+                "units": [
+                  {"name": "Command options", "state": "current"},
+                  {"name": "Command definitions", "state": "todo"},
+                  {"name": "Open command classes", "state": "todo"},
+                  {"name": "Registration", "state": "todo"},
+                  {"name": "Access", "state": "todo"},
+                  {"name": "Checks and cooldown", "state": "todo"},
+                  {"name": "Prefix, aliases and paths", "state": "todo"},
+                  {"name": "Argument parser", "state": "todo"},
+                  {"name": "Personal settings", "state": "todo"},
+                  {"name": "Context and replies", "state": "todo"},
+                  {"name": "Dispatcher", "state": "todo"},
+                  {"name": "JDA adapters", "state": "todo"},
+                  {"name": "Fake context", "state": "todo"},
+                  {"name": "Help", "state": "todo"},
+                  {"name": "Commands for a setting", "state": "todo"},
+                  {"name": "Commands for a person's own setting", "state": "todo"},
+                  {"name": "Suggestions", "state": "todo"},
+                  {"name": "Context menus", "state": "todo"},
+                  {"name": "Component routes", "state": "todo"},
+                  {"name": "Stored state of a component", "state": "todo"},
+                  {"name": "Channel reservation", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "kotlinbottools-110",
+                      "issue": 110,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 1 — Command options: typed keys, their factories and the binding of one value",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}],
+                      "note": "its branch is what this board shows"
+                    },
+                    {
+                      "id": "kotlinbottools-111",
+                      "issue": 111,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 2 — Command definitions: one description, the builder's scope, parts and the freeze",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-112",
+                      "issue": 112,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 3 — The open command classes: groups, leaves and the one-function command",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-113",
+                      "issue": 113,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 4 — Registration: Discord's rules as violations, and the projection to JDA's command data",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-114",
+                      "issue": 114,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 5 — Who may run a command: the decision, the lock and the grants seam",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-115",
+                      "issue": 115,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 6 — Checks before a handler: server only, the owner, the bot's permissions, the plugin's switch and the cooldown",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-116",
+                      "issue": 116,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 7 — Typed commands: the prefix policy, aliases and path resolution",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-117",
+                      "issue": 117,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 8 — Typed commands: the argument parser",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-119",
+                      "issue": 119,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 10 — The command context: replies, and acknowledgement on a deadline",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-120",
+                      "issue": 120,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 11 — The dispatcher: one path from an invocation to its handler",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-121",
+                      "issue": 121,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 12 — The JDA adapters: events in, replies out",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-122",
+                      "issue": 122,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 13 — The fake context, and the proof that invocations do not interfere",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-123",
+                      "issue": 123,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 14 — Help generated from the tree",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-124",
+                      "issue": 124,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 15 — Commands for a setting: the five verbs and the property command",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-125",
+                      "issue": 125,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 16 — Commands for a person's own setting",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-126",
+                      "issue": 126,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 17 — Suggestions while a person types",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-127",
+                      "issue": 127,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 18 — Context-menu entries: a person's and a message's menu",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-128",
+                      "issue": 128,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 19 — Component routes: buttons and select menus routed by id",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-129",
+                      "issue": 129,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 20 — Stored state for a component, with an expiry",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "kotlinbottools-130",
+                      "issue": 130,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 21 — Channel reservation: a typed shorthand for one group in one channel",
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "units-and-their-parts",
+                  "kind": "text",
+                  "role": "more",
+                  "text": "The twenty-one units land in the order of the chain. The first, [#110](issue:110), builds the options; the nineteen others listed here build the planned parts, and one unit of the twenty-one, [#118](issue:118), touches another system, [settings](at:docs/dashboards/settings). The registration ([#113](issue:113)) will hold an option's definition to Discord's rules; the parser of typed commands ([#117](issue:117)) and the dispatcher ([#120](issue:120)) will call the binding."
+                }
+              ]
+            },
+            {
+              "id": "kotlinbottools-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "[BotTools consolidation & MagicBot (tracking)](board:1) {small|tracking issue · its phases in landing order}",
+              "chain": {
+                "landed": 3,
+                "total": 23,
+                "units": [
+                  {"name": "History rewrite", "state": "done"},
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Core foundation", "state": "done"},
+                  {"name": "Command model", "state": "current"},
+                  {"name": "SQLite storage", "state": "todo"},
+                  {"name": "Bot runtime", "state": "todo"},
+                  {"name": "HTTP call surface", "state": "todo"},
+                  {"name": "WebTools adapter", "state": "todo"},
+                  {"name": "What MagicBot's design still needs", "state": "todo"},
+                  {"name": "Stats provider framework", "state": "todo"},
+                  {"name": "Reaction-roles plugin", "state": "todo"},
+                  {"name": "Math plugin", "state": "todo"},
+                  {"name": "Admin plugin", "state": "todo"},
+                  {"name": "Weather plugin", "state": "todo"},
+                  {"name": "Feeds plugin", "state": "todo"},
+                  {"name": "Ready for 1.0.0", "state": "todo"},
+                  {"name": "Release 1.0.0", "state": "todo"},
+                  {"name": "The predecessors archived", "state": "todo"},
+                  {"name": "Published test fixtures", "state": "todo"},
+                  {"name": "The test fixtures released", "state": "todo"},
+                  {"name": "Two capabilities out of Experimental", "state": "todo"},
+                  {"name": "Poker plugin", "state": "todo"},
+                  {"name": "The poker plugin released", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "kotlinbottools-5",
+                      "issue": 5,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help",
+                      "board": true,
+                      "note": "the item above",
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "its-other-phases-touch-other",
+                  "kind": "text",
+                  "role": "more",
+                  "text": "Its other phases touch other systems, and several will use this one: the bot runtime ([#7](issue:7)), which hands each event over; the HTTP call surface ([#8](issue:8)), with a base for a command that answers from a remote service; the stats framework ([#10](issue:10)), with the ready-made parts of a game's command; and the plugins, whose commands are written on it."
+                }
+              ]
+            },
+            {
+              "id": "kotlinbottools-94",
+              "issue": 94,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Roadmap: bottools and MagicBot",
+              "board": true,
+              "note": "roadmap over four repositories · its units in landing order",
+              "badges": [{"id": "open", "text": "open"}],
+              "chain": {
+                "landed": 4,
+                "total": 9,
+                "units": [
+                  {"name": "The release process and the publishing plugin", "state": "done"},
+                  {"name": "A library's snapshots, published on a schedule", "state": "todo"},
+                  {"name": "The framework's plugin for a JVM application", "state": "todo"},
+                  {"name": "TextCodecs.list and an item whose stored form is empty", "state": "done"},
+                  {"name": "The logo and the version row on the site's dark headers", "state": "done"},
+                  {"name": "The library's build on the framework", "state": "done"},
+                  {"name": "The library: bottools to 1.0.0 and after", "state": "current"},
+                  {"name": "MagicBot: its design, its phases and its 1.0.0", "state": "todo"},
+                  {"name": "MagicBot's one site", "state": "todo"}
+                ]
+              },
+              "holds": [
+                {
+                  "id": "other-units",
+                  "kind": "text",
+                  "role": "more",
+                  "text": "The library's unit holds the phases above, this system's among them; its other units touch other systems. The order of the work is in its [architecture](file:docs/plans/94-bottools-and-magicbot/architecture.md)."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "2 open · 2026-12-29",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "kotlinbottools-131",
+              "issue": 131,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Per-server command permissions: grant a command to a role or to a Discord permission",
+              "badges": [{"id": "open", "text": "open"}],
+              "note": "waits for the access decision and the dispatcher"
+            },
+            {
+              "id": "kotlinbottools-74",
+              "issue": 74,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "Record the system type and adoption state of each system",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "5-design-consequences",
+              "text": "[#5 design](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/architecture.md) · [consequences](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/consequences.md) — the command model's systems design: its parts and their packages (§5, §6), the options (§7.1), the tiers (§10) and the units (§13)"
+            },
+            {
+              "id": "110-plan-as-built-consequences",
+              "text": "[#110 plan](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options/consequences.md) — the options: what each factory takes, how a value is read, what a failure says, what the change built and measured, the known gaps and the follow-ups"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "id": "issue-board-that-shaped-system",
+              "text": "Issue board that shaped the system: [#110](issue:110) · tracking board of its units: [#5](issue:5) · the systems it is built on: [text-codecs](at:docs/dashboards/text-codecs) and [ids-and-names](at:docs/dashboards/ids-and-names)"
+            },
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/KotlinBottools",
+    "source": "https://github.com/SpartanLaboratories/KotlinBottools/blob/main/bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/",
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "1": "at:docs/plans/1-bottools-consolidation",
+      "5": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model",
+      "94": "at:docs/plans/94-bottools-and-magicbot",
+      "110": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options"
+    }
+  },
+  "record": ["divergences from the template: none"]
+}

@@ -1,5 +1,5 @@
 // storage — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/storage/index.html.
-// As-is at KotlinBottools feat/issue-70-typed-settings 1b36133 (2026-12-25), the stores inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): four keyed stores, the subscriptions and the erasure of a user's or a guild's data, each behind an opt-in for its implementers, the failures they return, the names and values they take, the page helpers, the in-memory storage and the unpublished contract suite. The SQLite storage is planned. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-110-command-options a2d2018 (2026-12-29), the stores inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): four keyed stores, the subscriptions and the erasure of a user's or a guild's data, each behind an opt-in for its implementers, the failures they return, the names and values they take, the page helpers, the in-memory storage and the unpublished contract suite. The SQLite storage is planned. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -35,8 +35,9 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             ids      = container "Ids and names" "GuildId, UserId, ChannelId, RoleId and MessageId over a snowflake; the six stored names SubscriptionKind, GameId, AccountKind, PluginId, JobId and SettingKey under one grammar." "bottools-core · com.spartanlabs.bottools.id" "Public"
             failure  = container "Failure model and Result" "BotToolsException, the stackless base of every expected failure, and the helpers over kotlin.Result." "bottools-core · com.spartanlabs.bottools.failure, .result" "Public"
             settings     = container "Settings" "Setting<T>, a setting key with its codec and an optional default, and typed access to the settings a store keeps as text." "bottools-core · com.spartanlabs.bottools.setting" "Public"
+            // ---- built in its options alone; the part that will use this system is planned ----
+            commandModel = container "Command model" "The options of a command, each declared once as a typed key; the definitions, the dispatch and the commands over a setting are planned." "bottools-core · com.spartanlabs.bottools.command" "Public"
             // ---- planned, not built: the systems that will store through it ----
-            commandModel = container "Command model" "One immutable command definition turned into a slash registration, a typed parser and generated help." "planned · bottools-core" "Public,Planned"
             runtime      = container "Bot runtime" "Start-up and shutdown, the coroutine scope, the gateway, the event router, the plugin host, jobs and configuration." "planned · bottools-core" "Public,Planned"
             stats        = container "Stats framework" "The provider SPI, account links, the match tracker and game news." "planned · bottools-stats" "Public,Planned"
         }
@@ -81,10 +82,10 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.settings -> kbt.storage.guildSettings "Reads and sets one text for each typed call"
         kbt.settings -> kbt.storage.textRule "Asks whether a typed text can be stored"
         kbt.settings -> kbt.storage.failures "Reports a text that does not decode as Corrupt"
-        // ---- planned: every relationship below has a planned end ----
+        // ---- planned: every relationship below ----
         kbt.storage.sqlite -> kbt.storage.links "Will implement, with the other stores and the eraser"
         kbt.storage.contract -> kbt.storage.sqlite "Will run its cases over it"
-        kbt.commandModel -> kbt.storage "Guild settings and a command's entries"
+        kbt.commandModel -> kbt.storage "Will read and write guild settings and a command's entries"
         kbt.runtime -> kbt.storage "Job states, a plugin's entries and erasure"
         kbt.stats -> kbt.storage "Account links and subscriptions"
     }
@@ -98,7 +99,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        component kbt.storage "Components" "The stores, the eraser and the in-memory storage as built at 1b36133; the SQLite storage and the systems that will use them are drawn dashed." {
+        component kbt.storage "Components" "The stores, the eraser and the in-memory storage as built at a2d2018; the SQLite storage and the systems that will use them are drawn dashed." {
             include *
             autoLayout tb
         }
