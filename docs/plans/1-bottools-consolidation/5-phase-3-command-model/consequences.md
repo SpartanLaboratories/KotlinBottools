@@ -193,6 +193,11 @@ and §6 there.
 gaps, the outcome of its plan's assumptions and of the design's assumptions that concern it, and its follow-ups in §5
 and §6 there.
 
+`command-classes` (#112) has landed; what it leaves for the units after it is in
+[its consequences, §4](112-command-classes/consequences.md#4-sibling-units-and-neighbouring-issues), with its known
+gaps, the outcome of its plan's assumptions and of the design's assumptions that concern it, and its follow-ups in §5
+and §6 there.
+
 **Two follow-ups of the phase before this one land here.** MockK is declared by `jda-adapters`. The property commands
 are rebuilt by `setting-commands` and `personal-setting-commands`, over `Setting<T>` and, for a person's own value,
 over `PluginKvStore` through `personal-settings`.

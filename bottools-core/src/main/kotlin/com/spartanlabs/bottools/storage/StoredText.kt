@@ -26,6 +26,9 @@ internal object StoredText {
     val ORDER: Comparator<String> =
         Comparator { one, other -> Arrays.compareUnsigned(one.toByteArray(), other.toByteArray()) }
 
+    // The UTF-16 surrogate range. codePoints() returns a value in it only for a surrogate that is unpaired.
+    private val SURROGATES = 0xD800..0xDFFF
+
     /**
      * Throws [IllegalArgumentException] when [text] holds U+0000 or an unpaired surrogate. Any length is accepted, the
      * empty text included.
@@ -63,7 +66,4 @@ internal object StoredText {
             "$what must be 1 to $maxLength characters long"
         }
     }
-
-    // The UTF-16 surrogate range. codePoints() returns a value in it only for a surrogate that is unpaired.
-    private val SURROGATES = 0xD800..0xDFFF
 }

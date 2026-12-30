@@ -756,6 +756,10 @@ initialises before any property of the subclass.
   switches detekt's `PropertyUsedBeforeDeclaration` on for its own commands, and the KDoc of the bases says so. A
   reference handed to a property command is no such use: the variable behind it is read at the freeze
   ([§7.14](#714-commands-for-a-setting)).
+
+  > **Dated note, 2026-12-30 — the reach of the rule** ([`112-command-classes/plan.md`](112-command-classes/plan.md#59-the-order-of-declarations)).
+  > **Here:** detekt's `PropertyUsedBeforeDeclaration` is on for the library's own commands. **Now:** it is on for every
+  > source of every module, because detekt cannot tell a command from another class.
 - Keep anything of one invocation in a field. The language cannot forbid a `var` in a consumer's subclass. What holds
   the rule is the design: the context carries everything of one invocation and is all a handler is given, and a test
   runs overlapping invocations of one definition, with a faulty command as its control

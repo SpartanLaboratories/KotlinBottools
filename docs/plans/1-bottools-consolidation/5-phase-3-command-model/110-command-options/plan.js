@@ -4623,7 +4623,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "issueBoards": {
     "1": "../../dashboard.html",
     "64": "../../4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
-    "111": "../111-command-definition/dashboard.html"
+    "111": "../111-command-definition/dashboard.html",
+    "112": "../112-command-classes/dashboard.html"
   },
   "links": {
     "workBoard": "../../../index.html",

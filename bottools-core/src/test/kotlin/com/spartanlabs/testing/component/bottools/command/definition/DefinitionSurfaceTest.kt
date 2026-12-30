@@ -3,11 +3,16 @@ package com.spartanlabs.testing.component.bottools.command.definition
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.bottools.command.context.CommandContext
+import com.spartanlabs.bottools.command.definition.Command
 import com.spartanlabs.bottools.command.definition.CommandPart
 import com.spartanlabs.bottools.command.definition.CommandScope
 import com.spartanlabs.bottools.command.definition.CommandTreeBuilder
 import com.spartanlabs.bottools.command.definition.ContributionScope
+import com.spartanlabs.bottools.command.definition.FunctionCommand
+import com.spartanlabs.bottools.command.definition.GroupCommand
 import com.spartanlabs.bottools.command.definition.GroupScope
+import com.spartanlabs.bottools.command.definition.GuildLeafCommand
+import com.spartanlabs.bottools.command.definition.LeafCommand
 import com.spartanlabs.bottools.command.definition.LeafScope
 import com.spartanlabs.bottools.command.definition.LeafSettings
 import com.spartanlabs.bottools.command.definition.NodeSettings
@@ -58,6 +63,21 @@ class DefinitionSurfaceTest {
         ).forEach { type -> assertTrue(DSL in classFileText(type), type.simpleName) }
 
         assertFalse(DSL in classFileText(CommandPart::class.java))
+    }
+
+    @Test
+    fun `a command class needs no opt-in to extend and carries no marker`() {
+        listOf(
+            Command::class.java,
+            GroupCommand::class.java,
+            LeafCommand::class.java,
+            GuildLeafCommand::class.java,
+            FunctionCommand::class.java,
+        ).forEach { type ->
+            val text = classFileText(type)
+
+            listOf(GATE, OPT_IN, DSL).forEach { assertFalse(it in text, "${type.simpleName}: $it") }
+        }
     }
 
     @Test

@@ -32,14 +32,23 @@ adds what is specific to this repository.
   at calendar and JDA edges). detekt's `ForbiddenImport` fails the build on an import of `java.time.Instant`, `Clock`
   or `Duration` in `bottools-core`.
 - `config/detekt/detekt.yml` holds what this repository adds to detekt's default rules and to the build framework's own
-  configuration, which switches `SuspendFunSwallowedCancellation` on: the call ban, the import ban and eleven loosened
-  rules. `InjectDispatcher` leaves test sources and test fixtures alone, and `MaxLineLength` leaves comment lines
-  alone, since a KDoc table row cannot wrap. The other nine, which test code trips (`FunctionNaming`,
-  `TooManyFunctions`, `MagicNumber`, `UnsafeCallOnNullableType`, `ThrowingExceptionsWithoutMessageOrCause`,
-  `TooGenericExceptionCaught`, `InstanceOfCheckForException`, `ForEachOnRange` and `SpreadOperator`), leave
-  `src/testFixtures` alone, each restating detekt's list of test paths, which stops at `**/test/**`. Neither source
-  guard has an exemption, so fixtures are held to both. `SampleProject`, in the build-logic tests' support, keeps a
-  copy of the file that a gating test keeps equal.
+  configuration, which switches `SuspendFunSwallowedCancellation` on: the call ban, the import ban, the rule on the
+  order of declarations and eleven loosened rules. `PropertyUsedBeforeDeclaration` fails the build on a property that is
+  read above its declaration, in any source: Kotlin sets the properties of a class from top to bottom, so declare a
+  property above everything that reads it. `InjectDispatcher` leaves test sources and test fixtures alone, and
+  `MaxLineLength` leaves comment lines alone, since a KDoc table row cannot wrap. The other nine, which test code trips
+  (`FunctionNaming`, `TooManyFunctions`, `MagicNumber`, `UnsafeCallOnNullableType`,
+  `ThrowingExceptionsWithoutMessageOrCause`, `TooGenericExceptionCaught`, `InstanceOfCheckForException`,
+  `ForEachOnRange` and `SpreadOperator`), leave `src/testFixtures` alone, each restating detekt's list of test paths,
+  which stops at `**/test/**`. Neither source guard has an exemption, so fixtures are held to both. `SampleProject`, in
+  the build-logic tests' support, keeps a copy of the file that a gating test keeps equal.
+- An open command class gains no member: `Command`, `GroupCommand`, `LeafCommand`, `GuildLeafCommand` and any later
+  base on them. A member added to one can break a subclass that a consumer has already compiled.
+  `OpenCommandClassesGatingTest` holds each class's block of the ABI dump and fails on any other line. What commands
+  gain goes onto `NodeSettings` or `LeafSettings`, or into a top-level function or an extension. A new open class adds
+  its block there; one of another module has such a test of its own.
+- A feature that both the builder and a command class can state has its test in `DefinitionStylesTest`, which writes it
+  in both styles.
 
 ## Module layout
 
@@ -47,7 +56,7 @@ Module directories equal artifact ids. Every artifact is published under `io.git
 
 | Directory | Coordinate | Package root | Contents today | Depends on |
 |---|---|---|---|---|
-| `bottools-core` | `io.github.spartanlaboratories:bottools-core` | `com.spartanlabs.bottools.*` | the experimental markers; the failure base and the `Result` helpers; the snowflake ids and the validated names; the text parsing vocabulary; the named logging events; the keyed stores, their failures, the erasure of a person's or a guild's data, and the in-memory store; the typed settings; the configuration of a bot and its reader; the typed keys of a command's options and the failures of an argument; the definition of commands: the scopes, the ready-made parts, the freeze and the tree | JDA, kotlinx-coroutines, markers-core (`api`); jda-ktx, kotlin-logging, slf4j-api (`implementation`) |
+| `bottools-core` | `io.github.spartanlaboratories:bottools-core` | `com.spartanlabs.bottools.*` | the experimental markers; the failure base and the `Result` helpers; the snowflake ids and the validated names; the text parsing vocabulary; the named logging events; the keyed stores, their failures, the erasure of a person's or a guild's data, and the in-memory store; the typed settings; the configuration of a bot and its reader; the typed keys of a command's options and the failures of an argument; the definition of commands: the scopes, the ready-made parts, the command classes, the freeze and the tree | JDA, kotlinx-coroutines, markers-core (`api`); jda-ktx, kotlin-logging, slf4j-api (`implementation`) |
 | `bottools-data-sqlite` | `io.github.spartanlaboratories:bottools-data-sqlite` | `com.spartanlabs.bottools.sqlite` | nothing yet | `bottools-core` |
 | `bottools-http` | `io.github.spartanlaboratories:bottools-http` | `com.spartanlabs.bottools.http` | nothing yet | `bottools-core` |
 | `bottools-stats` | `io.github.spartanlaboratories:bottools-stats` | `com.spartanlabs.bottools.stats` | nothing yet | `bottools-core`, `bottools-http` (`api`); kotlinx-serialization-json (`implementation`) |
@@ -59,7 +68,8 @@ The build runs on the organization's
 compiles, checks and tests a module, and its publishing plugin publishes it. `build-logic/` holds the one convention
 every module applies, `bottools.published-library`: both plugins, the values the six modules share (the Java floor, the
 experimental marker, the test packages, the repository's address, the POM's inception year, the footer of the API
-reference), and the skip that keeps test fixtures out of every publication, with its check.
+reference and the protected members it holds), and the skip that keeps test fixtures out of every publication, with its
+check.
 
 To add a module: add its directory, a line in `settings.gradle.kts`, a `plugins {}` block applying
 `bottools.published-library`, its POM name and description in `spartanBuild { pom { … } }`, and its name in

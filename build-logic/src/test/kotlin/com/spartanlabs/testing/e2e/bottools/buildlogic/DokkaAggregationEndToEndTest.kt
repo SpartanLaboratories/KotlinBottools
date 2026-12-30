@@ -33,7 +33,8 @@ import org.junit.jupiter.api.TestInstance
  * a copy of build-logic's sources ([BuildLogicSource]) and uses the build framework's catalog and with it
  * the repository's plugin versions; each module applies `bottools.published-library`, and only
  * `bottools-core` has source. In it:
- * - the Dokka aggregate holds the page of the module with source, and `verifyDocsAggregate` passes;
+ * - the Dokka aggregate holds the page of the module with source, down to a protected member of a class made to be
+ *   extended, and `verifyDocsAggregate` passes;
  * - with the root script's requests of the framework's two plugins removed, the aggregate still succeeds
  *   under `failOnWarning`, renders no module page, and `verifyDocsAggregate` fails naming the module;
  * - with no module source, `verifyDocsAggregate` fails, as there is nothing to check.
@@ -97,6 +98,13 @@ class DokkaAggregationEndToEndTest {
     }
 
     @Test
+    fun `the aggregate holds the page of a protected member`() {
+        val page = aggregate.resolve("build/dokka/html/bottools-core/sample.core/-greeter/greeting.html")
+
+        assertTrue(Files.isRegularFile(page), "no page of the protected member in the aggregate")
+    }
+
+    @Test
     fun `without the framework's two plugins at the root the aggregate succeeds and the aggregate check fails`() {
         assertEquals(TaskOutcome.SUCCESS, noFrameworkRun.task(":$AGGREGATE")?.outcome, noFrameworkRun.output)
         assertEquals(TaskOutcome.FAILED, noFrameworkRun.task(":$CHECK")?.outcome, noFrameworkRun.output)
@@ -139,9 +147,12 @@ class DokkaAggregationEndToEndTest {
             package sample.core
 
             /** Greets by name. */
-            public class Greeter {
+            public open class Greeter {
                 /** Returns the greeting for [name]. */
-                public fun greet(name: String): String = "Hello, " + name
+                public fun greet(name: String): String = greeting() + name
+
+                /** Returns the words before the name. */
+                protected open fun greeting(): String = "Hello, "
             }
             """.trimIndent() + "\n"
     }

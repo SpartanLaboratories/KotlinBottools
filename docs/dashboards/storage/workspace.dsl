@@ -1,5 +1,5 @@
 // storage — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/storage/index.html.
-// As-is at KotlinBottools feat/issue-111-command-definition b7a8a06 (2026-12-29), the stores inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): four keyed stores, the subscriptions and the erasure of a user's or a guild's data, each behind an opt-in for its implementers, the failures they return, the names and values they take, the page helpers, the in-memory storage and the unpublished contract suite. The SQLite storage is planned. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-112-command-classes 91a2003 (2026-12-30), the stores inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): four keyed stores, the subscriptions and the erasure of a user's or a guild's data, each behind an opt-in for its implementers, the failures they return, the names and values they take, the page helpers, the in-memory storage and the unpublished contract suite. The SQLite storage is planned. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -35,8 +35,8 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             ids      = container "Ids and names" "GuildId, UserId, ChannelId, RoleId and MessageId over a snowflake; the six stored names SubscriptionKind, GameId, AccountKind, PluginId, JobId and SettingKey under one grammar." "bottools-core · com.spartanlabs.bottools.id" "Public"
             failure  = container "Failure model and Result" "BotToolsException, the stackless base of every expected failure, and the helpers over kotlin.Result." "bottools-core · com.spartanlabs.bottools.failure, .result" "Public"
             settings     = container "Settings" "Setting<T>, a setting key with its codec and an optional default, and typed access to the settings a store keeps as text." "bottools-core · com.spartanlabs.bottools.setting" "Public"
-            // ---- built in its options alone; the part that will use this system is planned ----
-            commandModel = container "Command model" "Commands declared once and frozen into one immutable tree, and their options, each a typed key; the dispatch and the commands over a setting are planned." "bottools-core · com.spartanlabs.bottools.command" "Public"
+            // ---- built in part; the part that will use this system is planned ----
+            commandModel = container "Command model" "Commands declared once, through a builder or as classes, and frozen into one immutable tree, and their options, each a typed key; the dispatch and the commands over a setting are planned." "bottools-core · com.spartanlabs.bottools.command" "Public"
             // ---- planned, not built: the systems that will store through it ----
             runtime      = container "Bot runtime" "Start-up and shutdown, the coroutine scope, the gateway, the event router, the plugin host, jobs and configuration." "planned · bottools-core" "Public,Planned"
             stats        = container "Stats framework" "The provider SPI, account links, the match tracker and game news." "planned · bottools-stats" "Public,Planned"
@@ -99,7 +99,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        component kbt.storage "Components" "The stores, the eraser and the in-memory storage as built at b7a8a06; the SQLite storage and the systems that will use them are drawn dashed." {
+        component kbt.storage "Components" "The stores, the eraser and the in-memory storage as built at 91a2003; the SQLite storage and the systems that will use them are drawn dashed." {
             include *
             autoLayout tb
         }

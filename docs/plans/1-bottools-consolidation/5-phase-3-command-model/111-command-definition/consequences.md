@@ -215,6 +215,10 @@ land:
   a class that is a part: in a builder block, in a server-only leaf whose step reads the server, and in a part that a
   lambda makes inside the class. The same call written outside the class is the function's. A group written as a class
   waits for #112, and the interface itself for #8.
+
+  > **Dated note, 2026-12-30.** It holds for a group written as a class too, over the classes of `command-classes`
+  > (#112) ([its plan, §5.2](../112-command-classes/plan.md#52-the-root-and-the-three-bases)). The interface itself
+  > waits for #8.
 - **The margins are sound.** The ceiling of 2.5 seconds is a rule of the freeze now; what settles it is in the table
   above.
 

@@ -1879,7 +1879,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-29",
+      "sub": "2 items · 2026-12-30",
       "body": [
         {
           "id": "roadmap",
@@ -2016,7 +2016,7 @@
                   "id": "other-phases",
                   "kind": "text",
                   "role": "more",
-                  "text": "Its other phases touch other systems. The command model ([#5](issue:5)), the bot runtime ([#7](issue:7)) and the stats framework ([#10](issue:10)) will store through this one, and [#17](issue:17) publishes test fixtures for plugin and provider authors. The command model's second unit, [#111](issue:111), last amended this board: the command model, drawn solid here since its options ([#110](issue:110)), now has its definitions built too."
+                  "text": "Its other phases touch other systems. The command model ([#5](issue:5)), the bot runtime ([#7](issue:7)) and the stats framework ([#10](issue:10)) will store through this one, and [#17](issue:17) publishes test fixtures for plugin and provider authors. The command model's third unit, [#112](issue:112), last amended this board: the command model, drawn solid here since its options ([#110](issue:110)), now has its definitions ([#111](issue:111)) and its open command classes built too; in this system it moved one private property inside its file and changed nothing a caller meets."
                 }
               ]
             }
@@ -2027,7 +2027,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-29",
+      "sub": "1 open · 2026-12-30",
       "body": [
         {
           "id": "issues",
@@ -2105,7 +2105,8 @@
       "70": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings",
       "71": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure",
       "110": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options",
-      "111": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/111-command-definition"
+      "111": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/111-command-definition",
+      "112": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes"
     }
   }
 }

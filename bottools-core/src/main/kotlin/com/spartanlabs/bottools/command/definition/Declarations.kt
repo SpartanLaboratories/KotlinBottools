@@ -59,6 +59,17 @@ internal class ScopeRecord(private val seal: Seal) : CommandScope {
         parts.mapTo(declared, ::MountedPart)
     }
 
+    /**
+     * Records a command that holds its own declaration: one written as a class.
+     *
+     * @param node what the command declared.
+     * @throws IllegalStateException if the seal is closed.
+     */
+    fun record(node: NodeDeclaration) {
+        seal.checkOpen()
+        declared += node
+    }
+
     // Recorded once its block has returned: a block that throws leaves nothing behind.
     private fun <N : NodeDeclaration> declare(node: N, block: N.() -> Unit) {
         declared += seal.whileOpen { node.apply(block) }
@@ -66,7 +77,7 @@ internal class ScopeRecord(private val seal: Seal) : CommandScope {
 }
 
 /**
- * A group as it was declared. It is the scope its block writes to.
+ * A group as it was declared. It is the scope its block writes to, and it holds what a [GroupCommand] states.
  *
  * @property children what was declared in it.
  */
@@ -90,7 +101,8 @@ internal class GroupDeclaration private constructor(
 }
 
 /**
- * A command with a handler as it was declared. It is the scope its block writes to.
+ * A command with a handler as it was declared. It is the scope its block writes to, and it holds what a command written
+ * as a class states.
  *
  * @param C the context its handler gets.
  */

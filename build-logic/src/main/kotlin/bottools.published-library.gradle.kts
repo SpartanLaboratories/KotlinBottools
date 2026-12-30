@@ -4,6 +4,7 @@ import com.vanniktech.maven.publish.KotlinJvm
 import com.vanniktech.maven.publish.SourcesJar
 import org.gradle.api.component.AdhocComponentWithVariants
 import org.gradle.api.publish.maven.tasks.AbstractPublishToMaven
+import org.jetbrains.dokka.gradle.engine.parameters.VisibilityModifier
 //endregion
 
 // The convention every BotTools module applies. The organization's JVM build framework makes the module a Kotlin/JVM
@@ -30,6 +31,13 @@ spartanBuild {
 // one. Made here, with the same jars, the publication already has the fixtures' sources variant when the skip below runs.
 mavenPublishing {
     configure(KotlinJvm(javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml"), sourcesJar = SourcesJar.Sources()))
+}
+//endregion
+
+//region API reference
+// A class made to be extended is used through its protected members, so the reference holds them too.
+dokka {
+    dokkaSourceSets.configureEach { documentedVisibilities(VisibilityModifier.Public, VisibilityModifier.Protected) }
 }
 //endregion
 

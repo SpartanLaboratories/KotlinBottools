@@ -14,10 +14,11 @@ fun marker(plugin: Provider<PluginDependency>): Provider<String> =
     plugin.map { "${it.pluginId}:${it.pluginId}.gradle.plugin:${it.version}" }
 
 dependencies {
-    // Marker artifacts, so that the convention can apply the framework's plugins by id with no version. The Maven
-    // publish plugin's gives the convention the types of its `mavenPublishing` block.
+    // Marker artifacts, so that the convention can apply the framework's plugins by id with no version. The Dokka and
+    // the Maven publish plugin's give the convention the types of its `dokka` and `mavenPublishing` blocks.
     implementation(marker(spartan.plugins.build.jvm.library))
     implementation(marker(spartan.plugins.build.publishing))
+    implementation(marker(spartan.plugins.dokka))
     implementation(marker(spartan.plugins.vanniktech.maven.publish))
 
     // Test - JUnit 5. kotlin-dsl applies java-gradle-plugin, which already adds gradleTestKit() and

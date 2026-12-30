@@ -132,6 +132,12 @@ public abstract interface class com/spartanlabs/bottools/command/context/GuildCo
 	public synthetic fun getLocation ()Lcom/spartanlabs/bottools/command/InvocationLocation;
 }
 
+public abstract class com/spartanlabs/bottools/command/definition/Command : com/spartanlabs/bottools/command/definition/CommandPart {
+	public final fun declare (Lcom/spartanlabs/bottools/command/definition/CommandScope;)V
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+}
+
 public final class com/spartanlabs/bottools/command/definition/CommandDefinitionFailure : com/spartanlabs/bottools/failure/BotToolsException {
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getViolations ()Ljava/util/List;
@@ -199,7 +205,31 @@ public final class com/spartanlabs/bottools/command/definition/CommandViolation 
 public abstract interface class com/spartanlabs/bottools/command/definition/ContributionScope : com/spartanlabs/bottools/command/definition/CommandScope {
 }
 
+public final class com/spartanlabs/bottools/command/definition/FunctionCommand : com/spartanlabs/bottools/command/definition/Command {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;[Lcom/spartanlabs/bottools/command/option/OptionKey;Lkotlin/jvm/functions/Function2;)V
+}
+
+public abstract class com/spartanlabs/bottools/command/definition/GroupCommand : com/spartanlabs/bottools/command/definition/Command {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	protected final fun add ([Lcom/spartanlabs/bottools/command/definition/CommandPart;)V
+	protected final fun getSettings ()Lcom/spartanlabs/bottools/command/definition/NodeSettings;
+}
+
 public abstract interface class com/spartanlabs/bottools/command/definition/GroupScope : com/spartanlabs/bottools/command/definition/CommandScope, com/spartanlabs/bottools/command/definition/NodeSettings {
+}
+
+public abstract class com/spartanlabs/bottools/command/definition/GuildLeafCommand : com/spartanlabs/bottools/command/definition/Command {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	protected final fun add (Lcom/spartanlabs/bottools/command/option/OptionKey;)Lcom/spartanlabs/bottools/command/option/OptionKey;
+	protected final fun getSettings ()Lcom/spartanlabs/bottools/command/definition/LeafSettings;
+	protected abstract fun handle (Lcom/spartanlabs/bottools/command/context/GuildCommandContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract class com/spartanlabs/bottools/command/definition/LeafCommand : com/spartanlabs/bottools/command/definition/Command {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	protected final fun add (Lcom/spartanlabs/bottools/command/option/OptionKey;)Lcom/spartanlabs/bottools/command/option/OptionKey;
+	protected final fun getSettings ()Lcom/spartanlabs/bottools/command/definition/LeafSettings;
+	protected abstract fun handle (Lcom/spartanlabs/bottools/command/context/CommandContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public abstract interface class com/spartanlabs/bottools/command/definition/LeafScope : com/spartanlabs/bottools/command/definition/LeafSettings {
