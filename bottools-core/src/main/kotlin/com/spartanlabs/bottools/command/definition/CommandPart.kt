@@ -7,6 +7,8 @@ package com.spartanlabs.bottools.command.definition
  * It is mounted any number of times, and each place gets commands of its own, which belong to the plugin that mounts it
  * there. A part does not state the path of the group it is mounted in: a handler reads its own from its context.
  *
+ * Every command written as a class is a part too: see [Command].
+ *
  * ```kotlin
  * val credits = CommandPart {
  *     leaf("credits", "Who made it") {

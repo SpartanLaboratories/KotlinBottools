@@ -52,8 +52,8 @@ public interface CommandScope {
     public fun group(name: String, description: String, block: GroupScope.() -> Unit)
 
     /**
-     * Mounts ready-made parts, in order. The commands of a part stand where it is mounted. A part can be mounted any
-     * number of times, here and elsewhere.
+     * Mounts ready-made parts, and commands written as classes, in order. The commands of a part stand where it is
+     * mounted. A part can be mounted any number of times, here and elsewhere.
      *
      * A part declares its commands when the tree is built, and not in this call.
      *

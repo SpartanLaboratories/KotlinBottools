@@ -29,13 +29,18 @@ spartanBuild {
     }
 }
 
-// What two tests meet outside the module: the operator's table of logging events, which is in the root project's docs/,
-// and a variable of the process's own environment.
+// What three tests meet outside the module's classes: the operator's table of logging events, which is in the root
+// project's docs/, the module's own ABI dump, and a variable of the process's own environment.
 tasks.withType<Test>().configureEach {
     val root = isolated.rootProject.projectDirectory
     systemProperty("bottools.root.dir", root.asFile.path)
     inputs.file(root.file("docs/logging-events.md"))
         .withPropertyName("loggingEventsTable")
         .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file(layout.projectDirectory.file("api/bottools-core.api"))
+        .withPropertyName("apiDump")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    // A build that also writes the dump writes it first.
+    mustRunAfter("apiDump")
     environment("BOTTOOLS_TEST_TOKEN", "process.token")
 }
