@@ -49,7 +49,7 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 - **`bottools-core`** ([plan §6](plan.md#6-file-by-file-changes)): four new main files; one internal function and the
   KDoc of two classes in `Declarations.kt`; the KDoc of `CommandPart` and of `CommandScope.add`; a private property of
-  `StoredText.kt` that moves up; the regenerated dump; six new test classes, and a case more in two.
+  `StoredText.kt` that moves up; the regenerated dump; six new test classes, and four cases more in three others.
 - **The dump is an input of that module's tests now.** They run again when it changes
   ([plan §6.7](plan.md#67-bottools-corebuildgradlekts)).
 - **`bottools-data-sqlite`** gains one test class, which extends the bases from another module.
@@ -122,7 +122,8 @@ land:
 - **Three write open classes on these,** #124 `setting-commands`, #125 `personal-setting-commands` and #127, and each
   adds the block of its classes to `OpenCommandClassesGatingTest`.
 - **#122 `fake-context`** runs overlapping invocations of a command in each style, with a class that keeps a value in a
-  property as its control.
+  property as its control. Its harness is the first that a test of another module can run a command with, so it also
+  runs the leaves of `CommandClassesLinkageTest` ([§5](#5-known-gaps)).
 - **The others** need nothing of a class. What #130 `channel-reservation` makes is a part, which a group class adds.
 - **The dump.** Units that touch `bottools-core/api/bottools-core.api` land one after the other, and each regenerates
   the dump on top of the last: this one follows #111. The same order holds for `README.md`, `CHANGELOG.md` and
@@ -130,9 +131,10 @@ land:
 
 **Neighbouring issues** ([the phase's consequences, §4](../consequences.md#4-sibling-units-and-neighbouring-issues)):
 
-- **The online command (#8).** A test of this change shows that a base of another module can make `handle` final and
-  give its subclasses steps, as `OnlineCommand<T>` does. A handler written inside a group class calls the function of an
-  interface that the group takes by delegation, which is how `OnlineSupport` is meant to reach it.
+- **The online command (#8).** A base of another module can make `handle` final and give its subclasses steps, as
+  `OnlineCommand<T>` does: a test of this change writes one in `bottools-data-sqlite` and builds a tree with a leaf over
+  it. A handler written inside a group class calls the function of an interface that the group takes by delegation,
+  which is how `OnlineSupport` is meant to reach it.
 - **The stats framework (#10)** writes `GameStatsCommand` on `GroupCommand`.
 - **#8 and #10 each guard their class** by a test over the dump of their own module, which that module's build script
   makes an input of its tests, as [plan §6.7](plan.md#67-bottools-corebuildgradlekts) does here.
@@ -151,6 +153,10 @@ land:
 
 - **Nothing runs a command yet.** A class can be mounted in a tree and read there, and no handler is called outside the
   tests until #120.
+- **No handler of a class from another module has run.** The test in `bottools-data-sqlite` builds a tree of such
+  classes and stops there, because a leaf gives its handler to core alone. Core's own tests make the same call on
+  classes that are compiled apart from the bases too. #122 runs the first one of another module
+  ([plan §5.11](plan.md#511-tiers-and-linkage)).
 - **Discord's own rules are not checked** until #113. A class with a name, a text or a count that Discord refuses gives
   a tree.
 - **Nothing reports a value kept in a property of a class,** which every invocation shares. The KDoc of the two leaves

@@ -133,10 +133,10 @@ Paths without a module are under `bottools-core/src/main/kotlin/com/spartanlabs/
 
 In a copy of the repository at this baseline, with its own build:
 
-- **Every listing of [§6](#6-file-by-file-changes) and every case of [§8](#8-the-tests)** compiles and passes, with no
-  warning of the compiler, of detekt or of Dokka: the `check` of `bottools-core` and of `bottools-data-sqlite`, detekt
-  in every module, the umbrella's jars, the aggregated API reference and every test of `build-logic`.
-- **Each of the stages s1 to s5** ([§5.12](#512-stages)) passes its own check on the files as they are after it.
+- **Every listing of [§6](#6-file-by-file-changes)** compiles and passes these checks, with no warning of the
+  compiler, of detekt or of Dokka: the `check` of `bottools-core` and of `bottools-data-sqlite`, detekt in every module,
+  the umbrella's jars, the aggregated API reference and every test of `build-logic`.
+- **Each of the stages s1 to s5** ([§5.12](#512-stages)) passes its own check on those listings as they are after it.
 - **The tests catch a faulty class.** Each of these changes failed one test or more: settings written to a record that
   the declaration does not hold; a `declare` that never closes the seal, closes it before it records, records with no
   check, or always mounts; and, with the dump written anew, a member added to `LeafCommand`, or one more open class
@@ -425,8 +425,11 @@ which are `protected`, so its page would show its constructor, `name`, `descript
   ([phase design §15](../architecture.md#15-considerations), 1, 2 and 5).
 - **The bases are plainly `abstract`,** with no opt-in to extend them. The closed member set removes the risk that one
   would warn of.
-- **A subclass is compiled in another module,** and core calls its `handle`. `CommandClassesLinkageTest` extends the
-  bases from `bottools-data-sqlite`, with a base of its own whose `handle` is final.
+- **A subclass is compiled in another module,** and core calls its `handle`. `CommandClassesLinkageTest` writes such
+  classes in `bottools-data-sqlite`, over the three bases and over one of its own whose `handle` is final, and builds a
+  tree of them. None of their handlers runs there, because a leaf gives its handler to core alone. Core's component
+  tests make the same call on classes of their own, which are compiled apart from the bases too. The first handler of
+  another module runs with #122 ([§11](#11-interfaces-with-sibling-units)).
 - **`internal` members and the root's constructor are not in the dump.**
 
 ### 5.12 Stages
@@ -446,7 +449,7 @@ table, passes. s1 comes first; s2 and s3 need it. s4 and s5 need no other stage.
 
 | Stage | Files | Test classes | Cases | Its own check |
 |---|---|---|---|---|
-| s1 | [§6.1](#61-commanddefinitioncommandkt) to [§6.5](#65-the-landed-files-of-commanddefinition), [§6.11](#611-the-abi-dump-and-the-version) | `CommandTest`, `LeafCommandTest`, `GroupCommandTest`, `FunctionCommandTest`; one case in `DefinitionSurfaceTest` | 19 | `./gradlew :bottools-core:apiDump` and a review of the dump, then `./gradlew :bottools-core:check` |
+| s1 | [§6.1](#61-commanddefinitioncommandkt) to [§6.5](#65-the-landed-files-of-commanddefinition), [§6.11](#611-the-abi-dump-and-the-version) | `CommandTest`, `LeafCommandTest`, `GroupCommandTest`, `FunctionCommandTest`; one case in `DefinitionSurfaceTest`, two in `CommandDefinitionNonFunctionalTest` | 24 | `./gradlew :bottools-core:apiDump` and a review of the dump, then `./gradlew :bottools-core:check` |
 | s2 | none but its tests | `DefinitionStylesTest`, `CommandClassesLinkageTest`; one case in `CommandDefinitionGatingTest` | 12 | `./gradlew :bottools-core:check :bottools-data-sqlite:check` |
 | s3 | [§6.7](#67-bottools-corebuildgradlekts) | `OpenCommandClassesGatingTest` | 1 | `./gradlew :bottools-core:check` |
 | s4 | [§6.6](#66-storagestoredtextkt), [§6.8](#68-the-detekt-configuration-and-its-copy) | `DetektPropertyUsedBeforeDeclarationIntegrationTest`; one case in `RootScriptsAgreementGatingTest` | 6 | `./gradlew detektMain detektTest detektTestFixtures :bottools-core:check`, `./gradlew -p build-logic test`, and `./gradlew -p build-logic integrationTest --tests '*DetektPropertyUsedBeforeDeclarationIntegrationTest'` |
@@ -464,7 +467,8 @@ A class returns no `Result`. An expected failure, a faulty definition, is in the
 block. A mistake in the code throws: a write to a command that a built tree holds.
 
 **Threads.** One thread at a time writes a command. Trees built from several threads can hold one instance, as long as
-nothing writes to it any more: closing a seal is atomic. A late write is refused from any thread.
+nothing writes to it any more: closing a seal is atomic. A late write is refused from any thread. Both have a test
+([§8.4](#84-integration-and-nonfunctional-sets)).
 
 | Signature | On failure | Expected failures | Programmer errors |
 |---|---|---|---|
@@ -501,6 +505,7 @@ are specified in [§8](#8-the-tests).
 | `component/bottools/command/definition/GroupCommandTest.kt` | new | s1 |
 | `component/bottools/command/definition/FunctionCommandTest.kt` | new | s1 |
 | `component/bottools/command/definition/DefinitionSurfaceTest.kt` | one case more | s1 |
+| `nonfunctional/bottools/command/definition/CommandDefinitionNonFunctionalTest.kt` | two cases more | s1 |
 | `component/bottools/command/definition/DefinitionStylesTest.kt` | new | s2 |
 | `gating/bottools/command/definition/CommandDefinitionGatingTest.kt` | one case more | s2 |
 | `bottools-data-sqlite/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/CommandClassesLinkageTest.kt` | new | s2 |
@@ -928,17 +933,17 @@ classes, freezes to its commands, …".
 
 | Case | Does | Asserts |
 |---|---|---|
-| `a definition written as classes freezes to its paths, and a handler reads its option` | an anonymous `GroupCommand` `movie` adds an anonymous `LeafCommand` `search`, with `stringOption("title")`, and a `FunctionCommand` `credits`; runs `search` with the title `Alien` | the keys of `nodes` are `movie`, `movie search`, `movie credits`, in that order; the handler read `Alien` |
+| `a definition written as classes freezes to its paths, and a handler reads its option` | an anonymous `GroupCommand` `movie` adds an anonymous `LeafCommand` `search`, with `stringOption("title")`, an anonymous `GuildLeafCommand` `announce` and a `FunctionCommand` `credits`; runs `search` with the title `Alien` | the keys of `nodes` are `movie`, `movie search`, `movie announce`, `movie credits`, in that order; of the three leaves `announce` alone is server-only; the handler read `Alien` |
 
 ### 8.3 Component set
 
-Five new classes and one case more, 29 cases, in `component/bottools/command/definition/`.
+Five new classes and one case more, 32 cases, in `component/bottools/command/definition/`.
 
-#### `CommandTest` (7 cases, s1)
+#### `CommandTest` (8 cases, s1)
 
 KDoc: "Component tests - [Command]: where one instance can stand, how it mounts itself, and what it refuses once a tree
-holds it." Its fixtures are a private leaf `LateLeaf` and a private group `LateGroup` with functions that call `add` and
-`settings.help` after the constructor has run.
+holds it." Its fixtures are the private classes `LateLeaf`, `LateGuildLeaf` and `LateGroup`, one over each base, with
+functions that call `add` and `settings.help` after the constructor has run.
 
 | Case | Does | Asserts |
 |---|---|---|
@@ -947,10 +952,11 @@ holds it." Its fixtures are a private leaf `LateLeaf` and a private group `LateG
 | `declare mounts it in place, in a block and in a part` | calls `with(echo) { declare() }` in a block, between other commands, and in a `CommandPart` | the paths `a`, `echo`, `b`, `b echo`, `b c`, in that order |
 | `a scope that takes nothing more refuses it, and leaves it open` | keeps the scope of a block and that of a part, and builds the tree; calls `declare` on each; then adds an option to the command and builds a tree with it | each call throws `IllegalStateException`; the option is in the second tree |
 | `a leaf takes options and settings until a tree holds it, and none after` | mounts a leaf; adds an option and states its help; builds; then tries both again | the first option and help are in the tree; each later call throws `IllegalStateException` |
+| `a server-only leaf takes options and settings until a tree holds it, and none after` | the same with a `GuildLeafCommand` | the same |
 | `a group takes commands and settings until a tree holds it, and none after` | the same with a group and a command | the same |
 | `a refused definition closes its commands too` | adds one leaf twice in one scope, which is refused; then adds an option to it | `IllegalStateException` |
 
-#### `LeafCommandTest` (5 cases, s1)
+#### `LeafCommandTest` (6 cases, s1)
 
 KDoc: "Component tests - [LeafCommand]: the options a subclass adds while it is constructed, and one instance that
 handles several invocations."
@@ -962,6 +968,7 @@ handles several invocations."
 | `a faulty option throws nothing while the class is constructed, and is a violation of the command` | an `init` adds two options named `text` | the class is constructed; one violation, of the path `a`: "The option text is declared more than once" |
 | `one instance reads the options of each invocation` | runs one leaf with `one` and then with `two` | the handler read `one`, then `two` |
 | `what the handler throws passes through` | a handler throws `error("boom")` | an `IllegalStateException` with that message |
+| `a cancellation passes through the handler` | a handler throws a `CancellationException` | the same exception comes out |
 
 #### `GroupCommandTest` (5 cases, s1)
 
@@ -988,13 +995,14 @@ which says nothing.
 - **The control,** the group class `plain`, has no such function and makes the same call in a part, with a `show` that
   says `top level: <path>`. It says `top level: plain part`.
 
-#### `FunctionCommandTest` (1 case, s1)
+#### `FunctionCommandTest` (2 cases, s1)
 
-KDoc: "Component tests - [FunctionCommand]: the kinds of function it can be made from."
+KDoc: "Component tests - [FunctionCommand]: the kinds of function it can be made from, and a faulty list of options."
 
 | Case | Does | Asserts |
 |---|---|---|
 | `it runs a lambda, a member, an extension and a top-level function` | four commands with one option; each function throws its own name with the option's value, the three named ones after a `yield()` | `lambda: x`, `member: x`, `extension: x`, `top-level: x` |
+| `an option given twice is a violation of the definition` | a command with the option `text` given twice | one violation, of the path `a`: "The option text is declared more than once" |
 
 #### `DefinitionSurfaceTest` (one case more, s1)
 
@@ -1009,15 +1017,15 @@ class, and the nodes of both show the same. A feature that both styles can state
 
 | Case | What it writes both ways |
 |---|---|
-| `a name and a description` | a leaf with nothing else |
-| `options, in order` | a leaf with a required text and an optional whole number |
-| `the settings of a leaf` | a help, `PRIVATE`, `Access.Manager.locked()` and `Acknowledgement.Immediate` |
-| `a server-only command, with an option and settings` | `guildLeaf` and a `GuildLeafCommand`, with the settings above |
-| `a command made from one function` | a leaf with two options, and a `FunctionCommand` with the same |
-| `a handler, by running it` | a block, a `LeafCommand` and a `FunctionCommand`, each of which keeps its invoker and the value of its option; all three keep the same |
-| `the handler of a server-only command, by running it` | a block and a `GuildLeafCommand`, each of which keeps its server and the value of its option |
-| `a group with commands, groups and parts, in order` | a leaf, a group with a leaf, and a part with two leaves |
-| `the settings of a group, with what its commands take of them` | a help, `PRIVATE` and `Access.Manager.locked()` on a group with one plain leaf: the leaf shows the visibility and the access, and no help |
+| `a name and a description are the same in both styles` | a leaf with nothing else |
+| `options stand in the same order in both styles` | a leaf with a required text and an optional whole number |
+| `a leaf has the same settings in both styles` | a help, `PRIVATE`, `Access.Manager.locked()` and `Acknowledgement.Immediate` |
+| `a server-only command has the same option and settings in both styles` | `guildLeaf` and a `GuildLeafCommand`, with one option and the settings above |
+| `a command made from one function is the same as its block` | a leaf with two options, and a `FunctionCommand` with the same |
+| `a handler does the same in both styles` | a block, a `LeafCommand` and a `FunctionCommand`, each of which keeps its invoker and the value of its option; all three keep the same |
+| `the handler of a server-only command does the same in both styles` | a block and a `GuildLeafCommand`, each of which keeps its server and the value of its option |
+| `a group has the same commands, groups and parts, in the same order, in both styles` | a leaf, a group with a leaf, and a part with two leaves |
+| `the settings of a group, and what its commands take of them, are the same in both styles` | a help, `PRIVATE` and `Access.Manager.locked()` on a group with one plain leaf: the leaf shows the visibility and the access, and no help |
 | `the comparison sees every value of a node` | the control: a plain leaf differs from one with another name, description, help, visibility, access, acknowledgement, option or place to run in, and a group differs from one with its commands in another order |
 
 All but the control and the two that run handlers go through `assertSameNodes`:
@@ -1043,7 +1051,7 @@ private fun CommandNode.shown(): Map<String, Any?> {
 }
 ```
 
-### 8.4 Integration set
+### 8.4 Integration and nonfunctional sets
 
 **`bottools-data-sqlite/…/integration/bottools/linkage/CommandClassesLinkageTest.kt`** (1 case, s2). KDoc:
 "Integration tests - the command classes link across modules: classes of this module extend the ones compiled in the
@@ -1053,6 +1061,22 @@ production class of this module under test."
 | Case | Does | Asserts |
 |---|---|---|
 | `commands of this module freeze into a tree` | a group `movies` that states its help and adds a `LeafCommand` with an option, a `GuildLeafCommand`, a leaf over an abstract base of this module whose `handle` is final and calls two steps, and a `FunctionCommand` | the paths `movies search`, `movies announce`, `movies rating`, `movies credits`; the help; the option of `search` |
+
+The case runs no handler ([§5.11](#511-tiers-and-linkage)).
+
+**`nonfunctional/bottools/command/definition/CommandDefinitionNonFunctionalTest.kt`** gains two cases (s1), and its
+KDoc becomes "Non-functional tests - what a command definition holds under threads: a built definition refuses a write
+from any thread, and so does a command written as a class once a tree holds it; many threads started together read one
+tree alike, and trees that they build together can hold one command; and of many that close one [Seal] together exactly
+one finds it open. One thread at a time writes a definition, so no case has several write one builder or one command."
+
+In both cases eight threads start together. The second compares trees by what their nodes state, since each tree has
+nodes of its own.
+
+| Case | Does | Asserts |
+|---|---|---|
+| `a write to a command that a tree holds is refused from every other thread` | builds a tree with a `GroupCommand`, a `LeafCommand` and a `GuildLeafCommand`; then each thread adds to each of the three and states its help | every call throws `IllegalStateException`; the tree shows what it showed before |
+| `trees built by many threads can hold one command, and each has all of it` | a group `films` states a help, `PRIVATE` and `Access.Manager`, and adds a leaf `search` with an option and `Acknowledgement.Immediate`; in each of 100 rounds, each thread builds a tree of each of 1000 such groups | every tree holds both commands with all their values, those that `search` takes from its group among them |
 
 ### 8.5 The sets of `build-logic`
 
@@ -1084,13 +1108,11 @@ production class of this module under test."
 
 - **Deterministic:** no function here has inputs of its own to go through.
 - **End-to-end and user acceptance,** of the modules: nothing runs a tree yet.
-- **Nonfunctional:** overlapping invocations of a command in each style are
-  [#122](https://github.com/SpartanLaboratories/KotlinBottools/issues/122)'s, over the fake context.
 
-`bottools-core` gains 31 cases in six new classes: gating 2 and component 29. Its `test` task then runs 1015 tests in
-146 classes: gating 82, component 716, deterministic 158, integration 26, nonfunctional 33. It runs 1003 after s1, 1014
-after s2 and 1015 after s3. `bottools-data-sqlite` gains one case in one class, for 40 in three. `build-logic` gains
-seven cases, five of them in a new class, for 177 in 26.
+`bottools-core` gains 36 cases and six test classes: 2 cases in the gating set, 32 in the component set and 2 in the
+nonfunctional set. Its `test` task then runs 1020 tests in 146 classes: gating 82, component 719, deterministic 158,
+integration 26, nonfunctional 35. It runs 1008 after s1, 1019 after s2 and 1020 after s3. `bottools-data-sqlite` gains
+one case in one class, for 40 in three. `build-logic` gains seven cases, five of them in a new class, for 177 in 26.
 
 ### 8.7 What to run (R-1025)
 
@@ -1111,6 +1133,9 @@ modules have no test.
 - What the compiler refuses ([§2.3](#23-what-has-been-compiled)).
 - What a member added to a base does to a compiled subclass ([§2.4](#24-what-a-subclass-and-an-added-member-do)). The
   guard keeps members from being added.
+- The call of a handler whose class another module compiled ([§5.11](#511-tiers-and-linkage)). It waits for the harness
+  of [#122](https://github.com/SpartanLaboratories/KotlinBottools/issues/122), which a test of another module can use.
+- Overlapping invocations of one command, in each style, which are #122's too.
 - How the API pages, the README and the other documents read.
 
 ---
@@ -1174,7 +1199,9 @@ What each unit takes:
   `LeafSettings` a class has at once through `settings`. It adds the tests of its features to `DefinitionStylesTest`,
   and their cases to the control.
 - **[#122](https://github.com/SpartanLaboratories/KotlinBottools/issues/122) `fake-context`** runs overlapping
-  invocations of a command in each style, and moves the comparison of handlers onto its context.
+  invocations of a command in each style, and moves the comparison of handlers onto its context. Its harness is the
+  first that a test of another module can run a command with, so it also runs the leaves of `CommandClassesLinkageTest`,
+  with core's test fixtures as a test dependency of `bottools-data-sqlite`.
 - **[#123](https://github.com/SpartanLaboratories/KotlinBottools/issues/123) `command-help`** adds the comparison of the
   help page to `DefinitionStylesTest`.
 - **[#124](https://github.com/SpartanLaboratories/KotlinBottools/issues/124) `setting-commands` and
