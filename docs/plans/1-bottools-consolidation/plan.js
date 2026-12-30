@@ -5109,8 +5109,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "live": {
           "step": "implementation",
           "since": "2026-12-28T23:24:28Z",
-          "updated": "2026-12-29T21:18:53Z",
-          "detail": "1 of 21 units landed; #111 complete, awaiting its landing; #112 up next.",
+          "updated": "2026-12-30T21:12:36Z",
+          "detail": "2 of 21 units landed; #112 complete, awaiting its landing; #113 up next.",
           "steps": [
             "sizing",
             "interview",
@@ -6179,9 +6179,36 @@ window.dashboardLive&&window.dashboardLive("plan",
                   "from": "2026-12-29T21:17:14Z",
                   "to": "2026-12-29T21:18:53Z",
                   "ms": 99000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-29T21:18:53Z",
+                  "to": "2026-12-29T22:38:49Z",
+                  "ms": 4796000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-29T22:38:49Z",
+                  "to": "2026-12-29T22:39:43Z",
+                  "ms": 54000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-29T22:39:43Z",
+                  "to": "2026-12-29T22:45:49Z",
+                  "ms": 366000
                 }
               ],
-              "activeMs": 12312000,
+              "activeMs": 17528000,
               "untimed": 1,
               "rows": 12,
               "asBuilt": {
@@ -6221,6 +6248,124 @@ window.dashboardLive&&window.dashboardLive("plan",
                 }
               ],
               "sized": "2026-12-29T05:34:03Z",
+              "merged": "2026-12-29T22:45:49Z"
+            }
+          },
+          {
+            "issue": 112,
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-29T23:09:42Z",
+                  "to": "2026-12-30T00:01:40Z",
+                  "ms": 3118000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-30T00:01:40Z",
+                  "to": "2026-12-30T00:01:40Z",
+                  "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 1",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-30T00:01:40Z",
+                  "to": "2026-12-30T00:48:51Z",
+                  "ms": 2831000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 2",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-30T20:23:07Z",
+                  "to": "2026-12-30T20:28:19Z",
+                  "ms": 312000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-30T20:28:19Z",
+                  "to": "2026-12-30T20:30:40Z",
+                  "ms": 141000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-30T20:30:40Z",
+                  "to": "2026-12-30T20:52:05Z",
+                  "ms": 1285000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-30T20:52:05Z",
+                  "to": "2026-12-30T20:57:49Z",
+                  "ms": 344000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-30T20:57:49Z",
+                  "to": "2026-12-30T21:09:21Z",
+                  "ms": 692000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-30T21:09:21Z",
+                  "to": "2026-12-30T21:12:36Z",
+                  "ms": 195000
+                }
+              ],
+              "activeMs": 8918000,
+              "untimed": 1,
+              "rows": 13,
+              "asBuilt": {
+                "as-planned": 13
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-30T20:57:49Z",
+                  "findings": {
+                    "test": 5,
+                    "code": 0
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "approved",
+                  "at": "2026-12-30T21:12:36Z",
+                  "findings": {
+                    "test": 0,
+                    "code": 0
+                  },
+                  "route": null
+                }
+              ],
+              "sized": "2026-12-29T23:09:42Z",
               "merged": null
             }
           }
@@ -8380,7 +8525,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     "89": "../89-library-on-the-framework/dashboard.html",
     "94": "../94-bottools-and-magicbot/dashboard.html",
     "110": "5-phase-3-command-model/110-command-options/dashboard.html",
-    "111": "5-phase-3-command-model/111-command-definition/dashboard.html"
+    "112": "5-phase-3-command-model/112-command-classes/dashboard.html"
   }
 }
 );

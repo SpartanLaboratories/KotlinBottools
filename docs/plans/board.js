@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-29T22:56:58Z",
-  "asOf": "2026-12-29",
+  "generated": "2026-12-30T22:09:02Z",
+  "asOf": "2026-12-30",
   "tree": {
     "ref": "main",
-    "sha": "30b90ac"
+    "sha": "eeacbf1"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -1841,9 +1841,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "1 of 21 units landed; #111 complete, awaiting its landing; #112 up next.",
+      "detail": "2 of 21 units landed; #112 complete, awaiting its landing; #113 up next.",
       "since": "2026-12-28T23:24:28Z",
-      "updated": "2026-12-29T21:18:53Z",
+      "updated": "2026-12-30T21:12:36Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -1851,13 +1851,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 1,
+        "landed": 2,
         "total": 21
       },
       "active": false,
       "chain": {
         "total": 21,
-        "landed": 1,
+        "landed": 2,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -1865,17 +1865,17 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 111,
-            "slug": "command-definition",
+            "issue": 112,
+            "slug": "command-classes",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 112,
-          "slug": "command-classes",
+          "issue": 113,
+          "slug": "command-registration",
           "blockedBy": [
             {
-              "issue": 111
+              "issue": 112
             }
           ]
         },
@@ -1890,13 +1890,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 2,
             "issue": 111,
             "name": "Command definitions",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 3,
             "issue": 112,
             "name": "Open command classes",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 4,
@@ -3680,12 +3680,12 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "board": "1-bottools-consolidation/5-phase-3-command-model/111-command-definition/dashboard.html",
       "folder": "1-bottools-consolidation/5-phase-3-command-model/111-command-definition/",
-      "branch": "feat/issue-111-command-definition",
+      "branch": null,
       "system": "command-model",
-      "step": "document",
-      "detail": "Document: 7 of 7 stages done; every stage done.",
-      "since": "2026-12-29T21:18:53Z",
-      "updated": "2026-12-29T22:36:34Z",
+      "step": "landed",
+      "detail": "Landed in PR #138.",
+      "since": "2026-12-29T22:53:46Z",
+      "updated": "2026-12-29T22:53:46Z",
       "qa": [
         {
           "pass": 1,
@@ -3736,15 +3736,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "complete",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 138,
+        "merge": "30b90acc6b837ca3fa5733ee4851781d65a39d6b",
+        "version": null,
+        "date": "2026-12-29"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Command model",
       "run": {
         "visits": [
@@ -3855,9 +3860,36 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-29T21:17:14Z",
             "to": "2026-12-29T21:18:53Z",
             "ms": 99000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-29T21:18:53Z",
+            "to": "2026-12-29T22:38:49Z",
+            "ms": 4796000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-29T22:38:49Z",
+            "to": "2026-12-29T22:39:43Z",
+            "ms": 54000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-29T22:39:43Z",
+            "to": "2026-12-29T22:45:49Z",
+            "ms": 366000
           }
         ],
-        "activeMs": 12312000,
+        "activeMs": 17528000,
         "untimed": 1,
         "rows": 12,
         "asBuilt": {
@@ -3897,7 +3929,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-29T05:34:03Z",
-        "merged": null
+        "merged": "2026-12-29T22:45:49Z"
       },
       "group": "5",
       "order": 2
@@ -3930,26 +3962,172 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-bottools-consolidation/5-phase-3-command-model/112-command-classes/dashboard.html",
+      "folder": "1-bottools-consolidation/5-phase-3-command-model/112-command-classes/",
+      "branch": "feat/issue-112-command-classes",
       "system": "command-model",
-      "step": null,
-      "detail": "Filed as #112; its run has not started. It starts once #111 has landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-30T21:12:36Z",
+      "updated": "2026-12-30T22:07:40Z",
+      "qa": [
         {
-          "issue": 111
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-30",
+          "at": "2026-12-30T20:57:49Z",
+          "findings": {
+            "test": 5,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 4
+          },
+          "route": "re-plan-then-remediation",
+          "note": "The code review has no finding, and all 1154 tests that ran passed, in 163 classes. The five findings, one of them minor, all ask for work on the tests: the server-only class in the gating set, and its freeze; one command shared by the trees of several threads; a handler called across modules; and clearer names. The plan is taken up again beside the fixes, to settle what a test across modules can show while nothing outside `bottools-core` can run a handler. A second review follows."
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "date": "2026-12-30",
+          "at": "2026-12-30T21:12:36Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          }
         }
       ],
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Command model",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-29T23:09:42Z",
+            "to": "2026-12-30T00:01:40Z",
+            "ms": 3118000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-30T00:01:40Z",
+            "to": "2026-12-30T00:01:40Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-30T00:01:40Z",
+            "to": "2026-12-30T00:48:51Z",
+            "ms": 2831000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-30T20:23:07Z",
+            "to": "2026-12-30T20:28:19Z",
+            "ms": 312000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-30T20:28:19Z",
+            "to": "2026-12-30T20:30:40Z",
+            "ms": 141000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-30T20:30:40Z",
+            "to": "2026-12-30T20:52:05Z",
+            "ms": 1285000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-30T20:52:05Z",
+            "to": "2026-12-30T20:57:49Z",
+            "ms": 344000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-30T20:57:49Z",
+            "to": "2026-12-30T21:09:21Z",
+            "ms": 692000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-30T21:09:21Z",
+            "to": "2026-12-30T21:12:36Z",
+            "ms": 195000
+          }
+        ],
+        "activeMs": 8918000,
+        "untimed": 1,
+        "rows": 13,
+        "asBuilt": {
+          "as-planned": 13
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-30T20:57:49Z",
+            "findings": {
+              "test": 5,
+              "code": 0
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-12-30T21:12:36Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-29T23:09:42Z",
+        "merged": null
+      },
       "group": "5",
       "order": 3
     },
@@ -3992,10 +4170,16 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #113; its run has not started. It starts once #112 has landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 112
+        }
+      ],
       "systemName": "Command model",
       "run": null,
       "group": "5",
@@ -4034,7 +4218,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": "command-model",
       "step": null,
-      "detail": "Filed as #114; its run has not started. It starts once #111 has landed.",
+      "detail": "Filed as #114; its run has not started. No other unit blocks it.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
@@ -4225,7 +4409,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": "command-model",
       "step": null,
-      "detail": "Filed as #119; its run has not started. It starts once #111 and #114 have landed.",
+      "detail": "Filed as #119; its run has not started. It starts once #114 has landed.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",

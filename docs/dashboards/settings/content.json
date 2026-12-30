@@ -977,7 +977,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "4 items · 2026-12-29",
+      "sub": "4 items · 2026-12-30",
       "body": [
         {
           "id": "roadmap",
@@ -1036,12 +1036,12 @@
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "[Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help](board:5) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 1,
+                "landed": 2,
                 "total": 21,
                 "units": [
                   {"name": "Command options", "state": "done"},
-                  {"name": "Command definitions", "state": "current"},
-                  {"name": "Open command classes", "state": "todo"},
+                  {"name": "Command definitions", "state": "done"},
+                  {"name": "Open command classes", "state": "current"},
                   {"name": "Registration", "state": "todo"},
                   {"name": "Access", "state": "todo"},
                   {"name": "Checks and cooldown", "state": "todo"},
@@ -1081,7 +1081,7 @@
                   "id": "its-other-units-touch-other",
                   "kind": "text",
                   "role": "more",
-                  "text": "The ninth unit adds a setting of a person's own to this system, planned and not built. Its twenty other units build the [command model](at:docs/dashboards/command-model); two of them, [#124](issue:124) and [#125](issue:125), give a setting its commands. The second, [#111](issue:111), last amended this board: the command model, drawn solid here since its options ([#110](issue:110)), now has its definitions built too."
+                  "text": "The ninth unit adds a setting of a person's own to this system, planned and not built. Its twenty other units build the [command model](at:docs/dashboards/command-model); two of them, [#124](issue:124) and [#125](issue:125), give a setting its commands. The third, [#112](issue:112), last amended this board: the command model, drawn solid here since its options ([#110](issue:110)), now has its definitions ([#111](issue:111)) and its open command classes built too."
                 }
               ]
             },
@@ -1200,7 +1200,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-29",
+      "sub": "1 open · 2026-12-30",
       "body": [
         {
           "id": "issues",
@@ -1272,7 +1272,8 @@
       "91": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/91-list-codec",
       "94": "at:docs/plans/94-bottools-and-magicbot",
       "110": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options",
-      "111": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/111-command-definition"
+      "111": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/111-command-definition",
+      "112": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes"
     }
   },
   "record": ["divergences from the template: none"]

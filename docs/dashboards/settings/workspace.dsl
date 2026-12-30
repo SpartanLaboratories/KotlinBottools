@@ -1,5 +1,5 @@
 // settings — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/settings/index.html.
-// As-is at KotlinBottools feat/issue-111-command-definition b7a8a06 (2026-12-29), the typed settings inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): the class Setting, the four extension functions on GuildSettingStore that read and change a guild's value, and the internal check of a typed value. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-112-command-classes 91a2003 (2026-12-30), the typed settings inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): the class Setting, the four extension functions on GuildSettingStore that read and change a guild's value, and the internal check of a typed value. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -19,8 +19,8 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             storage  = container "Storage" "GuildSettingStore, which keeps one text for each guild and setting key, beside the other stores; the failures they return; and InMemoryStorage, which implements them all." "bottools-core · com.spartanlabs.bottools.storage" "Public"
             ids      = container "Ids and names" "GuildId, UserId, ChannelId, RoleId and MessageId over a snowflake; the six stored names SubscriptionKind, GameId, AccountKind, PluginId, JobId and SettingKey under one grammar." "bottools-core · com.spartanlabs.bottools.id" "Public"
             failure  = container "Failure model and Result helpers" "BotToolsException, the stackless base of every expected failure, and ValueFormatException; foldFailure, flatMap, recoverFailure and suspendCatching." "bottools-core · com.spartanlabs.bottools.failure, .result" "Public"
-            // ---- built in its options alone; the part that will use this system is planned ----
-            commandModel = container "Command model" "Commands declared once and frozen into one immutable tree, and their options, each a typed key; the dispatch and the commands over a setting are planned." "bottools-core · com.spartanlabs.bottools.command" "Public"
+            // ---- built in part; the part that will use this system is planned ----
+            commandModel = container "Command model" "Commands declared once, through a builder or as classes, and frozen into one immutable tree, and their options, each a typed key; the dispatch and the commands over a setting are planned." "bottools-core · com.spartanlabs.bottools.command" "Public"
             // ---- planned, not built: the systems that will declare settings and use them ----
             runtime      = container "Bot runtime" "Start-up and shutdown, the coroutine scope, the gateway, the event router, the plugin host, jobs and configuration." "planned · bottools-core" "Public,Planned"
             plugins      = container "Plugins" "Reaction roles, math, admin, weather and feeds, each a plugin over the runtime's contracts." "planned · bottools-plugins" "Public,Planned"
@@ -54,7 +54,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        component kbt.settings "Components" "The typed settings as built at b7a8a06; the planned systems that will use them are drawn dashed." {
+        component kbt.settings "Components" "The typed settings as built at 91a2003; the planned systems that will use them are drawn dashed." {
             include *
             autoLayout tb
         }
