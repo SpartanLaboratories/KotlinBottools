@@ -58,7 +58,8 @@
     `PropertyUsedBeforeDeclaration`.
 12. **A handler written inside a group class calls the functions of that class,** those of an interface it delegates to
     among them, and not a top-level function of the same name and parameters.
-13. **The API reference shows the protected members** of a class that is made to be extended.
+13. **The API reference of every module holds protected members too,** so the page of a class that is made to be
+    extended shows what a subclass uses.
 
 **What a caller gets.**
 
@@ -389,8 +390,9 @@ command runs in servers alone, and the same for the nodes below.
 
 Kotlin sets the properties of a class from top to bottom, and the compiler refuses only a direct read of one that is
 further down ([§2.4](#24-what-a-subclass-and-an-added-member-do)). detekt's `PropertyUsedBeforeDeclaration` reports the
-others. detekt cannot tell a command from another class, so the rule is switched on for every source of every module,
-tests and test fixtures included.
+others. detekt limits a rule by the path of a file and cannot tell a command from another class, so the rule is switched
+on for every source of every module, tests and test fixtures included. A command is then checked wherever it is written,
+those of the plugins (#11 to #15) included, and there is no list of folders to keep.
 
 - **It reports** every read of a property above the line that declares it, by the code of the same class: in an `init`
   block, in another property, in a function or in a lambda. So a property is declared above everything that reads it,
@@ -407,8 +409,9 @@ tests and test fixtures included.
 Dokka documents public declarations unless it is told otherwise. A base is used through `add`, `settings` and `handle`,
 which are `protected`, so its page would show its constructor, `name`, `description` and `declare` alone.
 
-- **The convention of `build-logic` tells Dokka to document protected declarations too,** in every module. Their KDoc is
-  then required, as that of a public declaration is.
+- **The convention of `build-logic` tells Dokka to document protected declarations too,** in every module. So a base
+  that a later unit adds in another module (#8, #10) shows its protected members with no step of its own. A protected
+  declaration needs its KDoc, as a public one does.
 - **It gives `bottools-core` 14 more pages:** eight for `add` and `settings` of the three bases and `handle` of the two
   leaves, and six for what is protected already: the constructors of `CommandNode`, `ArgumentError`, `OptionKey`,
   `BotToolsException` and `EventCatalogue`, and `EventCatalogue.event`.
@@ -1212,33 +1215,3 @@ Left for later, beside what [§4](#4-non-goals) names with its owner:
 - **The close of the member sets** at `1.0.0`, with the entry that settles the tiers
   ([#16](https://github.com/SpartanLaboratories/KotlinBottools/issues/16);
   [phase design §15](../architecture.md#15-considerations), 5).
-
----
-
-## 13. Considerations
-
-Both go further than the words of [#112](https://github.com/SpartanLaboratories/KotlinBottools/issues/112).
-
-**1. The protected members in the API reference** ([§5.10](#510-the-api-reference), s5), which the issue does not name.
-The setting is Dokka's, one for each module.
-
-- **(a) In every module, through the convention of `build-logic`** (recommended, and what this plan describes). A base
-  that a later unit adds in another module ([#8](https://github.com/SpartanLaboratories/KotlinBottools/issues/8),
-  [#10](https://github.com/SpartanLaboratories/KotlinBottools/issues/10)) then shows its protected members with no step
-  of its own. The reference of `bottools-core`, the one module with code today, gains 14 pages, six of them for members
-  that are there already, and in every module a protected declaration needs its KDoc from then on.
-- **(b) In `bottools-core` alone,** in its build script. It gains the same 14 pages, and each other module that gets a
-  base repeats the block.
-- **(c) Not in this change.** Until another change adds it, the pages of the bases leave out how a subclass states its
-  options and writes its handler. s5 leaves this plan, with every sentence that describes it.
-
-**2. How far the rule on the order of declarations reaches** ([§5.9](#59-the-order-of-declarations), s4). The issue
-names the library's own commands. detekt limits a rule by the path of a file, and cannot tell a command from another
-class.
-
-- **(a) Every source of every module** (recommended, and what this plan describes). A command is checked wherever it is
-  written, those of the plugins (#11 to #15) included, and there is no list to keep. The rule holds for all other code
-  too: one private property outside the commands moves ([§6.6](#66-storagestoredtextkt)), and later code follows it.
-- **(b) The folders that hold commands:** `**/command/**` now, and the folder of each plugin as it comes. No other code
-  is touched, and `StoredText.kt` stays as it is. A folder that is missing from the list is not checked, and nothing
-  reports it.
