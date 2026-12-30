@@ -39,7 +39,7 @@ One command object can be shared by trees that are built at the same time. Each 
  import com.spartanlabs.bottools.command.definition.Seal
  import com.spartanlabs.bottools.command.option.stringOption
  import com.spartanlabs.testing.support.bottools.command.definition.APP
-@@ -31,8 +42,9 @@
+@@ -31,8 +42,10 @@
  
  /**
   * Non-functional tests - what a command definition holds under threads: a built definition refuses a write from any
@@ -47,11 +47,12 @@ One command object can be shared by trees that are built at the same time. Each 
 - * finds it open. One thread at a time writes a definition, so no case has several write one builder.
 + * thread, and so does a command written as a class once a tree holds it; many threads started together read one tree
 + * alike, and trees that they build together can hold one command; and of many that close one [Seal] together exactly
-+ * one finds it open. One thread at a time writes a definition, so no case has several write one builder or one command.
++ * one finds it open. One thread at a time writes a definition, so no case has several write one builder or one command
++ * that is still open.
   */
  class CommandDefinitionNonFunctionalTest {
  
-@@ -54,6 +66,37 @@
+@@ -54,6 +67,37 @@
          }
  
          assertEquals(before, tree.reading())
@@ -89,7 +90,7 @@ One command object can be shared by trees that are built at the same time. Each 
      }
  
      @Test
-@@ -89,9 +132,13 @@
+@@ -89,9 +133,13 @@
      }
  
      // Everything the tree gives out. Nodes and options compare by identity, so equal readings saw the very same ones.
@@ -105,7 +106,7 @@ One command object can be shared by trees that are built at the same time. Each 
              is CommandNode.Leaf -> node.options + node.acknowledgement
          }
      }
-@@ -114,11 +161,73 @@
+@@ -114,11 +162,73 @@
          }
      }
  

@@ -45,6 +45,9 @@ import com.spartanlabs.bottools.command.option.OptionKey
  * }
  * ```
  *
+ * Nothing is checked before the definition is built, so a fault of the definition, such as an option declared twice,
+ * throws nothing while the class is constructed. Building the tree reports it in a [CommandDefinitionFailure].
+ *
  * One instance handles every invocation, and several can run at once. So what belongs to one invocation stays in its
  * context and in local variables, and never in a property.
  *
@@ -77,12 +80,15 @@ public abstract class LeafCommand(name: String, description: String) : Command(n
      * @param O the type of the option's key.
      * @param option the option. One key can serve several commands.
      * @return [option] itself, for [handle] to read its value by.
-     * @throws IllegalStateException if a tree that holds the command has been built.
+     * @throws IllegalStateException if a definition that holds the command has been built, even one that was refused.
+     *   [Command] names the one exception.
      */
     protected fun <O : OptionKey<*>> add(option: O): O = leaf.add(option)
 
     /**
      * What the command does. It runs for each invocation, with the invocation's own context.
+     *
+     * What it throws, a cancellation included, passes unchanged to what runs the command.
      *
      * @param context the invocation, from which the options are read.
      */
@@ -101,6 +107,9 @@ public abstract class LeafCommand(name: String, description: String) : Command(n
  *     }
  * }
  * ```
+ *
+ * Nothing is checked before the definition is built, so a fault of the definition, such as an option declared twice,
+ * throws nothing while the class is constructed. Building the tree reports it in a [CommandDefinitionFailure].
  *
  * One instance handles every invocation, and several can run at once. So what belongs to one invocation stays in its
  * context and in local variables, and never in a property.
@@ -134,12 +143,15 @@ public abstract class GuildLeafCommand(name: String, description: String) : Comm
      * @param O the type of the option's key.
      * @param option the option. One key can serve several commands.
      * @return [option] itself, for [handle] to read its value by.
-     * @throws IllegalStateException if a tree that holds the command has been built.
+     * @throws IllegalStateException if a definition that holds the command has been built, even one that was refused.
+     *   [Command] names the one exception.
      */
     protected fun <O : OptionKey<*>> add(option: O): O = leaf.add(option)
 
     /**
      * What the command does. It runs for each invocation, with the invocation's own context.
+     *
+     * What it throws, a cancellation included, passes unchanged to what runs the command.
      *
      * @param context the invocation, which names its server and from which the options are read.
      */

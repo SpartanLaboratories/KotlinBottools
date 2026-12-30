@@ -43,7 +43,8 @@ import kotlin.test.assertIs
 /**
  * Integration tests - the command classes link across modules: classes of this module extend the ones compiled in the
  * core module, a base of this module with a final handler among them, and need nothing internal to core. There is no
- * production class of this module under test.
+ * production class of this module under test. No handler runs here: the test covers defining the classes and building
+ * their tree from another module.
  */
 class CommandClassesLinkageTest {
 

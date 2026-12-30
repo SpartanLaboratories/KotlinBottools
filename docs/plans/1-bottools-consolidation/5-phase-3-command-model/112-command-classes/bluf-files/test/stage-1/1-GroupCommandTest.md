@@ -130,6 +130,7 @@ class GroupCommandTest {
         }
     }
 
+    // Reads `below` above its declaration on purpose: the case pins the NullPointerException that such a read gives.
     @Suppress("PropertyUsedBeforeDeclaration")
     private class ReadsBelow : GroupCommand("a", "d") {
         init {

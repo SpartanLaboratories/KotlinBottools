@@ -55,8 +55,9 @@ import kotlinx.coroutines.test.runTest
 //endregion
 
 /**
- * Component tests - the two styles of definition. Each test is one feature, written with the builder and as a class,
- * and the nodes of both show the same. A feature that both styles can state has its test here.
+ * Component tests - the two styles of definition. Each test of a feature writes it with the builder and as a class,
+ * and the nodes of both show the same. A feature that both styles can state has its test here. One more test, written
+ * with the builder alone, holds the comparison itself.
  */
 class DefinitionStylesTest {
 
@@ -252,7 +253,8 @@ class DefinitionStylesTest {
         commands.forEach { leafAt("${it.path}").invokedWith("city" to "Rome") }
 
     // What a node shows: each public property by the name of its getter, whether the command runs in servers alone, and
-    // the same for the nodes below.
+    // the same for the nodes below. A getter with a `$` in its name is that of an internal member, and `getClass` is
+    // no property.
     private fun CommandNode.shown(): Map<String, Any?> {
         val getters = javaClass.methods.filter { it.name.startsWith("get") && '$' !in it.name && it.name != "getClass" }
         val shown = getters.associate { it.name to it.invoke(this) }

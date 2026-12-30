@@ -26,7 +26,8 @@ package com.spartanlabs.bottools.command.definition
  * It is a [CommandPart], so [CommandScope.add] mounts it and a [GroupCommand] takes it. One instance can be mounted any
  * number of times, and each place gets a command of its own, which belongs to the plugin that mounts it there.
  *
- * Once a tree that holds it has been built, it takes nothing more.
+ * Once a definition that holds it has been built, it takes nothing more. That is also so when the definition was
+ * refused, except for a command that a fault of depth cut off, which stays open.
  *
  * @property name the last word of the command's path.
  * @property description what the command is for, in short.
