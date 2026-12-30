@@ -44,7 +44,8 @@ import kotlin.test.assertFailsWith
  * Non-functional tests - what a command definition holds under threads: a built definition refuses a write from any
  * thread, and so does a command written as a class once a tree holds it; many threads started together read one tree
  * alike, and trees that they build together can hold one command; and of many that close one [Seal] together exactly
- * one finds it open. One thread at a time writes a definition, so no case has several write one builder or one command.
+ * one finds it open. One thread at a time writes a definition, so no case has several write one builder or one command
+ * that is still open.
  */
 class CommandDefinitionNonFunctionalTest {
 
