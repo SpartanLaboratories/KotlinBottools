@@ -140,6 +140,13 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   invocation, `CommandPath`, `Invocation` and `InvocationLocation`, with `Visibility` and `Acknowledgement`; `Access` is
   in its `access` package, and the two contexts are in `context`. All of it is Stable Core to use. Implementing a scope,
   a node's settings or a context needs the opt-in of `ExperimentalForInheritanceBotToolsApi`.
+- Commands written as classes in `bottools-core`, the second style of the command definitions. A subclass of
+  `GroupCommand`, `LeafCommand` or `GuildLeafCommand`, which runs in servers alone, states its settings and adds its
+  commands or its options while it is constructed, and a leaf overrides its one handler. `FunctionCommand` is a command
+  made from one function. Each is a `CommandPart`, so a plugin's block or another group takes it with `add`, any number
+  of times, and a tree is the same in either style. All of it is Stable Core and extended without an opt-in, and the
+  members of the open classes are closed: later releases add none. detekt's `PropertyUsedBeforeDeclaration` is on for
+  every module, and the API reference holds the protected members of a class too.
 
 ### Changed
 
