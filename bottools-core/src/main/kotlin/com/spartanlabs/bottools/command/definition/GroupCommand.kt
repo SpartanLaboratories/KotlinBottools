@@ -12,6 +12,9 @@ package com.spartanlabs.bottools.command.definition
  * }
  * ```
  *
+ * Nothing is checked before the definition is built, so a fault of the definition, such as a group that adds no command,
+ * throws nothing while the class is constructed. Building the tree reports it in a [CommandDefinitionFailure].
+ *
  * Kotlin sets the properties of a class from top to bottom, so a property is declared above everything that reads it.
  * Read earlier, it has no value yet. That is also so for an open property that a base reads in its `init` and a
  * subclass overrides.
@@ -37,7 +40,8 @@ public abstract class GroupCommand(name: String, description: String) : Command(
      * Adds commands to the group, in order: other commands written as classes, and any ready-made part.
      *
      * @param parts the commands and the parts. Each can also be added elsewhere.
-     * @throws IllegalStateException if a tree that holds the group has been built.
+     * @throws IllegalStateException if a definition that holds the group has been built, even one that was refused.
+     *   [Command] names the one exception.
      */
     protected fun add(vararg parts: CommandPart) {
         group.add(*parts)
