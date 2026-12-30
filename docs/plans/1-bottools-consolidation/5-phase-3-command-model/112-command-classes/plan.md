@@ -416,8 +416,10 @@ which are `protected`, so its page would show its constructor, `name`, `descript
   leaves, and six for what is protected already: the constructors of `CommandNode`, `ArgumentError`, `OptionKey`,
   `BotToolsException` and `EventCatalogue`, and `EventCatalogue.event`.
 - **It is written in Dokka's own block,** `dokka { }`. The `apiDocs { }` of the build framework has no setting for it,
-  neither in `1.0.1`, which this build uses, nor in `1.2.0`, its newest release. The types of Dokka's block come with
-  the marker artifact of its plugin, which joins the dependencies of `build-logic`.
+  neither in `1.0.1`, which this build uses, nor in `1.2.0`, its newest release.
+  [SpartanLaboratories/SpartanLabsBuildFramework#110](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/110)
+  asks for one. The types of Dokka's block come with the marker artifact of its plugin, which joins the dependencies of
+  `build-logic`.
 
 ### 5.11 Tiers and linkage
 
@@ -1238,7 +1240,7 @@ Left for later, beside what [§4](#4-non-goals) names with its owner:
 
 - **The visibilities of the API reference as a setting of the build framework.** Its `apiDocs { }` could offer them, and
   the block of [§6.9](#69-the-convention-of-build-logic) would then go
-  ([SpartanLaboratories/SpartanLabsBuildFramework](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework)).
+  ([SpartanLaboratories/SpartanLabsBuildFramework#110](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/110)).
 - **The close of the member sets** at `1.0.0`, with the entry that settles the tiers
   ([#16](https://github.com/SpartanLaboratories/KotlinBottools/issues/16);
   [phase design §15](../architecture.md#15-considerations), 5).

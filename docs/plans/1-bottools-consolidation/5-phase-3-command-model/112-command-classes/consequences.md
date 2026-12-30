@@ -11,12 +11,13 @@
   - the blast radius in this repository, on GitHub and in the documents;
   - adoption;
   - the sibling units and the neighbouring issues;
-  - the known gaps, and what settles the plan's assumptions;
+  - the known gaps, and the outcome of the assumptions;
   - the follow-ups.
 
   It is written with the plan and brought up to date once the change is built.
 - **Related:**
   - [`plan.md`](plan.md): the change, file by file;
+  - [`final-implementation.md`](final-implementation.md): the change as built, and what it measured;
   - the phase design, [`../architecture.md`](../architecture.md#73-the-open-command-classes), §7.3, unit
     `command-classes` ([§13.1](../architecture.md#131-the-units), row 3);
   - the consequences of the two landed units this change builds on:
@@ -49,19 +50,23 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 - **`bottools-core`** ([plan §6](plan.md#6-file-by-file-changes)): four new main files; one internal function and the
   KDoc of two classes in `Declarations.kt`; the KDoc of `CommandPart` and of `CommandScope.add`; a private property of
-  `StoredText.kt` that moves up; the regenerated dump; six new test classes, and four cases more in three others.
+  `StoredText.kt` that moves up; the regenerated dump; and the tests that
+  [`final-implementation.md` §3.2](final-implementation.md#32-the-test-classes) lists.
 - **The dump is an input of that module's tests now.** They run again when it changes
   ([plan §6.7](plan.md#67-bottools-corebuildgradlekts)).
 - **`bottools-data-sqlite`** gains one test class, which extends the bases from another module.
 - **Every module is held to one detekt rule more,** `PropertyUsedBeforeDeclaration`, in its sources, its tests and its
   test fixtures: a property stands above everything that reads it
-  ([plan §5.9](plan.md#59-the-order-of-declarations)).
+  ([plan §5.9](plan.md#59-the-order-of-declarations)). The phase design has the rule for the library's own commands
+  ([architecture §7.3](../architecture.md#73-the-open-command-classes)). detekt cannot tell a command from another
+  class, so the rule holds for every source.
 - **Every module's API reference holds its protected members,** and each needs its KDoc, as a public one does. Only
-  `bottools-core` has any today; its reference gains 14 pages for them
+  `bottools-core` has any today, and its reference gains a page for each
   ([plan §5.10](plan.md#510-the-api-reference)).
 - **`build-logic`** ([plan §6.8](plan.md#68-the-detekt-configuration-and-its-copy) and
   [§6.9](plan.md#69-the-convention-of-build-logic)): a Dokka block in the convention, the marker of Dokka's plugin among
-  the dependencies, the sample projects' copy of the detekt configuration, and seven cases more in its tests.
+  the dependencies, the sample projects' copy of the detekt configuration, and the tests of the rule and of the
+  protected members.
 - **Documentation:** `README.md`, `CHANGELOG.md` and `CONTRIBUTING.md`, as
   [plan §6.10](plan.md#610-readme-changelog-and-contributing) sets out.
 
@@ -72,15 +77,21 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 - **The project site.** Its next deployment, on the merge to `main`, carries those pages in the aggregated reference.
 - **What stops waiting.** `command-registration` (#113), which this unit alone blocks. `fake-context` (#122) then waits
   for the dispatcher (#120) alone.
+- **The build framework** has an issue for the setting that the Dokka block of `build-logic` stands in for
+  ([§6](#6-follow-ups)).
 - Nothing else on GitHub changes: no issue's text, workflow, label, setting or release.
 
 ### 2.3 Documents and boards
 
-- **One landed document carries a dated note:** [#111's consequences,
-  §5](../111-command-definition/consequences.md#5-known-gaps), on a handler written inside a class that takes an
-  interface by delegation ([plan §7](plan.md#7-documentation-impact)).
+- **Two landed documents carry a dated note:**
+  - [#111's consequences, §5](../111-command-definition/consequences.md#5-known-gaps), on a handler written inside a
+    class that takes an interface by delegation ([plan §7](plan.md#7-documentation-impact));
+  - [the phase design, §7.3](../architecture.md#73-the-open-command-classes), on the reach of the rule on the order of
+    declarations ([plan §5.9](plan.md#59-the-order-of-declarations)).
 - **The phase's own [`consequences.md`](../consequences.md)** links this document in its
   [§4](../consequences.md#4-sibling-units-and-neighbouring-issues).
+- **The version of the plan that the work began with** is kept at
+  [`superseded/plan-2026-12-30.md`](superseded/plan-2026-12-30.md).
 - **The state boards** under `docs/dashboards/` are regenerated from the code when the work lands.
 - **The work boards** of this issue and of the issues above it (#5, #1) record the change; they are generated.
 
@@ -109,8 +120,11 @@ What the change takes from other units, and what it provides to each of them, is
 **The landed units this change builds on,** each used as it was built:
 
 - **#111 `command-definition`.** A class owns the records that a block writes to. The freeze gains no rule, and the
-  record of a scope gains one internal function.
-- **#110 `command-options`.** A leaf written as a class declares its options by the same keys.
+  record of a scope gains one internal function. `CommandClassesLinkageTest` calls the builder from another module,
+  which ends one of [its known gaps](../111-command-definition/consequences.md#5-known-gaps).
+- **#110 `command-options`.** A leaf written as a class declares its options by the same keys. The same test calls
+  `stringOption` from another module, which ends one of
+  [its known gaps](../110-command-options/consequences.md#5-known-gaps) for that factory.
 
 **The units of this phase** ([architecture §13.1](../architecture.md#131-the-units)), of which this one is the third to
 land:
@@ -140,7 +154,9 @@ land:
   makes an input of its tests, as [plan §6.7](plan.md#67-bottools-corebuildgradlekts) does here.
 - **The plugins (#11 to #15) and MagicBot** write their commands as classes or in blocks, and mount both with `add`. The
   plugins prove the classes before `1.0.0`.
-- **The bot runtime (#7)** meets nothing new: a class is a part of a plugin's contribution.
+- **The bot runtime (#7)** meets nothing new: a class is a part of a plugin's contribution. A definition that is
+  refused closes the commands it read, as one that is built does, and another definition can still mount them
+  ([plan §5.6](plan.md#56-a-command-as-a-part-and-the-freeze)).
 - **#16 and the entry `ready-for-1-0-0`** close the member sets at `1.0.0`.
 - **Published test fixtures (#17).** This change adds nothing to core's test fixtures.
 - **#58** asks that imports be grouped as the organisation's Commenting page sets out; the new files group theirs that
@@ -153,10 +169,9 @@ land:
 
 - **Nothing runs a command yet.** A class can be mounted in a tree and read there, and no handler is called outside the
   tests until #120.
-- **No handler of a class from another module has run.** The test in `bottools-data-sqlite` builds a tree of such
-  classes and stops there, because a leaf gives its handler to core alone. Core's own tests make the same call on
-  classes that are compiled apart from the bases too. #122 runs the first one of another module
-  ([plan §5.11](plan.md#511-tiers-and-linkage)).
+- **No handler of a class from another module has run.**
+  [`final-implementation.md`](final-implementation.md#no-handler-of-another-modules-class-runs-yet) says why, and what
+  core's own tests show instead. #122 runs the first one ([§4](#4-sibling-units-and-neighbouring-issues)).
 - **Discord's own rules are not checked** until #113. A class with a name, a text or a count that Discord refuses gives
   a tree.
 - **Nothing reports a value kept in a property of a class,** which every invocation shares. The KDoc of the two leaves
@@ -165,6 +180,10 @@ land:
   the handler runs ([plan §9](plan.md#9-risks-and-edge-cases)).
 - **A command written from several threads is not protected,** except that a write after the freeze is refused from any
   thread ([plan §5.14](plan.md#514-error-handling-signature-by-signature)).
+- **A refused definition can leave a command open.** A command that a fault of depth cut off, in a group at the third
+  level or in a part nested too deep, was not read, and still takes options, commands and settings
+  ([plan §5.6](plan.md#56-a-command-as-a-part-and-the-freeze)). The KDoc of `Command` says so, and no test shows it. No
+  later unit relies on such a command being closed.
 - **The order of declarations is checked in this repository alone.** In a consumer's class, a property that is read
   above its declaration, through a function, compiles and has no value yet
   ([plan §2.4](plan.md#24-what-a-subclass-and-an-added-member-do)).
@@ -173,14 +192,15 @@ land:
   [§2.4](plan.md#24-what-a-subclass-and-an-added-member-do)).
 - **How the API reference, the README and the other documents read** is not tested.
 
-**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), each with what settles it:
+**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them. What this build cannot put to the
+test is left to the issue that can:
 
 | Assumption | Outcome |
 |---|---|
-| One thread at a time writes a command | Open: no command of a consumer exists yet. The plugins and MagicBot write the first |
-| The six members are enough for the bases that later units and other modules build | Open: #124, #125, #127, #8 and #10 build theirs before `1.0.0` |
-| `OnlineSupport` has the function that the test stands in for | Open: #8 writes the interface |
-| `PropertyUsedBeforeDeclaration` reports nothing that ought to stay as it is | Holds for what the repository holds today: it reports one place, which this change puts in order |
+| One thread at a time writes a command | Left to the plugins (#11 to #15) and MagicBot, which write the first commands of a consumer |
+| The six members are enough for the bases that later units and other modules build | Holds for the bases that the tests write, one of another module among them. The rest is left to #124, #125, #127, #8 and #10, which write theirs before `1.0.0` |
+| `OnlineSupport` has the function that the test stands in for | Left to #8, which writes the interface |
+| `PropertyUsedBeforeDeclaration` reports nothing that ought to stay as it is | Holds: it reports one place in the repository, which this change puts in order. The one `@Suppress` stands in a test that reads a property too early on purpose |
 
 **The phase design's assumptions** ([architecture §3](../architecture.md#3-assumptions)): three bear on this unit.
 
@@ -191,23 +211,35 @@ land:
 - **In a class that takes `OnlineSupport` by delegation, a handler written inside the class calls the interface's
   `fetchAndShow`.** It holds for a group written as a class, with a stand-in for the interface: in a part that a lambda
   makes, in a function command, in a member that one refers to, and in a server-only leaf one group further down. The
-  interface itself waits for #8.
-- **The library's plugins define their commands by the open classes before `1.0.0`.** Open until #11 to #15 do.
+  interface itself is left to #8, which writes it.
+- **The library's plugins define their commands by the open classes before `1.0.0`.** Left to #11 to #15, which write
+  them, and to the entry `ready-for-1-0-0`, which marks the classes Experimental if no plugin is written on them by then
+  ([architecture §15](../architecture.md#15-considerations), 5).
 
 ---
 
 ## 6. Follow-ups
 
-**Left by this change** ([plan §4](plan.md#4-non-goals) and [§12](plan.md#12-sequencing-and-follow-ups)), each open,
-with its owner:
+**Left by this change** ([plan §4](plan.md#4-non-goals) and [§12](plan.md#12-sequencing-and-follow-ups)), each with its
+owner:
 
 - **What builds on the classes:** the units and issues that [plan §4](plan.md#4-non-goals) names.
+- **The leaves of `CommandClassesLinkageTest`,** run through the harness of `fake-context`: #122
+  ([§4](#4-sibling-units-and-neighbouring-issues)).
+- **The assumptions that this build cannot put to the test:** the issues that [§5](#5-known-gaps) names.
 - **The close of the member sets** at `1.0.0`: #16 and the entry `ready-for-1-0-0`.
 - **A `FunctionCommand` with settings, or for servers alone:** a further constructor, with the change that needs it. No
   issue holds it.
 - **The visibilities of the API reference as a setting of the build framework,** in its `apiDocs { }`:
-  [SpartanLaboratories/SpartanLabsBuildFramework](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework). The
-  Dokka block of `build-logic` goes once it is there.
+  [SpartanLaboratories/SpartanLabsBuildFramework#110](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/110).
+  The Dokka block of `build-logic` goes once it is there.
+- **A move of detekt** runs `DetektPropertyUsedBeforeDeclarationIntegrationTest` again, beside the classes that the
+  consequences of [#64](../../4-phase-2-core-foundation/64-failure-foundations/consequences.md#6-follow-ups) and of
+  [#65](../../4-phase-2-core-foundation/65-test-fixtures-packaging/consequences.md#6-follow-ups) name: the change that
+  moves the build framework, which brings detekt.
 
 **Other units' follow-ups that this change does not touch** stay with their owners, as
-[#111's consequences, §6](../111-command-definition/consequences.md#6-follow-ups) list them.
+[#111's consequences, §6](../111-command-definition/consequences.md#6-follow-ups) list them. One of
+[#67's](../../4-phase-2-core-foundation/67-text-codecs/consequences.md#6-follow-ups) stays too: the shared
+`inBothContexts` and `assertSuccess` of the linkage tests in `bottools-data-sqlite`, for the change that adds a third
+such test there. `CommandClassesLinkageTest` is the third and needs neither, so they wait for the next one that does.
