@@ -2,7 +2,7 @@
 
 ## What
 
-Component tests for the root: seven cases on where one instance can stand, how it mounts itself, and when it closes.
+Component tests for the root: eight cases on where one instance can stand, how it mounts itself, and when it closes.
 
 ## Why
 
@@ -23,12 +23,14 @@ package com.spartanlabs.testing.component.bottools.command.definition
 // 1.1 Spartan Laboratories
 import com.spartanlabs.bottools.command.CommandPath
 import com.spartanlabs.bottools.command.context.CommandContext
+import com.spartanlabs.bottools.command.context.GuildCommandContext
 import com.spartanlabs.bottools.command.definition.Command
 import com.spartanlabs.bottools.command.definition.CommandPart
 import com.spartanlabs.bottools.command.definition.CommandScope
 import com.spartanlabs.bottools.command.definition.CommandTreeBuilder
 import com.spartanlabs.bottools.command.definition.FunctionCommand
 import com.spartanlabs.bottools.command.definition.GroupCommand
+import com.spartanlabs.bottools.command.definition.GuildLeafCommand
 import com.spartanlabs.bottools.command.definition.LeafCommand
 import com.spartanlabs.bottools.command.definition.commandTree
 import com.spartanlabs.bottools.command.option.stringOption
@@ -138,6 +140,22 @@ class CommandTest {
     }
 
     @Test
+    fun `a server-only leaf takes options and settings until a tree holds it, and none after`() {
+        val late = LateGuildLeaf("late")
+        val builder = CommandTreeBuilder()
+        builder.contribute(APP) { add(late) }
+
+        late.addOption("a")
+        late.stateHelp("early")
+        val leaf = builder.build().getOrThrow().leafAt("late")
+
+        assertFailsWith<IllegalStateException> { late.addOption("b") }
+        assertFailsWith<IllegalStateException> { late.stateHelp("late") }
+        assertEquals(listOf("a"), leaf.options.map { it.name })
+        assertEquals("early", leaf.help)
+    }
+
+    @Test
     fun `a group takes commands and settings until a tree holds it, and none after`() {
         val late = LateGroup("late")
         val builder = CommandTreeBuilder()
@@ -164,7 +182,7 @@ class CommandTest {
     //endregion
 
     //region Fixtures
-    // Both let a test write to them after they were constructed.
+    // Each lets a test write to it after it was constructed.
     private class LateLeaf(name: String) : LeafCommand(name, "d") {
 
         fun addOption(name: String) {
@@ -174,6 +192,17 @@ class CommandTest {
         fun stateHelp(text: String) = settings.help(text)
 
         override suspend fun handle(context: CommandContext) = Unit
+    }
+
+    private class LateGuildLeaf(name: String) : GuildLeafCommand(name, "d") {
+
+        fun addOption(name: String) {
+            add(stringOption(name, "d"))
+        }
+
+        fun stateHelp(text: String) = settings.help(text)
+
+        override suspend fun handle(context: GuildCommandContext) = Unit
     }
 
     private class LateGroup(name: String) : GroupCommand(name, "d") {
@@ -190,4 +219,5 @@ class CommandTest {
 - `declare` called in a block or in a part mounts the command in place.
 - A closed scope refuses the command and leaves it open for another tree.
 - Options, commands and settings are taken until a tree holds the command. After that, and after a refused build too, a write throws.
-- `LateLeaf` and `LateGroup` let a test write after construction, which a real command would not offer.
+- The server-only leaf has a case of its own, since `GuildLeafCommand` holds its own record of options and settings.
+- `LateLeaf`, `LateGuildLeaf` and `LateGroup` let a test write after construction, which a real command would not offer.

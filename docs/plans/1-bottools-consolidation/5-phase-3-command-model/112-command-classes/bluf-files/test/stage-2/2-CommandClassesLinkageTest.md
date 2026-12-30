@@ -103,3 +103,4 @@ private class Rating : Fetching<Int>("rating", "How good a film is") {
 
 - It extends all three bases and uses `FunctionCommand`.
 - `Fetching` shows a base of one's own: its `handle` is final, and its subclasses write the steps.
+- It builds the tree and runs no handler: nothing outside `bottools-core` can run one until #122.

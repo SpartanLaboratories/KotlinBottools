@@ -2,7 +2,7 @@
 
 ## What
 
-Component tests for `LeafCommand`: five cases on its options and its handler.
+Component tests for `LeafCommand`: six cases on its options and its handler.
 
 ## Why
 
@@ -30,6 +30,12 @@ import com.spartanlabs.testing.support.bottools.command.context.invokedWith
 import com.spartanlabs.testing.support.bottools.command.definition.faultsOf
 import com.spartanlabs.testing.support.bottools.command.definition.leafAt
 import com.spartanlabs.testing.support.bottools.command.definition.treeOf
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.2 Kotlin
+// 3.2.1 Standard library
+import kotlin.coroutines.cancellation.CancellationException
 //endregion
 
 //region 4. Programming Infrastructure and Support
@@ -99,6 +105,17 @@ class LeafCommandTest {
 
         assertEquals("boom", assertFailsWith<IllegalStateException> { leaf.invokedWith() }.message)
     }
+
+    @Test
+    fun `a cancellation passes through the handler`() = runTest {
+        val cancellation = CancellationException("stop")
+        val cancelled = object : LeafCommand("a", "d") {
+            override suspend fun handle(context: CommandContext) = throw cancellation
+        }
+        val leaf = treeOf { add(cancelled) }.leafAt("a")
+
+        assertSame(cancellation, assertFailsWith<CancellationException> { leaf.invokedWith() })
+    }
     //endregion
 
     //region Fixtures
@@ -137,4 +154,4 @@ class LeafCommandTest {
 - Options keep the order of the calls, a base's before its subclass's.
 - `add` returns the very key it was given.
 - An option declared twice throws nothing in the constructor. It is a violation when the tree is built.
-- Each invocation reads its own option values, and what the handler throws passes through.
+- Each invocation reads its own option values, and what the handler throws passes through. A cancellation does too, as the very same exception.

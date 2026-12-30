@@ -62,13 +62,13 @@ class DefinitionStylesTest {
 
     //region Commands with a handler
     @Test
-    fun `a name and a description`() = assertSameNodes(
+    fun `a name and a description are the same in both styles`() = assertSameNodes(
         built = { leaf("a", "What it does") { handler { } } },
         written = Leaf("a", "What it does"),
     )
 
     @Test
-    fun `options, in order`() = assertSameNodes(
+    fun `options stand in the same order in both styles`() = assertSameNodes(
         built = {
             leaf("a", "d") {
                 add(CITY)
@@ -85,7 +85,7 @@ class DefinitionStylesTest {
     )
 
     @Test
-    fun `the settings of a leaf`() = assertSameNodes(
+    fun `a leaf has the same settings in both styles`() = assertSameNodes(
         built = {
             leaf("a", "d") {
                 stateLeafSettings()
@@ -100,7 +100,7 @@ class DefinitionStylesTest {
     )
 
     @Test
-    fun `a server-only command, with an option and settings`() = assertSameNodes(
+    fun `a server-only command has the same option and settings in both styles`() = assertSameNodes(
         built = {
             guildLeaf("a", "d") {
                 stateLeafSettings()
@@ -119,7 +119,7 @@ class DefinitionStylesTest {
     )
 
     @Test
-    fun `a command made from one function`() = assertSameNodes(
+    fun `a command made from one function is the same as its block`() = assertSameNodes(
         built = {
             leaf("a", "d") {
                 add(CITY)
@@ -131,7 +131,7 @@ class DefinitionStylesTest {
     )
 
     @Test
-    fun `a handler, by running it`() = runTest {
+    fun `a handler does the same in both styles`() = runTest {
         val read = mutableListOf<String>()
         val tree = treeOf {
             leaf("block", "d") {
@@ -156,7 +156,7 @@ class DefinitionStylesTest {
     }
 
     @Test
-    fun `the handler of a server-only command, by running it`() = runTest {
+    fun `the handler of a server-only command does the same in both styles`() = runTest {
         val read = mutableListOf<String>()
         val tree = treeOf {
             guildLeaf("block", "d") {
@@ -182,7 +182,7 @@ class DefinitionStylesTest {
 
     //region Groups
     @Test
-    fun `a group with commands, groups and parts, in order`() {
+    fun `a group has the same commands, groups and parts, in the same order, in both styles`() {
         val part = CommandPart {
             plainLeaf("e")
             plainLeaf("f")
@@ -206,7 +206,7 @@ class DefinitionStylesTest {
     }
 
     @Test
-    fun `the settings of a group, with what its commands take of them`() = assertSameNodes(
+    fun `the settings of a group, and what its commands take of them, are the same in both styles`() = assertSameNodes(
         built = {
             group("a", "d") {
                 stateNodeSettings()
@@ -286,6 +286,7 @@ class DefinitionStylesTest {
 }
 ```
 
+- Each name says what is the same in both styles, so a failure report explains itself.
 - `shown` finds a node's properties by their getters, so a property added later joins the comparison without an edit.
 - Handlers cannot be compared as values, so they are run and what they read is compared.
 - `the comparison sees every value of a node` is the control: it changes one value at a time and expects a difference.

@@ -2,7 +2,7 @@
 
 ## What
 
-One component test for `FunctionCommand`: the four kinds of function it can be made from.
+Component tests for `FunctionCommand`: two cases, on the four kinds of function it can be made from and on an option given twice.
 
 ## Why
 
@@ -21,10 +21,12 @@ package com.spartanlabs.testing.component.bottools.command.definition
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.bottools.command.CommandPath
 import com.spartanlabs.bottools.command.context.CommandContext
 import com.spartanlabs.bottools.command.definition.FunctionCommand
 import com.spartanlabs.bottools.command.option.stringOption
 import com.spartanlabs.testing.support.bottools.command.context.invokedWith
+import com.spartanlabs.testing.support.bottools.command.definition.faultsOf
 import com.spartanlabs.testing.support.bottools.command.definition.leafAt
 import com.spartanlabs.testing.support.bottools.command.definition.treeOf
 //endregion
@@ -43,7 +45,7 @@ import kotlin.test.assertFailsWith
 import kotlinx.coroutines.test.runTest
 //endregion
 
-/** Component tests - [FunctionCommand]: the kinds of function it can be made from. */
+/** Component tests - [FunctionCommand]: the kinds of function it can be made from, and a faulty list of options. */
 class FunctionCommandTest {
 
     @Test
@@ -63,6 +65,16 @@ class FunctionCommandTest {
         }
 
         assertEquals(listOf("lambda: x", "member: x", "extension: x", "top-level: x"), ran)
+    }
+
+    @Test
+    fun `an option given twice is a violation of the definition`() {
+        val twice = FunctionCommand("a", "d", TEXT, TEXT) { }
+
+        assertEquals(
+            listOf(CommandPath("a") to "The option text is declared more than once"),
+            faultsOf { add(twice) }.map { it.path to it.message },
+        )
     }
 
     private suspend fun member(context: CommandContext) {
@@ -86,3 +98,4 @@ private suspend fun topLevel(context: CommandContext) {
 
 - Each function throws what it read, so the message shows which one ran and that it got the option.
 - The three referenced functions suspend with `yield()` before they throw.
+- An option given twice throws nothing when the command is made. It is a violation when the tree is built.
