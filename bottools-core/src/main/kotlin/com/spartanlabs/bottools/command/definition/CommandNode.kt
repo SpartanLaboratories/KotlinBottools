@@ -29,7 +29,7 @@ public sealed class CommandNode {
     /** Where it stands: the names from the top down to its own. */
     public val path: CommandPath get() = facts.path
 
-    /** What it is for, in short. */
+    /** What it is for, in short, without the spaces around it. */
     public val description: String get() = facts.description
 
     /** The plugin that declared it. */
@@ -101,7 +101,7 @@ public sealed class CommandNode {
  * What every node of a definition has, with its settings as they hold for it.
  *
  * @property path the names from the top down to its own.
- * @property description what it is for, in short.
+ * @param description what it is for, in short. The spaces around it are left out.
  * @property plugin the plugin that declared it.
  * @property help its own long help, or `null` where it states none.
  * @property visibility who sees the replies.
@@ -109,9 +109,13 @@ public sealed class CommandNode {
  */
 internal class NodeFacts(
     val path: CommandPath,
-    val description: String,
+    description: String,
     val plugin: PluginId,
     val help: String?,
     val visibility: Visibility,
     val access: Access,
-)
+) {
+
+    /** What it is for, in short, without the spaces around it. */
+    val description: String = description.trim()
+}

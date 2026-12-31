@@ -24,10 +24,13 @@ import java.util.Objects
  * Two choices are equal when their names and their values are.
  *
  * @param T the type of the option's value.
- * @property name what a person sees and may type, in any ASCII case.
+ * @param name what a person sees and may type. The spaces around it are left out.
  * @property value what the command gets, an immutable value: every invocation gets the same instance.
  */
-public class Choice<out T : Any>(public val name: String, public val value: T) {
+public class Choice<out T : Any>(name: String, public val value: T) {
+
+    /** What a person sees and may type, in any ASCII case, without the spaces around it. */
+    public val name: String = name.trim()
 
     /**
      * Compares by [name] and [value].

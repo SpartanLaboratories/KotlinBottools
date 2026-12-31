@@ -6,6 +6,7 @@ import com.spartanlabs.bottools.command.CommandPath
 import com.spartanlabs.bottools.command.definition.CommandNode
 import com.spartanlabs.bottools.command.definition.CommandTree
 import com.spartanlabs.bottools.command.definition.ContributionScope
+import com.spartanlabs.bottools.command.definition.FunctionCommand
 import com.spartanlabs.bottools.command.option.stringOption
 import com.spartanlabs.testing.support.bottools.command.definition.leafAt
 import com.spartanlabs.testing.support.bottools.command.definition.plainLeaf
@@ -21,7 +22,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotEquals
 //endregion
 
-/** Component tests - [CommandTree] and [CommandNode]: lists, the path table, equality and texts. */
+/** Component tests - [CommandTree] and [CommandNode]: lists, the path table, descriptions, equality and texts. */
 class CommandTreeTest {
 
     @Test
@@ -69,6 +70,16 @@ class CommandTreeTest {
             nodes.keys.toList(),
         )
         nodes.forEach { (path, node) -> assertEquals(path, node.path) }
+    }
+
+    @Test
+    fun `the spaces around a description are left out of the tree`() {
+        val nodes = treeOf {
+            group("a", "\t A group \n") { leaf("b", "  A leaf ") { handler { } } }
+            add(FunctionCommand("c", " A class\n") { })
+        }.nodes
+
+        assertEquals(listOf("A group", "A leaf", "A class"), nodes.values.map { it.description })
     }
 
     @Test
