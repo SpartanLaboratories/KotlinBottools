@@ -10,7 +10,7 @@ import com.spartanlabs.bottools.id.UserId
  *
  * @param T the type of the option's value.
  * @property name the declared name.
- * @param description the declared description. The spaces around it are left out.
+ * @param description the declared description. The whitespace around it is left out.
  * @property values which values the option takes, and how they are read.
  * @property choices the values it is limited to, or an empty list.
  * @property fallback what holds when nothing is given.
@@ -23,7 +23,7 @@ internal class OptionSpec<T : Any>(
     val fallback: Fallback<T> = Fallback.None,
 ) {
 
-    /** What the option is for, without the spaces around it. */
+    /** What the option is for, without the whitespace around it. */
     val description: String = description.trim()
 
     /**

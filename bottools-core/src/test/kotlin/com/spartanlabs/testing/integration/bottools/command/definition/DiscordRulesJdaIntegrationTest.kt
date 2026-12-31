@@ -40,6 +40,7 @@ class DiscordRulesJdaIntegrationTest {
             .onEach { assertEquals(it, Commands.slash(it, "d").name) }
             .count()
 
+        // Without a floor, the case would also pass if the rules took hardly any character and JDA was asked of few.
         assertTrue(taken > 100_000, "$taken characters are taken")
     }
 
@@ -50,6 +51,7 @@ class DiscordRulesJdaIntegrationTest {
             fullGroup()
             widestBounds()
             fullChoices()
+            // With the four above, 100 commands at the top.
             repeat(96) { plainLeaf("l$it") }
         }
 

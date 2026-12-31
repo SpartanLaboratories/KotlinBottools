@@ -66,7 +66,8 @@ private fun <T : Any> choiceProblems(
     return choices.flatMapIndexed { index, choice ->
         val each = "choice ${index + 1} of $label"
         val first = names.indexOf(names[index])
-        // Where a parser reads the values, Discord is given the name of a choice as its text.
+        // Where a parser reads the values, no value is measured here: Discord is given the choice's name as its text,
+        // and the check of the name measures that.
         val text = if (values is OptionValues.Text) values.textOf(choice) else null
         listOfNotNull(
             lengthProblem("The name of $each", choice.name, CHOICE_NAME_LENGTHS),

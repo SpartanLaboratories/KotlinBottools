@@ -32,6 +32,9 @@ private val IN_SERVERS_AND_DIRECT_MESSAGES: Set<InteractionContextType> =
  *
  * A tree is built only of what Discord takes, so JDA refuses nothing of it. Nothing is sent to Discord.
  *
+ * Every slash command can be installed in servers alone. Its default permission is that of the least strict command in
+ * it. It is offered in direct messages with the bot only if a command in it runs there and is open to everyone.
+ *
  * @receiver the tree.
  * @return the data, in the order of the tree. Each call makes its own, since JDA's data can be changed.
  */

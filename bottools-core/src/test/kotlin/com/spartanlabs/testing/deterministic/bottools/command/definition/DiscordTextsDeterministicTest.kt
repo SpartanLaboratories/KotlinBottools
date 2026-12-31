@@ -73,6 +73,7 @@ class DiscordTextsDeterministicTest {
     fun `a command that is too long is reported with its length and the bound`() {
         val choices = List(25) { "$it".padEnd(100, 'x') }.map { Choice(it, it) }
 
+        // 5 for the leaf's own name and description, then for each option 2 for its own and 25 choices of 200.
         assertMessages(
             faultsWith(stringOption("a", "d", choices), stringOption("b", "d", choices)),
             "It is 10009 characters long with everything in it: it can be at most 8000",

@@ -120,7 +120,8 @@ class DiscordRulesTest {
     @Test
     fun `a choice that a parser reads counts with its name as its text, and one of a number with its digits`() {
         // The leaf's name, then two parsed options, whose 39 choices count 100 characters for the name and 100 for the
-        // text, and a number option, whose one choice counts 100 and the 3 of 0.5.
+        // text, and a number option, whose one choice counts 100 and the 3 of 0.5. Each option's own name and
+        // description count 2.
         val rest = 1 + (2 + 25 * 200) + (2 + 14 * 200) + (2 + 100 + 3)
 
         assertEquals(1, treeOf { longLeaf("d".repeat(8000 - rest)) }.nodes.size)

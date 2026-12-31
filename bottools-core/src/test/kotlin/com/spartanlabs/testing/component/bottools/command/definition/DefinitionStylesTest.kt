@@ -279,7 +279,7 @@ class DefinitionStylesTest {
         acknowledgement(Acknowledgement.Immediate)
     }
 
-    // The class that `plainLeaf` is the block of.
+    // The class form of the command that `plainLeaf` declares in a block.
     private open class Leaf(name: String = "a", description: String = "d") : LeafCommand(name, description) {
         override suspend fun handle(context: CommandContext) = Unit
     }

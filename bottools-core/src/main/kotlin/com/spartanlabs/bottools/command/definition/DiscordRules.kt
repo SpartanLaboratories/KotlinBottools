@@ -19,6 +19,8 @@ internal val DISCORD_RULES: List<DefinitionRule> =
         DISCORD_OPTION_RULES
 
 private const val MOST_COMMANDS = Commands.MAX_SLASH_COMMANDS
+
+// To Discord and JDA, the commands and groups in a group are its options, so the limit on options is theirs too.
 private const val MOST_CHILDREN = CommandData.MAX_OPTIONS
 
 // JDA has no constant for this limit of Discord's and does not check it.
