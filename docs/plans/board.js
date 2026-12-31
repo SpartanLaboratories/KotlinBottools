@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-31T05:28:07Z",
+  "generated": "2026-12-31T05:49:35Z",
   "asOf": "2026-12-31",
   "tree": {
     "ref": "main",
-    "sha": "c65a9a3"
+    "sha": "f6d7f94"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -3957,7 +3957,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 113,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-31T05:42:36Z",
           "hold": "enables"
         }
       ],
@@ -4165,7 +4167,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 113,
       "title": "Phase 3 · 4 — Registration: Discord's rules as violations, and the projection to JDA's command data",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-28",
       "parent": 5,
       "waitsOn": [
@@ -4182,17 +4185,17 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 127,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 126,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 116,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/5-phase-3-command-model/113-command-registration/dashboard.html",
@@ -4200,9 +4203,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": "feat/issue-113-command-registration",
       "system": "command-model",
       "step": "document",
-      "detail": "Document: 7 of 8 stages done; Document commit current.",
+      "detail": "Document: 8 of 8 stages done; every stage done.",
       "since": "2026-12-31T04:23:09Z",
-      "updated": "2026-12-31T05:26:13Z",
+      "updated": "2026-12-31T05:31:38Z",
       "qa": [
         {
           "pass": 1,
@@ -4429,8 +4432,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 113,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-31T05:42:36Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -4881,8 +4886,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 113,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-31T05:42:36Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -4925,8 +4932,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 113,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-31T05:42:36Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -11280,7 +11289,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 113,
           "title": "Phase 3 · 4 — Registration: Discord's rules as violations, and the projection to JDA's command data",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 114,
@@ -11984,8 +11994,10 @@ window.dashboardLive&&window.dashboardLive("board",
     },
     {
       "issue": 113,
-      "state": "OPEN",
-      "created": "2026-12-28"
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-28",
+      "closedAt": "2026-12-31"
     },
     {
       "issue": 114,
