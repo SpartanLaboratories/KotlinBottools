@@ -17,7 +17,7 @@ import net.dv8tion.jda.api.Permission
 //endregion
 
 /**
- * A value that belongs to a person: one of the server the command was invoked in, or one that holds in every server.
+ * A value that belongs to a person. It holds in the server the command was invoked in, or in every server.
  *
  * @property person whose value it is.
  * @property holdsEverywhere whether it holds in every server, and not only in that of the invocation.
@@ -29,6 +29,28 @@ internal class PersonalValue(val person: UserId, val holdsEverywhere: Boolean, v
  * The one place that decides who may run a command, and who may act on another person's value.
  *
  * Nothing is logged and nothing is sent to Discord. It can be asked from any thread.
+ *
+ * ```mermaid
+ * sequenceDiagram
+ *     participant C as Caller
+ *     participant D as AccessDecision
+ *     participant G as AccessGrants
+ *     C->>D: mayRun, mayRead or mayChange
+ *     alt the access, the place, the value or the permissions decide
+ *         D-->>C: a success or a Denial
+ *     else only a grant can let the member in
+ *         D->>G: isGranted(request)
+ *         alt true
+ *             D-->>C: a success
+ *         else false
+ *             D-->>C: LevelNotMet
+ *         else an exception, returned or thrown
+ *             D-->>C: GrantUnknown, with it as the cause
+ *         else the caller's cancellation, or an Error
+ *             D--xC: thrown on
+ *         end
+ *     end
+ * ```
  *
  * @param grants what a server has granted, asked where the member's own permissions do not decide.
  */

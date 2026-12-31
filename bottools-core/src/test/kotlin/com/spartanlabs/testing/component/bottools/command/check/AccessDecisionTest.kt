@@ -115,6 +115,7 @@ class AccessDecisionTest {
         val returning = AccessDecision { Result.failure(captured) }
 
         assertSame(captured, returning.refusalOfAMember().cause)
+        // The caller was not cancelled: the cancellation was the implementation's own.
         assertTrue(isActive)
     }
 
@@ -129,6 +130,7 @@ class AccessDecisionTest {
         }
 
         assertIs<TimeoutCancellationException>(limited.refusalOfAMember().cause)
+        // The caller was not cancelled: the cancellation was the implementation's own.
         assertTrue(isActive)
     }
 

@@ -88,7 +88,7 @@ public class Access private constructor(internal val level: AccessLevel, interna
  * The levels of an [Access], from the least strict to the strictest.
  *
  * @property word the level as the text of an [Access] writes it.
- * @property permission the permission of Discord's that the level stands for, or `null` for [EVERYONE], which asks none.
+ * @property permission the Discord permission that the level stands for, or `null` for [EVERYONE], which asks none.
  */
 internal enum class AccessLevel(val word: String, val permission: Permission?) {
     // In order of strictness: the stricter of two levels is the greater one.
