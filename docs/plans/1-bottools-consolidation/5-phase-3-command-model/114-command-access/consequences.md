@@ -72,6 +72,11 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 - **The phase's own [`consequences.md`](../consequences.md)** links this document in its
   [§4](../consequences.md#4-sibling-units-and-neighbouring-issues).
+- **Two documents carry a dated note of what this change made different.** The phase design has two, in its
+  [§5.1](../architecture.md#51-packages) on where the decision stands and in its
+  [§7.6](../architecture.md#76-checks-and-messages) on the two more kinds of refusal.
+  [#111's consequences, §6](../111-command-definition/consequences.md#6-follow-ups), have one: this change adds no
+  public reading of an access's level and lock.
 - **The state boards** under `docs/dashboards/` are regenerated from the code when the work lands.
 - **The work boards** of this issue and of the issues above it (#5, #1) record the change; they are generated.
 

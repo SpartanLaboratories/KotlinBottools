@@ -241,6 +241,11 @@ its owner:
 - **An `ArgumentError.Missing` that a consumer's test can make:** #17.
 - **The settings and the description of a menu command:** #127.
 - **Public reading of an access's level and lock:** #114, if a consumer's grants need it.
+
+  > **Dated note, 2026-12-31.** `command-access` (#114) adds none: the grants are asked about an unlocked `Manager` or
+  > `Administrator` alone, which `==` tells apart
+  > ([its plan, §4](../114-command-access/plan.md#4-non-goals)).
+
 - **A public lookup by path, a default visibility for a whole tree, a kind on a violation, and names in several
   languages:** the change that needs each. No issue holds them yet.
 

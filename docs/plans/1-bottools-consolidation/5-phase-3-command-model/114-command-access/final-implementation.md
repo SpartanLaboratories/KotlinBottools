@@ -30,7 +30,7 @@ Everything is at version `1.0.0-SNAPSHOT`. Nothing is published.
   [§6.5](plan.md#65-commandcheckdenialkt)): `Denial`, in the new package `command.check`, an open failure with one
   English text for the person refused, and its four kinds, `LevelNotMet`, `GrantUnknown`, `GuildOnly` and
   `OwnValueOnly`. `GrantUnknown` and `OwnValueOnly` are not among the kinds that the phase design's
-  [§7.6](../architecture.md#76-checks-and-messages) lists.
+  [§7.6](../architecture.md#76-checks-and-messages) lists, and a dated note there says so.
 - **The permission of a level** ([plan §5.9](plan.md#59-the-permission-of-a-level),
   [§6.3](plan.md#63-commandaccessaccesskt), [§6.4](plan.md#64-commandregistrationcommandprojectionkt)): one mapping, on
   `AccessLevel`, which the decision, the texts of a refusal and the registration read. What is registered is the same.
@@ -40,12 +40,15 @@ Everything is at version `1.0.0-SNAPSHOT`. Nothing is published.
   [§6.8](plan.md#68-commandcheckaccessdecisionkt)): the internal `AccessDecision`, which says who may run a command, and
   who may read or change another person's value. It is given an `Invoker` and, for a value, a `PersonalValue`. The three
   stand in `command.check`, beside the `Denial` that the decision returns. The phase design's
-  [§5.1](../architecture.md#51-packages) has the decision in `command.access`.
+  [§5.1](../architecture.md#51-packages) has the decision in `command.access`, and a dated note there says where it
+  stands now.
 - **The tests** ([plan §8](plan.md#8-the-tests)), listed in [§3.2](#32-the-test-classes).
 - **The ABI dump** ([plan §6.6](plan.md#66-bottools-coreapibottools-coreapi)), regenerated. It grows from 1129 lines to
   1153, and the 24 new ones are the plan's, word for word.
 - **The documents** ([plan §6.18](plan.md#618-contributingmd) to [§6.20](plan.md#620-changelogmd),
-  [§7](plan.md#7-documentation-impact)): the README, the changelog and the contributing guide.
+  [§7](plan.md#7-documentation-impact)): the README, the changelog and the contributing guide. Two
+  documents outside this folder carry dated notes, which
+  [the consequences, §2.3](consequences.md#23-documents-and-boards), name.
 - **The commits** ([plan §10](plan.md#10-version-control)), of which the plan proposes no sequence: the plan has one of
   its own, and so has each of the stages s1 to s3 of [plan §5.11](plan.md#511-stages). They are
   `feat(core): ask a server's grants one question`, `feat(core): say in a refusal what was missing` and
