@@ -2014,7 +2014,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "3 items · 2026-12-28",
+      "sub": "4 items · 2026-12-31",
       "body": [
         {
           "id": "roadmap",
@@ -2077,6 +2077,61 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
+              "id": "kotlinbottools-5",
+              "issue": 5,
+              "repo": "SpartanLaboratories/KotlinBottools",
+              "title": "[Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help](board:5) {small|tracking issue · its units in landing order}",
+              "chain": {
+                "landed": 4,
+                "total": 21,
+                "units": [
+                  {"name": "Command options", "state": "done"},
+                  {"name": "Command definitions", "state": "done"},
+                  {"name": "Open command classes", "state": "done"},
+                  {"name": "Registration", "state": "done"},
+                  {"name": "Access", "state": "current"},
+                  {"name": "Checks and cooldown", "state": "todo"},
+                  {"name": "Prefix, aliases and paths", "state": "todo"},
+                  {"name": "Argument parser", "state": "todo"},
+                  {"name": "Personal settings", "state": "todo"},
+                  {"name": "Context and replies", "state": "todo"},
+                  {"name": "Dispatcher", "state": "todo"},
+                  {"name": "JDA adapters", "state": "todo"},
+                  {"name": "Fake context", "state": "todo"},
+                  {"name": "Help", "state": "todo"},
+                  {"name": "Commands for a setting", "state": "todo"},
+                  {"name": "Commands for a person's own setting", "state": "todo"},
+                  {"name": "Suggestions", "state": "todo"},
+                  {"name": "Context menus", "state": "todo"},
+                  {"name": "Component routes", "state": "todo"},
+                  {"name": "Stored state of a component", "state": "todo"},
+                  {"name": "Channel reservation", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "kotlinbottools-120",
+                      "issue": 120,
+                      "repo": "SpartanLaboratories/KotlinBottools",
+                      "title": "Phase 3 · 11 — The dispatcher: one path from an invocation to its handler",
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "other-units",
+                  "kind": "text",
+                  "role": "more",
+                  "text": "The dispatcher adds the command model's first event names to `CoreEvents`, with their rows in the [table of events](file:docs/logging-events.md) ([design](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/architecture.md) §7.18). The twenty other units touch other systems."
+                }
+              ]
+            },
+            {
               "id": "kotlinbottools-1",
               "issue": 1,
               "repo": "SpartanLaboratories/KotlinBottools",
@@ -2091,7 +2146,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "History rewrite", "state": "done"},
                   {"name": "Build skeleton", "state": "done"},
                   {"name": "Core foundation", "state": "done"},
-                  {"name": "Command model", "state": "todo"},
+                  {"name": "Command model", "state": "current"},
                   {"name": "SQLite storage", "state": "todo"},
                   {"name": "Bot runtime", "state": "todo"},
                   {"name": "HTTP call surface", "state": "todo"},
@@ -2146,7 +2201,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "note": "roadmap over four repositories · its units in landing order",
               "badges": [{"id": "open", "text": "open"}],
               "chain": {
-                "landed": 3,
+                "landed": 4,
                 "total": 9,
                 "units": [
                   {"name": "The release process and the publishing plugin", "state": "done"},
@@ -2154,7 +2209,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   {"name": "The framework's plugin for a JVM application", "state": "todo"},
                   {"name": "TextCodecs.list and an item whose stored form is empty", "state": "done"},
                   {"name": "The logo and the version row on the site's dark headers", "state": "done"},
-                  {"name": "The library's build on the framework", "state": "current"},
+                  {"name": "The library's build on the framework", "state": "done"},
                   {"name": "The library: bottools to 1.0.0 and after", "state": "current"},
                   {"name": "MagicBot: its design, its phases and its 1.0.0", "state": "todo"},
                   {"name": "MagicBot's one site", "state": "todo"}
@@ -2171,8 +2226,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
                       "board": true,
-                      "note": "its branch is what this board shows",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "note": "landed",
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
@@ -2191,7 +2246,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "2 open · 2026-12-28",
+      "sub": "2 open · 2026-12-31",
       "body": [
         {
           "id": "issues",
@@ -2272,6 +2327,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     "boards": {
       "1": "at:docs/plans/1-bottools-consolidation",
       "4": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation",
+      "5": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model",
       "68": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events",
       "72": "at:docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration",
       "89": "at:docs/plans/89-library-on-the-framework",

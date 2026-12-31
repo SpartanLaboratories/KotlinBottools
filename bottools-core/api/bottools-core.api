@@ -116,6 +116,30 @@ public final class com/spartanlabs/bottools/command/access/Access$Companion {
 	public final fun getManager ()Lcom/spartanlabs/bottools/command/access/Access;
 }
 
+public class com/spartanlabs/bottools/command/check/Denial : com/spartanlabs/bottools/failure/BotToolsException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getReason ()Ljava/lang/String;
+}
+
+public final class com/spartanlabs/bottools/command/check/Denial$GrantUnknown : com/spartanlabs/bottools/command/check/Denial {
+	public fun <init> (Lcom/spartanlabs/bottools/command/access/Access;Ljava/lang/Throwable;)V
+	public final fun getLevel ()Lcom/spartanlabs/bottools/command/access/Access;
+}
+
+public final class com/spartanlabs/bottools/command/check/Denial$GuildOnly : com/spartanlabs/bottools/command/check/Denial {
+	public fun <init> ()V
+}
+
+public final class com/spartanlabs/bottools/command/check/Denial$LevelNotMet : com/spartanlabs/bottools/command/check/Denial {
+	public fun <init> (Lcom/spartanlabs/bottools/command/access/Access;)V
+	public final fun getLevel ()Lcom/spartanlabs/bottools/command/access/Access;
+}
+
+public final class com/spartanlabs/bottools/command/check/Denial$OwnValueOnly : com/spartanlabs/bottools/command/check/Denial {
+	public fun <init> ()V
+}
+
 public abstract interface class com/spartanlabs/bottools/command/context/CommandContext {
 	public abstract fun get (Lcom/spartanlabs/bottools/command/option/Option;)Ljava/lang/Object;
 	public abstract fun getInvocation ()Lcom/spartanlabs/bottools/command/Invocation;

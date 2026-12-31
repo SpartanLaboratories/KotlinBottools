@@ -11,7 +11,6 @@ import com.spartanlabs.bottools.command.option.discordType
 //endregion
 
 //region 2. Intended Function
-import net.dv8tion.jda.api.Permission
 import net.dv8tion.jda.api.interactions.IntegrationType
 import net.dv8tion.jda.api.interactions.InteractionContextType
 import net.dv8tion.jda.api.interactions.commands.DefaultMemberPermissions
@@ -80,11 +79,8 @@ private fun leavesOf(node: CommandNode): List<CommandNode.Leaf> = when (node) {
 // Discord hides a command from everyone who has not the permission, and states it for a whole command at the top. So it
 // is that of the least strict command. A tree has no empty group, so there is always one.
 private fun defaultPermission(leaves: List<CommandNode.Leaf>): DefaultMemberPermissions =
-    when (leaves.minOf { it.access.level }) {
-        AccessLevel.EVERYONE -> DefaultMemberPermissions.ENABLED
-        AccessLevel.MANAGER -> DefaultMemberPermissions.enabledFor(Permission.MANAGE_SERVER)
-        AccessLevel.ADMINISTRATOR -> DefaultMemberPermissions.enabledFor(Permission.ADMINISTRATOR)
-    }
+    leaves.minOf { it.access.level }.permission?.let { DefaultMemberPermissions.enabledFor(it) }
+        ?: DefaultMemberPermissions.ENABLED
 
 // A level is one of a server, so a command that needs one has no use in a direct message.
 private fun contexts(leaves: List<CommandNode.Leaf>): Set<InteractionContextType> =

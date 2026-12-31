@@ -414,6 +414,12 @@ The others name JDA's data types alone: a reply's `MessageCreateData`, an attach
 > they stand in `command.definition`, beside the model's own, because the freeze applies them, and
 > `command.registration` holds the projection alone.
 
+> **Dated note, 2026-12-31 — where the access decision stands**
+> ([`114-command-access/plan.md`](114-command-access/plan.md#53-where-the-decision-stands)). **Here:** the decision
+> stands in `command.access`, beside `Access`, `AccessGrants` and `AccessRequest`, as in the Access row of §6. **Now:**
+> it stands in `command.check`, beside `Denial`, because it returns one, and a `Denial` carries the `Access` that was
+> needed. In `command.access` the two packages would use each other, which §5.2 rules out.
+
 Two bases stand in other modules and belong to their issues ([§15](#15-considerations), 7 and 11). Each uses the public
 surface of `command.definition`, `command.option`, `command.context` and `command.message` alone:
 
@@ -949,6 +955,15 @@ interface that turns every refusal, failure and note into a message.
   part words its replies as the rest of the bot does. A base of another module words through it too, with members in
   core's own types: the two texts of `OnlineCommand<T>` for a source that fails are added by its unit
   ([§15](#15-considerations), 7).
+
+> **Dated note, 2026-12-31 — two more kinds of refusal**
+> ([`114-command-access/plan.md`](114-command-access/plan.md#55-the-kinds-of-refusal)). **Here:** the supplied kinds
+> say what was missing: the level, the server, the owner, the bot's permissions, the plugin's switch, the time left of
+> a cooldown. **Now:** two more stand beside them. One says that it could not be checked whether the server has granted
+> the command. It carries the level needed and has the failure as its cause, so a failing `AccessGrants` (§7.5) is not
+> told as a level that is not met. The other says that a value is its owner's alone. It carries no level, and neither
+> does the refusal outside a server, although §7.5 has a refusal carry the level needed: no level would let the person
+> in there.
 
 **Failure model.** `Result.failure(Denial)`. A check that fails otherwise refuses, and is logged as a named event.
 
