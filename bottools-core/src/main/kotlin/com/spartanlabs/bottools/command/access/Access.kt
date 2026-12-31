@@ -1,5 +1,9 @@
 package com.spartanlabs.bottools.command.access
 
+//region 2. Intended Function
+import net.dv8tion.jda.api.Permission
+//endregion
+
 //region 3. Utility / Catch-all
 // 3.1 Java Standard library
 import java.util.Objects
@@ -26,6 +30,13 @@ public class Access private constructor(internal val level: AccessLevel, interna
      * @return a new access, equal to this one if this one is locked already.
      */
     public fun locked(): Access = Access(level, isLocked = true)
+
+    /**
+     * The same level without the lock. This value stays as it is.
+     *
+     * @return a new access, equal to this one if this one is not locked.
+     */
+    internal fun unlocked(): Access = Access(level, isLocked = false)
 
     /**
      * This access and [other] together: the stricter level, locked when either is. It is the same in either order.
@@ -77,16 +88,17 @@ public class Access private constructor(internal val level: AccessLevel, interna
  * The levels of an [Access], from the least strict to the strictest.
  *
  * @property word the level as the text of an [Access] writes it.
+ * @property permission the permission of Discord's that the level stands for, or `null` for [EVERYONE], which asks none.
  */
-internal enum class AccessLevel(val word: String) {
+internal enum class AccessLevel(val word: String, val permission: Permission?) {
     // In order of strictness: the stricter of two levels is the greater one.
 
     /** Everyone. */
-    EVERYONE("Everyone"),
+    EVERYONE("Everyone", permission = null),
 
     /** Those with Discord's Manage Server permission. */
-    MANAGER("Manager"),
+    MANAGER("Manager", Permission.MANAGE_SERVER),
 
     /** Those with Discord's Administrator permission. */
-    ADMINISTRATOR("Administrator"),
+    ADMINISTRATOR("Administrator", Permission.ADMINISTRATOR),
 }
