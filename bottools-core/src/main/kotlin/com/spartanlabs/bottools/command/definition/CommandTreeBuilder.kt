@@ -48,7 +48,8 @@ public class CommandTreeBuilder(acknowledgement: Acknowledgement = Acknowledgeme
      * - at most 100 commands and groups stand at the top, each of at most 8000 characters with everything in it, and at
      *   most 25 in a group;
      * - a command has at most 25 options, and those a person has to give stand first;
-     * - a length, a range and the kinds of a channel hold something, and nothing that Discord does not take;
+     * - a length and a range hold something, and neither they nor the kinds of a channel hold anything that Discord
+     *   does not take;
      * - an option has at most 25 choices. The name of each has 1 to 100 characters, without the spaces around it, and
      *   no other choice has it in any ASCII case. The option takes the value of each, and a text has 1 to 100
      *   characters.
