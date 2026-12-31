@@ -37,3 +37,31 @@
   `SuspendCatchingTest` holds it for the helper that the decision calls, for an `Error` that is thrown, and not for the
   decision itself or for an `Error` in a failure that the grants return.
 - **What that part of the plan was based on:** the contract of `suspendCatching`, which never catches an `Error`.
+
+### The KDoc says more
+
+- **Departs from:** [plan §7](plan.md#7-documentation-impact), which has the text of the KDoc. The KDoc in the code is
+  the one that holds.
+- **As built:**
+  - `AccessGrants`:
+    - An exception refuses, returned as a failure or thrown. An `Error`, thrown or held in a returned failure, is no
+      refusal and passes through. The plan's text says of every failure that it refuses.
+    - Each question is asked once, and a failure is not retried. The plan's text does not say so.
+    - It is a caller that lists commands that asks once for each one a person does not meet, where the plan's text
+      names a help page.
+  - `AccessRequest.roles`: whoever makes the request leaves out `@everyone`, and it is not removed here. The plan's text
+    says that it is not among the roles.
+  - `AccessRequest.toString`: a sentence more, that the text holds ids that identify people.
+  - `AccessDecision`: a `@param grants`. `mayRun` says of an exception and of an `Error` what `AccessGrants` says. The
+    order for another person's value stands in full at `mayChange`, and `mayRead` refers to it, where the plan has the
+    order at `mayRead`.
+- **Reasoning:** the KDoc states what the code does, and no more.
+  - An `Error` passes through ([plan §5.7](plan.md#57-when-the-grants-cannot-answer)), so not every failure refuses.
+  - No help page is there yet, and what is said of one holds for any caller that lists commands.
+  - The constructor of `AccessRequest` checks nothing ([plan §6.1](plan.md#61-commandaccessaccessrequestkt)), so it
+    cannot promise which roles it is given.
+  - An implementation that logs a request logs data about people ([plan §9](plan.md#9-risks-and-edge-cases)), and one
+    that is not asked again has to retry by itself where it wants to.
+  - Everything but a shown value is decided by `mayChange`, so the order stands where the code has it.
+- **What that part of the plan was based on:** the phase design's [§7.5](../architecture.md#75-access), for the order
+  and for what a failure of the grants comes to.
