@@ -19,12 +19,14 @@ import com.spartanlabs.bottools.command.definition.LeafSettings
 import com.spartanlabs.bottools.command.definition.NodeSettings
 import com.spartanlabs.bottools.command.option.integerOption
 import com.spartanlabs.bottools.command.option.stringOption
+import com.spartanlabs.bottools.command.registration.toCommandData
 import com.spartanlabs.testing.support.bottools.command.context.HERE
 import com.spartanlabs.testing.support.bottools.command.context.invokedWith
 import com.spartanlabs.testing.support.bottools.command.definition.leafAt
 import com.spartanlabs.testing.support.bottools.command.definition.plainLeaf
 import com.spartanlabs.testing.support.bottools.command.definition.treeOf
 import com.spartanlabs.testing.support.bottools.command.option.INVOKER
+import com.spartanlabs.testing.support.bottools.command.registration.sent
 //endregion
 
 //region 4. Programming Infrastructure and Support
@@ -37,20 +39,20 @@ import kotlinx.coroutines.test.runTest
 
 /**
  * Component tests - the two styles of definition. Each test of a feature writes it with the builder and as a class,
- * and the nodes of both show the same. A feature that both styles can state has its test here. One more test, written
- * with the builder alone, holds the comparison itself.
+ * and the nodes of both show the same and are registered alike. A feature that both styles can state has its test here.
+ * Two more tests, written with the builder alone, hold the comparison itself.
  */
 class DefinitionStylesTest {
 
     //region Commands with a handler
     @Test
-    fun `a name and a description are the same in both styles`() = assertSameNodes(
+    fun `a name and a description are the same in both styles`() = assertSameInBoth(
         built = { leaf("a", "What it does") { handler { } } },
         written = Leaf("a", "What it does"),
     )
 
     @Test
-    fun `options stand in the same order in both styles`() = assertSameNodes(
+    fun `options stand in the same order in both styles`() = assertSameInBoth(
         built = {
             leaf("a", "d") {
                 add(CITY)
@@ -67,7 +69,7 @@ class DefinitionStylesTest {
     )
 
     @Test
-    fun `a leaf has the same settings in both styles`() = assertSameNodes(
+    fun `a leaf has the same settings in both styles`() = assertSameInBoth(
         built = {
             leaf("a", "d") {
                 stateLeafSettings()
@@ -82,7 +84,7 @@ class DefinitionStylesTest {
     )
 
     @Test
-    fun `a server-only command has the same option and settings in both styles`() = assertSameNodes(
+    fun `a server-only command has the same option and settings in both styles`() = assertSameInBoth(
         built = {
             guildLeaf("a", "d") {
                 stateLeafSettings()
@@ -101,7 +103,7 @@ class DefinitionStylesTest {
     )
 
     @Test
-    fun `a command made from one function is the same as its block`() = assertSameNodes(
+    fun `a command made from one function is the same as its block`() = assertSameInBoth(
         built = {
             leaf("a", "d") {
                 add(CITY)
@@ -170,7 +172,7 @@ class DefinitionStylesTest {
             plainLeaf("f")
         }
 
-        assertSameNodes(
+        assertSameInBoth(
             built = {
                 group("a", "What is in it") {
                     plainLeaf("d")
@@ -188,7 +190,7 @@ class DefinitionStylesTest {
     }
 
     @Test
-    fun `the settings of a group, and what its commands take of them, are the same in both styles`() = assertSameNodes(
+    fun `the settings of a group, and what its commands take of them, are the same in both styles`() = assertSameInBoth(
         built = {
             group("a", "d") {
                 stateNodeSettings()
@@ -224,11 +226,32 @@ class DefinitionStylesTest {
         )
     }
 
+    @Test
+    fun `the comparison sees every part of a registration`() {
+        val plain = registeredBy { plainLeaf("a") }
+
+        listOf<CommandScope.() -> Unit>(
+            { plainLeaf("b") },
+            { leaf("a", "other") { handler { } } },
+            { leaf("a", "d") { access(Access.Manager); handler { } } },
+            { leaf("a", "d") { add(CITY); handler { } } },
+            { guildLeaf("a", "d") { handler { } } },
+        ).forEach { assertNotEquals(plain, registeredBy(it)) }
+        assertNotEquals(
+            registeredBy { group("a", "d") { plainLeaf("b"); plainLeaf("c") } },
+            registeredBy { group("a", "d") { plainLeaf("c"); plainLeaf("b") } },
+        )
+    }
+
     //region Helpers
-    private fun assertSameNodes(built: CommandScope.() -> Unit, written: CommandPart) =
+    private fun assertSameInBoth(built: CommandScope.() -> Unit, written: CommandPart) {
         assertEquals(shownBy(built), shownBy { add(written) })
+        assertEquals(registeredBy(built), registeredBy { add(written) })
+    }
 
     private fun shownBy(block: CommandScope.() -> Unit) = treeOf(block).commands.map { it.shown() }
+
+    private fun registeredBy(block: CommandScope.() -> Unit) = treeOf(block).toCommandData().sent()
 
     private suspend fun CommandTree.runEach() =
         commands.forEach { leafAt("${it.path}").invokedWith("city" to "Rome") }
