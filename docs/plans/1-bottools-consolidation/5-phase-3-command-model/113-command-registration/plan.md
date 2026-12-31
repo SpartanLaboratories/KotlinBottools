@@ -522,35 +522,35 @@ are specified in [§8](#8-the-tests).
 
 | File | Change | Stage |
 |---|---|---|
-| `command/option/Choice.kt` | the name is kept trimmed | s1 |
-| `command/option/OptionSpec.kt` | a class, with the description kept trimmed and its own `copy` | s1 |
-| `command/option/OptionKey.kt` | KDoc alone | s1 |
-| `command/definition/CommandNode.kt` | `NodeFacts` keeps the description trimmed; KDoc | s1 |
-| `command/definition/DiscordTexts.kt` | new | s2 |
-| `command/definition/DiscordRules.kt` | new | s2 |
-| `command/definition/DiscordOptionRules.kt` | new | s2 |
-| `command/definition/Freeze.kt` | the rules join the pass | s2 |
-| `command/option/OptionValues.kt` | two constants become `internal`; a region's title | s2 |
-| `command/definition/DefinitionRules.kt`, `command/definition/CommandViolation.kt`, `command/definition/CommandTreeBuilder.kt` | KDoc alone | s2 |
-| `command/registration/CommandProjection.kt` | new, in a new package | s3 |
-| `component/bottools/command/option/ChoiceTest.kt` | one case more | s1 |
-| `component/bottools/command/option/OptionKeyTest.kt` | one case more | s1 |
-| `component/bottools/command/option/OptionBindingTest.kt` | one case more | s1 |
-| `component/bottools/command/definition/CommandTreeTest.kt` | one case more | s1 |
-| `support/bottools/command/definition/Definitions.kt` | two helpers more | s2 |
-| `component/bottools/command/definition/DiscordRulesTest.kt` | new | s2 |
-| `component/bottools/command/definition/DiscordOptionRulesTest.kt` | new | s2 |
-| `component/bottools/command/definition/DefinitionRulesTest.kt` | one case changes; two helpers move out | s2 |
-| `deterministic/bottools/command/definition/DiscordTextsDeterministicTest.kt` | new | s2 |
-| `support/bottools/command/registration/Registrations.kt` | new | s3 |
-| `component/bottools/command/registration/CommandProjectionTest.kt` | new | s3 |
-| `deterministic/bottools/command/registration/RegistrationJsonDeterministicTest.kt` | new | s3 |
-| `gating/bottools/command/registration/RegistrationGatingTest.kt` | new | s3 |
-| `integration/bottools/command/definition/DiscordRulesJdaIntegrationTest.kt` | new | s3 |
-| `bottools-core/src/test/resources/registration/options.json`, `groups.json`, `access.json` | new | s3 |
-| `component/bottools/command/definition/DefinitionStylesTest.kt` | the comparison of the registration, and one case more | s4 |
-| `CONTRIBUTING.md` | as [§6.8](#68-readme-changelog-and-contributing) | s3 |
-| `README.md`, `CHANGELOG.md` | as [§6.8](#68-readme-changelog-and-contributing) | after s5 |
+| `command/option/Choice.kt` ([BLUF, stage 1](bluf-files/src/stage-1/1-Choice.md)) | the name is kept trimmed | s1 |
+| `command/option/OptionSpec.kt` ([BLUF, stage 1](bluf-files/src/stage-1/1-OptionSpec.md)) | a class, with the description kept trimmed and its own `copy` | s1 |
+| `command/option/OptionKey.kt` ([BLUF, stage 1](bluf-files/src/stage-1/1-OptionKey.md)) | KDoc alone | s1 |
+| `command/definition/CommandNode.kt` ([BLUF, stage 1](bluf-files/src/stage-1/1-CommandNode.md)) | `NodeFacts` keeps the description trimmed; KDoc | s1 |
+| `command/definition/DiscordTexts.kt` ([BLUF, stage 2](bluf-files/src/stage-2/2-DiscordTexts.md)) | new | s2 |
+| `command/definition/DiscordRules.kt` ([BLUF, stage 2](bluf-files/src/stage-2/2-DiscordRules.md)) | new | s2 |
+| `command/definition/DiscordOptionRules.kt` ([BLUF, stage 2](bluf-files/src/stage-2/2-DiscordOptionRules.md)) | new | s2 |
+| `command/definition/Freeze.kt` ([BLUF, stage 2](bluf-files/src/stage-2/2-Freeze.md)) | the rules join the pass | s2 |
+| `command/option/OptionValues.kt` ([BLUF, stage 2](bluf-files/src/stage-2/2-OptionValues.md)) | two constants become `internal`; a region's title | s2 |
+| `command/definition/DefinitionRules.kt` ([BLUF, stage 2](bluf-files/src/stage-2/2-DefinitionRules.md)), `command/definition/CommandViolation.kt` ([BLUF, stage 2](bluf-files/src/stage-2/2-CommandViolation.md)), `command/definition/CommandTreeBuilder.kt` ([BLUF, stage 2](bluf-files/src/stage-2/2-CommandTreeBuilder.md)) | KDoc alone | s2 |
+| `command/registration/CommandProjection.kt` ([BLUF, stage 3](bluf-files/src/stage-3/3-CommandProjection.md)) | new, in a new package | s3 |
+| `component/bottools/command/option/ChoiceTest.kt` ([BLUF, stage 1](bluf-files/test/stage-1/1-ChoiceTest.md)) | one case more | s1 |
+| `component/bottools/command/option/OptionKeyTest.kt` ([BLUF, stage 1](bluf-files/test/stage-1/1-OptionKeyTest.md)) | one case more | s1 |
+| `component/bottools/command/option/OptionBindingTest.kt` ([BLUF, stage 1](bluf-files/test/stage-1/1-OptionBindingTest.md)) | one case more | s1 |
+| `component/bottools/command/definition/CommandTreeTest.kt` ([BLUF, stage 1](bluf-files/test/stage-1/1-CommandTreeTest.md)) | one case more | s1 |
+| `support/bottools/command/definition/Definitions.kt` ([BLUF, stage 2](bluf-files/test/stage-2/2-Definitions.md)) | two helpers more | s2 |
+| `component/bottools/command/definition/DiscordRulesTest.kt` ([BLUF, stage 2](bluf-files/test/stage-2/2-DiscordRulesTest.md)) | new | s2 |
+| `component/bottools/command/definition/DiscordOptionRulesTest.kt` ([BLUF, stage 2](bluf-files/test/stage-2/2-DiscordOptionRulesTest.md)) | new | s2 |
+| `component/bottools/command/definition/DefinitionRulesTest.kt` ([BLUF, stage 2](bluf-files/test/stage-2/2-DefinitionRulesTest.md)) | one case changes; two helpers move out | s2 |
+| `deterministic/bottools/command/definition/DiscordTextsDeterministicTest.kt` ([BLUF, stage 2](bluf-files/test/stage-2/2-DiscordTextsDeterministicTest.md)) | new | s2 |
+| `support/bottools/command/registration/Registrations.kt` ([BLUF, stage 3](bluf-files/test/stage-3/3-Registrations.md)) | new | s3 |
+| `component/bottools/command/registration/CommandProjectionTest.kt` ([BLUF, stage 3](bluf-files/test/stage-3/3-CommandProjectionTest.md)) | new | s3 |
+| `deterministic/bottools/command/registration/RegistrationJsonDeterministicTest.kt` ([BLUF, stage 3](bluf-files/test/stage-3/3-RegistrationJsonDeterministicTest.md)) | new | s3 |
+| `gating/bottools/command/registration/RegistrationGatingTest.kt` ([BLUF, stage 3](bluf-files/test/stage-3/3-RegistrationGatingTest.md)) | new | s3 |
+| `integration/bottools/command/definition/DiscordRulesJdaIntegrationTest.kt` ([BLUF, stage 3](bluf-files/test/stage-3/3-DiscordRulesJdaIntegrationTest.md)) | new | s3 |
+| `bottools-core/src/test/resources/registration/options.json` ([BLUF, stage 3](bluf-files/test/stage-3/3-options.json.md)), `groups.json` ([BLUF, stage 3](bluf-files/test/stage-3/3-groups.json.md)), `access.json` ([BLUF, stage 3](bluf-files/test/stage-3/3-access.json.md)) | new | s3 |
+| `component/bottools/command/definition/DefinitionStylesTest.kt` ([BLUF, stage 4](bluf-files/test/stage-4/4-DefinitionStylesTest.md)) | the comparison of the registration, and one case more | s4 |
+| `CONTRIBUTING.md` ([BLUF, stage 3](bluf-files/src/stage-3/3-CONTRIBUTING.md)) | as [§6.8](#68-readme-changelog-and-contributing) | s3 |
+| `README.md` ([BLUF, stage 3](bluf-files/src/stage-3/3-README.md)), `CHANGELOG.md` ([BLUF, stage 3](bluf-files/src/stage-3/3-CHANGELOG.md)) | as [§6.8](#68-readme-changelog-and-contributing) | after s5 |
 
 No module gains a dependency. Source files carry the repository's `//region` import layout.
 
