@@ -17,6 +17,7 @@
   It is written with the plan and brought up to date once the change is built.
 - **Related:**
   - [`plan.md`](plan.md): the change, file by file;
+  - [`final-implementation.md`](final-implementation.md): the change as built, and what it measured;
   - the phase design, [`../architecture.md`](../architecture.md#74-registration), §7.4, unit `command-registration`
     ([§13.1](../architecture.md#131-the-units), row 4);
   - the consequences of the three landed units this change builds on:
@@ -45,14 +46,15 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 ### 2.1 This repository
 
 - **`bottools-core`** ([plan §6](plan.md#6-file-by-file-changes)): four new main files, one of them in the new package
-  `command.registration`; the texts of `Choice`, `OptionSpec` and `NodeFacts`, kept without the spaces around them; one
-  expression of `Freeze.kt`; two constants of `OptionValues.kt`; the KDoc of four more files; the module's first test
-  resources; and the tests of [plan §8](plan.md#8-the-tests).
+  `command.registration`; the texts of `Choice`, `OptionSpec` and `NodeFacts`, kept without the whitespace around them;
+  one expression of `Freeze.kt`; two constants of `OptionValues.kt`; the KDoc of four more files; the module's first
+  test resources; and the tests that [`final-implementation.md` §3.2](final-implementation.md#32-the-test-classes)
+  lists.
 - **Every definition is held to more.** One that builds today can be refused. No built module defines a command, so
   none changes. One landed test asserted what is refused now, that `a` and `A` can both be commands
   ([plan §8.3](plan.md#83-component-set)).
-- **A description and the name of a choice read back without the spaces around them,** and two choices of one value
-  whose names differ in those spaces alone are equal ([plan §5.2](plan.md#52-texts-without-the-spaces-around-them)).
+- **A description and the name of a choice read back without the whitespace around them,** and two choices of one value
+  whose names differ in that whitespace alone are equal ([plan §5.2](plan.md#52-texts-without-the-spaces-around-them)).
 - **`bottools-data-sqlite`** changes no file. Its `CommandClassesLinkageTest` builds a tree through the stricter
   freeze.
 - **The build is unchanged:** no build file, catalog entry or detekt configuration moves, so `build-logic` and its
@@ -70,15 +72,14 @@ None. Nothing is published and no version moves: the modules stay at `1.0.0-SNAP
 
 ### 2.3 Documents and boards
 
-- **Four landed documents take five dated notes,** written with the as-built record; their texts are in
-  [plan §7](plan.md#7-documentation-impact):
+- **Four landed documents carry five dated notes** ([plan §7](plan.md#7-documentation-impact)):
   - the phase design two, under [§5.1](../architecture.md#51-packages) on the package of Discord's rules, and under
     [§7.4](../architecture.md#74-registration) on the length of a text;
   - the consequences of [#110](../110-command-options/consequences.md#5-known-gaps),
     [#111](../111-command-definition/consequences.md#5-known-gaps) and
     [#112](../112-command-classes/consequences.md#5-known-gaps) one each, on the gap that this change closes.
 - **The phase's own [`consequences.md`](../consequences.md)** links this document in its
-  [§4](../consequences.md#4-sibling-units-and-neighbouring-issues) once the change is built.
+  [§4](../consequences.md#4-sibling-units-and-neighbouring-issues).
 - **The state boards** under `docs/dashboards/` are regenerated from the code when the work lands.
 - **The work boards** of this issue and of the issues above it (#5, #1) record the change; they are generated.
 
@@ -107,7 +108,7 @@ What the change takes from other units, and what it provides to each of them, is
 
 - **#110 `command-options`.** The rules and the projection read its keys. An option that Discord would refuse is
   reported now, which ends one of [its known gaps](../110-command-options/consequences.md#5-known-gaps). A typed word
-  finds a choice that was declared with spaces around its name, with no change to the binding.
+  finds a choice that was declared with whitespace around its name, with no change to the binding.
 - **#111 `command-definition`.** The freeze applies a second list of rules in its one pass, which ends one of
   [its known gaps](../111-command-definition/consequences.md#5-known-gaps).
 - **#112 `command-classes`.** A class is held to the same rules as a block, which ends one of
@@ -126,13 +127,13 @@ to land:
   `channel-reservation` bring are the command model's own.
 - **#127 also has to change two landed places of `command.definition`, and both together.** A menu entry can have the
   name of a slash command, because Discord asks for a name that is unique for its type alone. The rule on repeated
-  names groups siblings by path alone (`DefinitionRules.kt:59`), so it would refuse such a pair. The path table keys
+  names groups siblings by path alone (`DefinitionRules.kt:63`), so it would refuse such a pair. The path table keys
   nodes by path alone (`CommandTree.kt:27`), so it has room for one node of the pair. With the rule alone changed, the
   later node would take the place of the earlier one in the table, and no violation would say so. What each place has
   to become is in [plan §11](plan.md#11-interfaces-with-sibling-units).
 - **#120 `command-dispatcher`** refuses in a direct message what the contexts of a mixed command let through.
 - **#121 `jda-adapters`** gets back from Discord the names and the values that were registered.
-- **#117 `typed-parser` and #123 `command-help`** read the names of choices and the descriptions without the spaces
+- **#117 `typed-parser` and #123 `command-help`** read the names of choices and the descriptions without the whitespace
   around them.
 - **#125 `personal-setting-commands`** names its groups as #124 does.
 - **The tests of both styles** compare what is registered for each feature that #115, #126 and #127 add to them, with
@@ -172,43 +173,45 @@ to land:
 - **A text of zero-width characters alone passes** ([plan §9](plan.md#9-risks-and-edge-cases)).
 - **A choice beyond Discord's numbers is reported late** where the range of its option is beyond them too: once the
   range is right ([plan §9](plan.md#9-risks-and-edge-cases)).
-- **The text of a choice keeps the spaces around it,** so a person who types it without them finds the choice by its
-  name alone ([plan §9](plan.md#9-risks-and-edge-cases)).
+- **The text of a choice keeps the whitespace around it,** so a person who leaves that out finds the choice by its name
+  alone ([plan §9](plan.md#9-risks-and-edge-cases)).
 - **A message about an empty name** has nothing where the name would stand ([plan §9](plan.md#9-risks-and-edge-cases)).
-- **`Command.description` of a command class gives back what its author wrote,** with any spaces around it, while the
-  tree has it without them ([plan §4](plan.md#4-non-goals)).
+- **`Command.description` of a command class gives back what its author wrote,** with any whitespace around it, while
+  the tree has the trimmed text ([plan §4](plan.md#4-non-goals)).
 - **How the API reference, the README and the other documents read** is not tested.
 
-**The plan's assumptions** ([plan §3](plan.md#3-assumptions)). Each needs an answer from Discord, so each is open until
-#7 makes the first registration:
+**The plan's assumptions** ([plan §3](plan.md#3-assumptions)), as the build left them. Each needs an answer from
+Discord itself, so each is left to #7, which makes the first registration there:
 
-| Assumption | What settles it |
+| Assumption | Outcome |
 |---|---|
-| Discord counts code points, as JDA does | A description of 100 characters, some of them emoji, registered there |
-| The value of a number choice counts toward the 8,000 characters by its decimal text | A command of 8,000 characters with number choices, registered there |
-| Discord takes every name that both its documented pattern and JDA's check take | Names in several scripts, registered there |
-| An option with choices needs no bounds in what Discord is given | An option that declares both, registered and used there |
-| Discord takes a choice's text that is blank or has spaces around it | Such a choice, registered there |
+| Discord counts code points, as JDA does | Left to #7: a description of 100 characters, some of them emoji, settles it. JDA takes a name of 32 and a description of 100 characters of two UTF-16 units each |
+| The value of a number choice counts toward the 8,000 characters by its decimal text | Left to #7: a command of 8,000 characters with number choices settles it. JDA does not check this limit |
+| Discord takes every name that both its documented pattern and JDA's check take | Left to #7: names in several scripts settle it. JDA takes every character that both patterns take |
+| An option with choices needs no bounds in what Discord is given | Left to #7: an option that declares both, registered and used, settles it |
+| Discord takes a choice's text that is blank or has spaces around it, as JDA does | Left to #7: a choice with such a text settles it. JDA takes one whose text is a single space |
 
 **The phase design's assumptions** ([architecture §3](../architecture.md#3-assumptions)): one bears on this unit, that
-the comparison after a round trip through JDA behaves as its sources read. It holds in the copy of the repository that
-[plan §2.3](plan.md#23-what-has-been-compiled) describes, on one condition: a bound or a choice of a number option is
-written with a decimal point in an expected file ([plan §5.11](plan.md#511-the-expected-files-and-the-comparison)). So
-the two sides are not compared as structures.
+the comparison after a round trip through JDA behaves as its sources read. It holds: the registration equals the three
+expected files after that round trip, on the one condition that a bound or a choice of a number option is written with
+a decimal point ([plan §5.11](plan.md#511-the-expected-files-and-the-comparison)). So the two sides are not compared as
+structures.
 
 ---
 
 ## 6. Follow-ups
 
-**Left by this change** ([plan §4](plan.md#4-non-goals) and [§12](plan.md#12-sequencing-and-follow-ups)), each open,
-with its owner:
+**Left by this change** ([plan §4](plan.md#4-non-goals) and [§12](plan.md#12-sequencing-and-follow-ups)), each with its
+owner:
 
 - **What builds on the registration:** the units and the issue that [plan §4](plan.md#4-non-goals) names.
 - **Names that are unique for their type,** in the rule on repeated names and in the path table together: #127
   ([§4](#4-sibling-units-and-neighbouring-issues)).
 - **The first registration with Discord,** which settles the assumptions of [§5](#5-known-gaps): #7.
 - **A move of JDA** runs `DiscordRulesJdaIntegrationTest` and the comparison with the expected files again, which show
-  what the new version refuses or writes otherwise: #7, which moves it
+  what the new version refuses or writes otherwise. The rules take most of their limits from JDA's constants, and
+  `DiscordTextsDeterministicTest` holds those limits in numbers, so it shows one that moves. The KDoc of
+  `CommandTreeBuilder.build` states the same numbers and moves with it. The owner is #7, which moves JDA
   ([the phase's consequences, §6](../consequences.md#6-follow-ups)).
 - **The age restriction of a command, and names and descriptions in several languages:** the change that needs each. No
   issue holds them.

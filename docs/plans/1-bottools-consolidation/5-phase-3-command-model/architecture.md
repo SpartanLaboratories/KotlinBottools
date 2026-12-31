@@ -408,6 +408,12 @@ The others name JDA's data types alone: a reply's `MessageCreateData`, an attach
 > **Here:** JDA is visible in a reply's data types, an attachment, a `Permission` and `native`. **Now:** and in the kinds
 > of channel an option takes, `ChannelType`.
 
+> **Dated note, 2026-12-31 — where Discord's rules stand**
+> ([`113-command-registration/plan.md`](113-command-registration/plan.md#53-where-the-rules-stand)). **Here:**
+> Discord's rules stand in `command.registration`, as in the graph of §5.2 and the Registration row of §6. **Now:**
+> they stand in `command.definition`, beside the model's own, because the freeze applies them, and
+> `command.registration` holds the projection alone.
+
 Two bases stand in other modules and belong to their issues ([§15](#15-considerations), 7 and 11). Each uses the public
 surface of `command.definition`, `command.option`, `command.context` and `command.message` alone:
 
@@ -826,6 +832,11 @@ client enforces is read when a command runs.
   of choices, which a person sees, still counts. The expected files are reviewed by hand, under
   `bottools-core/src/test/resources/`, and state the contexts, the installation types and the default permission
   outright.
+
+> **Dated note, 2026-12-31 — the length of a text**
+> ([`113-command-registration/plan.md`](113-command-registration/plan.md#52-texts-without-the-spaces-around-them)).
+> **Here:** the lengths. **Now:** the whitespace around a description and around the name of a choice is left out first,
+> and the lengths hold for what is left.
 
 **Failure model.** A broken rule is a `CommandViolation` of the freeze.
 

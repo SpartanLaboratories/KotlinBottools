@@ -163,6 +163,12 @@ land:
   > greedy option that is not the last, an option name declared twice in a leaf, and a default that its option would
   > refuse ([its plan, §5.8](../111-command-definition/plan.md#58-the-freeze-and-its-rules)). An empty range and two
   > choices of one name are left to #113.
+
+  > **Dated note, 2026-12-31.** `command-registration` (#113) reports an empty range, two choices of one name and
+  > everything else of an option that Discord would refuse
+  > ([its plan, §5.7](../113-command-registration/plan.md#57-the-options-of-a-command)). Nothing of this point is
+  > left.
+
 - **A channel that is typed is not held to the option's kinds,** because its id does not say its kind
   ([plan §5.8](plan.md#58-binding-one-value)). #117 looks a bare id up and hands the kind over. The phase design has no
   such lookup for a mention ([§7.7](../architecture.md#77-typed-invocation)), so a mention of a channel of another kind is

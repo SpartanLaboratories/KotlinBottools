@@ -174,6 +174,11 @@ land:
   core's own tests show instead. #122 runs the first one ([§4](#4-sibling-units-and-neighbouring-issues)).
 - **Discord's own rules are not checked** until #113. A class with a name, a text or a count that Discord refuses gives
   a tree.
+
+  > **Dated note, 2026-12-31.** `command-registration` (#113) checks them, for a class as for a block
+  > ([its plan, §5.4](../113-command-registration/plan.md#54-the-rules)). Of two names that differ in case alone, the
+  > one in upper case is refused.
+
 - **Nothing reports a value kept in a property of a class,** which every invocation shares. The KDoc of the two leaves
   states the rule ([plan §5.4](plan.md#54-the-handler)).
 - **A call meant for an inner block can reach the class around it.** It compiles, and throws when the tree is built or
