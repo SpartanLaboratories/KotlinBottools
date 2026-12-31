@@ -400,26 +400,26 @@ gains a dependency. Source files carry the repository's `//region` import layout
 
 | File | Change | Stage |
 |---|---|---|
-| [`command/access/AccessRequest.kt`](#61-commandaccessaccessrequestkt) | new | s1 |
-| [`command/access/AccessGrants.kt`](#62-commandaccessaccessgrantskt) | new | s1 |
-| [`command/access/Access.kt`](#63-commandaccessaccesskt) | the permission of a level, and `unlocked()` | s2 |
-| [`command/registration/CommandProjection.kt`](#64-commandregistrationcommandprojectionkt) | reads the permission of a level | s2 |
-| [`command/check/Denial.kt`](#65-commandcheckdenialkt) | new, in a new package | s2 |
-| [`bottools-core/api/bottools-core.api`](#66-bottools-coreapibottools-coreapi) | 24 lines more | s2 |
-| [`command/check/Invoker.kt`](#67-commandcheckinvokerkt) | new | s3 |
-| [`command/check/AccessDecision.kt`](#68-commandcheckaccessdecisionkt) | new | s3 |
-| [`component/bottools/command/access/AccessRequestTest.kt`](#69-componentbottoolscommandaccessaccessrequesttestkt) | new | s1 |
-| [`component/bottools/command/access/AccessGrantsTest.kt`](#610-componentbottoolscommandaccessaccessgrantstestkt) | new | s1 |
-| [`component/bottools/command/check/DenialTest.kt`](#611-componentbottoolscommandcheckdenialtestkt) | new | s2 |
-| [`deterministic/bottools/command/check/DenialTextsDeterministicTest.kt`](#612-deterministicbottoolscommandcheckdenialtextsdeterministictestkt) | new | s2 |
-| [`support/bottools/command/check/Invokers.kt`](#613-supportbottoolscommandcheckinvokerskt) | new | s3 |
-| [`component/bottools/command/check/AccessDecisionTest.kt`](#614-componentbottoolscommandcheckaccessdecisiontestkt) | new | s3 |
-| [`deterministic/bottools/command/check/AccessDecisionDeterministicTest.kt`](#615-deterministicbottoolscommandcheckaccessdecisiondeterministictestkt) | new | s3 |
-| [`deterministic/bottools/command/check/PersonalValueDeterministicTest.kt`](#616-deterministicbottoolscommandcheckpersonalvaluedeterministictestkt) | new | s3 |
-| [`gating/bottools/command/check/AccessGatingTest.kt`](#617-gatingbottoolscommandcheckaccessgatingtestkt) | new | s3 |
-| [`CONTRIBUTING.md`](#618-contributingmd) | the module table | s3 |
-| [`README.md`](#619-readmemd) | three sentences | after s4 |
-| [`CHANGELOG.md`](#620-changelogmd) | one entry | after s4 |
+| [`command/access/AccessRequest.kt`](#61-commandaccessaccessrequestkt) ([BLUF, stage 1](bluf-files/src/stage-1/1-AccessRequest.md)) | new | s1 |
+| [`command/access/AccessGrants.kt`](#62-commandaccessaccessgrantskt) ([BLUF, stage 1](bluf-files/src/stage-1/1-AccessGrants.md)) | new | s1 |
+| [`command/access/Access.kt`](#63-commandaccessaccesskt) ([BLUF, stage 2](bluf-files/src/stage-2/2-Access.md)) | the permission of a level, and `unlocked()` | s2 |
+| [`command/registration/CommandProjection.kt`](#64-commandregistrationcommandprojectionkt) ([BLUF, stage 2](bluf-files/src/stage-2/2-CommandProjection.md)) | reads the permission of a level | s2 |
+| [`command/check/Denial.kt`](#65-commandcheckdenialkt) ([BLUF, stage 2](bluf-files/src/stage-2/2-Denial.md)) | new, in a new package | s2 |
+| [`bottools-core/api/bottools-core.api`](#66-bottools-coreapibottools-coreapi) ([BLUF, stage 2](bluf-files/src/stage-2/2-bottools-core.api.md)) | 24 lines more | s2 |
+| [`command/check/Invoker.kt`](#67-commandcheckinvokerkt) ([BLUF, stage 3](bluf-files/src/stage-3/3-Invoker.md)) | new | s3 |
+| [`command/check/AccessDecision.kt`](#68-commandcheckaccessdecisionkt) ([BLUF, stage 3](bluf-files/src/stage-3/3-AccessDecision.md)) | new | s3 |
+| [`component/bottools/command/access/AccessRequestTest.kt`](#69-componentbottoolscommandaccessaccessrequesttestkt) ([BLUF, stage 1](bluf-files/test/stage-1/1-AccessRequestTest.md)) | new | s1 |
+| [`component/bottools/command/access/AccessGrantsTest.kt`](#610-componentbottoolscommandaccessaccessgrantstestkt) ([BLUF, stage 1](bluf-files/test/stage-1/1-AccessGrantsTest.md)) | new | s1 |
+| [`component/bottools/command/check/DenialTest.kt`](#611-componentbottoolscommandcheckdenialtestkt) ([BLUF, stage 2](bluf-files/test/stage-2/2-DenialTest.md)) | new | s2 |
+| [`deterministic/bottools/command/check/DenialTextsDeterministicTest.kt`](#612-deterministicbottoolscommandcheckdenialtextsdeterministictestkt) ([BLUF, stage 2](bluf-files/test/stage-2/2-DenialTextsDeterministicTest.md)) | new | s2 |
+| [`support/bottools/command/check/Invokers.kt`](#613-supportbottoolscommandcheckinvokerskt) ([BLUF, stage 3](bluf-files/test/stage-3/3-Invokers.md)) | new | s3 |
+| [`component/bottools/command/check/AccessDecisionTest.kt`](#614-componentbottoolscommandcheckaccessdecisiontestkt) ([BLUF, stage 3](bluf-files/test/stage-3/3-AccessDecisionTest.md)) | new | s3 |
+| [`deterministic/bottools/command/check/AccessDecisionDeterministicTest.kt`](#615-deterministicbottoolscommandcheckaccessdecisiondeterministictestkt) ([BLUF, stage 3](bluf-files/test/stage-3/3-AccessDecisionDeterministicTest.md)) | new | s3 |
+| [`deterministic/bottools/command/check/PersonalValueDeterministicTest.kt`](#616-deterministicbottoolscommandcheckpersonalvaluedeterministictestkt) ([BLUF, stage 3](bluf-files/test/stage-3/3-PersonalValueDeterministicTest.md)) | new | s3 |
+| [`gating/bottools/command/check/AccessGatingTest.kt`](#617-gatingbottoolscommandcheckaccessgatingtestkt) ([BLUF, stage 3](bluf-files/test/stage-3/3-AccessGatingTest.md)) | new | s3 |
+| [`CONTRIBUTING.md`](#618-contributingmd) ([BLUF, stage 3](bluf-files/src/stage-3/3-CONTRIBUTING.md)) | the module table | s3 |
+| [`README.md`](#619-readmemd) ([BLUF, stage 3](bluf-files/src/stage-3/3-README.md)) | three sentences | after s4 |
+| [`CHANGELOG.md`](#620-changelogmd) ([BLUF, stage 3](bluf-files/src/stage-3/3-CHANGELOG.md)) | one entry | after s4 |
 
 ### 6.1 `command/access/AccessRequest.kt`
 
