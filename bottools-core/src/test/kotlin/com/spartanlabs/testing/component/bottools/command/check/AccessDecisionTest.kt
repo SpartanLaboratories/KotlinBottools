@@ -121,6 +121,7 @@ class AccessDecisionTest {
     @Test
     fun `a time limit of the implementation's own that runs out is a failure`() = runTest {
         val limited = AccessDecision {
+            // The delay outlasts the limit, so the limit runs out first.
             withTimeout(100) {
                 delay(1_000)
                 Result.success(true)

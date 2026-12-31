@@ -55,7 +55,8 @@ public class AccessRequest(
 ) {
 
     /**
-     * The member's roles, in a set that cannot be changed. `@everyone`, whose id is the server's, is not among them.
+     * The member's roles, in a set that cannot be changed. Whoever makes the request leaves out `@everyone`, whose id
+     * is the server's: it is not removed here.
      */
     public val roles: Set<RoleId> = Collections.unmodifiableSet(roles.toSet())
 

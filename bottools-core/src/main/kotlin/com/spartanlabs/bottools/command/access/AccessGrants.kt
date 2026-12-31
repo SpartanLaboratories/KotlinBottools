@@ -17,12 +17,15 @@ import com.spartanlabs.bottools.annotation.ExperimentalBotToolsApi
  * reading a hidden value of another member of the server, or changing one of their values, it is Administrator. It is
  * never asked about running a command that everyone may run, nor about a value that holds in every server.
  *
- * `true` lets the member in and `false` refuses. A failure, returned or thrown, refuses too, as one that could not be
- * checked. The caller's own cancellation passes through. No time limit is set, so an implementation sets its own where
- * it needs one.
+ * `true` lets the member in and `false` refuses. An exception, returned as a failure or thrown, refuses too, as one
+ * that could not be checked. An `Error`, thrown or held in a returned failure, is no refusal and passes through, and so
+ * does the caller's own cancellation.
  *
- * It can be called from several threads at once. A help page asks it once for each command that a person does not meet,
- * so an implementation over a store wants a cache for each server.
+ * Each question is asked once, and a failure is not retried. No time limit is set, so an implementation sets its own
+ * where it needs one.
+ *
+ * It can be called from several threads at once. A caller that lists commands asks it once for each one that a person
+ * does not meet, so an implementation over a store wants a cache for each server.
  *
  * An implementation that looks at the path alone also hands out the reach over other people's values: a member whom it
  * grants a command may then change other members' values in it. So look at [AccessRequest.valueOwner].

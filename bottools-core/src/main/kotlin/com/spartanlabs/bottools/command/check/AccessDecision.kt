@@ -43,8 +43,10 @@ internal class AccessDecision(private val grants: AccessGrants) {
      * 3. the invoker holds Administrator: passes;
      * 4. the invoker holds the level's permission: passes;
      * 5. the access is locked: [Denial.LevelNotMet];
-     * 6. the grants are asked: a yes passes, a no is [Denial.LevelNotMet], and a failure, returned or thrown, is
-     *    [Denial.GrantUnknown] with that failure as its cause.
+     * 6. the grants are asked: a yes passes, a no is [Denial.LevelNotMet], and an exception, returned as a
+     *    failure or thrown, is [Denial.GrantUnknown] with that exception as its cause.
+     *
+     * An `Error` of the grants, thrown or held in a returned failure, is no refusal and passes through.
      *
      * @param path the canonical path of the command.
      * @param access the command's access, combined with those of the groups above it.
@@ -99,6 +101,8 @@ internal class AccessDecision(private val grants: AccessGrants) {
             !value.hasItsPlace(invoker) -> Result.failure(Denial.GuildOnly())
             value.person == invoker.user -> Result.success(Unit)
             value.holdsEverywhere -> Result.failure(Denial.OwnValueOnly())
+            // Another person's value needs Administrator, whatever the command's own level, and the command's lock
+            // carries over.
             else -> decide(path, access.combinedWith(Access.Administrator), invoker, value.person)
         }
 
