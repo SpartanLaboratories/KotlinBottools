@@ -156,6 +156,16 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   any ASCII case, or whose value its option would refuse; and a command of more than 8000 characters with everything in
   it. The whitespace around a description and around the name of a choice is left out. A tree is also turned into the
   data that registers its commands, with who sees each and where; nothing sends it to Discord yet.
+- Who may run a command in `bottools-core`, the fourth part of the command model, which nothing asks yet. A command with
+  `Access.Manager` or `Access.Administrator` is for a member of a server with Discord's Manage Server or Administrator
+  permission, an administrator passing every level. A member below the level passes only where `AccessGrants` grants the
+  command, which a locked access forbids and which the default never does. `AccessGrants`, with the `AccessRequest` it
+  answers, is Experimental and can only add: it cannot shut an administrator out, open a locked command or open anything
+  outside a server. Changing another member's value of a server, or reading it where it is hidden, takes what
+  `Access.Administrator` takes; for a value that holds in every server, both are its person's alone. A refusal is a
+  `Denial` of `com.spartanlabs.bottools.command.check`, a Supported Extension that a plugin adds kinds to, with one
+  English text for the person refused. Its kinds here are `LevelNotMet`, `GrantUnknown` for grants that could not be
+  checked, `GuildOnly` and `OwnValueOnly`.
 
 ### Changed
 

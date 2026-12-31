@@ -38,8 +38,11 @@ declared as groups and leaves, written as classes over `GroupCommand`, `LeafComm
 `FunctionCommand`, or mounted as ready-made `CommandPart`s, and gives one immutable `CommandTree`, or one `CommandDefinitionFailure`
 with every problem found, what Discord itself would refuse included. A command can state its long help, its `Visibility` and its
 `Access`; a leaf also has its options, its `Acknowledgement` and its handler, which receives a `CommandContext`, or a
-`GuildCommandContext` in a server-only leaf. A seam an application may implement carries the organization's `@SupportedExtension`, from
-`markers-core`, which `bottools-core` brings.
+`GuildCommandContext` in a server-only leaf. `com.spartanlabs.bottools.command.check` holds `Denial`, an open failure that says why
+someone may not do something, in a text for the person refused. `AccessGrants`, in `com.spartanlabs.bottools.command.access`, asks whether
+a server has granted a command to a member who does not meet its level, and can only add to who may run it. It is Experimental, and
+nothing asks it yet. A seam an application may implement carries the organization's `@SupportedExtension`, from `markers-core`, which
+`bottools-core` brings.
 
 ## What a consumer needs
 
