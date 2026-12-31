@@ -107,8 +107,8 @@
   "wip": {
     "step": "implementation",
     "since": "2026-12-28T23:24:28Z",
-    "updated": "2026-12-31T00:13:28Z",
-    "detail": "3 of 21 units landed; #113 in progress; #114 up next.",
+    "updated": "2026-12-31T15:28:33Z",
+    "detail": "4 of 21 units landed; #114 complete, awaiting its landing; #115 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -122,7 +122,7 @@
       "landed"
     ],
     "current": [
-      "command-registration.built"
+      "command-access.built"
     ],
     "questions": [],
     "research": null,
@@ -846,7 +846,7 @@
         }
       ]
     },
-    "next": "command-access",
+    "next": "command-checks",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1237,6 +1237,21 @@
       "date": "2026-12-31",
       "column": "built",
       "label": "#113 started"
+    },
+    {
+      "date": "2026-12-31",
+      "column": "built",
+      "label": "#113 landed"
+    },
+    {
+      "date": "2026-12-31",
+      "column": "built",
+      "label": "#114 started"
+    },
+    {
+      "date": "2026-12-31",
+      "column": "built",
+      "label": "#114 complete: the review approved"
     }
   ],
   "rows": [
@@ -4969,788 +4984,10 @@
         "issue": 113,
         "dates": {
           "created": "2026-12-28",
-          "landed": null
+          "landed": "2026-12-31"
         },
         "board": "113-command-registration/dashboard.html",
         "folder": "113-command-registration/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-31T04:23:09Z",
-          "updated": "2026-12-31T05:31:38Z",
-          "detail": "Document: 8 of 8 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-31",
-              "at": "2026-12-31T04:19:55Z",
-              "findings": {
-                "documentation": 0,
-                "test": 3,
-                "code": 0
-              },
-              "severity": {
-                "minor": 3,
-                "other": 0
-              },
-              "route": "on-the-spot",
-              "note": "The code review has no finding, and all 1116 tests pass. The three findings, all minor, are gaps in the tests. The limit of 8,000 characters had no case for a choice that a parser reads, nor for one of a number option. The test of a definition at every limit held no character outside Unicode's basic plane. The smoke test of the registration stated a level and never looked at it. They touch the tests of Discord's rules and the default permission. The fixes were made on the spot."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-113-command-registration",
-          "event": {
-            "name": "document",
-            "at": "2026-12-31T05:31:38Z",
-            "note": "8 of 8 stages done"
-          },
-          "interview": [
-            {
-              "text": "Should the check of a command tree refuse a description or a choice name that is only whitespace, and a choice name with leading or trailing spaces?",
-              "options": [
-                "Refuse blank descriptions, blank choice names and padded choice names",
-                "Refuse blank texts only",
-                "Apply the length limits only, as JDA does"
-              ],
-              "answer": "A description and a choice name are trimmed first, and the length limits apply to the trimmed text.",
-              "asked": "2026-12-31T00:15:36Z",
-              "answered": "2026-12-31T01:57:55Z"
-            }
-          ],
-          "stages": [
-            {
-              "id": "s1",
-              "name": "Texts without the spaces around them",
-              "state": "done",
-              "rows": [
-                "command-rules",
-                "option-rules"
-              ],
-              "brief": "A description and the name of a choice are kept without the spaces around them, so the tree, the registration and a typed word agree",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "choice",
-                  "name": "the name of a choice",
-                  "state": "done",
-                  "finished": "2026-12-31T03:52:57Z"
-                },
-                {
-                  "id": "option",
-                  "name": "the description of an option",
-                  "state": "done",
-                  "finished": "2026-12-31T03:52:57Z"
-                },
-                {
-                  "id": "node",
-                  "name": "the description of a command and of a group",
-                  "state": "done",
-                  "finished": "2026-12-31T03:52:57Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "each record, the tree in both styles and a typed name",
-                  "state": "done",
-                  "finished": "2026-12-31T03:54:33Z"
-                }
-              ],
-              "started": "2026-12-31T03:52:25Z",
-              "finished": "2026-12-31T03:54:33Z",
-              "report": "The name of a choice and the description of an option, a command and a group are now kept without the spaces around them, so the tree and a typed word agree: a choice declared as ' Red ' is found by 'Red', 'red' and ' RED '. The value of a choice and the names of options stay as written. The public interface is unchanged. Four test classes gained one case each. The check of bottools-core passes with 1024 tests, none failed or skipped."
-            },
-            {
-              "id": "s2",
-              "name": "Discord's rules",
-              "state": "done",
-              "rows": [
-                "command-rules",
-                "option-rules",
-                "rules-tests"
-              ],
-              "brief": "A definition that Discord would refuse is refused when it is built, with every problem at once",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "texts",
-                  "name": "names, descriptions and lengths",
-                  "state": "done",
-                  "finished": "2026-12-31T03:57:25Z"
-                },
-                {
-                  "id": "nodes",
-                  "name": "commands and groups",
-                  "state": "done",
-                  "finished": "2026-12-31T03:57:25Z"
-                },
-                {
-                  "id": "options",
-                  "name": "the options of a command and their choices",
-                  "state": "done",
-                  "finished": "2026-12-31T03:57:25Z"
-                },
-                {
-                  "id": "freeze",
-                  "name": "the rules join the one pass",
-                  "state": "done",
-                  "finished": "2026-12-31T03:57:25Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "what is reported, and the messages",
-                  "state": "done",
-                  "finished": "2026-12-31T04:00:02Z"
-                }
-              ],
-              "started": "2026-12-31T03:54:33Z",
-              "finished": "2026-12-31T04:00:02Z",
-              "report": "A definition that Discord would refuse is now refused when it is built, with every problem at once, each with its command and its plugin. The rules cover names, descriptions, how many commands, groups, options and choices can stand together, the order of required options, lengths, ranges, kinds of channel, choices, and the 8000 characters of a whole command. They join the one pass over a definition, after the command model's own rules. No name is ever changed, and no message holds the value of a choice. The public interface is unchanged. Three new test classes hold 37 cases, and one landed case now expects an upper-case name to be refused. The checks pass: 1061 tests in bottools-core and 40 in bottools-data-sqlite, none failed or skipped."
-            },
-            {
-              "id": "s3",
-              "name": "The registration data",
-              "state": "done",
-              "rows": [
-                "the-projection",
-                "permission-and-contexts",
-                "rules-tests",
-                "json-comparison",
-                "readme-changelog"
-              ],
-              "brief": "A tree becomes the commands Discord is given, with who sees each and where",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "projection",
-                  "name": "the tree to JDA's data",
-                  "state": "done",
-                  "finished": "2026-12-31T04:04:34Z"
-                },
-                {
-                  "id": "files",
-                  "name": "the expected JSON",
-                  "state": "done",
-                  "finished": "2026-12-31T04:04:34Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "the comparison, the permissions and contexts, and JDA's own checks",
-                  "state": "done",
-                  "finished": "2026-12-31T04:06:10Z"
-                },
-                {
-                  "id": "contributing",
-                  "name": "how an expected file is written",
-                  "state": "done",
-                  "finished": "2026-12-31T04:04:34Z"
-                }
-              ],
-              "started": "2026-12-31T04:00:02Z",
-              "finished": "2026-12-31T04:06:10Z",
-              "report": "A tree of commands can now be turned into the data that registers it with Discord: one slash command for each command or group at the top, with its options, bounds and choices, in the order they were declared in. A command is shown to those who may run the least strict command under it. It stands in servers alone when everything under it runs only there or needs a level, and in direct messages with the bot as well otherwise. Nothing is sent to Discord. Three files of expected JSON, written by hand, hold the result, and the contributing guide says how such a file is written. JDA is shown to take every character that the rules take in a name, and a definition that stands at every limit. The public interface is unchanged. Four new test classes hold 14 cases. The check of bottools-core passes with 1075 tests, none failed or skipped."
-            },
-            {
-              "id": "s4",
-              "name": "Both styles registered alike",
-              "state": "done",
-              "rows": [
-                "both-styles"
-              ],
-              "brief": "Each feature is registered the same whether it is written in a block or as a class",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "table",
-                  "name": "the comparison of the registration",
-                  "state": "done",
-                  "finished": "2026-12-31T04:10:13Z"
-                },
-                {
-                  "id": "control",
-                  "name": "a case that sees every part of a registration",
-                  "state": "done",
-                  "finished": "2026-12-31T04:10:13Z"
-                }
-              ],
-              "started": "2026-12-31T04:06:10Z",
-              "finished": "2026-12-31T04:10:51Z",
-              "report": "Every feature that can be written both in a block and as a class is now also compared by what Discord would be given to register it, and the two are alike in each case. One case more shows that this comparison can fail: another name, description, level, option, place of use or order of a group's commands gives another registration. Only one test class changed. The check of bottools-core passes with 1076 tests, none failed or skipped."
-            },
-            {
-              "id": "s5",
-              "name": "Proof",
-              "state": "done",
-              "rows": [
-                "abi-dump-and-version"
-              ],
-              "brief": "The modules, the API reference and the umbrella's jars pass with the change",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "modules",
-                  "name": "check bottools-core and bottools-data-sqlite",
-                  "state": "done",
-                  "finished": "2026-12-31T04:14:51Z"
-                },
-                {
-                  "id": "reference",
-                  "name": "the umbrella's jars and the aggregated reference",
-                  "state": "done",
-                  "finished": "2026-12-31T04:15:25Z"
-                }
-              ],
-              "started": "2026-12-31T04:10:51Z",
-              "finished": "2026-12-31T04:15:25Z",
-              "report": "Every closing run passed. The check of bottools-core ran 1076 tests in 153 classes and that of bottools-data-sqlite 40 tests in 3, none failed or skipped, with the static analysis, the API reference and the comparison of the public interface. Run set by set, each new test class stands in its own set. The umbrella's sources and documentation jars hold what they should, and the aggregated API reference builds with every link resolved. The public interface and the version are unchanged.",
-              "result": "passed"
-            }
-          ],
-          "remediation": {
-            "pass": 1,
-            "route": "on-the-spot",
-            "steps": [
-              {
-                "id": "fixes",
-                "name": "Fixes for Quality Review 1's findings",
-                "state": "done",
-                "finished": "2026-12-31T04:20:44Z",
-                "report": "The three gaps in the tests are closed: the limit of 8000 characters has a case for choices that a parser reads and for one of a number, the test of every limit holds texts of characters outside the basic plane and a choice whose value is a space, and the smoke test of the registration checks who sees a command and where. No main code changed. The check of bottools-core passes with 1077 tests, none failed or skipped."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-31T04:23:09Z",
-                "finished": "2026-12-31T04:32:39Z",
-                "report": "The review found 7 places where the documentation in the code is unclear or says less than the code does. Their wording is being corrected; the code itself does not change."
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile the documentation",
-                "state": "done",
-                "started": "2026-12-31T04:32:39Z",
-                "finished": "2026-12-31T04:48:51Z",
-                "report": "The documentation in the code is corrected in 13 files, a second review's 5 small notes included, and the API reference builds with no warning. All 1077 tests of bottools-core pass. The plan is being compared with what was built."
-              },
-              {
-                "id": "dokka-check",
-                "name": "API reference check",
-                "state": "done",
-                "finished": "2026-12-31T04:48:51Z",
-                "report": "The documentation in the code is corrected in 13 files, a second review's 5 small notes included, and the API reference builds with no warning. All 1077 tests of bottools-core pass. The plan is being compared with what was built."
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile the plan",
-                "state": "done",
-                "started": "2026-12-31T04:48:51Z",
-                "finished": "2026-12-31T05:13:40Z",
-                "report": "The record of what was built is written. The build matches the plan in behaviour; the tests, the documentation in the code and the comments hold more than the plan lists. No open point is left."
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-31T05:13:40Z",
-                "finished": "2026-12-31T05:14:51Z",
-                "report": "Two rows have their outcome. readme-changelog: the README says that nothing registers or runs a command yet and that a failed build also names what Discord would refuse; the changelog has one entry under Unreleased, with no version change. what-builds-on-the-registration: #116, #126 and #127 build on this unit; #127 has to let a menu entry and a slash command share a name, in two places at once; #7 makes the first registration with Discord and settles the five assumptions that need its answer. The issue's 34 pages are being written."
-              },
-              {
-                "id": "bluf-files",
-                "name": "BLUF files",
-                "state": "done",
-                "started": "2026-12-31T05:14:51Z",
-                "finished": "2026-12-31T05:18:12Z",
-                "report": "The issue's 34 pages are written and linked from the plan. Every link in them resolves. The state boards come next."
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-31T05:18:12Z",
-                "finished": "2026-12-31T05:26:13Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-31T05:26:13Z",
-                "finished": "2026-12-31T05:31:38Z"
-              }
-            ]
-          },
-          "open": [
-            {
-              "text": "A menu entry may have the name of a slash command, while the landed rule on repeated names and the path table tell commands apart by their path alone.",
-              "raised": "plan-stage",
-              "ref": "plan.md#11-interfaces-with-sibling-units",
-              "shownOpen": "2026-12-31T03:38:55Z",
-              "resolved": "2026-12-31T03:38:18Z"
-            }
-          ],
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-31T00:13:28Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-31T00:13:28Z",
-                "ended": "2026-12-31T00:15:36Z",
-                "endedBy": "halted",
-                "to": "interview",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-31T00:13:28Z"
-                },
-                "detail": "The interview for the plan is running: what the issue and the settled design leave open is being read out of the code and the documents.",
-                "interview": [
-                  {
-                    "text": "Should the check of a command tree refuse a description or a choice name that is only whitespace, and a choice name with leading or trailing spaces?",
-                    "options": [
-                      "Refuse blank descriptions, blank choice names and padded choice names",
-                      "Refuse blank texts only",
-                      "Apply the length limits only, as JDA does"
-                    ],
-                    "answer": "A description and a choice name are trimmed first, and the length limits apply to the trimmed text.",
-                    "asked": "2026-12-31T00:15:36Z",
-                    "answered": "2026-12-31T01:57:55Z"
-                  }
-                ],
-                "held": true
-              },
-              {
-                "since": "2026-12-31T01:57:55Z",
-                "ended": "2026-12-31T02:48:08Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-31T01:57:55Z"
-                },
-                "detail": "Answered: a description and a choice name are trimmed first, and the length limits apply to the trimmed text.",
-                "interview": [
-                  {
-                    "text": "Should the check of a command tree refuse a description or a choice name that is only whitespace, and a choice name with leading or trailing spaces?",
-                    "options": [
-                      "Refuse blank descriptions, blank choice names and padded choice names",
-                      "Refuse blank texts only",
-                      "Apply the length limits only, as JDA does"
-                    ],
-                    "answer": "A description and a choice name are trimmed first, and the length limits apply to the trimmed text.",
-                    "asked": "2026-12-31T00:15:36Z",
-                    "answered": "2026-12-31T01:57:55Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-31T02:48:08Z",
-                "ended": "2026-12-31T03:50:32Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-31T03:49:03Z"
-                },
-                "detail": "The consequences are written: nothing public changes, one known gap of each of #110, #111 and #112 is closed, #127 has to change two landed places together before a menu entry can have the name of a slash command, and what Discord itself answers stays open until #7 registers the first commands.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-31T02:48:08Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-31T02:48:08Z",
-                      "finished": "2026-12-31T03:22:34Z",
-                      "report": "The unit's scope and seams hold on the current code, with Discord's rules standing in `command.definition` beside the model's own, and the spaces around a description and a choice's name left out before any limit applies."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-31T03:22:34Z",
-                      "finished": "2026-12-31T03:30:49Z",
-                      "report": "The plan is drafted in full: eight rules of Discord's in the one pass of the freeze, one function that turns a tree into the data that registers it, three expected JSON files, and five stages."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-31T03:30:49Z",
-                      "finished": "2026-12-31T03:38:55Z",
-                      "report": "The plan agrees with the landed code and is whole; it now also says that a menu entry may have the name of a slash command, which the rule on repeated names and the path table have to allow once menus exist.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-31T03:38:55Z",
-                      "finished": "2026-12-31T03:49:03Z",
-                      "report": "The consequences are written: nothing public changes, one known gap of each of #110, #111 and #112 is closed, #127 has to change two landed places together before a menu entry can have the name of a slash command, and what Discord itself answers stays open until #7 registers the first commands."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-31T03:49:03Z",
-                      "finished": "2026-12-31T03:50:32Z",
-                      "report": "The plan is checked and accepted, with nothing left open."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-31T03:50:32Z",
-                "ended": "2026-12-31T03:52:25Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-31T03:50:32Z"
-                },
-                "detail": "The plan is checked and accepted, with nothing left open.",
-                "branch": "feat/issue-113-command-registration"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-31T03:52:25Z",
-                "ended": "2026-12-31T04:16:12Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-31T04:15:25Z",
-                  "note": "s5 reported done; Quality Review next"
-                },
-                "detail": "Every closing run passed. The check of bottools-core ran 1076 tests in 153 classes and that of bottools-data-sqlite 40 tests in 3, none failed or skipped, with the static analysis, the API reference and the comparison of the public interface. Run set by set, each new test class stands in its own set. The umbrella's sources and documentation jars hold what they should, and the aggregated API reference builds with every link resolved. The public interface and the version are unchanged.",
-                "stages": [
-                  {
-                    "id": "s1",
-                    "name": "Texts without the spaces around them",
-                    "state": "done",
-                    "rows": [
-                      "command-rules",
-                      "option-rules"
-                    ],
-                    "brief": "A description and the name of a choice are kept without the spaces around them, so the tree, the registration and a typed word agree",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "choice",
-                        "name": "the name of a choice",
-                        "state": "done",
-                        "finished": "2026-12-31T03:52:57Z"
-                      },
-                      {
-                        "id": "option",
-                        "name": "the description of an option",
-                        "state": "done",
-                        "finished": "2026-12-31T03:52:57Z"
-                      },
-                      {
-                        "id": "node",
-                        "name": "the description of a command and of a group",
-                        "state": "done",
-                        "finished": "2026-12-31T03:52:57Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "each record, the tree in both styles and a typed name",
-                        "state": "done",
-                        "finished": "2026-12-31T03:54:33Z"
-                      }
-                    ],
-                    "started": "2026-12-31T03:52:25Z",
-                    "finished": "2026-12-31T03:54:33Z",
-                    "report": "The name of a choice and the description of an option, a command and a group are now kept without the spaces around them, so the tree and a typed word agree: a choice declared as ' Red ' is found by 'Red', 'red' and ' RED '. The value of a choice and the names of options stay as written. The public interface is unchanged. Four test classes gained one case each. The check of bottools-core passes with 1024 tests, none failed or skipped."
-                  },
-                  {
-                    "id": "s2",
-                    "name": "Discord's rules",
-                    "state": "done",
-                    "rows": [
-                      "command-rules",
-                      "option-rules",
-                      "rules-tests"
-                    ],
-                    "brief": "A definition that Discord would refuse is refused when it is built, with every problem at once",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "texts",
-                        "name": "names, descriptions and lengths",
-                        "state": "done",
-                        "finished": "2026-12-31T03:57:25Z"
-                      },
-                      {
-                        "id": "nodes",
-                        "name": "commands and groups",
-                        "state": "done",
-                        "finished": "2026-12-31T03:57:25Z"
-                      },
-                      {
-                        "id": "options",
-                        "name": "the options of a command and their choices",
-                        "state": "done",
-                        "finished": "2026-12-31T03:57:25Z"
-                      },
-                      {
-                        "id": "freeze",
-                        "name": "the rules join the one pass",
-                        "state": "done",
-                        "finished": "2026-12-31T03:57:25Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "what is reported, and the messages",
-                        "state": "done",
-                        "finished": "2026-12-31T04:00:02Z"
-                      }
-                    ],
-                    "started": "2026-12-31T03:54:33Z",
-                    "finished": "2026-12-31T04:00:02Z",
-                    "report": "A definition that Discord would refuse is now refused when it is built, with every problem at once, each with its command and its plugin. The rules cover names, descriptions, how many commands, groups, options and choices can stand together, the order of required options, lengths, ranges, kinds of channel, choices, and the 8000 characters of a whole command. They join the one pass over a definition, after the command model's own rules. No name is ever changed, and no message holds the value of a choice. The public interface is unchanged. Three new test classes hold 37 cases, and one landed case now expects an upper-case name to be refused. The checks pass: 1061 tests in bottools-core and 40 in bottools-data-sqlite, none failed or skipped."
-                  },
-                  {
-                    "id": "s3",
-                    "name": "The registration data",
-                    "state": "done",
-                    "rows": [
-                      "the-projection",
-                      "permission-and-contexts",
-                      "rules-tests",
-                      "json-comparison",
-                      "readme-changelog"
-                    ],
-                    "brief": "A tree becomes the commands Discord is given, with who sees each and where",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "projection",
-                        "name": "the tree to JDA's data",
-                        "state": "done",
-                        "finished": "2026-12-31T04:04:34Z"
-                      },
-                      {
-                        "id": "files",
-                        "name": "the expected JSON",
-                        "state": "done",
-                        "finished": "2026-12-31T04:04:34Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "the comparison, the permissions and contexts, and JDA's own checks",
-                        "state": "done",
-                        "finished": "2026-12-31T04:06:10Z"
-                      },
-                      {
-                        "id": "contributing",
-                        "name": "how an expected file is written",
-                        "state": "done",
-                        "finished": "2026-12-31T04:04:34Z"
-                      }
-                    ],
-                    "started": "2026-12-31T04:00:02Z",
-                    "finished": "2026-12-31T04:06:10Z",
-                    "report": "A tree of commands can now be turned into the data that registers it with Discord: one slash command for each command or group at the top, with its options, bounds and choices, in the order they were declared in. A command is shown to those who may run the least strict command under it. It stands in servers alone when everything under it runs only there or needs a level, and in direct messages with the bot as well otherwise. Nothing is sent to Discord. Three files of expected JSON, written by hand, hold the result, and the contributing guide says how such a file is written. JDA is shown to take every character that the rules take in a name, and a definition that stands at every limit. The public interface is unchanged. Four new test classes hold 14 cases. The check of bottools-core passes with 1075 tests, none failed or skipped."
-                  },
-                  {
-                    "id": "s4",
-                    "name": "Both styles registered alike",
-                    "state": "done",
-                    "rows": [
-                      "both-styles"
-                    ],
-                    "brief": "Each feature is registered the same whether it is written in a block or as a class",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "table",
-                        "name": "the comparison of the registration",
-                        "state": "done",
-                        "finished": "2026-12-31T04:10:13Z"
-                      },
-                      {
-                        "id": "control",
-                        "name": "a case that sees every part of a registration",
-                        "state": "done",
-                        "finished": "2026-12-31T04:10:13Z"
-                      }
-                    ],
-                    "started": "2026-12-31T04:06:10Z",
-                    "finished": "2026-12-31T04:10:51Z",
-                    "report": "Every feature that can be written both in a block and as a class is now also compared by what Discord would be given to register it, and the two are alike in each case. One case more shows that this comparison can fail: another name, description, level, option, place of use or order of a group's commands gives another registration. Only one test class changed. The check of bottools-core passes with 1076 tests, none failed or skipped."
-                  },
-                  {
-                    "id": "s5",
-                    "name": "Proof",
-                    "state": "done",
-                    "rows": [
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "The modules, the API reference and the umbrella's jars pass with the change",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "modules",
-                        "name": "check bottools-core and bottools-data-sqlite",
-                        "state": "done",
-                        "finished": "2026-12-31T04:14:51Z"
-                      },
-                      {
-                        "id": "reference",
-                        "name": "the umbrella's jars and the aggregated reference",
-                        "state": "done",
-                        "finished": "2026-12-31T04:15:25Z"
-                      }
-                    ],
-                    "started": "2026-12-31T04:10:51Z",
-                    "finished": "2026-12-31T04:15:25Z",
-                    "report": "Every closing run passed. The check of bottools-core ran 1076 tests in 153 classes and that of bottools-data-sqlite 40 tests in 3, none failed or skipped, with the static analysis, the API reference and the comparison of the public interface. Run set by set, each new test class stands in its own set. The umbrella's sources and documentation jars hold what they should, and the aggregated API reference builds with every link resolved. The public interface and the version are unchanged.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-31T04:16:12Z",
-                "ended": "2026-12-31T04:19:55Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-31T04:16:12Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-31",
-                    "at": "2026-12-31T04:19:55Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 3,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 3,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "note": "The code review has no finding, and all 1116 tests pass. The three findings, all minor, are gaps in the tests. The limit of 8,000 characters had no case for a choice that a parser reads, nor for one of a number option. The test of a definition at every limit held no character outside Unicode's basic plane. The smoke test of the registration stated a level and never looked at it. They touch the tests of Discord's rules and the default permission. The fixes were made on the spot."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-31T04:19:55Z",
-                "ended": "2026-12-31T04:23:09Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-31T04:20:44Z",
-                  "note": "1 of 1 stage done"
-                },
-                "detail": "The three gaps in the tests are closed: the limit of 8000 characters has a case for choices that a parser reads and for one of a number, the test of every limit holds texts of characters outside the basic plane and a choice whose value is a space, and the smoke test of the registration checks who sees a command and where. No main code changed. The check of bottools-core passes with 1077 tests, none failed or skipped.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "on-the-spot",
-                  "steps": [
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 1's findings",
-                      "state": "done",
-                      "finished": "2026-12-31T04:20:44Z",
-                      "report": "The three gaps in the tests are closed: the limit of 8000 characters has a case for choices that a parser reads and for one of a number, the test of every limit holds texts of characters outside the basic plane and a choice whose value is a space, and the smoke test of the registration checks who sees a command and where. No main code changed. The check of bottools-core passes with 1077 tests, none failed or skipped."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-31",
-                    "at": "2026-12-31T04:19:55Z",
-                    "findings": {
-                      "documentation": 0,
-                      "test": 3,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 3,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "note": "The code review has no finding, and all 1116 tests pass. The three findings, all minor, are gaps in the tests. The limit of 8,000 characters had no case for a choice that a parser reads, nor for one of a number option. The test of a definition at every limit held no character outside Unicode's basic plane. The smoke test of the registration stated a level and never looked at it. They touch the tests of Discord's rules and the default permission. The fixes were made on the spot."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "command-rules": "Discord's rules on commands and groups",
-            "option-rules": "Discord's rules on options and choices",
-            "the-projection": "The projection from a tree to `CommandData`",
-            "permission-and-contexts": "The default permission, the contexts and the installation type",
-            "rules-tests": "The tests of Discord's rules",
-            "json-comparison": "The comparison with JDA's JSON",
-            "both-styles": "The registration in the table of both styles",
-            "readme-changelog": "The README and the changelog",
-            "abi-dump-and-version": "The ABI dump and the version"
-          },
-          "recon": {
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-31",
-              "trail": [
-                {
-                  "date": "2026-12-31",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-28",
-                  "label": "Research verified, in #5's run",
-                  "ref": "../research/README.md",
-                  "note": "written on this board at sized from #5's findings on testing without Discord, on access and on the old command kinds, the parent design's findings on Discord's platform rules, and architecture §2.3, with this unit's row in §13.1; the code, the README, the changelog and the ABI dump are read as #112 left them"
-                }
-              ]
-            }
-          }
-        },
         "tests": {
           "updated": "2026-12-31T04:20:44Z",
           "added": [
@@ -6095,9 +5332,36 @@
               "from": "2026-12-31T04:19:55Z",
               "to": "2026-12-31T04:23:09Z",
               "ms": 194000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-31T04:23:09Z",
+              "to": "2026-12-31T05:33:53Z",
+              "ms": 4244000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-31T05:33:53Z",
+              "to": "2026-12-31T05:34:51Z",
+              "ms": 58000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-31T05:34:51Z",
+              "to": "2026-12-31T05:42:35Z",
+              "ms": 464000
             }
           ],
-          "activeMs": 8842000,
+          "activeMs": 13608000,
           "untimed": 1,
           "rows": 10,
           "asBuilt": {
@@ -6118,7 +5382,36 @@
             }
           ],
           "sized": "2026-12-31T00:13:28Z",
-          "merged": null
+          "merged": "2026-12-31T05:42:35Z"
+        },
+        "dump": {
+          "merge": "f6d7f94",
+          "dumps": 6,
+          "changed": false,
+          "lines": [
+            1129,
+            1129
+          ],
+          "classes": [
+            142,
+            142
+          ],
+          "members": [
+            703,
+            703
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 142,
+          "merge": "f6d7f94ebf20c86d4dcfcc38ccfb242213492b72"
         }
       },
       "gap": {
@@ -6218,8 +5511,8 @@
         "link": "architecture.md#74-registration"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "#113's run has started; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #142 as f6d7f94. A definition is held to Discord's rules in the one pass of the freeze, beside the command model's own, so one that Discord would refuse gives every problem at once. An internal function turns a tree into the data that registers its commands, with the default permission, the contexts and the installation type of each, and three expected files written by hand hold it. A description and the name of a choice are kept without the whitespace around them. No public signature changes, and the ABI dump stays as it was. #116 waits for no other unit now. Nothing is sent to Discord until #7."
       }
     },
     {
@@ -6227,7 +5520,7 @@
       "group": "Who may run it",
       "name": "Access",
       "system": "command-model",
-      "where": "`bottools-core`: `command.access`",
+      "where": "`bottools-core`: `command.access`, `command.check`",
       "unit": {
         "n": 5,
         "slug": "command-access",
@@ -6239,6 +5532,1192 @@
         "dates": {
           "created": "2026-12-28",
           "landed": null
+        },
+        "board": "114-command-access/dashboard.html",
+        "folder": "114-command-access/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-31T18:27:02Z",
+          "updated": "2026-12-31T18:52:44Z",
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "approved",
+              "date": "2026-12-31",
+              "at": "2026-12-31T15:28:33Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 0
+              }
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-114-command-access",
+          "event": {
+            "name": "document",
+            "at": "2026-12-31T18:52:44Z",
+            "note": "7 of 7 stages done"
+          },
+          "interview": [
+            {
+              "text": "When a plugin's own check refuses a person and the bot uses the library's English default messages, what does the person read?",
+              "options": [
+                "The refusal's one English sentence, written for that person",
+                "A sentence for the person, beside a separate message for the log",
+                "One fixed sentence of the library's; the refusal's own text is for the log alone"
+              ],
+              "answer": "The refusal's one English sentence, written for the person refused; the default messages show it for a kind they do not know.",
+              "asked": "2026-12-31T06:25:38Z",
+              "answered": "2026-12-31T13:57:47Z"
+            },
+            {
+              "text": "When the lookup of a server's grants fails, is the person told what a person without a grant is told, or that it could not be checked?",
+              "options": [
+                "The same refusal as without a grant, naming the level needed",
+                "A refusal of its own kind, saying it could not be checked and naming the level needed"
+              ],
+              "answer": "A refusal of its own kind: it says that it could not be checked and names the level needed.",
+              "asked": "2026-12-31T06:25:38Z",
+              "answered": "2026-12-31T13:57:47Z"
+            }
+          ],
+          "asked": [
+            {
+              "step": "document",
+              "text": "Should three dated notes be added to documents outside this issue's folder, saying where what was built differs from them: two in the phase design (where the access decision stands, and the two added kinds of refusal) and one in the consequences of the command definition (no public reading of an access's level and lock was needed)?",
+              "options": [
+                "Add all three notes",
+                "Add the two notes in the phase design only",
+                "Add none"
+              ],
+              "answer": null,
+              "asked": "2026-12-31T16:16:19Z",
+              "answered": "2026-12-31T18:27:02Z"
+            }
+          ],
+          "stages": [
+            {
+              "id": "s1",
+              "name": "The question to a server's grants",
+              "state": "done",
+              "rows": [
+                "grants-seam"
+              ],
+              "brief": "What can be replaced is one question, has this server granted this command to this member, and by default the answer is no",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "request",
+                  "name": "what the question carries",
+                  "state": "done",
+                  "finished": "2026-12-31T15:11:24Z"
+                },
+                {
+                  "id": "grants",
+                  "name": "the question and its default",
+                  "state": "done",
+                  "finished": "2026-12-31T15:11:24Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "copies, equality, the default and an implementation by a lambda",
+                  "state": "done",
+                  "finished": "2026-12-31T15:11:24Z"
+                }
+              ],
+              "started": "2026-12-31T15:08:15Z",
+              "finished": "2026-12-31T15:12:42Z",
+              "report": "A server's grants are asked one question, and the default answer is no. The module's check passes with 1084 tests, and the API dump is unchanged."
+            },
+            {
+              "id": "s2",
+              "name": "What a refusal says",
+              "state": "done",
+              "rows": [
+                "the-decision",
+                "the-refusal",
+                "decision-table",
+                "abi-dump-and-version"
+              ],
+              "brief": "A refusal is a failure with one text for the person refused, and its kinds say what was missing",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "level",
+                  "name": "the Discord permission of each level, read by the registration too",
+                  "state": "done",
+                  "finished": "2026-12-31T15:13:08Z"
+                },
+                {
+                  "id": "refusal",
+                  "name": "the open class and its text",
+                  "state": "done",
+                  "finished": "2026-12-31T15:13:08Z"
+                },
+                {
+                  "id": "kinds",
+                  "name": "a level, a grant that could not be checked, a server, an own value",
+                  "state": "done",
+                  "finished": "2026-12-31T15:13:08Z"
+                },
+                {
+                  "id": "dump",
+                  "name": "the API dump with them",
+                  "state": "done",
+                  "finished": "2026-12-31T15:13:12Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "what a refusal carries, and the exact texts",
+                  "state": "done",
+                  "finished": "2026-12-31T15:13:30Z"
+                }
+              ],
+              "started": "2026-12-31T15:12:42Z",
+              "finished": "2026-12-31T15:14:36Z",
+              "report": "A refusal carries one text for the person refused, in four kinds. The registration reads each level's permission from the level. The API dump gains its 24 planned lines, and both modules' checks pass, with 1095 tests in bottools-core."
+            },
+            {
+              "id": "s3",
+              "name": "Who may run a command",
+              "state": "done",
+              "rows": [
+                "the-decision",
+                "grants-seam",
+                "another-persons-value",
+                "decision-table",
+                "three-grants",
+                "readme-changelog"
+              ],
+              "brief": "One place decides from the command's access, the place and what the member holds there, for running a command and for another person's value",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "invoker",
+                  "name": "who asks, and where",
+                  "state": "done",
+                  "finished": "2026-12-31T15:16:14Z"
+                },
+                {
+                  "id": "run",
+                  "name": "the order of the decision",
+                  "state": "done",
+                  "finished": "2026-12-31T15:16:14Z"
+                },
+                {
+                  "id": "value",
+                  "name": "reading and changing another person's value",
+                  "state": "done",
+                  "finished": "2026-12-31T15:16:14Z"
+                },
+                {
+                  "id": "table",
+                  "name": "every case of both",
+                  "state": "done",
+                  "finished": "2026-12-31T15:16:14Z"
+                },
+                {
+                  "id": "grants",
+                  "name": "one that grants all, one that refuses all and one that fails",
+                  "state": "done",
+                  "finished": "2026-12-31T15:16:14Z"
+                },
+                {
+                  "id": "smoke",
+                  "name": "the gating cases",
+                  "state": "done",
+                  "finished": "2026-12-31T15:16:14Z"
+                },
+                {
+                  "id": "contributing",
+                  "name": "the module table",
+                  "state": "done",
+                  "finished": "2026-12-31T15:16:14Z"
+                }
+              ],
+              "started": "2026-12-31T15:14:36Z",
+              "finished": "2026-12-31T15:17:49Z",
+              "report": "One place decides who may run a command and who may act on another person's value. The module's check passes with 1116 tests, and the API dump is unchanged since the stage before."
+            },
+            {
+              "id": "s4",
+              "name": "Proof",
+              "state": "done",
+              "rows": [
+                "abi-dump-and-version"
+              ],
+              "brief": "The two modules the change reaches, the API reference and the umbrella's jars pass with it",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "modules",
+                  "name": "check bottools-core and bottools-data-sqlite",
+                  "state": "done",
+                  "finished": "2026-12-31T15:18:16Z"
+                },
+                {
+                  "id": "reference",
+                  "name": "the umbrella's jars and the aggregated reference",
+                  "state": "done",
+                  "finished": "2026-12-31T15:18:54Z"
+                }
+              ],
+              "started": "2026-12-31T15:17:49Z",
+              "finished": "2026-12-31T15:18:54Z",
+              "report": "Both modules' checks, the umbrella's jars and the aggregated reference pass.",
+              "result": "passed"
+            }
+          ],
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-31T15:28:37Z",
+                "finished": "2026-12-31T15:39:13Z",
+                "report": "The review of the code's documentation gave six findings: four places where the KDoc says more than the code holds or leaves something out, and two line comments. They are being applied."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-31T15:39:13Z",
+                "finished": "2026-12-31T15:55:09Z",
+                "report": "The findings of both reviews are applied, comments and KDoc alone, and the checks of both modules, the umbrella's jars and the aggregated API reference pass with no warning."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-31T15:55:09Z",
+                "report": "The findings of both reviews are applied, comments and KDoc alone, and the checks of both modules, the umbrella's jars and the aggregated API reference pass with no warning."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-31T15:55:09Z",
+                "finished": "2026-12-31T18:27:02Z",
+                "report": "The dated notes are written, and the record of what was built and its consequences name them. The state boards are next."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-31T16:12:24Z",
+                "finished": "2026-12-31T16:16:19Z",
+                "report": "The README and the changelog say what the change brings. Whether dated notes are added to the phase design and to an earlier unit's consequences is still open; the state boards follow that decision."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-31T18:27:02Z",
+                "finished": "2026-12-31T18:47:41Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-31T18:47:41Z",
+                "finished": "2026-12-31T18:52:44Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-31T06:03:01Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-31T06:03:01Z",
+                "ended": "2026-12-31T06:25:38Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-31T06:03:01Z"
+                },
+                "detail": "Sized; the interview starts.",
+                "interview": [
+                  {
+                    "text": "When a plugin's own check refuses a person and the bot uses the library's English default messages, what does the person read?",
+                    "options": [
+                      "The refusal's one English sentence, written for that person",
+                      "A sentence for the person, beside a separate message for the log",
+                      "One fixed sentence of the library's; the refusal's own text is for the log alone"
+                    ],
+                    "answer": "The refusal's one English sentence, written for the person refused; the default messages show it for a kind they do not know.",
+                    "asked": "2026-12-31T06:25:38Z",
+                    "answered": "2026-12-31T13:57:47Z"
+                  },
+                  {
+                    "text": "When the lookup of a server's grants fails, is the person told what a person without a grant is told, or that it could not be checked?",
+                    "options": [
+                      "The same refusal as without a grant, naming the level needed",
+                      "A refusal of its own kind, saying it could not be checked and naming the level needed"
+                    ],
+                    "answer": "A refusal of its own kind: it says that it could not be checked and names the level needed.",
+                    "asked": "2026-12-31T06:25:38Z",
+                    "answered": "2026-12-31T13:57:47Z"
+                  }
+                ],
+                "held": true
+              },
+              {
+                "since": "2026-12-31T13:57:47Z",
+                "ended": "2026-12-31T14:01:26Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-31T13:57:47Z"
+                },
+                "detail": "A refusal carries one English sentence written for the person refused, which the default messages show for a kind they do not know. A failed lookup of grants is a refusal of its own kind: it says that it could not be checked and names the level needed.",
+                "interview": [
+                  {
+                    "text": "When a plugin's own check refuses a person and the bot uses the library's English default messages, what does the person read?",
+                    "options": [
+                      "The refusal's one English sentence, written for that person",
+                      "A sentence for the person, beside a separate message for the log",
+                      "One fixed sentence of the library's; the refusal's own text is for the log alone"
+                    ],
+                    "answer": "The refusal's one English sentence, written for the person refused; the default messages show it for a kind they do not know.",
+                    "asked": "2026-12-31T06:25:38Z",
+                    "answered": "2026-12-31T13:57:47Z"
+                  },
+                  {
+                    "text": "When the lookup of a server's grants fails, is the person told what a person without a grant is told, or that it could not be checked?",
+                    "options": [
+                      "The same refusal as without a grant, naming the level needed",
+                      "A refusal of its own kind, saying it could not be checked and naming the level needed"
+                    ],
+                    "answer": "A refusal of its own kind: it says that it could not be checked and names the level needed.",
+                    "asked": "2026-12-31T06:25:38Z",
+                    "answered": "2026-12-31T13:57:47Z"
+                  }
+                ]
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-31T14:01:26Z",
+                "ended": "2026-12-31T15:04:57Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-31T15:03:07Z"
+                },
+                "detail": "`consequences.md` records that nothing is published and nothing that runs today changes, that `command-checks` (#115) and `command-context` (#119) stop waiting, and which gaps stay until the dispatcher (#120) asks the decision.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-31T14:01:26Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-31T14:01:26Z",
+                      "finished": "2026-12-31T14:17:55Z",
+                      "report": "The design of this unit still fits the code and the four landed units, and what a refusal tells a person is settled."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-31T14:17:55Z",
+                      "finished": "2026-12-31T14:32:18Z",
+                      "report": "The plan is drafted in full: the question to a server's grants, what a refusal says, the decision itself with another person's value, four stages and 39 new test cases."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-31T14:32:18Z",
+                      "finished": "2026-12-31T14:53:00Z",
+                      "report": "The plan's main code was tried in a copy of the repository and holds; the check added the Experimental marker that was missing on the companion of AccessGrants, the check of bottools-data-sqlite to the runs, and a section on what was compiled.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-31T14:53:00Z",
+                      "finished": "2026-12-31T15:03:07Z",
+                      "report": "`consequences.md` records that nothing is published and nothing that runs today changes, that `command-checks` (#115) and `command-context` (#119) stop waiting, and which gaps stay until the dispatcher (#120) asks the decision."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-31T15:03:07Z",
+                      "finished": "2026-12-31T15:04:57Z",
+                      "report": "The plan is complete with no open consideration, and its main code has been compiled and run in a copy of the repository."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-31T15:04:57Z",
+                "ended": "2026-12-31T15:08:15Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-31T15:04:57Z"
+                },
+                "detail": "The plan is complete with no open consideration, and its main code has been compiled and run in a copy of the repository.",
+                "branch": "feat/issue-114-command-access"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-31T15:08:15Z",
+                "ended": "2026-12-31T15:22:06Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-31T15:18:54Z",
+                  "note": "s4 reported done; Quality Review next"
+                },
+                "detail": "Both modules' checks, the umbrella's jars and the aggregated reference pass.",
+                "stages": [
+                  {
+                    "id": "s1",
+                    "name": "The question to a server's grants",
+                    "state": "done",
+                    "rows": [
+                      "grants-seam"
+                    ],
+                    "brief": "What can be replaced is one question, has this server granted this command to this member, and by default the answer is no",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "request",
+                        "name": "what the question carries",
+                        "state": "done",
+                        "finished": "2026-12-31T15:11:24Z"
+                      },
+                      {
+                        "id": "grants",
+                        "name": "the question and its default",
+                        "state": "done",
+                        "finished": "2026-12-31T15:11:24Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "copies, equality, the default and an implementation by a lambda",
+                        "state": "done",
+                        "finished": "2026-12-31T15:11:24Z"
+                      }
+                    ],
+                    "started": "2026-12-31T15:08:15Z",
+                    "finished": "2026-12-31T15:12:42Z",
+                    "report": "A server's grants are asked one question, and the default answer is no. The module's check passes with 1084 tests, and the API dump is unchanged."
+                  },
+                  {
+                    "id": "s2",
+                    "name": "What a refusal says",
+                    "state": "done",
+                    "rows": [
+                      "the-decision",
+                      "the-refusal",
+                      "decision-table",
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "A refusal is a failure with one text for the person refused, and its kinds say what was missing",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "level",
+                        "name": "the Discord permission of each level, read by the registration too",
+                        "state": "done",
+                        "finished": "2026-12-31T15:13:08Z"
+                      },
+                      {
+                        "id": "refusal",
+                        "name": "the open class and its text",
+                        "state": "done",
+                        "finished": "2026-12-31T15:13:08Z"
+                      },
+                      {
+                        "id": "kinds",
+                        "name": "a level, a grant that could not be checked, a server, an own value",
+                        "state": "done",
+                        "finished": "2026-12-31T15:13:08Z"
+                      },
+                      {
+                        "id": "dump",
+                        "name": "the API dump with them",
+                        "state": "done",
+                        "finished": "2026-12-31T15:13:12Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "what a refusal carries, and the exact texts",
+                        "state": "done",
+                        "finished": "2026-12-31T15:13:30Z"
+                      }
+                    ],
+                    "started": "2026-12-31T15:12:42Z",
+                    "finished": "2026-12-31T15:14:36Z",
+                    "report": "A refusal carries one text for the person refused, in four kinds. The registration reads each level's permission from the level. The API dump gains its 24 planned lines, and both modules' checks pass, with 1095 tests in bottools-core."
+                  },
+                  {
+                    "id": "s3",
+                    "name": "Who may run a command",
+                    "state": "done",
+                    "rows": [
+                      "the-decision",
+                      "grants-seam",
+                      "another-persons-value",
+                      "decision-table",
+                      "three-grants",
+                      "readme-changelog"
+                    ],
+                    "brief": "One place decides from the command's access, the place and what the member holds there, for running a command and for another person's value",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "invoker",
+                        "name": "who asks, and where",
+                        "state": "done",
+                        "finished": "2026-12-31T15:16:14Z"
+                      },
+                      {
+                        "id": "run",
+                        "name": "the order of the decision",
+                        "state": "done",
+                        "finished": "2026-12-31T15:16:14Z"
+                      },
+                      {
+                        "id": "value",
+                        "name": "reading and changing another person's value",
+                        "state": "done",
+                        "finished": "2026-12-31T15:16:14Z"
+                      },
+                      {
+                        "id": "table",
+                        "name": "every case of both",
+                        "state": "done",
+                        "finished": "2026-12-31T15:16:14Z"
+                      },
+                      {
+                        "id": "grants",
+                        "name": "one that grants all, one that refuses all and one that fails",
+                        "state": "done",
+                        "finished": "2026-12-31T15:16:14Z"
+                      },
+                      {
+                        "id": "smoke",
+                        "name": "the gating cases",
+                        "state": "done",
+                        "finished": "2026-12-31T15:16:14Z"
+                      },
+                      {
+                        "id": "contributing",
+                        "name": "the module table",
+                        "state": "done",
+                        "finished": "2026-12-31T15:16:14Z"
+                      }
+                    ],
+                    "started": "2026-12-31T15:14:36Z",
+                    "finished": "2026-12-31T15:17:49Z",
+                    "report": "One place decides who may run a command and who may act on another person's value. The module's check passes with 1116 tests, and the API dump is unchanged since the stage before."
+                  },
+                  {
+                    "id": "s4",
+                    "name": "Proof",
+                    "state": "done",
+                    "rows": [
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "The two modules the change reaches, the API reference and the umbrella's jars pass with it",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "modules",
+                        "name": "check bottools-core and bottools-data-sqlite",
+                        "state": "done",
+                        "finished": "2026-12-31T15:18:16Z"
+                      },
+                      {
+                        "id": "reference",
+                        "name": "the umbrella's jars and the aggregated reference",
+                        "state": "done",
+                        "finished": "2026-12-31T15:18:54Z"
+                      }
+                    ],
+                    "started": "2026-12-31T15:17:49Z",
+                    "finished": "2026-12-31T15:18:54Z",
+                    "report": "Both modules' checks, the umbrella's jars and the aggregated reference pass.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-31T15:22:06Z",
+                "ended": "2026-12-31T15:28:33Z",
+                "endedBy": "qa-pass",
+                "to": "document",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-31T15:22:06Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "approved",
+                    "date": "2026-12-31",
+                    "at": "2026-12-31T15:28:33Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "document": [
+              {
+                "since": "2026-12-31T15:28:33Z",
+                "ended": "2026-12-31T16:16:19Z",
+                "endedBy": "halted",
+                "to": "document",
+                "event": {
+                  "name": "document",
+                  "at": "2026-12-31T16:16:19Z",
+                  "note": "4 of 7 stages done"
+                },
+                "detail": "The README and the changelog say what the change brings. Whether dated notes are added to the phase design and to an earlier unit's consequences is still open; the state boards follow that decision.",
+                "document": {
+                  "tasks": [
+                    {
+                      "id": "documentation-review",
+                      "name": "Documentation review",
+                      "state": "done",
+                      "started": "2026-12-31T15:28:37Z",
+                      "finished": "2026-12-31T15:39:13Z",
+                      "report": "The review of the code's documentation gave six findings: four places where the KDoc says more than the code holds or leaves something out, and two line comments. They are being applied."
+                    },
+                    {
+                      "id": "reconcile-documentation",
+                      "name": "Reconcile documentation",
+                      "state": "done",
+                      "started": "2026-12-31T15:39:13Z",
+                      "finished": "2026-12-31T15:55:09Z",
+                      "report": "The findings of both reviews are applied, comments and KDoc alone, and the checks of both modules, the umbrella's jars and the aggregated API reference pass with no warning."
+                    },
+                    {
+                      "id": "dokka-check",
+                      "name": "Dokka check",
+                      "state": "done",
+                      "finished": "2026-12-31T15:55:09Z",
+                      "report": "The findings of both reviews are applied, comments and KDoc alone, and the checks of both modules, the umbrella's jars and the aggregated API reference pass with no warning."
+                    },
+                    {
+                      "id": "reconcile-plan",
+                      "name": "Reconcile plan",
+                      "state": "current",
+                      "started": "2026-12-31T15:55:09Z"
+                    },
+                    {
+                      "id": "readme-changelog",
+                      "name": "README and CHANGELOG",
+                      "state": "done",
+                      "started": "2026-12-31T16:12:24Z",
+                      "finished": "2026-12-31T16:16:19Z",
+                      "report": "The README and the changelog say what the change brings. Whether dated notes are added to the phase design and to an earlier unit's consequences is still open; the state boards follow that decision."
+                    },
+                    {
+                      "id": "state-boards",
+                      "name": "State boards",
+                      "state": "todo"
+                    },
+                    {
+                      "id": "document-landing",
+                      "name": "Document commit",
+                      "state": "todo"
+                    }
+                  ]
+                },
+                "held": true,
+                "asked": [
+                  {
+                    "text": "Should three dated notes be added to documents outside this issue's folder, saying where what was built differs from them: two in the phase design (where the access decision stands, and the two added kinds of refusal) and one in the consequences of the command definition (no public reading of an access's level and lock was needed)?",
+                    "options": [
+                      "Add all three notes",
+                      "Add the two notes in the phase design only",
+                      "Add none"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-31T16:16:19Z",
+                    "answered": "2026-12-31T18:27:02Z"
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "the-decision": "The one decision who may run a command",
+            "grants-seam": "`AccessGrants` and its request",
+            "the-refusal": "`Denial`, the refusal as data",
+            "another-persons-value": "The question of acting on another person's value",
+            "decision-table": "The decision as a table",
+            "three-grants": "Three implementations of `AccessGrants`",
+            "readme-changelog": "The README and the changelog",
+            "abi-dump-and-version": "The ABI dump and the version"
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-31",
+              "trail": [
+                {
+                  "date": "2026-12-31",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-28",
+                  "label": "Research verified, in #5's run",
+                  "ref": "../research/README.md",
+                  "note": "written on this board at sized from #5's findings on who may run a command, architecture §7.5 and this unit's row in §13.1, and what #111 left to this unit; the code, the README, the changelog and the ABI dump are read as #113 left them"
+                }
+              ]
+            },
+            "remediation": {
+              "reconstructed": true,
+              "ended": null,
+              "trail": [],
+              "milestones": []
+            }
+          }
+        },
+        "tests": {
+          "base": "573d95927673237a825bdb1b2dfd5b354601c905",
+          "updated": "2026-12-31T15:28:33Z",
+          "added": [
+            {
+              "class": "AccessRequestTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/access/AccessRequestTest.kt",
+              "tests": 4,
+              "rows": [
+                "grants-seam"
+              ],
+              "stage": "s1",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              }
+            },
+            {
+              "class": "AccessGrantsTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/access/AccessGrantsTest.kt",
+              "tests": 3,
+              "rows": [
+                "grants-seam"
+              ],
+              "stage": "s1",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              }
+            },
+            {
+              "class": "DenialTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/check/DenialTest.kt",
+              "tests": 7,
+              "rows": [
+                "the-refusal"
+              ],
+              "stage": "s2",
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              }
+            },
+            {
+              "class": "DenialTextsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/check/DenialTextsDeterministicTest.kt",
+              "tests": 4,
+              "rows": [
+                "the-refusal",
+                "decision-table"
+              ],
+              "stage": "s2",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              }
+            },
+            {
+              "class": "AccessDecisionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/check/AccessDecisionTest.kt",
+              "tests": 14,
+              "rows": [
+                "the-decision",
+                "grants-seam",
+                "another-persons-value",
+                "three-grants"
+              ],
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              }
+            },
+            {
+              "class": "AccessDecisionDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/check/AccessDecisionDeterministicTest.kt",
+              "tests": 1,
+              "rows": [
+                "the-decision",
+                "decision-table"
+              ],
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              }
+            },
+            {
+              "class": "PersonalValueDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/check/PersonalValueDeterministicTest.kt",
+              "tests": 5,
+              "rows": [
+                "another-persons-value",
+                "decision-table"
+              ],
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              }
+            },
+            {
+              "class": "AccessGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/command/check/AccessGatingTest.kt",
+              "tests": 3,
+              "rows": [
+                "the-decision",
+                "another-persons-value",
+                "three-grants"
+              ],
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              }
+            }
+          ],
+          "amended": [],
+          "relevant": [
+            {
+              "class": "AccessTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/access/AccessTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              }
+            },
+            {
+              "class": "AccessCombinationDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/access/AccessCombinationDeterministicTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              }
+            },
+            {
+              "class": "CommandProjectionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/registration/CommandProjectionTest.kt",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              },
+              "rows": [
+                "the-decision"
+              ]
+            },
+            {
+              "class": "RegistrationJsonDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/registration/RegistrationJsonDeterministicTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              },
+              "rows": [
+                "the-decision"
+              ]
+            },
+            {
+              "class": "RegistrationGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/command/registration/RegistrationGatingTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              },
+              "rows": [
+                "the-decision"
+              ]
+            },
+            {
+              "class": "CommandClassesLinkageTest",
+              "module": "bottools-data-sqlite",
+              "testSet": "integration",
+              "path": "bottools-data-sqlite/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/CommandClassesLinkageTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T15:28:33Z"
+              }
+            }
+          ],
+          "other": {
+            "byModule": {
+              "bottools-stats": {
+                "integration": 1
+              },
+              "build-logic": {
+                "gating": 3,
+                "component": 6,
+                "integration": 8,
+                "deterministic": 2,
+                "e2e": 4,
+                "nonfunctional": 3
+              }
+            }
+          },
+          "rowNames": {
+            "the-decision": "The one decision who may run a command",
+            "grants-seam": "`AccessGrants` and its request",
+            "the-refusal": "`Denial`, the refusal as data",
+            "another-persons-value": "The question of acting on another person's value",
+            "decision-table": "The decision as a table",
+            "three-grants": "Three implementations of `AccessGrants`"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview · visit 1",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-31T06:03:01Z",
+              "to": "2026-12-31T06:25:38Z",
+              "ms": 1357000
+            },
+            {
+              "step": "interview",
+              "label": "Interview · visit 2",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-31T13:57:47Z",
+              "to": "2026-12-31T14:01:26Z",
+              "ms": 219000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-31T14:01:26Z",
+              "to": "2026-12-31T14:01:26Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-31T14:01:26Z",
+              "to": "2026-12-31T15:04:57Z",
+              "ms": 3811000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-31T15:04:57Z",
+              "to": "2026-12-31T15:08:15Z",
+              "ms": 198000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-31T15:08:15Z",
+              "to": "2026-12-31T15:22:06Z",
+              "ms": 831000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 50,
+              "from": "2026-12-31T15:22:06Z",
+              "to": "2026-12-31T15:28:33Z",
+              "ms": 387000
+            },
+            {
+              "step": "document",
+              "label": "Document · visit 1",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-31T15:28:33Z",
+              "to": "2026-12-31T16:16:19Z",
+              "ms": 2866000
+            }
+          ],
+          "activeMs": 9669000,
+          "untimed": 1,
+          "rows": 9,
+          "asBuilt": {
+            "as-planned": 8,
+            "amended": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "approved",
+              "at": "2026-12-31T15:28:33Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "route": null
+            }
+          ],
+          "sized": "2026-12-31T06:03:01Z",
+          "merged": null
         }
       },
       "gap": {
@@ -6348,8 +6827,17 @@
         "link": "architecture.md#75-access"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Filed as #114; its run has not started. It starts next."
+        "state": "complete",
+        "summary": "#114's run: the review approved; it is not merged yet.",
+        "changes": [
+          {
+            "what": "The decision and who asks it stand in `command.check`, beside the refusals. `Access`, `AccessGrants` and `AccessRequest` stand in `command.access`. The design has the decision in `command.access` too.",
+            "why": "The decision returns a `Denial`, and a `Denial` carries the `Access` that was needed. In `command.access` the two packages would use each other, which the design rules out.",
+            "when": "#114 plan",
+            "ref": "114-command-access/plan.md §5.3",
+            "link": "114-command-access/plan.md#53-where-the-decision-stands"
+          }
+        ]
       }
     },
     {
@@ -6409,7 +6897,7 @@
               "ref": "architecture.md#76-checks-and-messages",
               "heading": "7.6 Checks and messages",
               "paragraph": "Owns. The conditions besides access that refuse an invocation, the cooldown, the refusal as data, and the one interface that turns every refusal, failure and note into a message.",
-              "hash": "e676b8f20e31"
+              "hash": "7400c73f079f"
             }
           },
           {
@@ -6419,7 +6907,7 @@
               "ref": "architecture.md#76-checks-and-messages",
               "heading": "7.6 Checks and messages",
               "paragraph": "Owns. The conditions besides access that refuse an invocation, the cooldown, the refusal as data, and the one interface that turns every refusal, failure and note into a message.",
-              "hash": "e676b8f20e31"
+              "hash": "7400c73f079f"
             }
           },
           {
@@ -6429,7 +6917,7 @@
               "ref": "architecture.md#76-checks-and-messages",
               "heading": "7.6 Checks and messages",
               "paragraph": "Owns. The conditions besides access that refuse an invocation, the cooldown, the refusal as data, and the one interface that turns every refusal, failure and note into a message.",
-              "hash": "e676b8f20e31"
+              "hash": "7400c73f079f"
             }
           }
         ],
@@ -6555,7 +7043,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #116; its run has not started. It starts once #113 has landed."
+        "summary": "Filed as #116; its run has not started. No other unit blocks it."
       }
     },
     {
@@ -7696,7 +8184,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #126; its run has not started. It starts once #113, #121 and #122 have landed."
+        "summary": "Filed as #126; its run has not started. It starts once #121 and #122 have landed."
       }
     },
     {
@@ -7789,7 +8277,7 @@
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #127; its run has not started. It starts once #113, #121 and #122 have landed."
+        "summary": "Filed as #127; its run has not started. It starts once #121 and #122 have landed."
       }
     },
     {
@@ -8270,7 +8758,7 @@
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "command-model",
-        "summary": "The one way to open a definition, and what its freeze returns: an immutable tree, or every violation found at once. A violation names its plugin and, where it belongs to one, its command.",
+        "summary": "The one way to open a definition, and what its freeze returns: an immutable tree, or every violation found at once. A violation names its plugin and, where it belongs to one, its command. A description and the name of a choice are kept without the whitespace around them.",
         "link": "architecture.md#72-definitions"
       },
       {
@@ -8563,8 +9051,8 @@
       },
       {
         "unit": "command-registration",
-        "basis": "plan",
-        "summary": "`bottools-core` holds a definition to Discord's rules in the one pass of the freeze, and an internal function turns a tree into the data that registers its commands, with who sees each and where. A definition that Discord would refuse is refused with every problem at once, and a description and the name of a choice are kept without the spaces around them. No public signature changes, and the ABI dump stays at 1129 lines. `typed-paths` (#116), which waits for this unit alone, can start once it lands, and `context-menus` (#127) has to change the rule on repeated names and the path table together. Nothing is sent to Discord until the bot runtime (#7), and nothing is published.",
+        "basis": "as-built",
+        "summary": "`bottools-core` holds a definition to Discord's rules in the one pass of the freeze, and an internal function turns a tree into the data that registers its commands, with who sees each and where. A definition that Discord would refuse is refused with every problem at once, and a description and the name of a choice are kept without the whitespace around them. No public signature changes, and the ABI dump stays at 1129 lines. `typed-paths` (#116), which waited for this unit alone, can start. `context-menus` (#127) has to change the rule on repeated names and the path table together. Nothing is sent to Discord until the bot runtime (#7), and nothing is published.",
         "release": {
           "bump": "none",
           "version": "1.0.0-SNAPSHOT",
@@ -8572,7 +9060,46 @@
           "note": "`bottools-core` has never been released: the stricter definitions reach consumers with its first release, and this unit publishes nothing"
         },
         "source": "113-command-registration/consequences.md §1 to §6",
-        "link": "113-command-registration/consequences.md#1-published-artifacts"
+        "link": "113-command-registration/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "What is left out around a description and around the name of a choice is whitespace of every kind: tabs, line breaks and no-break spaces too. The planned consequences said \"spaces\".",
+            "why": "The trim behaves so. The documentation in the code, the changelog and the consequences now name it as it is.",
+            "when": "#113 landing",
+            "ref": "113-command-registration/final-implementation.md#the-kdoc-says-more"
+          },
+          {
+            "what": "The API reference of `CommandTreeBuilder.build` states each bound that a definition is held to, more than the plan's text gave.",
+            "why": "A consumer reads it without the plan, and finds there every bound that a refused definition can have broken.",
+            "when": "#113 landing",
+            "ref": "113-command-registration/final-implementation.md#the-kdoc-says-more"
+          },
+          {
+            "what": "Whoever moves JDA also moves the limits that the KDoc of `CommandTreeBuilder.build` states.",
+            "why": "The rules take most of their limits from JDA's constants, and the KDoc states the same numbers in words.",
+            "when": "#113 landing",
+            "ref": "113-command-registration/consequences.md#6-follow-ups"
+          },
+          {
+            "what": "`bottools-core` gains 57 test cases, not 56.",
+            "why": "One case was added in answer to Quality Review 1. It holds the limit of 8,000 characters for the choices that a parser reads and for those of a number option.",
+            "when": "#113 landing",
+            "ref": "113-command-registration/final-implementation.md#the-tests-hold-more-than-the-plan-lists"
+          }
+        ]
+      },
+      {
+        "unit": "command-access",
+        "basis": "plan",
+        "summary": "`bottools-core` gains one internal decision of who may run a command and who may act on another person's value. In public it gains `Denial` with four kinds, and `AccessGrants` with `AccessRequest`, Experimental, the one question an application can replace, which can only add access. The ABI dump grows from 1129 to 1153 lines and no line changes. `command-checks` (#115) and `command-context` (#119), which this unit alone still blocks, can start once it lands. The permission system (#131) has to look at whose value a request names. Nothing asks the decision until `command-dispatcher` (#120), and nothing is published.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "`bottools-core` has never been released: the refusal and the question to the grants reach consumers with its first release, and this unit publishes nothing"
+        },
+        "source": "114-command-access/consequences.md §1 to §6",
+        "link": "114-command-access/consequences.md#1-published-artifacts"
       }
     ],
     "changes": [
@@ -8647,6 +9174,15 @@
         "what": "Every module's API reference shows its protected members, and each of them needs its KDoc.",
         "why": "An open class is used through `add`, `settings` and `handle`, which are protected, so its page would leave them out. The design did not name it.",
         "ref": "112-command-classes/plan.md#510-the-api-reference"
+      },
+      {
+        "unit": "command-registration",
+        "when": "#113 landing",
+        "entry": "api.1",
+        "system": "command-model",
+        "what": "A description and the name of a choice are kept without the whitespace around them, and Discord's lengths hold for what is left.",
+        "why": "The design gives the lengths and says nothing of whitespace around a text. It carries a dated note of 2026-12-31 on it.",
+        "ref": "architecture.md#74-registration"
       }
     ],
     "source": "consequences.md",
@@ -8927,6 +9463,10 @@
       {
         "what": "The follow-up on the permission system said it was not filed yet. It is #131, filed on 2026-12-28 and blocked by #120.",
         "when": "2026-12-29"
+      },
+      {
+        "what": "The place of `command-access` (#114) was given as `command.access` alone. It names `command.check` too, where the decision and the refusals stand as built.",
+        "when": "2026-12-31"
       }
     ]
   },

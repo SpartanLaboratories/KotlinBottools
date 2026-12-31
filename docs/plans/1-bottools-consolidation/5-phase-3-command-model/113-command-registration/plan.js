@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Registration",
   "issueTitle": "Phase 3 · 4 — Registration: Discord's rules as violations, and the projection to JDA's command data",
   "function": "A command tree that Discord would refuse can be built today, and nothing turns a tree into what JDA registers. The freeze applies the command model's own rules alone, so a name, a text or a count outside Discord's limits passes it. The old library builds JDA's command data inside each command, where JDA throws at the first fault it meets. This run adds Discord's rules to the one pass of the freeze, each broken rule a violation beside the model's, and an internal pure projection from the finished tree to JDA's `CommandData`, with the default permission, the contexts and the installation type of each top-level command. The result is compared with hand-reviewed JSON, and between the two styles of definition. Unit 4 of #5, the command model, with the version kept at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-31T00:13:28Z",
   "parent": {
     "issue": 5,
@@ -23,7 +23,610 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "0771ed0244acd3431dbe8b65117406d5e6e0f8e7",
     "date": "2026-12-30"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "f6d7f94ebf20c86d4dcfcc38ccfb242213492b72",
+    "merge": "f6d7f94ebf20c86d4dcfcc38ccfb242213492b72",
+    "pr": 142,
+    "date": "2026-12-31",
+    "at": "2026-12-31T05:42:35Z",
+    "footprint": {
+      "computed": {
+        "base": "0771ed0",
+        "merge": "f6d7f94",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 101,
+        "add": 30676,
+        "del": 5063,
+        "byKind": {
+          "code": {
+            "files": 13,
+            "add": 446,
+            "del": 17
+          },
+          "tests": {
+            "files": 18,
+            "add": 1256,
+            "del": 31
+          },
+          "documents": {
+            "files": 46,
+            "add": 2829,
+            "del": 6
+          },
+          "boards": {
+            "files": 24,
+            "add": 26145,
+            "del": 5009
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 67,
+          "add": 28954,
+          "del": 5009,
+          "kinds": {
+            "documents": 2809,
+            "boards": 31154
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 58,
+              "add": 28202,
+              "del": 4505,
+              "kinds": {
+                "documents": 2809,
+                "boards": 29898
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 55,
+                  "add": 27623,
+                  "del": 4367,
+                  "kinds": {
+                    "documents": 2809,
+                    "boards": 29181
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/",
+                      "files": 52,
+                      "add": 27131,
+                      "del": 4327,
+                      "kinds": {
+                        "documents": 2809,
+                        "boards": 28649
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 9,
+              "add": 752,
+              "del": 504,
+              "kinds": {
+                "boards": 1256
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/command-model/",
+                  "files": 4,
+                  "add": 668,
+                  "del": 432,
+                  "kinds": {
+                    "boards": 1100
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 31,
+          "add": 1702,
+          "del": 48,
+          "kinds": {
+            "code": 463,
+            "tests": 1287
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 31,
+              "add": 1702,
+              "del": 48,
+              "kinds": {
+                "code": 463,
+                "tests": 1287
+              },
+              "system": null,
+              "systems": 1,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 18,
+                  "add": 1256,
+                  "del": 31,
+                  "kinds": {
+                    "tests": 1287
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 15,
+                      "add": 1063,
+                      "del": 31,
+                      "kinds": {
+                        "tests": 1094
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "bottools-core/src/test/resources/",
+                      "files": 3,
+                      "add": 193,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 193
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 13,
+                  "add": 446,
+                  "del": 17,
+                  "kinds": {
+                    "code": 463
+                  },
+                  "system": "command-model",
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 13,
+                      "add": 446,
+                      "del": 17,
+                      "kinds": {
+                        "code": 463
+                      },
+                      "system": "command-model"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/dashboard.html",
+          "add": 9094,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/plan.js",
+          "add": 3297,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/plan.json",
+          "add": 3294,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/dashboard.html",
+          "add": 1454,
+          "del": 1117,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/plan.js",
+          "add": 1352,
+          "del": 1083,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/plan.json",
+          "add": 1352,
+          "del": 1083,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/dashboard.html",
+          "add": 1493,
+          "del": 348,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/plan.js",
+          "add": 1493,
+          "del": 348,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/plan.json",
+          "add": 1493,
+          "del": 348,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/plan.md",
+          "add": 1242,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/command-model/index.html",
+          "add": 334,
+          "del": 216,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/command-model/content.json",
+          "add": 308,
+          "del": 200,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 228,
+          "del": 32,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 193,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 193,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 193,
+          "del": 46,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/consequences.md",
+          "add": 220,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/final-implementation.md",
+          "add": 198,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/DiscordOptionRulesTest.kt",
+          "add": 182,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/definition/DiscordTextsDeterministicTest.kt",
+          "add": 159,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/registration/RegistrationJsonDeterministicTest.kt",
+          "add": 157,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/DiscordRulesTest.kt",
+          "add": 156,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/registration/CommandProjection.kt",
+          "add": 136,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 132,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 132,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/registration/CommandProjectionTest.kt",
+          "add": 133,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/DiscordOptionRules.kt",
+          "add": 119,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "bottools-core/src/test/resources/registration/options.json",
+          "add": 117,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/command/definition/DiscordRulesJdaIntegrationTest.kt",
+          "add": 94,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 42,
+          "del": 36,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/DiscordRules.kt",
+          "add": 71,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/command/registration/RegistrationGatingTest.kt",
+          "add": 66,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/bluf-files/README.md",
+          "add": 62,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/DiscordTexts.kt",
+          "add": 61,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 26,
+          "del": 20,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/DefinitionStylesTest.kt",
+          "add": 34,
+          "del": 11,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/resources/registration/access.json",
+          "add": 38,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/resources/registration/groups.json",
+          "add": 38,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/bluf-files/src/stage-2/2-DiscordOptionRules.md",
+          "add": 35,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/bluf-files/src/stage-3/3-CommandProjection.md",
+          "add": 35,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/bluf-files/src/stage-1/1-Choice.md",
+          "add": 33,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/bluf-files/src/stage-2/2-CommandTreeBuilder.md",
+          "add": 33,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/bluf-files/src/stage-2/2-DiscordRules.md",
+          "add": 33,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/bluf-files/src/stage-2/2-DiscordTexts.md",
+          "add": 33,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/bluf-files/src/stage-1/1-CommandNode.md",
+          "add": 32,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/bluf-files/test/stage-2/2-DiscordRulesTest.md",
+          "add": 32,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/bluf-files/test/stage-2/2-DiscordTextsDeterministicTest.md",
+          "add": 32,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/bluf-files/test/stage-3/3-DiscordRulesJdaIntegrationTest.md",
+          "add": 32,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/bluf-files/test/stage-3/3-RegistrationJsonDeterministicTest.md",
+          "add": 32,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/bluf-files/test/stage-4/4-DefinitionStylesTest.md",
+          "add": 32,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 51,
+        "add": 896,
+        "del": 75
+      }
+    }
+  },
   "systems": [
     {
       "slug": "command-model",
@@ -35,10 +638,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-31T04:23:09Z",
-    "updated": "2026-12-31T05:31:38Z",
-    "detail": "Document: 8 of 8 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-31T05:46:40Z",
+    "updated": "2026-12-31T05:46:40Z",
+    "detail": "Landed in PR #142.",
     "steps": [
       "sizing",
       "interview",
@@ -53,9 +656,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -282,9 +883,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-31T05:31:38Z",
-      "note": "8 of 8 stages done"
+      "name": "landed",
+      "at": "2026-12-31T05:46:40Z"
     },
     "history": {
       "sizing": [
@@ -695,6 +1295,112 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-31T04:23:09Z",
+          "ended": "2026-12-31T05:33:53Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-31T05:31:38Z",
+            "note": "8 of 8 stages done"
+          },
+          "detail": "Document: 8 of 8 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-31T04:23:09Z",
+                "finished": "2026-12-31T04:32:39Z",
+                "report": "The review found 7 places where the documentation in the code is unclear or says less than the code does. Their wording is being corrected; the code itself does not change."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile the documentation",
+                "state": "done",
+                "started": "2026-12-31T04:32:39Z",
+                "finished": "2026-12-31T04:48:51Z",
+                "report": "The documentation in the code is corrected in 13 files, a second review's 5 small notes included, and the API reference builds with no warning. All 1077 tests of bottools-core pass. The plan is being compared with what was built."
+              },
+              {
+                "id": "dokka-check",
+                "name": "API reference check",
+                "state": "done",
+                "finished": "2026-12-31T04:48:51Z",
+                "report": "The documentation in the code is corrected in 13 files, a second review's 5 small notes included, and the API reference builds with no warning. All 1077 tests of bottools-core pass. The plan is being compared with what was built."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile the plan",
+                "state": "done",
+                "started": "2026-12-31T04:48:51Z",
+                "finished": "2026-12-31T05:13:40Z",
+                "report": "The record of what was built is written. The build matches the plan in behaviour; the tests, the documentation in the code and the comments hold more than the plan lists. No open point is left."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-31T05:13:40Z",
+                "finished": "2026-12-31T05:14:51Z",
+                "report": "Two rows have their outcome. readme-changelog: the README says that nothing registers or runs a command yet and that a failed build also names what Discord would refuse; the changelog has one entry under Unreleased, with no version change. what-builds-on-the-registration: #116, #126 and #127 build on this unit; #127 has to let a menu entry and a slash command share a name, in two places at once; #7 makes the first registration with Discord and settles the five assumptions that need its answer. The issue's 34 pages are being written."
+              },
+              {
+                "id": "bluf-files",
+                "name": "BLUF files",
+                "state": "done",
+                "started": "2026-12-31T05:14:51Z",
+                "finished": "2026-12-31T05:18:12Z",
+                "report": "The issue's 34 pages are written and linked from the plan. Every link in them resolves. The state boards come next."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-31T05:18:12Z",
+                "finished": "2026-12-31T05:26:13Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-31T05:26:13Z",
+                "finished": "2026-12-31T05:31:38Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-31T05:33:53Z",
+          "ended": "2026-12-31T05:34:51Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-31T05:33:53Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-31T05:34:51Z",
+          "ended": "2026-12-31T05:46:40Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-31T05:43:49Z"
+          },
+          "detail": "Landed in PR #142."
+        }
       ]
     },
     "next": null,
@@ -820,6 +1526,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-31",
       "ref": "plan.md",
       "note": "five stages, from the texts without the spaces around them to one that proves the modules and the API reference, with the consequences; the plan settles the two options left open, the package of the rules and the comparison as structures, and adds the options it weighed on the patterns of a name, the place where a text is trimmed, the order of options, the projection and the guards of the expected files"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-31",
+      "ref": "PR #142",
+      "note": "merged as f6d7f94"
     }
   ],
   "trail": [
@@ -958,6 +1671,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-31",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-31",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-31",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-31",
+      "column": "built",
+      "label": "Landed in PR #142, merge f6d7f94",
+      "ref": "PR #142"
     }
   ],
   "rows": [
@@ -1013,68 +1742,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#55-names"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`DISCORD_RULES` was added to the one pass of the freeze, which gives a violation for each thing that Discord would refuse.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The pass was given the model's rules first and Discord's after them, and one test case holds that order at one command.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The rules were written in `command.definition`: `DiscordTexts.kt`, `DiscordRules.kt` and `DiscordOptionRules.kt`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A name was given up to three messages, for its length, its characters and its case. It stays as it was declared.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Both patterns were kept, each as its source writes it, and a name has to match the two.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`NodeFacts` was built to trim the description of a command and of a group, in both styles.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The length of a description was limited to 1 to 100 characters, counted in code points. A blank one is reported with a length of 0.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each command or group at the top after the hundredth is reported with its number, counted over all plugins.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A group of more than 25 commands and groups is reported with how many it holds, at either level.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The size of a command at the top was built as the sum of the names, descriptions and values in it. 8,000 is taken, and 8,001 is reported.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of `nameProblems` gives the order of the problems of a name, and says that a name which Discord takes has none.",
-            "why": "The later units that build on this internal function read it there.",
-            "when": "Implementation, stage `s2`",
-            "ref": "9018eae",
-            "link": "final-implementation.md#the-kdoc-says-more"
-          },
-          {
-            "what": "The KDoc and the comments of `DiscordTexts.kt` and `DiscordRules.kt` also say that a description is measured as it is given, how the characters of an emoji are counted, which characters JDA takes in a name, and why the limit on options holds for a group.",
-            "why": "The later units that build on these internal functions read them there.",
-            "when": "Document, reconciling the documentation",
-            "ref": "f89b3b3",
-            "link": "final-implementation.md#the-kdoc-says-more"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1234,6 +1901,68 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §3, §5.2 to §5.6, §6.2 to §6.4, §6.6, §8.2 to §8.4, §9",
         "link": "plan.md#54-the-rules"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`DISCORD_RULES` was added to the one pass of the freeze, which gives a violation for each thing that Discord would refuse.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The pass was given the model's rules first and Discord's after them, and one test case holds that order at one command.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The rules were written in `command.definition`: `DiscordTexts.kt`, `DiscordRules.kt` and `DiscordOptionRules.kt`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A name was given up to three messages, for its length, its characters and its case. It stays as it was declared.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Both patterns were kept, each as its source writes it, and a name has to match the two.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`NodeFacts` was built to trim the description of a command and of a group, in both styles.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The length of a description was limited to 1 to 100 characters, counted in code points. A blank one is reported with a length of 0.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each command or group at the top after the hundredth is reported with its number, counted over all plugins.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A group of more than 25 commands and groups is reported with how many it holds, at either level.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The size of a command at the top was built as the sum of the names, descriptions and values in it. 8,000 is taken, and 8,001 is reported.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of `nameProblems` gives the order of the problems of a name, and says that a name which Discord takes has none.",
+            "why": "The later units that build on this internal function read it there.",
+            "when": "Implementation, stage `s2`",
+            "ref": "9018eae",
+            "link": "final-implementation.md#the-kdoc-says-more"
+          },
+          {
+            "what": "The KDoc and the comments of `DiscordTexts.kt` and `DiscordRules.kt` also say that a description is measured as it is given, how the characters of an emoji are counted, which characters JDA takes in a name, and why the limit on options holds for a group.",
+            "why": "The later units that build on these internal functions read them there.",
+            "when": "Document, reconciling the documentation",
+            "ref": "f89b3b3",
+            "link": "final-implementation.md#the-kdoc-says-more"
+          }
+        ]
       }
     },
     {
@@ -1296,68 +2025,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#57-the-options-of-a-command"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "A command with more than 25 options is reported with how many it has.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each required option after the first that is not required is reported by its name. The order of the options stays as declared.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A length or a range that is empty is reported as one that holds nothing, and as nothing else. A range with `NaN` counts as empty.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A length was limited to 0 to 6000 with an end of 1 or more, a range to the numbers Discord takes, and the kinds of a channel to those a server has.",
-            "state": "as-planned"
-          },
-          {
-            "text": "An option with more than 25 choices is reported with how many it has.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`Choice` was built to trim its name, so a choice declared with spaces around `Red` is found by a typed `Red` or `red`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The length of a choice's name was limited to 1 to 100 characters after the trim. A blank one is reported with a length of 0.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A choice with the name of an earlier one, in any ASCII case, is reported with the numbers of both.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The text of a choice was limited to 1 to 100 characters as written. It is not measured where a parser reads the value, because Discord is given the name there.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A choice whose value its own option would refuse is reported by its number, and the message does not hold the value.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "A comment in `DiscordOptionRules.kt` says why one message serves the ranges of whole numbers and of other numbers.",
-            "why": "It says why its line is as it is.",
-            "when": "Implementation, stage `s2`",
-            "ref": "9018eae",
-            "link": "final-implementation.md#the-comments-say-more"
-          },
-          {
-            "what": "A comment in `DiscordOptionRules.kt` says why the value of a choice is not measured where a parser reads it.",
-            "why": "It says why its line is as it is.",
-            "when": "Document, reconciling the documentation",
-            "ref": "f89b3b3",
-            "link": "final-implementation.md#the-comments-say-more"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1518,6 +2185,68 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.2, §5.4, §5.7, §6.1, §6.5, §6.6, §8.3, §8.4, §9",
         "link": "plan.md#57-the-options-of-a-command"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "A command with more than 25 options is reported with how many it has.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each required option after the first that is not required is reported by its name. The order of the options stays as declared.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A length or a range that is empty is reported as one that holds nothing, and as nothing else. A range with `NaN` counts as empty.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A length was limited to 0 to 6000 with an end of 1 or more, a range to the numbers Discord takes, and the kinds of a channel to those a server has.",
+            "state": "as-planned"
+          },
+          {
+            "text": "An option with more than 25 choices is reported with how many it has.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`Choice` was built to trim its name, so a choice declared with spaces around `Red` is found by a typed `Red` or `red`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The length of a choice's name was limited to 1 to 100 characters after the trim. A blank one is reported with a length of 0.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A choice with the name of an earlier one, in any ASCII case, is reported with the numbers of both.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The text of a choice was limited to 1 to 100 characters as written. It is not measured where a parser reads the value, because Discord is given the name there.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A choice whose value its own option would refuse is reported by its number, and the message does not hold the value.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "A comment in `DiscordOptionRules.kt` says why one message serves the ranges of whole numbers and of other numbers.",
+            "why": "It says why its line is as it is.",
+            "when": "Implementation, stage `s2`",
+            "ref": "9018eae",
+            "link": "final-implementation.md#the-comments-say-more"
+          },
+          {
+            "what": "A comment in `DiscordOptionRules.kt` says why the value of a choice is not measured where a parser reads it.",
+            "why": "It says why its line is as it is.",
+            "when": "Document, reconciling the documentation",
+            "ref": "f89b3b3",
+            "link": "final-implementation.md#the-comments-say-more"
+          }
+        ]
       }
     },
     {
@@ -1598,41 +2327,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#510-an-options-data"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`CommandTree.toCommandData()` was built as one internal function in `CommandProjection.kt`. It reads the tree alone, and each call makes data of its own.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The three were set on each command at the top, from the leaves under it, with none left to a default of JDA.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each child of a group was added by a call of its own, so commands and groups keep the order they were declared in.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The bounds were added only to an option with no choices. A shortest length of 0 is left out, because JDA does not take it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The value of such a choice was set to its name. A text option gives the text of the choice, a number option its number.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The comments of `CommandProjection.kt` say more than the plan's: why the children of a group are added one at a time, why the bounds are left out beside choices, and why the value of a choice has no other type than a text or a number.",
-            "why": "Each says why its line is as it is.",
-            "when": "Implementation, stage `s3`",
-            "ref": "b9b11c6",
-            "link": "final-implementation.md#the-comments-say-more"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1722,6 +2416,41 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §3, §5.8, §5.10, §5.16, §6.7, §8.2 to §8.4, §11",
         "link": "plan.md#58-the-projection"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`CommandTree.toCommandData()` was built as one internal function in `CommandProjection.kt`. It reads the tree alone, and each call makes data of its own.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The three were set on each command at the top, from the leaves under it, with none left to a default of JDA.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each child of a group was added by a call of its own, so commands and groups keep the order they were declared in.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The bounds were added only to an option with no choices. A shortest length of 0 is left out, because JDA does not take it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The value of such a choice was set to its name. A text option gives the text of the choice, a number option its number.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The comments of `CommandProjection.kt` say more than the plan's: why the children of a group are added one at a time, why the bounds are left out beside choices, and why the value of a choice has no other type than a text or a number.",
+            "why": "Each says why its line is as it is.",
+            "when": "Implementation, stage `s3`",
+            "ref": "b9b11c6",
+            "link": "final-implementation.md#the-comments-say-more"
+          }
+        ]
       }
     },
     {
@@ -1775,40 +2504,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The lowest level among the leaves was taken: none for everyone, Manage Server for a manager and Administrator for an administrator.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each default was given one permission at most.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The projection was built to read the level alone. One test case holds that a lock leaves the default as it was.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The contexts were derived from all the leaves. One leaf that everyone may run anywhere opens the whole command to direct messages.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The server was set as the one installation type of every command.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The smoke test of the registration, in `RegistrationGatingTest`, also checks that a group for managers is shown to those with Manage Server and stands in servers alone.",
-            "why": "The planned case states a level and never looks at it.",
-            "when": "Correction, answering Quality Review 1",
-            "ref": "bfa2161"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1894,6 +2589,40 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.9, §6.7, §8.3, §8.4, §9",
         "link": "plan.md#59-who-sees-a-command-and-where"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The lowest level among the leaves was taken: none for everyone, Manage Server for a manager and Administrator for an administrator.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each default was given one permission at most.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The projection was built to read the level alone. One test case holds that a lock leaves the default as it was.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The contexts were derived from all the leaves. One leaf that everyone may run anywhere opens the whole command to direct messages.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The server was set as the one installation type of every command.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The smoke test of the registration, in `RegistrationGatingTest`, also checks that a group for managers is shown to those with Manage Server and stands in servers alone.",
+            "why": "The planned case states a level and never looks at it.",
+            "when": "Correction, answering Quality Review 1",
+            "ref": "bfa2161"
+          }
+        ]
       }
     },
     {
@@ -1922,42 +2651,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#132-the-contracts-between-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`DiscordRulesTest` was written with 9 cases on commands and groups, one more than planned, and `DiscordOptionRulesTest` with 15 on options and choices. One case of `DefinitionRulesTest` now expects an upper-case name to be refused.",
-            "state": "amended"
-          },
-          {
-            "text": "`DiscordTextsDeterministicTest` was written with 14 cases, which hold the messages and their order.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`DiscordRulesJdaIntegrationTest` was given each code point that the rules take, more than 100,000, and JDA keeps each as the name of a command.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Its second case was given a tree of 100 commands with names, texts, options, choices and bounds at their limits, some of the texts in characters outside Unicode's basic plane. JDA takes all of it.",
-            "state": "amended"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`DiscordRulesTest` has 9 cases, not 8, so `bottools-core` runs 1077 tests and not 1076. The one more holds the limit of 8,000 characters for choices that a parser reads and for a choice of a number option.",
-            "why": "The planned case counts the choices of a text and of a whole number alone.",
-            "when": "Correction, answering Quality Review 1",
-            "ref": "bfa2161"
-          },
-          {
-            "what": "In the case of `DiscordRulesJdaIntegrationTest` at every limit, a command's name and description, and the name and value of a choice, are made of characters outside Unicode's basic plane. Another of the 25 choices has a single space as its value.",
-            "why": "The planned texts hold no such character.",
-            "when": "Correction, answering Quality Review 1",
-            "ref": "bfa2161"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2038,6 +2731,42 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §2.3, §6, §8.1, §8.3 to §8.5, §8.7, §9",
         "link": "plan.md#83-component-set"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`DiscordRulesTest` was written with 9 cases on commands and groups, one more than planned, and `DiscordOptionRulesTest` with 15 on options and choices. One case of `DefinitionRulesTest` now expects an upper-case name to be refused.",
+            "state": "amended"
+          },
+          {
+            "text": "`DiscordTextsDeterministicTest` was written with 14 cases, which hold the messages and their order.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`DiscordRulesJdaIntegrationTest` was given each code point that the rules take, more than 100,000, and JDA keeps each as the name of a command.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Its second case was given a tree of 100 commands with names, texts, options, choices and bounds at their limits, some of the texts in characters outside Unicode's basic plane. JDA takes all of it.",
+            "state": "amended"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`DiscordRulesTest` has 9 cases, not 8, so `bottools-core` runs 1077 tests and not 1076. The one more holds the limit of 8,000 characters for choices that a parser reads and for a choice of a number option.",
+            "why": "The planned case counts the choices of a text and of a whole number alone.",
+            "when": "Correction, answering Quality Review 1",
+            "ref": "bfa2161"
+          },
+          {
+            "what": "In the case of `DiscordRulesJdaIntegrationTest` at every limit, a command's name and description, and the name and value of a choice, are made of characters outside Unicode's basic plane. Another of the 25 choices has a single space as its value.",
+            "why": "The planned texts hold no such character.",
+            "when": "Correction, answering Quality Review 1",
+            "ref": "bfa2161"
+          }
+        ]
       }
     },
     {
@@ -2107,32 +2836,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#511-the-expected-files-and-the-comparison"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`RegistrationJsonDeterministicTest` was written with a case for each of `options.json`, `groups.json` and `access.json`. Both sides are read as what JDA would send.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The three files were written by hand, and the contributing guide now asks for it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A command of a file that leaves out one of the three was made to fail the test, before the comparison.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each key of a file, at any depth, was held to what JDA writes at that place. Two commands of one type and name in a file fail too.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The two sides were compared as JDA's own text, with no step that makes numbers alike. The bounds and choices of number options stand with a decimal point in the file.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2220,6 +2923,32 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §2.2, §2.3, §5.11, §8.1, §8.4",
         "link": "plan.md#511-the-expected-files-and-the-comparison"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`RegistrationJsonDeterministicTest` was written with a case for each of `options.json`, `groups.json` and `access.json`. Both sides are read as what JDA would send.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The three files were written by hand, and the contributing guide now asks for it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A command of a file that leaves out one of the three was made to fail the test, before the comparison.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each key of a file, at any depth, was held to what JDA writes at that place. Two commands of one type and name in a file fail too.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The two sides were compared as JDA's own text, with no step that makes numbers alike. The bounds and choices of number options stand with a decimal point in the file.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2249,29 +2978,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#73-the-open-command-classes"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The helper of `DefinitionStylesTest` became `assertSameInBoth`, which also compares what each style would send to Discord. Its seven cases took the comparison, and the two styles are alike in each.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A control was added in which another name, description, level, option, place of use or order of a group's commands gives another registration.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The comment on the class `Leaf` of `DefinitionStylesTest` says that it is the class form of the command that `plainLeaf` declares in a block.",
-            "why": "It says what the class stands for.",
-            "when": "Document, reconciling the documentation",
-            "ref": "f89b3b3",
-            "link": "final-implementation.md#the-comments-say-more"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2325,6 +3031,29 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.12, §8.3",
         "link": "plan.md#512-both-styles-registered-alike"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The helper of `DefinitionStylesTest` became `assertSameInBoth`, which also compares what each style would send to Discord. Its seven cases took the comparison, and the two styles are alike in each.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A control was added in which another name, description, level, option, place of use or order of a group's commands gives another registration.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The comment on the class `Leaf` of `DefinitionStylesTest` says that it is the class form of the command that `plainLeaf` declares in a block.",
+            "why": "It says what the class stands for.",
+            "when": "Document, reconciling the documentation",
+            "ref": "f89b3b3",
+            "link": "final-implementation.md#the-comments-say-more"
+          }
+        ]
       }
     },
     {
@@ -2353,44 +3082,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The README was changed to say that nothing registers or runs a command yet.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The README was given the words \"what Discord itself would refuse included\" after the problems that a `CommandDefinitionFailure` holds.",
-            "state": "as-planned"
-          },
-          {
-            "text": "One entry was added under Unreleased. It names Discord's rules as the third part of the command model, lists what `build` refuses, and says that nothing sends the registration to Discord yet.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The contributing guide was given the rule that the expected files are written by hand from Discord's documentation, and what each command in them states.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The changelog differs from the plan's text in two places. It says \"whitespace\" where the plan says \"spaces\", and it says that a length or a range can hold nothing, but not that a kind of channel can.",
-            "why": "Tabs, line breaks and no-break spaces are left out too, and a channel option that states no kind is taken.",
-            "when": "Document, the README and the changelog",
-            "ref": "d32c0a9",
-            "link": "final-implementation.md#the-kdoc-says-more"
-          },
-          {
-            "what": "The KDoc of `CommandTreeBuilder.build` states each bound a definition is held to, and that of `CommandTree.toCommandData` says who is shown a command and where. Both say more than the plan's text. What is left out around a text is \"whitespace\" there, and at the texts of a choice, an option and a command, where the plan says \"spaces\".",
-            "why": "A consumer reads the API reference without the plan, and finds there every bound that a refused definition can have broken.",
-            "when": "Document, reconciling the documentation",
-            "ref": "f89b3b3",
-            "link": "final-implementation.md#the-kdoc-says-more"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2473,6 +3164,44 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.14, §6.8, §7, §11",
         "link": "plan.md#68-readme-changelog-and-contributing"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The README was changed to say that nothing registers or runs a command yet.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The README was given the words \"what Discord itself would refuse included\" after the problems that a `CommandDefinitionFailure` holds.",
+            "state": "as-planned"
+          },
+          {
+            "text": "One entry was added under Unreleased. It names Discord's rules as the third part of the command model, lists what `build` refuses, and says that nothing sends the registration to Discord yet.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The contributing guide was given the rule that the expected files are written by hand from Discord's documentation, and what each command in them states.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The changelog differs from the plan's text in two places. It says \"whitespace\" where the plan says \"spaces\", and it says that a length or a range can hold nothing, but not that a kind of channel can.",
+            "why": "Tabs, line breaks and no-break spaces are left out too, and a channel option that states no kind is taken.",
+            "when": "Document, the README and the changelog",
+            "ref": "d32c0a9",
+            "link": "final-implementation.md#the-kdoc-says-more"
+          },
+          {
+            "what": "The KDoc of `CommandTreeBuilder.build` states each bound a definition is held to, and that of `CommandTree.toCommandData` says who is shown a command and where. Both say more than the plan's text. What is left out around a text is \"whitespace\" there, and at the texts of a choice, an option and a command, where the plan says \"spaces\".",
+            "why": "A consumer reads the API reference without the plan, and finds there every bound that a refused definition can have broken.",
+            "when": "Document, reconciling the documentation",
+            "ref": "f89b3b3",
+            "link": "final-implementation.md#the-kdoc-says-more"
+          }
+        ]
       }
     },
     {
@@ -2502,20 +3231,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#74-registration"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The ABI dump stayed at 1129 lines, and no line of it changed. The rules and the projection are internal, and no public signature changed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The version stayed `1.0.0-SNAPSHOT`, and nothing was published.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2563,6 +3278,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §5.13, §6.9, §8.7",
         "link": "plan.md#69-the-abi-dump-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The ABI dump stayed at 1129 lines, and no line of it changed. The rules and the projection are internal, and no public signature changed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The version stayed `1.0.0-SNAPSHOT`, and nothing was published.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2592,66 +3321,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#133-which-unit-meets-which-criterion"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "No call that sends the registration was added. #7 makes the first one, and it settles the five assumptions that need an answer from Discord.",
-            "state": "as-planned",
-            "ref": "consequences.md#5-known-gaps",
-            "excerpt": {
-              "ref": "consequences.md#5-known-gaps",
-              "heading": "5. Known gaps",
-              "paragraph": "Nothing is sent to Discord yet. A tree becomes data that JDA takes. That Discord takes it too is shown by #7 first (plan §8.7). · Discord states one permission and one set of contexts for a whole command. So everyone who may run the least strict leaf of a command is shown the stricter ones beside it, and a command with one leaf that everyone may run anywhere shows its server-only leaves in direct messages too (plan §5.9). #120 refuses each where it may not run. · The value of a choice of a `textOption` is checked by nothing, because its parser reads text and cannot test a value. Its name, …",
-              "hash": "2bcef1e76cb8"
-            }
-          },
-          {
-            "text": "No alias was added to the registration. #116 adds those marked for the slash form, counts them among the commands and holds them to the rules of a name.",
-            "state": "as-planned",
-            "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
-            "excerpt": {
-              "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
-              "heading": "4. Sibling units and neighbouring issues",
-              "paragraph": "What the change takes from other units, and what it provides to each of them, is in plan §11, signature by signature.",
-              "hash": "5338e9d180fb"
-            }
-          },
-          {
-            "text": "No source of suggestions was added. #126 brings the flag of such an option and the rule on choices beside it.",
-            "state": "as-planned",
-            "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
-            "excerpt": {
-              "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
-              "heading": "4. Sibling units and neighbouring issues",
-              "paragraph": "What the change takes from other units, and what it provides to each of them, is in plan §11, signature by signature.",
-              "hash": "5338e9d180fb"
-            }
-          },
-          {
-            "text": "No menu entry was added. #127 brings the entries of the two menus, at most 15 of each, and what Discord asks of their names.",
-            "state": "as-planned",
-            "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
-            "excerpt": {
-              "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
-              "heading": "4. Sibling units and neighbouring issues",
-              "paragraph": "What the change takes from other units, and what it provides to each of them, is in plan §11, signature by signature.",
-              "hash": "5338e9d180fb"
-            }
-          },
-          {
-            "text": "The rule on repeated names and the path table still tell commands apart by path alone. #127 has to change both together, so that a menu entry and a slash command can share a name.",
-            "state": "as-planned",
-            "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
-            "excerpt": {
-              "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
-              "heading": "4. Sibling units and neighbouring issues",
-              "paragraph": "What the change takes from other units, and what it provides to each of them, is in plan §11, signature by signature.",
-              "hash": "5338e9d180fb"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2715,11 +3384,71 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md §4, §5.3, §11, §12",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No call that sends the registration was added. #7 makes the first one, and it settles the five assumptions that need an answer from Discord.",
+            "state": "as-planned",
+            "ref": "consequences.md#5-known-gaps",
+            "excerpt": {
+              "ref": "consequences.md#5-known-gaps",
+              "heading": "5. Known gaps",
+              "paragraph": "Nothing is sent to Discord yet. A tree becomes data that JDA takes. That Discord takes it too is shown by #7 first (plan §8.7). · Discord states one permission and one set of contexts for a whole command. So everyone who may run the least strict leaf of a command is shown the stricter ones beside it, and a command with one leaf that everyone may run anywhere shows its server-only leaves in direct messages too (plan §5.9). #120 refuses each where it may not run. · The value of a choice of a `textOption` is checked by nothing, because its parser reads text and cannot test a value. Its name, …",
+              "hash": "2bcef1e76cb8"
+            }
+          },
+          {
+            "text": "No alias was added to the registration. #116 adds those marked for the slash form, counts them among the commands and holds them to the rules of a name.",
+            "state": "as-planned",
+            "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+              "heading": "4. Sibling units and neighbouring issues",
+              "paragraph": "What the change takes from other units, and what it provides to each of them, is in plan §11, signature by signature.",
+              "hash": "5338e9d180fb"
+            }
+          },
+          {
+            "text": "No source of suggestions was added. #126 brings the flag of such an option and the rule on choices beside it.",
+            "state": "as-planned",
+            "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+              "heading": "4. Sibling units and neighbouring issues",
+              "paragraph": "What the change takes from other units, and what it provides to each of them, is in plan §11, signature by signature.",
+              "hash": "5338e9d180fb"
+            }
+          },
+          {
+            "text": "No menu entry was added. #127 brings the entries of the two menus, at most 15 of each, and what Discord asks of their names.",
+            "state": "as-planned",
+            "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+              "heading": "4. Sibling units and neighbouring issues",
+              "paragraph": "What the change takes from other units, and what it provides to each of them, is in plan §11, signature by signature.",
+              "hash": "5338e9d180fb"
+            }
+          },
+          {
+            "text": "The rule on repeated names and the path table still tell commands apart by path alone. #127 has to change both together, so that a menu entry and a slash command can share a name.",
+            "state": "as-planned",
+            "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+            "excerpt": {
+              "ref": "consequences.md#4-sibling-units-and-neighbouring-issues",
+              "heading": "4. Sibling units and neighbouring issues",
+              "paragraph": "What the change takes from other units, and what it provides to each of them, is in plan §11, signature by signature.",
+              "hash": "5338e9d180fb"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "A definition that Discord would refuse no longer gives a tree: `build` reports each fault beside the command model's own. A tree becomes the data that registers its commands, through an internal function that #7 is the first to call. No public signature changes, and the ABI dump stays at 1129 lines. No build file, dependency or CI job changes, nothing is sent to Discord, nothing is published and the version stays `1.0.0-SNAPSHOT`.",
     "release": {
       "bump": "none",
@@ -2734,7 +3463,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "artifact",
         "effect": "behaviour",
         "system": "command-model",
-        "summary": "A definition that builds today can be refused, and a description and the name of a choice read back without the spaces around them. No built module defines a command, so none changes. One landed test asserted what is refused now, that `a` and `A` can both be commands.",
+        "summary": "A definition that builds today can be refused, and a description and the name of a choice read back without the whitespace around them. No built module defines a command, so none changes. One landed test asserted what is refused now, that `a` and `A` can both be commands.",
         "link": "consequences.md#21-this-repository"
       },
       {
@@ -2750,7 +3479,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "effect": "additive",
         "system": "command-model",
-        "summary": "`typed-paths` (#116), which this unit alone blocks, stops waiting; `command-suggestions` (#126) and `context-menus` (#127) then wait for `jda-adapters` (#121) and `fake-context` (#122) alone. The parser (#117) and the help page (#123) read names of choices and descriptions without the spaces around them.",
+        "summary": "`typed-paths` (#116), which this unit alone blocks, stops waiting; `command-suggestions` (#126) and `context-menus` (#127) then wait for `jda-adapters` (#121) and `fake-context` (#122) alone. The parser (#117) and the help page (#123) read names of choices and descriptions without the whitespace around them.",
         "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
       },
       {
@@ -2774,7 +3503,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "repository",
         "effect": "additive",
         "system": "command-model",
-        "summary": "They take five dated notes, written with the as-built record: two in the design, on the package of Discord's rules and on the length of a text, and one in each of the others, on the known gap that this change closes.",
+        "summary": "They carry five dated notes: two in the design, on the package of Discord's rules and on the length of a text, and one in each of the others, on the known gap that this change closes.",
         "link": "consequences.md#23-documents-and-boards"
       }
     ],
@@ -2783,7 +3512,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "The bot runtime (#7)",
         "need": "required",
         "system": null,
-        "summary": "Send the list of `toCommandData()`, and decide when a registration can be skipped and what one in a single server does with contexts and installation types. Its first registration settles the plan's five assumptions about Discord.",
+        "summary": "Send the list of `toCommandData()`, and decide when a registration can be skipped and what one in a single server does with contexts and installation types. Its first registration settles the plan's five assumptions about Discord. When it moves JDA, the tests of Discord's rules and of the expected files show what changed, and the limits in the KDoc of `CommandTreeBuilder.build` move with JDA's.",
         "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
       },
       {
@@ -2843,7 +3572,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "command-model",
-        "summary": "The failure now also lists what Discord itself would refuse, after the model's own faults at each place. The signatures stay.",
+        "summary": "The failure now also lists what Discord itself would refuse, after the model's own faults at each place. Its page in the API reference states each bound a definition is held to. The signatures stay.",
         "link": "plan.md#516-error-handling-signature-by-signature"
       },
       {
@@ -2852,13 +3581,205 @@ window.dashboardLive&&window.dashboardLive("plan",
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "command-model",
-        "summary": "Each reads back without the spaces around it, so two choices of one value whose names differ in those spaces alone are equal. The signatures stay.",
+        "summary": "Each reads back without the whitespace around it, tabs, line breaks and no-break spaces included, so two choices of one value whose names differ in that whitespace alone are equal. The signatures stay.",
         "link": "plan.md#52-texts-without-the-spaces-around-them"
       }
     ],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "0771ed0",
+        "merge": "f6d7f94",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": false,
+          "before": {
+            "lines": 1129,
+            "classes": 142,
+            "members": 703
+          },
+          "after": {
+            "lines": 1129,
+            "classes": 142,
+            "members": 703
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    },
+    "changes": [
+      {
+        "entry": "api.1",
+        "system": "command-model",
+        "what": "What is left out around a description and around the name of a choice is whitespace of every kind: tabs, line breaks and no-break spaces too. The planned consequences said \"spaces\".",
+        "why": "The trim behaves so. The documentation in the code, the changelog and the consequences now name it as it is.",
+        "when": "Document, reconciling the documentation",
+        "ref": "final-implementation.md#the-kdoc-says-more"
+      },
+      {
+        "entry": "api.0",
+        "system": "command-model",
+        "what": "The API reference of `CommandTreeBuilder.build` states each bound that a definition is held to, more than the plan's text gave.",
+        "why": "A consumer reads it without the plan, and finds there every bound that a refused definition can have broken.",
+        "when": "Document, reconciling the documentation",
+        "ref": "final-implementation.md#the-kdoc-says-more"
+      },
+      {
+        "entry": "adaptation.0",
+        "system": "command-model",
+        "what": "Whoever moves JDA also moves the limits that the KDoc of `CommandTreeBuilder.build` states.",
+        "why": "The rules take most of their limits from JDA's constants, and the KDoc states the same numbers in words.",
+        "when": "Document, reconciling the consequences",
+        "ref": "consequences.md#6-follow-ups"
+      },
+      {
+        "system": "command-model",
+        "what": "`bottools-core` gains 57 test cases, not 56.",
+        "why": "One case was added in answer to Quality Review 1. It holds the limit of 8,000 characters for the choices that a parser reads and for those of a number option.",
+        "when": "Correction, answering Quality Review 1",
+        "ref": "final-implementation.md#the-tests-hold-more-than-the-plan-lists"
+      }
+    ]
   },
   "tests": {
     "updated": "2026-12-31T04:20:44Z",
@@ -3240,7 +4161,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "followUps": [
     {
       "issue": 7,
-      "note": "the first registration with Discord, which settles the plan's assumptions, and the tests of Discord's rules and of the expected files run again when JDA moves"
+      "note": "the first registration with Discord, which settles the plan's assumptions; and, when JDA moves, the tests of Discord's rules and of the expected files run again, with the limits in the KDoc of `CommandTreeBuilder.build`"
     },
     {
       "issue": 127,

@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-31T05:49:35Z",
+  "generated": "2026-12-31T18:48:08Z",
   "asOf": "2026-12-31",
   "tree": {
     "ref": "main",
-    "sha": "f6d7f94"
+    "sha": "42e47e1"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -2469,9 +2469,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "3 of 21 units landed; #113 in progress; #114 up next.",
+      "detail": "4 of 21 units landed; #114 complete, awaiting its landing; #115 up next.",
       "since": "2026-12-28T23:24:28Z",
-      "updated": "2026-12-31T00:13:28Z",
+      "updated": "2026-12-31T15:28:33Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -2479,13 +2479,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 3,
+        "landed": 4,
         "total": 21
       },
       "active": false,
       "chain": {
         "total": 21,
-        "landed": 3,
+        "landed": 4,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -2493,15 +2493,19 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "done": false,
         "current": [
           {
-            "issue": 113,
-            "slug": "command-registration",
+            "issue": 114,
+            "slug": "command-access",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 114,
-          "slug": "command-access",
-          "blockedBy": []
+          "issue": 115,
+          "slug": "command-checks",
+          "blockedBy": [
+            {
+              "issue": 114
+            }
+          ]
         },
         "units": [
           {
@@ -2526,13 +2530,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 4,
             "issue": 113,
             "name": "Registration",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 5,
             "issue": 114,
             "name": "Access",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 6,
@@ -4828,12 +4832,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       ],
       "board": "1-bottools-consolidation/5-phase-3-command-model/113-command-registration/dashboard.html",
       "folder": "1-bottools-consolidation/5-phase-3-command-model/113-command-registration/",
-      "branch": "feat/issue-113-command-registration",
+      "branch": null,
       "system": "command-model",
-      "step": "document",
-      "detail": "Document: 8 of 8 stages done; every stage done.",
-      "since": "2026-12-31T04:23:09Z",
-      "updated": "2026-12-31T05:31:38Z",
+      "step": "landed",
+      "detail": "Landed in PR #142.",
+      "since": "2026-12-31T05:46:40Z",
+      "updated": "2026-12-31T05:46:40Z",
       "qa": [
         {
           "pass": 1,
@@ -4855,15 +4859,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 142,
+        "merge": "f6d7f94ebf20c86d4dcfcc38ccfb242213492b72",
+        "version": null,
+        "date": "2026-12-31"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Command model",
       "run": {
         "visits": [
@@ -4938,9 +4947,36 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-31T04:19:55Z",
             "to": "2026-12-31T04:23:09Z",
             "ms": 194000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-31T04:23:09Z",
+            "to": "2026-12-31T05:33:53Z",
+            "ms": 4244000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-31T05:33:53Z",
+            "to": "2026-12-31T05:34:51Z",
+            "ms": 58000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-31T05:34:51Z",
+            "to": "2026-12-31T05:42:35Z",
+            "ms": 464000
           }
         ],
-        "activeMs": 8842000,
+        "activeMs": 13608000,
         "untimed": 1,
         "rows": 10,
         "asBuilt": {
@@ -4961,7 +4997,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-31T00:13:28Z",
-        "merged": null
+        "merged": "2026-12-31T05:42:35Z"
       },
       "group": "5",
       "order": 4
@@ -4994,22 +5030,138 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-bottools-consolidation/5-phase-3-command-model/114-command-access/dashboard.html",
+      "folder": "1-bottools-consolidation/5-phase-3-command-model/114-command-access/",
+      "branch": "feat/issue-114-command-access",
       "system": "command-model",
-      "step": null,
-      "detail": "Filed as #114; its run has not started. It starts next.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-31T18:27:02Z",
+      "updated": "2026-12-31T18:47:41Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "approved",
+          "date": "2026-12-31",
+          "at": "2026-12-31T15:28:33Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          }
+        }
+      ],
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Command model",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-31T06:03:01Z",
+            "to": "2026-12-31T06:25:38Z",
+            "ms": 1357000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-31T13:57:47Z",
+            "to": "2026-12-31T14:01:26Z",
+            "ms": 219000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-31T14:01:26Z",
+            "to": "2026-12-31T14:01:26Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-31T14:01:26Z",
+            "to": "2026-12-31T15:04:57Z",
+            "ms": 3811000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-31T15:04:57Z",
+            "to": "2026-12-31T15:08:15Z",
+            "ms": 198000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-31T15:08:15Z",
+            "to": "2026-12-31T15:22:06Z",
+            "ms": 831000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 50,
+            "from": "2026-12-31T15:22:06Z",
+            "to": "2026-12-31T15:28:33Z",
+            "ms": 387000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-31T15:28:33Z",
+            "to": "2026-12-31T16:16:19Z",
+            "ms": 2866000
+          }
+        ],
+        "activeMs": 9669000,
+        "untimed": 1,
+        "rows": 9,
+        "asBuilt": {
+          "as-planned": 8,
+          "amended": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "approved",
+            "at": "2026-12-31T15:28:33Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-31T06:03:01Z",
+        "merged": null
+      },
       "group": "5",
       "order": 5
     },
@@ -5042,10 +5194,16 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "detail": "Filed as #115; its run has not started. It starts once #114 has landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 114
+        }
+      ],
       "systemName": "Command model",
       "run": null,
       "group": "5",
@@ -5079,7 +5237,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": "command-model",
       "step": null,
-      "detail": "Filed as #116; its run has not started. It starts once #113 has landed.",
+      "detail": "Filed as #116; its run has not started. No other unit blocks it.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
@@ -5527,7 +5685,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": "command-model",
       "step": null,
-      "detail": "Filed as #126; its run has not started. It starts once #113, #121 and #122 have landed.",
+      "detail": "Filed as #126; its run has not started. It starts once #121 and #122 have landed.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
@@ -5573,7 +5731,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": "command-model",
       "step": null,
-      "detail": "Filed as #127; its run has not started. It starts once #113, #121 and #122 have landed.",
+      "detail": "Filed as #127; its run has not started. It starts once #121 and #122 have landed.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
