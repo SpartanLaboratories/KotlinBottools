@@ -41,6 +41,21 @@ public class CommandTreeBuilder(acknowledgement: Acknowledgement = Acknowledgeme
      * A definition with faults gives every problem found, at once. What a fault of depth cuts off is checked once that
      * fault is gone.
      *
+     * It is also held to what Discord takes, so that a tree can be registered as it is:
+     *
+     * - the name of a command, a group or an option has 1 to 32 letters, digits, `-` and `_`, in lower case,
+     *   with the marks that Thai and Devanagari write their letters with;
+     * - a description has 1 to 100 characters, without the whitespace around it;
+     * - at most 100 commands and groups stand at the top, each of at most 8000 characters with everything in it, and at
+     *   most 25 in a group;
+     * - a command has at most 25 options, and those a person has to give stand first;
+     * - the length that a `stringOption` states is not empty, starts at 0 or more and ends at 1 to 6000 characters;
+     * - the range that an option of numbers states is not empty and lies within -9007199254740991 to 9007199254740991;
+     * - an option of channels states only kinds that a server has, or none;
+     * - an option has at most 25 choices. The name of each has 1 to 100 characters, without the whitespace around it,
+     *   and no other choice of the option has it in any ASCII case. The option itself takes the value of each, which
+     *   in a `stringOption` also has 1 to 100 characters.
+     *
      * The mounted parts declare their commands in this call, and what one of them throws passes through.
      *
      * @return the tree, or a failure holding a [CommandDefinitionFailure] with every problem found.

@@ -8,7 +8,7 @@
   "title": "Open command classes",
   "issueTitle": "Phase 3 · 3 — The open command classes: groups, leaves and the one-function command",
   "function": "A command cannot be written as a class yet: `bottools-core` has the builder alone. The old `Command` base reads open members before its subclass exists, and keeps the running call in its own fields. This run adds the class style of the command model: `GroupCommand`, `LeafCommand` and `GuildLeafCommand` under one root, `Command`, and `FunctionCommand` for a command made from one function. A subclass states its options, children, parts and settings by calls while it is constructed, and overrides one `suspend` handler that is given the context. The classes write the same description as the builder and are checked at the same freeze, and one table of tests writes each feature both ways. Unit 3 of #5, the command model, with the version kept at `1.0.0-SNAPSHOT`.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-29T23:09:42Z",
   "parent": {
     "issue": 5,
@@ -21,7 +21,789 @@
     "sha": "fc87816b696fefb8ae7cb8feaf86dca01b335a8f",
     "date": "2026-12-29"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "7cabb6e9ac92b7c84a6c7e6854b464b94b353167",
+    "merge": "7cabb6e9ac92b7c84a6c7e6854b464b94b353167",
+    "pr": 140,
+    "date": "2026-12-30",
+    "at": "2026-12-30T23:50:48Z",
+    "commits": [
+      {
+        "sha": "71b2466",
+        "at": "2026-12-30T20:27:21Z",
+        "step": "plan"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "fc87816",
+        "merge": "7cabb6e",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 102,
+        "add": 38841,
+        "del": 8967,
+        "byKind": {
+          "code": {
+            "files": 9,
+            "add": 314,
+            "del": 8
+          },
+          "tests": {
+            "files": 14,
+            "add": 1403,
+            "del": 14
+          },
+          "dump": {
+            "files": 1,
+            "add": 30,
+            "del": 0
+          },
+          "build": {
+            "files": 3,
+            "add": 18,
+            "del": 4
+          },
+          "documents": {
+            "files": 40,
+            "add": 5775,
+            "del": 15
+          },
+          "boards": {
+            "files": 35,
+            "add": 31301,
+            "del": 8926
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 72,
+          "add": 37044,
+          "del": 8926,
+          "kinds": {
+            "documents": 5743,
+            "boards": 40227
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 55,
+              "add": 36552,
+              "del": 8544,
+              "kinds": {
+                "documents": 5743,
+                "boards": 39353
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-bottools-consolidation/",
+                  "files": 52,
+                  "add": 35871,
+                  "del": 8415,
+                  "kinds": {
+                    "documents": 5743,
+                    "boards": 38543
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/",
+                      "files": 49,
+                      "add": 35424,
+                      "del": 8403,
+                      "kinds": {
+                        "documents": 5743,
+                        "boards": 38084
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 17,
+              "add": 492,
+              "del": 382,
+              "kinds": {
+                "boards": 874
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/command-model/",
+                  "files": 4,
+                  "add": 314,
+                  "del": 220,
+                  "kinds": {
+                    "boards": 534
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/settings/",
+                  "files": 4,
+                  "add": 38,
+                  "del": 36,
+                  "kinds": {
+                    "boards": 74
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/storage/",
+                  "files": 4,
+                  "add": 32,
+                  "del": 30,
+                  "kinds": {
+                    "boards": 62
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-core/",
+          "files": 19,
+          "add": 1484,
+          "del": 16,
+          "kinds": {
+            "code": 316,
+            "tests": 1145,
+            "dump": 30,
+            "build": 9
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "bottools-core/src/",
+              "files": 17,
+              "add": 1447,
+              "del": 14,
+              "kinds": {
+                "code": 316,
+                "tests": 1145
+              },
+              "system": null,
+              "systems": 2,
+              "children": [
+                {
+                  "path": "bottools-core/src/test/",
+                  "files": 9,
+                  "add": 1138,
+                  "del": 7,
+                  "kinds": {
+                    "tests": 1145
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/test/kotlin/",
+                      "files": 9,
+                      "add": 1138,
+                      "del": 7,
+                      "kinds": {
+                        "tests": 1145
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "bottools-core/src/main/",
+                  "files": 8,
+                  "add": 309,
+                  "del": 7,
+                  "kinds": {
+                    "code": 316
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "bottools-core/src/main/kotlin/",
+                      "files": 8,
+                      "add": 309,
+                      "del": 7,
+                      "kinds": {
+                        "code": 316
+                      },
+                      "system": null,
+                      "systems": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "bottools-core/api/",
+              "files": 1,
+              "add": 30,
+              "del": 0,
+              "kinds": {
+                "dump": 30
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 6,
+          "add": 193,
+          "del": 9,
+          "kinds": {
+            "tests": 189,
+            "build": 13
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 5,
+              "add": 190,
+              "del": 7,
+              "kinds": {
+                "tests": 189,
+                "build": 8
+              },
+              "system": "build-and-ci-skeleton",
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 4,
+                  "add": 182,
+                  "del": 7,
+                  "kinds": {
+                    "tests": 189
+                  },
+                  "system": "build-and-ci-skeleton",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 4,
+                      "add": 182,
+                      "del": 7,
+                      "kinds": {
+                        "tests": 189
+                      },
+                      "system": "build-and-ci-skeleton"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 1,
+                  "add": 8,
+                  "del": 0,
+                  "kinds": {
+                    "build": 8
+                  },
+                  "system": "build-and-ci-skeleton",
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 1,
+                      "add": 8,
+                      "del": 0,
+                      "kinds": {
+                        "build": 8
+                      },
+                      "system": "build-and-ci-skeleton"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "bottools-data-sqlite/",
+          "files": 1,
+          "add": 83,
+          "del": 0,
+          "kinds": {
+            "tests": 83
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "bottools-data-sqlite/src/",
+              "files": 1,
+              "add": 83,
+              "del": 0,
+              "kinds": {
+                "tests": 83
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "bottools-data-sqlite/src/test/",
+                  "files": 1,
+                  "add": 83,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 83
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "bottools-data-sqlite/src/test/kotlin/",
+                      "files": 1,
+                      "add": 83,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 83
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "config/",
+          "files": 1,
+          "add": 5,
+          "del": 1,
+          "kinds": {
+            "code": 6
+          },
+          "system": "build-and-ci-skeleton",
+          "children": [
+            {
+              "path": "config/detekt/",
+              "files": 1,
+              "add": 5,
+              "del": 1,
+              "kinds": {
+                "code": 6
+              },
+              "system": "build-and-ci-skeleton"
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/dashboard.html",
+          "add": 9406,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/dashboard.html",
+          "add": 2645,
+          "del": 2353,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/plan.js",
+          "add": 2645,
+          "del": 2353,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/plan.json",
+          "add": 2645,
+          "del": 2353,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/plan.js",
+          "add": 3677,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/plan.json",
+          "add": 3674,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/111-command-definition/dashboard.html",
+          "add": 1661,
+          "del": 447,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/111-command-definition/plan.js",
+          "add": 1661,
+          "del": 447,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/111-command-definition/plan.json",
+          "add": 1661,
+          "del": 447,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/plan.md",
+          "add": 1246,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/superseded/plan-2026-12-30.md",
+          "add": 1225,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/test/stage-2/2-DefinitionStylesTest.md",
+          "add": 294,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 227,
+          "del": 43,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 227,
+          "del": 43,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 227,
+          "del": 43,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/DefinitionStylesTest.kt",
+          "add": 269,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/command-model/index.html",
+          "add": 157,
+          "del": 110,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/consequences.md",
+          "add": 245,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/final-implementation.md",
+          "add": 243,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/command-model/content.json",
+          "add": 140,
+          "del": 97,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/test/stage-1/1-CommandTest.md",
+          "add": 223,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/test/stage-1/1-GroupCommandTest.md",
+          "add": 212,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/CommandTest.kt",
+          "add": 196,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/GroupCommandTest.kt",
+          "add": 187,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/test/stage-1/1-CommandDefinitionNonFunctionalTest.md",
+          "add": 187,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/test/stage-4/4-DetektPropertyUsedBeforeDeclarationIntegrationTest.md",
+          "add": 181,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/src/stage-1/1-LeafCommand.md",
+          "add": 166,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/test/stage-1/1-LeafCommandTest.md",
+          "add": 157,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/bottools/buildlogic/DetektPropertyUsedBeforeDeclarationIntegrationTest.kt",
+          "add": 156,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-and-ci-skeleton"
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "add": 149,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.js",
+          "add": 149,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/plan.json",
+          "add": 149,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/LeafCommand.kt",
+          "add": 140,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "command-model"
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/LeafCommandTest.kt",
+          "add": 132,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/test/stage-3/3-OpenCommandClassesGatingTest.md",
+          "add": 119,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/nonfunctional/bottools/command/definition/CommandDefinitionNonFunctionalTest.kt",
+          "add": 114,
+          "del": 4,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/test/stage-2/2-CommandClassesLinkageTest.md",
+          "add": 107,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 54,
+          "del": 48,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/test/stage-1/1-FunctionCommandTest.md",
+          "add": 101,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/test/stage-2/2-CommandDefinitionGatingTest.md",
+          "add": 97,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/command/definition/OpenCommandClassesGatingTest.kt",
+          "add": 95,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "bottools-data-sqlite/src/test/kotlin/com/spartanlabs/testing/integration/bottools/linkage/CommandClassesLinkageTest.kt",
+          "add": 83,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/src/stage-1/1-FunctionCommand.md",
+          "add": 81,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/FunctionCommandTest.kt",
+          "add": 77,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/src/stage-1/1-GroupCommand.md",
+          "add": 74,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/src/stage-1/1-bottools-core.api.md",
+          "add": 68,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/src/stage-1/1-Command.md",
+          "add": 67,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 34,
+          "del": 28,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/test/stage-5/5-DokkaAggregationEndToEndTest.md",
+          "add": 62,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/bluf-files/test/stage-1/1-DefinitionSurfaceTest.md",
+          "add": 61,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 52,
+        "add": 988,
+        "del": 139
+      }
+    }
+  },
   "systems": [
     {
       "slug": "command-model",
@@ -41,10 +823,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-30T21:12:36Z",
-    "updated": "2026-12-30T22:11:54Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-30T23:56:45Z",
+    "updated": "2026-12-30T23:56:45Z",
+    "detail": "Landed in PR #140.",
     "steps": [
       "sizing",
       "interview",
@@ -59,9 +841,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -338,9 +1118,8 @@
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-30T22:11:54Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-30T23:56:45Z"
     },
     "history": {
       "sizing": [
@@ -906,6 +1685,98 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-30T21:12:36Z",
+          "ended": "2026-12-30T23:40:10Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-30T22:11:54Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-30T21:14:35Z",
+                "finished": "2026-12-30T21:24:59Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-30T21:24:59Z",
+                "finished": "2026-12-30T21:42:44Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-30T21:42:44Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-30T21:42:44Z",
+                "finished": "2026-12-30T21:56:48Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-30T21:56:48Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-30T21:56:48Z",
+                "finished": "2026-12-30T22:07:40Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-30T22:07:40Z",
+                "finished": "2026-12-30T22:11:54Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-30T23:40:10Z",
+          "ended": "2026-12-30T23:41:32Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-30T23:40:10Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-30T23:41:32Z",
+          "ended": "2026-12-30T23:56:45Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-30T23:51:50Z"
+          },
+          "detail": "Landed in PR #140."
+        }
       ]
     },
     "next": null,
@@ -1055,6 +1926,13 @@
       "date": "2026-12-30",
       "ref": "plan.md",
       "note": "seven stages, from the command classes to one that proves the modules, the API reference and the build's own tests, with the consequences; the plan adds a part, the protected members in the API reference, and the options it weighed on the two leaf classes, the internal declaration, the builder's marker, a function command's settings, equality, the reach of the detekt rule and the probe as a test"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-30",
+      "ref": "PR #140",
+      "note": "merged as 7cabb6e"
     }
   ],
   "trail": [
@@ -1215,6 +2093,22 @@
       "date": "2026-12-30",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-30",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-30",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-30",
+      "column": "built",
+      "label": "Landed in PR #140, merge 7cabb6e",
+      "ref": "PR #140"
     }
   ],
   "rows": [
@@ -1301,37 +2195,6 @@
           "link": "plan.md#52-the-root-and-the-three-bases"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The three bases were built under one root, `Command`, in `bottools-core`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The root's constructor was made internal, so a class of another module can extend only the three bases.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`GuildLeafCommand` was built as a class of its own under the root. The two leaf classes repeat a few lines.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each class was given the same declaration that a builder's block writes to, over a seal of its own.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "No handler of a class from another module runs in this change. `CommandClassesLinkageTest` builds a tree of such classes and stops there, and the fake context of #122 runs the first one.",
-            "why": "A leaf gives its handler to core alone, so a test of another module cannot call it. Core's own tests make the same call on classes that are compiled apart from the bases too.",
-            "ref": "0d5937b",
-            "link": "plan.md#511-tiers-and-linkage",
-            "when": "Correction, answering Quality Review 1"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1427,6 +2290,37 @@
         ],
         "source": "plan.md §5.2, §6.1 to §6.3, §8.3, §8.4, §9",
         "link": "plan.md#52-the-root-and-the-three-bases"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The three bases were built under one root, `Command`, in `bottools-core`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The root's constructor was made internal, so a class of another module can extend only the three bases.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`GuildLeafCommand` was built as a class of its own under the root. The two leaf classes repeat a few lines.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each class was given the same declaration that a builder's block writes to, over a seal of its own.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "No handler of a class from another module runs in this change. `CommandClassesLinkageTest` builds a tree of such classes and stops there, and the fake context of #122 runs the first one.",
+            "why": "A leaf gives its handler to core alone, so a test of another module cannot call it. Core's own tests make the same call on classes that are compiled apart from the bases too.",
+            "ref": "0d5937b",
+            "link": "plan.md#511-tiers-and-linkage",
+            "when": "Correction, answering Quality Review 1"
+          }
+        ]
       }
     },
     {
@@ -1526,32 +2420,6 @@
           "link": "../architecture.md#12-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The constructors of the three bases were built to take the name and the description, and nothing else.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`add` was built on each base: a group takes any number of parts, and a leaf takes an option and returns it with its own type.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`settings` was built on each base and gives out the settings that a block writes to.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The commands of a group were given its visibility where they state none. Its access is combined with theirs, and its help stays its own.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The settings of a group were left without an acknowledgement. Those of a leaf have one.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1639,6 +2507,32 @@
         ],
         "source": "plan.md §2.4, §3, §5.3, §6.2, §6.3, §8.3",
         "link": "plan.md#53-what-a-subclass-states-and-where"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The constructors of the three bases were built to take the name and the description, and nothing else.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`add` was built on each base: a group takes any number of parts, and a leaf takes an option and returns it with its own type.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`settings` was built on each base and gives out the settings that a block writes to.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The commands of a group were given its visibility where they state none. Its access is combined with theirs, and its help stays its own.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The settings of a group were left without an acknowledgement. Those of a leaf have one.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1686,32 +2580,6 @@
           "link": "../research/open-command-classes-in-kotlin.md#f8-keeping-invocation-data-off-the-shared-object"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`handle` was built as the one abstract function of both leaf classes, protected and suspending.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The context was made a parameter. `LeafCommand` hands over a `CommandContext`, and `GuildLeafCommand` a `GuildCommandContext`, which names the server.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The class was built to store one function that calls `handle`, so one instance serves every invocation. The KDoc tells a subclass to keep nothing of an invocation in a property.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`LeafCommandTest` has 6 cases, not 5: a cancellation passes through the handler.",
-            "why": "The plan states that what a handler throws passes through, cancellation included, and no planned case showed the cancellation.",
-            "ref": "71496f3",
-            "when": "Correction, answering Quality Review 1"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1777,6 +2645,32 @@
         ],
         "source": "plan.md §5.4, §6.3, §8.3, §9",
         "link": "plan.md#54-the-handler"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`handle` was built as the one abstract function of both leaf classes, protected and suspending.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The context was made a parameter. `LeafCommand` hands over a `CommandContext`, and `GuildLeafCommand` a `GuildCommandContext`, which names the server.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The class was built to store one function that calls `handle`, so one instance serves every invocation. The KDoc tells a subclass to keep nothing of an invocation in a property.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`LeafCommandTest` has 6 cases, not 5: a cancellation passes through the handler.",
+            "why": "The plan states that what a handler throws passes through, cancellation included, and no planned case showed the cancellation.",
+            "ref": "71496f3",
+            "when": "Correction, answering Quality Review 1"
+          }
+        ]
       }
     },
     {
@@ -1822,32 +2716,6 @@
           "link": "plan.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`FunctionCommand` was built with the name, the description, any number of options and the function as constructor arguments.",
-            "state": "as-planned"
-          },
-          {
-            "text": "It was built without settings, and for servers and direct messages alike.",
-            "state": "as-planned"
-          },
-          {
-            "text": "It was made final.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`FunctionCommandTest` has 2 cases, not 1: an option given twice is a violation of the definition.",
-            "why": "The plan states it, and no planned case showed it.",
-            "ref": "71496f3",
-            "when": "Correction, answering Quality Review 1"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1911,6 +2779,32 @@
         ],
         "source": "plan.md §4, §5.5, §6.4, §8.3",
         "link": "plan.md#55-the-command-made-from-one-function"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`FunctionCommand` was built with the name, the description, any number of options and the function as constructor arguments.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It was built without settings, and for servers and direct messages alike.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It was made final.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`FunctionCommandTest` has 2 cases, not 1: an option given twice is a violation of the definition.",
+            "why": "The plan states it, and no planned case showed it.",
+            "ref": "71496f3",
+            "when": "Correction, answering Quality Review 1"
+          }
+        ]
       }
     },
     {
@@ -1973,45 +2867,6 @@
           "link": "plan.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The root was built as a `CommandPart`, so `add` mounts any of the five classes, in as many places as it is added to.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The freeze was made to record the declaration first and then to close the class's own seal. A later write throws, from any thread.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`record` was added to `ScopeRecord`, and nothing else in the landed code but KDoc.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`CommandTest` has 8 cases, not 7: a server-only leaf takes options and settings until a tree holds it, and none after.",
-            "why": "The planned cases showed this for a leaf and for a group, and not for a `GuildLeafCommand`.",
-            "ref": "71496f3",
-            "when": "Correction, answering Quality Review 1"
-          },
-          {
-            "what": "`CommandDefinitionNonFunctionalTest` has two cases more, which the plan left out: a write to a command that a tree holds is refused from every other thread, and trees built by many threads can hold one command.",
-            "why": "The plan states both, and no planned case showed either.",
-            "ref": "71496f3",
-            "when": "Correction, answering Quality Review 1"
-          },
-          {
-            "what": "The KDoc of the classes says more than the plan's. `Command` and `add` say that a definition closes the commands it read when it is refused too, but for a command that a fault of depth cut off, and each class says that a fault throws nothing while it is constructed.",
-            "why": "A consumer reads the API reference without the plan. Each addition is a behaviour that the plan states, or follows from one.",
-            "when": "Document, reconciling the documentation",
-            "ref": "aa50937",
-            "link": "final-implementation.md#the-kdoc-of-the-classes-says-more"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2080,6 +2935,45 @@
         ],
         "source": "plan.md §4, §5.6, §6.1, §6.5, §8.3, §9",
         "link": "plan.md#56-a-command-as-a-part-and-the-freeze"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The root was built as a `CommandPart`, so `add` mounts any of the five classes, in as many places as it is added to.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The freeze was made to record the declaration first and then to close the class's own seal. A later write throws, from any thread.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`record` was added to `ScopeRecord`, and nothing else in the landed code but KDoc.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`CommandTest` has 8 cases, not 7: a server-only leaf takes options and settings until a tree holds it, and none after.",
+            "why": "The planned cases showed this for a leaf and for a group, and not for a `GuildLeafCommand`.",
+            "ref": "71496f3",
+            "when": "Correction, answering Quality Review 1"
+          },
+          {
+            "what": "`CommandDefinitionNonFunctionalTest` has two cases more, which the plan left out: a write to a command that a tree holds is refused from every other thread, and trees built by many threads can hold one command.",
+            "why": "The plan states both, and no planned case showed either.",
+            "ref": "71496f3",
+            "when": "Correction, answering Quality Review 1"
+          },
+          {
+            "what": "The KDoc of the classes says more than the plan's. `Command` and `add` say that a definition closes the commands it read when it is refused too, but for a command that a fault of depth cut off, and each class says that a fault throws nothing while it is constructed.",
+            "why": "A consumer reads the API reference without the plan. Each addition is a behaviour that the plan states, or follows from one.",
+            "when": "Document, reconciling the documentation",
+            "ref": "aa50937",
+            "link": "final-implementation.md#the-kdoc-of-the-classes-says-more"
+          }
+        ]
       }
     },
     {
@@ -2126,24 +3020,6 @@
           "link": "../architecture.md#12-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The open classes were built with those six members and no other. The KDoc of each base lists its own and says that later releases add none.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The contributing guide was given the rule: what commands gain goes onto the settings, into a top-level function or into an extension.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The five classes were built with no marker of a tier. A test shows that extending one needs no opt-in.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2219,6 +3095,24 @@
         ],
         "source": "plan.md §2.4, §3, §5.7, §5.11, §7, §8.2, §8.3",
         "link": "plan.md#57-the-closed-member-set-and-its-guard"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The open classes were built with those six members and no other. The KDoc of each base lists its own and says that later releases add none.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The contributing guide was given the rule: what commands gain goes onto the settings, into a top-level function or into an extension.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The five classes were built with no marker of a tier. A test shows that extending one needs no opt-in.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2273,20 +3167,6 @@
           "link": "plan.md#59-the-order-of-declarations"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The rule was switched on in `config/detekt/detekt.yml` with no path left out, and in the copy that the sample builds use.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`SURROGATES` in `StoredText.kt` was moved above the function that reads it.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2354,6 +3234,20 @@
         ],
         "source": "plan.md §3, §5.9, §6.6, §6.8, §8.5, §9",
         "link": "plan.md#59-the-order-of-declarations"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The rule was switched on in `config/detekt/detekt.yml` with no path left out, and in the copy that the sample builds use.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`SURROGATES` in `StoredText.kt` was moved above the function that reads it.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2518,45 +3412,6 @@
           "link": "../architecture.md#73-the-open-command-classes"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`DefinitionStylesTest` was built with nine features written both ways. Seven of them compare every value the nodes show.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The other two run the handlers of both styles and compare what they read, for a server-only command too.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The control was built with a difference in each value of a node, and in the order of a group's commands.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The nine cases that compare the styles have names other than the plan's.",
-            "why": "Each name now states its claim, that both styles give the same.",
-            "ref": "71496f3",
-            "when": "Correction, answering Quality Review 1"
-          },
-          {
-            "what": "The case of `CommandDefinitionGatingTest` on a definition written as classes holds a server-only command too, and checks that it alone of the three runs in servers only.",
-            "why": "The planned case left `GuildLeafCommand` out of the gating set.",
-            "ref": "71496f3",
-            "when": "Correction, answering Quality Review 1"
-          },
-          {
-            "what": "The comments of four test classes say more than the plan's: what each class covers, and in `GroupCommandTest` why one property is read above its declaration.",
-            "why": "Each now says exactly what its case or its line covers. No case does anything else.",
-            "when": "Document, reconciling the documentation",
-            "ref": "f31da7d",
-            "link": "final-implementation.md#the-comments-of-four-test-classes-say-more"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2621,6 +3476,45 @@
         ],
         "source": "plan.md §5.8, §8.2, §8.3",
         "link": "plan.md#58-both-styles-in-step"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`DefinitionStylesTest` was built with nine features written both ways. Seven of them compare every value the nodes show.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The other two run the handlers of both styles and compare what they read, for a server-only command too.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The control was built with a difference in each value of a node, and in the order of a group's commands.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The nine cases that compare the styles have names other than the plan's.",
+            "why": "Each name now states its claim, that both styles give the same.",
+            "ref": "71496f3",
+            "when": "Correction, answering Quality Review 1"
+          },
+          {
+            "what": "The case of `CommandDefinitionGatingTest` on a definition written as classes holds a server-only command too, and checks that it alone of the three runs in servers only.",
+            "why": "The planned case left `GuildLeafCommand` out of the gating set.",
+            "ref": "71496f3",
+            "when": "Correction, answering Quality Review 1"
+          },
+          {
+            "what": "The comments of four test classes say more than the plan's: what each class covers, and in `GroupCommandTest` why one property is read above its declaration.",
+            "why": "Each now says exactly what its case or its line covers. No case does anything else.",
+            "when": "Document, reconciling the documentation",
+            "ref": "f31da7d",
+            "link": "final-implementation.md#the-comments-of-four-test-classes-say-more"
+          }
+        ]
       }
     },
     {
@@ -2666,24 +3560,6 @@
           "link": "plan.md#87-what-to-run-r-1025"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`OpenCommandClassesGatingTest` was built to compare the dump's blocks of the open classes, and that of `CommandPart`, with a listing in the test.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The dump was made an input of the module's tests, which run after a build that also writes it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The probe changed nothing: the dump holds the members as they were designed.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2749,6 +3625,24 @@
         ],
         "source": "plan.md §2.3, §2.4, §5.7, §6.7, §8.2, §8.7, §9",
         "link": "plan.md#57-the-closed-member-set-and-its-guard"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`OpenCommandClassesGatingTest` was built to compare the dump's blocks of the open classes, and that of `CommandPart`, with a listing in the test.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The dump was made an input of the module's tests, which run after a build that also writes it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The probe changed nothing: the dump holds the members as they were designed.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2777,20 +3671,6 @@
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Both were written: the README names the bases and `FunctionCommand` among the ways to define a command, and the changelog has an entry on the classes.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The contributing guide was given all three.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2844,6 +3724,20 @@
         ],
         "source": "plan.md §6.10, §7, §11",
         "link": "plan.md#610-readme-changelog-and-contributing"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Both were written: the README names the bases and `FunctionCommand` among the ways to define a command, and the changelog has an entry on the classes.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The contributing guide was given all three.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2872,20 +3766,6 @@
           "link": "../architecture.md#131-the-units"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The dump gained 30 lines, the blocks of the five classes, and none was changed or removed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The version stayed `1.0.0-SNAPSHOT`.",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2937,6 +3817,20 @@
         ],
         "source": "plan.md §5.11, §6.11, §8.7, §9, §11",
         "link": "plan.md#611-the-abi-dump-and-the-version"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The dump gained 30 lines, the blocks of the five classes, and none was changed or removed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The version stayed `1.0.0-SNAPSHOT`.",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -2974,33 +3868,6 @@
           "link": "../architecture.md#15-considerations"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "No class for a setting's commands or for a context menu was added. They stay with #124, #125 and #127.",
-            "state": "as-planned",
-            "ref": "consequences.md#6-follow-ups",
-            "excerpt": {
-              "ref": "consequences.md#6-follow-ups",
-              "heading": "6. Follow-ups",
-              "paragraph": "Left by this change (plan §4 and §12), each with its owner:",
-              "hash": "9a0e0160b4c1"
-            }
-          },
-          {
-            "text": "No base of another module was added. The online command stays with #8, and the stats framework's with #10.",
-            "state": "as-planned",
-            "ref": "consequences.md#6-follow-ups",
-            "excerpt": {
-              "ref": "consequences.md#6-follow-ups",
-              "heading": "6. Follow-ups",
-              "paragraph": "Left by this change (plan §4 and §12), each with its owner:",
-              "hash": "9a0e0160b4c1"
-            }
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3034,11 +3901,38 @@
         ],
         "source": "plan.md §4, §11, §12",
         "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No class for a setting's commands or for a context menu was added. They stay with #124, #125 and #127.",
+            "state": "as-planned",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Left by this change (plan §4 and §12), each with its owner:",
+              "hash": "9a0e0160b4c1"
+            }
+          },
+          {
+            "text": "No base of another module was added. The online command stays with #8, and the stats framework's with #10.",
+            "state": "as-planned",
+            "ref": "consequences.md#6-follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#6-follow-ups",
+              "heading": "6. Follow-ups",
+              "paragraph": "Left by this change (plan §4 and §12), each with its owner:",
+              "hash": "9a0e0160b4c1"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "`bottools-core` gains five Stable Core classes in `com.spartanlabs.bottools.command.definition`, so a command can be written as a class. Its ABI dump grows from 1099 to 1129 lines and no line changes. Every module is held to one detekt rule more, on the order of declarations, and its API reference shows protected members too. Nothing runs a command until #120, nothing is published and the version stays `1.0.0-SNAPSHOT`.",
     "release": {
       "bump": "none",
@@ -3069,7 +3963,7 @@
         "kind": "system",
         "effect": "behaviour",
         "system": "build-and-ci-skeleton",
-        "summary": "The build fails on a property that is read above its declaration, in the sources, the tests and the test fixtures of every module. An undocumented protected declaration fails it too. `StoredText.kt` holds the one place that breaks the first rule today, and it is put in order.",
+        "summary": "The build fails on a property that is read above its declaration, in the sources, the tests and the test fixtures of every module. An undocumented protected declaration fails it too. The one place that broke the first rule, in `StoredText.kt`, is in order.",
         "link": "consequences.md#21-this-repository"
       },
       {
@@ -3077,7 +3971,7 @@
         "kind": "system",
         "effect": "additive",
         "system": "build-and-ci-skeleton",
-        "summary": "The jobs are the same. The build job runs the new tests, the dump check and the detekt rule, the Dokka job renders the new pages, and the job over `build-logic` runs its seven new cases.",
+        "summary": "The jobs are the same. The build job runs the new tests, 36 of them in `bottools-core`, the dump check and the detekt rule, the Dokka job renders the new pages, and the job over `build-logic` runs its seven new cases.",
         "link": "consequences.md#22-github"
       },
       {
@@ -3097,12 +3991,20 @@
         "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
       },
       {
-        "who": "#111's consequences",
+        "who": "#111's consequences and the phase design",
         "kind": "repository",
         "effect": "additive",
         "system": "command-model",
-        "summary": "They take one dated note: a handler written inside a group class calls the function of an interface that the group takes by delegation.",
+        "summary": "Each takes one dated note. In #111's consequences: a handler written inside a group class calls the function of an interface that the group takes by delegation. In the phase design: detekt's rule on the order of declarations holds for every source of every module.",
         "link": "consequences.md#23-documents-and-boards"
+      },
+      {
+        "who": "The build framework",
+        "kind": "repository",
+        "effect": "none",
+        "system": null,
+        "summary": "Nothing changes in it. Its issue SpartanLaboratories/SpartanLabsBuildFramework#110 asks for the setting that the Dokka block of `build-logic` stands in for.",
+        "link": "consequences.md#22-github"
       }
     ],
     "adaptation": [
@@ -3131,7 +4033,7 @@
         "who": "The fake context (#122)",
         "need": "required",
         "system": "command-model",
-        "summary": "Run overlapping invocations of a command in each style, with a class that keeps a value in a property as the control.",
+        "summary": "Run overlapping invocations of a command in each style, with a class that keeps a value in a property as the control. Run the leaves of `CommandClassesLinkageTest` through its harness too: they hold the first handlers of another module to run.",
         "link": "consequences.md#4-sibling-units-and-neighbouring-issues"
       },
       {
@@ -3163,7 +4065,7 @@
         "tier": "stable-core",
         "extendTier": "closed",
         "system": "command-model",
-        "summary": "The root of the command classes: a name, a description and `declare`, which mounts it as a `CommandPart`. Its constructor is internal, so only the library's own classes extend it directly.",
+        "summary": "The root of the command classes: a name, a description and `declare`, which mounts it as a `CommandPart`. Its constructor is internal, so only the library's own classes extend it directly. A definition closes the commands it read, also when it is refused; one that a fault of depth cut off stays open.",
         "link": "plan.md#52-the-root-and-the-three-bases"
       },
       {
@@ -3211,8 +4113,251 @@
         "why": "The design has the rule for the library's own commands. detekt cannot tell a command from another class, so it holds for every source.",
         "when": "Document, reconciling the documentation",
         "ref": "consequences.md#23-documents-and-boards"
+      },
+      {
+        "entry": "downstream.3",
+        "what": "`bottools-core` gains 36 test cases, not 31.",
+        "why": "Five cases were added to close the gaps that Quality Review 1 found in the tests.",
+        "ref": "final-implementation.md#the-tests-go-beyond-the-list-the-work-began-with",
+        "when": "Document, reconciling the documentation"
+      },
+      {
+        "entry": "api.0",
+        "what": "A definition that is refused closes the commands it read, but for one that a fault of depth cut off.",
+        "why": "The planned consequences did not say it. Another definition can still mount those commands.",
+        "ref": "consequences.md#5-known-gaps",
+        "when": "Document, reconciling the documentation"
+      },
+      {
+        "entry": "downstream.7",
+        "what": "The build framework has an issue for the setting that the Dokka block of `build-logic` stands in for.",
+        "why": "The planned consequences named the follow-up before it was filed.",
+        "ref": "consequences.md#6-follow-ups",
+        "when": "Document, reconciling the documentation"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "fc87816",
+        "merge": "7cabb6e",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "bottools-core/api/bottools-core.api",
+          "module": "bottools-core",
+          "changed": true,
+          "before": {
+            "lines": 1099,
+            "classes": 137,
+            "members": 688
+          },
+          "after": {
+            "lines": 1129,
+            "classes": 142,
+            "members": 703
+          },
+          "classes": {
+            "added": [
+              "Command",
+              "FunctionCommand",
+              "GroupCommand",
+              "GuildLeafCommand",
+              "LeafCommand"
+            ],
+            "removed": []
+          },
+          "members": {
+            "added": 15,
+            "removed": []
+          },
+          "addedKinds": {
+            "abstract": 4,
+            "final": 1
+          },
+          "seams": [
+            {
+              "name": "Command",
+              "kind": "abstract",
+              "members": 3,
+              "implementations": [
+                {
+                  "name": "FunctionCommand",
+                  "nested": false,
+                  "isNew": true
+                },
+                {
+                  "name": "GroupCommand",
+                  "nested": false,
+                  "isNew": true
+                },
+                {
+                  "name": "GuildLeafCommand",
+                  "nested": false,
+                  "isNew": true
+                },
+                {
+                  "name": "LeafCommand",
+                  "nested": false,
+                  "isNew": true
+                }
+              ],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "GroupCommand",
+              "kind": "abstract",
+              "members": 3,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "GuildLeafCommand",
+              "kind": "abstract",
+              "members": 4,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": []
+            },
+            {
+              "name": "LeafCommand",
+              "kind": "abstract",
+              "members": 4,
+              "implementations": [],
+              "takenBy": [],
+              "returnedBy": []
+            }
+          ]
+        },
+        {
+          "path": "bottools-data-sqlite/api/bottools-data-sqlite.api",
+          "module": "bottools-data-sqlite",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-http/api/bottools-http.api",
+          "module": "bottools-http",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-plugins/api/bottools-plugins.api",
+          "module": "bottools-plugins",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools-stats/api/bottools-stats.api",
+          "module": "bottools-stats",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "bottools/api/bottools.api",
+          "module": "bottools",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-30T21:12:36Z",

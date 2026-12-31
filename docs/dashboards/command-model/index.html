@@ -783,7 +783,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "header": {
     "trail": "[KotlinBottools](at:docs/dashboards) › command-model",
     "name": "command-model",
-    "function": "Commands declared once and frozen, and their options. A definition is written in scopes: groups, commands with a handler, commands for servers alone, and ready-made parts that can be mounted anywhere, each contribution under its plugin. A group or a command can be a class instead: GroupCommand, LeafCommand and GuildLeafCommand are open to a subclass, and FunctionCommand makes a command of one function. commandTree checks it and gives one immutable tree, or one failure that lists every fault found. Each option is a typed key: ten named factories for the kinds of option Discord takes, among them one whose value a TextParser reads; the seven kinds of failure of an argument, none of which holds what was typed; and the internal binding that turns one given value into the option's type. Nothing runs a command yet. The rest of the command model is planned: registration, the access decision, checks, typed commands, the replies, the dispatcher, help and what stands on them. Part of the artifact bottools-core, in the package com.spartanlabs.bottools.command; nothing is published.",
+    "function": "Commands declared once and frozen, and their options. A definition is written in scopes: groups, commands with a handler, commands for servers alone, and ready-made parts that can be mounted anywhere, each contribution under its plugin. A group or a command can be a class instead: GroupCommand, LeafCommand and GuildLeafCommand are open to a subclass, and FunctionCommand makes a command of one function. commandTree checks it against the model's own rules and against what Discord takes, and gives one immutable tree, or one failure that lists every fault found. An internal function turns a tree into the data that registers its commands, with who sees each and where; nothing sends it to Discord yet. Each option is a typed key: ten named factories for the kinds of option Discord takes, among them one whose value a TextParser reads; the seven kinds of failure of an argument, none of which holds what was typed; and the internal binding that turns one given value into the option's type. Nothing runs a command yet. The rest of the command model is planned: the access decision, checks, typed commands, the replies, the dispatcher, help and what stands on them. Part of the artifact bottools-core, in the package com.spartanlabs.bottools.command; nothing is published.",
     "chips": [
       {"from": "version"},
       {"id": "platform", "label": "platform", "value": "**Kotlin/JVM · bottools-core**"},
@@ -794,12 +794,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     ]
   },
   "figures": [
-    {"id": "source", "label": "Source", "value": "40 files", "note": "2976 lines · com.spartanlabs.bottools.command"},
+    {"id": "source", "label": "Source", "value": "44 files", "note": "3417 lines · com.spartanlabs.bottools.command"},
     {"id": "types", "label": "Types", "value": "32 public", "note": "27 internal · 13 public functions"},
     {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "every call runs on the caller's thread"},
-    {"id": "contracts", "label": "Contracts", "value": "8 rules", "note": "every fault of a definition in one failure · 3 of 17 parts built"},
-    {"id": "tests", "label": "Tests", "value": "38 classes", "note": "243 tests across 5 test sets"},
-    {"id": "open-issues", "label": "Open issues", "value": "20", "note": "0 bugs · 20 features · 0 untyped"}
+    {
+      "id": "contracts",
+      "label": "Contracts",
+      "value": "16 rules",
+      "note": "8 of the model's own, 8 of Discord's · every fault in one failure · 4 of 17 parts built"
+    },
+    {"id": "tests", "label": "Tests", "value": "45 classes", "note": "300 tests across 5 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "19", "note": "0 bugs · 19 features · 0 untyped"}
   ],
   "sides": {
     "server": "the options",
@@ -813,20 +818,20 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "id": "structure",
       "label": "Structure",
       "title": "Component map",
-      "lede": "Three parts are built, the fourteen below planned. Click a box for its role, its files and its C4 element.",
+      "lede": "Four parts are built, the thirteen below planned. Click a box for its role, its files and its C4 element.",
       "alt": "Component map of command-model",
       "map": {
-        "h": 812,
+        "h": 804,
         "lanes": [
-          {"id": "written-with", "text": "WHAT A DEFINITION IS WRITTEN WITH", "at": {"x": 40, "y": 36}, "align": "start"},
+          {"id": "written-with", "text": "WHAT IT IS WRITTEN WITH", "at": {"x": 40, "y": 36}, "align": "start"},
           {"id": "frozen-by", "text": "WHAT FREEZES IT", "at": {"x": 273, "y": 36}, "align": "start"},
           {"id": "gives", "text": "WHAT IT GIVES", "at": {"x": 506, "y": 36}, "align": "start"},
           {"id": "words-access-contexts", "text": "WORDS, ACCESS, CONTEXTS", "at": {"x": 739, "y": 36}, "align": "start"},
-          {"id": "option-keys", "text": "THE OPTION KEYS", "at": {"x": 40, "y": 345}, "align": "start"},
-          {"id": "factories", "text": "THEIR FACTORIES", "at": {"x": 273, "y": 345}, "align": "start"},
-          {"id": "values-and-failures", "text": "THEIR VALUES AND FAILURES", "at": {"x": 506, "y": 345}, "align": "start"},
-          {"id": "binding", "text": "THE BINDING OF ONE VALUE", "at": {"x": 739, "y": 345}, "align": "start"},
-          {"id": "planned-parts", "text": "THE REST OF THE COMMAND MODEL, PLANNED", "at": {"x": 40, "y": 654}, "align": "start"}
+          {"id": "option-keys", "text": "THE OPTION KEYS", "at": {"x": 40, "y": 369}, "align": "start"},
+          {"id": "factories", "text": "THEIR FACTORIES", "at": {"x": 273, "y": 369}, "align": "start"},
+          {"id": "values-and-failures", "text": "THEIR VALUES AND FAILURES", "at": {"x": 506, "y": 369}, "align": "start"},
+          {"id": "binding", "text": "THE BINDING OF ONE VALUE", "at": {"x": 739, "y": 369}, "align": "start"},
+          {"id": "planned-parts", "text": "THE REST OF THE COMMAND MODEL, PLANNED", "at": {"x": 40, "y": 658}, "align": "start"}
         ],
         "notes": [],
         "nodes": [
@@ -837,7 +842,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "x": 40,
             "y": 46,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "CommandTreeBuilder",
             "s": "commandTree · contribute · build",
             "d": {
@@ -852,9 +857,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "x": 40,
-            "y": 93,
+            "y": 90,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "CommandScope · GroupScope",
             "s": "leaf, guildLeaf, group and add",
             "d": {
@@ -869,9 +874,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "x": 40,
-            "y": 140,
+            "y": 134,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "LeafScope<C> · LeafSettings",
             "s": "options, one handler, settings",
             "d": {
@@ -886,9 +891,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "x": 40,
-            "y": 187,
+            "y": 178,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "CommandPart",
             "s": "ready-made, mounted with add",
             "d": {
@@ -903,9 +908,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "x": 40,
-            "y": 234,
+            "y": 222,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "GroupCommand",
             "s": "a group as a class, to extend",
             "d": {
@@ -920,9 +925,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "x": 40,
-            "y": 281,
+            "y": 266,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "LeafCommand · FunctionCommand",
             "s": "a command as a class",
             "d": {
@@ -939,7 +944,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "x": 273,
             "y": 46,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "The records",
             "s": "what each scope was told",
             "d": {
@@ -954,9 +959,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "int",
             "x": 273,
-            "y": 93,
+            "y": 90,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "Seal",
             "s": "open until build, then closed",
             "d": {
@@ -971,13 +976,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "int",
             "x": 273,
-            "y": 140,
+            "y": 134,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "freeze",
             "s": "the tree, or every fault",
             "d": {
-              "role": "Lays the definition out, applies the rules and makes the tree, or the failure with a violation for each fault, in the order of the definition.",
+              "role": "Lays the definition out, applies the rules, the model's own before Discord's, and makes the tree, or the failure with a violation for each fault, in the order of the definition.",
               "vis": "internal function",
               "files": ["definition/Freeze.kt"],
               "threads": ["the caller's thread"]
@@ -988,9 +993,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "int",
             "x": 273,
-            "y": 187,
+            "y": 178,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "Expansion",
             "s": "runs parts, resolves settings",
             "d": {
@@ -1005,9 +1010,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "int",
             "x": 273,
-            "y": 234,
+            "y": 222,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "ExpandedDefinition",
             "s": "the whole definition laid out",
             "d": {
@@ -1022,15 +1027,32 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "int",
             "x": 273,
-            "y": 281,
+            "y": 266,
             "w": 221,
-            "h": 42,
-            "t": "The eight rules",
-            "s": "pure functions, all applied",
+            "h": 40,
+            "t": "The model's eight rules",
+            "s": "pure functions, all applied first",
             "d": {
-              "role": "One name for one command in its place; no part and no group too deep; no empty group; one name for one option; a greedy option last; a default its option would take; exactly one handler; and a deadline above 0 and at most 2.5 seconds.",
+              "role": "What the model itself asks: one name for one command in its place; no part and no group too deep; no empty group; one name for one option; a greedy option last; a default its option would take; exactly one handler; and a deadline above 0 and at most 2.5 seconds.",
               "vis": "internal functions",
               "files": ["definition/DefinitionRules.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "discordRules",
+            "side": "client",
+            "vis": "int",
+            "x": 273,
+            "y": 310,
+            "w": 221,
+            "h": 40,
+            "t": "Discord's eight rules",
+            "s": "what Discord would refuse",
+            "d": {
+              "role": "What Discord would refuse of a definition, reported beside the model's own faults: names and descriptions; how many commands stand at the top and in a group, and the size of a whole command; how many options a command has, the order of the required ones, and each option's own text, bounds, kinds of channel and choices. A name is reported and never changed.",
+              "vis": "internal functions",
+              "files": ["definition/DiscordRules.kt", "definition/DiscordOptionRules.kt", "definition/DiscordTexts.kt"],
               "threads": ["the caller's thread"]
             }
           },
@@ -1041,7 +1063,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "x": 506,
             "y": 46,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "CommandTree",
             "s": "immutable · commands in order",
             "d": {
@@ -1056,13 +1078,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "x": 506,
-            "y": 93,
+            "y": 90,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "CommandNode",
             "s": "sealed · path, plugin, settings",
             "d": {
-              "role": "A command or a group in the tree: its path, its description, the plugin that declared it, its own long help, and the visibility and the access that hold for it.",
+              "role": "A command or a group in the tree: its path, its description without the whitespace around it, the plugin that declared it, its own long help, and the visibility and the access that hold for it.",
               "vis": "public sealed class",
               "files": ["definition/CommandNode.kt"],
               "threads": ["the caller's thread"]
@@ -1073,9 +1095,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "x": 506,
-            "y": 140,
+            "y": 134,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "Group · Leaf",
             "s": "children, or options and a mode",
             "d": {
@@ -1090,9 +1112,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "int",
             "x": 506,
-            "y": 187,
+            "y": 178,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "LeafFunction",
             "s": "the handler, with its context",
             "d": {
@@ -1107,9 +1129,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "x": 506,
-            "y": 234,
+            "y": 222,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "CommandDefinitionFailure",
             "s": "extends BotToolsException",
             "d": {
@@ -1124,15 +1146,32 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "x": 506,
-            "y": 281,
+            "y": 266,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "CommandViolation",
             "s": "path, plugin and message",
             "d": {
-              "role": "One fault: the command or group it is about, or none for a fault of no command; the plugin that declared it; and what is wrong, in English and for a log. It never holds the default of an option.",
+              "role": "One fault: the command or group it is about, or none for a fault of no command; the plugin that declared it; and what is wrong, in English and for a log. It never holds the default of an option or the value of a choice.",
               "vis": "public final class · internal constructor",
               "files": ["definition/CommandViolation.kt"],
+              "threads": ["the caller's thread"]
+            }
+          },
+          {
+            "id": "registration",
+            "side": "client",
+            "vis": "int",
+            "x": 506,
+            "y": 310,
+            "w": 221,
+            "h": 40,
+            "t": "toCommandData()",
+            "s": "the tree, as JDA's data",
+            "d": {
+              "role": "Turns a tree into what registers its commands: one slash command for each command or group at the top, with everything under it in the order it was declared in, the default permission and the places it can be used in. It reads the tree alone, and each call makes data of its own. Nothing outside the tests calls it yet, and nothing is sent to Discord.",
+              "vis": "internal · extension function on CommandTree",
+              "files": ["registration/CommandProjection.kt"],
               "threads": ["the caller's thread"]
             }
           },
@@ -1143,11 +1182,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "x": 739,
             "y": 46,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "CommandPath",
             "s": "the words that name a command",
             "d": {
-              "role": "One word for a command at the top, and one more for each level below it. The words are not checked against Discord's rules. Equality is by the words.",
+              "role": "One word for a command at the top, and one more for each level below it. The type checks nothing of the words; those of a tree keep Discord's rules, because the freeze has held them to it. Equality is by the words.",
               "vis": "public final class",
               "files": ["CommandPath.kt"],
               "threads": ["the caller's thread"]
@@ -1158,9 +1197,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 739,
-            "y": 93,
+            "y": 90,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "Invocation",
             "s": "how; InvocationLocation, where",
             "d": {
@@ -1175,9 +1214,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 739,
-            "y": 140,
+            "y": 134,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "Visibility · Acknowledgement",
             "s": "who sees it, and by when",
             "d": {
@@ -1192,9 +1231,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 739,
-            "y": 187,
+            "y": 178,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "Access",
             "s": "a level, locked or not",
             "d": {
@@ -1209,9 +1248,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "pub",
             "x": 739,
-            "y": 234,
+            "y": 222,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "CommandContext",
             "s": "GuildCommandContext in a server",
             "d": {
@@ -1226,9 +1265,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "wire",
             "vis": "int",
             "x": 739,
-            "y": 281,
+            "y": 266,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "BoundArguments",
             "s": "one Result for each option key",
             "d": {
@@ -1243,9 +1282,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 40,
-            "y": 355,
+            "y": 379,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "OptionKey<T>",
             "s": "sealed · name, description, kind",
             "d": {
@@ -1260,9 +1299,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 40,
-            "y": 402,
+            "y": 423,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "Option<T>",
             "s": "its value is always there",
             "d": {
@@ -1277,9 +1316,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 40,
-            "y": 449,
+            "y": 467,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "default(value)",
             "s": "a new key · for nothing given",
             "d": {
@@ -1294,9 +1333,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 40,
-            "y": 496,
+            "y": 511,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "orInvoker()",
             "s": "a new key · the invoking person",
             "d": {
@@ -1311,9 +1350,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 40,
-            "y": 543,
+            "y": 555,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "optional()",
             "s": "a new key · the value may be absent",
             "d": {
@@ -1328,9 +1367,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 40,
-            "y": 590,
+            "y": 599,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "OptionalOption<T>",
             "s": "its value may be absent",
             "d": {
@@ -1345,9 +1384,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 273,
-            "y": 355,
+            "y": 379,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "stringOption · textOption",
             "s": "a text, or what a parser reads",
             "d": {
@@ -1362,9 +1401,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 273,
-            "y": 402,
+            "y": 423,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "integerOption · numberOption",
             "s": "Long, Int or Double, in a range",
             "d": {
@@ -1379,9 +1418,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 273,
-            "y": 449,
+            "y": 467,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "booleanOption",
             "s": "Boolean",
             "d": {
@@ -1396,9 +1435,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 273,
-            "y": 496,
+            "y": 511,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "userOption · roleOption",
             "s": "UserId, RoleId",
             "d": {
@@ -1413,9 +1452,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 273,
-            "y": 543,
+            "y": 555,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "channelOption",
             "s": "ChannelId, of the kinds given",
             "d": {
@@ -1430,9 +1469,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 273,
-            "y": 590,
+            "y": 599,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "attachmentOption",
             "s": "and mentionableOption",
             "d": {
@@ -1447,9 +1486,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 506,
-            "y": 355,
+            "y": 379,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "OptionKind",
             "s": "what an option's values are",
             "d": {
@@ -1464,13 +1503,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 506,
-            "y": 402,
+            "y": 423,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "Choice<T>",
             "s": "a name and its value",
             "d": {
-              "role": "One value an option is limited to, with the name a person picks. Two choices are equal when their names and values are.",
+              "role": "One value an option is limited to, with the name a person picks, kept without the whitespace around it. Two choices are equal when their names and values are.",
               "vis": "public final class",
               "files": ["option/Choice.kt"],
               "threads": ["the caller's thread"]
@@ -1481,9 +1520,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 506,
-            "y": 449,
+            "y": 467,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "MentionableId",
             "s": "User(UserId) or Role(RoleId)",
             "d": {
@@ -1498,9 +1537,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 506,
-            "y": 496,
+            "y": 511,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "ArgumentError",
             "s": "extends BotToolsException",
             "d": {
@@ -1515,9 +1554,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 506,
-            "y": 543,
+            "y": 555,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "Missing · Unparseable",
             "s": "OutOfRange · NotAChoice",
             "d": {
@@ -1532,9 +1571,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "pub",
             "x": 506,
-            "y": 590,
+            "y": 599,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "TooMany · UnclosedQuote",
             "s": "UnknownSubcommand · none made",
             "d": {
@@ -1549,9 +1588,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "int",
             "x": 739,
-            "y": 355,
+            "y": 379,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "bind(raw, invoker)",
             "s": "Result<T>, for one value or none",
             "d": {
@@ -1566,9 +1605,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "int",
             "x": 739,
-            "y": 402,
+            "y": 423,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "RawValue",
             "s": "as sent, or as typed",
             "d": {
@@ -1583,9 +1622,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "int",
             "x": 739,
-            "y": 449,
+            "y": 467,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "the choice it is",
             "s": "by text, name or value",
             "d": {
@@ -1600,14 +1639,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "int",
             "x": 739,
-            "y": 496,
+            "y": 511,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "OptionSpec",
             "s": "what was declared",
             "d": {
-              "role": "The name, the description, the values, the choices and what stands in for nothing. It also says whether the default is a value the option would take, which the rules of a definition ask.",
-              "vis": "internal · data class",
+              "role": "The name, the description without the whitespace around it, the values, the choices and what stands in for nothing. It also says whether the default is a value the option would take, which the rules of a definition ask.",
+              "vis": "internal · class",
               "files": ["option/OptionSpec.kt"],
               "threads": ["the caller's thread"]
             }
@@ -1617,9 +1656,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "int",
             "x": 739,
-            "y": 543,
+            "y": 555,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "Fallback",
             "s": "None, Invoker or Default",
             "d": {
@@ -1634,9 +1673,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "server",
             "vis": "int",
             "x": 739,
-            "y": 590,
+            "y": 599,
             "w": 221,
-            "h": 42,
+            "h": 40,
             "t": "OptionValues",
             "s": "ten ways to read",
             "d": {
@@ -1647,30 +1686,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             }
           },
           {
-            "id": "registration",
-            "side": "client",
-            "vis": "int",
-            "kind": "planned",
-            "x": 40,
-            "y": 664,
-            "w": 176,
-            "h": 42,
-            "t": "Registration",
-            "s": "command.registration",
-            "d": {
-              "role": "Discord's rules held against a tree, a faulty option's among them, and the tree projected to JDA's registration data. Nothing of it is built.",
-              "vis": "planned · internal"
-            }
-          },
-          {
             "id": "accessRule",
             "side": "client",
             "vis": "pub",
             "kind": "planned",
-            "x": 226,
-            "y": 664,
+            "x": 40,
+            "y": 668,
             "w": 176,
-            "h": 42,
+            "h": 40,
             "t": "Access decision",
             "s": "command.access",
             "d": {
@@ -1683,10 +1706,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "kind": "planned",
-            "x": 412,
-            "y": 664,
+            "x": 226,
+            "y": 668,
             "w": 176,
-            "h": 42,
+            "h": 40,
             "t": "Checks and messages",
             "s": "command.check, .message",
             "d": {
@@ -1699,10 +1722,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "kind": "planned",
-            "x": 598,
-            "y": 664,
+            "x": 412,
+            "y": 668,
             "w": 176,
-            "h": 42,
+            "h": 40,
             "t": "Typed invocation",
             "s": "command.typed",
             "d": {
@@ -1715,10 +1738,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "kind": "planned",
-            "x": 784,
-            "y": 664,
+            "x": 598,
+            "y": 668,
             "w": 176,
-            "h": 42,
+            "h": 40,
             "t": "Context and replies",
             "s": "command.context",
             "d": {
@@ -1731,10 +1754,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "int",
             "kind": "planned",
-            "x": 40,
-            "y": 711,
+            "x": 784,
+            "y": 668,
             "w": 176,
-            "h": 42,
+            "h": 40,
             "t": "Dispatcher",
             "s": "command.dispatch",
             "d": {
@@ -1747,10 +1770,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "int",
             "kind": "planned",
-            "x": 226,
-            "y": 711,
+            "x": 40,
+            "y": 712,
             "w": 176,
-            "h": 42,
+            "h": 40,
             "t": "JDA adapters",
             "s": "command.jda",
             "d": {"role": "JDA's events made into invocations, and replies into JDA's requests. Nothing of it is built.", "vis": "planned · internal"}
@@ -1760,10 +1783,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "kind": "planned",
-            "x": 412,
-            "y": 711,
+            "x": 226,
+            "y": 712,
             "w": 176,
-            "h": 42,
+            "h": 40,
             "t": "Help",
             "s": "command.help",
             "d": {"role": "What a person may use, rendered from the tree. Nothing of it is built.", "vis": "planned · public"}
@@ -1773,10 +1796,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "kind": "planned",
-            "x": 598,
-            "y": 711,
+            "x": 412,
+            "y": 712,
             "w": 176,
-            "h": 42,
+            "h": 40,
             "t": "Commands for a setting",
             "s": "command.setting",
             "d": {"role": "Ready-made subcommands for a server's setting or a person's own. Nothing of it is built.", "vis": "planned · public"}
@@ -1786,10 +1809,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "kind": "planned",
-            "x": 784,
-            "y": 711,
+            "x": 598,
+            "y": 712,
             "w": 176,
-            "h": 42,
+            "h": 40,
             "t": "Suggestions",
             "s": "command.option",
             "d": {"role": "Answers while a person types, from a source declared on an option. Nothing of it is built.", "vis": "planned · public"}
@@ -1799,10 +1822,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "kind": "planned",
-            "x": 40,
-            "y": 758,
+            "x": 784,
+            "y": 712,
             "w": 176,
-            "h": 42,
+            "h": 40,
             "t": "Context-menu entries",
             "s": "command.definition",
             "d": {
@@ -1815,10 +1838,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "kind": "planned",
-            "x": 226,
-            "y": 758,
+            "x": 40,
+            "y": 756,
             "w": 176,
-            "h": 42,
+            "h": 40,
             "t": "Component routes",
             "s": "command.component",
             "d": {"role": "A click on a button or a select menu, routed to a handler registered at start-up. Nothing of it is built.", "vis": "planned · public"}
@@ -1828,10 +1851,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "kind": "planned",
-            "x": 412,
-            "y": 758,
+            "x": 226,
+            "y": 756,
             "w": 176,
-            "h": 42,
+            "h": 40,
             "t": "Channel reservation",
             "s": "command.reservation",
             "d": {"role": "One group made the meaning of a short typed word in one channel. Nothing of it is built.", "vis": "planned · public"}
@@ -1841,10 +1864,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "side": "client",
             "vis": "pub",
             "kind": "planned",
-            "x": 598,
-            "y": 758,
+            "x": 412,
+            "y": 756,
             "w": 176,
-            "h": 42,
+            "h": 40,
             "t": "Fake context",
             "s": "test fixtures",
             "d": {
@@ -1856,7 +1879,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       },
       "legend": [
         {"id": "public-definitions", "mark": {"side": "client", "visibility": "public"}, "text": "public · the definitions, the classes and what they give"},
-        {"id": "internal-freeze", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · the records, the freeze and the handler"},
+        {
+          "id": "internal-freeze",
+          "mark": {"side": "client", "visibility": "internal"},
+          "text": "internal · the records, the freeze, the registration data and the handler"
+        },
         {"id": "public-words", "mark": {"side": "wire", "visibility": "public"}, "text": "public · the words, the access and the contexts"},
         {"id": "internal-arguments", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the bound arguments"},
         {"id": "public-options", "mark": {"side": "server", "visibility": "public"}, "text": "public · the options"},
@@ -1881,12 +1908,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "expansion": "kbt.commandModel.freeze",
         "expanded": "kbt.commandModel.freeze",
         "rules": "kbt.commandModel.freeze",
+        "discordRules": "kbt.commandModel.discordRules",
         "commandTree": "kbt.commandModel.tree",
         "commandNode": "kbt.commandModel.tree",
         "groupLeaf": "kbt.commandModel.tree",
         "leafFunction": "kbt.commandModel.tree",
         "definitionFailure": "kbt.commandModel.definitionFailure",
         "violation": "kbt.commandModel.definitionFailure",
+        "registration": "kbt.commandModel.registration",
         "commandPath": "kbt.commandModel.words",
         "invocation": "kbt.commandModel.words",
         "visibility": "kbt.commandModel.words",
@@ -1917,7 +1946,6 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         "spec": "kbt.commandModel.spec",
         "fallback": "kbt.commandModel.spec",
         "optionValues": "kbt.commandModel.spec",
-        "registration": "kbt.commandModel.registration",
         "accessRule": "kbt.commandModel.accessRule",
         "checks": "kbt.commandModel.checks",
         "typed": "kbt.commandModel.typed",
@@ -1959,9 +1987,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "kind": "the caller's",
           "daemon": false,
           "created": "never by the system: every call runs where the caller makes it",
-          "runs": "every scope's calls and their blocks, the construction of a command class, the build of a tree with the parts it runs, every factory, the calls that say what holds when nothing is given, and the binding of a value. Nothing suspends, blocks or does I/O.",
+          "runs": "every scope's calls and their blocks, the construction of a command class, the build of a tree with the parts it runs, the making of its registration data, every factory, the calls that say what holds when nothing is given, and the binding of a value. Nothing suspends, blocks or does I/O.",
           "sends": [],
-          "note": "One thread at a time writes a definition or a command class; after the build a write to either is refused from any thread. A tree, its nodes and a key are immutable, so any thread may read them. A TextParser of the caller's own must be thread-safe too, as its KDoc asks, and a default or a choice's value must be immutable, since every invocation gets the same instance.",
+          "note": "One thread at a time writes a definition or a command class; after the build a write to either is refused from any thread. A tree, its nodes and a key are immutable, so any thread may read them; the registration data is new in each call, since JDA's own can be changed. A TextParser of the caller's own must be thread-safe too, as its KDoc asks, and a default or a choice's value must be immutable, since every invocation gets the same instance.",
           "start": {"kind": "eager", "word": "the caller's"},
           "short": "a definition and its build, every factory, `optional`, `default`, `orInvoker` and the binding"
         }
@@ -1986,8 +2014,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                 },
                 {
                   "id": "build-runs-parts-and-rules",
-                  "cells": ["The build: the mounted parts run, the settings resolved, the eight rules applied, the tree made", "{dot}"]
+                  "cells": ["The build: the mounted parts run, the settings resolved, the sixteen rules applied, the tree made", "{dot}"]
                 },
+                {"id": "registration-data-made", "cells": ["The registration data: made from the tree, and sent nowhere", "{dot}"]},
                 {"id": "factory-copies-choices", "cells": ["A factory: the choices and the kinds of channel copied, nothing checked", "{dot}"]},
                 {"id": "presence-call-new-key", "cells": ["`optional`, `default` and `orInvoker`: a new key over what was declared", "{dot}"]},
                 {"id": "binding-one-value", "cells": ["The binding: one value read, or matched with a choice", "{dot}"]},
@@ -2026,6 +2055,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                 ["shared", "one command class, two places"],
                 ["empty", "a command with no handler"],
                 ["twice", "one name declared twice"],
+                ["upper", "a name in upper case"],
                 ["deep", "a part mounted in itself"],
                 ["throws", "a part that throws"],
                 ["again", "build called again"]
@@ -2037,6 +2067,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "shared": "one command class, two places",
             "empty": "a command with no handler",
             "twice": "one name declared twice",
+            "upper": "a name in upper case",
             "deep": "a part mounted in itself",
             "throws": "a part that throws",
             "again": "build called again"
@@ -2045,7 +2076,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "IN": {"c": 0, "r": 0, "k": "p", "t": ["build()"]},
             "SEAL": {"c": 1, "r": 0, "k": "d", "t": ["was it never", "built before?"]},
             "PARTS": {"c": 2, "r": 0, "k": "d", "t": ["does every mounted", "part return?"]},
-            "RULES": {"c": 3, "r": 0, "k": "d", "t": ["does it keep the", "eight rules?"]},
+            "RULES": {"c": 3, "r": 0, "k": "d", "t": ["does it keep the", "sixteen rules?"]},
             "TREE": {"c": 4, "r": 0, "k": "t", "lvl": "BUILT", "status": "good", "t": ["Result.success", "of the CommandTree"]},
             "FAULTS": {"c": 4, "r": 1, "k": "t", "lvl": "RETURNED", "status": "warning", "t": ["CommandDefinition-", "Failure"]},
             "FROZEN": {"c": 2, "r": 1, "k": "t", "lvl": "THROWN", "status": "serious", "t": ["IllegalState-", "Exception"]},
@@ -2087,6 +2118,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "when": {"given": "twice"},
               "path": ["IN", "SEAL", "PARTS", "RULES", "FAULTS"],
               "outcome": "A violation for each later one, which names the plugin that declared the first. Nothing is merged or replaced.",
+              "irrelevant": []
+            },
+            {
+              "id": "upper",
+              "when": {"given": "upper"},
+              "path": ["IN", "SEAL", "PARTS", "RULES", "FAULTS"],
+              "outcome": "One of Discord's rules is broken: The name has to be in lower case. The name is never changed.",
               "irrelevant": []
             },
             {
@@ -2389,7 +2427,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "to": "factory",
             "label": "copy the choices, record the rest",
             "self": true,
-            "n": "An OptionSpec of what was declared. A range that is empty, or a name Discord would refuse, is recorded as it is: nothing is checked."
+            "n": "An OptionSpec of what was declared. A range that is empty, or a name Discord would refuse, is recorded as it is: nothing is checked until a definition with the option is built."
           },
           {"id": "key", "from": "factory", "to": "developer", "label": "Option<Int>", "ret": true, "n": "A key whose value the person has to give."},
           {"id": "default", "from": "developer", "to": "option", "label": "default(3)", "n": "Says what holds when nothing is given."},
@@ -2557,7 +2595,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         {
           "id": "what-is-a-fault",
           "title": "What build reports",
-          "sub": "the eight rules",
+          "sub": "the model's eight rules",
           "phase": "start",
           "body": [
             {
@@ -2577,7 +2615,71 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {
               "id": "discord-rules",
               "kind": "note",
-              "text": "{gap|Discord's own rules are not checked yet:} a name, a text or a count that Discord refuses gives a tree."
+              "text": "**Discord's rules are applied after these,** in the same pass; at one place, the model's own faults come first."
+            }
+          ]
+        },
+        {
+          "id": "what-discord-would-refuse",
+          "title": "What Discord would refuse",
+          "sub": "reported by the same build",
+          "phase": "start",
+          "body": [
+            {
+              "id": "list",
+              "kind": "list",
+              "items": [
+                {"id": "names", "text": "a name of a command, a group or an option that is not 1 to 32 letters, digits, `-` and `_` in lower case"},
+                {"id": "descriptions", "text": "a description that is not 1 to 100 characters without the whitespace around it"},
+                {"id": "top-level", "text": "each command or group at the top after the hundredth"},
+                {"id": "crowded-group", "text": "a group of more than 25 commands and groups"},
+                {"id": "long-command", "text": "a command at the top of more than 8000 characters with everything in it"},
+                {"id": "crowded-command", "text": "a command with more than 25 options"},
+                {"id": "late-required", "text": "a required option after one that is not"},
+                {
+                  "id": "faulty-option",
+                  "text": "an option at fault itself: a length or a range that is empty or outside what Discord takes, a kind of channel that no server has, more than 25 choices, or a choice with a name or a text that is not 1 to 100 characters, the name of an earlier one in any ASCII case, or a value its option would refuse"
+                }
+              ]
+            },
+            {"id": "code-points", "kind": "note", "text": "**A character is a code point,** so an emoji of one code point is one character."},
+            {
+              "id": "not-shown-by-discord",
+              "kind": "note",
+              "text": "{gap|What Discord itself answers is not shown yet:} the limits are those of its documentation and of JDA, and nothing has been registered with it."
+            }
+          ]
+        },
+        {
+          "id": "what-discord-is-given",
+          "title": "What Discord will be given",
+          "sub": "for each command or group at the top",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "setting", "text": "Setting"}, {"id": "given", "text": "Given"}],
+              "rows": [
+                {
+                  "id": "default-permission",
+                  "cells": ["who is shown it", "those who may run the least strict command under it: everyone, Manage Server or Administrator"]
+                },
+                {
+                  "id": "contexts",
+                  "cells": ["where", "servers alone, when everything under it runs only there or needs a level; else direct messages with the bot too"]
+                },
+                {"id": "installation", "cells": ["installed in", "servers"]},
+                {"id": "order", "cells": ["what is under it", "its groups, commands and options, in the order declared"]},
+                {"id": "choices", "cells": ["an option's choices", "each name with its value, as a text or a number; beside them no bounds are stated"]},
+                {"id": "parsed-choices", "cells": ["a choice of a `textOption`", "its name, as its text too"]}
+              ]
+            },
+            {
+              "id": "one-setting-for-a-command",
+              "kind": "note",
+              "text": "{gap|Discord takes one permission and one set of places for a whole command,} so a stricter command under it is shown too. Refusing it when it is run is the planned dispatcher's."
             }
           ]
         },
@@ -2600,7 +2702,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {
               "id": "faulty-definition-makes-key",
               "kind": "note",
-              "text": "**A faulty definition makes a key too.** A default its option would refuse is reported when a definition that takes the key is built. {gap|An empty range, or choices beyond Discord's limit, is reported by nothing yet.}"
+              "text": "**A faulty definition makes a key too.** A default its option would refuse, an empty range or a choice too many is reported when a definition that takes the key is built."
             }
           ]
         },
@@ -2693,7 +2795,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "items": [
             {
               "id": "returned-definition-failure",
-              "text": "Returned: `build` and `commandTree` give `Result.failure` of one `CommandDefinitionFailure`, with every fault found. {gap|What a fault of depth cuts off is checked only once that fault is gone.}"
+              "text": "Returned: `build` and `commandTree` give `Result.failure` of one `CommandDefinitionFailure`, with every fault found, what Discord would refuse included. {gap|What a fault of depth cuts off is checked only once that fault is gone.}"
             },
             {
               "id": "returned-argument-error",
@@ -2705,11 +2807,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             },
             {
               "id": "no-message-holds-typed-text",
-              "text": "No failure holds what was typed, nor an option's default; its message is English and for a log. Nothing is retried or logged."
+              "text": "No failure holds what was typed, nor an option's default or the value of a choice; its message is English and for a log. Nothing is retried or logged."
             },
             {
               "id": "faulty-definition-unreported",
-              "text": "{gap|Discord's own rules are checked by nothing yet, nor is a `textOption`'s default against its parser, and a typed channel is accepted whatever its kind.}"
+              "text": "{gap|A `textOption`'s default is checked against its parser by nothing, nor is the value of its choices, and a typed channel is accepted whatever its kind. That Discord takes what the rules let through is not shown yet: nothing is sent to it.}"
             }
           ]
         }
@@ -2748,17 +2850,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "38 classes · 243 tests",
+      "sub": "45 classes · 300 tests",
       "body": [
         {
           "id": "bars",
           "kind": "bars",
           "label": "Test classes per test set",
           "rows": [
-            {"id": "gating", "name": "gating", "count": 3, "text": "3"},
-            {"id": "component", "name": "component", "count": 25, "text": "25"},
-            {"id": "integration", "name": "integration", "count": 2, "text": "2"},
-            {"id": "deterministic", "name": "deterministic", "count": 6, "text": "6"},
+            {"id": "gating", "name": "gating", "count": 4, "text": "4"},
+            {"id": "component", "name": "component", "count": 28, "text": "28"},
+            {"id": "integration", "name": "integration", "count": 3, "text": "3"},
+            {"id": "deterministic", "name": "deterministic", "count": 8, "text": "8"},
             {"id": "nonfunctional", "name": "nonfunctional", "count": 2, "text": "2"}
           ]
         },
@@ -2838,7 +2940,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "items": [
             {
               "id": "jda-types-in-signatures",
-              "text": "JDA is in two signatures, both of the options: `channelOption` takes `ChannelType`, and `attachmentOption` gives `Message.Attachment`."
+              "text": "JDA is in two signatures, both of the options: `channelOption` takes `ChannelType`, and `attachmentOption` gives `Message.Attachment`. The rules and the registration data use JDA's limits and its command data, inside the module."
             },
             {
               "id": "from-same-artifact",
@@ -2857,7 +2959,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "3 items · 2026-12-30",
+      "sub": "3 items · 2026-12-31",
       "body": [
         {
           "id": "roadmap",
@@ -2869,13 +2971,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "repo": "SpartanLaboratories/KotlinBottools",
               "title": "[Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help](board:5) {small|tracking issue · its units in landing order}",
               "chain": {
-                "landed": 2,
+                "landed": 3,
                 "total": 21,
                 "units": [
                   {"name": "Command options", "state": "done"},
                   {"name": "Command definitions", "state": "done"},
-                  {"name": "Open command classes", "state": "current"},
-                  {"name": "Registration", "state": "todo"},
+                  {"name": "Open command classes", "state": "done"},
+                  {"name": "Registration", "state": "current"},
                   {"name": "Access", "state": "todo"},
                   {"name": "Checks and cooldown", "state": "todo"},
                   {"name": "Prefix, aliases and paths", "state": "todo"},
@@ -2923,15 +3025,16 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Phase 3 · 3 — The open command classes: groups, leaves and the one-function command",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}],
-                      "note": "its branch is what this board shows"
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "kotlinbottools-113",
                       "issue": 113,
                       "repo": "SpartanLaboratories/KotlinBottools",
                       "title": "Phase 3 · 4 — Registration: Discord's rules as violations, and the projection to JDA's command data",
-                      "badges": [{"id": "open", "text": "open"}]
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}],
+                      "note": "its branch is what this board shows"
                     },
                     {
                       "id": "kotlinbottools-114",
@@ -3051,7 +3154,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                   "id": "units-and-their-parts",
                   "kind": "text",
                   "role": "more",
-                  "text": "The twenty-one units land in the order of the chain. The first, [#110](issue:110), built the options; the second, [#111](issue:111), the definitions; the third, [#112](issue:112), builds the open classes a command can be written as; the seventeen others listed here build the planned parts, and one unit of the twenty-one, [#118](issue:118), touches another system, [settings](at:docs/dashboards/settings). The registration ([#113](issue:113)) will hold a definition to Discord's rules; the parser of typed commands ([#117](issue:117)) and the dispatcher ([#120](issue:120)) will call the binding, and the dispatcher the handlers."
+                  "text": "The twenty-one units land in the order of the chain. The first, [#110](issue:110), built the options; the second, [#111](issue:111), the definitions; the third, [#112](issue:112), the open classes a command can be written as; the fourth, [#113](issue:113), builds Discord's rules and the registration data; the sixteen others listed here build the planned parts, and one unit of the twenty-one, [#118](issue:118), touches another system, [settings](at:docs/dashboards/settings). The bot runtime ([#7](issue:7)) will send the registration data; the parser of typed commands ([#117](issue:117)) and the dispatcher ([#120](issue:120)) will call the binding, and the dispatcher the handlers."
                 }
               ]
             },
@@ -3153,7 +3256,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "2 open · 2026-12-30",
+      "sub": "2 open · 2026-12-31",
       "body": [
         {
           "id": "issues",
@@ -3192,6 +3295,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[#5 design](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/architecture.md) · [consequences](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/consequences.md) — the command model's systems design: its parts and their packages (§5, §6), the options (§7.1), the definitions (§7.2), the tiers (§10) and the units (§13)"
             },
             {
+              "id": "113-plan-as-built-consequences",
+              "text": "[#113 plan](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration/consequences.md) — Discord's rules and the registration data: each rule and its message, who is shown a command and where, what the change built and measured, the known gaps, the assumptions left to the first registration and the follow-ups"
+            },
+            {
               "id": "112-plan-as-built-consequences",
               "text": "[#112 plan](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/plan.md) · [as built](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/final-implementation.md) · [consequences](file:docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes/consequences.md) — the command classes: what each class takes and does, how one is mounted, filled and closed, what the change built and measured, the known gaps and the follow-ups"
             },
@@ -3206,7 +3313,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
             {
               "id": "issue-board-that-shaped-system",
-              "text": "Issue boards that shaped the system: [#110](issue:110), [#111](issue:111) and [#112](issue:112) · tracking board of its units: [#5](issue:5) · the systems it is built on: [text-codecs](at:docs/dashboards/text-codecs) and [ids-and-names](at:docs/dashboards/ids-and-names)"
+              "text": "Issue boards that shaped the system: [#110](issue:110), [#111](issue:111), [#112](issue:112) and [#113](issue:113) · tracking board of its units: [#5](issue:5) · the systems it is built on: [text-codecs](at:docs/dashboards/text-codecs) and [ids-and-names](at:docs/dashboards/ids-and-names)"
             },
             {
               "id": "repository-work-board-every-planning",
@@ -3228,7 +3335,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "94": "at:docs/plans/94-bottools-and-magicbot",
       "110": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/110-command-options",
       "111": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/111-command-definition",
-      "112": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes"
+      "112": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/112-command-classes",
+      "113": "at:docs/plans/1-bottools-consolidation/5-phase-3-command-model/113-command-registration"
     }
   },
   "record": ["divergences from the template: none"]
@@ -3241,13 +3349,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "command-model",
   "version": "1.0.0-SNAPSHOT",
-  "written": {"sha": "91a2003"},
-  "asIs": {"ref": "feat/issue-112-command-classes", "sha": "91a2003", "date": "2026-12-30T21:11:33Z"},
-  "lastAmended": {"issue": 112, "title": "Phase 3 · 3 — The open command classes: groups, leaves and the one-function command", "sha": "91a2003"},
-  "surface": {"computed": {"sha": "91a2003", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/KotlinBottools/api/", "modules": [{"module": "bottools-core", "explicitApi": false, "version": null, "dump": {"path": "bottools-core/api/bottools-core.api", "lines": 1129, "classes": 142, "members": 703}}], "types": [{"name": "Acknowledgement", "kind": "interface", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/Acknowledgement.kt", "line": 13, "ref": "bottools-core/com.spartanlabs.bottools.command/-acknowledgement/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["Automatic", "Immediate", "Manual"], "members": 15, "implementers": [{"name": "Acknowledgement.Automatic", "nested": true, "system": "command-model", "where": "dump"}, {"name": "Acknowledgement.Immediate", "nested": true, "system": "command-model", "where": "dump"}, {"name": "Acknowledgement.Manual", "nested": true, "system": "command-model", "where": "dump"}], "plugs": [{"member": "CommandTreeBuilder(…)", "system": "command-model", "where": "dump"}, {"member": "commandTree()", "system": "command-model", "where": "dump"}, {"member": "LeafSettings.acknowledgement", "system": "command-model", "where": "dump"}], "returnedBy": [{"member": "CommandNode.Leaf.getAcknowledgement", "system": "command-model"}], "hooks": []}, {"name": "CommandPath", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/CommandPath.kt", "line": 14, "ref": "bottools-core/com.spartanlabs.bottools.command/-command-path/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 5, "implementers": [], "plugs": [], "returnedBy": [{"member": "CommandContext.getInvokedAs", "system": "command-model"}, {"member": "CommandContext.getPath", "system": "command-model"}, {"member": "CommandNode.getPath", "system": "command-model"}, {"member": "CommandViolation.getPath", "system": "command-model"}], "hooks": []}, {"name": "Invocation", "kind": "interface", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/Invocation.kt", "line": 7, "ref": "bottools-core/com.spartanlabs.bottools.command/-invocation/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["MessageMenu", "Slash", "Typed", "UserMenu"], "members": 16, "implementers": [{"name": "Invocation.MessageMenu", "nested": true, "system": "command-model", "where": "dump"}, {"name": "Invocation.Slash", "nested": true, "system": "command-model", "where": "dump"}, {"name": "Invocation.Typed", "nested": true, "system": "command-model", "where": "dump"}, {"name": "Invocation.UserMenu", "nested": true, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [{"member": "CommandContext.getInvocation", "system": "command-model"}], "hooks": []}, {"name": "InvocationLocation", "kind": "interface", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/InvocationLocation.kt", "line": 17, "ref": "bottools-core/com.spartanlabs.bottools.command/-invocation-location/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["DirectMessage", "Guild"], "members": 12, "implementers": [{"name": "InvocationLocation.DirectMessage", "nested": true, "system": "command-model", "where": "dump"}, {"name": "InvocationLocation.Guild", "nested": true, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [{"member": "CommandContext.getLocation", "system": "command-model"}, {"member": "GuildCommandContext.getLocation", "system": "command-model"}], "hooks": []}, {"name": "Visibility", "kind": "enum", "mods": "enum", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/Visibility.kt", "line": 4, "ref": "bottools-core/com.spartanlabs.bottools.command/-visibility/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 5, "implementers": [], "plugs": [{"member": "NodeSettings.visibility", "system": "command-model", "where": "dump"}], "returnedBy": [{"member": "CommandNode.getVisibility", "system": "command-model"}], "hooks": []}, {"name": "Access", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/access/Access.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.command.access/-access/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["Companion"], "members": 8, "implementers": [], "plugs": [{"member": "NodeSettings.access", "system": "command-model", "where": "dump"}], "returnedBy": [{"member": "CommandNode.getAccess", "system": "command-model"}], "hooks": []}, {"name": "CommandContext", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/context/CommandContext.kt", "line": 27, "ref": "bottools-core/com.spartanlabs.bottools.command.context/-command-context/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 26, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 8, "implementers": [{"name": "GuildCommandContext", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [{"member": "LeafCommand.handle", "system": "command-model", "where": "dump"}], "returnedBy": [], "hooks": []}, {"name": "GuildCommandContext", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/context/GuildCommandContext.kt", "line": 16, "ref": "bottools-core/com.spartanlabs.bottools.command.context/-guild-command-context/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 15, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": ["CommandContext"], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [{"member": "GuildLeafCommand.handle", "system": "command-model", "where": "dump"}], "returnedBy": [], "hooks": []}, {"name": "Command", "kind": "class", "mods": "abstract", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/Command.kt", "line": 15, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["CommandPart"], "inDump": true, "nested": [], "members": 3, "implementers": [{"name": "FunctionCommand", "nested": false, "system": "command-model", "where": "dump"}, {"name": "GroupCommand", "nested": false, "system": "command-model", "where": "dump"}, {"name": "GuildLeafCommand", "nested": false, "system": "command-model", "where": "dump"}, {"name": "LeafCommand", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "CommandDefinitionFailure", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandDefinitionFailure.kt", "line": 30, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-definition-failure/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["BotToolsException"], "inDump": true, "nested": [], "members": 3, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "CommandNode", "kind": "class", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandNode.kt", "line": 24, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-node/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["Group", "Leaf"], "members": 11, "implementers": [{"name": "CommandNode.Group", "nested": true, "system": "command-model", "where": "dump"}, {"name": "CommandNode.Leaf", "nested": true, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "CommandPart", "kind": "fun interface", "mods": "fun", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandPart.kt", "line": 20, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-part/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [{"name": "Command", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [{"member": "CommandScope.add", "system": "command-model", "where": "dump"}, {"member": "GroupCommand.add", "system": "command-model", "where": "dump"}], "returnedBy": [], "hooks": []}, {"name": "CommandScope", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandScope.kt", "line": 22, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-scope/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 21, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 4, "implementers": [{"name": "ContributionScope", "nested": false, "system": "command-model", "where": "dump"}, {"name": "GroupScope", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [{"member": "Command.declare", "system": "command-model", "where": "dump"}, {"member": "CommandPart.declare", "system": "command-model", "where": "dump"}], "returnedBy": [], "hooks": []}, {"name": "GroupScope", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandScope.kt", "line": 73, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-group-scope/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 72, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": ["CommandScope", "NodeSettings"], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "ContributionScope", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandScope.kt", "line": 82, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-contribution-scope/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 81, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": ["CommandScope"], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "CommandTree", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandTree.kt", "line": 20, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-tree/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "CommandTreeBuilder", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandTreeBuilder.kt", "line": 19, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-tree-builder/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 5, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "commandTree", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandTreeBuilder.kt", "line": 74, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/command-tree.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "CommandViolation", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandViolation.kt", "line": 24, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-violation/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 6, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "FunctionCommand", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/FunctionCommand.kt", "line": 35, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-function-command/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Command"], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "GroupCommand", "kind": "class", "mods": "abstract", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/GroupCommand.kt", "line": 27, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-group-command/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Command"], "inDump": true, "nested": [], "members": 3, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "LeafCommand", "kind": "class", "mods": "abstract", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/LeafCommand.kt", "line": 42, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-leaf-command/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Command"], "inDump": true, "nested": [], "members": 4, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "handle", "how": "abstract", "kind": "fun", "protected": true, "line": 70}]}, {"name": "GuildLeafCommand", "kind": "class", "mods": "abstract", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/LeafCommand.kt", "line": 99, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-guild-leaf-command/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Command"], "inDump": true, "nested": [], "members": 4, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "handle", "how": "abstract", "kind": "fun", "protected": true, "line": 127}]}, {"name": "LeafScope", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/LeafScope.kt", "line": 19, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-leaf-scope/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 18, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": ["LeafSettings"], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "NodeSettings", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/NodeSettings.kt", "line": 20, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-node-settings/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 19, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 3, "implementers": [{"name": "GroupScope", "nested": false, "system": "command-model", "where": "dump"}, {"name": "LeafSettings", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [{"member": "GroupCommand.getSettings", "system": "command-model"}], "hooks": []}, {"name": "LeafSettings", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/NodeSettings.kt", "line": 62, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-leaf-settings/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 61, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": ["NodeSettings"], "inDump": true, "nested": [], "members": 1, "implementers": [{"name": "LeafScope", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [{"member": "GuildLeafCommand.getSettings", "system": "command-model"}, {"member": "LeafCommand.getSettings", "system": "command-model"}], "hooks": []}, {"name": "ArgumentError", "kind": "class", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/ArgumentError.kt", "line": 26, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-argument-error/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["BotToolsException"], "inDump": true, "nested": ["Missing", "NotAChoice", "OutOfRange", "TooMany", "UnclosedQuote", "UnknownSubcommand", "Unparseable"], "members": 13, "implementers": [{"name": "ArgumentError.Missing", "nested": true, "system": "command-model", "where": "dump"}, {"name": "ArgumentError.NotAChoice", "nested": true, "system": "command-model", "where": "dump"}, {"name": "ArgumentError.OutOfRange", "nested": true, "system": "command-model", "where": "dump"}, {"name": "ArgumentError.TooMany", "nested": true, "system": "command-model", "where": "dump"}, {"name": "ArgumentError.UnclosedQuote", "nested": true, "system": "command-model", "where": "dump"}, {"name": "ArgumentError.UnknownSubcommand", "nested": true, "system": "command-model", "where": "dump"}, {"name": "ArgumentError.Unparseable", "nested": true, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "Choice", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/Choice.kt", "line": 30, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-choice/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 6, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "MentionableId", "kind": "interface", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/MentionableId.kt", "line": 10, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-mentionable-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["Role", "User"], "members": 10, "implementers": [{"name": "MentionableId.Role", "nested": true, "system": "command-model", "where": "dump"}, {"name": "MentionableId.User", "nested": true, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "stringOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 30, "ref": "bottools-core/com.spartanlabs.bottools.command.option/string-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "textOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 55, "ref": "bottools-core/com.spartanlabs.bottools.command.option/text-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "integerOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 76, "ref": "bottools-core/com.spartanlabs.bottools.command.option/integer-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "integerOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 97, "ref": "bottools-core/com.spartanlabs.bottools.command.option/integer-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "numberOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 123, "ref": "bottools-core/com.spartanlabs.bottools.command.option/number-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "booleanOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 138, "ref": "bottools-core/com.spartanlabs.bottools.command.option/boolean-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "userOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 149, "ref": "bottools-core/com.spartanlabs.bottools.command.option/user-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "roleOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 159, "ref": "bottools-core/com.spartanlabs.bottools.command.option/role-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "channelOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 175, "ref": "bottools-core/com.spartanlabs.bottools.command.option/channel-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "mentionableOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 186, "ref": "bottools-core/com.spartanlabs.bottools.command.option/mentionable-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "attachmentOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 198, "ref": "bottools-core/com.spartanlabs.bottools.command.option/attachment-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "OptionKey", "kind": "class", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKey.kt", "line": 20, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-option-key/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 3, "implementers": [{"name": "Option", "nested": false, "system": "command-model", "where": "dump"}, {"name": "OptionalOption", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [{"member": "FunctionCommand(…)", "system": "command-model", "where": "dump"}, {"member": "GuildLeafCommand.add", "system": "command-model", "where": "dump"}, {"member": "LeafCommand.add", "system": "command-model", "where": "dump"}, {"member": "LeafScope.add", "system": "command-model", "where": "dump"}], "returnedBy": [{"member": "GuildLeafCommand.add", "system": "command-model"}, {"member": "LeafCommand.add", "system": "command-model"}, {"member": "LeafScope.add", "system": "command-model"}, {"member": "ArgumentError.Missing.getOption", "system": "command-model"}, {"member": "ArgumentError.NotAChoice.getOption", "system": "command-model"}, {"member": "ArgumentError.OutOfRange.getOption", "system": "command-model"}, {"member": "ArgumentError.Unparseable.getOption", "system": "command-model"}], "hooks": []}, {"name": "Option", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKey.kt", "line": 47, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-option/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["OptionKey"], "inDump": true, "nested": [], "members": 3, "implementers": [], "plugs": [{"member": "CommandContext.get", "system": "command-model", "where": "dump"}, {"member": "orInvoker()", "system": "command-model", "where": "dump"}], "returnedBy": [{"member": "attachmentOption()", "system": "command-model"}, {"member": "booleanOption()", "system": "command-model"}, {"member": "channelOption()", "system": "command-model"}, {"member": "integerOption()", "system": "command-model"}, {"member": "mentionableOption()", "system": "command-model"}, {"member": "numberOption()", "system": "command-model"}, {"member": "roleOption()", "system": "command-model"}, {"member": "stringOption()", "system": "command-model"}, {"member": "textOption()", "system": "command-model"}, {"member": "userOption()", "system": "command-model"}, {"member": "orInvoker()", "system": "command-model"}], "hooks": []}, {"name": "OptionalOption", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKey.kt", "line": 83, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-optional-option/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["OptionKey"], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [{"member": "CommandContext.optional", "system": "command-model", "where": "dump"}], "returnedBy": [{"member": "Option.optional", "system": "command-model"}], "hooks": []}, {"name": "orInvoker", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKey.kt", "line": 103, "ref": "bottools-core/com.spartanlabs.bottools.command.option/or-invoker.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "OptionKind", "kind": "enum", "mods": "enum", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKind.kt", "line": 13, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-option-kind/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 12, "implementers": [], "plugs": [], "returnedBy": [{"member": "OptionKey.getKind", "system": "command-model"}], "hooks": []}], "functions": [{"name": "commandTree", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandTreeBuilder.kt", "line": 74, "inDump": true}, {"name": "stringOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 30, "inDump": true}, {"name": "textOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 55, "inDump": true}, {"name": "integerOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 76, "inDump": true}, {"name": "integerOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 97, "inDump": true}, {"name": "numberOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 123, "inDump": true}, {"name": "booleanOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 138, "inDump": true}, {"name": "userOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 149, "inDump": true}, {"name": "roleOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 159, "inDump": true}, {"name": "channelOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 175, "inDump": true}, {"name": "mentionableOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 186, "inDump": true}, {"name": "attachmentOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 198, "inDump": true}, {"name": "orInvoker", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKey.kt", "line": 103, "inDump": true}], "taken": [{"name": "TextParser", "kind": "fun interface", "mods": "fun", "system": "text-codecs", "tier": "Supported Extension", "tierFrom": "supported-extension", "tierText": null, "gate": null, "plugs": [{"member": "textOption()", "system": "command-model", "where": "dump"}]}]},
-  "consumers": {"computed": {"sha": "91a2003", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-30T22:03:37Z", "inside": [{"slug": "bot-runtime", "element": "kbt.runtime", "status": "planned", "rel": "Will hand over each event"}, {"slug": "outbound-http", "element": "kbt.http", "status": "planned", "rel": "Its online command will extend them"}, {"slug": "stats-framework", "element": "kbt.stats", "status": "planned", "rel": "Its game command will extend them"}, {"slug": "plugins", "element": "kbt.plugins", "status": "planned", "rel": "Will declare their commands on them"}, {"slug": "bot-runtime", "element": "kbt.runtime", "status": "planned", "rel": "Will call the dispatcher per event"}, {"slug": "outbound-http", "element": "kbt.http", "status": "planned", "rel": "Will write OnlineCommand on its open classes, context and messages"}, {"slug": "stats-framework", "element": "kbt.stats", "status": "planned", "rel": "Will write the parts and GameStatsCommand on its open classes and builder"}], "artifact": {"module": "bottools-core", "coordinates": "io.github.spartanlaboratories:bottools-core", "version": "1.0.0-SNAPSHOT", "unreleased": true, "visibility": "public"}, "org": [{"repo": "WebTools", "sha": "58beb46", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "309a5dc", "found": []}, {"repo": "GeneralTools", "sha": "1993c45", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "108371c", "found": []}, {"repo": "MagicBot", "sha": "378e829", "found": []}, {"repo": "OrganizationPage", "sha": "6bbdbd3", "found": []}, {"repo": ".dashboards", "sha": "5f3a769", "found": []}, {"repo": ".scripts", "sha": "fd4a66d", "found": []}, {"repo": "MyGameTools", "sha": "12783f9", "found": []}, {"repo": "MyGameServer", "sha": "536a9a7", "found": []}, {"repo": "MyGameClient", "sha": "0c01de2", "found": []}, {"repo": "RivenFell", "sha": "c05e74b", "found": []}], "outside": [{"kind": "person", "name": "Bot developer", "rel": "Declares its commands, and builds the tree once"}, {"kind": "person", "name": "Bot developer", "rel": "Writes a group or a command as a class"}, {"kind": "person", "name": "Bot developer", "rel": "States who may run a command"}, {"kind": "person", "name": "Bot developer", "rel": "Reads one invocation and its options in a handler"}, {"kind": "person", "name": "Bot developer", "rel": "Reads the commands as they were built"}, {"kind": "person", "name": "Bot developer", "rel": "Reads every fault of a definition"}, {"kind": "person", "name": "Bot developer", "rel": "Declares each option once"}, {"kind": "person", "name": "Bot developer", "rel": "Says what holds when nothing is given"}, {"kind": "person", "name": "Bot developer", "rel": "Lists an option's choices"}], "scanned": {"read": 13, "noCheckout": 0, "noCheckoutPublic": []}},
-  "figures": {"computed": {"sha": "91a2003", "from": "git"}, "source": {"files": 40, "lines": 2976}, "types": {"public": 32, "internal": 27}, "seams": 13, "dump": {"lines": 1129, "classes": 142, "members": 703}, "tests": null},
-  "figureStamps": [{"sha": "a2d2018", "date": "2026-12-29T03:27:32Z", "source": {"files": 10, "lines": 1052}, "types": {"public": 7, "internal": 4}, "seams": 0, "dump": {"lines": 886, "classes": 103, "members": 577}, "tests": null}, {"sha": "b7a8a06", "date": "2026-12-29T21:21:53Z", "source": {"files": 36, "lines": 2688}, "types": {"public": 27, "internal": 27}, "seams": 9, "dump": {"lines": 1099, "classes": 137, "members": 688}, "tests": null}, {"sha": "91a2003", "date": "2026-12-30T21:11:33Z", "source": {"files": 40, "lines": 2976}, "types": {"public": 32, "internal": 27}, "seams": 13, "dump": {"lines": 1129, "classes": 142, "members": 703}, "tests": null}]
+  "written": {"sha": "bfa2161"},
+  "asIs": {"ref": "feat/issue-113-command-registration", "sha": "bfa2161", "date": "2026-12-31T04:21:06Z"},
+  "lastAmended": {"issue": 113, "title": "Phase 3 · 4 — Registration: Discord's rules as violations, and the projection to JDA's command data", "sha": "bfa2161"},
+  "surface": {"computed": {"sha": "bfa2161", "from": "git"}, "referenceSite": "https://spartanlaboratories.github.io/KotlinBottools/api/", "modules": [{"module": "bottools-core", "explicitApi": false, "version": null, "dump": {"path": "bottools-core/api/bottools-core.api", "lines": 1129, "classes": 142, "members": 703}}], "types": [{"name": "Acknowledgement", "kind": "interface", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/Acknowledgement.kt", "line": 13, "ref": "bottools-core/com.spartanlabs.bottools.command/-acknowledgement/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["Automatic", "Immediate", "Manual"], "members": 15, "implementers": [{"name": "Acknowledgement.Automatic", "nested": true, "system": "command-model", "where": "dump"}, {"name": "Acknowledgement.Immediate", "nested": true, "system": "command-model", "where": "dump"}, {"name": "Acknowledgement.Manual", "nested": true, "system": "command-model", "where": "dump"}], "plugs": [{"member": "CommandTreeBuilder(…)", "system": "command-model", "where": "dump"}, {"member": "commandTree()", "system": "command-model", "where": "dump"}, {"member": "LeafSettings.acknowledgement", "system": "command-model", "where": "dump"}], "returnedBy": [{"member": "CommandNode.Leaf.getAcknowledgement", "system": "command-model"}], "hooks": []}, {"name": "CommandPath", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/CommandPath.kt", "line": 14, "ref": "bottools-core/com.spartanlabs.bottools.command/-command-path/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 5, "implementers": [], "plugs": [], "returnedBy": [{"member": "CommandContext.getInvokedAs", "system": "command-model"}, {"member": "CommandContext.getPath", "system": "command-model"}, {"member": "CommandNode.getPath", "system": "command-model"}, {"member": "CommandViolation.getPath", "system": "command-model"}], "hooks": []}, {"name": "Invocation", "kind": "interface", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/Invocation.kt", "line": 7, "ref": "bottools-core/com.spartanlabs.bottools.command/-invocation/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["MessageMenu", "Slash", "Typed", "UserMenu"], "members": 16, "implementers": [{"name": "Invocation.MessageMenu", "nested": true, "system": "command-model", "where": "dump"}, {"name": "Invocation.Slash", "nested": true, "system": "command-model", "where": "dump"}, {"name": "Invocation.Typed", "nested": true, "system": "command-model", "where": "dump"}, {"name": "Invocation.UserMenu", "nested": true, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [{"member": "CommandContext.getInvocation", "system": "command-model"}], "hooks": []}, {"name": "InvocationLocation", "kind": "interface", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/InvocationLocation.kt", "line": 17, "ref": "bottools-core/com.spartanlabs.bottools.command/-invocation-location/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["DirectMessage", "Guild"], "members": 12, "implementers": [{"name": "InvocationLocation.DirectMessage", "nested": true, "system": "command-model", "where": "dump"}, {"name": "InvocationLocation.Guild", "nested": true, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [{"member": "CommandContext.getLocation", "system": "command-model"}, {"member": "GuildCommandContext.getLocation", "system": "command-model"}], "hooks": []}, {"name": "Visibility", "kind": "enum", "mods": "enum", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/Visibility.kt", "line": 4, "ref": "bottools-core/com.spartanlabs.bottools.command/-visibility/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 5, "implementers": [], "plugs": [{"member": "NodeSettings.visibility", "system": "command-model", "where": "dump"}], "returnedBy": [{"member": "CommandNode.getVisibility", "system": "command-model"}], "hooks": []}, {"name": "Access", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/access/Access.kt", "line": 21, "ref": "bottools-core/com.spartanlabs.bottools.command.access/-access/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["Companion"], "members": 8, "implementers": [], "plugs": [{"member": "NodeSettings.access", "system": "command-model", "where": "dump"}], "returnedBy": [{"member": "CommandNode.getAccess", "system": "command-model"}], "hooks": []}, {"name": "CommandContext", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/context/CommandContext.kt", "line": 27, "ref": "bottools-core/com.spartanlabs.bottools.command.context/-command-context/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 26, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 8, "implementers": [{"name": "GuildCommandContext", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [{"member": "LeafCommand.handle", "system": "command-model", "where": "dump"}], "returnedBy": [], "hooks": []}, {"name": "GuildCommandContext", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/context/GuildCommandContext.kt", "line": 16, "ref": "bottools-core/com.spartanlabs.bottools.command.context/-guild-command-context/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 15, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": ["CommandContext"], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [{"member": "GuildLeafCommand.handle", "system": "command-model", "where": "dump"}], "returnedBy": [], "hooks": []}, {"name": "Command", "kind": "class", "mods": "abstract", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/Command.kt", "line": 16, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["CommandPart"], "inDump": true, "nested": [], "members": 3, "implementers": [{"name": "FunctionCommand", "nested": false, "system": "command-model", "where": "dump"}, {"name": "GroupCommand", "nested": false, "system": "command-model", "where": "dump"}, {"name": "GuildLeafCommand", "nested": false, "system": "command-model", "where": "dump"}, {"name": "LeafCommand", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "CommandDefinitionFailure", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandDefinitionFailure.kt", "line": 30, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-definition-failure/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["BotToolsException"], "inDump": true, "nested": [], "members": 3, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "CommandNode", "kind": "class", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandNode.kt", "line": 24, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-node/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["Group", "Leaf"], "members": 11, "implementers": [{"name": "CommandNode.Group", "nested": true, "system": "command-model", "where": "dump"}, {"name": "CommandNode.Leaf", "nested": true, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "CommandPart", "kind": "fun interface", "mods": "fun", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandPart.kt", "line": 20, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-part/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 1, "implementers": [{"name": "Command", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [{"member": "CommandScope.add", "system": "command-model", "where": "dump"}, {"member": "GroupCommand.add", "system": "command-model", "where": "dump"}], "returnedBy": [], "hooks": []}, {"name": "CommandScope", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandScope.kt", "line": 22, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-scope/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 21, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 4, "implementers": [{"name": "ContributionScope", "nested": false, "system": "command-model", "where": "dump"}, {"name": "GroupScope", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [{"member": "Command.declare", "system": "command-model", "where": "dump"}, {"member": "CommandPart.declare", "system": "command-model", "where": "dump"}], "returnedBy": [], "hooks": []}, {"name": "GroupScope", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandScope.kt", "line": 73, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-group-scope/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 72, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": ["CommandScope", "NodeSettings"], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "ContributionScope", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandScope.kt", "line": 82, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-contribution-scope/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 81, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": ["CommandScope"], "inDump": true, "nested": [], "members": 0, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "CommandTree", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandTree.kt", "line": 20, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-tree/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "CommandTreeBuilder", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandTreeBuilder.kt", "line": 19, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-tree-builder/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 5, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "commandTree", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandTreeBuilder.kt", "line": 87, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/command-tree.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "CommandViolation", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandViolation.kt", "line": 25, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-command-violation/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 6, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "FunctionCommand", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/FunctionCommand.kt", "line": 42, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-function-command/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Command"], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "GroupCommand", "kind": "class", "mods": "abstract", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/GroupCommand.kt", "line": 30, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-group-command/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Command"], "inDump": true, "nested": [], "members": 3, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "LeafCommand", "kind": "class", "mods": "abstract", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/LeafCommand.kt", "line": 45, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-leaf-command/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Command"], "inDump": true, "nested": [], "members": 4, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "handle", "how": "abstract", "kind": "fun", "protected": true, "line": 76}]}, {"name": "GuildLeafCommand", "kind": "class", "mods": "abstract", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/LeafCommand.kt", "line": 108, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-guild-leaf-command/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["Command"], "inDump": true, "nested": [], "members": 4, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [{"name": "handle", "how": "abstract", "kind": "fun", "protected": true, "line": 139}]}, {"name": "LeafScope", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/LeafScope.kt", "line": 19, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-leaf-scope/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 18, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": ["LeafSettings"], "inDump": true, "nested": [], "members": 2, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "NodeSettings", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/NodeSettings.kt", "line": 20, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-node-settings/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 19, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 3, "implementers": [{"name": "GroupScope", "nested": false, "system": "command-model", "where": "dump"}, {"name": "LeafSettings", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [{"member": "GroupCommand.getSettings", "system": "command-model"}], "hooks": []}, {"name": "LeafSettings", "kind": "interface", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/NodeSettings.kt", "line": 62, "ref": "bottools-core/com.spartanlabs.bottools.command.definition/-leaf-settings/index.html", "tier": "Experimental (implement)", "tierFrom": "subclass-gate", "tierLine": 61, "tierText": null, "gate": "ExperimentalForInheritanceBotToolsApi", "optIn": null, "supportedExtension": false, "supers": ["NodeSettings"], "inDump": true, "nested": [], "members": 1, "implementers": [{"name": "LeafScope", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [{"member": "GuildLeafCommand.getSettings", "system": "command-model"}, {"member": "LeafCommand.getSettings", "system": "command-model"}], "hooks": []}, {"name": "ArgumentError", "kind": "class", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/ArgumentError.kt", "line": 26, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-argument-error/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["BotToolsException"], "inDump": true, "nested": ["Missing", "NotAChoice", "OutOfRange", "TooMany", "UnclosedQuote", "UnknownSubcommand", "Unparseable"], "members": 13, "implementers": [{"name": "ArgumentError.Missing", "nested": true, "system": "command-model", "where": "dump"}, {"name": "ArgumentError.NotAChoice", "nested": true, "system": "command-model", "where": "dump"}, {"name": "ArgumentError.OutOfRange", "nested": true, "system": "command-model", "where": "dump"}, {"name": "ArgumentError.TooMany", "nested": true, "system": "command-model", "where": "dump"}, {"name": "ArgumentError.UnclosedQuote", "nested": true, "system": "command-model", "where": "dump"}, {"name": "ArgumentError.UnknownSubcommand", "nested": true, "system": "command-model", "where": "dump"}, {"name": "ArgumentError.Unparseable", "nested": true, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "Choice", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/Choice.kt", "line": 30, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-choice/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 6, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "MentionableId", "kind": "interface", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/MentionableId.kt", "line": 10, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-mentionable-id/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": ["Role", "User"], "members": 10, "implementers": [{"name": "MentionableId.Role", "nested": true, "system": "command-model", "where": "dump"}, {"name": "MentionableId.User", "nested": true, "system": "command-model", "where": "dump"}], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "stringOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 30, "ref": "bottools-core/com.spartanlabs.bottools.command.option/string-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "textOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 55, "ref": "bottools-core/com.spartanlabs.bottools.command.option/text-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "integerOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 76, "ref": "bottools-core/com.spartanlabs.bottools.command.option/integer-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "integerOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 97, "ref": "bottools-core/com.spartanlabs.bottools.command.option/integer-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "numberOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 123, "ref": "bottools-core/com.spartanlabs.bottools.command.option/number-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "booleanOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 138, "ref": "bottools-core/com.spartanlabs.bottools.command.option/boolean-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "userOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 149, "ref": "bottools-core/com.spartanlabs.bottools.command.option/user-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "roleOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 159, "ref": "bottools-core/com.spartanlabs.bottools.command.option/role-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "channelOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 175, "ref": "bottools-core/com.spartanlabs.bottools.command.option/channel-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "mentionableOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 186, "ref": "bottools-core/com.spartanlabs.bottools.command.option/mentionable-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "attachmentOption", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 198, "ref": "bottools-core/com.spartanlabs.bottools.command.option/attachment-option.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "OptionKey", "kind": "class", "mods": "sealed", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKey.kt", "line": 20, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-option-key/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 3, "implementers": [{"name": "Option", "nested": false, "system": "command-model", "where": "dump"}, {"name": "OptionalOption", "nested": false, "system": "command-model", "where": "dump"}], "plugs": [{"member": "FunctionCommand(…)", "system": "command-model", "where": "dump"}, {"member": "GuildLeafCommand.add", "system": "command-model", "where": "dump"}, {"member": "LeafCommand.add", "system": "command-model", "where": "dump"}, {"member": "LeafScope.add", "system": "command-model", "where": "dump"}], "returnedBy": [{"member": "GuildLeafCommand.add", "system": "command-model"}, {"member": "LeafCommand.add", "system": "command-model"}, {"member": "LeafScope.add", "system": "command-model"}, {"member": "ArgumentError.Missing.getOption", "system": "command-model"}, {"member": "ArgumentError.NotAChoice.getOption", "system": "command-model"}, {"member": "ArgumentError.OutOfRange.getOption", "system": "command-model"}, {"member": "ArgumentError.Unparseable.getOption", "system": "command-model"}], "hooks": []}, {"name": "Option", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKey.kt", "line": 47, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-option/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["OptionKey"], "inDump": true, "nested": [], "members": 3, "implementers": [], "plugs": [{"member": "CommandContext.get", "system": "command-model", "where": "dump"}, {"member": "orInvoker()", "system": "command-model", "where": "dump"}], "returnedBy": [{"member": "attachmentOption()", "system": "command-model"}, {"member": "booleanOption()", "system": "command-model"}, {"member": "channelOption()", "system": "command-model"}, {"member": "integerOption()", "system": "command-model"}, {"member": "mentionableOption()", "system": "command-model"}, {"member": "numberOption()", "system": "command-model"}, {"member": "roleOption()", "system": "command-model"}, {"member": "stringOption()", "system": "command-model"}, {"member": "textOption()", "system": "command-model"}, {"member": "userOption()", "system": "command-model"}, {"member": "orInvoker()", "system": "command-model"}], "hooks": []}, {"name": "OptionalOption", "kind": "class", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKey.kt", "line": 83, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-optional-option/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": ["OptionKey"], "inDump": true, "nested": [], "members": 1, "implementers": [], "plugs": [{"member": "CommandContext.optional", "system": "command-model", "where": "dump"}], "returnedBy": [{"member": "Option.optional", "system": "command-model"}], "hooks": []}, {"name": "orInvoker", "kind": "fun", "mods": "", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKey.kt", "line": 103, "ref": "bottools-core/com.spartanlabs.bottools.command.option/or-invoker.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "OptionKind", "kind": "enum", "mods": "enum", "system": "command-model", "set": "main", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKind.kt", "line": 13, "ref": "bottools-core/com.spartanlabs.bottools.command.option/-option-kind/index.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 12, "implementers": [], "plugs": [], "returnedBy": [{"member": "OptionKey.getKind", "system": "command-model"}], "hooks": []}], "functions": [{"name": "commandTree", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/definition/CommandTreeBuilder.kt", "line": 87, "inDump": true}, {"name": "stringOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 30, "inDump": true}, {"name": "textOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 55, "inDump": true}, {"name": "integerOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 76, "inDump": true}, {"name": "integerOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 97, "inDump": true}, {"name": "numberOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 123, "inDump": true}, {"name": "booleanOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 138, "inDump": true}, {"name": "userOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 149, "inDump": true}, {"name": "roleOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 159, "inDump": true}, {"name": "channelOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 175, "inDump": true}, {"name": "mentionableOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 186, "inDump": true}, {"name": "attachmentOption", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionFactories.kt", "line": 198, "inDump": true}, {"name": "orInvoker", "kind": "fun", "system": "command-model", "file": "bottools-core/src/main/kotlin/com/spartanlabs/bottools/command/option/OptionKey.kt", "line": 103, "inDump": true}], "taken": [{"name": "TextParser", "kind": "fun interface", "mods": "fun", "system": "text-codecs", "tier": "Supported Extension", "tierFrom": "supported-extension", "tierText": null, "gate": null, "plugs": [{"member": "textOption()", "system": "command-model", "where": "dump"}]}]},
+  "consumers": {"computed": {"sha": "bfa2161", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-31T05:25:10Z", "inside": [{"slug": "bot-runtime", "element": "kbt.runtime", "status": "planned", "rel": "Will hand over each event"}, {"slug": "bot-runtime", "element": "kbt.runtime", "status": "planned", "rel": "Will send what it gives to Discord"}, {"slug": "outbound-http", "element": "kbt.http", "status": "planned", "rel": "Its online command will extend them"}, {"slug": "stats-framework", "element": "kbt.stats", "status": "planned", "rel": "Its game command will extend them"}, {"slug": "plugins", "element": "kbt.plugins", "status": "planned", "rel": "Will declare their commands on them"}, {"slug": "bot-runtime", "element": "kbt.runtime", "status": "planned", "rel": "Will call the dispatcher per event"}, {"slug": "outbound-http", "element": "kbt.http", "status": "planned", "rel": "Will write OnlineCommand on its open classes, context and messages"}, {"slug": "stats-framework", "element": "kbt.stats", "status": "planned", "rel": "Will write the parts and GameStatsCommand on its open classes and builder"}], "artifact": {"module": "bottools-core", "coordinates": "io.github.spartanlaboratories:bottools-core", "version": "1.0.0-SNAPSHOT", "unreleased": true, "visibility": "public"}, "org": [{"repo": "WebTools", "sha": "9fda626", "found": []}, {"repo": "SpartanGraphics", "sha": "e8b11c3", "found": []}, {"repo": "SpartanUI", "sha": "309a5dc", "found": []}, {"repo": "GeneralTools", "sha": "1993c45", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "108371c", "found": []}, {"repo": "MagicBot", "sha": "378e829", "found": []}, {"repo": "OrganizationPage", "sha": "6bbdbd3", "found": []}, {"repo": ".dashboards", "sha": "5f3a769", "found": []}, {"repo": ".scripts", "sha": "fd4a66d", "found": []}, {"repo": "MyGameTools", "sha": "12783f9", "found": []}, {"repo": "MyGameServer", "sha": "536a9a7", "found": []}, {"repo": "MyGameClient", "sha": "0c01de2", "found": []}, {"repo": "RivenFell", "sha": "c05e74b", "found": []}], "outside": [{"kind": "person", "name": "Bot developer", "rel": "Declares its commands, and builds the tree once"}, {"kind": "person", "name": "Bot developer", "rel": "Writes a group or a command as a class"}, {"kind": "person", "name": "Bot developer", "rel": "States who may run a command"}, {"kind": "person", "name": "Bot developer", "rel": "Reads one invocation and its options in a handler"}, {"kind": "person", "name": "Bot developer", "rel": "Reads the commands as they were built"}, {"kind": "person", "name": "Bot developer", "rel": "Reads every fault of a definition"}, {"kind": "person", "name": "Bot developer", "rel": "Declares each option once"}, {"kind": "person", "name": "Bot developer", "rel": "Says what holds when nothing is given"}, {"kind": "person", "name": "Bot developer", "rel": "Lists an option's choices"}], "scanned": {"read": 13, "noCheckout": 0, "noCheckoutPublic": []}},
+  "figures": {"computed": {"sha": "bfa2161", "from": "git"}, "source": {"files": 44, "lines": 3417}, "types": {"public": 32, "internal": 27}, "seams": 13, "dump": {"lines": 1129, "classes": 142, "members": 703}, "tests": null},
+  "figureStamps": [{"sha": "a2d2018", "date": "2026-12-29T03:27:32Z", "source": {"files": 10, "lines": 1052}, "types": {"public": 7, "internal": 4}, "seams": 0, "dump": {"lines": 886, "classes": 103, "members": 577}, "tests": null}, {"sha": "b7a8a06", "date": "2026-12-29T21:21:53Z", "source": {"files": 36, "lines": 2688}, "types": {"public": 27, "internal": 27}, "seams": 9, "dump": {"lines": 1099, "classes": 137, "members": 688}, "tests": null}, {"sha": "91a2003", "date": "2026-12-30T21:11:33Z", "source": {"files": 40, "lines": 2976}, "types": {"public": 32, "internal": 27}, "seams": 13, "dump": {"lines": 1129, "classes": 142, "members": 703}, "tests": null}, {"sha": "bfa2161", "date": "2026-12-31T04:21:06Z", "source": {"files": 44, "lines": 3417}, "types": {"public": 32, "internal": 27}, "seams": 13, "dump": {"lines": 1129, "classes": 142, "members": 703}, "tests": null}]
 }
 </script>
 
@@ -3255,7 +3363,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // command-model — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/command-model/index.html.
-// As-is at KotlinBottools feat/issue-112-command-classes 91a2003 (2026-12-30), the command options, the command definitions and the open command classes inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): the option keys, their eleven factory functions, the kinds, choices and mentionables, the seven kinds of ArgumentError and the internal binding of one value; the words of an invocation, Access, the two contexts of a handler, the scopes, the ready-made parts, the builder, the freeze with its eight rules, the tree and the failure; and the classes a group or a command is written as. The other parts of the command model are planned and tagged Planned. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-113-command-registration bfa2161 (2026-12-31), the command options, the command definitions, the open command classes and the registration data inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): the option keys, their eleven factory functions, the kinds, choices and mentionables, the seven kinds of ArgumentError and the internal binding of one value; the words of an invocation, Access, the two contexts of a handler, the scopes, the ready-made parts, the builder, the freeze with the model's eight rules and Discord's eight, the tree and the failure; the classes a group or a command is written as; and the projection of a tree to the data that registers it. The other parts of the command model are planned and tagged Planned. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -3264,7 +3372,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         dev = person "Bot developer" "Writes a bot or a plugin on bottools-core: declares its commands once, each with its options as typed keys and its handler."
 
         kbt = softwareSystem "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA; the command model is part of its artifact bottools-core." {
-            commandModel = container "Command model" "Commands declared once, through a builder or as classes, and frozen into one immutable tree or a list of every fault, and their options, each a typed key with the reading of one given value as its type; the dispatch and the other parts are planned." "bottools-core · com.spartanlabs.bottools.command" {
+            commandModel = container "Command model" "Commands declared once, through a builder or as classes, and frozen into one immutable tree or a list of every fault, what Discord would refuse included; the tree as the data that registers it; and their options, each a typed key with the reading of one given value as its type; the dispatch and the other parts are planned." "bottools-core · com.spartanlabs.bottools.command" {
                 // ---- public surface ----
                 optionKey = component "Option keys" "OptionKey, sealed: an Option, whose value is always there, or an OptionalOption, whose value may be absent. A key is immutable and equal to itself alone, and holds no value of an invocation." "sealed class, two final classes, one extension function" "Public"
                 factories = component "Option factories" "One named function for each kind of option Discord takes, and textOption, whose value a TextParser reads. A factory throws for no fault of a definition." "11 top-level functions, ten names" "Public"
@@ -3279,13 +3387,14 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
                 definitionFailure = component "Definition failure" "CommandDefinitionFailure, a definition that cannot be used, with a CommandViolation for every fault found: the message, the plugin and, but for a fault of no command, the path." "2 final classes, internal constructors · command.definition" "Public"
                 // ---- internals ----
                 records   = component "Records and seal" "What each scope and each node's settings recorded, in order; and the Seal, which refuses every write once the definition has been built." "internal classes · command.definition" "Internal"
-                freeze    = component "Freeze" "Runs the mounted parts, resolves each node's settings, applies the eight rules and gives the tree or the failure." "internal class and functions · command.definition" "Internal"
+                freeze    = component "Freeze" "Runs the mounted parts, resolves each node's settings, applies the model's eight rules and then Discord's, and gives the tree or the failure." "internal class and functions · command.definition" "Internal"
+                discordRules = component "Discord's rules" "Eight rules on what Discord would refuse of a definition: names and descriptions, the number of commands, groups, options and choices, the order of required options, bounds and kinds of channel, and the size of a whole command." "internal functions · command.definition" "Internal"
+                registration = component "Registration data" "toCommandData(), which turns a tree into JDA's slash commands, each with its default permission and the places it can be used in. Nothing outside the tests calls it yet, and nothing is sent." "internal extension function on CommandTree · command.registration" "Internal"
                 boundArguments = component "BoundArguments" "The values bound for one invocation, each by its own key. Nothing outside the tests makes one yet." "internal class · command.context" "Internal"
                 binding   = component "bind" "The value of one option for what was given: what was read, a choice, what stands in for nothing, or an ArgumentError." "internal extension function on OptionKey" "Internal"
-                spec      = component "OptionSpec" "What an option was declared with: its name, its description, its choices, which values it takes and how they are read (OptionValues), and what holds when nothing is given (Fallback)." "internal data class, two sealed interfaces" "Internal"
+                spec      = component "OptionSpec" "What an option was declared with: its name, its description, its choices, which values it takes and how they are read (OptionValues), and what holds when nothing is given (Fallback)." "internal class, two sealed interfaces" "Internal"
                 rawValue  = component "RawValue" "One given value before it is bound, as Discord sent it or as it was typed; the only type here that holds what a person typed." "internal sealed interface" "Internal"
                 // ---- planned, not built ----
-                registration    = component "Registration" "Discord's rules held against a tree, and the tree projected to JDA's registration data." "planned · command.registration" "Internal,Planned"
                 accessRule      = component "Access decision" "Decides who may run a command, from its Access and one replaceable question." "planned · command.access" "Public,Planned"
                 checks          = component "Checks and messages" "Refuses an invocation for a reason other than access, and turns every refusal and failure into a message." "planned · command.check, command.message" "Public,Planned"
                 typed           = component "Typed invocation" "The prefix, the aliases, the path and the parser: a message turned into a command path and bound arguments." "planned · command.typed" "Public,Planned"
@@ -3349,7 +3458,14 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.commandModel.freeze -> kbt.commandModel.definitions "Runs each mounted CommandPart"
         kbt.commandModel.freeze -> kbt.commandModel.access "Combines it with every group's above"
         kbt.commandModel.freeze -> kbt.commandModel.spec "Asks whether an option is greedy and holds its default"
+        kbt.commandModel.freeze -> kbt.commandModel.discordRules "Applies them after the model's own"
+        kbt.commandModel.discordRules -> kbt.commandModel.optionKey "Read each option of a command"
+        kbt.commandModel.discordRules -> kbt.commandModel.spec "Read an option's bounds and choices"
         kbt.commandModel.freeze -> kbt.commandModel.tree "Makes it, when no rule is broken"
+        kbt.commandModel.registration -> kbt.commandModel.tree "Projects it"
+        kbt.commandModel.registration -> kbt.commandModel.access "Reads the level of each command"
+        kbt.commandModel.registration -> kbt.commandModel.optionKey "Projects each option"
+        kbt.commandModel.registration -> kbt.commandModel.spec "Reads an option's bounds and choices"
         kbt.commandModel.freeze -> kbt.commandModel.definitionFailure "Fails with every fault found"
         kbt.commandModel.tree -> kbt.commandModel.words "Names each node by its path"
         kbt.commandModel.tree -> kbt.commandModel.access "Holds the access that applies"
@@ -3375,10 +3491,11 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.commandModel.factories -> jda "Takes ChannelType, gives Message.Attachment"
         kbt.commandModel.values -> jda "Each kind has its OptionType"
         kbt.commandModel.spec -> jda "Takes OptionData's limits where none are declared"
+        kbt.commandModel.discordRules -> kbt.text "Compare the names of choices in ASCII lower case"
+        kbt.commandModel.discordRules -> jda "Take the limits it states"
+        kbt.commandModel.registration -> jda "Makes its SlashCommandData"
         // ---- planned: every relationship below has a planned end ----
         kbt.commandModel.menus -> kbt.commandModel.tree "Will be entries of it"
-        kbt.commandModel.registration -> kbt.commandModel.tree "Will project it"
-        kbt.commandModel.registration -> kbt.commandModel.freeze "Will add Discord's rules"
         kbt.commandModel.typed -> kbt.commandModel.tree "Will resolve a path in it"
         kbt.commandModel.dispatcher -> kbt.commandModel.tree "Will call a leaf's handler"
         kbt.commandModel.dispatcher -> kbt.commandModel.boundArguments "Will fill one for each invocation"
@@ -3403,6 +3520,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.commandModel.context -> kbt.storage "Will hand a handler its stores"
         kbt.commandModel.dispatcher -> kbt.loggingEvents "Will log its events"
         kbt.runtime -> kbt.commandModel.adapters "Will hand over each event"
+        kbt.runtime -> kbt.commandModel.registration "Will send what it gives to Discord"
         kbt.http -> kbt.commandModel.classes "Its online command will extend them"
         kbt.stats -> kbt.commandModel.classes "Its game command will extend them"
         kbt.plugins -> kbt.commandModel.classes "Will declare their commands on them"
@@ -3413,11 +3531,11 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        container kbt "Containers" "The command model, of which the options, the definitions and the open command classes are built, the codecs, ids and failure model they use, and the systems its planned parts will use or serve, the planned ones dashed." {
+        container kbt "Containers" "The command model, of which the options, the definitions, the open command classes and the registration data are built, the codecs, ids and failure model they use, and the systems its planned parts will use or serve, the planned ones dashed." {
             include *
             autoLayout lr
         }
-        component kbt.commandModel "Components" "The command options, the command definitions and the open command classes as built at 91a2003; the fourteen planned parts and the planned systems are drawn dashed." {
+        component kbt.commandModel "Components" "The command options, the command definitions, the open command classes and the registration data as built at bfa2161; the thirteen planned parts and the planned systems are drawn dashed." {
             include *
             autoLayout tb
         }

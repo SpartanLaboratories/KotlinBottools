@@ -1,0 +1,38 @@
+[
+  {
+    "type": 1,
+    "name": "everyone",
+    "description": "For everyone",
+    "contexts": [0, 1],
+    "integration_types": [0],
+    "default_member_permissions": null,
+    "options": []
+  },
+  {
+    "type": 1,
+    "name": "server",
+    "description": "For everyone in a server",
+    "contexts": [0],
+    "integration_types": [0],
+    "default_member_permissions": null,
+    "options": []
+  },
+  {
+    "type": 1,
+    "name": "manager",
+    "description": "For those with Manage Server",
+    "contexts": [0],
+    "integration_types": [0],
+    "default_member_permissions": "32",
+    "options": []
+  },
+  {
+    "type": 1,
+    "name": "administrator",
+    "description": "For those with Administrator",
+    "contexts": [0],
+    "integration_types": [0],
+    "default_member_permissions": "8",
+    "options": []
+  }
+]

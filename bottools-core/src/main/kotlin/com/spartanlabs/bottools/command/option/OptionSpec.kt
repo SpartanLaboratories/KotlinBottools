@@ -10,18 +10,21 @@ import com.spartanlabs.bottools.id.UserId
  *
  * @param T the type of the option's value.
  * @property name the declared name.
- * @property description the declared description.
+ * @param description the declared description. The whitespace around it is left out.
  * @property values which values the option takes, and how they are read.
  * @property choices the values it is limited to, or an empty list.
  * @property fallback what holds when nothing is given.
  */
-internal data class OptionSpec<T : Any>(
+internal class OptionSpec<T : Any>(
     val name: String,
-    val description: String,
+    description: String,
     val values: OptionValues<T>,
     val choices: List<Choice<T>> = emptyList(),
     val fallback: Fallback<T> = Fallback.None,
 ) {
+
+    /** What the option is for, without the whitespace around it. */
+    val description: String = description.trim()
 
     /**
      * Whether the default, where there is one, is a value a person could give: one of the choices, or, without choices,
@@ -32,6 +35,14 @@ internal data class OptionSpec<T : Any>(
             val default = (fallback as? Fallback.Default<T>)?.value ?: return true
             return if (choices.isEmpty()) values.holds(default) else choices.any { it.value == default }
         }
+
+    /**
+     * The same with another [fallback]. This one stays as it is.
+     *
+     * @param fallback what holds when nothing is given.
+     * @return a new one.
+     */
+    fun copy(fallback: Fallback<T>): OptionSpec<T> = OptionSpec(name, description, values, choices, fallback)
 }
 
 /**

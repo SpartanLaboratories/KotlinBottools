@@ -109,8 +109,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-12-28T23:24:28Z",
-    "updated": "2026-12-30T21:12:36Z",
-    "detail": "2 of 21 units landed; #112 complete, awaiting its landing; #113 up next.",
+    "updated": "2026-12-31T00:13:28Z",
+    "detail": "3 of 21 units landed; #113 in progress; #114 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -124,7 +124,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "command-classes.built"
+      "command-registration.built"
     ],
     "questions": [],
     "research": null,
@@ -848,7 +848,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ]
     },
-    "next": "command-registration",
+    "next": "command-access",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1229,6 +1229,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-30",
       "column": "built",
       "label": "#112 complete: the review approved"
+    },
+    {
+      "date": "2026-12-30",
+      "column": "built",
+      "label": "#112 landed"
+    },
+    {
+      "date": "2026-12-31",
+      "column": "built",
+      "label": "#113 started"
     }
   ],
   "rows": [
@@ -4330,1019 +4340,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 112,
         "dates": {
           "created": "2026-12-28",
-          "landed": null
+          "landed": "2026-12-30"
         },
         "board": "112-command-classes/dashboard.html",
         "folder": "112-command-classes/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-30T21:12:36Z",
-          "updated": "2026-12-30T22:11:54Z",
-          "detail": "Document: 7 of 7 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-30",
-              "at": "2026-12-30T20:57:49Z",
-              "findings": {
-                "test": 5,
-                "code": 0
-              },
-              "severity": {
-                "minor": 1,
-                "other": 4
-              },
-              "route": "re-plan-then-remediation",
-              "note": "The code review has no finding, and all 1154 tests that ran passed, in 163 classes. The five findings, one of them minor, all ask for work on the tests: the server-only class in the gating set, and its freeze; one command shared by the trees of several threads; a handler called across modules; and clearer names. The plan is taken up again beside the fixes, to settle what a test across modules can show while nothing outside `bottools-core` can run a handler. A second review follows."
-            },
-            {
-              "pass": 2,
-              "verdict": "approved",
-              "date": "2026-12-30",
-              "at": "2026-12-30T21:12:36Z",
-              "findings": {
-                "test": 0,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 0
-              }
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-112-command-classes",
-          "event": {
-            "name": "document",
-            "at": "2026-12-30T22:11:54Z",
-            "note": "7 of 7 stages done"
-          },
-          "asked": [
-            {
-              "step": "plan",
-              "text": "How far do the protected members in the API reference reach?",
-              "options": [
-                "Every module, through the convention of build-logic",
-                "bottools-core alone, in its build script",
-                "Not in this change"
-              ],
-              "answer": "Every module, through the convention of `build-logic`",
-              "asked": "2026-12-30T00:48:51Z",
-              "answered": "2026-12-30T20:23:07Z"
-            },
-            {
-              "step": "plan",
-              "text": "How far does the detekt rule on the order of declarations reach?",
-              "options": [
-                "Every source of every module",
-                "The folders that hold commands"
-              ],
-              "answer": "Every source of every module",
-              "asked": "2026-12-30T00:48:51Z",
-              "answered": "2026-12-30T20:23:07Z"
-            }
-          ],
-          "plan": {
-            "state": "re-pass",
-            "from": "qa",
-            "pass": 1,
-            "since": "2026-12-30T20:57:49Z"
-          },
-          "stages": [
-            {
-              "id": "s1",
-              "name": "The command classes",
-              "state": "done",
-              "rows": [
-                "command-bases",
-                "stating-a-definition",
-                "the-handler",
-                "function-command",
-                "class-as-a-part",
-                "closed-member-set",
-                "abi-dump-and-version"
-              ],
-              "brief": "A command can be written as a class, which is mounted, frozen and refused as any ready-made part is",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "root",
-                  "name": "Command and what the scope's record gains for it",
-                  "state": "done",
-                  "finished": "2026-12-30T20:33:10Z"
-                },
-                {
-                  "id": "bases",
-                  "name": "GroupCommand, LeafCommand and GuildLeafCommand",
-                  "state": "done",
-                  "finished": "2026-12-30T20:33:15Z"
-                },
-                {
-                  "id": "function",
-                  "name": "FunctionCommand",
-                  "state": "done",
-                  "finished": "2026-12-30T20:33:21Z"
-                },
-                {
-                  "id": "dump",
-                  "name": "the ABI dump written and reviewed",
-                  "state": "done",
-                  "finished": "2026-12-30T20:33:27Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "the root, the bases, the function and the surface",
-                  "state": "done",
-                  "finished": "2026-12-30T20:34:46Z"
-                }
-              ],
-              "started": "2026-12-30T20:30:40Z",
-              "finished": "2026-12-30T20:34:46Z",
-              "report": "The root Command, the bases GroupCommand, LeafCommand and GuildLeafCommand, and FunctionCommand are in bottools-core, and a tree takes each as a ready-made part. The ABI dump gains the plan's 30 lines and changes none, and the module's check passes with 1003 tests."
-            },
-            {
-              "id": "s2",
-              "name": "Both styles in step",
-              "state": "done",
-              "rows": [
-                "command-bases",
-                "the-handler",
-                "both-styles-table"
-              ],
-              "brief": "Each feature gives the same nodes whether it is written in a block or as a class, from this module or from another",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "table",
-                  "name": "each feature written both ways",
-                  "state": "done",
-                  "finished": "2026-12-30T20:35:02Z"
-                },
-                {
-                  "id": "smoke",
-                  "name": "a whole definition written as classes",
-                  "state": "done",
-                  "finished": "2026-12-30T20:35:11Z"
-                },
-                {
-                  "id": "linkage",
-                  "name": "classes of another module",
-                  "state": "done",
-                  "finished": "2026-12-30T20:35:48Z"
-                }
-              ],
-              "started": "2026-12-30T20:34:46Z",
-              "finished": "2026-12-30T20:35:48Z",
-              "report": "Each feature that the builder and a class can both state gives the same nodes and the same handler behaviour in a test of its own, and classes compiled in bottools-data-sqlite freeze into a tree. The checks of both modules pass, with 1014 tests in bottools-core and 40 in bottools-data-sqlite."
-            },
-            {
-              "id": "s3",
-              "name": "The closed member set",
-              "state": "done",
-              "rows": [
-                "closed-member-set",
-                "guard-and-probe"
-              ],
-              "brief": "A test holds the open classes to the members written in it",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "input",
-                  "name": "the ABI dump as an input of the tests",
-                  "state": "done",
-                  "finished": "2026-12-30T20:36:17Z"
-                },
-                {
-                  "id": "guard",
-                  "name": "the comparison with the dump",
-                  "state": "done",
-                  "finished": "2026-12-30T20:36:48Z"
-                }
-              ],
-              "started": "2026-12-30T20:35:48Z",
-              "finished": "2026-12-30T20:36:48Z",
-              "report": "A gating test compares the ABI dump's blocks of the open command classes with the members written in it, and the dump is an input of the module's tests, so they run again when it changes. The module's check passes with 1015 tests."
-            },
-            {
-              "id": "s4",
-              "name": "The order of declarations",
-              "state": "done",
-              "rows": [
-                "declaration-order-rule"
-              ],
-              "brief": "A property read above its declaration fails the build in every module",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "order",
-                  "name": "the one place that breaks the rule",
-                  "state": "done",
-                  "finished": "2026-12-30T20:36:58Z"
-                },
-                {
-                  "id": "rule",
-                  "name": "the detekt configuration and its copy",
-                  "state": "done",
-                  "finished": "2026-12-30T20:37:13Z"
-                },
-                {
-                  "id": "tests",
-                  "name": "the configuration and a build that breaks the rule",
-                  "state": "done",
-                  "finished": "2026-12-30T20:39:20Z"
-                }
-              ],
-              "started": "2026-12-30T20:36:48Z",
-              "finished": "2026-12-30T20:39:20Z",
-              "report": "detekt's PropertyUsedBeforeDeclaration is on for every source of every module, the one property that was read above its declaration has moved up, and a sample build that breaks the rule fails its check. detekt passes in every module, and so do the check of bottools-core, the quick tests of the build logic and the rule's own five cases."
-            },
-            {
-              "id": "s5",
-              "name": "The API reference",
-              "state": "done",
-              "rows": [
-                "protected-members-in-the-reference"
-              ],
-              "brief": "The API reference holds the protected members of a class that is made to be extended",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "convention",
-                  "name": "protected members in every module's reference",
-                  "state": "done",
-                  "finished": "2026-12-30T20:40:42Z"
-                },
-                {
-                  "id": "test",
-                  "name": "the page of one in an aggregate",
-                  "state": "done",
-                  "finished": "2026-12-30T20:43:33Z"
-                }
-              ],
-              "started": "2026-12-30T20:39:20Z",
-              "finished": "2026-12-30T20:43:33Z",
-              "report": "The convention every module applies documents protected members as well as public ones, and the aggregated reference holds the pages of add, settings and handle of the command classes. A sample build shows the page of a protected member in its aggregate."
-            },
-            {
-              "id": "s6",
-              "name": "Documents",
-              "state": "done",
-              "rows": [
-                "readme-changelog"
-              ],
-              "brief": "The repository's documents describe the command classes",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "readme",
-                  "name": "README.md",
-                  "state": "done",
-                  "finished": "2026-12-30T20:43:38Z"
-                },
-                {
-                  "id": "changelog",
-                  "name": "CHANGELOG.md",
-                  "state": "done",
-                  "finished": "2026-12-30T20:43:38Z"
-                },
-                {
-                  "id": "contributing",
-                  "name": "CONTRIBUTING.md",
-                  "state": "done",
-                  "finished": "2026-12-30T20:43:38Z"
-                }
-              ],
-              "started": "2026-12-30T20:43:33Z",
-              "finished": "2026-12-30T20:43:46Z",
-              "report": "The README names the ways to write a command as a class, the changelog has its entry, and the contributing guide states the rule on the order of declarations, the closed members of the open classes and the test that holds both styles together."
-            },
-            {
-              "id": "s7",
-              "name": "Proof",
-              "state": "done",
-              "rows": [
-                "abi-dump-and-version"
-              ],
-              "brief": "The modules, the API reference and the build's own tests pass with the change",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "modules",
-                  "name": "check bottools-core and bottools-data-sqlite",
-                  "state": "done",
-                  "finished": "2026-12-30T20:43:57Z"
-                },
-                {
-                  "id": "detekt",
-                  "name": "every module",
-                  "state": "done",
-                  "finished": "2026-12-30T20:44:04Z"
-                },
-                {
-                  "id": "reference",
-                  "name": "the umbrella's jars and the aggregated reference",
-                  "state": "done",
-                  "finished": "2026-12-30T20:44:10Z"
-                },
-                {
-                  "id": "build",
-                  "name": "the tests of build-logic",
-                  "state": "done",
-                  "finished": "2026-12-30T20:51:11Z"
-                }
-              ],
-              "started": "2026-12-30T20:43:46Z",
-              "finished": "2026-12-30T20:51:11Z",
-              "report": "The checks of bottools-core and bottools-data-sqlite pass with 1015 and 40 tests, detekt passes in every module, the umbrella's jars and the aggregated API reference hold the new classes, and all 177 tests of the build logic pass.",
-              "result": "passed"
-            }
-          ],
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-30T21:14:35Z",
-                "finished": "2026-12-30T21:24:59Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-30T21:24:59Z",
-                "finished": "2026-12-30T21:42:44Z"
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "finished": "2026-12-30T21:42:44Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-30T21:42:44Z",
-                "finished": "2026-12-30T21:56:48Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "finished": "2026-12-30T21:56:48Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-30T21:56:48Z",
-                "finished": "2026-12-30T22:07:40Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-30T22:07:40Z",
-                "finished": "2026-12-30T22:11:54Z"
-              }
-            ]
-          },
-          "open": [
-            {
-              "text": "How far the protected members in the API reference reach: every module, `bottools-core` alone, or not in this change",
-              "raised": "plan-stage",
-              "ref": "plan.md#510-the-api-reference",
-              "shownOpen": "2026-12-30T00:46:45Z",
-              "resolved": "2026-12-30T20:23:07Z"
-            },
-            {
-              "text": "How far the detekt rule on the order of declarations reaches: every source of every module, or the folders that hold commands",
-              "raised": "plan-stage",
-              "ref": "plan.md#59-the-order-of-declarations",
-              "shownOpen": "2026-12-30T00:46:45Z",
-              "resolved": "2026-12-30T20:23:07Z"
-            }
-          ],
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-29T23:09:42Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-29T23:09:42Z",
-                "ended": "2026-12-30T00:01:40Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-29T23:09:42Z"
-                },
-                "detail": "Sized; the interview starts."
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-30T00:01:40Z",
-                "ended": "2026-12-30T00:48:51Z",
-                "endedBy": "halted",
-                "to": "plan",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-30T00:46:45Z"
-                },
-                "detail": "`consequences.md` records the published artifacts, the blast radius, what the later units take, eight known gaps and four follow-ups.",
-                "open": [
-                  {
-                    "text": "How far the protected members in the API reference reach: every module, `bottools-core` alone, or not in this change",
-                    "raised": "plan-stage",
-                    "ref": "plan.md#510-the-api-reference",
-                    "shownOpen": "2026-12-30T00:46:45Z"
-                  },
-                  {
-                    "text": "How far the detekt rule on the order of declarations reaches: every source of every module, or the folders that hold commands",
-                    "raised": "plan-stage",
-                    "ref": "plan.md#59-the-order-of-declarations",
-                    "shownOpen": "2026-12-30T00:46:45Z"
-                  }
-                ],
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-30T00:01:40Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-30T00:01:40Z",
-                      "finished": "2026-12-30T00:01:41Z",
-                      "report": "The landed definitions fit the design as built, the classes compile and freeze over them, and the design needs no change."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-30T00:01:41Z",
-                      "finished": "2026-12-30T00:26:38Z",
-                      "report": "The plan is drafted: five classes, their tests, the guard of the closed member set, the table of both styles, the rule on the order of declarations and the API reference, in seven stages."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-30T00:26:38Z",
-                      "finished": "2026-12-30T00:35:45Z",
-                      "report": "The plan is accepted: it agrees with the phase design and the landed definitions, a full build of a copy passes with every test, and two questions are open, on how far the protected members in the API reference and the detekt rule reach.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-30T00:35:45Z",
-                      "finished": "2026-12-30T00:46:45Z",
-                      "report": "`consequences.md` records the published artifacts, the blast radius, what the later units take, eight known gaps and four follow-ups."
-                    },
-                    {
-                      "id": "report",
-                      "state": "current",
-                      "started": "2026-12-30T00:46:45Z"
-                    }
-                  ]
-                },
-                "held": true,
-                "asked": [
-                  {
-                    "text": "How far do the protected members in the API reference reach?",
-                    "options": [
-                      "Every module, through the convention of build-logic",
-                      "bottools-core alone, in its build script",
-                      "Not in this change"
-                    ],
-                    "answer": "Every module, through the convention of `build-logic`",
-                    "asked": "2026-12-30T00:48:51Z",
-                    "answered": "2026-12-30T20:23:07Z"
-                  },
-                  {
-                    "text": "How far does the detekt rule on the order of declarations reach?",
-                    "options": [
-                      "Every source of every module",
-                      "The folders that hold commands"
-                    ],
-                    "answer": "Every source of every module",
-                    "asked": "2026-12-30T00:48:51Z",
-                    "answered": "2026-12-30T20:23:07Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-30T20:23:07Z",
-                "ended": "2026-12-30T20:28:19Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-30T20:23:07Z"
-                },
-                "detail": "The API reference shows protected members in every module, and the detekt rule holds for every source of every module.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-30T00:01:40Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-30T00:01:40Z",
-                      "finished": "2026-12-30T00:01:41Z",
-                      "report": "The landed definitions fit the design as built, the classes compile and freeze over them, and the design needs no change."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-30T00:01:41Z",
-                      "finished": "2026-12-30T00:26:38Z",
-                      "report": "The plan is drafted: five classes, their tests, the guard of the closed member set, the table of both styles, the rule on the order of declarations and the API reference, in seven stages."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-30T00:26:38Z",
-                      "finished": "2026-12-30T00:35:45Z",
-                      "report": "The plan is accepted: it agrees with the phase design and the landed definitions, a full build of a copy passes with every test, and two questions are open, on how far the protected members in the API reference and the detekt rule reach.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-30T00:35:45Z",
-                      "finished": "2026-12-30T00:46:45Z",
-                      "report": "`consequences.md` records the published artifacts, the blast radius, what the later units take, eight known gaps and four follow-ups."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-30T00:46:45Z",
-                      "finished": "2026-12-30T20:28:19Z",
-                      "report": "The plan holds both decisions: the API reference shows protected members in every module, and the rule on the order of declarations covers every source of every module."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-30T20:28:19Z",
-                "ended": "2026-12-30T20:30:40Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-30T20:28:19Z"
-                },
-                "detail": "The plan holds both decisions: the API reference shows protected members in every module, and the rule on the order of declarations covers every source of every module.",
-                "branch": "feat/issue-112-command-classes"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-30T20:30:40Z",
-                "ended": "2026-12-30T20:52:05Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-30T20:51:11Z",
-                  "note": "s7 reported done; Quality Review next"
-                },
-                "detail": "The checks of bottools-core and bottools-data-sqlite pass with 1015 and 40 tests, detekt passes in every module, the umbrella's jars and the aggregated API reference hold the new classes, and all 177 tests of the build logic pass.",
-                "stages": [
-                  {
-                    "id": "s1",
-                    "name": "The command classes",
-                    "state": "done",
-                    "rows": [
-                      "command-bases",
-                      "stating-a-definition",
-                      "the-handler",
-                      "function-command",
-                      "class-as-a-part",
-                      "closed-member-set",
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "A command can be written as a class, which is mounted, frozen and refused as any ready-made part is",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "root",
-                        "name": "Command and what the scope's record gains for it",
-                        "state": "done",
-                        "finished": "2026-12-30T20:33:10Z"
-                      },
-                      {
-                        "id": "bases",
-                        "name": "GroupCommand, LeafCommand and GuildLeafCommand",
-                        "state": "done",
-                        "finished": "2026-12-30T20:33:15Z"
-                      },
-                      {
-                        "id": "function",
-                        "name": "FunctionCommand",
-                        "state": "done",
-                        "finished": "2026-12-30T20:33:21Z"
-                      },
-                      {
-                        "id": "dump",
-                        "name": "the ABI dump written and reviewed",
-                        "state": "done",
-                        "finished": "2026-12-30T20:33:27Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "the root, the bases, the function and the surface",
-                        "state": "done",
-                        "finished": "2026-12-30T20:34:46Z"
-                      }
-                    ],
-                    "started": "2026-12-30T20:30:40Z",
-                    "finished": "2026-12-30T20:34:46Z",
-                    "report": "The root Command, the bases GroupCommand, LeafCommand and GuildLeafCommand, and FunctionCommand are in bottools-core, and a tree takes each as a ready-made part. The ABI dump gains the plan's 30 lines and changes none, and the module's check passes with 1003 tests."
-                  },
-                  {
-                    "id": "s2",
-                    "name": "Both styles in step",
-                    "state": "done",
-                    "rows": [
-                      "command-bases",
-                      "the-handler",
-                      "both-styles-table"
-                    ],
-                    "brief": "Each feature gives the same nodes whether it is written in a block or as a class, from this module or from another",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "table",
-                        "name": "each feature written both ways",
-                        "state": "done",
-                        "finished": "2026-12-30T20:35:02Z"
-                      },
-                      {
-                        "id": "smoke",
-                        "name": "a whole definition written as classes",
-                        "state": "done",
-                        "finished": "2026-12-30T20:35:11Z"
-                      },
-                      {
-                        "id": "linkage",
-                        "name": "classes of another module",
-                        "state": "done",
-                        "finished": "2026-12-30T20:35:48Z"
-                      }
-                    ],
-                    "started": "2026-12-30T20:34:46Z",
-                    "finished": "2026-12-30T20:35:48Z",
-                    "report": "Each feature that the builder and a class can both state gives the same nodes and the same handler behaviour in a test of its own, and classes compiled in bottools-data-sqlite freeze into a tree. The checks of both modules pass, with 1014 tests in bottools-core and 40 in bottools-data-sqlite."
-                  },
-                  {
-                    "id": "s3",
-                    "name": "The closed member set",
-                    "state": "done",
-                    "rows": [
-                      "closed-member-set",
-                      "guard-and-probe"
-                    ],
-                    "brief": "A test holds the open classes to the members written in it",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "input",
-                        "name": "the ABI dump as an input of the tests",
-                        "state": "done",
-                        "finished": "2026-12-30T20:36:17Z"
-                      },
-                      {
-                        "id": "guard",
-                        "name": "the comparison with the dump",
-                        "state": "done",
-                        "finished": "2026-12-30T20:36:48Z"
-                      }
-                    ],
-                    "started": "2026-12-30T20:35:48Z",
-                    "finished": "2026-12-30T20:36:48Z",
-                    "report": "A gating test compares the ABI dump's blocks of the open command classes with the members written in it, and the dump is an input of the module's tests, so they run again when it changes. The module's check passes with 1015 tests."
-                  },
-                  {
-                    "id": "s4",
-                    "name": "The order of declarations",
-                    "state": "done",
-                    "rows": [
-                      "declaration-order-rule"
-                    ],
-                    "brief": "A property read above its declaration fails the build in every module",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "order",
-                        "name": "the one place that breaks the rule",
-                        "state": "done",
-                        "finished": "2026-12-30T20:36:58Z"
-                      },
-                      {
-                        "id": "rule",
-                        "name": "the detekt configuration and its copy",
-                        "state": "done",
-                        "finished": "2026-12-30T20:37:13Z"
-                      },
-                      {
-                        "id": "tests",
-                        "name": "the configuration and a build that breaks the rule",
-                        "state": "done",
-                        "finished": "2026-12-30T20:39:20Z"
-                      }
-                    ],
-                    "started": "2026-12-30T20:36:48Z",
-                    "finished": "2026-12-30T20:39:20Z",
-                    "report": "detekt's PropertyUsedBeforeDeclaration is on for every source of every module, the one property that was read above its declaration has moved up, and a sample build that breaks the rule fails its check. detekt passes in every module, and so do the check of bottools-core, the quick tests of the build logic and the rule's own five cases."
-                  },
-                  {
-                    "id": "s5",
-                    "name": "The API reference",
-                    "state": "done",
-                    "rows": [
-                      "protected-members-in-the-reference"
-                    ],
-                    "brief": "The API reference holds the protected members of a class that is made to be extended",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "convention",
-                        "name": "protected members in every module's reference",
-                        "state": "done",
-                        "finished": "2026-12-30T20:40:42Z"
-                      },
-                      {
-                        "id": "test",
-                        "name": "the page of one in an aggregate",
-                        "state": "done",
-                        "finished": "2026-12-30T20:43:33Z"
-                      }
-                    ],
-                    "started": "2026-12-30T20:39:20Z",
-                    "finished": "2026-12-30T20:43:33Z",
-                    "report": "The convention every module applies documents protected members as well as public ones, and the aggregated reference holds the pages of add, settings and handle of the command classes. A sample build shows the page of a protected member in its aggregate."
-                  },
-                  {
-                    "id": "s6",
-                    "name": "Documents",
-                    "state": "done",
-                    "rows": [
-                      "readme-changelog"
-                    ],
-                    "brief": "The repository's documents describe the command classes",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "readme",
-                        "name": "README.md",
-                        "state": "done",
-                        "finished": "2026-12-30T20:43:38Z"
-                      },
-                      {
-                        "id": "changelog",
-                        "name": "CHANGELOG.md",
-                        "state": "done",
-                        "finished": "2026-12-30T20:43:38Z"
-                      },
-                      {
-                        "id": "contributing",
-                        "name": "CONTRIBUTING.md",
-                        "state": "done",
-                        "finished": "2026-12-30T20:43:38Z"
-                      }
-                    ],
-                    "started": "2026-12-30T20:43:33Z",
-                    "finished": "2026-12-30T20:43:46Z",
-                    "report": "The README names the ways to write a command as a class, the changelog has its entry, and the contributing guide states the rule on the order of declarations, the closed members of the open classes and the test that holds both styles together."
-                  },
-                  {
-                    "id": "s7",
-                    "name": "Proof",
-                    "state": "done",
-                    "rows": [
-                      "abi-dump-and-version"
-                    ],
-                    "brief": "The modules, the API reference and the build's own tests pass with the change",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "modules",
-                        "name": "check bottools-core and bottools-data-sqlite",
-                        "state": "done",
-                        "finished": "2026-12-30T20:43:57Z"
-                      },
-                      {
-                        "id": "detekt",
-                        "name": "every module",
-                        "state": "done",
-                        "finished": "2026-12-30T20:44:04Z"
-                      },
-                      {
-                        "id": "reference",
-                        "name": "the umbrella's jars and the aggregated reference",
-                        "state": "done",
-                        "finished": "2026-12-30T20:44:10Z"
-                      },
-                      {
-                        "id": "build",
-                        "name": "the tests of build-logic",
-                        "state": "done",
-                        "finished": "2026-12-30T20:51:11Z"
-                      }
-                    ],
-                    "started": "2026-12-30T20:43:46Z",
-                    "finished": "2026-12-30T20:51:11Z",
-                    "report": "The checks of bottools-core and bottools-data-sqlite pass with 1015 and 40 tests, detekt passes in every module, the umbrella's jars and the aggregated API reference hold the new classes, and all 177 tests of the build logic pass.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-30T20:52:05Z",
-                "ended": "2026-12-30T20:57:49Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-30T20:52:05Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-30",
-                    "at": "2026-12-30T20:57:49Z",
-                    "findings": {
-                      "test": 5,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "The code review has no finding, and all 1154 tests that ran passed, in 163 classes. The five findings, one of them minor, all ask for work on the tests: the server-only class in the gating set, and its freeze; one command shared by the trees of several threads; a handler called across modules; and clearer names. The plan is taken up again beside the fixes, to settle what a test across modules can show while nothing outside `bottools-core` can run a handler. A second review follows."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-30T21:09:21Z",
-                "ended": "2026-12-30T21:12:36Z",
-                "endedBy": "qa-pass",
-                "to": "document",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-30T21:09:21Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "approved",
-                    "date": "2026-12-30",
-                    "at": "2026-12-30T21:12:36Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 0
-                    }
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-30T20:57:49Z",
-                "ended": "2026-12-30T21:09:21Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-30T21:09:21Z",
-                  "note": "2 of 3 stages done; the next current"
-                },
-                "detail": "Five cases are new and one holds a server-only class too, nine names state their claim, and the plan gives the call of a handler across modules to the fake context of #122. The checks of bottools-core and bottools-data-sqlite pass with 1020 and 40 tests.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "id": "re-pass",
-                      "name": "Plan re-pass for Quality Review 1's findings",
-                      "state": "done",
-                      "started": "2026-12-30T20:57:49Z",
-                      "finished": "2026-12-30T21:09:21Z",
-                      "report": "Five cases are new and one holds a server-only class too, nine names state their claim, and the plan gives the call of a handler across modules to the fake context of #122. The checks of bottools-core and bottools-data-sqlite pass with 1020 and 40 tests."
-                    },
-                    {
-                      "id": "fixes",
-                      "name": "Fixes for Quality Review 1's findings",
-                      "state": "done",
-                      "started": "2026-12-30T20:57:49Z",
-                      "finished": "2026-12-30T21:09:21Z",
-                      "report": "Five cases are new and one holds a server-only class too, nine names state their claim, and the plan gives the call of a handler across modules to the fake context of #122. The checks of bottools-core and bottools-data-sqlite pass with 1020 and 40 tests."
-                    },
-                    {
-                      "id": "review",
-                      "name": "Quality Review 2",
-                      "state": "current",
-                      "started": "2026-12-30T21:09:21Z"
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-30",
-                    "at": "2026-12-30T20:57:49Z",
-                    "findings": {
-                      "test": 5,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "note": "The code review has no finding, and all 1154 tests that ran passed, in 163 classes. The five findings, one of them minor, all ask for work on the tests: the server-only class in the gating set, and its freeze; one command shared by the trees of several threads; a handler called across modules; and clearer names. The plan is taken up again beside the fixes, to settle what a test across modules can show while nothing outside `bottools-core` can run a handler. A second review follows."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "command-bases": "The bases `Command`, `GroupCommand`, `LeafCommand` and `GuildLeafCommand`",
-            "stating-a-definition": "How a subclass states its definition: `add` and `settings`",
-            "the-handler": "The one handler a leaf overrides",
-            "function-command": "`FunctionCommand`, the command made from one function",
-            "class-as-a-part": "A class as a part over the one description",
-            "closed-member-set": "The closed member set of the open classes, and their tier",
-            "declaration-order-rule": "detekt's `PropertyUsedBeforeDeclaration`",
-            "protected-members-in-the-reference": "The protected members in the API reference",
-            "both-styles-table": "The table that writes each feature both ways",
-            "guard-and-probe": "The guard over the open classes, and the probe of a subclass",
-            "readme-changelog": "The README and the changelog",
-            "abi-dump-and-version": "The ABI dump and the version"
-          },
-          "recon": {
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-30",
-              "trail": [
-                {
-                  "date": "2026-12-30",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-28",
-                  "label": "Research verified, in #5's run",
-                  "ref": "../research/README.md",
-                  "note": "written on this board at sized from #5's findings on open command classes in Kotlin, on two ways to define a command and on the old command kinds, and architecture §2.1, with this unit's row in §13.1; the code, the README, the changelog and the ABI dump are read as #111 left them"
-                }
-              ]
-            }
-          }
-        },
         "tests": {
           "updated": "2026-12-30T21:12:36Z",
           "added": [
@@ -5698,9 +4699,36 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-30T21:09:21Z",
               "to": "2026-12-30T21:12:36Z",
               "ms": 195000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-30T21:12:36Z",
+              "to": "2026-12-30T23:40:10Z",
+              "ms": 8854000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-30T23:40:10Z",
+              "to": "2026-12-30T23:41:32Z",
+              "ms": 82000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-30T23:41:32Z",
+              "to": "2026-12-30T23:50:48Z",
+              "ms": 556000
             }
           ],
-          "activeMs": 8918000,
+          "activeMs": 18410000,
           "untimed": 1,
           "rows": 13,
           "asBuilt": {
@@ -5729,7 +4757,36 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-29T23:09:42Z",
-          "merged": null
+          "merged": "2026-12-30T23:50:48Z"
+        },
+        "dump": {
+          "merge": "7cabb6e",
+          "dumps": 6,
+          "changed": true,
+          "lines": [
+            1099,
+            1129
+          ],
+          "classes": [
+            137,
+            142
+          ],
+          "members": [
+            688,
+            703
+          ],
+          "added": {
+            "classes": 5,
+            "members": 15
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 140,
+          "merge": "7cabb6e9ac92b7c84a6c7e6854b464b94b353167"
         }
       },
       "gap": {
@@ -5894,8 +4951,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#73-the-open-command-classes"
       },
       "asBuilt": {
-        "state": "complete",
-        "summary": "#112's run: the review approved; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed through PR #140 as 7cabb6e. `bottools-core` holds, at Stable Core, the root `Command`, the open bases `GroupCommand`, `LeafCommand` and `GuildLeafCommand`, and `FunctionCommand`, a command made from one function. They write the same description as the builder's blocks, and `add` mounts them. The ABI dump gains 30 lines and loses none. Every module is held to detekt's rule on the order of declarations, and its API reference shows protected members. #113 waits for no other unit now. Nothing runs a command until #120."
       }
     },
     {
@@ -5915,6 +4972,1155 @@ window.dashboardLive&&window.dashboardLive("plan",
         "dates": {
           "created": "2026-12-28",
           "landed": null
+        },
+        "board": "113-command-registration/dashboard.html",
+        "folder": "113-command-registration/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-31T04:23:09Z",
+          "updated": "2026-12-31T05:31:38Z",
+          "detail": "Document: 8 of 8 stages done; every stage done.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-31",
+              "at": "2026-12-31T04:19:55Z",
+              "findings": {
+                "documentation": 0,
+                "test": 3,
+                "code": 0
+              },
+              "severity": {
+                "minor": 3,
+                "other": 0
+              },
+              "route": "on-the-spot",
+              "note": "The code review has no finding, and all 1116 tests pass. The three findings, all minor, are gaps in the tests. The limit of 8,000 characters had no case for a choice that a parser reads, nor for one of a number option. The test of a definition at every limit held no character outside Unicode's basic plane. The smoke test of the registration stated a level and never looked at it. They touch the tests of Discord's rules and the default permission. The fixes were made on the spot."
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "feat/issue-113-command-registration",
+          "event": {
+            "name": "document",
+            "at": "2026-12-31T05:31:38Z",
+            "note": "8 of 8 stages done"
+          },
+          "interview": [
+            {
+              "text": "Should the check of a command tree refuse a description or a choice name that is only whitespace, and a choice name with leading or trailing spaces?",
+              "options": [
+                "Refuse blank descriptions, blank choice names and padded choice names",
+                "Refuse blank texts only",
+                "Apply the length limits only, as JDA does"
+              ],
+              "answer": "A description and a choice name are trimmed first, and the length limits apply to the trimmed text.",
+              "asked": "2026-12-31T00:15:36Z",
+              "answered": "2026-12-31T01:57:55Z"
+            }
+          ],
+          "stages": [
+            {
+              "id": "s1",
+              "name": "Texts without the spaces around them",
+              "state": "done",
+              "rows": [
+                "command-rules",
+                "option-rules"
+              ],
+              "brief": "A description and the name of a choice are kept without the spaces around them, so the tree, the registration and a typed word agree",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "choice",
+                  "name": "the name of a choice",
+                  "state": "done",
+                  "finished": "2026-12-31T03:52:57Z"
+                },
+                {
+                  "id": "option",
+                  "name": "the description of an option",
+                  "state": "done",
+                  "finished": "2026-12-31T03:52:57Z"
+                },
+                {
+                  "id": "node",
+                  "name": "the description of a command and of a group",
+                  "state": "done",
+                  "finished": "2026-12-31T03:52:57Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "each record, the tree in both styles and a typed name",
+                  "state": "done",
+                  "finished": "2026-12-31T03:54:33Z"
+                }
+              ],
+              "started": "2026-12-31T03:52:25Z",
+              "finished": "2026-12-31T03:54:33Z",
+              "report": "The name of a choice and the description of an option, a command and a group are now kept without the spaces around them, so the tree and a typed word agree: a choice declared as ' Red ' is found by 'Red', 'red' and ' RED '. The value of a choice and the names of options stay as written. The public interface is unchanged. Four test classes gained one case each. The check of bottools-core passes with 1024 tests, none failed or skipped."
+            },
+            {
+              "id": "s2",
+              "name": "Discord's rules",
+              "state": "done",
+              "rows": [
+                "command-rules",
+                "option-rules",
+                "rules-tests"
+              ],
+              "brief": "A definition that Discord would refuse is refused when it is built, with every problem at once",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "texts",
+                  "name": "names, descriptions and lengths",
+                  "state": "done",
+                  "finished": "2026-12-31T03:57:25Z"
+                },
+                {
+                  "id": "nodes",
+                  "name": "commands and groups",
+                  "state": "done",
+                  "finished": "2026-12-31T03:57:25Z"
+                },
+                {
+                  "id": "options",
+                  "name": "the options of a command and their choices",
+                  "state": "done",
+                  "finished": "2026-12-31T03:57:25Z"
+                },
+                {
+                  "id": "freeze",
+                  "name": "the rules join the one pass",
+                  "state": "done",
+                  "finished": "2026-12-31T03:57:25Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "what is reported, and the messages",
+                  "state": "done",
+                  "finished": "2026-12-31T04:00:02Z"
+                }
+              ],
+              "started": "2026-12-31T03:54:33Z",
+              "finished": "2026-12-31T04:00:02Z",
+              "report": "A definition that Discord would refuse is now refused when it is built, with every problem at once, each with its command and its plugin. The rules cover names, descriptions, how many commands, groups, options and choices can stand together, the order of required options, lengths, ranges, kinds of channel, choices, and the 8000 characters of a whole command. They join the one pass over a definition, after the command model's own rules. No name is ever changed, and no message holds the value of a choice. The public interface is unchanged. Three new test classes hold 37 cases, and one landed case now expects an upper-case name to be refused. The checks pass: 1061 tests in bottools-core and 40 in bottools-data-sqlite, none failed or skipped."
+            },
+            {
+              "id": "s3",
+              "name": "The registration data",
+              "state": "done",
+              "rows": [
+                "the-projection",
+                "permission-and-contexts",
+                "rules-tests",
+                "json-comparison",
+                "readme-changelog"
+              ],
+              "brief": "A tree becomes the commands Discord is given, with who sees each and where",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "projection",
+                  "name": "the tree to JDA's data",
+                  "state": "done",
+                  "finished": "2026-12-31T04:04:34Z"
+                },
+                {
+                  "id": "files",
+                  "name": "the expected JSON",
+                  "state": "done",
+                  "finished": "2026-12-31T04:04:34Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "the comparison, the permissions and contexts, and JDA's own checks",
+                  "state": "done",
+                  "finished": "2026-12-31T04:06:10Z"
+                },
+                {
+                  "id": "contributing",
+                  "name": "how an expected file is written",
+                  "state": "done",
+                  "finished": "2026-12-31T04:04:34Z"
+                }
+              ],
+              "started": "2026-12-31T04:00:02Z",
+              "finished": "2026-12-31T04:06:10Z",
+              "report": "A tree of commands can now be turned into the data that registers it with Discord: one slash command for each command or group at the top, with its options, bounds and choices, in the order they were declared in. A command is shown to those who may run the least strict command under it. It stands in servers alone when everything under it runs only there or needs a level, and in direct messages with the bot as well otherwise. Nothing is sent to Discord. Three files of expected JSON, written by hand, hold the result, and the contributing guide says how such a file is written. JDA is shown to take every character that the rules take in a name, and a definition that stands at every limit. The public interface is unchanged. Four new test classes hold 14 cases. The check of bottools-core passes with 1075 tests, none failed or skipped."
+            },
+            {
+              "id": "s4",
+              "name": "Both styles registered alike",
+              "state": "done",
+              "rows": [
+                "both-styles"
+              ],
+              "brief": "Each feature is registered the same whether it is written in a block or as a class",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "table",
+                  "name": "the comparison of the registration",
+                  "state": "done",
+                  "finished": "2026-12-31T04:10:13Z"
+                },
+                {
+                  "id": "control",
+                  "name": "a case that sees every part of a registration",
+                  "state": "done",
+                  "finished": "2026-12-31T04:10:13Z"
+                }
+              ],
+              "started": "2026-12-31T04:06:10Z",
+              "finished": "2026-12-31T04:10:51Z",
+              "report": "Every feature that can be written both in a block and as a class is now also compared by what Discord would be given to register it, and the two are alike in each case. One case more shows that this comparison can fail: another name, description, level, option, place of use or order of a group's commands gives another registration. Only one test class changed. The check of bottools-core passes with 1076 tests, none failed or skipped."
+            },
+            {
+              "id": "s5",
+              "name": "Proof",
+              "state": "done",
+              "rows": [
+                "abi-dump-and-version"
+              ],
+              "brief": "The modules, the API reference and the umbrella's jars pass with the change",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "modules",
+                  "name": "check bottools-core and bottools-data-sqlite",
+                  "state": "done",
+                  "finished": "2026-12-31T04:14:51Z"
+                },
+                {
+                  "id": "reference",
+                  "name": "the umbrella's jars and the aggregated reference",
+                  "state": "done",
+                  "finished": "2026-12-31T04:15:25Z"
+                }
+              ],
+              "started": "2026-12-31T04:10:51Z",
+              "finished": "2026-12-31T04:15:25Z",
+              "report": "Every closing run passed. The check of bottools-core ran 1076 tests in 153 classes and that of bottools-data-sqlite 40 tests in 3, none failed or skipped, with the static analysis, the API reference and the comparison of the public interface. Run set by set, each new test class stands in its own set. The umbrella's sources and documentation jars hold what they should, and the aggregated API reference builds with every link resolved. The public interface and the version are unchanged.",
+              "result": "passed"
+            }
+          ],
+          "remediation": {
+            "pass": 1,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "id": "fixes",
+                "name": "Fixes for Quality Review 1's findings",
+                "state": "done",
+                "finished": "2026-12-31T04:20:44Z",
+                "report": "The three gaps in the tests are closed: the limit of 8000 characters has a case for choices that a parser reads and for one of a number, the test of every limit holds texts of characters outside the basic plane and a choice whose value is a space, and the smoke test of the registration checks who sees a command and where. No main code changed. The check of bottools-core passes with 1077 tests, none failed or skipped."
+              }
+            ]
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-31T04:23:09Z",
+                "finished": "2026-12-31T04:32:39Z",
+                "report": "The review found 7 places where the documentation in the code is unclear or says less than the code does. Their wording is being corrected; the code itself does not change."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile the documentation",
+                "state": "done",
+                "started": "2026-12-31T04:32:39Z",
+                "finished": "2026-12-31T04:48:51Z",
+                "report": "The documentation in the code is corrected in 13 files, a second review's 5 small notes included, and the API reference builds with no warning. All 1077 tests of bottools-core pass. The plan is being compared with what was built."
+              },
+              {
+                "id": "dokka-check",
+                "name": "API reference check",
+                "state": "done",
+                "finished": "2026-12-31T04:48:51Z",
+                "report": "The documentation in the code is corrected in 13 files, a second review's 5 small notes included, and the API reference builds with no warning. All 1077 tests of bottools-core pass. The plan is being compared with what was built."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile the plan",
+                "state": "done",
+                "started": "2026-12-31T04:48:51Z",
+                "finished": "2026-12-31T05:13:40Z",
+                "report": "The record of what was built is written. The build matches the plan in behaviour; the tests, the documentation in the code and the comments hold more than the plan lists. No open point is left."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-31T05:13:40Z",
+                "finished": "2026-12-31T05:14:51Z",
+                "report": "Two rows have their outcome. readme-changelog: the README says that nothing registers or runs a command yet and that a failed build also names what Discord would refuse; the changelog has one entry under Unreleased, with no version change. what-builds-on-the-registration: #116, #126 and #127 build on this unit; #127 has to let a menu entry and a slash command share a name, in two places at once; #7 makes the first registration with Discord and settles the five assumptions that need its answer. The issue's 34 pages are being written."
+              },
+              {
+                "id": "bluf-files",
+                "name": "BLUF files",
+                "state": "done",
+                "started": "2026-12-31T05:14:51Z",
+                "finished": "2026-12-31T05:18:12Z",
+                "report": "The issue's 34 pages are written and linked from the plan. Every link in them resolves. The state boards come next."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-31T05:18:12Z",
+                "finished": "2026-12-31T05:26:13Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-31T05:26:13Z",
+                "finished": "2026-12-31T05:31:38Z"
+              }
+            ]
+          },
+          "open": [
+            {
+              "text": "A menu entry may have the name of a slash command, while the landed rule on repeated names and the path table tell commands apart by their path alone.",
+              "raised": "plan-stage",
+              "ref": "plan.md#11-interfaces-with-sibling-units",
+              "shownOpen": "2026-12-31T03:38:55Z",
+              "resolved": "2026-12-31T03:38:18Z"
+            }
+          ],
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-31T00:13:28Z",
+                "endedBy": "sized",
+                "to": "interview"
+              }
+            ],
+            "interview": [
+              {
+                "since": "2026-12-31T00:13:28Z",
+                "ended": "2026-12-31T00:15:36Z",
+                "endedBy": "halted",
+                "to": "interview",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-31T00:13:28Z"
+                },
+                "detail": "The interview for the plan is running: what the issue and the settled design leave open is being read out of the code and the documents.",
+                "interview": [
+                  {
+                    "text": "Should the check of a command tree refuse a description or a choice name that is only whitespace, and a choice name with leading or trailing spaces?",
+                    "options": [
+                      "Refuse blank descriptions, blank choice names and padded choice names",
+                      "Refuse blank texts only",
+                      "Apply the length limits only, as JDA does"
+                    ],
+                    "answer": "A description and a choice name are trimmed first, and the length limits apply to the trimmed text.",
+                    "asked": "2026-12-31T00:15:36Z",
+                    "answered": "2026-12-31T01:57:55Z"
+                  }
+                ],
+                "held": true
+              },
+              {
+                "since": "2026-12-31T01:57:55Z",
+                "ended": "2026-12-31T02:48:08Z",
+                "endedBy": "researched",
+                "to": "plan",
+                "event": {
+                  "name": "resumed",
+                  "at": "2026-12-31T01:57:55Z"
+                },
+                "detail": "Answered: a description and a choice name are trimmed first, and the length limits apply to the trimmed text.",
+                "interview": [
+                  {
+                    "text": "Should the check of a command tree refuse a description or a choice name that is only whitespace, and a choice name with leading or trailing spaces?",
+                    "options": [
+                      "Refuse blank descriptions, blank choice names and padded choice names",
+                      "Refuse blank texts only",
+                      "Apply the length limits only, as JDA does"
+                    ],
+                    "answer": "A description and a choice name are trimmed first, and the length limits apply to the trimmed text.",
+                    "asked": "2026-12-31T00:15:36Z",
+                    "answered": "2026-12-31T01:57:55Z"
+                  }
+                ]
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-31T02:48:08Z",
+                "ended": "2026-12-31T03:50:32Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-31T03:49:03Z"
+                },
+                "detail": "The consequences are written: nothing public changes, one known gap of each of #110, #111 and #112 is closed, #127 has to change two landed places together before a menu entry can have the name of a slash command, and what Discord itself answers stays open until #7 registers the first commands.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-31T02:48:08Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-31T02:48:08Z",
+                      "finished": "2026-12-31T03:22:34Z",
+                      "report": "The unit's scope and seams hold on the current code, with Discord's rules standing in `command.definition` beside the model's own, and the spaces around a description and a choice's name left out before any limit applies."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-31T03:22:34Z",
+                      "finished": "2026-12-31T03:30:49Z",
+                      "report": "The plan is drafted in full: eight rules of Discord's in the one pass of the freeze, one function that turns a tree into the data that registers it, three expected JSON files, and five stages."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-31T03:30:49Z",
+                      "finished": "2026-12-31T03:38:55Z",
+                      "report": "The plan agrees with the landed code and is whole; it now also says that a menu entry may have the name of a slash command, which the rule on repeated names and the path table have to allow once menus exist.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-31T03:38:55Z",
+                      "finished": "2026-12-31T03:49:03Z",
+                      "report": "The consequences are written: nothing public changes, one known gap of each of #110, #111 and #112 is closed, #127 has to change two landed places together before a menu entry can have the name of a slash command, and what Discord itself answers stays open until #7 registers the first commands."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-31T03:49:03Z",
+                      "finished": "2026-12-31T03:50:32Z",
+                      "report": "The plan is checked and accepted, with nothing left open."
+                    }
+                  ]
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-31T03:50:32Z",
+                "ended": "2026-12-31T03:52:25Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-31T03:50:32Z"
+                },
+                "detail": "The plan is checked and accepted, with nothing left open.",
+                "branch": "feat/issue-113-command-registration"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-31T03:52:25Z",
+                "ended": "2026-12-31T04:16:12Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-31T04:15:25Z",
+                  "note": "s5 reported done; Quality Review next"
+                },
+                "detail": "Every closing run passed. The check of bottools-core ran 1076 tests in 153 classes and that of bottools-data-sqlite 40 tests in 3, none failed or skipped, with the static analysis, the API reference and the comparison of the public interface. Run set by set, each new test class stands in its own set. The umbrella's sources and documentation jars hold what they should, and the aggregated API reference builds with every link resolved. The public interface and the version are unchanged.",
+                "stages": [
+                  {
+                    "id": "s1",
+                    "name": "Texts without the spaces around them",
+                    "state": "done",
+                    "rows": [
+                      "command-rules",
+                      "option-rules"
+                    ],
+                    "brief": "A description and the name of a choice are kept without the spaces around them, so the tree, the registration and a typed word agree",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "choice",
+                        "name": "the name of a choice",
+                        "state": "done",
+                        "finished": "2026-12-31T03:52:57Z"
+                      },
+                      {
+                        "id": "option",
+                        "name": "the description of an option",
+                        "state": "done",
+                        "finished": "2026-12-31T03:52:57Z"
+                      },
+                      {
+                        "id": "node",
+                        "name": "the description of a command and of a group",
+                        "state": "done",
+                        "finished": "2026-12-31T03:52:57Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "each record, the tree in both styles and a typed name",
+                        "state": "done",
+                        "finished": "2026-12-31T03:54:33Z"
+                      }
+                    ],
+                    "started": "2026-12-31T03:52:25Z",
+                    "finished": "2026-12-31T03:54:33Z",
+                    "report": "The name of a choice and the description of an option, a command and a group are now kept without the spaces around them, so the tree and a typed word agree: a choice declared as ' Red ' is found by 'Red', 'red' and ' RED '. The value of a choice and the names of options stay as written. The public interface is unchanged. Four test classes gained one case each. The check of bottools-core passes with 1024 tests, none failed or skipped."
+                  },
+                  {
+                    "id": "s2",
+                    "name": "Discord's rules",
+                    "state": "done",
+                    "rows": [
+                      "command-rules",
+                      "option-rules",
+                      "rules-tests"
+                    ],
+                    "brief": "A definition that Discord would refuse is refused when it is built, with every problem at once",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "texts",
+                        "name": "names, descriptions and lengths",
+                        "state": "done",
+                        "finished": "2026-12-31T03:57:25Z"
+                      },
+                      {
+                        "id": "nodes",
+                        "name": "commands and groups",
+                        "state": "done",
+                        "finished": "2026-12-31T03:57:25Z"
+                      },
+                      {
+                        "id": "options",
+                        "name": "the options of a command and their choices",
+                        "state": "done",
+                        "finished": "2026-12-31T03:57:25Z"
+                      },
+                      {
+                        "id": "freeze",
+                        "name": "the rules join the one pass",
+                        "state": "done",
+                        "finished": "2026-12-31T03:57:25Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "what is reported, and the messages",
+                        "state": "done",
+                        "finished": "2026-12-31T04:00:02Z"
+                      }
+                    ],
+                    "started": "2026-12-31T03:54:33Z",
+                    "finished": "2026-12-31T04:00:02Z",
+                    "report": "A definition that Discord would refuse is now refused when it is built, with every problem at once, each with its command and its plugin. The rules cover names, descriptions, how many commands, groups, options and choices can stand together, the order of required options, lengths, ranges, kinds of channel, choices, and the 8000 characters of a whole command. They join the one pass over a definition, after the command model's own rules. No name is ever changed, and no message holds the value of a choice. The public interface is unchanged. Three new test classes hold 37 cases, and one landed case now expects an upper-case name to be refused. The checks pass: 1061 tests in bottools-core and 40 in bottools-data-sqlite, none failed or skipped."
+                  },
+                  {
+                    "id": "s3",
+                    "name": "The registration data",
+                    "state": "done",
+                    "rows": [
+                      "the-projection",
+                      "permission-and-contexts",
+                      "rules-tests",
+                      "json-comparison",
+                      "readme-changelog"
+                    ],
+                    "brief": "A tree becomes the commands Discord is given, with who sees each and where",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "projection",
+                        "name": "the tree to JDA's data",
+                        "state": "done",
+                        "finished": "2026-12-31T04:04:34Z"
+                      },
+                      {
+                        "id": "files",
+                        "name": "the expected JSON",
+                        "state": "done",
+                        "finished": "2026-12-31T04:04:34Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "the comparison, the permissions and contexts, and JDA's own checks",
+                        "state": "done",
+                        "finished": "2026-12-31T04:06:10Z"
+                      },
+                      {
+                        "id": "contributing",
+                        "name": "how an expected file is written",
+                        "state": "done",
+                        "finished": "2026-12-31T04:04:34Z"
+                      }
+                    ],
+                    "started": "2026-12-31T04:00:02Z",
+                    "finished": "2026-12-31T04:06:10Z",
+                    "report": "A tree of commands can now be turned into the data that registers it with Discord: one slash command for each command or group at the top, with its options, bounds and choices, in the order they were declared in. A command is shown to those who may run the least strict command under it. It stands in servers alone when everything under it runs only there or needs a level, and in direct messages with the bot as well otherwise. Nothing is sent to Discord. Three files of expected JSON, written by hand, hold the result, and the contributing guide says how such a file is written. JDA is shown to take every character that the rules take in a name, and a definition that stands at every limit. The public interface is unchanged. Four new test classes hold 14 cases. The check of bottools-core passes with 1075 tests, none failed or skipped."
+                  },
+                  {
+                    "id": "s4",
+                    "name": "Both styles registered alike",
+                    "state": "done",
+                    "rows": [
+                      "both-styles"
+                    ],
+                    "brief": "Each feature is registered the same whether it is written in a block or as a class",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "table",
+                        "name": "the comparison of the registration",
+                        "state": "done",
+                        "finished": "2026-12-31T04:10:13Z"
+                      },
+                      {
+                        "id": "control",
+                        "name": "a case that sees every part of a registration",
+                        "state": "done",
+                        "finished": "2026-12-31T04:10:13Z"
+                      }
+                    ],
+                    "started": "2026-12-31T04:06:10Z",
+                    "finished": "2026-12-31T04:10:51Z",
+                    "report": "Every feature that can be written both in a block and as a class is now also compared by what Discord would be given to register it, and the two are alike in each case. One case more shows that this comparison can fail: another name, description, level, option, place of use or order of a group's commands gives another registration. Only one test class changed. The check of bottools-core passes with 1076 tests, none failed or skipped."
+                  },
+                  {
+                    "id": "s5",
+                    "name": "Proof",
+                    "state": "done",
+                    "rows": [
+                      "abi-dump-and-version"
+                    ],
+                    "brief": "The modules, the API reference and the umbrella's jars pass with the change",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "modules",
+                        "name": "check bottools-core and bottools-data-sqlite",
+                        "state": "done",
+                        "finished": "2026-12-31T04:14:51Z"
+                      },
+                      {
+                        "id": "reference",
+                        "name": "the umbrella's jars and the aggregated reference",
+                        "state": "done",
+                        "finished": "2026-12-31T04:15:25Z"
+                      }
+                    ],
+                    "started": "2026-12-31T04:10:51Z",
+                    "finished": "2026-12-31T04:15:25Z",
+                    "report": "Every closing run passed. The check of bottools-core ran 1076 tests in 153 classes and that of bottools-data-sqlite 40 tests in 3, none failed or skipped, with the static analysis, the API reference and the comparison of the public interface. Run set by set, each new test class stands in its own set. The umbrella's sources and documentation jars hold what they should, and the aggregated API reference builds with every link resolved. The public interface and the version are unchanged.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-31T04:16:12Z",
+                "ended": "2026-12-31T04:19:55Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-31T04:16:12Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-31",
+                    "at": "2026-12-31T04:19:55Z",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 3,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 3,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "note": "The code review has no finding, and all 1116 tests pass. The three findings, all minor, are gaps in the tests. The limit of 8,000 characters had no case for a choice that a parser reads, nor for one of a number option. The test of a definition at every limit held no character outside Unicode's basic plane. The smoke test of the registration stated a level and never looked at it. They touch the tests of Discord's rules and the default permission. The fixes were made on the spot."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-31T04:19:55Z",
+                "ended": "2026-12-31T04:23:09Z",
+                "endedBy": "document",
+                "to": "document",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-31T04:20:44Z",
+                  "note": "1 of 1 stage done"
+                },
+                "detail": "The three gaps in the tests are closed: the limit of 8000 characters has a case for choices that a parser reads and for one of a number, the test of every limit holds texts of characters outside the basic plane and a choice whose value is a space, and the smoke test of the registration checks who sees a command and where. No main code changed. The check of bottools-core passes with 1077 tests, none failed or skipped.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "on-the-spot",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 1's findings",
+                      "state": "done",
+                      "finished": "2026-12-31T04:20:44Z",
+                      "report": "The three gaps in the tests are closed: the limit of 8000 characters has a case for choices that a parser reads and for one of a number, the test of every limit holds texts of characters outside the basic plane and a choice whose value is a space, and the smoke test of the registration checks who sees a command and where. No main code changed. The check of bottools-core passes with 1077 tests, none failed or skipped."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-31",
+                    "at": "2026-12-31T04:19:55Z",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 3,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 3,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "note": "The code review has no finding, and all 1116 tests pass. The three findings, all minor, are gaps in the tests. The limit of 8,000 characters had no case for a choice that a parser reads, nor for one of a number option. The test of a definition at every limit held no character outside Unicode's basic plane. The smoke test of the registration stated a level and never looked at it. They touch the tests of Discord's rules and the default permission. The fixes were made on the spot."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "command-rules": "Discord's rules on commands and groups",
+            "option-rules": "Discord's rules on options and choices",
+            "the-projection": "The projection from a tree to `CommandData`",
+            "permission-and-contexts": "The default permission, the contexts and the installation type",
+            "rules-tests": "The tests of Discord's rules",
+            "json-comparison": "The comparison with JDA's JSON",
+            "both-styles": "The registration in the table of both styles",
+            "readme-changelog": "The README and the changelog",
+            "abi-dump-and-version": "The ABI dump and the version"
+          },
+          "recon": {
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-31",
+              "trail": [
+                {
+                  "date": "2026-12-31",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": [
+                {
+                  "date": "2026-12-28",
+                  "label": "Research verified, in #5's run",
+                  "ref": "../research/README.md",
+                  "note": "written on this board at sized from #5's findings on testing without Discord, on access and on the old command kinds, the parent design's findings on Discord's platform rules, and architecture §2.3, with this unit's row in §13.1; the code, the README, the changelog and the ABI dump are read as #112 left them"
+                }
+              ]
+            }
+          }
+        },
+        "tests": {
+          "updated": "2026-12-31T04:20:44Z",
+          "added": [
+            {
+              "class": "com.spartanlabs.testing.deterministic.bottools.command.definition.DiscordTextsDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/definition/DiscordTextsDeterministicTest.kt",
+              "tests": 14,
+              "stage": "s2",
+              "result": {
+                "state": "passed",
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T04:19:55Z"
+              },
+              "rows": [
+                "command-rules",
+                "option-rules",
+                "rules-tests"
+              ]
+            },
+            {
+              "class": "com.spartanlabs.testing.component.bottools.command.definition.DiscordRulesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/DiscordRulesTest.kt",
+              "tests": 9,
+              "stage": "s2",
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-31T04:20:44Z"
+              },
+              "rows": [
+                "command-rules",
+                "rules-tests"
+              ]
+            },
+            {
+              "class": "com.spartanlabs.testing.component.bottools.command.definition.DiscordOptionRulesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/DiscordOptionRulesTest.kt",
+              "tests": 15,
+              "stage": "s2",
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T04:19:55Z"
+              },
+              "rows": [
+                "option-rules",
+                "rules-tests"
+              ]
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.bottools.command.registration.RegistrationJsonDeterministicTest",
+              "module": "bottools-core",
+              "testSet": "deterministic",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/deterministic/bottools/command/registration/RegistrationJsonDeterministicTest.kt",
+              "tests": 3,
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T04:19:55Z"
+              },
+              "rows": [
+                "the-projection",
+                "permission-and-contexts",
+                "json-comparison"
+              ]
+            },
+            {
+              "class": "com.spartanlabs.testing.component.bottools.command.registration.CommandProjectionTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/registration/CommandProjectionTest.kt",
+              "tests": 7,
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T04:19:55Z"
+              },
+              "rows": [
+                "the-projection",
+                "permission-and-contexts"
+              ]
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.bottools.command.definition.DiscordRulesJdaIntegrationTest",
+              "module": "bottools-core",
+              "testSet": "integration",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/integration/bottools/command/definition/DiscordRulesJdaIntegrationTest.kt",
+              "tests": 2,
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-31T04:20:44Z"
+              },
+              "rows": [
+                "rules-tests"
+              ]
+            },
+            {
+              "class": "com.spartanlabs.testing.gating.bottools.command.registration.RegistrationGatingTest",
+              "module": "bottools-core",
+              "testSet": "gating",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/gating/bottools/command/registration/RegistrationGatingTest.kt",
+              "tests": 2,
+              "stage": "s3",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "at": "2026-12-31T04:20:44Z"
+              },
+              "rows": [
+                "command-rules",
+                "the-projection",
+                "permission-and-contexts"
+              ]
+            }
+          ],
+          "amended": [
+            {
+              "class": "com.spartanlabs.testing.component.bottools.command.option.ChoiceTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/ChoiceTest.kt",
+              "tests": 4,
+              "stage": "s1",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T04:19:55Z"
+              },
+              "rows": [
+                "option-rules"
+              ]
+            },
+            {
+              "class": "com.spartanlabs.testing.component.bottools.command.option.OptionKeyTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/OptionKeyTest.kt",
+              "tests": 11,
+              "stage": "s1",
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T04:19:55Z"
+              },
+              "rows": [
+                "option-rules"
+              ]
+            },
+            {
+              "class": "com.spartanlabs.testing.component.bottools.command.option.OptionBindingTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/option/OptionBindingTest.kt",
+              "tests": 11,
+              "stage": "s1",
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T04:19:55Z"
+              },
+              "rows": [
+                "option-rules"
+              ]
+            },
+            {
+              "class": "com.spartanlabs.testing.component.bottools.command.definition.CommandTreeTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/CommandTreeTest.kt",
+              "tests": 5,
+              "stage": "s1",
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T04:19:55Z"
+              },
+              "rows": [
+                "command-rules"
+              ]
+            },
+            {
+              "class": "com.spartanlabs.testing.component.bottools.command.definition.DefinitionRulesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/DefinitionRulesTest.kt",
+              "tests": 16,
+              "stage": "s2",
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T04:19:55Z"
+              },
+              "rows": [
+                "command-rules",
+                "rules-tests"
+              ]
+            },
+            {
+              "class": "com.spartanlabs.testing.component.bottools.command.definition.DefinitionStylesTest",
+              "module": "bottools-core",
+              "testSet": "component",
+              "path": "bottools-core/src/test/kotlin/com/spartanlabs/testing/component/bottools/command/definition/DefinitionStylesTest.kt",
+              "tests": 11,
+              "stage": "s4",
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-31T04:19:55Z"
+              },
+              "rows": [
+                "both-styles"
+              ]
+            }
+          ],
+          "relevant": [],
+          "rowNames": {
+            "command-rules": "Discord's rules on commands and groups",
+            "option-rules": "Discord's rules on options and choices",
+            "the-projection": "The projection from a tree to `CommandData`",
+            "permission-and-contexts": "The default permission, the contexts and the installation type",
+            "rules-tests": "The tests of Discord's rules",
+            "json-comparison": "The comparison with JDA's JSON",
+            "both-styles": "The registration in the table of both styles"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "interview",
+              "label": "Interview · visit 1",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-31T00:13:28Z",
+              "to": "2026-12-31T00:15:36Z",
+              "ms": 128000
+            },
+            {
+              "step": "interview",
+              "label": "Interview · visit 2",
+              "family": "planning",
+              "shade": 33,
+              "from": "2026-12-31T01:57:55Z",
+              "to": "2026-12-31T02:48:08Z",
+              "ms": 3013000
+            },
+            {
+              "step": "research",
+              "label": "Research",
+              "family": "planning",
+              "shade": 67,
+              "from": "2026-12-31T02:48:08Z",
+              "to": "2026-12-31T02:48:08Z",
+              "ms": 0
+            },
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-31T02:48:08Z",
+              "to": "2026-12-31T03:50:32Z",
+              "ms": 3744000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-31T03:50:32Z",
+              "to": "2026-12-31T03:52:25Z",
+              "ms": 113000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-31T03:52:25Z",
+              "to": "2026-12-31T04:16:12Z",
+              "ms": 1427000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-31T04:16:12Z",
+              "to": "2026-12-31T04:19:55Z",
+              "ms": 223000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-31T04:19:55Z",
+              "to": "2026-12-31T04:23:09Z",
+              "ms": 194000
+            }
+          ],
+          "activeMs": 8842000,
+          "untimed": 1,
+          "rows": 10,
+          "asBuilt": {
+            "as-planned": 9,
+            "amended": 1
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-31T04:19:55Z",
+              "findings": {
+                "documentation": 0,
+                "test": 3,
+                "code": 0
+              },
+              "route": "on-the-spot"
+            }
+          ],
+          "sized": "2026-12-31T00:13:28Z",
+          "merged": null
         }
       },
       "gap": {
@@ -5972,7 +6178,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#74-registration",
               "heading": "7.4 Registration",
               "paragraph": "Owns. Discord's rules on registered commands, as violations of the freeze, and the projection of a tree to JDA's `CommandData`.",
-              "hash": "7d3dfefbde52"
+              "hash": "074254cd0f9d"
             }
           },
           {
@@ -5982,7 +6188,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#74-registration",
               "heading": "7.4 Registration",
               "paragraph": "Owns. Discord's rules on registered commands, as violations of the freeze, and the projection of a tree to JDA's `CommandData`.",
-              "hash": "7d3dfefbde52"
+              "hash": "074254cd0f9d"
             }
           },
           {
@@ -5992,7 +6198,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#74-registration",
               "heading": "7.4 Registration",
               "paragraph": "Owns. Discord's rules on registered commands, as violations of the freeze, and the projection of a tree to JDA's `CommandData`.",
-              "hash": "7d3dfefbde52"
+              "hash": "074254cd0f9d"
             }
           }
         ],
@@ -6015,7 +6221,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #113; its run has not started. It starts once #112 has landed."
+        "summary": "#113's run has started; it is not merged yet."
       }
     },
     {
@@ -6145,7 +6351,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #114; its run has not started. No other unit blocks it."
+        "summary": "Filed as #114; its run has not started. It starts next."
       }
     },
     {
@@ -7009,7 +7215,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #122; its run has not started. It starts once #112 and #120 have landed."
+        "summary": "Filed as #122; its run has not started. It starts once #120 has landed."
       }
     },
     {
@@ -7976,9 +8182,9 @@ window.dashboardLive&&window.dashboardLive("plan",
       {
         "who": "The build",
         "kind": "system",
-        "effect": "additive",
+        "effect": "behaviour",
         "system": "build-and-ci-skeleton",
-        "summary": "MockK 1.14.13 as a test dependency of `bottools-core`, with a JVM flag on that module's test tasks; detekt's `PropertyUsedBeforeDeclaration` for the library's own commands; and a test that guards the open classes' blocks of the ABI dump, since the validator records an added member like any other line.",
+        "summary": "MockK 1.14.13 as a test dependency of `bottools-core`, with a JVM flag on that module's test tasks; detekt's `PropertyUsedBeforeDeclaration` for every source of every module; the protected members of every module in its API reference, each with its KDoc; and a test that guards the open classes' blocks of the ABI dump, since the validator records an added member like any other line.",
         "link": "consequences.md#21-this-repository"
       },
       {
@@ -8314,8 +8520,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       {
         "unit": "command-classes",
-        "basis": "plan",
-        "summary": "`bottools-core` gains, at Stable Core, five classes in `com.spartanlabs.bottools.command.definition`: the root `Command`, the open bases `GroupCommand`, `LeafCommand` and `GuildLeafCommand`, and `FunctionCommand`. They write the same description as the builder's blocks. The ABI dump grows from 1099 to 1129 lines and no line changes. Every module is held to detekt's rule on the order of declarations, and its API reference shows protected members too. `command-registration` (#113), which waits for this unit alone, can start once it lands. Nothing is published.",
+        "basis": "as-built",
+        "summary": "`bottools-core` gains, at Stable Core, five classes in `com.spartanlabs.bottools.command.definition`: the root `Command`, the open bases `GroupCommand`, `LeafCommand` and `GuildLeafCommand`, and `FunctionCommand`. They write the same description as the builder's blocks. The ABI dump grows from 1099 to 1129 lines and no line changes. Every module is held to detekt's rule on the order of declarations, and its API reference shows protected members too. `command-registration` (#113), which waited for this unit alone, can start. Nothing runs a command until `command-dispatcher` (#120), and nothing is published.",
         "release": {
           "bump": "none",
           "version": "1.0.0-SNAPSHOT",
@@ -8323,7 +8529,52 @@ window.dashboardLive&&window.dashboardLive("plan",
           "note": "`bottools-core` has never been released: the classes reach consumers with its first release, and this unit publishes nothing"
         },
         "source": "112-command-classes/consequences.md §1 to §6",
-        "link": "112-command-classes/consequences.md#1-published-artifacts"
+        "link": "112-command-classes/consequences.md#1-published-artifacts",
+        "changes": [
+          {
+            "what": "The fake context (#122) also runs the leaves of `CommandClassesLinkageTest`, the first handlers of another module to run.",
+            "why": "A leaf gives its handler to core alone, and the harness of #122 is the first that a test of another module can run a command with.",
+            "when": "#112 landing",
+            "ref": "112-command-classes/consequences.md#4-sibling-units-and-neighbouring-issues"
+          },
+          {
+            "what": "The phase design carries a dated note too, on how far the detekt rule on the order of declarations reaches.",
+            "why": "The design has the rule for the library's own commands. detekt cannot tell a command from another class, so it holds for every source.",
+            "when": "#112 landing",
+            "ref": "112-command-classes/consequences.md#23-documents-and-boards"
+          },
+          {
+            "what": "`bottools-core` gains 36 test cases, not 31.",
+            "why": "Five cases were added to close the gaps that Quality Review 1 found in the tests.",
+            "when": "#112 landing",
+            "ref": "112-command-classes/final-implementation.md#the-tests-go-beyond-the-list-the-work-began-with"
+          },
+          {
+            "what": "A definition that is refused closes the commands it read, but for one that a fault of depth cut off.",
+            "why": "The planned consequences did not say it. Another definition can still mount those commands.",
+            "when": "#112 landing",
+            "ref": "112-command-classes/consequences.md#5-known-gaps"
+          },
+          {
+            "what": "The build framework has an issue for the setting that the Dokka block of `build-logic` stands in for.",
+            "why": "The planned consequences named the follow-up before it was filed.",
+            "when": "#112 landing",
+            "ref": "112-command-classes/consequences.md#6-follow-ups"
+          }
+        ]
+      },
+      {
+        "unit": "command-registration",
+        "basis": "plan",
+        "summary": "`bottools-core` holds a definition to Discord's rules in the one pass of the freeze, and an internal function turns a tree into the data that registers its commands, with who sees each and where. A definition that Discord would refuse is refused with every problem at once, and a description and the name of a choice are kept without the spaces around them. No public signature changes, and the ABI dump stays at 1129 lines. `typed-paths` (#116), which waits for this unit alone, can start once it lands, and `context-menus` (#127) has to change the rule on repeated names and the path table together. Nothing is sent to Discord until the bot runtime (#7), and nothing is published.",
+        "release": {
+          "bump": "none",
+          "version": "1.0.0-SNAPSHOT",
+          "unreleased": true,
+          "note": "`bottools-core` has never been released: the stricter definitions reach consumers with its first release, and this unit publishes nothing"
+        },
+        "source": "113-command-registration/consequences.md §1 to §6",
+        "link": "113-command-registration/consequences.md#1-published-artifacts"
       }
     ],
     "changes": [
@@ -8380,6 +8631,24 @@ window.dashboardLive&&window.dashboardLive("plan",
         "what": "The online command's function of two steps has to keep the context type of the handler it is called in.",
         "why": "The contexts carry the builder's marker, so a step on the plain `CommandContext` cannot read the server in a server-only leaf.",
         "ref": "111-command-definition/consequences.md#4-sibling-units-and-neighbouring-issues"
+      },
+      {
+        "unit": "command-classes",
+        "when": "#112 landing",
+        "entry": "downstream.3",
+        "system": "build-and-ci-skeleton",
+        "what": "detekt's rule on the order of declarations holds for every source of every module, not for the library's own commands alone.",
+        "why": "detekt cannot tell a command from another class. The design carries a dated note of 2026-12-30 on it.",
+        "ref": "architecture.md#73-the-open-command-classes"
+      },
+      {
+        "unit": "command-classes",
+        "when": "#112 landing",
+        "entry": "downstream.3",
+        "system": "build-and-ci-skeleton",
+        "what": "Every module's API reference shows its protected members, and each of them needs its KDoc.",
+        "why": "An open class is used through `add`, `settings` and `handle`, which are protected, so its page would leave them out. The design did not name it.",
+        "ref": "112-command-classes/plan.md#510-the-api-reference"
       }
     ],
     "source": "consequences.md",

@@ -102,6 +102,14 @@ class OptionBindingTest {
     }
 
     @Test
+    fun `a typed name finds its choice, whatever spaces stand around either`() {
+        val colour = stringOption("a", "d", listOf(Choice(" Red ", "r"), Choice("Blue", "b")))
+
+        listOf("Red", "red", " RED ").forEach { assertEquals("r", colour.typed(it).getOrThrow()) }
+        assertEquals(listOf("Red", "Blue"), colour.typed("green").failedWith<ArgumentError.NotAChoice>().choices)
+    }
+
+    @Test
     fun `a parser gets the text as it was given`() {
         val given = mutableListOf<String>()
         val option = textOption("a", "d", TextParser { given += it; Result.success(it) })

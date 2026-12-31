@@ -788,7 +788,7 @@ pre.src .k{color:var(--link);font-weight:600} pre.src .s{color:var(--ink-2)}
 /* The Source Tab (plan/RULES.md §1, "The Source Tab"): its sub-Tabs, the plan's forms (the plandoc block, plan/scripts/sourceviews.js) at the
    board's whole width, the inspector out of the way, and the data view. The forms' own styles are plandoc.js's, verbatim between the markers
    below (verify/cases-source-tab.js holds them to it); the document's styles after them are the rendered copy's (mdcopy.js page()), scoped
-   to the forms, so the board's own headings, tables and code never reach the plan and the plan's never reach the board. */
+   to the forms and to the BLUF files Tab's page, so the board's own headings, tables and code never reach the plan and the plan's never reach the board. */
 #source-tabs{margin:0 0 14px}
 .source-forms>.lede{margin:0 0 12px}
 .source-note{margin:0 0 10px;padding:7px 10px;border:1px dashed var(--line);font-size:13.5px;color:var(--ink-2)}
@@ -884,28 +884,39 @@ pre.src .k{color:var(--link);font-weight:600} pre.src .s{color:var(--ink-2)}
 @media (max-width:900px){.pdv .desk{grid-template-columns:minmax(0,1fr)}.pdv .contents-panel{position:static;max-height:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px}.pdv .paper{padding:8px 16px 20px}.pdv .blk.flag>.txt,.pdv .blk.changed>.txt{box-shadow:-10px 0 0 -7px var(--sc)}}
 @media (prefers-reduced-motion:reduce){.pdv .chev{transition:none}}
 /* [/plandoc-css] */
-#p-source :is(.pdv-doc,.pdv .txt){font:15px/1.6 var(--sans);color:var(--ink);overflow-wrap:anywhere}
-#p-source :is(.pdv-doc,.pdv .txt) a{color:var(--link)}
-#p-source :is(.pdv-doc,.pdv .txt) :is(h1,h2,h3,h4,h5,h6){font-family:var(--sans);font-weight:700;letter-spacing:normal;text-transform:none;line-height:1.3;margin:1.4em 0 .5em;text-wrap:balance;color:var(--ink)}
-#p-source :is(.pdv-doc,.pdv .txt) h1{font-size:26px}
-#p-source :is(.pdv-doc,.pdv .txt) h2{font-size:21px;border-bottom:1px solid var(--line);padding-bottom:4px}
-#p-source :is(.pdv-doc,.pdv .txt) h3{font-size:17px}
-#p-source :is(.pdv-doc,.pdv .txt) :is(h4,h5,h6){font-size:15px}
-#p-source :is(.pdv-doc,.pdv .txt) .anchor{float:left;margin-left:-20px;width:20px;color:var(--muted);text-decoration:none;opacity:0}
-#p-source :is(.pdv-doc,.pdv .txt) :is(h1,h2,h3,h4,h5,h6):hover .anchor,#p-source .pdv .anchor:focus{opacity:1}
-#p-source :is(.pdv-doc,.pdv .txt) code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);border:0;border-radius:3px;padding:1px 4px;overflow-wrap:anywhere}
-#p-source :is(.pdv-doc,.pdv .txt) pre{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;font:13px/1.5 var(--mono);max-height:none}
-#p-source :is(.pdv-doc,.pdv .txt) pre code{background:none;padding:0;overflow-wrap:normal}
-#p-source :is(.pdv-doc,.pdv .txt) blockquote{margin:0 0 1em;padding:2px 14px;border-left:3px solid var(--line);color:var(--ink-2)}
-#p-source :is(.pdv-doc,.pdv .txt) .tbl{overflow-x:auto;margin:0 0 1em}
-#p-source :is(.pdv-doc,.pdv .txt) table{border-collapse:collapse;font-size:14px;width:auto}
-#p-source :is(.pdv-doc,.pdv .txt) :is(th,td){border:1px solid var(--line);padding:5px 9px;vertical-align:top;text-align:left}
-#p-source :is(.pdv-doc,.pdv .txt) th{background:var(--surface-2);font:600 14px/1.4 var(--sans);text-transform:none;letter-spacing:normal;color:var(--ink)}
-#p-source :is(.pdv-doc,.pdv .txt) hr{border:0;border-top:1px solid var(--line);margin:1.5em 0}
-#p-source :is(.pdv-doc,.pdv .txt) li.task{list-style:none}
-#p-source :is(.pdv-doc,.pdv .txt) li.task input{margin:0 6px 0 -18px}
-#p-source .pdv-doc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 28px 24px;margin:0}
-@media (max-width:900px){#p-source .pdv-doc{padding:8px 16px 20px}}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt){font:15px/1.6 var(--sans);color:var(--ink);overflow-wrap:anywhere}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) a{color:var(--link)}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) :is(h1,h2,h3,h4,h5,h6){font-family:var(--sans);font-weight:700;letter-spacing:normal;text-transform:none;line-height:1.3;margin:1.4em 0 .5em;text-wrap:balance;color:var(--ink)}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) h1{font-size:26px}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) h2{font-size:21px;border-bottom:1px solid var(--line);padding-bottom:4px}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) h3{font-size:17px}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) :is(h4,h5,h6){font-size:15px}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) .anchor{float:left;margin-left:-20px;width:20px;color:var(--muted);text-decoration:none;opacity:0}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) :is(h1,h2,h3,h4,h5,h6):hover .anchor,:is(#p-source,#p-bluf) .pdv .anchor:focus{opacity:1}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);border:0;border-radius:3px;padding:1px 4px;overflow-wrap:anywhere}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) pre{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;font:13px/1.5 var(--mono);max-height:none}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) pre code{background:none;padding:0;overflow-wrap:normal}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) blockquote{margin:0 0 1em;padding:2px 14px;border-left:3px solid var(--line);color:var(--ink-2)}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) .tbl{overflow-x:auto;margin:0 0 1em}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) table{border-collapse:collapse;font-size:14px;width:auto}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) :is(th,td){border:1px solid var(--line);padding:5px 9px;vertical-align:top;text-align:left}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) th{background:var(--surface-2);font:600 14px/1.4 var(--sans);text-transform:none;letter-spacing:normal;color:var(--ink)}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) hr{border:0;border-top:1px solid var(--line);margin:1.5em 0}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) li.task{list-style:none}
+:is(#p-source,#p-bluf) :is(.pdv-doc,.pdv .txt) li.task input{margin:0 6px 0 -18px}
+:is(#p-source,#p-bluf) .pdv-doc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 28px 24px;margin:0}
+@media (max-width:900px){:is(#p-source,#p-bluf) .pdv-doc{padding:8px 16px 20px}}
+/* The BLUF files Tab (plan/RULES.md §1, "The BLUF files Tab"): the contents Panel and the page, in the plan views' own styles above. */
+#p-bluf .contents-panel h3{font:600 12px/1.35 var(--sans);letter-spacing:normal;text-transform:none;color:var(--ink-2);margin:12px 0 4px;overflow-wrap:anywhere}
+#p-bluf .contents-panel .side-name{font:600 13px/1.35 var(--sans);color:var(--ink);margin:16px 0 4px;padding-top:8px;border-top:1px solid var(--line)}
+#p-bluf .contents-panel .side-name:first-of-type{margin-top:0}
+#p-bluf .contents-link{grid-template-columns:minmax(0,1fr);padding:4px 6px 4px 8px;overflow-wrap:anywhere}
+#p-bluf .contents-link[aria-current="page"],#bluf-key .cur{background:var(--surface);box-shadow:inset 2px 0 0 var(--ink);font-weight:600}
+#bluf-key .cur{padding:1px 6px 1px 8px}
+#bluf-page{max-width:132ch}
+#bluf-page:focus{outline:none}#bluf-page:focus-visible{outline:2px solid var(--focus,var(--link));outline-offset:2px}
+@media (min-width:901px){#bluf-desk{grid-template-columns:300px minmax(0,1fr)}}
+@media (max-width:900px){#bluf-contents{max-height:45vh;overflow:auto}}
 
 /* chain (tracking boards): the units as a dependency graph in landing order */
 .chainsvg{display:block;max-width:none}
@@ -1622,8 +1633,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 <section class="wip wip-panel" id="wip" aria-label="Work in progress"></section>
 
 <!-- fill: three views of the same rows, the Tests (plan.json "tests"; a tracking board its units' unit.tests), the As built Tab's three
-     sub-Tabs (Final state; Who feels it and Consequences, both from plan.json "impact") and the source; a tracking board adds Landing
-     Order. Every tab carries a legend, every sub-Tab of Tests and of As built its own. -->
+     sub-Tabs (Final state; Who feels it and Consequences, both from plan.json "impact") and the source; an issue board whose issue has
+     BLUF files adds their Tab, a tracking board Landing Order. Every tab carries a legend, every sub-Tab of Tests and of As built its own. -->
 <div class="tabs" role="tablist" aria-label="Views">
   <button class="tab" role="tab" id="t-design" aria-controls="p-design" aria-selected="true">Design</button>
   <button class="tab" role="tab" id="t-steps" aria-controls="p-steps" aria-selected="false">Timeline</button>
@@ -1631,6 +1642,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   <button class="tab" role="tab" id="t-built" aria-controls="p-built" aria-selected="false">As built</button>
   <button class="tab" role="tab" id="t-tests" aria-controls="p-tests" aria-selected="false">Tests</button>
   <button class="tab" role="tab" id="t-landing-order" aria-controls="p-landing-order" aria-selected="false">Landing Order</button>
+  <button class="tab" role="tab" id="t-bluf" aria-controls="p-bluf" aria-selected="false">BLUF files</button>
   <button class="tab model" role="tab" id="t-source" aria-controls="p-source" aria-selected="false">Source</button>
 </div>
 
@@ -1718,6 +1730,18 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     <p class="lede">Columns are the earliest a unit can start. Click a unit for its row and its run in full.</p>
     <div class="scroll" id="chain-frame"></div>
     <div class="legend" id="chain-key"></div>
+  </section>
+
+  <!-- The BLUF files Tab (plan/RULES.md §1, "The BLUF files Tab"): the issue's BLUF files, one at a time beside a contents Panel, from the blufdoc
+       block (plan/scripts/blufviews.js). The script takes the Tab out of a tracking board and of a board that carries no page. -->
+  <section class="view" role="tabpanel" id="p-bluf" aria-labelledby="t-bluf" hidden>
+    <h2>BLUF files <small id="bluf-small"></small></h2>
+    <p class="lede" id="bluf-lede"></p>
+    <div class="pdv"><div class="desk" id="bluf-desk">
+      <nav class="contents-panel" id="bluf-contents" aria-labelledby="bluf-contents-name"></nav>
+      <article class="paper pdv-doc" id="bluf-page" tabindex="-1"></article>
+    </div></div>
+    <div class="legend" id="bluf-key"></div>
   </section>
 
   <!-- The Source Tab (plan/RULES.md §1, "The Source Tab"): what the board is made from, read-only. On an issue board first its plan, in up to
@@ -6869,8 +6893,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "live": {
           "step": "implementation",
           "since": "2026-12-28T23:24:28Z",
-          "updated": "2026-12-30T21:12:36Z",
-          "detail": "2 of 21 units landed; #112 complete, awaiting its landing; #113 up next.",
+          "updated": "2026-12-31T00:13:28Z",
+          "detail": "3 of 21 units landed; #113 in progress; #114 up next.",
           "steps": [
             "sizing",
             "interview",
@@ -8095,9 +8119,36 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                   "from": "2026-12-30T21:09:21Z",
                   "to": "2026-12-30T21:12:36Z",
                   "ms": 195000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-30T21:12:36Z",
+                  "to": "2026-12-30T23:40:10Z",
+                  "ms": 8854000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-30T23:40:10Z",
+                  "to": "2026-12-30T23:41:32Z",
+                  "ms": 82000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-30T23:41:32Z",
+                  "to": "2026-12-30T23:50:48Z",
+                  "ms": 556000
                 }
               ],
-              "activeMs": 8918000,
+              "activeMs": 18410000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
@@ -8126,6 +8177,107 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
                 }
               ],
               "sized": "2026-12-29T23:09:42Z",
+              "merged": "2026-12-30T23:50:48Z"
+            }
+          },
+          {
+            "issue": 113,
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 1",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-31T00:13:28Z",
+                  "to": "2026-12-31T00:15:36Z",
+                  "ms": 128000
+                },
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 2",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-31T01:57:55Z",
+                  "to": "2026-12-31T02:48:08Z",
+                  "ms": 3013000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-31T02:48:08Z",
+                  "to": "2026-12-31T02:48:08Z",
+                  "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-31T02:48:08Z",
+                  "to": "2026-12-31T03:50:32Z",
+                  "ms": 3744000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-31T03:50:32Z",
+                  "to": "2026-12-31T03:52:25Z",
+                  "ms": 113000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-31T03:52:25Z",
+                  "to": "2026-12-31T04:16:12Z",
+                  "ms": 1427000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-31T04:16:12Z",
+                  "to": "2026-12-31T04:19:55Z",
+                  "ms": 223000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-31T04:19:55Z",
+                  "to": "2026-12-31T04:23:09Z",
+                  "ms": 194000
+                }
+              ],
+              "activeMs": 8842000,
+              "untimed": 1,
+              "rows": 10,
+              "asBuilt": {
+                "as-planned": 9,
+                "amended": 1
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-31T04:19:55Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 3,
+                    "code": 0
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
+              "sized": "2026-12-31T00:13:28Z",
               "merged": null
             }
           }
@@ -10285,12 +10437,16 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "89": "../89-library-on-the-framework/dashboard.html",
     "94": "../94-bottools-and-magicbot/dashboard.html",
     "110": "5-phase-3-command-model/110-command-options/dashboard.html",
-    "112": "5-phase-3-command-model/112-command-classes/dashboard.html"
+    "113": "5-phase-3-command-model/113-command-registration/dashboard.html"
   }
 }
 </script>
 <!-- The plan's forms of the Source Tab, rendered from plan.md at every embed (plan/scripts/sourceviews.js). Do not edit here: re-embed. -->
 <script type="application/json" id="plandoc">
+{}
+</script>
+<!-- The issue's BLUF files, rendered from bluf-files/ at every embed (plan/scripts/blufviews.js). Do not edit here: re-embed. -->
+<script type="application/json" id="blufdoc">
 {}
 </script>
 
@@ -10982,7 +11138,7 @@ const PANEL={
   /* the Document step (plan/RULES.md §3, §4), between qa and the land: its stages (wip.document.tasks), done, current
      (several may run in parallel) and to come, the state boards among them */
   document:(R,o,keys)=>{ const ts=R.document&&Array.isArray(R.document.tasks)?R.document.tasks.filter(x=>x&&typeof x==="object"):[];
-    let h=`<p>The documents are brought up to the build on the branch: the documentation reviewed and reconciled, the Dokka check, the plan and its consequences reconciled, the README and the CHANGELOG, and the state boards as built, then the Document commit that carries them.</p>`;
+    let h=`<p>The documents are brought up to the build on the branch: the documentation reviewed and reconciled, the Dokka check, the plan and its consequences reconciled, the README and the CHANGELOG, ${ts.some(x=>x.id==="bluf-files")?"the BLUF files, one page for each changed file and stage, ":""}and the state boards as built, then the Document commit that carries them.</p>`;
     /* the last qa pass's test report, a build output: plain text, its copy linked on this machine (plan/RULES.md §3, wip.qa) */
     const lq=(Array.isArray(R.qa)?R.qa:[]).filter(p=>p&&p.report).slice(-1)[0];
     if(lq) h+=`<p class="sp-when">The test report of ${esc(passName(lq.pass))}: <code>${esc(lq.report)}</code> (a build output, not committed)${liveCopyLink(lq.reportCopy,"its copy")}</p>`;
@@ -12491,6 +12647,42 @@ function renderChain(){
   { const k=(typeof hook==="function"?hook("chain-legend"):""); if(k) $("#chain-key").innerHTML+=k; }
 }
 
+/* ---------- BLUF files ---------- */
+/* The BLUF files Tab (plan/RULES.md §1, "The BLUF files Tab"): the pages of the blufdoc block (plan/scripts/blufviews.js, rendered from bluf-files/ at every
+   embed), drawn when the Tab is first opened: a contents Panel by src and test, then by stage, and the page chosen. "#bluf.<page>", its path under
+   bluf-files/ without its .md, opens the Tab at that page, and so does a link to the page's file anywhere on the board. */
+let BLUFDOC={}; try{ BLUFDOC=JSON.parse(document.getElementById("blufdoc").textContent||"{}")||{}; }catch(e){ BLUFDOC={}; }
+const BLUF_PAGES=Array.isArray(BLUFDOC.pages)?BLUFDOC.pages.filter(p=>p&&[p.id,p.label,p.html].every(v=>typeof v==="string")):[];
+const BLUF_SIDES=[["src","Source, build and documents"],["test","Tests"]];
+let BLUF_AT=null, BLUF_BUILT=false;
+const blufHref=p=>"#bluf."+p.id.split("/").map(encodeURIComponent).join("/");
+/* the page an address names: "#bluf.<page>" or a link to its file, bluf-files/<page>.md; undefined where it names none, null for the index or the folder */
+function blufNamed(href){ let h=String(href||""); try{ h=decodeURIComponent(h); }catch(e){}
+  const m=/^#bluf\.(.+)$/.exec(h)||/^(?:\.\/)?bluf-files\/(.*?)(?:\.md)?(?:#.*)?$/i.exec(h); if(!m) return undefined; if(!m[1]||/^README$/i.test(m[1])) return null; return BLUF_PAGES.find(p=>p.id===m[1]); }
+function blufBuild(){ if(BLUF_BUILT) return; BLUF_BUILT=true;
+  $("#bluf-small").textContent=plural(BLUF_PAGES.length,"page");
+  $("#bluf-lede").innerHTML=`One page per changed file and stage: what it is, why it is there, where it sits and how it is made. Read-only: ${BLUFDOC.index?`<a href="bluf-files/README.md" data-bluf-file="1">bluf-files/</a>`:"<code>bluf-files/</code>"} is authoritative on any conflict.`;
+  const list=ps=>`<ol class="entries">${ps.map(p=>`<li class="contents-item"><a class="contents-link" href="${esc(blufHref(p))}">${esc(p.label)}</a></li>`).join("")}</ol>`;
+  $("#bluf-contents").innerHTML=`<h2 id="bluf-contents-name">Contents</h2>`+BLUF_SIDES.map(([side,name])=>{ const mine=BLUF_PAGES.filter(p=>p.side===side); if(!mine.length) return "";
+    return `<p class="side-name">${name}</p>`+[...new Set(mine.map(p=>p.stage))].map(n=>{ const ps=mine.filter(p=>p.stage===n), w=(ps.find(p=>p.stageName)||{}).stageName; return (n==null?"":`<h3>Stage ${esc(n)}${w?`: ${esc(w)}`:""}</h3>`)+list(ps); }).join(""); }).join("");
+  $("#bluf-key").innerHTML=`<span><b class="cur">a file's name</b> the page shown</span>`; }
+/* the page shown; go, whether to bring its top into view where it is not */
+function blufShow(p,go){ if(!p) return; const at=$("#bluf-page");
+  if(BLUF_AT!==p.id){ BLUF_AT=p.id; at.innerHTML=p.html; at.setAttribute("aria-label",`${p.label}${p.stage==null?"":`, stage ${p.stage}`}`);
+    const href=blufHref(p); document.querySelectorAll("#bluf-contents .contents-link").forEach(a=>{ if(a.getAttribute("href")===href){ a.setAttribute("aria-current","page"); blufReveal(a); } else a.removeAttribute("aria-current"); }); }
+  if(go){ const y=at.getBoundingClientRect().top; if(y<0||y>innerHeight/2) at.scrollIntoView({block:"start"}); } }
+/* a contents entry brought into the contents Panel's own view, the board left where it is */
+function blufReveal(a){ const c=$("#bluf-contents"), r=a.getBoundingClientRect(), b=c.getBoundingClientRect(); if(r.top<b.top||r.bottom>b.bottom) c.scrollTop+=r.top-b.top-b.height/3; }
+function openBluf(p){ show("t-bluf"); if(p){ blufShow(p,true); try{ $("#bluf-page").focus({preventScroll:true}); }catch(e){} } else $("#bluf-contents").scrollIntoView({block:"nearest"});
+  try{ history.replaceState(null,"",p?blufHref(p):"#bluf"); }catch(e){} }
+function renderBluf(){ blufBuild(); if(!BLUF_AT) blufShow(BLUF_PAGES[0]); }
+/* A link to a page opens it here, from the contents Panel, from another page or from the plan; a link to a heading of the page shown goes to it. A
+   modified click, and the lede's link to the index file, keep the link's own target. */
+document.addEventListener("click",e=>{ if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!BLUF_PAGES.length||TRACKING) return; const a=e.target.closest&&e.target.closest("a[href]"); if(!a||a.dataset.blufFile) return;
+  const href=a.dataset.md||a.getAttribute("href"), p=blufNamed(href);
+  if(p===undefined){ if(!a.closest("#bluf-page")||href[0]!=="#") return; let id=href.slice(1); try{ id=decodeURIComponent(id); }catch(x){} const el=document.getElementById(id); if(el){ e.preventDefault(); el.scrollIntoView({block:"start"}); } return; }
+  e.preventDefault(); if(a.closest("#bluf-contents")&&p){ blufShow(p,true); try{ history.replaceState(null,"",blufHref(p)); }catch(x){} } else openBluf(p); });
+
 /* ---------- Source ---------- */
 /* The Source Tab (plan/RULES.md §1, "The Source Tab"). What the board is made from, read-only: on an issue board its plan's forms, Plan, Annotated plan and Redline, each a sub-Tab, from the
    plandoc block (plan/scripts/sourceviews.js, rendered from plan.md at every embed; a form with nothing to show is not carried), then its data
@@ -12618,6 +12810,7 @@ derive();
 
 /* ---------- Tabs and deep links ---------- */
 if(!TRACKING){ const t=$("#t-landing-order"), p=$("#p-landing-order"); if(t) t.remove(); if(p) p.remove(); }
+if(TRACKING||!BLUF_PAGES.length){ const t=$("#t-bluf"), p=$("#p-bluf"); if(t) t.remove(); if(p) p.remove(); }
 /* displays:begin. The displays the slots add (verify/slots.json; SKILL.md, "Files"). A slot's script registers its display with
    addDisplay({id, host, draw, has, inspect, idle}): host, the id of the element it draws into (its slot's host, "slot-<slot id>"); draw(el),
    its drawing; has(), whether the board's data gives it anything to draw (its Tab is added only then; none given: always); inspect(key), the
@@ -13929,7 +14122,7 @@ function show(id,keep){
   const inBuilt=BUILT_SUBS.includes(name0); if(inBuilt) BUILT_SUB=name0;
   const top=inBuilt?"t-built":id;
   /* the Landing Order tab gives its graph the whole width and puts the inspector under it, as cards */
-  const stage=document.querySelector(".stage"); if(stage){ stage.classList.toggle("below",name0==="landing-order"); stage.classList.toggle("solo",name0==="steps"&&!DISPLAY_IN_STEPS||name0==="source"); }
+  const stage=document.querySelector(".stage"); if(stage){ stage.classList.toggle("below",name0==="landing-order"); stage.classList.toggle("solo",name0==="steps"&&!DISPLAY_IN_STEPS||name0==="source"||name0==="bluf"); }
   tabs.forEach(t=>{ const on=t.id===top; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });
   bstabs.forEach(t=>{ const on=bsubOf(t)===BUILT_SUB; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; const p=document.getElementById(t.getAttribute("aria-controls")); if(p) p.hidden=!on; });
   const name=name0;
@@ -13939,6 +14132,7 @@ function show(id,keep){
   if(name==="who") renderWho();
   if(name==="impact") renderImpact();
   if(name==="landing-order") renderChain();
+  if(name==="bluf") renderBluf();
   if(name==="source") renderSource();
   if(name==="steps") setTimeout(drawTracers,0);
   if(!keep){ INSPECTED=null; if(DEFAULT_INSPECT[name]) inspect(DEFAULT_INSPECT[name]); }
@@ -14247,11 +14441,13 @@ else if(/^impact\./.test(hash)&&document.getElementById("t-impact")) start="t-im
 else if(/^tests\.(added|amended|relevant|other)$/.test(hash)&&document.getElementById("t-tests")){ start="t-tests"; TESTS_SUB=hash.slice(6); } /* a sub-Tab of Tests, "#tests.<sub>" */
 /* a sub-Tab of Source, "#source.plan", "#source.annotated", "#source.redline", "#source.data" (plan/RULES.md §1, "The Source Tab") */
 const SRC_START=/^source\.(plan|annotated|redline|data)$/.exec(hash); if(SRC_START) start="t-source";
+const BLUF_START=/^bluf\./.test(hash)&&!!document.getElementById("t-bluf"); if(BLUF_START) start="t-bluf"; /* a page of the BLUF files Tab, "#bluf.<page>" */
 if(/^tests\.[\w-]+$/.test(hash)&&TESTS_EXTRA.includes(hash.slice(6))){ start="t-tests"; TESTS_SUB=hash.slice(6); } /* a sub-Tab of Tests a display adds */
 show(start);
 if(SRC_START) srcShow(SRC_START[1]==="plan"?"plain":SRC_START[1],"");
+if(BLUF_START){ const p=blufNamed("#"+hash); blufShow(p); if(p) requestAnimationFrame(()=>requestAnimationFrame(()=>blufShow(p,true))); } /* once the strip above has its height */
 if(/^impact\./.test(hash)) goImpact(hash.slice("impact.".length));
-else if(hash&&hash!=="chain"&&!/^tests\./.test(hash)&&!SRC_START&&!document.getElementById("t-"+hash)){ const [rowId,col,optId]=hash.split("."); if(ROWS.some(r=>r.id===rowId)){
+else if(hash&&hash!=="chain"&&!/^tests\./.test(hash)&&!SRC_START&&!BLUF_START&&!document.getElementById("t-"+hash)){ const [rowId,col,optId]=hash.split("."); if(ROWS.some(r=>r.id===rowId)){
   /* "#<row>.<verdict|built>.s<n>" opens statement n's reference, its excerpt in the inspector */
   if(/^s\d+$/.test(optId||"")&&["verdict","built"].includes(col)){ select(rowId,col); inspectRef(rowId,col,+optId.slice(1)); }
   else select(rowId,COLS.some(c=>c.key===col)?col:"gap",optId); const el=document.getElementById("row-"+rowId); if(el) el.scrollIntoView({block:"center"}); } }

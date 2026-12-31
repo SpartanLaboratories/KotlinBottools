@@ -147,6 +147,15 @@ organization's [versioning standard](https://github.com/SpartanLaboratories/.git
   of times, and a tree is the same in either style. All of it is Stable Core and extended without an opt-in, and the
   members of the open classes are closed: later releases add none. detekt's `PropertyUsedBeforeDeclaration` is on for
   every module, and the API reference holds the protected members of a class too.
+- Discord's rules in `bottools-core`, the third part of the command model: `build` also reports whatever of a definition
+  Discord would refuse, so that a `CommandTree` can be registered as it is. It reports a name that is not 1 to 32
+  letters, digits, hyphens and underscores in lower case; a description that is not 1 to 100 characters; more than 100
+  commands and groups at the top or 25 in a group; more than 25 options in a command or 25 choices in an option; a
+  required option after one that is not; a length or a range that holds nothing or that Discord does not take; a kind of
+  channel that no server has; a choice whose name or text is not 1 to 100 characters, whose name another choice has in
+  any ASCII case, or whose value its option would refuse; and a command of more than 8000 characters with everything in
+  it. The whitespace around a description and around the name of a choice is left out. A tree is also turned into the
+  data that registers its commands, with who sees each and where; nothing sends it to Discord yet.
 
 ### Changed
 

@@ -252,10 +252,14 @@ internal sealed interface OptionValues<T : Any> {
     //endregion
 }
 
-//region What Discord takes where an option declares no bounds of its own
+//region What Discord takes
 private val DISCORD_LENGTHS: IntRange = 1..OptionData.MAX_STRING_OPTION_LENGTH
-private val DISCORD_NUMBERS: ClosedRange<Double> = OptionData.MIN_NEGATIVE_NUMBER..OptionData.MAX_POSITIVE_NUMBER
-private val DISCORD_WHOLE_NUMBERS: LongRange =
+
+/** The numbers Discord takes: those of an option without a range, and the most that a range can hold. */
+internal val DISCORD_NUMBERS: ClosedRange<Double> = OptionData.MIN_NEGATIVE_NUMBER..OptionData.MAX_POSITIVE_NUMBER
+
+/** The whole numbers Discord takes: those of an option without a range, and the most that a range can hold. */
+internal val DISCORD_WHOLE_NUMBERS: LongRange =
     OptionData.MIN_NEGATIVE_NUMBER.toLong()..OptionData.MAX_POSITIVE_NUMBER.toLong()
 //endregion
 

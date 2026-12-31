@@ -1,5 +1,5 @@
 // command-model — C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/command-model/index.html.
-// As-is at KotlinBottools feat/issue-112-command-classes 91a2003 (2026-12-30), the command options, the command definitions and the open command classes inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): the option keys, their eleven factory functions, the kinds, choices and mentionables, the seven kinds of ArgumentError and the internal binding of one value; the words of an invocation, Access, the two contexts of a handler, the scopes, the ready-made parts, the builder, the freeze with its eight rules, the tree and the failure; and the classes a group or a command is written as. The other parts of the command model are planned and tagged Planned. Code is authoritative on any conflict.
+// As-is at KotlinBottools feat/issue-113-command-registration bfa2161 (2026-12-31), the command options, the command definitions, the open command classes and the registration data inside bottools-core 1.0.0-SNAPSHOT (new, unreleased): the option keys, their eleven factory functions, the kinds, choices and mentionables, the seven kinds of ArgumentError and the internal binding of one value; the words of an invocation, Access, the two contexts of a handler, the scopes, the ready-made parts, the builder, the freeze with the model's eight rules and Discord's eight, the tree and the failure; the classes a group or a command is written as; and the projection of a tree to the data that registers it. The other parts of the command model are planned and tagged Planned. Code is authoritative on any conflict.
 workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, pre-release: six artifacts at 1.0.0-SNAPSHOT from one Gradle build, nothing published." {
 
     !identifiers hierarchical
@@ -8,7 +8,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         dev = person "Bot developer" "Writes a bot or a plugin on bottools-core: declares its commands once, each with its options as typed keys and its handler."
 
         kbt = softwareSystem "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA; the command model is part of its artifact bottools-core." {
-            commandModel = container "Command model" "Commands declared once, through a builder or as classes, and frozen into one immutable tree or a list of every fault, and their options, each a typed key with the reading of one given value as its type; the dispatch and the other parts are planned." "bottools-core · com.spartanlabs.bottools.command" {
+            commandModel = container "Command model" "Commands declared once, through a builder or as classes, and frozen into one immutable tree or a list of every fault, what Discord would refuse included; the tree as the data that registers it; and their options, each a typed key with the reading of one given value as its type; the dispatch and the other parts are planned." "bottools-core · com.spartanlabs.bottools.command" {
                 // ---- public surface ----
                 optionKey = component "Option keys" "OptionKey, sealed: an Option, whose value is always there, or an OptionalOption, whose value may be absent. A key is immutable and equal to itself alone, and holds no value of an invocation." "sealed class, two final classes, one extension function" "Public"
                 factories = component "Option factories" "One named function for each kind of option Discord takes, and textOption, whose value a TextParser reads. A factory throws for no fault of a definition." "11 top-level functions, ten names" "Public"
@@ -23,13 +23,14 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
                 definitionFailure = component "Definition failure" "CommandDefinitionFailure, a definition that cannot be used, with a CommandViolation for every fault found: the message, the plugin and, but for a fault of no command, the path." "2 final classes, internal constructors · command.definition" "Public"
                 // ---- internals ----
                 records   = component "Records and seal" "What each scope and each node's settings recorded, in order; and the Seal, which refuses every write once the definition has been built." "internal classes · command.definition" "Internal"
-                freeze    = component "Freeze" "Runs the mounted parts, resolves each node's settings, applies the eight rules and gives the tree or the failure." "internal class and functions · command.definition" "Internal"
+                freeze    = component "Freeze" "Runs the mounted parts, resolves each node's settings, applies the model's eight rules and then Discord's, and gives the tree or the failure." "internal class and functions · command.definition" "Internal"
+                discordRules = component "Discord's rules" "Eight rules on what Discord would refuse of a definition: names and descriptions, the number of commands, groups, options and choices, the order of required options, bounds and kinds of channel, and the size of a whole command." "internal functions · command.definition" "Internal"
+                registration = component "Registration data" "toCommandData(), which turns a tree into JDA's slash commands, each with its default permission and the places it can be used in. Nothing outside the tests calls it yet, and nothing is sent." "internal extension function on CommandTree · command.registration" "Internal"
                 boundArguments = component "BoundArguments" "The values bound for one invocation, each by its own key. Nothing outside the tests makes one yet." "internal class · command.context" "Internal"
                 binding   = component "bind" "The value of one option for what was given: what was read, a choice, what stands in for nothing, or an ArgumentError." "internal extension function on OptionKey" "Internal"
-                spec      = component "OptionSpec" "What an option was declared with: its name, its description, its choices, which values it takes and how they are read (OptionValues), and what holds when nothing is given (Fallback)." "internal data class, two sealed interfaces" "Internal"
+                spec      = component "OptionSpec" "What an option was declared with: its name, its description, its choices, which values it takes and how they are read (OptionValues), and what holds when nothing is given (Fallback)." "internal class, two sealed interfaces" "Internal"
                 rawValue  = component "RawValue" "One given value before it is bound, as Discord sent it or as it was typed; the only type here that holds what a person typed." "internal sealed interface" "Internal"
                 // ---- planned, not built ----
-                registration    = component "Registration" "Discord's rules held against a tree, and the tree projected to JDA's registration data." "planned · command.registration" "Internal,Planned"
                 accessRule      = component "Access decision" "Decides who may run a command, from its Access and one replaceable question." "planned · command.access" "Public,Planned"
                 checks          = component "Checks and messages" "Refuses an invocation for a reason other than access, and turns every refusal and failure into a message." "planned · command.check, command.message" "Public,Planned"
                 typed           = component "Typed invocation" "The prefix, the aliases, the path and the parser: a message turned into a command path and bound arguments." "planned · command.typed" "Public,Planned"
@@ -93,7 +94,14 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.commandModel.freeze -> kbt.commandModel.definitions "Runs each mounted CommandPart"
         kbt.commandModel.freeze -> kbt.commandModel.access "Combines it with every group's above"
         kbt.commandModel.freeze -> kbt.commandModel.spec "Asks whether an option is greedy and holds its default"
+        kbt.commandModel.freeze -> kbt.commandModel.discordRules "Applies them after the model's own"
+        kbt.commandModel.discordRules -> kbt.commandModel.optionKey "Read each option of a command"
+        kbt.commandModel.discordRules -> kbt.commandModel.spec "Read an option's bounds and choices"
         kbt.commandModel.freeze -> kbt.commandModel.tree "Makes it, when no rule is broken"
+        kbt.commandModel.registration -> kbt.commandModel.tree "Projects it"
+        kbt.commandModel.registration -> kbt.commandModel.access "Reads the level of each command"
+        kbt.commandModel.registration -> kbt.commandModel.optionKey "Projects each option"
+        kbt.commandModel.registration -> kbt.commandModel.spec "Reads an option's bounds and choices"
         kbt.commandModel.freeze -> kbt.commandModel.definitionFailure "Fails with every fault found"
         kbt.commandModel.tree -> kbt.commandModel.words "Names each node by its path"
         kbt.commandModel.tree -> kbt.commandModel.access "Holds the access that applies"
@@ -119,10 +127,11 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.commandModel.factories -> jda "Takes ChannelType, gives Message.Attachment"
         kbt.commandModel.values -> jda "Each kind has its OptionType"
         kbt.commandModel.spec -> jda "Takes OptionData's limits where none are declared"
+        kbt.commandModel.discordRules -> kbt.text "Compare the names of choices in ASCII lower case"
+        kbt.commandModel.discordRules -> jda "Take the limits it states"
+        kbt.commandModel.registration -> jda "Makes its SlashCommandData"
         // ---- planned: every relationship below has a planned end ----
         kbt.commandModel.menus -> kbt.commandModel.tree "Will be entries of it"
-        kbt.commandModel.registration -> kbt.commandModel.tree "Will project it"
-        kbt.commandModel.registration -> kbt.commandModel.freeze "Will add Discord's rules"
         kbt.commandModel.typed -> kbt.commandModel.tree "Will resolve a path in it"
         kbt.commandModel.dispatcher -> kbt.commandModel.tree "Will call a leaf's handler"
         kbt.commandModel.dispatcher -> kbt.commandModel.boundArguments "Will fill one for each invocation"
@@ -147,6 +156,7 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
         kbt.commandModel.context -> kbt.storage "Will hand a handler its stores"
         kbt.commandModel.dispatcher -> kbt.loggingEvents "Will log its events"
         kbt.runtime -> kbt.commandModel.adapters "Will hand over each event"
+        kbt.runtime -> kbt.commandModel.registration "Will send what it gives to Discord"
         kbt.http -> kbt.commandModel.classes "Its online command will extend them"
         kbt.stats -> kbt.commandModel.classes "Its game command will extend them"
         kbt.plugins -> kbt.commandModel.classes "Will declare their commands on them"
@@ -157,11 +167,11 @@ workspace "KotlinBottools" "BotTools, a Kotlin library for Discord bots on JDA, 
             include *
             autoLayout lr
         }
-        container kbt "Containers" "The command model, of which the options, the definitions and the open command classes are built, the codecs, ids and failure model they use, and the systems its planned parts will use or serve, the planned ones dashed." {
+        container kbt "Containers" "The command model, of which the options, the definitions, the open command classes and the registration data are built, the codecs, ids and failure model they use, and the systems its planned parts will use or serve, the planned ones dashed." {
             include *
             autoLayout lr
         }
-        component kbt.commandModel "Components" "The command options, the command definitions and the open command classes as built at 91a2003; the fourteen planned parts and the planned systems are drawn dashed." {
+        component kbt.commandModel "Components" "The command options, the command definitions, the open command classes and the registration data as built at bfa2161; the thirteen planned parts and the planned systems are drawn dashed." {
             include *
             autoLayout tb
         }

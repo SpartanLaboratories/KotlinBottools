@@ -25,7 +25,7 @@ public sealed class OptionKey<T : Any> {
     /** The declared name. */
     public val name: String get() = spec.name
 
-    /** The declared description. */
+    /** The declared description, without the whitespace around it. */
     public val description: String get() = spec.description
 
     /** What the option's values are. */

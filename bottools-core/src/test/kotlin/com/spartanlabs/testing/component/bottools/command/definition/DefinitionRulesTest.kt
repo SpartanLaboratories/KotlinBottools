@@ -23,7 +23,9 @@ import com.spartanlabs.bottools.command.option.stringOption
 import com.spartanlabs.testing.support.bottools.command.definition.APP
 import com.spartanlabs.testing.support.bottools.command.definition.MUSIC
 import com.spartanlabs.testing.support.bottools.command.definition.faultsOf
+import com.spartanlabs.testing.support.bottools.command.definition.faultsWith
 import com.spartanlabs.testing.support.bottools.command.definition.leafAt
+import com.spartanlabs.testing.support.bottools.command.definition.leafWith
 import com.spartanlabs.testing.support.bottools.command.definition.plainLeaf
 import com.spartanlabs.testing.support.bottools.command.definition.treeOf
 import com.spartanlabs.testing.support.bottools.command.definition.violations
@@ -82,13 +84,13 @@ class DefinitionRulesTest {
     }
 
     @Test
-    fun `names that differ in case are two names`() {
-        val tree = treeOf {
+    fun `names that differ in case are two names, and the one in upper case is refused as such`() {
+        val faults = faultsOf {
             plainLeaf("a")
             plainLeaf("A")
         }
 
-        assertEquals(listOf(CommandPath("a"), CommandPath("A")), tree.nodes.keys.toList())
+        assertEquals(listOf(violation("The name has to be in lower case", "A")), faults)
     }
 
     @Test
@@ -340,22 +342,8 @@ class DefinitionRulesTest {
     private fun deadline(text: String) =
         "The deadline of its acknowledgement is $text: it has to be more than 0s and at most 2.5s"
 
-    private fun faultsWith(vararg options: OptionKey<*>): List<CommandViolation> = faultsOf {
-        leaf("leaf", "d") {
-            options.forEach { add(it) }
-            handler { }
-        }
-    }
-
     private fun assertTakes(vararg options: OptionKey<*>) {
-        val tree = treeOf {
-            leaf("leaf", "d") {
-                options.forEach { add(it) }
-                handler { }
-            }
-        }
-
-        assertEquals(options.toList(), tree.leafAt("leaf").options)
+        assertEquals(options.toList(), treeOf { leafWith(*options) }.leafAt("leaf").options)
     }
 
     // A part that mounts itself.

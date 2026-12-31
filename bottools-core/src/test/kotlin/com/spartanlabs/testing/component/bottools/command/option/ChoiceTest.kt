@@ -17,7 +17,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 //endregion
 
-/** Component tests - [Choice]: its equality, its hash and its text. */
+/** Component tests - [Choice]: its name, its equality, its hash and its text. */
 class ChoiceTest {
 
     private val hour = Choice("an hour", 1.hours)
@@ -38,5 +38,15 @@ class ChoiceTest {
     @Test
     fun `a choice prints its name and value`() {
         assertEquals("Choice(name=an hour, value=1h)", hour.toString())
+    }
+
+    @Test
+    fun `the spaces around a name are left out, and a value stays as it is`() {
+        val padded = Choice("\t  an hour \n", " 1h ")
+
+        assertEquals("an hour", padded.name)
+        assertEquals(" 1h ", padded.value)
+        assertEquals(Choice("an hour", " 1h "), padded)
+        assertEquals("", Choice(" \u00A0", 1.hours).name)
     }
 }

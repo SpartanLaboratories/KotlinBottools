@@ -179,6 +179,11 @@ land:
 - **Discord's own rules are not checked.** A definition with a name, a text or a count that Discord refuses gives a tree
   until #113 reports it, and so does an option with an empty range or with two choices of one name. Names that differ in
   case alone are two names ([plan §5.8](plan.md#58-the-freeze-and-its-rules)).
+
+  > **Dated note, 2026-12-31.** `command-registration` (#113) checks them
+  > ([its plan, §5.4](../113-command-registration/plan.md#54-the-rules)). Of two names that differ in case alone, the
+  > one in upper case is refused.
+
 - **One failure does not always list everything that is wrong.** What stands in a group at the third level, or in a part
   that nests others too deep, is checked only once the depth is right
   ([plan §5.8](plan.md#58-the-freeze-and-its-rules)).

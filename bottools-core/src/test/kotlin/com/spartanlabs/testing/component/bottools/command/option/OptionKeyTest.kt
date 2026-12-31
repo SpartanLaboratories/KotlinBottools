@@ -163,6 +163,15 @@ class OptionKeyTest {
         assertTrue(textOption("a", "d", TextCodecs.boolean).default(true).spec.holdsDefault)
     }
 
+    @Test
+    fun `the spaces around a description are left out, and a name stays as it is`() {
+        val person = userOption(" a ", "\t Who it is \n")
+
+        listOf(person, person.optional(), person.default(UserId(7)), person.orInvoker()).forEach { key ->
+            assertEquals(" a " to "Who it is", key.name to key.description)
+        }
+    }
+
     private fun <T : Any> assertChoicesCopied(choice: Choice<T>, declare: (List<Choice<T>>) -> OptionKey<T>) {
         val choices = mutableListOf(choice)
         val key = declare(choices)

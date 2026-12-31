@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-31T00:00:00Z",
+  "generated": "2026-12-31T05:28:07Z",
   "asOf": "2026-12-31",
   "tree": {
     "ref": "main",
-    "sha": "7cabb6e"
+    "sha": "c65a9a3"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -1839,9 +1839,9 @@
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "2 of 21 units landed; #112 complete, awaiting its landing; #113 up next.",
+      "detail": "3 of 21 units landed; #113 in progress; #114 up next.",
       "since": "2026-12-28T23:24:28Z",
-      "updated": "2026-12-30T21:12:36Z",
+      "updated": "2026-12-31T00:13:28Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -1849,13 +1849,13 @@
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 2,
+        "landed": 3,
         "total": 21
       },
       "active": false,
       "chain": {
         "total": 21,
-        "landed": 2,
+        "landed": 3,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -1863,19 +1863,15 @@
         "done": false,
         "current": [
           {
-            "issue": 112,
-            "slug": "command-classes",
+            "issue": 113,
+            "slug": "command-registration",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 113,
-          "slug": "command-registration",
-          "blockedBy": [
-            {
-              "issue": 112
-            }
-          ]
+          "issue": 114,
+          "slug": "command-access",
+          "blockedBy": []
         },
         "units": [
           {
@@ -1894,13 +1890,13 @@
             "n": 3,
             "issue": 112,
             "name": "Open command classes",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 4,
             "issue": 113,
             "name": "Registration",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 5,
@@ -3965,12 +3961,12 @@
       ],
       "board": "1-bottools-consolidation/5-phase-3-command-model/112-command-classes/dashboard.html",
       "folder": "1-bottools-consolidation/5-phase-3-command-model/112-command-classes/",
-      "branch": "feat/issue-112-command-classes",
+      "branch": null,
       "system": "command-model",
-      "step": "document",
-      "detail": "Document: 7 of 7 stages done; every stage done.",
-      "since": "2026-12-30T21:12:36Z",
-      "updated": "2026-12-30T22:11:54Z",
+      "step": "landed",
+      "detail": "Landed in PR #140.",
+      "since": "2026-12-30T23:56:45Z",
+      "updated": "2026-12-30T23:56:45Z",
       "qa": [
         {
           "pass": 1,
@@ -4004,15 +4000,20 @@
         }
       ],
       "qaMax": 3,
-      "status": "complete",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 140,
+        "merge": "7cabb6e9ac92b7c84a6c7e6854b464b94b353167",
+        "version": null,
+        "date": "2026-12-30"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Command model",
       "run": {
         "visits": [
@@ -4096,9 +4097,36 @@
             "from": "2026-12-30T21:09:21Z",
             "to": "2026-12-30T21:12:36Z",
             "ms": 195000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-30T21:12:36Z",
+            "to": "2026-12-30T23:40:10Z",
+            "ms": 8854000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-30T23:40:10Z",
+            "to": "2026-12-30T23:41:32Z",
+            "ms": 82000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-30T23:41:32Z",
+            "to": "2026-12-30T23:50:48Z",
+            "ms": 556000
           }
         ],
-        "activeMs": 8918000,
+        "activeMs": 18410000,
         "untimed": 1,
         "rows": 13,
         "asBuilt": {
@@ -4127,7 +4155,7 @@
           }
         ],
         "sized": "2026-12-29T23:09:42Z",
-        "merged": null
+        "merged": "2026-12-30T23:50:48Z"
       },
       "group": "5",
       "order": 3
@@ -4165,26 +4193,143 @@
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "1-bottools-consolidation/5-phase-3-command-model/113-command-registration/dashboard.html",
+      "folder": "1-bottools-consolidation/5-phase-3-command-model/113-command-registration/",
+      "branch": "feat/issue-113-command-registration",
       "system": "command-model",
-      "step": null,
-      "detail": "Filed as #113; its run has not started. It starts once #112 has landed.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "step": "document",
+      "detail": "Document: 7 of 8 stages done; Document commit current.",
+      "since": "2026-12-31T04:23:09Z",
+      "updated": "2026-12-31T05:26:13Z",
+      "qa": [
         {
-          "issue": 112
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-31",
+          "at": "2026-12-31T04:19:55Z",
+          "findings": {
+            "documentation": 0,
+            "test": 3,
+            "code": 0
+          },
+          "severity": {
+            "minor": 3,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "note": "The code review has no finding, and all 1116 tests pass. The three findings, all minor, are gaps in the tests. The limit of 8,000 characters had no case for a choice that a parser reads, nor for one of a number option. The test of a definition at every limit held no character outside Unicode's basic plane. The smoke test of the registration stated a level and never looked at it. They touch the tests of Discord's rules and the default permission. The fixes were made on the spot.",
+          "inPlace": "fixed"
         }
       ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Command model",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-31T00:13:28Z",
+            "to": "2026-12-31T00:15:36Z",
+            "ms": 128000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-31T01:57:55Z",
+            "to": "2026-12-31T02:48:08Z",
+            "ms": 3013000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-31T02:48:08Z",
+            "to": "2026-12-31T02:48:08Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-31T02:48:08Z",
+            "to": "2026-12-31T03:50:32Z",
+            "ms": 3744000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-31T03:50:32Z",
+            "to": "2026-12-31T03:52:25Z",
+            "ms": 113000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-31T03:52:25Z",
+            "to": "2026-12-31T04:16:12Z",
+            "ms": 1427000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-31T04:16:12Z",
+            "to": "2026-12-31T04:19:55Z",
+            "ms": 223000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-31T04:19:55Z",
+            "to": "2026-12-31T04:23:09Z",
+            "ms": 194000
+          }
+        ],
+        "activeMs": 8842000,
+        "untimed": 1,
+        "rows": 10,
+        "asBuilt": {
+          "as-planned": 9,
+          "amended": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-31T04:19:55Z",
+            "findings": {
+              "documentation": 0,
+              "test": 3,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-31T00:13:28Z",
+        "merged": null
+      },
       "group": "5",
       "order": 4
     },
@@ -4221,13 +4366,15 @@
       "branch": null,
       "system": "command-model",
       "step": null,
-      "detail": "Filed as #114; its run has not started. No other unit blocks it.",
+      "detail": "Filed as #114; its run has not started. It starts next.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "Command model",
       "run": null,
       "group": "5",
@@ -4591,7 +4738,7 @@
       "branch": null,
       "system": "command-model",
       "step": null,
-      "detail": "Filed as #122; its run has not started. It starts once #112 and #120 have landed.",
+      "detail": "Filed as #122; its run has not started. It starts once #120 has landed.",
       "qa": [],
       "qaMax": null,
       "status": "not-started",
