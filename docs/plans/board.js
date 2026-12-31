@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-31T18:48:08Z",
+  "generated": "2026-12-31T19:15:22Z",
   "asOf": "2026-12-31",
   "tree": {
     "ref": "main",
-    "sha": "42e47e1"
+    "sha": "652777d"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -3669,7 +3669,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 114,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-31T19:04:36Z",
           "hold": "enables"
         },
         {
@@ -4377,7 +4379,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 114,
       "title": "Phase 3 · 5 — Who may run a command: the decision, the lock and the grants seam",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-28",
       "parent": 5,
       "waitsOn": [
@@ -4394,12 +4397,12 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 119,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 115,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/5-phase-3-command-model/114-command-access/dashboard.html",
@@ -4407,9 +4410,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": "feat/issue-114-command-access",
       "system": "command-model",
       "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "detail": "Document: 7 of 7 stages done; every stage done.",
       "since": "2026-12-31T18:27:02Z",
-      "updated": "2026-12-31T18:47:41Z",
+      "updated": "2026-12-31T18:52:44Z",
       "qa": [
         {
           "pass": 1,
@@ -4546,8 +4549,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 114,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-31T19:04:36Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -4699,8 +4704,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 114,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-31T19:04:36Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -11453,7 +11460,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 114,
           "title": "Phase 3 · 5 — Who may run a command: the decision, the lock and the grants seam",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 115,
@@ -12159,8 +12167,10 @@ window.dashboardLive&&window.dashboardLive("board",
     },
     {
       "issue": 114,
-      "state": "OPEN",
-      "created": "2026-12-28"
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-28",
+      "closedAt": "2026-12-31"
     },
     {
       "issue": 115,
