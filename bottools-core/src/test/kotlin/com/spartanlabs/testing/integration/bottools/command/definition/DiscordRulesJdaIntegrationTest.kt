@@ -57,7 +57,7 @@ class DiscordRulesJdaIntegrationTest {
         assertEquals(tree.commands.map { it.path.toString() }, tree.toCommandData().map { it.name })
     }
 
-    private fun ContributionScope.longTexts() = leaf("a".repeat(32), "d".repeat(100)) {
+    private fun ContributionScope.longTexts() = leaf("𠮷".repeat(32), EMOJI) {
         repeat(25) { add(stringOption("$it".padEnd(32, 'o'), "d".repeat(100))) }
         handler { }
     }
@@ -78,12 +78,15 @@ class DiscordRulesJdaIntegrationTest {
     }
 
     private fun ContributionScope.fullChoices() = leaf("choices", "d") {
-        val texts = List(25) { "$it".padEnd(100, 'x') }
-        add(stringOption("text", "d", texts.map { Choice(it, it) }))
+        val texts = List(23) { "$it".padEnd(100, 'x') } + EMOJI
+        add(stringOption("text", "d", texts.map { Choice(it, it) } + Choice("Blank", " ")))
         add(integerOption("whole", "d", choices = listOf(Choice("Most", MOST), Choice("Least", -MOST))))
         handler { }
     }
 }
+
+// 100 characters of two UTF-16 units each.
+private val EMOJI = "😀".repeat(100)
 
 // 2^53 - 1, the largest number Discord takes.
 private const val MOST = 9007199254740991L

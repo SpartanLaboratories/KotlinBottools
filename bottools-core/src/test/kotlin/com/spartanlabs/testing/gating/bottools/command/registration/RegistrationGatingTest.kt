@@ -12,6 +12,8 @@ import com.spartanlabs.testing.support.bottools.command.definition.treeOf
 //endregion
 
 //region 2. Intended Function
+import net.dv8tion.jda.api.Permission
+import net.dv8tion.jda.api.interactions.InteractionContextType
 import net.dv8tion.jda.api.interactions.commands.build.SlashCommandData
 //endregion
 
@@ -55,7 +57,10 @@ class RegistrationGatingTest {
         }.toCommandData()
 
         assertEquals(listOf("ping", "movie"), data.map { it.name })
-        val search = assertIs<SlashCommandData>(data.last()).subcommands.single()
+        val movie = assertIs<SlashCommandData>(data.last())
+        assertEquals(Permission.MANAGE_SERVER.rawValue, movie.defaultPermissions.permissionsRaw)
+        assertEquals(setOf(InteractionContextType.GUILD), movie.contexts)
+        val search = movie.subcommands.single()
         assertEquals("search" to listOf("title"), search.name to search.options.map { it.name })
     }
 }

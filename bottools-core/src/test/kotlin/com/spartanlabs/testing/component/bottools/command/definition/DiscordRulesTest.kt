@@ -7,7 +7,10 @@ import com.spartanlabs.bottools.command.definition.CommandViolation
 import com.spartanlabs.bottools.command.definition.commandTree
 import com.spartanlabs.bottools.command.option.Choice
 import com.spartanlabs.bottools.command.option.integerOption
+import com.spartanlabs.bottools.command.option.numberOption
 import com.spartanlabs.bottools.command.option.stringOption
+import com.spartanlabs.bottools.command.option.textOption
+import com.spartanlabs.bottools.text.TextParser
 import com.spartanlabs.testing.support.bottools.command.definition.APP
 import com.spartanlabs.testing.support.bottools.command.definition.MUSIC
 import com.spartanlabs.testing.support.bottools.command.definition.faultsOf
@@ -113,6 +116,16 @@ class DiscordRulesTest {
         assertEquals(26, treeOf { longGroup("d".repeat(8000 - rest)) }.nodes.size)
         assertEquals(listOf("a"), faultsOf { longGroup("d".repeat(8001 - rest)) }.paths())
     }
+
+    @Test
+    fun `a choice that a parser reads counts with its name as its text, and one of a number with its digits`() {
+        // The leaf's name, then two parsed options, whose 39 choices count 100 characters for the name and 100 for the
+        // text, and a number option, whose one choice counts 100 and the 3 of 0.5.
+        val rest = 1 + (2 + 25 * 200) + (2 + 14 * 200) + (2 + 100 + 3)
+
+        assertEquals(1, treeOf { longLeaf("d".repeat(8000 - rest)) }.nodes.size)
+        assertEquals(listOf("a"), faultsOf { longLeaf("d".repeat(8001 - rest)) }.paths())
+    }
     //endregion
 
     // The group a of 25 leaves, each with a text of one choice and a whole number of one choice.
@@ -125,6 +138,17 @@ class DiscordRulesTest {
                 handler { }
             }
         }
+    }
+
+    // The leaf a of two parsed options, whose choices have names of 100 characters and values of one or two, and of a
+    // number option.
+    private fun CommandScope.longLeaf(description: String) = leaf("a", description) {
+        val parser = TextParser { Result.success(it) }
+        val choices = List(25) { Choice("$it".padEnd(100, 'x'), "$it") }
+        add(textOption("p", "d", parser, choices))
+        add(textOption("q", "d", parser, choices.take(14)))
+        add(numberOption("n", "d", choices = listOf(Choice("x".repeat(100), 0.5))))
+        handler { }
     }
 
     private fun List<CommandViolation>.paths(): List<String> = map { it.path.toString() }
