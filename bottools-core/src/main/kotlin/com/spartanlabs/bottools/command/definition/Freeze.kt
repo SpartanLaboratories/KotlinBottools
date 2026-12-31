@@ -17,7 +17,7 @@ internal fun freeze(
     acknowledgement: Acknowledgement,
 ): Result<CommandTree> {
     val definition = ExpandedDefinition(contributions.map(Expansion(acknowledgement)::expanded))
-    val violations = violationsOf(definition, MODEL_RULES)
+    val violations = violationsOf(definition, MODEL_RULES + DISCORD_RULES)
     return if (violations.isEmpty()) {
         Result.success(CommandTree(definition.commands.map { it.frozen() }))
     } else {

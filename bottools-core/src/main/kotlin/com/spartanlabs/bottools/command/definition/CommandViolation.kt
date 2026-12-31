@@ -19,7 +19,8 @@ import java.util.Objects
  *
  * @property path the command or group it is about, or `null` for a fault of no command.
  * @property plugin the plugin that declared it.
- * @property message what is wrong, in English and for a log. It never holds the default of an option.
+ * @property message what is wrong, in English and for a log. It never holds the default of an option or the
+ *   value of a choice.
  */
 public class CommandViolation internal constructor(
     public val path: CommandPath?,

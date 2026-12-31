@@ -10,6 +10,7 @@ import com.spartanlabs.bottools.command.definition.CommandTree
 import com.spartanlabs.bottools.command.definition.CommandViolation
 import com.spartanlabs.bottools.command.definition.ContributionScope
 import com.spartanlabs.bottools.command.definition.commandTree
+import com.spartanlabs.bottools.command.option.OptionKey
 import com.spartanlabs.bottools.id.PluginId
 //endregion
 
@@ -69,3 +70,22 @@ internal fun CommandTree.leafAt(command: String, vararg below: String): CommandN
  * @param name the leaf's name.
  */
 internal fun CommandScope.plainLeaf(name: String): Unit = leaf(name, "d") { handler { } }
+
+/**
+ * Declares a leaf named `leaf` that holds these options and a handler.
+ *
+ * @receiver the scope the leaf is declared in.
+ * @param options the leaf's options, in order.
+ */
+internal fun CommandScope.leafWith(vararg options: OptionKey<*>): Unit = leaf("leaf", "d") {
+    options.forEach { add(it) }
+    handler { }
+}
+
+/**
+ * The violations of a leaf that [leafWith] declares. The test fails if the definition is taken.
+ *
+ * @param options the leaf's options, in order.
+ * @return the violations, in the order they are reported.
+ */
+internal fun faultsWith(vararg options: OptionKey<*>): List<CommandViolation> = faultsOf { leafWith(*options) }

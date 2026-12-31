@@ -19,11 +19,15 @@ internal typealias DefinitionRule = (ExpandedDefinition) -> List<Fault>
  * One thing that breaks a rule.
  *
  * @property place where it stands.
- * @property message what is wrong, in English. It never holds the default of an option.
+ * @property message what is wrong, in English. It never holds the default of an option or the value of a
+ *   choice.
  */
 internal class Fault(val place: DefinitionPlace, val message: String)
 
-/** The rules every definition keeps. At one place, faults are reported in this order. */
+/**
+ * What the command model asks of a definition. At one place, faults are reported in this order, and before those of
+ * [DISCORD_RULES].
+ */
 internal val MODEL_RULES: List<DefinitionRule> = listOf(
     ::repeatedNames,
     ::cutScopes,
