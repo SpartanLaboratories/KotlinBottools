@@ -52,7 +52,7 @@
   - `AccessRequest.roles`: whoever makes the request leaves out `@everyone`, and it is not removed here. The plan's text
     says that it is not among the roles.
   - `AccessRequest.toString`: a sentence more, that the text holds ids that identify people.
-  - `AccessDecision`: a `@param grants`. `mayRun` says of an exception and of an `Error` what `AccessGrants` says. The
+  - `AccessDecision`: a `@param grants`, and a diagram of the call to the grants and what comes of it. `mayRun` says of an exception and of an `Error` what `AccessGrants` says. The
     order for another person's value stands in full at `mayChange`, and `mayRead` refers to it, where the plan has the
     order at `mayRead`.
 - **Reasoning:** the KDoc states what the code does, and no more.
@@ -62,6 +62,7 @@
     cannot promise which roles it is given.
   - An implementation that logs a request logs data about people ([plan §9](plan.md#9-risks-and-edge-cases)), and one
     that is not asked again has to retry by itself where it wants to.
+  - The call to the grants suspends and can end in five ways, which a picture shows at a glance.
   - Everything but a shown value is decided by `mayChange`, so the order stands where the code has it.
 - **What that part of the plan was based on:** the phase design's [§7.5](../architecture.md#75-access), for the order
   and for what a failure of the grants comes to.
