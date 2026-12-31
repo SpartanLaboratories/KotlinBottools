@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/KotlinBottools",
-  "generated": "2026-12-30T22:09:02Z",
-  "asOf": "2026-12-30",
+  "generated": "2026-12-31T00:00:00Z",
+  "asOf": "2026-12-31",
   "tree": {
     "ref": "main",
-    "sha": "eeacbf1"
+    "sha": "7cabb6e"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -3674,7 +3674,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 112,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-30T23:50:49Z",
           "hold": "enables"
         }
       ],
@@ -3937,7 +3939,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 112,
       "title": "Phase 3 · 3 — The open command classes: groups, leaves and the one-function command",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-28",
       "parent": 5,
       "waitsOn": [
@@ -3954,12 +3957,12 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 122,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 113,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-bottools-consolidation/5-phase-3-command-model/112-command-classes/dashboard.html",
@@ -3967,9 +3970,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": "feat/issue-112-command-classes",
       "system": "command-model",
       "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "detail": "Document: 7 of 7 stages done; every stage done.",
       "since": "2026-12-30T21:12:36Z",
-      "updated": "2026-12-30T22:07:40Z",
+      "updated": "2026-12-30T22:11:54Z",
       "qa": [
         {
           "pass": 1,
@@ -4140,8 +4143,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 112,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-30T23:50:49Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -4544,8 +4549,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 112,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-30T23:50:49Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -11120,7 +11127,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 112,
           "title": "Phase 3 · 3 — The open command classes: groups, leaves and the one-function command",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 113,
@@ -11822,8 +11830,10 @@ window.dashboardLive&&window.dashboardLive("board",
     },
     {
       "issue": 112,
-      "state": "OPEN",
-      "created": "2026-12-28"
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-28",
+      "closedAt": "2026-12-30"
     },
     {
       "issue": 113,
