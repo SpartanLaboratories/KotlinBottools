@@ -62,7 +62,7 @@ Everything is at version `1.0.0-SNAPSHOT`. Nothing is published.
 | Three implementations of `AccessGrants`, one that fails, one that grants everything and one that refuses everything, show that none shuts an administrator out, opens a locked command or opens anything in a direct message | Met: `AccessDecisionTest` compares each with the default, for every access and every invoker of the tests, 30 cases. None differs from it but in the five in which the grants are asked, and none of the five is an administrator, a locked command or a direct message |
 | `./gradlew :bottools-core:check :bottools-data-sqlite:check` passes, and the ABI dump gains exactly the lines of plan §6.6 | Met |
 | `CommandProjectionTest`, `RegistrationJsonDeterministicTest` and `RegistrationGatingTest` pass unchanged | Met |
-| `README.md`, `CHANGELOG.md` and `CONTRIBUTING.md` carry the text of plan §6.18 to §6.20 | Met: `CONTRIBUTING.md` has it word for word, and the other two take theirs with this record |
+| `README.md`, `CHANGELOG.md` and `CONTRIBUTING.md` carry the text of plan §6.18 to §6.20 | Met: `CONTRIBUTING.md` has it word for word, and the other two take theirs with this record, the changelog with one change of wording ([Deviations](#the-kdoc-says-more)) |
 
 No criterion of the phase falls to this unit
 ([phase design §13.3](../architecture.md#133-which-unit-meets-which-criterion)).
@@ -128,8 +128,8 @@ contributing guide are as [the plan](plan.md) states them. The tests hold more t
 
 ### The KDoc says more
 
-- **Departs from:** [plan §7](plan.md#7-documentation-impact), which has the text of the KDoc. The KDoc in the code is
-  the one that holds.
+- **Departs from:** [plan §7](plan.md#7-documentation-impact), which has the text of the KDoc; and the changelog's
+  text in [§6.20](plan.md#620-changelogmd), in one place. The KDoc in the code is the one that holds.
 - **As built:**
   - `AccessGrants`:
     - An exception refuses, returned as a failure or thrown. An `Error`, thrown or held in a returned failure, is no
@@ -145,6 +145,8 @@ contributing guide are as [the plan](plan.md) states them. The tests hold more t
   - `AccessDecision`: a `@param grants`, and a diagram of the call to the grants and what comes of it. `mayRun` says of
     an exception and of an `Error` what `AccessGrants` says. The order for another person's value stands in full at
     `mayChange`, and `mayRead` refers to it, where the plan has the order at `mayRead`.
+  - The changelog says of a value that holds in every server that changing it, and reading it where it is hidden, are
+    its person's alone. The plan's text says that the value itself is.
 - **Reasoning:** the KDoc states what the code does, and no more.
   - An `Error` passes through ([plan §5.7](plan.md#57-when-the-grants-cannot-answer)), so not every failure refuses.
   - No help page is there yet, and what is said of one holds for any caller that lists commands.
@@ -155,5 +157,7 @@ contributing guide are as [the plan](plan.md) states them. The tests hold more t
     that is not asked again has to retry by itself where it wants to.
   - The call to the grants suspends and can end in five ways, which a picture shows at a glance.
   - Everything but a shown value is decided by `mayChange`, so the order stands where the code has it.
+  - Anyone may read a value that is not hidden, one that holds in every server too
+    ([plan §5.8](plan.md#58-another-persons-value)), so such a value is not its person's alone in everything.
 - **What that part of the plan was based on:** the phase design's [§7.5](../architecture.md#75-access), for the order
   and for what a failure of the grants comes to.
