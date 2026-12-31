@@ -204,9 +204,9 @@ owner:
 - **What asks the decision, says who asks, words a refusal or installs an implementation:** the units and the issue that
   [plan §4](plan.md#4-non-goals) names.
 - **The log of a failing implementation,** as a named event with its row in `docs/logging-events.md`: #120.
-- **The file of the checks, in the registry of systems.** `docs/dashboards/systems.json` tells that the checks of #115 are
-  still to come by a file that is not there yet, `command/check/Precondition.kt`, because their package came with this
-  change. #115 confirms the name, or changes it there: #115.
+- **The file of the checks, in the registry of systems.** `docs/dashboards/systems.json` names a file that is not there
+  yet, `command/check/Precondition.kt`, for the checks still to come, because their package came with this change. #115
+  confirms the name or changes it there.
 - **What stands for a path** in a menu's entry: #127. In a route: #128.
 - **The grants of a server, stored,** with the three points that the phase leaves to them
   ([its consequences, §6](../consequences.md#6-follow-ups)), and the end of the Experimental tier for `AccessGrants` and
